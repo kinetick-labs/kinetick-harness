@@ -72,16 +72,17 @@ describe('master-only platform scheduling', () => {
     expect(evaluateCondition(workflow('ci.yml').jobs['all-checks-passed']!.if as string, true, ['success'])).toBe(false)
   })
 
-  it('keeps only Linux and Windows x64 runtimes in required PR CI', () => {
+  it('keeps only the Linux x64 runtime in required PR CI', () => {
     const pr = workflow('ci.yml')
     expect(Object.keys(pr.on)).toEqual(['pull_request'])
     expect(pr.jobs['python-runtime']).toMatchObject({
       if: "github.event_name == 'pull_request'",
       uses: runtimeBuilder,
-      with: { ci: true, targets: 'node24-linux-x64,node24-win-x64' },
+      with: { ci: true, targets: 'node24-linux-x64' },
     })
     expect(pr.jobs.windows).toBeUndefined()
     expect(JSON.stringify(pr.jobs)).not.toMatch(/wine-windows-gates|check:windows-wine/)
+    expect(JSON.stringify(pr.jobs)).not.toMatch(/windows-2025|windows-latest|macos-/)
     const aggregate = pr.jobs['all-checks-passed']!
     expect(aggregate.needs).toContain('python-runtime')
     expect(aggregate.needs).not.toContain('windows')
@@ -92,7 +93,7 @@ describe('master-only platform scheduling', () => {
     }))
   })
 
-  it('runs all three deferred carriers on master pushes and skips the live API smoke without a key', () => {
+  it('runs the Linux ARM64 carrier on master pushes and skips the live API smoke without a key', () => {
     const master = workflow('ci-master.yml')
     expect(master.on.push).toEqual({ branches: ['master'] })
     expect(Object.keys(master.on).sort()).toEqual(['push', 'workflow_dispatch'])
@@ -100,7 +101,7 @@ describe('master-only platform scheduling', () => {
     expect(runtime).toMatchObject({
       if: masterPush,
       uses: runtimeBuilder,
-      with: { ci: true, targets: 'node24-linux-arm64,node24-macos-arm64,node24-macos-x64' },
+      with: { ci: true, targets: 'node24-linux-arm64' },
       secrets: { DEEPSEEK_API_KEY_EXTERNAL: '${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}' },
     })
     expect(runtime.needs).toBeUndefined()
@@ -110,31 +111,27 @@ describe('master-only platform scheduling', () => {
       '${{ !inputs.release }}',
     )
     const build = builder.jobs.build!
-    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test (POSIX)')!
+    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test')!
     expect(preflight.if).toContain('inputs.ci')
     expect(preflight.if).toContain("github.event_name != 'pull_request'")
     expect(preflight.if).toContain('github.event.pull_request.head.repo.fork')
     expect(preflight.if).toContain("github.event.pull_request.user.login == 'dependabot[bot]'")
     expect(preflight.run).toContain('configured=false')
     expect(preflight.run).not.toContain('exit 1')
-    const live = build.steps!.find(step => step.name === 'Run installed-wheel real API black-box test (POSIX)')!
+    const live = build.steps!.find(step => step.name === 'Run installed-wheel real API black-box test')!
     expect(live.if).toContain("steps.live-api-posix.outputs.configured == 'true'")
   })
 
-  it('runs Wine once on hosted master CI and seeds its own apt cache', () => {
+  it('keeps the master carrier inventory Linux-only and Wine-free', () => {
     const master = workflow('ci-master.yml')
-    const wine = master.jobs.windows!
-    expect(wine).toMatchObject({ if: masterPush, 'runs-on': 'ubuntu-latest' })
-    expect(wine.needs).toBeUndefined()
-    expect(wine['continue-on-error']).toBeUndefined()
+    // The Wine job went with the Windows lanes; a reintroduced one must fail
+    // here rather than pass unnoticed.
+    expect(master.jobs.windows).toBeUndefined()
     expect(master.jobs['wine-apt-cache']).toBeUndefined()
-    expect(Object.values(master.jobs).flatMap(commands).filter(command => command.includes('wine-windows-gates.sh')))
-      .toEqual(['bash scripts/wine-windows-gates.sh'])
-    expect(wine.steps).toContainEqual(expect.objectContaining({
-      uses: 'actions/cache@v4', with: { path: '~/wine-debs', key: '${{ steps.wine-cache-key.outputs.key }}' },
-    }))
-    expect(commands(wine).join('\n')).toContain('--download-only wine')
-    expect(wine.steps).toContainEqual(expect.objectContaining({ name: 'Shut down wineserver', if: 'always()' }))
+    expect(Object.values(master.jobs).flatMap(commands).join('\n')).not.toMatch(/wine/i)
+    expect(JSON.stringify(master.jobs)).not.toMatch(/windows-2025|windows-latest|macos-/)
+    // The Linux ARM64 carrier is what remains of the post-merge runtime matrix.
+    expect(master.jobs['python-runtime']).toBeDefined()
     // Graph construction needs a pnpm entrypoint but never launches it.
     const previous = process.env.npm_execpath
     process.env.npm_execpath = '/test/pnpm.cjs'
@@ -149,13 +146,13 @@ describe('master-only platform scheduling', () => {
     expect(process.env.npm_execpath).toBe(previous)
   })
 
-  it('retains the complete release matrix independently of CI scheduling', () => {
+  it('retains the Linux release matrix independently of CI scheduling', () => {
     const release = workflow('python-release.yml')
     const calls = Object.values(release.jobs).filter(job => job.uses === runtimeBuilder)
     expect(calls).toHaveLength(1)
     expect(calls[0]!.with).toMatchObject({
       release: true,
-      targets: 'node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64',
+      targets: 'node24-linux-x64,node24-linux-arm64',
     })
   })
 })
