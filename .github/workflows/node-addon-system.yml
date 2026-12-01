@@ -48,7 +48,7 @@ jobs:
       - id: matrix
         # Linux-only CI: macOS platform packages exist for release, but CI
         # builds and tests Linux addons only (see the Linux-only CI note).
-        run: echo "ci=$(node ./scripts/github-matrix.mjs ci | jq '.include |= map(select(.platform | startswith("linux")))')" >> "$GITHUB_OUTPUT"
+        run: echo "ci=$(node ./scripts/github-matrix.mjs ci | jq -c '.include |= map(select(.platform | startswith("linux")))')" >> "$GITHUB_OUTPUT"
 
   native:
     name: ${{ matrix.platform }}
