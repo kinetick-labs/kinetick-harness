@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-title-llm",
   "description": "Shared LLM generation policy for KinetickHarness session-title providers",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.1-alpha.2",
   "publishConfig": {
     "access": "public"
   },
