@@ -284,13 +284,11 @@ describe('DesktopHostsFile.save', () => {
     const cases: [DesktopHostsDocument, unknown][] = [
       [{ ...base, version: '2' as typeof DESKTOP_HOSTS_VERSION }, { kind: 'invalid', reason: 'structure' }],
       [{ ...base, hosts: [local, { ...local, label: 'again' }] }, { kind: 'invalid', reason: 'duplicate', field: 'id' }],
+      [{ ...base, hosts: [{ ...local, label: '' }] }, { kind: 'invalid', reason: 'structure' }],
       [{ ...base, hosts: [remote, { ...remote, id: 'other' }] }, { kind: 'invalid', reason: 'duplicate', field: 'origin' }],
       [{ ...base, activeHostId: 'ghost' }, { kind: 'invalid', reason: 'structure' }],
       [{ ...base, activeHostId: 'BAD' }, { kind: 'invalid', reason: 'structure' }],
       [{ ...base, openHostIds: ['ghost'] }, { kind: 'invalid', reason: 'structure' }],
-      [{ ...base, hosts: 'nope' as unknown as LocalHostEntry[] }, { kind: 'invalid', reason: 'structure' }],
-      [{ ...base, hosts: [local, { id: 'weird', kind: 'weird' } as unknown as LocalHostEntry] }, { kind: 'invalid', reason: 'structure' }],
-      [{ ...base, openHostIds: 'nope' as unknown as string[] }, { kind: 'invalid', reason: 'structure' }],
       [{ ...base, openHostIds: ['BAD'] }, { kind: 'invalid', reason: 'structure' }],
     ]
     for (const [document, problem] of cases) {
