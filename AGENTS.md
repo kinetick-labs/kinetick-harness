@@ -1,7 +1,6 @@
 # AGENTS.md
 
-Kinetick Harness is an all-plugin Cordis agent harness. Read [docs/architecture.md](docs/architecture.md) before
-changing `packages/`, and [docs/testing.md](docs/testing.md) before changing tests.
+Kinetick Harness is an all-plugin Cordis agent harness. Read [docs/architecture.md](docs/architecture.md) before changing `packages/`, and [docs/testing.md](docs/testing.md) before changing tests.
 
 ## Repository layout
 
@@ -29,19 +28,16 @@ pnpm kh --profile headless "task"   # run one task from source
 
 ### Run relevant checks locally
 
-Match evidence to the surface: focused behavior tests, recorded-session snapshots for model-visible changes,
-`doc-sync` for docs. CI owns the exhaustive matrix; do not default to the full suite before a push.
+Match evidence to the surface: focused behavior tests, recorded-session snapshots for model-visible changes, `doc-sync` for docs. CI owns the exhaustive matrix; do not default to the full suite before a push.
 
 - `pnpm run test:coverage`, not `pnpm run test`, is the coverage gate.
 - Develop with `build:artifacts`; run `build:check` before claiming completion.
-- Every gate above is enforced by the `ci-static` lane of `scripts/run-gates.ts`.
+- The static lane is `scripts/run-gates.ts ci-static`; it runs every gate above.
 
 ## Conventions
 
-- Packages are `@kinetick-labs/kh-<name>`; vendored packages keep their own scope. ESM everywhere
-  (`"type": "module"`), package names across packages, `.ts` extensions in relative imports.
-- **Trust TypeScript at typed same-process boundaries.** Validate at parser, config, durable-file, worker,
-  process, and wire boundaries only.
+- Packages are `@kinetick-labs/kh-<name>`; vendored packages keep their own scope. ESM everywhere (`"type": "module"`), package names across packages, `.ts` extensions in relative imports.
+- **Trust TypeScript at typed same-process boundaries.** Validate at parser, config, durable-file, worker, process, and wire boundaries only.
 - **No new assertions to `unknown`**; narrow with a typed value or a guard instead.
 - Every module and export carries concise JSDoc; function-like exports include `@param`/`@returns`.
 - Errors are typed and structured, with an actionable message; never include file contents or secrets.
@@ -52,5 +48,4 @@ Match evidence to the surface: focused behavior tests, recorded-session snapshot
 
 ## Telemetry
 
-This fork ships no telemetry, product analytics, or anonymous identity packages. Do not reintroduce them, and do
-not add a dependency that phones home.
+This fork ships no telemetry, product analytics, or anonymous identity packages. Do not reintroduce them, and do not add a dependency that phones home.
