@@ -14,7 +14,7 @@ kh web --patch apps/cli/config/examples/providers/openrouter.cordis.yml
 kh --profile headless --patch apps/cli/config/examples/providers/local-openai.cordis.yml "summarize this repo"
 ```
 
-`openai.cordis.yml` uses `OPENAI_API_KEY` and model `gpt-4o`. `openrouter.cordis.yml` uses `OPENROUTER_API_KEY` and model `openai/gpt-4o-mini`. `local-openai.cordis.yml` points at `http://127.0.0.1:11434/v1` with provider id `local` and model id `local-model`; change the URL and model id to match the server, and add `apiKeyEnv` when that server requires a key. `github-copilot.cordis.yml` uses your GitHub Copilot subscription instead of an API key — see [GitHub Copilot](#github-copilot). Replace a model id the installed catalog does not list before the first request.
+`openai.cordis.yml` uses `OPENAI_API_KEY` and model `gpt-4o`. `openrouter.cordis.yml` uses `OPENROUTER_API_KEY` and model `openai/gpt-4o-mini`. `opencode-go.cordis.yml` uses `OPENCODE_API_KEY` and model `glm-5.3-flash` from the OpenCode Go catalog. `local-openai.cordis.yml` points at `http://127.0.0.1:11434/v1` with provider id `local` and model id `local-model`; change the URL and model id to match the server, and add `apiKeyEnv` when that server requires a key. `github-copilot.cordis.yml` uses your GitHub Copilot subscription instead of an API key — see [GitHub Copilot](#github-copilot). Replace a model id the installed catalog does not list before the first request.
 
 `deepseek.cordis.yml` restores `deepseek-official` / `deepseek-flash` and enables DeepSeek web search. Without that patch, `web-search-deepseek` stays disabled and `web_search` has no backend. Public HTTP(S) fetch stays available.
 
