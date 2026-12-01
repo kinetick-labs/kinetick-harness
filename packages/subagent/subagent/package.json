@@ -1,0 +1,136 @@
+{
+  "name": "@kinetick-labs/kh-subagent",
+  "description": "Abstract subagent seam (ctx.subagents): named-provider registry for delegating to child agents",
+  "version": "0.2.1-alpha.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/subagent/subagent"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./internal": {
+      "types": "./lib/types/internal.d.ts",
+      "default": "./lib/types/internal.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-chunked-list": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "zod": "^4.4.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
+    "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-jobs": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-sandbox": "workspace:*",
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-query": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-user-approval": "workspace:*",
+    "@kinetick-labs/kh-util-time": "workspace:*",
+    "@kinetick-labs/kh-permission-presets": "workspace:*",
+    "@kinetick-labs/kh-workspace": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@kinetick-labs/kh-agent-preset-registry": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-permission-presets": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-sandbox": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-sandbox-policy": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-session-persistence": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-session-projection": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-session-query": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-workspace": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-jobs": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-user-approval": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-settings": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
+    "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-jobs": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-sandbox": "workspace:*",
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-query": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-user-approval": "workspace:*",
+    "@kinetick-labs/kh-util-time": "workspace:*",
+    "@kinetick-labs/kh-permission-presets": "workspace:*",
+    "@kinetick-labs/kh-workspace": "workspace:*"
+  }
+}

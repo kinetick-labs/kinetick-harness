@@ -1,0 +1,72 @@
+{
+  "name": "@kinetick-labs/kh-client-ui-settings-plugin-inventory",
+  "description": "Read-only Cordis Loader inventory tab in Web Plugins settings",
+  "version": "0.2.1-alpha.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/client/ui-settings-plugin-inventory"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "kh": {
+    "client": {
+      "inject": [
+        "@kinetick-labs/kh-api-remotes",
+        "@kinetick-labs/kh-client-ui-settings",
+        "@kinetick-labs/kh-client-locale",
+        "@kinetick-labs/kh-client-ui-agent-preset",
+        "@kinetick-labs/kh-client-modules"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@kinetick-labs/kh-api-remotes": "workspace:*",
+    "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-test-runtime": "workspace:*",
+    "@kinetick-labs/kh-client-ui-agent-preset": "workspace:*",
+    "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
+    "@kinetick-labs/kh-client-ui-settings": "workspace:*",
+    "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-package-manifest": "workspace:*",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "~18.3.1",
+    "@deepseek-ai/cordis": "workspace:~",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
+    "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
+    "@kinetick-labs/kh-client-modules": "workspace:*",
+    "@kinetick-labs/kh-client-store": "workspace:*"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

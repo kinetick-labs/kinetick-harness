@@ -1,0 +1,66 @@
+{
+  "name": "@kinetick-labs/kh-experimental-browser-use-runtime",
+  "description": "Session-owned browser resource lifecycles and MCP integration for experimental providers",
+  "version": "0.2.1-alpha.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/experimental/browser-use-runtime"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./mcp": {
+      "types": "./lib/types/mcp.d.ts",
+      "default": "./lib/types/mcp.js"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-browser-use": "workspace:*",
+    "@kinetick-labs/kh-mcp-client": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-browser-use": "workspace:*",
+    "@kinetick-labs/kh-mcp-client": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-agent-loop": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-mcp-resources": "workspace:*",
+    "@kinetick-labs/kh-ptc-runtime": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@kinetick-labs/kh-attachment-local": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*"
+  }
+}

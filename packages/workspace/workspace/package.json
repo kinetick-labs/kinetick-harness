@@ -1,0 +1,54 @@
+{
+  "name": "@kinetick-labs/kh-workspace",
+  "description": "Workspace entity registry (ctx.workspaceRegistry): durable workspace records with validated session attachment over the domain data form for the KinetickHarness",
+  "version": "0.2.1-alpha.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/workspace/workspace"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-storage": "workspace:*",
+    "@kinetick-labs/kh-storage-domain": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*"
+  },
+  "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-storage": "workspace:*",
+    "@kinetick-labs/kh-storage-domain": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*"
+  }
+}

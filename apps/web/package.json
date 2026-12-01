@@ -1,0 +1,72 @@
+{
+  "name": "@kinetick-labs/kh-web-frontend",
+  "description": "Web application entry: vite build over the @kinetick-labs/kh-client-web shell library; dist/ served by apps/cli's kh web",
+  "version": "0.2.1-alpha.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "apps/web"
+  },
+  "type": "module",
+  "exports": {
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "!dist/preview.html",
+    "!dist/preview"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "watch": "vite build --watch --no-emptyOutDir",
+    "build:preview": "pnpm --filter @kinetick-labs/kh-experimental-webworker-runtime exec tsdown && pnpm --filter @kinetick-labs/kh-experimental-webworker-packer exec tsdown && vite build && kh-pack-vfs-image --out dist/preview/vfs-image.tar.gz",
+    "serve:preview": "http-server dist -a 0.0.0.0 -p 4173 -c-1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@deepseek-ai/cordis-plugin-group": "workspace:~",
+    "@kinetick-labs/kh-client-modules": "workspace:*",
+    "@kinetick-labs/kh-client-store": "workspace:*",
+    "@kinetick-labs/kh-llm-mock-server": "workspace:*",
+    "@kinetick-labs/kh-client-test-runtime": "workspace:*",
+    "@kinetick-labs/kh-client-ui-deliverables": "workspace:*",
+    "@kinetick-labs/kh-client-ui-dockkit": "workspace:*",
+    "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
+    "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-web": "workspace:*",
+    "@kinetick-labs/kh-cmdline": "workspace:*",
+    "@kinetick-labs/kh-pwsh-local": "workspace:*",
+    "@kinetick-labs/kh-experimental-agent-team": "workspace:*",
+    "@kinetick-labs/kh-experimental-webworker-packer": "workspace:*",
+    "@kinetick-labs/kh-experimental-webworker-runtime": "workspace:*",
+    "@kinetick-labs/kh-remote-mock": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.0",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-react": "^4.0.0",
+    "http-server": "^14.1.1",
+    "fflate": "^0.8.2",
+    "playwright": "^1.49.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^6.0.3",
+    "vite": "^6.0.0",
+    "vitest": "^4.1.8",
+    "ws": "8.21.0",
+    "@kinetick-labs/kh-client-ui-theme": "workspace:*",
+    "@kinetick-labs/kh-launch-environment": "workspace:*",
+    "@kinetick-labs/kh-workspace-changes": "workspace:*",
+    "@kinetick-labs/kh-subprocess-local": "workspace:*",
+    "@kinetick-labs/kh-experimental-auto-review": "workspace:*",
+    "@kinetick-labs/kh-experimental-speech-to-text": "workspace:*",
+    "@kinetick-labs/kh-experimental-voice-input-bundle": "workspace:*"
+  }
+}

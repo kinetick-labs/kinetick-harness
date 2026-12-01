@@ -1,0 +1,17 @@
+- name: '@kinetick-labs/kh-session'
+- name: '@kinetick-labs/kh-system-prompt'
+- name: '@kinetick-labs/kh-tools'
+- name: '@kinetick-labs/kh-fs-local'
+- name: '@kinetick-labs/kh-tool-fs'
+- name: '@kinetick-labs/kh-session-query-sqlite'
+  config:
+    path: ':memory:'
+    openAt: never
+- name: '@kinetick-labs/kh-session-reference'
+  config:
+    maxReferenceBytes: 360
+- name: './source-session.ts'
+- name: '@kinetick-labs/kh-spill-local'
+  config:
+    root: '{{spillRoot}}'
+    cleanupPeriodDays: 0

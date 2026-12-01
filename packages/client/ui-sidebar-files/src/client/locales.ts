@@ -1,0 +1,34 @@
+
+
+import type {} from '@kinetick-labs/kh-client-ui-slots'
+
+/** Files dictionary key union. */
+export type SidebarFilesKey = keyof typeof en
+
+/** English dictionary, checked against the Chinese key set. */
+export const en = {
+  'shortcut.noSession': 'Select a session first',
+  'type.label': 'Files',
+  'guide.title': 'Workspace files',
+  'guide.description': 'Browse files in this session\'s workspace',
+  loading: 'Reading…',
+  empty: 'Empty directory',
+  truncated: 'Too many entries, showing only some of them.',
+  noWorkspace: 'This session has no workspace directory.',
+  reload: 'Reload',
+  autoRefresh: 'Auto refresh',
+  'autoRefresh.enable': 'Enable auto refresh',
+  'autoRefresh.disable': 'Disable auto refresh',
+  'entry.other': 'Not a file or a directory, so it cannot be opened.',
+  'error.notFound': 'That directory is gone. It may have been moved or deleted.',
+  'error.outsideWorkspace': 'That directory is outside the workspace, so the sidebar will not read it.',
+  'error.notDirectory': 'That is not a directory.',
+  'error.unavailable': 'Read failed: {message}',
+} satisfies Record<string, string>
+
+declare module '@kinetick-labs/kh-client-ui-slots' {
+  interface LocaleNamespaceMap {
+    /** File-tree type name, guide entry, row states, and failure lines. */
+    sidebarFiles: SidebarFilesKey
+  }
+}

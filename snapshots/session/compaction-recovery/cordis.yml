@@ -1,0 +1,14 @@
+# Context-overflow composition used by the headless compaction session.
+
+- id: compaction-basic
+  name: '@kinetick-labs/kh-compaction-basic'
+  config:
+    thresholdRatio: 0.99
+    retainTokens: 20
+    maxTokens: 32
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

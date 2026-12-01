@@ -1,0 +1,24 @@
+# Web-fetch composition for the web-fetch snapshot scenario. The base bundle
+# supplies the web seam and public HTTP provider; this overlay inserts a
+# deterministic provider and exposes only fetch.
+- insert:
+    - id: web-fetch-fixture
+      name: './web-fetch-fixture-server.mjs'
+
+- id: web
+  name: '@kinetick-labs/kh-web'
+
+- id: web-fetch-http
+  name: '@kinetick-labs/kh-web-fetch-http'
+  disabled: true
+
+- id: tool-web
+  name: '@kinetick-labs/kh-tool-web'
+  config:
+    search: false
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

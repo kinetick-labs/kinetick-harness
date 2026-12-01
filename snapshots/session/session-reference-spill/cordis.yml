@@ -1,0 +1,26 @@
+- id: spill-local
+  name: '@kinetick-labs/kh-spill-local'
+  config:
+    root: !!js process.env.KH_SNAPSHOT_SPILL_ROOT ?? './.spill'
+    cleanupPeriodDays: 0
+
+- insert:
+    - id: session-reference
+      name: '@kinetick-labs/kh-session-reference'
+      config:
+        maxReferenceBytes: 360
+    - id: reference-source-fixture
+      name: ../../../packages/context/session-reference/tests/fixtures/source-session.ts
+
+- insert:
+    - id: snapshot-spill-locators
+      name: ../../../scripts/snapshot-spill-locators.ts
+      config:
+        root: !!js process.env.KH_SNAPSHOT_SPILL_ROOT
+        locatorRoot: !!js process.env.KH_SNAPSHOT_SPILL_LOCATOR_ROOT
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

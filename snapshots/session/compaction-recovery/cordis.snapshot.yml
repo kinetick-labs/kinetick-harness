@@ -1,0 +1,35 @@
+# Keyless context-overflow replay composition.
+
+- id: llm-deepseek
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js khHomePath('sessions')
+    compression: none
+
+- id: compaction-basic
+  name: '@kinetick-labs/kh-compaction-basic'
+  config:
+    thresholdRatio: 0.99
+    retainTokens: 20
+    maxTokens: 32
+
+- insert:
+    - id: llm-replay
+      name: '@kinetick-labs/kh-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: DeepSeek
+            models:
+              - id: deepseek-v4-flash
+                contextWindow: 128000
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

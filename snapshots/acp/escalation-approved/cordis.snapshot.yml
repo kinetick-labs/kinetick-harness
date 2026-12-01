@@ -1,0 +1,52 @@
+# Replay-only patch layered after `cordis.yml`: replace the network adapter
+# with recorded JSONL, pin the recorded top-level model, and keep persistence
+# raw for fixture harvesting.
+
+- id: llm-deepseek
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
+  disabled: true
+
+- id: acp
+  name: '@kinetick-labs/kh-acp'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-flash
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js process.env.KH_SNAPSHOT_SESSIONS_ROOT ?? khHomePath('sessions')
+    compression: none
+
+- id: sandbox
+  name: '@kinetick-labs/kh-sandbox-local'
+  config:
+    runnerCommand:
+      - bash
+      - -c
+      - while [ "$1" != "--" ]; do shift; done; shift; exec "$@"
+      - passthrough-runner
+    runnerFailureSignatures:
+      - 'passthrough-runner: profile rejected'
+
+- insert:
+    - id: llm-replay
+      name: '@kinetick-labs/kh-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: DeepSeek
+            models:
+              - id: deepseek-v4-flash
+              - id: deepseek-v4-pro
+
+    - id: subagent-settlement-marker
+      name: './subagent-settlement-marker.ts'
+
+- insert:
+    - id: snapshot-shell-path
+      name: ../../../scripts/snapshot-shell-path.ts
+      config:
+        command: "printf 'escalated\\n' > /tmp/kh-escalated.txt && cat /tmp/kh-escalated.txt && rm /tmp/kh-escalated.txt"
+        recordedPath: /tmp/kh-escalated.txt
+        livePath: !!js process.env.KH_SNAPSHOT_SPILL_ROOT + '/kh-escalated.txt'

@@ -1,0 +1,29 @@
+# Keyless replay counterpart to pty.cordis.yml.
+- id: llm-deepseek
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
+  disabled: true
+
+- insert:
+    - id: pty
+      name: '@kinetick-labs/kh-terminal'
+    - id: pty-snapshot-backend
+      name: './pty-snapshot-backend.mjs'
+    - id: tool-terminal
+      name: '@kinetick-labs/kh-tool-terminal'
+      config:
+        maxResultBytes: 64
+    - id: llm-replay
+      name: '@kinetick-labs/kh-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: DeepSeek
+            models:
+              - id: deepseek-v4-flash
+              - id: deepseek-v4-pro
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

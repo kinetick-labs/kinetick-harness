@@ -1,0 +1,29 @@
+# Replay the authored model turns through the shipped OS sandbox.
+- id: llm-deepseek
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
+  disabled: true
+- id: session-title-llm
+  disabled: true
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js khHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: llm-replay
+      name: '@kinetick-labs/kh-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: DeepSeek
+            models:
+              - id: deepseek-v4-flash
+              - id: deepseek-v4-pro
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

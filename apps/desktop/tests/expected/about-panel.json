@@ -1,0 +1,54 @@
+{
+  "darwin:en-US": {
+    "menu": [
+      { "label": "About KinetickHarness", "role": "about" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "KinetickHarness",
+      "applicationVersion": "1.0.0",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  },
+  "darwin:zh-CN": {
+    "menu": [
+      { "label": "About KinetickHarness", "role": "about" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "KinetickHarness",
+      "applicationVersion": "1.0.0",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  },
+  "win32:zh-CN": {
+    "menu": [
+      { "label": "About KinetickHarness" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "KinetickHarness",
+      "applicationVersion": "1.0.0",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  },
+  "win32:en-US": {
+    "menu": [
+      { "label": "About KinetickHarness" },
+      { "type": "separator" }
+    ],
+    "options": {
+      "applicationName": "KinetickHarness",
+      "applicationVersion": "1.0.0",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
+  }
+}

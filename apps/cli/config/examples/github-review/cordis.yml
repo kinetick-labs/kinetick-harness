@@ -1,0 +1,35 @@
+# Opt-in GitHub webhook overlay over the shipped Web composition. The second
+# WebServer lives in an isolated realm so exposing it never exposes the UI API.
+
+- insert:
+    - id: webhook-runtime
+      name: '@kinetick-labs/kh-webhook'
+
+    - id: github-ready-review-rule
+      name: './github-ready-review-rule.mjs'
+      config:
+        source: primary-github
+        repository: kinetick-labs/KinetickHarness
+        workspacePath: !!js process.env.KH_GITHUB_REVIEW_WORKSPACE ?? process.cwd()
+        agentPreset: standard
+        permissionPreset: read-only
+
+    - id: github-webhook-ingress
+      name: cordis:group
+      group: true
+      isolate:
+        webServer: true
+      config:
+        - id: github-webhook-server
+          name: '@kinetick-labs/kh-host-webserver'
+          config:
+            host: '127.0.0.1'
+            port: !!js Number(process.env.KH_GITHUB_WEBHOOK_PORT ?? 3081)
+
+        - id: github-webhook-adapter
+          name: '@kinetick-labs/kh-webhook-github'
+          config:
+            source: primary-github
+            path: /github
+            secretEnv: KH_GITHUB_WEBHOOK_SECRET
+            maxBodyBytes: 1048576

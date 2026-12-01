@@ -1,0 +1,8 @@
+- insert:
+    - id: experimental-inspector
+      name: '@kinetick-labs/kh-experimental-inspector'
+      disabled: false
+      config:
+        captureFetch: true
+    - id: session-inspector
+      name: '@kinetick-labs/kh-experimental-session-inspector'

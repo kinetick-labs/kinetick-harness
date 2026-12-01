@@ -1,0 +1,4 @@
+- id: sandbox
+  name: '@kinetick-labs/kh-sandbox-local'
+- id: skills
+  name: '@kinetick-labs/kh-skill'

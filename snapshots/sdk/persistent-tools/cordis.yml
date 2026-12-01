@@ -1,0 +1,170 @@
+# Per-launch SDK customization: retain only persistent Bash and the string
+# editor as model-facing tools, with process-local providers and an explicit
+# danger-full-access / never-ask policy.
+
+- insert:
+    - id: tool-str-replace-editor
+      name: '@kinetick-labs/kh-tool-str-replace-editor'
+      config:
+        maxOutputChars: 16000
+
+- id: llm-deepseek
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    streamIdleTimeoutMs: 172800000
+    models:
+      - id: !!js process.env.KH_MODEL ?? 'deepseek-v4-flash'
+        contextWindow: !!js Number(process.env.KH_CONTEXT_WINDOW ?? 1000000)
+
+- id: sandbox-policy
+  name: '@kinetick-labs/kh-sandbox-policy'
+  config:
+    mode: danger-full-access
+    workspaceRoot: !!js process.cwd()
+
+- id: approval
+  name: '@kinetick-labs/kh-user-approval'
+  config:
+    policy: never
+
+- id: permission
+  name: '@kinetick-labs/kh-permission-presets'
+  disabled: true
+
+- id: bash-sandbox
+  name: '@kinetick-labs/kh-bash-sandbox'
+  disabled: true
+
+- id: pwsh-sandbox
+  name: '@kinetick-labs/kh-pwsh-sandbox'
+  disabled: true
+
+- id: fs-sandbox
+  name: '@kinetick-labs/kh-fs-sandbox'
+  disabled: true
+
+- id: tool-bash
+  name: '@kinetick-labs/kh-tool-bash'
+  disabled: true
+
+- id: tool-pwsh
+  name: '@kinetick-labs/kh-tool-pwsh'
+  disabled: true
+
+- id: agent-instructions
+  name: '@kinetick-labs/kh-agent-instructions'
+  disabled: true
+
+- id: skill
+  name: '@kinetick-labs/kh-skill'
+  disabled: true
+
+- id: skill-filesystem
+  name: '@kinetick-labs/kh-skill-filesystem'
+  disabled: true
+
+- id: tool-skill
+  name: '@kinetick-labs/kh-tool-skill'
+  disabled: true
+
+- id: tool-jobs
+  name: '@kinetick-labs/kh-tool-jobs'
+  disabled: true
+
+- id: tool-fs
+  name: '@kinetick-labs/kh-tool-fs'
+  disabled: true
+
+- id: tool-fs-search
+  name: '@kinetick-labs/kh-tool-fs-search'
+  disabled: true
+
+- id: tool-subagent-control
+  name: '@kinetick-labs/kh-tool-subagent-control'
+  disabled: true
+
+- id: tool-subagent-list-agents
+  name: '@kinetick-labs/kh-tool-subagent-control/list-agents'
+  disabled: true
+
+- id: tool-subagent
+  name: '@kinetick-labs/kh-tool-subagent'
+  disabled: true
+
+- id: tool-subagent-fork
+  name: '@kinetick-labs/kh-tool-subagent'
+  disabled: true
+
+- id: tool-workflow
+  name: '@kinetick-labs/kh-tool-workflow'
+  disabled: true
+
+- id: tool-todo
+  name: '@kinetick-labs/kh-tool-todo'
+  disabled: true
+
+- id: tool-goal
+  name: '@kinetick-labs/kh-tool-goal'
+  disabled: true
+
+- id: tool-ralph
+  name: '@kinetick-labs/kh-tool-ralph'
+  disabled: true
+
+- id: tool-web
+  name: '@kinetick-labs/kh-tool-web'
+  disabled: true
+
+- id: plan-mode
+  name: '@kinetick-labs/kh-plan-mode'
+  disabled: true
+
+- id: system-prompt
+  name: '@kinetick-labs/kh-system-prompt'
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: !!js process.env.KH_SYSTEM_PROMPT ?? 'You are a helpful software engineer assistant.'
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js khHomePath('sessions')
+    compression: none
+
+- insert:
+    - id: bash-local
+      name: '@kinetick-labs/kh-bash-local'
+
+    - id: fs-local
+      name: '@kinetick-labs/kh-fs-local'
+      config:
+        cwd: !!js process.cwd()
+
+    - id: terminal
+      name: '@kinetick-labs/kh-terminal'
+
+    - id: terminal-bash
+      name: '@kinetick-labs/kh-terminal-bash'
+      config:
+        timeoutMs: 300000
+
+    - id: persistent-bash
+      name: '@kinetick-labs/kh-tool-bash-persistent'
+      config:
+        timeoutMs: 300000
+        description: |-
+          Run commands in a bash shell
+          * When invoking this tool, the contents of the "command" parameter does NOT need to be XML-escaped.
+          * You don't have access to the internet via this tool.
+          * You do have access to a mirror of common linux and python packages via apt and pip.
+          * State is persistent across command calls and discussions with the user.
+          * To inspect a particular line range of a file, e.g. lines 10-25, try 'sed -n 10,25p /path/to/the/file'.
+          * Please avoid commands that may produce a very large amount of output.
+          * Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

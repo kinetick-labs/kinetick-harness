@@ -1,0 +1,13 @@
+- insert:
+    - id: speech-to-text
+      name: '@kinetick-labs/kh-experimental-speech-to-text'
+      config:
+        defaultProvider: sensevoice-local
+    - id: speech-to-text-sensevoice
+      name: '@kinetick-labs/kh-experimental-speech-to-text-sensevoice'
+      config:
+        dataRoot: !!js khHomePath('speech-to-text', 'sensevoice')
+    - id: api-speech-to-text
+      name: '@kinetick-labs/kh-experimental-api-speech-to-text'
+    - id: ui-voice-input
+      name: '@kinetick-labs/kh-experimental-client-ui-voice-input'

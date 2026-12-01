@@ -1,0 +1,27 @@
+# Exercise the model-facing LSP tool through the shipped Loader entry path.
+# The scenario workspace supplies the deterministic stdio server used by this test composition.
+- insert:
+    - id: lsp
+      name: '@kinetick-labs/kh-lsp'
+    - id: lsp-stdio
+      name: '@kinetick-labs/kh-lsp-stdio'
+      config:
+        servers:
+          fixture:
+            command: !!js process.execPath
+            args: ['./lsp-server.mjs']
+            extensionToLanguage:
+              '.ts': typescript
+    - id: tool-lsp
+      name: '@kinetick-labs/kh-tool-lsp'
+      config:
+        maxLocations: 1
+
+- id: timeout-policy
+  name: '@kinetick-labs/kh-tool-call-timeout-policy'
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

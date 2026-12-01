@@ -1,0 +1,16 @@
+# Restrict inherited capabilities before the child assembles its first request.
+- id: tool-subagent
+  name: '@kinetick-labs/kh-tool-subagent'
+  config:
+    provider: spawn
+    toolName: subagent
+    backgroundMode: continuable
+    maxDepth: 1
+    toolFilter:
+      deny: [write, edit, glob, grep, web_search, web_fetch]
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

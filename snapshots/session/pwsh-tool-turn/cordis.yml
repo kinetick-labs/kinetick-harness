@@ -1,0 +1,77 @@
+# Minimal live counterpart for the pwsh-tool-turn snapshot composition.
+- id: llm-deepseek
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
+  config:
+    models:
+      - id: deepseek-v4-pro
+
+- id: subprocess
+  name: '@kinetick-labs/kh-subprocess-local'
+
+- id: bash-sandbox
+  name: '@kinetick-labs/kh-bash-sandbox'
+  disabled: true
+
+- id: pwsh-sandbox
+  name: '@kinetick-labs/kh-pwsh-sandbox'
+  disabled: false
+
+- id: shell-env
+  name: '@kinetick-labs/kh-shell-env'
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-pro
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js khHomePath('sessions')
+    compression: !!js 'process.env.KH_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@kinetick-labs/kh-agent-instructions'
+  disabled: true
+
+- id: system-prompt
+  name: '@kinetick-labs/kh-system-prompt'
+  config:
+    personaPrefix: You are a concise snapshot agent working in {{cwd}}.
+
+- id: goal
+  name: '@kinetick-labs/kh-goal'
+  disabled: true
+
+- id: goal-round-driver
+  name: '@kinetick-labs/kh-goal-round-driver'
+  disabled: true
+
+- id: command-goal
+  name: '@kinetick-labs/kh-command-goal'
+  disabled: true
+
+- id: tool-goal
+  name: '@kinetick-labs/kh-tool-goal'
+  disabled: true
+
+- id: skill
+  name: '@kinetick-labs/kh-skill'
+  disabled: true
+
+- id: skill-filesystem
+  name: '@kinetick-labs/kh-skill-filesystem'
+  disabled: true
+
+- id: tool-skill
+  name: '@kinetick-labs/kh-tool-skill'
+  disabled: true
+
+- id: tool-bash
+  name: '@kinetick-labs/kh-tool-bash'
+  disabled: true
+
+- id: tool-pwsh
+  name: '@kinetick-labs/kh-tool-pwsh'
+  disabled: false

@@ -1,0 +1,50 @@
+.icon {
+  /* The design platform has no violet token matching the supplied image/video artwork. */
+  --kh-file-type-violet: rgb(139, 118, 246);
+
+  color: var(--kh-file-type-icon-color, var(--kh-file-type-default-color));
+}
+
+.code {
+  --kh-file-type-default-color: var(--dsw-static-deepseek-500);
+}
+
+.excel {
+  --kh-file-type-default-color: var(--dsw-static-green-500);
+}
+
+.folder {
+  --kh-file-type-default-color: var(--dsw-static-amber-400);
+}
+
+.html {
+  --kh-file-type-default-color: var(--dsw-static-deepseek-500);
+}
+
+.image {
+  --kh-file-type-default-color: var(--kh-file-type-violet);
+}
+
+.markdown {
+  --kh-file-type-default-color: var(--dsw-static-deepseek-500);
+}
+
+.other {
+  --kh-file-type-default-color: var(--dsw-static-neutral-bluish-300);
+}
+
+.pdf {
+  --kh-file-type-default-color: var(--dsw-static-red-600);
+}
+
+.ppt {
+  --kh-file-type-default-color: var(--dsw-static-amber-500);
+}
+
+.video {
+  --kh-file-type-default-color: var(--kh-file-type-violet);
+}
+
+.word {
+  --kh-file-type-default-color: var(--dsw-static-deepseek-450);
+}
