@@ -166,6 +166,7 @@ describe('CI workflow', () => {
     if (!isRecord(workflow.jobs) || !isRecord(masterWorkflow.jobs)) {
       throw new TypeError('CI workflows must define jobs')
     }
+    const jobs = workflow.jobs
 
     // The split native Windows jobs and the Wine master job were deleted with
     // the Windows lanes; a reintroduced one must fail here.
@@ -204,7 +205,7 @@ describe('CI workflow', () => {
     expect([...aggregate.needs].sort()).toEqual([
       'node-24', 'node-24-bench', 'node-24-consumers', 'node-24-coverage', 'node-compat', 'python-runtime', 'python-sdk',
     ])
-    expect(aggregate.needs.every(id => id in workflow.jobs)).toBe(true)
+    expect(aggregate.needs.every(id => id in jobs)).toBe(true)
     for (const [jobName, job] of [['node-24', node24], ['node-24-coverage', node24Coverage], ['node-24-consumers', node24Consumers], ['node-compat', nodeCompat]] as const) {
       expect(job.env, `${jobName} must enable fail-fast`).toMatchObject({ KH_GATE_FAIL_FAST: '1' })
     }
