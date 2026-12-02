@@ -102,6 +102,47 @@ function trimTrailingNewline(text: string): string {
   return text.replace(/\r?\n$/, '')
 }
 
+// PSReadLine renders submitted input back into the stream: SGR colour codes
+// around every token and a `\r\n> ` continuation prompt at each terminal-width
+// wrap. Neither exists in the wrapper source, so removing both restores the
+// retained echo to the wrapper text the extraction can recognise.
+const ANSI_SGR = /\x1b\[[0-9;]*m/g
+const WRAP_CONTINUATION_PROMPT = /\r\n> /g
+
+/**
+ * Remove the rendering PSReadLine adds to submitted input.
+ * @param text - retained text to normalise.
+ * @returns the text without SGR colour or wrap continuation prompts.
+ */
+function withoutEchoDecorations(text: string): string {
+  // Two passes, in this order: PSReadLine puts the colour between the newline
+  // and the continuation prompt, so one alternation would never see `\r\n> `.
+  return text.replaceAll(ANSI_SGR, '').replaceAll(WRAP_CONTINUATION_PROMPT, '')
+}
+
+/**
+ * Locate the end of the last retained echo of the submitted wrapper.
+ * @param text - normalised text ending before the completion marker.
+ * @param wrapper - the exact wrapper source submitted for this command.
+ * @returns the index just past the echo, or undefined when none survived.
+ */
+function endOfWrapperEcho(text: string, wrapper: string): number | undefined {
+  const whole = text.lastIndexOf(wrapper)
+  if (whole >= 0) return whole + wrapper.length
+  // A retained window can start inside the echo, keeping only a suffix of it;
+  // the wrapper's final statement is then the longest anchor left.
+  const tail = wrapper.slice(wrapper.lastIndexOf(';') + 1)
+  const partial = text.lastIndexOf(tail)
+  return partial < 0 ? undefined : partial + tail.length
+}
+
+/**
+ * Capture the text a command printed between its markers.
+ * @param snapshot - the retained terminal output for the command.
+ * @param marker - the markers submitted with this command.
+ * @param wrapper - the wrapper source, which the echo may repeat.
+ * @returns the captured output, or undefined when the command never completed.
+ */
 function commandOutput(
   snapshot: RetainedOutput,
   marker: CommandMarkers,
@@ -113,16 +154,32 @@ function commandOutput(
   const status = /^(\d+) *\r?\n/.exec(text.slice(end + marker.end.length))?.[1]
   if (status === undefined) return undefined
   const startMarker = text.lastIndexOf(marker.start, end)
-  const start = startMarker < 0 ? 0 : startMarker + marker.start.length
-  let captured = text.slice(start, end)
-  // The PSReadLine echo carries the wrapper source (including both marker
-  // nonces) before the real markers; anchor on the real markers excludes it,
-  // and stripping the wrapper covers the rare case where the real START
-  // scrolled out and extraction fell back to the echoed copy.
-  captured = captured.replaceAll(wrapper, '')
+  // The echo repeats both marker literals before the marker the command prints,
+  // so the boundaries are decided on the normalised prefix: a START that sits
+  // before the end of the last echo is the echoed copy, not the command's.
+  const analysed = withoutEchoDecorations(text.slice(0, end))
+  const startNormalised = analysed.lastIndexOf(marker.start)
+  const echoEnd = endOfWrapperEcho(analysed, wrapper)
+  if (startMarker >= 0 && (echoEnd === undefined || startNormalised >= echoEnd)) {
+    // The anchor is the marker the command printed, so the slice is command
+    // output only and keeps whatever colour the command chose.
+    const captured = text.slice(startMarker + marker.start.length, end).replaceAll(wrapper, '')
+    return {
+      text: captured.replace(/^\r?\n/, '').replace(/\r?\n$/, ''),
+      incomplete: false,
+      exitCode: Number(status),
+    }
+  }
+  // Without the command's START marker the only boundary left is the echo;
+  // capturing from the buffer head would return the wrapper itself.
+  const tail = analysed.slice(echoEnd ?? 0)
+  // Echo decoration is confined to the echo, so the captured span usually
+  // exists verbatim in the retained text and carries the output's own colour.
+  const retainedAt = text.lastIndexOf(tail)
+  const captured = (retainedAt < 0 ? tail : text.slice(retainedAt, retainedAt + tail.length)).replaceAll(wrapper, '')
   return {
     text: captured.replace(/^\r?\n/, '').replace(/\r?\n$/, ''),
-    incomplete: startMarker < 0,
+    incomplete: true,
     exitCode: Number(status),
   }
 }
@@ -141,14 +198,20 @@ function partialOutput(
       incomplete: false,
     }
   }
-  const fallbackStart = fallback.lastIndexOf(marker.start)
+  // The marker the command printed is gone, so the send echo is what is left —
+  // and that echo repeats the submitted wrapper. Resuming after the last copy
+  // of the wrapper is what keeps the wrapper itself out of the result.
+  const echoed = withoutEchoDecorations(fallback)
+  const echoEnd = endOfWrapperEcho(echoed, wrapper)
+  const source = echoed.slice(echoEnd ?? 0)
+  const fallbackStart = source.lastIndexOf(marker.start)
   const afterStart = fallbackStart < 0
-    ? fallback
-    : fallback.slice(fallbackStart + marker.start.length).replace(/^\r?\n/, '')
+    ? source
+    : source.slice(fallbackStart + marker.start.length).replace(/^\r?\n/, '')
   const fallbackEnd = afterStart.lastIndexOf(marker.end)
   const beforeEnd = fallbackEnd < 0 ? afterStart : afterStart.slice(0, fallbackEnd)
   return {
-    text: trimTrailingNewline(beforeEnd.replaceAll(wrapper, '')),
+    text: trimTrailingNewline(beforeEnd.replaceAll(wrapper, '').replace(/^\r?\n/, '')),
     incomplete: fallbackTruncated || fallbackStart < 0,
   }
 }
