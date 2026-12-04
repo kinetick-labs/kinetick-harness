@@ -274,6 +274,11 @@ vi.mock('electron', () => ({
   shell: { openExternal: harness.openExternal },
   nativeTheme: harness.nativeTheme,
   net: { fetch: vi.fn() },
+  safeStorage: {
+    isEncryptionAvailable: () => true,
+    encryptString: (value: string) => Buffer.from(value),
+    decryptString: (value: Buffer) => value.toString(),
+  },
   ipcMain: {
     on: harness.ipcOn,
     handle: (channel: string, handler: InvokeHandler) => {
@@ -896,13 +901,16 @@ describe('desktop main startup', () => {
       activeHostId: null,
       openHostIds: [],
     }))
+    writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
+      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
+    }))
     await readyForUpdate()
     const hostRows = (): MenuItemConstructorOptions[] => {
       const items = harness.menu.buildFromTemplate.mock.lastCall?.[0]
       if (items === undefined) throw new Error('application menu missing')
       const section = items.find(item => item.id === 'kh-hosts')
       if (section === undefined || !Array.isArray(section.submenu)) throw new Error('Hosts section missing')
-      return section.submenu
+      return section.submenu.filter(row => row.type === 'radio')
     }
     // The boot handler awaits the same startup promise the Host registry is probed under, so this
     // resolves after the shell has published and rebuilt the menu from the real filesystem state.

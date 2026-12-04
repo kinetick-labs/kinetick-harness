@@ -3,6 +3,9 @@ import { HostSessionTable } from './hosts/sessions.ts'
 import { DesktopHosts, parseDesktopHostsRequest } from './hosts/desktop-hosts.ts'
 import { desktopHostsMenu } from './hosts/hosts-menu.ts'
 import { DesktopHostsFile } from './hosts/registry.ts'
+import { DesktopHostSecrets } from './hosts/secrets.ts'
+import { resolveHostCredential } from './hosts/credentials.ts'
+import { openHostFormWindow, hostFormFailureMessage } from './host-form-window.ts'
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
 
 import { readFile, writeFile } from 'node:fs/promises'
@@ -22,6 +25,7 @@ import {
   protocol,
   session,
   shell,
+  safeStorage,
   type IpcMainInvokeEvent,
   type MenuItemConstructorOptions,
 } from 'electron'
@@ -403,12 +407,16 @@ async function main(): Promise<void> {
   const hostSessions = new HostSessionTable()
   // The registry is the only source of attachable Hosts; the spawned entry is written back on
   // every launch so its runtime directory and last-used time follow the child this shell runs.
-  // A remote entry's credential reference travels in the attach target; the cookie exchange is
-  // the same one the spawned Host uses, so there is no second authentication path to keep in step.
+  // A remote entry's credential reference is resolved from the encrypted store and passed to the
+  // same cookie exchange the spawned Host uses, so there is no second authentication path.
+  const hostSecrets = new DesktopHostSecrets(app.getPath('userData'), safeStorage)
   const hosts = new DesktopHosts({
     file: new DesktopHostsFile(app.getPath('userData')),
     sessions: hostSessions,
-    authenticate: async target => authenticateWebHost(target.origin),
+    secrets: hostSecrets,
+    authenticate: async target => authenticateWebHost(
+      target.origin, await resolveHostCredential(target, hostSecrets),
+    ),
   })
   const browserGuests = new DesktopBrowserGuests(() => hostSessions.active()?.origin)
   // The native Hosts menu has no subscription of its own, so the shell keeps the last published
@@ -953,11 +961,47 @@ async function main(): Promise<void> {
   // its standard menus and application hide commands declared explicitly.
   // Keep app.name stable: Electron derives its default userData directory from it.
   const darwin = process.platform === 'darwin'
+  const addRemoteHost = async (): Promise<void> => {
+    await openHostFormWindow({
+      locale: currentDesktopLocale(),
+      submit: async (values) => {
+        try {
+          publishHostsSnapshot(await hosts.addRemoteHost(values))
+          return { ok: true }
+        } catch (error) {
+          // The form stays open on a refusal; the token itself is never logged.
+          console.error(error)
+          return { ok: false, message: hostFormFailureMessage(error, currentDesktopLocale().messages) }
+        }
+      },
+    })
+  }
+  const removeRemoteHost = async (hostId: string): Promise<void> => {
+    const status = hostsSnapshot.hosts.find(host => host.id === hostId)
+    // The menu already excludes these, but the confirmation is the last gate before a deletion.
+    if (status === undefined || status.kind !== 'remote' || hostId === hostsSnapshot.activeHostId) return
+    const messages = currentDesktopLocale().messages
+    const confirmed = await ordinaryMessageBox({
+      type: 'warning',
+      title: messages.hostsRemoveConfirmTitle,
+      message: formatDesktopMessage(messages.hostsRemoveConfirmMessage, { host: status.label }),
+      buttons: [messages.hostsRemoveConfirm, messages.cancel],
+      cancelId: 1,
+    })
+    if (confirmed.response !== 0) return
+    try {
+      publishHostsSnapshot(await hosts.removeRemoteHost(hostId))
+    } catch (error) {
+      console.error(error)
+    }
+  }
   // The Hosts rows come from one snapshot the shell republishes on every change, so the menu can
   // never list a Host the window has already left behind.
   const hostsSection = (): MenuItemConstructorOptions => desktopHostsMenu(hostsSnapshot, {
     messages: currentDesktopLocale().messages,
     switchTo: (hostId) => { void switchHost(hostId) },
+    addHost: () => { void addRemoteHost().catch((error: unknown) => { console.error(error) }) },
+    removeHost: (hostId) => { void removeRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
   })
   const platformMenus = (): MenuItemConstructorOptions[] => darwin
     ? [shortcuts.fileMenu(currentDesktopLocale().messages), hostsSection(), { role: 'editMenu' }, { role: 'windowMenu' }]

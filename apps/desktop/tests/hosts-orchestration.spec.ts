@@ -4,8 +4,11 @@ import {
   type DesktopHostsRejection, type LocalHostEntry, type RemoteHostEntry,
 } from '../src/hosts/registry.ts'
 import {
-  DesktopHosts, DesktopHostSwitchError, parseDesktopHostsRequest, type SpawnedDesktopHost,
+  DesktopHosts, DesktopHostSwitchError, DesktopHostAddError, DesktopHostRemoveError,
+  hostIdFromLabel, parseDesktopHostsRequest, type DesktopHostAttachTarget, type SpawnedDesktopHost,
 } from '../src/hosts/desktop-hosts.ts'
+import type { HostSecrets } from '../src/hosts/secrets.ts'
+import { resolveHostCredential } from '../src/hosts/credentials.ts'
 import { HostSessionTable } from '../src/hosts/sessions.ts'
 
 const local: LocalHostEntry = { id: 'local', kind: 'local', label: 'This Mac', runtimeDir: '/opt/old-runtime' }
@@ -34,6 +37,43 @@ const plain: RemoteHostEntry = {
 }
 
 const NOW = '2026-12-04T09:00:00.000Z'
+
+/** Token store that accepts writes and reports nothing; attach tests never read it. */
+const noSecrets: HostSecrets = {
+  save: async () => {},
+  read: async () => null,
+  remove: async () => {},
+}
+
+/** In-memory token store recording every operation, with optional failures. */
+interface FakeSecrets extends HostSecrets {
+  readonly values: Map<string, string>
+  failSave: unknown
+  failRemove: unknown
+}
+
+/**
+ * Build a token store over an in-memory map.
+ * @param initial - Secrets already stored, keyed by Host id.
+ * @returns The store; set `failSave` or `failRemove` to exercise failure branches.
+ */
+function secretStore(initial: Readonly<Record<string, string>> = {}): FakeSecrets {
+  const store: FakeSecrets = {
+    values: new Map(Object.entries(initial)),
+    failSave: undefined,
+    failRemove: undefined,
+    save: async (hostId, secret) => {
+      if (store.failSave !== undefined) throw store.failSave
+      store.values.set(hostId, secret)
+    },
+    read: async hostId => store.values.get(hostId) ?? null,
+    remove: async (hostId) => {
+      if (store.failRemove !== undefined) throw store.failRemove
+      store.values.delete(hostId)
+    },
+  }
+  return store
+}
 
 /** Registry double that records saves and can refuse them. */
 interface FakeRegistry {
@@ -93,11 +133,12 @@ function spawned(overrides: Partial<SpawnedDesktopHost> = {}): SpawnedDesktopHos
  */
 function runtime(
   file: FakeRegistry,
-  authenticate: (target: { hostId: string; origin: string }) => Promise<string> = async () => 'kh-cookie',
+  authenticate: (target: DesktopHostAttachTarget) => Promise<string> = async () => 'kh-cookie',
   log: (message: string) => void = () => {},
+  secrets: HostSecrets = noSecrets,
 ): { hosts: DesktopHosts; sessions: HostSessionTable } {
   const sessions = new HostSessionTable()
-  const hosts = new DesktopHosts({ file, sessions, authenticate, log, now: () => NOW })
+  const hosts = new DesktopHosts({ file, sessions, authenticate, secrets, log, now: () => NOW })
   return { hosts, sessions }
 }
 
@@ -131,6 +172,7 @@ describe('DesktopHosts.snapshot', () => {
     const hosts = new DesktopHosts({
       file,
       sessions,
+      secrets: noSecrets,
       authenticate: async () => {
         if (!reachable) throw new TypeError('fetch failed')
         return 'kh-spark'
@@ -211,7 +253,7 @@ describe('DesktopHosts.start', () => {
     const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
     const sessions = new HostSessionTable()
     const hosts = new DesktopHosts({
-      file, sessions, authenticate, log: () => {}, now: () => NOW,
+      file, sessions, secrets: noSecrets, authenticate, log: () => {}, now: () => NOW,
     })
     const snapshot = await hosts.start(spawned())
 
@@ -258,6 +300,17 @@ describe('DesktopHosts.start', () => {
       'desktop host studio is unavailable: it refused authentication',
     ])
     expect(log.mock.calls.flat().join(' ')).not.toContain('kh-local=launch')
+  })
+
+  it('surfaces a declared credential with no stored secret as authentication', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const store = secretStore()
+    const { hosts } = runtime(file, async target =>
+      (await resolveHostCredential(target, store)) ?? 'kh-local', log, store)
+    const snapshot = await hosts.start(spawned())
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'unavailable', reason: 'authentication' })
+    expect(log).toHaveBeenCalledWith('desktop host spark is unavailable: it refused authentication')
   })
 
   it('treats a non-Error rejection from the authenticator as an authentication failure', async () => {
@@ -377,7 +430,7 @@ describe('DesktopHosts.start', () => {
     const rejected: readonly DesktopHostsRejection[] = [{ index: 0, id: null, reason: 'kind' }]
     const file = registry({ kind: 'ready', document: emptyDocument(), hosts: [], rejected })
     const sessions = new HostSessionTable()
-    const hosts = new DesktopHosts({ file, sessions, authenticate: async () => 'c' })
+    const hosts = new DesktopHosts({ file, sessions, secrets: noSecrets, authenticate: async () => 'c' })
     await hosts.start(spawned())
     expect(warn).toHaveBeenCalledWith('desktop hosts registry dropped entry 0: kind')
     expect(file.saved[0]?.hosts[0]?.lastUsedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
@@ -390,7 +443,7 @@ describe('DesktopHosts.switchTo', () => {
   async function attached(): Promise<{ hosts: DesktopHosts; sessions: HostSessionTable; file: FakeRegistry }> {
     const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
     const sessions = new HostSessionTable()
-    const hosts = new DesktopHosts({ file, sessions, authenticate: async () => 'kh-remote', now: () => NOW })
+    const hosts = new DesktopHosts({ file, sessions, secrets: noSecrets, authenticate: async () => 'kh-remote', now: () => NOW })
     await hosts.start(spawned())
     file.saved.length = 0
     return { hosts, sessions, file }
@@ -449,9 +502,241 @@ describe('DesktopHosts.dispatch', () => {
   it('switches through the same channel', async () => {
     const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
     const sessions = new HostSessionTable()
-    const hosts = new DesktopHosts({ file, sessions, authenticate: async () => 'c', now: () => NOW })
+    const hosts = new DesktopHosts({ file, sessions, secrets: noSecrets, authenticate: async () => 'c', now: () => NOW })
     await hosts.start(spawned())
     expect((await hosts.dispatch({ operation: 'switch', hostId: 'spark' })).activeHostId).toBe('spark')
+  })
+})
+
+describe('DesktopHosts.addRemoteHost', () => {
+  /** Runtime holding only the spawned Host, with a recording token store. */
+  async function fresh(): Promise<{ hosts: DesktopHosts; sessions: HostSessionTable; file: FakeRegistry; store: FakeSecrets }> {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local], activeHostId: 'local', openHostIds: ['local'] }))
+    const store = secretStore()
+    const { hosts, sessions } = runtime(file, async () => 'kh-new', () => {}, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    return { hosts, sessions, file, store }
+  }
+
+  it('stores the token, writes the entry, and attaches without a restart', async () => {
+    const { hosts, sessions, file, store } = await fresh()
+    const snapshot = await hosts.addRemoteHost({
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net/', token: '  tok-123  ',
+    })
+
+    expect(store.values.get('spark-lab')).toBe('tok-123')
+    expect(snapshot.hosts).toEqual([
+      { id: 'local', kind: 'local', label: 'This Mac', state: 'ready' },
+      { id: 'spark-lab', kind: 'remote', label: 'Spark Lab', state: 'ready' },
+    ])
+    expect(file.saved[0]?.hosts[1]).toEqual({
+      id: 'spark-lab', kind: 'remote', label: 'Spark Lab',
+      origin: 'https://spark.lab.ts.net',
+      credential: { kind: 'device-token', ref: 'spark-lab' },
+      requireTls: true, certificateFingerprint: null,
+    })
+    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({ lastSeenAt: NOW })
+    expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('kh-new')
+  })
+
+  it.each([
+    ['an empty label', { label: '  ', origin: 'https://spark.lab.ts.net', token: 't' }, 'label'],
+    ['an overlong label', { label: 'x'.repeat(81), origin: 'https://spark.lab.ts.net', token: 't' }, 'label'],
+    ['a relative origin', { label: 'Spark', origin: '/relative', token: 't' }, 'origin'],
+    ['an origin with a path', { label: 'Spark', origin: 'https://spark.lab.ts.net/app', token: 't' }, 'origin'],
+    ['an empty token', { label: 'Spark', origin: 'https://spark.lab.ts.net', token: '  ' }, 'token'],
+  ])('refuses %s before writing anything', async (_name, input, problem) => {
+    const { hosts, file, store } = await fresh()
+    await expect(hosts.addRemoteHost(input)).rejects.toBeInstanceOf(DesktopHostAddError)
+    await expect(hosts.addRemoteHost(input)).rejects.toMatchObject({ problem })
+    expect(file.saved).toEqual([])
+    expect(store.values.size).toBe(0)
+  })
+
+  it('refuses a label whose id is already registered', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const store = secretStore()
+    const { hosts } = runtime(file, undefined, () => {}, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    await expect(hosts.addRemoteHost({
+      label: 'Spark', origin: 'https://other.lab.ts.net', token: 't',
+    })).rejects.toMatchObject({ problem: 'duplicate-id' })
+    expect(file.saved).toEqual([])
+    expect(store.values.size).toBe(0)
+  })
+
+  it('refuses an origin another remote Host already owns', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const { hosts } = runtime(file)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    await expect(hosts.addRemoteHost({
+      label: 'Another Spark', origin: 'https://spark.lab.ts.net', token: 't',
+    })).rejects.toMatchObject({ problem: 'duplicate-origin' })
+    expect(file.saved).toEqual([])
+  })
+
+  it('writes no entry when the token cannot be stored', async () => {
+    const { hosts, file, store } = await fresh()
+    store.failSave = new Error('keychain unavailable')
+    await expect(hosts.addRemoteHost({
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+    })).rejects.toThrow('keychain unavailable')
+    expect(file.saved).toEqual([])
+    expect(hosts.snapshot().hosts).toHaveLength(1)
+  })
+
+  it('keeps the original registry failure when cleanup also fails', async () => {
+    const { hosts, file, store } = await fresh()
+    file.failSave = new Error('disk full')
+    store.failRemove = new Error('cannot delete')
+    await expect(hosts.addRemoteHost({
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+    })).rejects.toThrow('disk full')
+    expect(store.values.has('spark')).toBe(true)
+  })
+
+  it('removes the stored token when the registry write fails', async () => {
+    const { hosts, file, store } = await fresh()
+    file.failSave = new Error('disk full')
+    await expect(hosts.addRemoteHost({
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+    })).rejects.toThrow('disk full')
+    expect(store.values.has('spark')).toBe(false)
+    expect(hosts.snapshot().hosts).toHaveLength(1)
+  })
+
+  it('keeps a Host that cannot authenticate, without pretending it was seen', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local], activeHostId: 'local' }))
+    const store = secretStore()
+    const { hosts } = runtime(file, async () => { throw new Error('denied') }, () => {}, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    const snapshot = await hosts.addRemoteHost({
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+    })
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'unavailable', reason: 'authentication' })
+    expect(store.values.get('spark')).toBe('t')
+    expect(file.saved).toHaveLength(1)
+  })
+
+  it('reports a non-Error lastSeen write failure without inventing a message', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({ ...emptyDocument(), hosts: [local], activeHostId: 'local' }))
+    const store = secretStore()
+    const { hosts } = runtime(file, async () => 'c', log, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    file.beforeSave = () => {
+      if (file.saved.length > 0) throw 'disk on fire'
+    }
+    await hosts.addRemoteHost({ label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't' })
+    expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: unknown error')
+  })
+
+  it('keeps the ready Host when only the lastSeen write fails', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({ ...emptyDocument(), hosts: [local], activeHostId: 'local' }))
+    const store = secretStore()
+    const { hosts } = runtime(file, async () => 'c', log, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    file.beforeSave = () => {
+      if (file.saved.length > 0) throw new Error('disk full')
+    }
+    const snapshot = await hosts.addRemoteHost({
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+    })
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'ready' })
+    expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: disk full')
+  })
+})
+
+describe('DesktopHosts.removeRemoteHost', () => {
+  /** Runtime holding a local Host and an attached remote Host. */
+  async function attached(): Promise<{ hosts: DesktopHosts; sessions: HostSessionTable; file: FakeRegistry; store: FakeSecrets }> {
+    const file = registry(ready({
+      ...emptyDocument(), hosts: [local, spark], activeHostId: 'local', openHostIds: ['local', 'spark'],
+    }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts, sessions } = runtime(file, async () => 'c', () => {}, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    return { hosts, sessions, file, store }
+  }
+
+  it('removes the entry, its session, and its secret together', async () => {
+    const { hosts, sessions, file, store } = await attached()
+    const snapshot = await hosts.removeRemoteHost('spark')
+    expect(snapshot.hosts.map(host => host.id)).toEqual(['local'])
+    expect(sessions.find('spark')).toBeNull()
+    expect(store.values.has('spark')).toBe(false)
+    expect(file.saved.at(-1)).toMatchObject({ openHostIds: ['local'] })
+    expect(file.saved.at(-1)?.hosts.map(host => host.id)).toEqual(['local'])
+  })
+
+  it('refuses unknown, local, and active Hosts', async () => {
+    const { hosts, file } = await attached()
+    await expect(hosts.removeRemoteHost('ghost')).rejects.toBeInstanceOf(DesktopHostRemoveError)
+    await expect(hosts.removeRemoteHost('ghost')).rejects.toMatchObject({ hostId: 'ghost', problem: 'unknown' })
+    await expect(hosts.removeRemoteHost('local')).rejects.toMatchObject({ problem: 'local' })
+    await expect(hosts.removeRemoteHost('spark')).resolves.toMatchObject({ activeHostId: 'local' })
+    await expect(hosts.removeRemoteHost('spark')).rejects.toMatchObject({ problem: 'unknown' })
+    expect(file.saved).toHaveLength(1)
+  })
+
+  it('refuses the Host the window currently proxies to', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'spark' }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts } = runtime(file, async () => 'c', () => {}, store)
+    await hosts.start(spawned())
+    await expect(hosts.removeRemoteHost('spark')).rejects.toMatchObject({ problem: 'active' })
+    expect(hosts.snapshot().hosts.map(host => host.id)).toEqual(['local', 'spark'])
+  })
+
+  it('keeps the entry and secret when the registry cannot be written', async () => {
+    const { hosts, file } = await attached()
+    file.failSave = new Error('disk full')
+    await expect(hosts.removeRemoteHost('spark')).rejects.toThrow('disk full')
+    expect(hosts.snapshot().hosts.map(host => host.id)).toEqual(['local', 'spark'])
+    expect(file.saved).toEqual([])
+  })
+
+  it('reports a non-Error secret removal failure without inventing a message', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts } = runtime(file, async () => 'c', log, store)
+    await hosts.start(spawned())
+    store.failRemove = 'gone wrong'
+    await hosts.removeRemoteHost('spark')
+    expect(log).toHaveBeenCalledWith('desktop host secret could not be removed: unknown error')
+  })
+
+  it('logs a secret that cannot be deleted but still forgets the Host', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts } = runtime(file, async () => 'c', log, store)
+    await hosts.start(spawned())
+    store.failRemove = new Error('permission denied')
+    expect((await hosts.removeRemoteHost('spark')).hosts.map(host => host.id)).toEqual(['local'])
+    expect(log).toHaveBeenCalledWith('desktop host secret could not be removed: permission denied')
+  })
+})
+
+describe('hostIdFromLabel', () => {
+  it.each([
+    ['Spark Lab', 'https://spark.lab.ts.net', 'spark-lab'],
+    ['  --Box--  ', 'https://spark.lab.ts.net', 'box'],
+    ['实验室', 'https://10.0.0.5', '10-0-0-5'],
+    ['实验室', 'http://[::1]:3080', '1'],
+    ['实验室', 'http://[::]:3080', 'host'],
+    ['x'.repeat(80), 'https://spark.lab.ts.net', 'x'.repeat(64)],
+  ])('derives %s as %s', (label, origin, expected) => {
+    expect(hostIdFromLabel(label, origin)).toBe(expected)
   })
 })
 
