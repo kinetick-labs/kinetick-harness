@@ -206,8 +206,12 @@ function entryRejectionReason(candidate: unknown): DesktopHostsRejection['reason
   }
 }
 
-/** Whether `value` matches {@link HostId} (1–64 chars, `[a-z0-9]` first, then `[a-z0-9-]`). */
-function isHostId(value: unknown): value is HostId {
+/**
+ * Whether `value` matches {@link HostId} (1–64 chars, `[a-z0-9]` first, then `[a-z0-9-]`).
+ * @param value - Candidate id from a persisted document or form input.
+ * @returns True when the value can name a Host.
+ */
+export function isHostId(value: unknown): value is HostId {
   return typeof value === 'string' && HOST_ID_PATTERN.test(value)
 }
 

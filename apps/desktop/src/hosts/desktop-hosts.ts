@@ -13,6 +13,7 @@ import {
   type DesktopHostEntry, type DesktopHostsDocument, type DesktopHostsFile, type DesktopHostsRejection,
   type HostCredentialRef, type HostId, type LocalHostEntry, type RemoteHostEntry,
 } from './registry.ts'
+import type { HostSecrets } from './secrets.ts'
 import { HostSessionTable } from './sessions.ts'
 
 /** Registry id the shell uses for its own child when the file does not name one. */
@@ -42,11 +43,23 @@ export interface DesktopHostAttachTarget {
   readonly credential: HostCredentialRef | null
 }
 
+/** Values the native Add Host form submits; every field is already trimmed. */
+export interface DesktopRemoteHostInput {
+  /** Human name shown in the Hosts menu; 1–80 characters. */
+  readonly label: string
+  /** Origin the user typed; normalized with the registry's rules before storage. */
+  readonly origin: string
+  /** Bearer token stored through the secret store; never persisted in the registry. */
+  readonly token: string
+}
+
 /** Construction inputs for {@link DesktopHosts}. */
 export interface DesktopHostsOptions {
   readonly file: Pick<DesktopHostsFile, 'read' | 'save'>
   /** Table the protocol handler, boot stream, and browser guests already read. */
   readonly sessions: HostSessionTable
+  /** Encrypted token store the Add Host flow and this runtime share with `main.ts`. */
+  readonly secrets: HostSecrets
   /**
    * Exchange a Host's attach target for a cookie. `main.ts` passes
    * `authenticateWebHost`, so a spawned and a remote Host sign in the same way.
@@ -75,6 +88,74 @@ export class DesktopHostSwitchError extends Error {
       : `desktop host ${hostId} has no session`)
     this.name = 'DesktopHostSwitchError'
   }
+}
+
+/** Why an Add Host submission was refused. Never carries the token. */
+export type DesktopHostAddProblem = 'label' | 'origin' | 'token' | 'duplicate-id' | 'duplicate-origin'
+
+/** Message for a {@link DesktopHostAddError}; actionable without echoing user input. */
+function describeHostAddProblem(problem: DesktopHostAddProblem): string {
+  switch (problem) {
+    case 'label': return 'desktop host label must be 1 to 80 characters'
+    case 'origin': return 'desktop host origin must be a normalized http(s) origin'
+    case 'token': return 'desktop host token must not be empty'
+    case 'duplicate-id': return 'desktop hosts registry already has a host with this id'
+    case 'duplicate-origin': return 'desktop hosts registry already has a host with this origin'
+  }
+}
+
+/** Thrown when the native Add Host form submits values the registry cannot accept. */
+export class DesktopHostAddError extends Error {
+  /** @param problem - Which rule the submission broke; the token is never included. */
+  constructor(readonly problem: DesktopHostAddProblem) {
+    super(describeHostAddProblem(problem))
+    this.name = 'DesktopHostAddError'
+  }
+}
+
+/** Why a Host could not be removed. */
+export type DesktopHostRemoveProblem = 'unknown' | 'local' | 'active'
+
+/** Message for a {@link DesktopHostRemoveError}. */
+function describeHostRemoveProblem(problem: DesktopHostRemoveProblem): string {
+  switch (problem) {
+    case 'unknown': return 'desktop hosts registry does not know this host'
+    case 'local': return 'the spawned host cannot be removed'
+    case 'active': return 'the active host cannot be removed'
+  }
+}
+
+/** Thrown when a removal names a Host the shell must keep. */
+export class DesktopHostRemoveError extends Error {
+  /**
+   * @param hostId - Host the caller asked to remove.
+   * @param problem - `unknown` when absent, `local` for the spawned Host, `active` for the
+   *   Host the window is currently proxying to.
+   */
+  constructor(readonly hostId: string, readonly problem: DesktopHostRemoveProblem) {
+    super(describeHostRemoveProblem(problem))
+    this.name = 'DesktopHostRemoveError'
+  }
+}
+
+/**
+ * Derive the registry id the Add Host form can use without asking for one.
+ * @param label - Trimmed display name.
+ * @param origin - Normalized origin, used when the label has no ASCII word characters.
+ * @returns A valid {@link HostId}; callers still refuse an id already in the registry.
+ */
+export function hostIdFromLabel(label: string, origin: string): string {
+  const slug = (value: string): string => value.toLowerCase().normalize('NFKD')
+    .replaceAll(/[^a-z0-9]+/gu, '-')
+    .replace(/^-+/u, '')
+    .replace(/-+$/u, '')
+    .slice(0, 64)
+    .replace(/-+$/u, '')
+  const fromLabel = slug(label)
+  if (fromLabel !== '') return fromLabel
+  // A label written only in a non-Latin script still needs a stable, readable id.
+  const fromOrigin = slug(new URL(origin).hostname)
+  return fromOrigin === '' ? 'host' : fromOrigin
 }
 
 /**
@@ -108,6 +189,7 @@ export class DesktopHosts {
   private readonly file: DesktopHostsOptions['file']
   private readonly sessions: HostSessionTable
   private readonly authenticate: DesktopHostsOptions['authenticate']
+  private readonly secrets: HostSecrets
   private readonly log: (message: string) => void
   private readonly now: () => string
   private document: DesktopHostsDocument = {
@@ -121,6 +203,7 @@ export class DesktopHosts {
     this.file = options.file
     this.sessions = options.sessions
     this.authenticate = options.authenticate
+    this.secrets = options.secrets
     this.log = options.log ?? ((message: string) => { console.warn(message) })
     this.now = options.now ?? (() => new Date().toISOString())
   }
@@ -229,6 +312,97 @@ export class DesktopHosts {
     await this.file.save(next)
     this.document = next
     this.sessions.activate(hostId)
+    return this.snapshot()
+  }
+
+  /**
+   * Add a remote Host from the native form, store its token, and attach it without a restart.
+   * The document is written before the entry becomes visible to callers; a failed token write
+   * or registry write leaves the previous registry untouched.
+   * @param input - Trimmed label, origin, and bearer token from the form.
+   * @returns The snapshot after the attach attempt; an unreachable Host is still listed.
+   * @throws DesktopHostAddError when a field or uniqueness rule fails.
+   * @throws HostSecretsError when the token cannot be stored (for example, no encryption backend).
+   * @throws DesktopHostsFileError when the registry cannot be written; the stored token is removed.
+   */
+  async addRemoteHost(input: DesktopRemoteHostInput): Promise<DesktopHostsSnapshot> {
+    const label = input.label.trim()
+    if (label.length === 0 || label.length > 80) throw new DesktopHostAddError('label')
+    const origin = normalizeHostOrigin(input.origin.trim())
+    if (origin === null) throw new DesktopHostAddError('origin')
+    const token = input.token.trim()
+    if (token.length === 0) throw new DesktopHostAddError('token')
+    const id = hostIdFromLabel(label, origin)
+    if (this.document.hosts.some(entry => entry.id === id)) throw new DesktopHostAddError('duplicate-id')
+    if (this.document.hosts.some(entry => entry.kind === 'remote' && entry.origin === origin)) {
+      throw new DesktopHostAddError('duplicate-origin')
+    }
+    const entry: RemoteHostEntry = {
+      id,
+      kind: 'remote',
+      label,
+      origin,
+      credential: { kind: 'device-token', ref: id },
+      requireTls: true,
+      certificateFingerprint: null,
+    }
+    // The secret is written first: a document that names a credential the store does not have
+    // would attach as `authentication` on every later launch.
+    await this.secrets.save(id, token)
+    const next: DesktopHostsDocument = { ...this.document, hosts: [...this.document.hosts, entry] }
+    try {
+      await this.file.save(next)
+    } catch (error) {
+      await this.secrets.remove(id).catch(() => undefined)
+      throw error
+    }
+    this.document = next
+    await this.attach(entry)
+    if (this.statuses.get(id)?.state === 'ready') {
+      const seen: DesktopHostsDocument = {
+        ...this.document,
+        hosts: this.document.hosts.map(candidate => candidate.id === id && candidate.kind === 'remote'
+          ? { ...candidate, lastSeenAt: this.now() }
+          : candidate),
+      }
+      this.document = seen
+      try {
+        await this.file.save(seen)
+      } catch (error) {
+        // The Host is already usable in memory; the next launch only loses a `lastSeenAt`.
+        this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
+      }
+    }
+    return this.snapshot()
+  }
+
+  /**
+   * Remove a non-active remote Host and its stored token.
+   * @param hostId - Registry id the Hosts menu offered for removal.
+   * @returns The snapshot without the entry.
+   * @throws DesktopHostRemoveError when the Host is unknown, the spawned Host, or currently active.
+   * @throws DesktopHostsFileError when the registry cannot be written; nothing else changes.
+   */
+  async removeRemoteHost(hostId: string): Promise<DesktopHostsSnapshot> {
+    const entry = this.document.hosts.find(candidate => candidate.id === hostId)
+    if (entry === undefined) throw new DesktopHostRemoveError(hostId, 'unknown')
+    if (entry.kind === 'local') throw new DesktopHostRemoveError(hostId, 'local')
+    if (this.sessions.active()?.hostId === hostId) throw new DesktopHostRemoveError(hostId, 'active')
+    const next: DesktopHostsDocument = {
+      ...this.document,
+      hosts: this.document.hosts.filter(candidate => candidate.id !== hostId),
+      openHostIds: this.document.openHostIds.filter(candidate => candidate !== hostId),
+    }
+    await this.file.save(next)
+    this.document = next
+    try {
+      await this.secrets.remove(hostId)
+    } catch (error) {
+      // The entry is already gone; an orphaned ciphertext cannot resurrect it.
+      this.log(`desktop host secret could not be removed: ${error instanceof Error ? error.message : 'unknown error'}`)
+    }
+    this.sessions.remove(hostId)
+    this.statuses.delete(hostId)
     return this.snapshot()
   }
 

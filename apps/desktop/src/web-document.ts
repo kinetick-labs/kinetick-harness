@@ -37,11 +37,15 @@ export async function serveWebDocument(request: Request, root: string): Promise<
 
 /**
  * Exchange the Host launch URL for an authority-bound browser cookie.
- * @param url - Authenticated URL reported by the owned Host process.
+ * @param url - Authenticated URL reported by the owned Host process, or a remote origin.
+ * @param secret - Bearer token for a token-protected remote Host; omitted for the spawned Host.
  * @returns Cookie header for requests forwarded to that Host.
  */
-export async function authenticateWebHost(url: string): Promise<string> {
-  const response = await fetch(url, { redirect: 'manual' })
+export async function authenticateWebHost(url: string, secret?: string): Promise<string> {
+  const response = await fetch(url, {
+    redirect: 'manual',
+    ...(secret === undefined ? {} : { headers: { authorization: `Bearer ${secret}` } }),
+  })
   const cookie = response.headers.get('set-cookie')
   await response.body?.cancel()
   if (response.status !== 303 || cookie === null) throw new Error('Desktop Host authentication failed')

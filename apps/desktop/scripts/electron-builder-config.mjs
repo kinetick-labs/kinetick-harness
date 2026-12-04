@@ -134,6 +134,7 @@ export function createElectronBuilderConfig(
       'lib/preload-platform-account.cjs',
       'lib/preload-update-dialog.cjs',
       'lib/preload-welcome.cjs',
+      'lib/preload-host-form.cjs',
       'renderer/**/*',
       'package.json',
       { from: buildPaths.kh, to: 'kh', filter: ['**/*'] },

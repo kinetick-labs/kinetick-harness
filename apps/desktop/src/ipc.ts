@@ -4,6 +4,7 @@ import type { DesktopKeyboardApi, DesktopShortcutsApi } from '@kinetick-labs/kh-
 import type { IpcMainInvokeEvent } from 'electron'
 import type { DesktopBrowserBridge } from '@kinetick-labs/kh-client-ui-sidebar-browser/types'
 import type { DesktopHostsRejection } from './hosts/registry.ts'
+import type { DesktopLocale } from './locale.ts'
 
 /** IPC channel names kept private to the desktop application bundle. */
 export const DESKTOP_IPC = {
@@ -33,6 +34,8 @@ export const DESKTOP_IPC = {
   windowsAppearance: 'kh-desktop:windows-appearance',
   windowsMenu: 'kh-desktop:windows-menu',
   hosts: 'kh-desktop:hosts',
+  hostForm: 'kh-desktop:host-form',
+  hostFormClose: 'kh-desktop:host-form-close',
 } as const
 
 /** Availability of one registry Host as the shell last probed it. */
@@ -78,6 +81,32 @@ export interface DesktopHostsApi {
    * @returns The snapshot after activation.
    */
   switch(hostId: string): Promise<DesktopHostsSnapshot>
+}
+
+/** Values the isolated Add Host form submits; every field is raw user input. */
+export interface HostFormValues {
+  readonly label: string
+  readonly origin: string
+  readonly token: string
+}
+
+/** Outcome shown inside the form; a failure keeps the window open with locale-owned copy. */
+export type HostFormSubmitResult =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly message: string }
+
+/** The only surface the Add Host document receives. */
+export interface HostFormApi {
+  /** Copy and language the main process selected for this window. */
+  readonly locale: DesktopLocale
+  /**
+   * Validate and add a Host.
+   * @param values - Name, address, and token exactly as typed.
+   * @returns Success, or a localized message to display without closing the form.
+   */
+  submit(values: HostFormValues): Promise<HostFormSubmitResult>
+  /** Ask the shell to close the form; the document has no other window controls. */
+  close(): Promise<void>
 }
 
 /** Desktop release update state rendered by desktop-owned UI. */
