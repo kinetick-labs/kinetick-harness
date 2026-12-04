@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm-retry",
   "description": "Provider-routed LLM request retry policy for the KinetickHarness",
-  "version": "0.2.1-alpha.2",
+  "version": "0.2.1-alpha.3",
   "publishConfig": {
     "access": "public"
   },
