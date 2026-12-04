@@ -153,7 +153,7 @@ describe('DesktopHosts.snapshot', () => {
     const { hosts } = runtime(file)
     await hosts.start(spawned())
     const settled = file.read
-    const gate = Promise.withResolvers<undefined>()
+    const gate = Promise.withResolvers<void>()
     file.read = async () => {
       await gate.promise
       return settled()
@@ -433,7 +433,8 @@ describe('DesktopHosts.start', () => {
     const hosts = new DesktopHosts({ file, sessions, secrets: noSecrets, authenticate: async () => 'c' })
     await hosts.start(spawned())
     expect(warn).toHaveBeenCalledWith('desktop hosts registry dropped entry 0: kind')
-    expect(file.saved[0]?.hosts[0]?.lastUsedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
+    expect(file.saved[0]?.hosts.find(entry => entry.kind === 'local')?.lastUsedAt)
+      .toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
     warn.mockRestore()
   })
 })
