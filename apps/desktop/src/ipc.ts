@@ -3,6 +3,7 @@
 import type { DesktopKeyboardApi, DesktopShortcutsApi } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import type { IpcMainInvokeEvent } from 'electron'
 import type { DesktopBrowserBridge } from '@kinetick-labs/kh-client-ui-sidebar-browser/types'
+import type { DesktopHostsRejection } from './hosts/registry.ts'
 
 /** IPC channel names kept private to the desktop application bundle. */
 export const DESKTOP_IPC = {
@@ -31,7 +32,53 @@ export const DESKTOP_IPC = {
   windowFullscreen: 'kh-desktop:window-fullscreen',
   windowsAppearance: 'kh-desktop:windows-appearance',
   windowsMenu: 'kh-desktop:windows-menu',
+  hosts: 'kh-desktop:hosts',
 } as const
+
+/** Availability of one registry Host as the shell last probed it. */
+export type DesktopHostState = 'pending' | 'ready' | 'unavailable'
+
+/** Why a Host has no session; the UI selects its own wording from this cause. */
+export type DesktopHostUnavailableReason = 'unreachable' | 'authentication' | 'refused' | 'not-spawned'
+
+/** One registered Host and whether the shell can proxy to it right now. */
+export interface DesktopHostStatus {
+  readonly id: string
+  readonly kind: 'local' | 'remote'
+  readonly label: string
+  readonly state: DesktopHostState
+  /** Cause of `state: 'unavailable'`; absent for every other state. */
+  readonly reason?: DesktopHostUnavailableReason
+}
+
+/** Everything the Hosts channel answers with: the registry, its probe state, and the active id. */
+export interface DesktopHostsSnapshot {
+  /** Host the shell currently proxies to, or null before the spawned Host is registered. */
+  readonly activeHostId: string | null
+  readonly hosts: readonly DesktopHostStatus[]
+  /** Entries the registry reader dropped, so the UI can explain a Host that is missing. */
+  readonly rejected: readonly DesktopHostsRejection[]
+}
+
+/** Request the Hosts channel accepts; every operation replies with a {@link DesktopHostsSnapshot}. */
+export type DesktopHostsRequest =
+  | { readonly operation: 'list' }
+  | { readonly operation: 'active' }
+  | { readonly operation: 'switch'; readonly hostId: string }
+
+/** Hosts operations the product document may call; each answer is one whole snapshot. */
+export interface DesktopHostsApi {
+  /** @returns Every registered Host with its probe state and the active id. */
+  list(): Promise<DesktopHostsSnapshot>
+  /** @returns The same snapshot shape, so the caller never stitches two replies together. */
+  active(): Promise<DesktopHostsSnapshot>
+  /**
+   * Make a registered Host the one the window proxies to.
+   * @param hostId - Registry id of the Host to activate.
+   * @returns The snapshot after activation.
+   */
+  switch(hostId: string): Promise<DesktopHostsSnapshot>
+}
 
 /** Desktop release update state rendered by desktop-owned UI. */
 export type DesktopUpdatePreparationFailureKind = 'stop-failed' | 'tasks-changed' | 'tasks-unavailable'
@@ -72,6 +119,8 @@ export interface DesktopUpdatePresentation {
 export interface KhDesktopProductApi {
   readonly protocolVersion: 1
   readonly browser: DesktopBrowserBridge
+  /** Host registry reads and switching; the wire types stay in this module. */
+  readonly hosts: DesktopHostsApi
   readonly keyboard: DesktopKeyboardApi
   readonly shortcuts: DesktopShortcutsApi
   /**

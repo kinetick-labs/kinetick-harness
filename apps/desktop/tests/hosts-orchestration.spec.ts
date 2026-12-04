@@ -1,0 +1,476 @@
+import { describe, expect, it, vi } from 'vitest'
+import {
+  DESKTOP_HOSTS_VERSION, DesktopHostsFileError, type DesktopHostsDocument, type DesktopHostsRead,
+  type DesktopHostsRejection, type LocalHostEntry, type RemoteHostEntry,
+} from '../src/hosts/registry.ts'
+import {
+  DesktopHosts, DesktopHostSwitchError, parseDesktopHostsRequest, type SpawnedDesktopHost,
+} from '../src/hosts/desktop-hosts.ts'
+import { HostSessionTable } from '../src/hosts/sessions.ts'
+
+const local: LocalHostEntry = { id: 'local', kind: 'local', label: 'This Mac', runtimeDir: '/opt/old-runtime' }
+const spark: RemoteHostEntry = {
+  id: 'spark',
+  kind: 'remote',
+  label: 'Spark',
+  origin: 'https://spark.lab.ts.net',
+  credential: { kind: 'device-token', ref: 'spark-token' },
+  requireTls: true,
+  certificateFingerprint: null,
+}
+const studio: RemoteHostEntry = {
+  ...spark,
+  id: 'studio',
+  label: 'Studio',
+  origin: 'https://studio.lab.ts.net',
+  credential: { kind: 'remote-cookie', ref: 'studio-cookie' },
+}
+const plain: RemoteHostEntry = {
+  ...spark,
+  id: 'plain',
+  label: 'Plain HTTP',
+  origin: 'http://127.0.0.1:3080',
+  requireTls: true,
+}
+
+const NOW = '2026-12-04T09:00:00.000Z'
+
+/** Registry double that records saves and can refuse them. */
+interface FakeRegistry {
+  readonly saved: DesktopHostsDocument[]
+  failSave: unknown
+  beforeSave: ((document: DesktopHostsDocument) => void) | undefined
+  read: () => Promise<DesktopHostsRead>
+  save: (document: DesktopHostsDocument) => Promise<void>
+}
+
+/**
+ * Build a registry double over a fixed read result.
+ * @param result - Outcome `read` should return.
+ * @returns The double; set `beforeSave` to observe a write before it is recorded.
+ */
+function registry(result: DesktopHostsRead): FakeRegistry {
+  const file: FakeRegistry = {
+    saved: [],
+    failSave: undefined,
+    beforeSave: undefined,
+    read: async () => result,
+    save: async (document) => {
+      if (file.failSave !== undefined) throw file.failSave
+      file.beforeSave?.(document)
+      file.saved.push(document)
+    },
+  }
+  return file
+}
+
+/** Read result for an existing, valid document. */
+function ready(document: DesktopHostsDocument, rejected: readonly DesktopHostsRejection[] = []): DesktopHostsRead {
+  return { kind: 'ready', document, hosts: document.hosts, rejected }
+}
+
+/** Read result for a document with nothing in it yet. */
+function emptyDocument(): DesktopHostsDocument {
+  return { version: DESKTOP_HOSTS_VERSION, hosts: [], activeHostId: null, openHostIds: [] }
+}
+
+/** The Host the shell spawned in these tests. */
+function spawned(overrides: Partial<SpawnedDesktopHost> = {}): SpawnedDesktopHost {
+  return {
+    origin: 'http://127.0.0.1:4100',
+    cookie: 'kh-local=launch',
+    runtimeDir: '/opt/kh-runtime',
+    ...overrides,
+  }
+}
+
+/**
+ * Build a runtime with a fresh session table and deterministic clock.
+ * @param file - Registry double.
+ * @param authenticate - Cookie exchange used for every Host.
+ * @param log - Diagnostic sink.
+ * @returns The runtime and the table consumers read.
+ */
+function runtime(
+  file: FakeRegistry,
+  authenticate: (target: { hostId: string; origin: string }) => Promise<string> = async () => 'kh-cookie',
+  log: (message: string) => void = () => {},
+): { hosts: DesktopHosts; sessions: HostSessionTable } {
+  const sessions = new HostSessionTable()
+  const hosts = new DesktopHosts({ file, sessions, authenticate, log, now: () => NOW })
+  return { hosts, sessions }
+}
+
+describe('DesktopHosts.snapshot', () => {
+  it('is empty before the spawned Host is registered', () => {
+    const { hosts } = runtime(registry({ kind: 'missing' }))
+    expect(hosts.snapshot()).toEqual({ activeHostId: null, hosts: [], rejected: [] })
+  })
+
+  it('reports entries as pending while a restart has not re-probed them', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const { hosts } = runtime(file)
+    await hosts.start(spawned())
+    const settled = file.read
+    const gate = Promise.withResolvers<undefined>()
+    file.read = async () => {
+      await gate.promise
+      return settled()
+    }
+    const restart = hosts.start(spawned())
+    expect(hosts.snapshot().hosts.map(host => host.state)).toEqual(['pending', 'pending'])
+    gate.resolve()
+    await restart
+    expect(hosts.snapshot().hosts.map(host => host.state)).toEqual(['ready', 'ready'])
+  })
+
+  it('forgets sessions a restart can no longer attach', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'spark' }))
+    const sessions = new HostSessionTable()
+    let reachable = true
+    const hosts = new DesktopHosts({
+      file,
+      sessions,
+      authenticate: async () => {
+        if (!reachable) throw new TypeError('fetch failed')
+        return 'kh-spark'
+      },
+      now: () => NOW,
+    })
+    await hosts.start(spawned())
+    expect(sessions.find('spark')).not.toBeNull()
+    reachable = false
+    const snapshot = await hosts.start(spawned())
+    // A stale cookie must not remain switchable under an id the restart could not attach.
+    expect(sessions.find('spark')).toBeNull()
+    expect(snapshot.activeHostId).toBe('local')
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'unavailable', reason: 'unreachable' })
+  })
+})
+
+describe('DesktopHosts.start', () => {
+  it('creates a local-only registry on first launch and leaves the window on that Host', async () => {
+    const file = registry({ kind: 'missing' })
+    const { hosts, sessions } = runtime(file)
+    const snapshot = await hosts.start(spawned())
+
+    expect(snapshot).toEqual({
+      activeHostId: 'local',
+      hosts: [{ id: 'local', kind: 'local', label: 'This machine', state: 'ready' }],
+      rejected: [],
+    })
+    expect(file.saved).toEqual([{
+      version: DESKTOP_HOSTS_VERSION,
+      hosts: [{ id: 'local', kind: 'local', label: 'This machine', runtimeDir: '/opt/kh-runtime', lastUsedAt: NOW }],
+      activeHostId: 'local',
+      openHostIds: ['local'],
+    }])
+    expect(sessions.ids()).toEqual(['local'])
+    expect(sessions.cookieFor('http://127.0.0.1:4100/api')).toBe('kh-local=launch')
+    // The proxy rewrite is the behaviour the window depended on before the registry existed.
+    expect(sessions.upgradeHeaders('http://127.0.0.1:4100/events')).toMatchObject({ origin: 'http://127.0.0.1:4100' })
+    expect(sessions.upgradeHeaders('https://spark.lab.ts.net/events')).toBeNull()
+  })
+
+  it('keeps the persisted local id and takes the spawned facts', async () => {
+    const previous: DesktopHostsDocument = {
+      version: DESKTOP_HOSTS_VERSION,
+      hosts: [{ ...local, id: 'this-box', label: 'Workstation', lastUsedAt: '2026-12-01T00:00:00.000Z' }],
+      activeHostId: 'this-box',
+      openHostIds: ['this-box'],
+    }
+    const file = registry(ready(previous))
+    const { hosts, sessions } = runtime(file)
+    const snapshot = await hosts.start(spawned({ label: 'Workstation (new)' }))
+
+    expect(snapshot.activeHostId).toBe('this-box')
+    expect(file.saved).toEqual([{
+      version: DESKTOP_HOSTS_VERSION,
+      hosts: [{ id: 'this-box', kind: 'local', label: 'Workstation (new)', runtimeDir: '/opt/kh-runtime', lastUsedAt: NOW }],
+      activeHostId: 'this-box',
+      openHostIds: ['this-box'],
+    }])
+    expect(sessions.active()?.hostId).toBe('this-box')
+  })
+
+  it('does not write when the document would round-trip unchanged', async () => {
+    const unchanged: DesktopHostsDocument = {
+      version: DESKTOP_HOSTS_VERSION,
+      hosts: [{ id: 'local', kind: 'local', label: 'This machine', runtimeDir: '/opt/kh-runtime', lastUsedAt: NOW }],
+      activeHostId: 'local',
+      openHostIds: ['local'],
+    }
+    const file = registry(ready(unchanged))
+    const { hosts } = runtime(file)
+    await hosts.start(spawned())
+    expect(file.saved).toEqual([])
+  })
+
+  it('registers an authenticated remote Host beside the spawned one', async () => {
+    const authenticate = vi.fn(async () => 'kh-spark-cookie')
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const sessions = new HostSessionTable()
+    const hosts = new DesktopHosts({
+      file, sessions, authenticate, log: () => {}, now: () => NOW,
+    })
+    const snapshot = await hosts.start(spawned())
+
+    expect(authenticate).toHaveBeenCalledWith({
+      hostId: 'spark',
+      origin: 'https://spark.lab.ts.net',
+      credential: { kind: 'device-token', ref: 'spark-token' },
+    })
+    expect(snapshot.hosts).toEqual([
+      { id: 'local', kind: 'local', label: 'This Mac', state: 'ready' },
+      { id: 'spark', kind: 'remote', label: 'Spark', state: 'ready' },
+    ])
+    // The cookie stays bound to the origin that issued it.
+    expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('kh-spark-cookie')
+    expect(sessions.cookieFor('http://127.0.0.1:4100/api')).toBe('kh-local=launch')
+    expect(file.saved[0]?.hosts[1]).toMatchObject({ id: 'spark', lastSeenAt: NOW })
+    expect(snapshot.activeHostId).toBe('local')
+  })
+
+  it('keeps the window opening when a remote Host cannot be attached', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({
+      ...emptyDocument(), hosts: [local, spark, studio, plain], activeHostId: 'local',
+    }))
+    const authenticate = vi.fn(async (target: { hostId: string }) => {
+      if (target.hostId === 'spark') throw new TypeError('fetch failed')
+      throw new Error('Desktop Host authentication failed')
+    })
+    const { hosts, sessions } = runtime(file, authenticate, log)
+    const snapshot = await hosts.start(spawned())
+
+    expect(snapshot.activeHostId).toBe('local')
+    expect(snapshot.hosts.map(host => [host.id, host.state, host.reason])).toEqual([
+      ['local', 'ready', undefined],
+      ['spark', 'unavailable', 'unreachable'],
+      ['studio', 'unavailable', 'authentication'],
+      ['plain', 'unavailable', 'refused'],
+    ])
+    expect(sessions.ids()).toEqual(['local'])
+    expect(log.mock.calls.map(([message]) => message)).toEqual([
+      // A refused origin needs no network round-trip, so it is recorded before the others settle.
+      'desktop host plain is unavailable: its registered origin is not permitted for attach',
+      'desktop host spark is unavailable: it could not be reached',
+      'desktop host studio is unavailable: it refused authentication',
+    ])
+    expect(log.mock.calls.flat().join(' ')).not.toContain('kh-local=launch')
+  })
+
+  it('treats a non-Error rejection from the authenticator as an authentication failure', async () => {
+    const authenticate = async (): Promise<string> => {
+      throw 'denied'
+    }
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const { hosts } = runtime(file, authenticate)
+    expect((await hosts.start(spawned())).hosts[1]).toMatchObject({ state: 'unavailable', reason: 'authentication' })
+  })
+
+  it('activates the persisted remote Host once it has a session', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'spark' }))
+    const { hosts, sessions } = runtime(file)
+    const snapshot = await hosts.start(spawned())
+    expect(snapshot.activeHostId).toBe('spark')
+    expect(sessions.active()?.origin).toBe('https://spark.lab.ts.net')
+    expect(sessions.upgradeHeaders('https://spark.lab.ts.net/events')).toMatchObject({ cookie: 'kh-cookie' })
+  })
+
+  it('repairs a persisted selection whose Host has no session', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'spark' }))
+    const authenticate = async (): Promise<string> => { throw new TypeError('fetch failed') }
+    const { hosts } = runtime(file, authenticate, log)
+    const snapshot = await hosts.start(spawned())
+
+    expect(snapshot.activeHostId).toBe('local')
+    expect(file.saved[0]?.activeHostId).toBe('local')
+    expect(log).toHaveBeenCalledWith('desktop host spark has no session; activating local')
+  })
+
+  it('adds the spawned Host to a registry that only lists remotes', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [spark], activeHostId: null }))
+    const { hosts } = runtime(file)
+    const snapshot = await hosts.start(spawned())
+    expect(snapshot.hosts.map(host => host.id)).toEqual(['local', 'spark'])
+    expect(snapshot.activeHostId).toBe('local')
+  })
+
+  it('surfaces dropped entries and keeps the document it could read', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const rejected: readonly DesktopHostsRejection[] = [
+      { index: 1, id: 'BAD', reason: 'id' },
+      { index: 2, id: null, reason: 'kind' },
+    ]
+    const document: DesktopHostsDocument = {
+      ...emptyDocument(), hosts: [local], activeHostId: 'local', openHostIds: ['local'],
+    }
+    const file = registry({ kind: 'ready', document, hosts: [local], rejected })
+    const { hosts } = runtime(file, undefined, log)
+    const snapshot = await hosts.start(spawned())
+
+    expect(snapshot.rejected).toEqual(rejected)
+    expect(log.mock.calls.map(([message]) => message)).toEqual([
+      'desktop hosts registry dropped entry 1 (BAD): id',
+      'desktop hosts registry dropped entry 2: kind',
+    ])
+  })
+
+  it('marks a later local entry as not spawnable without dropping it', async () => {
+    const log = vi.fn<(message: string) => void>()
+    // The first local entry is the one this shell serves; a hand-added second one never spawns.
+    const secondLocal: LocalHostEntry = { ...local, id: 'new-box', label: 'New box' }
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, secondLocal], activeHostId: 'local' }))
+    const { hosts } = runtime(file, undefined, log)
+    const snapshot = await hosts.start(spawned())
+
+    expect(snapshot.hosts).toEqual([
+      { id: 'local', kind: 'local', label: 'This Mac', state: 'ready' },
+      { id: 'new-box', kind: 'local', label: 'New box', state: 'unavailable', reason: 'not-spawned' },
+    ])
+    expect(snapshot.activeHostId).toBe('local')
+    expect(log).toHaveBeenCalledWith('desktop host new-box is unavailable: this shell only spawns local')
+    await expect(hosts.switchTo('new-box')).rejects.toMatchObject({ reason: 'unavailable' })
+  })
+
+  it('falls back to a local-only registry when the file is corrupt, without overwriting it', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry({
+      kind: 'error',
+      error: new DesktopHostsFileError({ kind: 'invalid', reason: 'json' }, '/userData/desktop/hosts.json'),
+    })
+    const { hosts } = runtime(file, undefined, log)
+    const snapshot = await hosts.start(spawned())
+
+    expect(snapshot.hosts).toEqual([{ id: 'local', kind: 'local', label: 'This machine', state: 'ready' }])
+    expect(file.saved).toEqual([])
+    expect(log).toHaveBeenCalledWith('desktop hosts registry could not be read: desktop hosts registry validation failed')
+  })
+
+  it('opens the window even when the registry cannot be written', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry({ kind: 'missing' })
+    file.failSave = new Error('desktop hosts registry write failed')
+    const { hosts } = runtime(file, undefined, log)
+    expect((await hosts.start(spawned())).activeHostId).toBe('local')
+    expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: desktop hosts registry write failed')
+  })
+
+  it('reports a non-Error save failure without inventing a message', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const file = registry({ kind: 'missing' })
+    file.failSave = 'disk on fire'
+    const { hosts } = runtime(file, undefined, log)
+    await hosts.start(spawned())
+    expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: unknown error')
+  })
+
+  it('refuses a spawned origin that is not normalized', async () => {
+    const { hosts } = runtime(registry({ kind: 'missing' }))
+    await expect(hosts.start(spawned({ origin: 'http://127.0.0.1:4100/app' }))).rejects.toBeInstanceOf(TypeError)
+  })
+
+  it('defaults diagnostics to the console and timestamps to the clock', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const rejected: readonly DesktopHostsRejection[] = [{ index: 0, id: null, reason: 'kind' }]
+    const file = registry({ kind: 'ready', document: emptyDocument(), hosts: [], rejected })
+    const sessions = new HostSessionTable()
+    const hosts = new DesktopHosts({ file, sessions, authenticate: async () => 'c' })
+    await hosts.start(spawned())
+    expect(warn).toHaveBeenCalledWith('desktop hosts registry dropped entry 0: kind')
+    expect(file.saved[0]?.hosts[0]?.lastUsedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/)
+    warn.mockRestore()
+  })
+})
+
+describe('DesktopHosts.switchTo', () => {
+  /** Runtime holding a ready local Host and one authenticated remote Host. */
+  async function attached(): Promise<{ hosts: DesktopHosts; sessions: HostSessionTable; file: FakeRegistry }> {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const sessions = new HostSessionTable()
+    const hosts = new DesktopHosts({ file, sessions, authenticate: async () => 'kh-remote', now: () => NOW })
+    await hosts.start(spawned())
+    file.saved.length = 0
+    return { hosts, sessions, file }
+  }
+
+  it('persists the choice before activating it', async () => {
+    const { hosts, sessions, file } = await attached()
+    const activeDuringSave: string[] = []
+    file.beforeSave = () => { activeDuringSave.push(sessions.active()?.hostId ?? 'none') }
+    const snapshot = await hosts.switchTo('spark')
+    expect(activeDuringSave).toEqual(['local'])
+    expect(snapshot.activeHostId).toBe('spark')
+    expect(sessions.active()?.origin).toBe('https://spark.lab.ts.net')
+    expect(file.saved.at(-1)?.activeHostId).toBe('spark')
+  })
+
+  it('refuses an id the registry does not know', async () => {
+    const { hosts, sessions, file } = await attached()
+    await expect(hosts.switchTo('ghost')).rejects.toBeInstanceOf(DesktopHostSwitchError)
+    await expect(hosts.switchTo('ghost')).rejects.toMatchObject({ hostId: 'ghost', reason: 'unknown' })
+    await expect(hosts.switchTo('ghost')).rejects.toThrow('desktop hosts registry does not know host ghost')
+    expect(sessions.active()?.hostId).toBe('local')
+    expect(file.saved).toEqual([])
+  })
+
+  it('refuses a registered Host that has no session', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const authenticate = async (): Promise<string> => { throw new TypeError('fetch failed') }
+    const { hosts, sessions } = runtime(file, authenticate)
+    await hosts.start(spawned())
+    await expect(hosts.switchTo('spark')).rejects.toMatchObject({ reason: 'unavailable' })
+    await expect(hosts.switchTo('spark')).rejects.toThrow('desktop host spark has no session')
+    expect(sessions.active()?.hostId).toBe('local')
+  })
+
+  it('leaves the previous Host active when the registry cannot be written', async () => {
+    const { hosts, sessions, file } = await attached()
+    file.failSave = new Error('desktop hosts registry write failed')
+    await expect(hosts.switchTo('spark')).rejects.toThrow('desktop hosts registry write failed')
+    expect(sessions.active()?.hostId).toBe('local')
+    expect(hosts.snapshot().activeHostId).toBe('local')
+    file.failSave = undefined
+    expect((await hosts.switchTo('spark')).activeHostId).toBe('spark')
+  })
+})
+
+describe('DesktopHosts.dispatch', () => {
+  it('answers list and active with the same snapshot', async () => {
+    const { hosts } = runtime(registry({ kind: 'missing' }))
+    await hosts.start(spawned())
+    const listed = await hosts.dispatch({ operation: 'list' })
+    expect(listed).toEqual(await hosts.dispatch({ operation: 'active' }))
+    expect(listed.activeHostId).toBe('local')
+  })
+
+  it('switches through the same channel', async () => {
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const sessions = new HostSessionTable()
+    const hosts = new DesktopHosts({ file, sessions, authenticate: async () => 'c', now: () => NOW })
+    await hosts.start(spawned())
+    expect((await hosts.dispatch({ operation: 'switch', hostId: 'spark' })).activeHostId).toBe('spark')
+  })
+})
+
+describe('parseDesktopHostsRequest', () => {
+  it('accepts the three operations', () => {
+    expect(parseDesktopHostsRequest({ operation: 'list' })).toEqual({ operation: 'list' })
+    expect(parseDesktopHostsRequest({ operation: 'active' })).toEqual({ operation: 'active' })
+    expect(parseDesktopHostsRequest({ operation: 'switch', hostId: 'spark' }))
+      .toEqual({ operation: 'switch', hostId: 'spark' })
+  })
+
+  it('rejects payloads the channel does not serve', () => {
+    for (const value of [null, 'list', 7, {}, { operation: 'remove' }, { operation: 'switch' },
+      { operation: 'switch', hostId: '' }, { operation: 'switch', hostId: 42 }]) {
+      expect(() => parseDesktopHostsRequest(value)).toThrow(TypeError)
+    }
+    expect(() => parseDesktopHostsRequest({ operation: 'switch' })).toThrow('desktop hosts switch requires a host id')
+    expect(() => parseDesktopHostsRequest({ operation: 'remove' }))
+      .toThrow('desktop hosts request names an unknown operation')
+    expect(() => parseDesktopHostsRequest(null)).toThrow('desktop hosts request must be an object')
+  })
+})
