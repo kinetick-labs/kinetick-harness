@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-modules",
   "description": "Client module system, dual-face: node half composes the __KH_BOOT__ entry graph (incremental kh.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam",
-  "version": "0.2.1-alpha.3",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

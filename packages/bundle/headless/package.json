@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-headless",
   "description": "The kh one-shot bundle: a direct core Agent/Session runner over kh-base with no Host, HTTP, or browser layer",
-  "version": "0.2.1-alpha.3",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },
