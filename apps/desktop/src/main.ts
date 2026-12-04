@@ -1,5 +1,8 @@
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 import { HostSessionTable } from './hosts/sessions.ts'
+import { DesktopHosts, parseDesktopHostsRequest } from './hosts/desktop-hosts.ts'
+import { desktopHostsMenu } from './hosts/hosts-menu.ts'
+import { DesktopHostsFile } from './hosts/registry.ts'
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
 
 import { readFile, writeFile } from 'node:fs/promises'
@@ -29,7 +32,7 @@ import { DesktopPlatformView, PLATFORM_IPC, platformBounds } from './platform-vi
 import { installDesktopDirectoryPicker } from './directory-picker.ts'
 import { installMicrophonePermissions } from './microphone-permissions.ts'
 import { DesktopBackendController } from './backend-controller.ts'
-import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopUpdateState } from './ipc.ts'
+import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopHostsSnapshot, type DesktopUpdateState } from './ipc.ts'
 import { readDeviceInfo } from './device-info.ts'
 import { desktopUpdateReadyConfirmation, formatDesktopMessage, resolveDesktopLocale, resolveDesktopStartupLocale } from './locale.ts'
 import { claimDesktopSingleInstance } from './single-instance.ts'
@@ -398,7 +401,19 @@ async function main(): Promise<void> {
   const appPreload = fileURLToPath(new URL('./preload-app.cjs', import.meta.url))
   const applicationUrl = `${SCHEME}://app/`
   const hostSessions = new HostSessionTable()
+  // The registry is the only source of attachable Hosts; the spawned entry is written back on
+  // every launch so its runtime directory and last-used time follow the child this shell runs.
+  // A remote entry's credential reference travels in the attach target; the cookie exchange is
+  // the same one the spawned Host uses, so there is no second authentication path to keep in step.
+  const hosts = new DesktopHosts({
+    file: new DesktopHostsFile(app.getPath('userData')),
+    sessions: hostSessions,
+    authenticate: async target => authenticateWebHost(target.origin),
+  })
   const browserGuests = new DesktopBrowserGuests(() => hostSessions.active()?.origin)
+  // The native Hosts menu has no subscription of its own, so the shell keeps the last published
+  // snapshot and rebuilds the menu from it whenever a switch or startup changes it.
+  let hostsSnapshot: DesktopHostsSnapshot = { activeHostId: null, hosts: [], rejected: [] }
   let injections: readonly unknown[] = []
   let welcomeBackend: DesktopWelcomeBackend | undefined
   let stopAccount: (() => void) | undefined
@@ -440,8 +455,13 @@ async function main(): Promise<void> {
       start: async () => {
         const ready = await host.start()
         const cookie = await authenticateWebHost(ready.url)
-        hostSessions.register({ hostId: 'local', origin: new URL(ready.url).origin, cookie })
-        hostSessions.activate('local')
+        // Loads the persisted registry, registers this child under its local id, and attaches
+        // every remote Host; an unavailable remote never rejects, so the window still opens.
+        publishHostsSnapshot(await hosts.start({
+          origin: new URL(ready.url).origin,
+          cookie,
+          runtimeDir: resources.kh,
+        }))
         if (ready.injections === undefined) throw new Error('Desktop Host did not provide boot injections')
         injections = ready.injections
         welcomeBackend = await connectDesktopWelcome(ready.url, (input, init) => net.fetch(input, init), async () => (await session.defaultSession.cookies.get({ url: ready.url })).map(cookie => `${cookie.name}=${cookie.value}`).join('; '))
@@ -672,6 +692,17 @@ async function main(): Promise<void> {
     const session = hostSessions.active()
     if (backend.host === undefined || session === null) throw new Error('Desktop Host is unavailable')
     return { injections, streamBaseUrl: session.origin }
+  })
+
+  // One channel for the Host list, its probe state, the active Host, and switching: the UI keeps
+  // a single snapshot instead of stitching several replies together.
+  ipcMain.handle(DESKTOP_IPC.hosts, async (event, request: unknown) => {
+    assertDesktopSender(event, ['app'])
+    const snapshot = await hosts.dispatch(parseDesktopHostsRequest(request))
+    // A switch made by the page changes what the native menu must show; reads republish only when
+    // the probe state actually moved, because publishing rebuilds the application menu.
+    publishHostsSnapshot(snapshot)
+    return snapshot
   })
 
   ipcMain.handle(DESKTOP_IPC.bootFailed, (event, message: unknown) => {
@@ -922,9 +953,15 @@ async function main(): Promise<void> {
   // its standard menus and application hide commands declared explicitly.
   // Keep app.name stable: Electron derives its default userData directory from it.
   const darwin = process.platform === 'darwin'
+  // The Hosts rows come from one snapshot the shell republishes on every change, so the menu can
+  // never list a Host the window has already left behind.
+  const hostsSection = (): MenuItemConstructorOptions => desktopHostsMenu(hostsSnapshot, {
+    messages: currentDesktopLocale().messages,
+    switchTo: (hostId) => { void switchHost(hostId) },
+  })
   const platformMenus = (): MenuItemConstructorOptions[] => darwin
-    ? [shortcuts.fileMenu(currentDesktopLocale().messages), { role: 'editMenu' }, { role: 'windowMenu' }]
-    : [{ role: 'editMenu' }]
+    ? [shortcuts.fileMenu(currentDesktopLocale().messages), hostsSection(), { role: 'editMenu' }, { role: 'windowMenu' }]
+    : process.platform === 'win32' ? [{ role: 'editMenu' }] : [hostsSection(), { role: 'editMenu' }]
   const hideCommands: MenuItemConstructorOptions[] = darwin
     ? [{ role: 'hide', label: currentDesktopLocale().messages.hideApplication },
       { role: 'hideOthers', label: currentDesktopLocale().messages.hideOtherApplications },
@@ -941,6 +978,9 @@ async function main(): Promise<void> {
     { label: currentDesktopLocale().messages.checkUpdatesMenu, click: () => { void openUpdatePrompt(true) } },
     ...process.platform === 'darwin' || process.platform === 'win32'
       ? [{ label: currentDesktopLocale().messages.cliCommandMenu, click: () => { void commandManager.show() } }] : [],
+    // Windows draws its menu bar in the window, so the native application menu is dev-only there
+    // and the Hosts section has to ride in the Application popup instead.
+    ...process.platform === 'win32' ? [hostsSection()] : [],
     ...development ? [
       { type: 'separator' as const },
       { label: currentDesktopLocale().messages.reloadPageMenu, role: 'reload' as const },
@@ -967,6 +1007,21 @@ async function main(): Promise<void> {
     tray?.relabel()
   }
   refreshApplicationMenu()
+  // Republishing rebuilds the native menu, so an unchanged snapshot (a `list` poll from the page)
+  // leaves the menu alone; only a switch or a completed startup reaches Menu.setApplicationMenu.
+  const publishHostsSnapshot = (snapshot: DesktopHostsSnapshot): void => {
+    if (JSON.stringify(snapshot) === JSON.stringify(hostsSnapshot)) return
+    hostsSnapshot = snapshot
+    refreshApplicationMenu()
+  }
+  const switchHost = async (hostId: string): Promise<void> => {
+    try {
+      publishHostsSnapshot(await hosts.dispatch({ operation: 'switch', hostId }))
+    } catch (error) {
+      // The registry write failed, so the previous Host stays active and the menu stays truthful.
+      console.error(error)
+    }
+  }
   const trayIconPath = development ? join(app.getAppPath(), 'resources', 'tray-windows.ico') : join(process.resourcesPath, 'tray.ico')
   if (process.platform === 'win32') {
     // The tray is the way back to a hidden window; without it, relaunching the application still focuses it.

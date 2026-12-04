@@ -3,7 +3,7 @@ import { WINDOWS_TITLEBAR_HEIGHT } from '../src/windows-layout.ts'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import type { IpcMainInvokeEvent } from 'electron'
 import { join } from 'node:path'
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import type { MenuItemConstructorOptions, MessageBoxOptions } from 'electron'
 import { DESKTOP_IPC, type DesktopUpdateState } from '../src/ipc.ts'
@@ -643,6 +643,13 @@ describe('desktop main startup', () => {
     try {
       vi.stubEnv('KH_DESKTOP_UPDATE_JOURNAL_DIR', directory)
       await readyForUpdate()
+      // Startup now loads the persisted Host registry before the workspace opens, so wait for
+      // that milestone instead of assuming it shares the navigation microtask.
+      await vi.waitFor(() => {
+        const files = readdirSync(directory)
+        expect(files).toHaveLength(1)
+        expect(readFileSync(join(directory, files[0]!), 'utf8')).toContain('"event":"workspace-ready"')
+      })
       harness.publishUpdate({ phase: 'error', failedOperation: 'download', version: '1.2.3', message: 'ENOSPC secret-url' })
       const checkUpdates = applicationMenuItems().find(item => item.label === en.checkUpdatesMenu)!.click as () => void
       checkUpdates()
@@ -834,7 +841,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      'About KinetickHarness', 'separator', 'Check for Updates…', 'Manage kh Command…', 'separator', 'Exit',
+      'About KinetickHarness', 'separator', 'Check for Updates…', 'Manage kh Command…', en.hostsMenu, 'separator', 'Exit',
     ])
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
     expect(harness.popup.mock.lastCall![0].callback).toBeTypeOf('function')
@@ -867,13 +874,54 @@ describe('desktop main startup', () => {
       .find(items => items.some(item => item.role === 'editMenu'))
     if (template === undefined) throw new Error('application menu missing')
     expect(template.map(describeItem)).toEqual(platform === 'darwin'
-      ? ['Desktop test', en.fileMenu, 'editMenu', 'windowMenu']
-      : ['Application', 'editMenu'])
+      ? ['Desktop test', en.fileMenu, en.hostsMenu, 'editMenu', 'windowMenu']
+      : ['Application', en.hostsMenu, 'editMenu'])
     const application = template[0]!.submenu as MenuItemConstructorOptions[]
     expect(application.filter(item => item.visible !== false).map(describeItem)).toEqual(platform === 'darwin'
       ? ['about', 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
       : ['about', 'separator', en.checkUpdatesMenu, 'separator', 'quit'])
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
+  })
+
+  it('renders the Hosts section from the started registry and switches through the Hosts handler', async () => {
+    vi.stubGlobal('process', { ...process, platform: 'linux' })
+    // A remote Host whose attach succeeds gives the section a second, switchable row next to the
+    // spawned Host.
+    const userData = harness.app.getPath('userData')
+    mkdirSync(join(userData, 'desktop'), { recursive: true })
+    writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
+      version: '1',
+      hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'https://spark.lab.ts.net',
+        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: true, certificateFingerprint: null }],
+      activeHostId: null,
+      openHostIds: [],
+    }))
+    await readyForUpdate()
+    const hostRows = (): MenuItemConstructorOptions[] => {
+      const items = harness.menu.buildFromTemplate.mock.lastCall?.[0]
+      if (items === undefined) throw new Error('application menu missing')
+      const section = items.find(item => item.id === 'kh-hosts')
+      if (section === undefined || !Array.isArray(section.submenu)) throw new Error('Hosts section missing')
+      return section.submenu
+    }
+    // The boot handler awaits the same startup promise the Host registry is probed under, so this
+    // resolves after the shell has published and rebuilt the menu from the real filesystem state.
+    const window = harness.windows[0]!
+    await harness.handlers.get(DESKTOP_IPC.boot)!({ sender: window.webContents, senderFrame: window.webContents.mainFrame })
+    expect(hostRows().map(row => [row.id, row.label, row.type, row.checked, row.enabled])).toEqual([
+      ['kh-host-local', `This machine — ${en.hostsStateReady}`, 'radio', true, true],
+      ['kh-host-spark', `Spark — ${en.hostsStateReady}`, 'radio', false, true],
+    ])
+    // A menu click switches in-process; the switch rebuilds the menu, which is the only refresh
+    // after the click, so awaiting it keeps the assertion free of timer polls.
+    const republished = Promise.withResolvers<undefined>()
+    harness.menu.setApplicationMenu.mockImplementation(() => { republished.resolve(undefined) })
+    ;(hostRows()[1]!.click as () => void)()
+    await republished.promise
+    harness.menu.setApplicationMenu.mockReset()
+    expect(hostRows().map(row => row.checked)).toEqual([false, true])
+    const saved = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as { activeHostId: string }
+    expect(saved.activeHostId).toBe('spark')
   })
 
   it.each(['en-US', 'zh-CN'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
