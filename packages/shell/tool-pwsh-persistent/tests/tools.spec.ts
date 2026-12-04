@@ -106,6 +106,9 @@ type StubMode =
   | 'scrolled-echo-head'
   | 'scrolled-echo-colour'
   | 'exit-after-send'
+  | 'silent'
+  | 'silent-echo'
+  | 'stale-viewport'
   | 'prompt-collision'
 
 const START_PATTERN = /__KH_PERSISTENT_PWSH_START_[^_]+(?:-[^_]+)*__/
@@ -189,6 +192,23 @@ class StubTerminalSession implements TerminalBackendSession {
     this.pendingText = ''
     const start = START_PATTERN.exec(sent)?.[0]
     const end = END_PATTERN.exec(sent)?.[0]
+    if (this.mode === 'silent') {
+      // The command printed nothing at all: no echo and no markers.
+      return this.operation(Promise.resolve(this.result('', 'stdin_read')))
+    }
+    if (this.mode === 'silent-echo') {
+      // PSReadLine renders the submitted line and the command then produces
+      // nothing: no marker the command printed ever reaches the stream.
+      const output = `${sent}\n`
+      this.scrollback += output
+      return this.operation(Promise.resolve(this.result(output, 'stdin_read')))
+    }
+    if (this.mode === 'stale-viewport') {
+      // A backend that reports the visible buffer as the send viewport hands
+      // back the earlier calls' output the session had already retained.
+      const delta = this.scrollback
+      return this.operation(Promise.resolve(this.result('', 'stdin_read')), delta)
+    }
     if (this.mode === 'with-echo') {
       // The PSReadLine echo renders the submitted wrapper before the real
       // markers; the tool must strip it from the captured result.
@@ -430,6 +450,66 @@ describe('tool-pwsh-persistent', () => {
       expect(rendered).toContain('kept marker<response clipped>')
     },
   )
+
+  it('returns an empty result when the command printed nothing at all', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    stub.sessions[0]!.mode = 'silent'
+
+    const rendered = text(await call(ctx, owner, 'prints nothing'))
+
+    // Nothing of this command survives, so a clip notice would be a lie.
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('beginning of this command output was dropped')
+    expect(rendered).toBe('')
+  })
+
+  it('returns nothing when the command printed nothing but its echo', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    session.mode = 'silent-echo'
+
+    const rendered = text(await call(ctx, owner, 'Write-Output "never printed"'))
+
+    // The retained scrollback still holds the warm-up output, and the only
+    // trace of this call is PSReadLine's echo of the wrapper.
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('Invoke-Expression')
+    expect(rendered).not.toContain('$LASTEXITCODE')
+    // Nothing of this command was dropped, so no clipping notice either.
+    expect(rendered).not.toContain('beginning of this command output was dropped')
+    expect(rendered).toBe('')
+  })
+
+  it('bounds a recovered end marker to the output the current command printed', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    // The end marker and the output arrive, but the start marker and the echo
+    // are gone; the session still retains the warm-up command's output.
+    session.mode = 'end-only'
+
+    const rendered = text(await call(ctx, owner, 'recover marker'))
+
+    expect(rendered).toContain('recovered output')
+    expect(rendered).toContain('beginning of this command output was dropped')
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('KH_PERSISTENT_PWSH')
+  })
+
+  it('ignores a send viewport that repeats output retained before the command', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    session.mode = 'stale-viewport'
+
+    const rendered = text(await call(ctx, owner, 'silent send'))
+
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('KH_PERSISTENT_PWSH')
+    expect(rendered).toBe('')
+  })
 
   it("preserves command output that equals the backend's prompt text", async () => {
     const { ctx, owner, stub } = await setup({ backendType: 'stub' })

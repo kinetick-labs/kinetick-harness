@@ -23,6 +23,11 @@ const TIMEOUT_CODE = 'PERSISTENT_PWSH_TIMEOUT'
 // scrollback is assembled only when a command settles or needs partial output.
 const SCROLLBACK_PAGE_LINES = 1_000
 const POLL_INTERVAL_MS = 25
+// Retained scrollback keeps every earlier command's output, so a call that
+// settles without its markers must be told where its own output begins: the
+// character count retained before the send, plus a tail of that text that
+// locates the same point inside a send viewport that repeats it.
+const SEND_BOUNDARY_TAIL_CHARS = 256
 
 const DEFAULT_DESCRIPTION = 'Run commands in a persistent PowerShell shell. State, including the current directory and exported environment variables, persists across calls for this agent.'
 
@@ -47,6 +52,14 @@ interface CapturedOutput {
   text: string
   incomplete: boolean
   exitCode?: number
+}
+
+/** Position of the session output that predates one command. */
+interface SendBoundary {
+  /** Characters already retained when the command was sent. */
+  chars: number
+  /** Tail of that retained text, used to place the boundary inside a send viewport. */
+  tail: string
 }
 
 interface PersistentShells {
@@ -100,6 +113,27 @@ function wrapCommand(command: string, marker: CommandMarkers): string {
 
 function trimTrailingNewline(text: string): string {
   return text.replace(/\r?\n$/, '')
+}
+
+/**
+ * Record where the session's output stood before a command was sent.
+ * @param retained - the retained scrollback read before the first send.
+ * @returns the boundary that bounds every later capture of that command.
+ */
+function sendBoundary(retained: string): SendBoundary {
+  return { chars: retained.length, tail: retained.slice(-SEND_BOUNDARY_TAIL_CHARS) }
+}
+
+/**
+ * Drop a send viewport's leading copy of output that predates the command.
+ * @param viewport - text one send reported for the command.
+ * @param boundary - the boundary recorded before the command was sent.
+ * @returns the viewport from the end of the pre-command text.
+ */
+function afterSendBoundary(viewport: string, boundary: SendBoundary): string {
+  // An empty tail matches at 0 and leaves the viewport whole.
+  const at = viewport.indexOf(boundary.tail)
+  return at < 0 ? viewport : viewport.slice(at + boundary.tail.length)
 }
 
 // PSReadLine renders submitted input back into the stream: SGR colour codes
@@ -184,35 +218,56 @@ function commandOutput(
   }
 }
 
+/**
+ * Capture what a command printed when it settled without its completion marker.
+ * @param snapshot - retained output from after the command was sent.
+ * @param marker - the markers submitted with this command.
+ * @param wrapper - the wrapper source, which the echo may repeat.
+ * @param fallback - the send viewport accumulated for this command.
+ * @param fallbackTruncated - whether a send dropped earlier output of this command.
+ * @param boundary - where the session's output stood before the command was sent.
+ * @returns the captured output, incomplete only when this command lost its prefix.
+ */
 function partialOutput(
   snapshot: RetainedOutput,
   marker: CommandMarkers,
   wrapper: string,
   fallback: string,
-  fallbackTruncated = false,
+  fallbackTruncated: boolean,
+  boundary: SendBoundary,
 ): CapturedOutput {
-  const startMarker = snapshot.text.lastIndexOf(marker.start)
-  if (startMarker >= 0) {
+  const retained = snapshot.text
+  const analysed = withoutEchoDecorations(retained)
+  const echoEnd = endOfWrapperEcho(analysed, wrapper)
+  const startMarker = retained.lastIndexOf(marker.start)
+  const startNormalised = analysed.lastIndexOf(marker.start)
+  // The echo repeats the START literal, so only a START at or after the end of
+  // the last echo belongs to the command; a START inside the echo is followed
+  // by the rest of the wrapper, never by output.
+  if (startMarker >= 0 && (echoEnd === undefined || startNormalised >= echoEnd)) {
     return {
-      text: trimTrailingNewline(snapshot.text.slice(startMarker + marker.start.length).replace(/^\r?\n/, '')),
+      text: trimTrailingNewline(retained.slice(startMarker + marker.start.length).replace(/^\r?\n/, '')),
       incomplete: false,
     }
   }
   // The marker the command printed is gone, so the send echo is what is left —
   // and that echo repeats the submitted wrapper. Resuming after the last copy
   // of the wrapper is what keeps the wrapper itself out of the result.
-  const echoed = withoutEchoDecorations(fallback)
-  const echoEnd = endOfWrapperEcho(echoed, wrapper)
-  const source = echoed.slice(echoEnd ?? 0)
+  const echoed = withoutEchoDecorations(afterSendBoundary(fallback, boundary))
+  const fallbackEchoEnd = endOfWrapperEcho(echoed, wrapper)
+  const source = echoed.slice(fallbackEchoEnd ?? 0)
   const fallbackStart = source.lastIndexOf(marker.start)
   const afterStart = fallbackStart < 0
     ? source
     : source.slice(fallbackStart + marker.start.length).replace(/^\r?\n/, '')
   const fallbackEnd = afterStart.lastIndexOf(marker.end)
   const beforeEnd = fallbackEnd < 0 ? afterStart : afterStart.slice(0, fallbackEnd)
+  const captured = trimTrailingNewline(beforeEnd.replaceAll(wrapper, '').replace(/^\r?\n/, ''))
   return {
-    text: trimTrailingNewline(beforeEnd.replaceAll(wrapper, '').replace(/^\r?\n/, '')),
-    incomplete: fallbackTruncated || fallbackStart < 0,
+    text: captured,
+    // An empty capture dropped no prefix of this command's output, and saying
+    // otherwise would dress an earlier command's scrollback up as a clip.
+    incomplete: (fallbackTruncated || fallbackStart < 0) && captured.length > 0,
   }
 }
 
@@ -225,10 +280,20 @@ function nextScrollbackOffset(page: TerminalReadResult, offset: number): number 
   return page.lineEnd
 }
 
+/**
+ * Assemble the retained scrollback, optionally from after a send boundary.
+ * @param ctx - plugin context carrying the owner-scoped PTY service.
+ * @param owner - the agent that owns the session.
+ * @param id - the session to read.
+ * @param since - characters retained before the current command was sent.
+ * @param latest - newest page already read for this settle, if any.
+ * @returns the retained text and whether older output was dropped.
+ */
 function retainedScrollback(
   ctx: Context,
   owner: Agent,
   id: TerminalSessionId,
+  since = 0,
   latest = ctx.terminals.read(owner, id, { offset: 0, count: SCROLLBACK_PAGE_LINES }),
 ): RetainedOutput {
   const pages: string[] = latest.text.length === 0 ? [] : [latest.text]
@@ -243,7 +308,9 @@ function retainedScrollback(
     if (next === undefined || next >= page.totalLines) break
     offset = next
   }
-  return { text: pages.join('\n'), truncated }
+  // The session retains earlier commands' output too, so a capture of the
+  // current one starts where that earlier text ended.
+  return { text: pages.join('\n').slice(since), truncated }
 }
 
 function renderCaptured(output: CapturedOutput, maxOutputChars: number): string {
@@ -280,6 +347,7 @@ function renderShellExitStatus(
  * message that tells the model the next call starts fresh.
  * @param shells - the owner-scoped registry to reset.
  * @param status - the exited session status (exit code and signal).
+ * @param boundary - where the session's output stood before the command was sent.
  * @returns the complete model-facing result.
  */
 async function respondToSessionExit(
@@ -292,13 +360,17 @@ async function respondToSessionExit(
   wrapped: string,
   fallback: string,
   fallbackTruncated: boolean,
+  boundary: SendBoundary,
   config: ResolvedConfig,
 ): Promise<string> {
-  const snapshot = retainedScrollback(ctx, owner, id)
+  const snapshot = retainedScrollback(ctx, owner, id, boundary.chars)
   await shells.reset(owner, 'persistent pwsh shell exited')
   return [
     renderShellExitStatus(
-      renderCaptured(partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated), config.maxOutputChars),
+      renderCaptured(
+        partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated, boundary),
+        config.maxOutputChars,
+      ),
       status.exitCode,
       status.signal,
     ),
@@ -388,6 +460,9 @@ async function executeCommand(
   }
   const marker = markers()
   const wrapped = wrapCommand(command, marker)
+  // Everything the session already retains belongs to earlier calls, so the
+  // boundary is read before this command's wrapper is submitted.
+  const boundary = sendBoundary(retainedScrollback(ctx, owner, id).text)
   let first = true
   let fallback = ''
   let fallbackTruncated = false
@@ -400,7 +475,7 @@ async function executeCommand(
     const status = ctx.terminals.list(owner).find(session => session.sessionId === id)?.status
     if (status?.kind === 'exited') {
       return await respondToSessionExit(
-        ctx, shells, owner, id, status, marker, wrapped, fallback, fallbackTruncated, config,
+        ctx, shells, owner, id, status, marker, wrapped, fallback, fallbackTruncated, boundary, config,
       )
     }
     let operation
@@ -423,9 +498,9 @@ async function executeCommand(
     const latest = ctx.terminals.read(owner, id, { offset: 0, count: SCROLLBACK_PAGE_LINES })
     const timedOut = timeoutOf(commandDeadline.signal, TIMEOUT_CODE)
     if (timedOut !== undefined) {
-      const snapshot = retainedScrollback(ctx, owner, id, latest)
+      const snapshot = retainedScrollback(ctx, owner, id, boundary.chars, latest)
       const partial = renderCaptured(
-        partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated),
+        partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated, boundary),
         config.maxOutputChars,
       )
       await shells.reset(owner, 'persistent pwsh command timed out')
@@ -442,12 +517,16 @@ async function executeCommand(
       return ''
     }
     if (latest.text.includes(marker.end)) {
-      const complete = commandOutput(retainedScrollback(ctx, owner, id, latest), marker, wrapped)
+      const complete = commandOutput(
+        retainedScrollback(ctx, owner, id, boundary.chars, latest),
+        marker,
+        wrapped,
+      )
       if (complete !== undefined) return renderCaptured(complete, config.maxOutputChars)
     }
     if (result.sessionStatus.kind === 'exited') {
       return await respondToSessionExit(
-        ctx, shells, owner, id, result.sessionStatus, marker, wrapped, fallback, fallbackTruncated, config,
+        ctx, shells, owner, id, result.sessionStatus, marker, wrapped, fallback, fallbackTruncated, boundary, config,
       )
     }
     // The shell reads stdin again (its prompt, or a foreground child's own
@@ -455,9 +534,9 @@ async function executeCommand(
     // shell, or an interactive child. Return what was captured instead of
     // spinning until the command deadline.
     if (result.waitReason === 'stdin_read') {
-      const snapshot = retainedScrollback(ctx, owner, id, latest)
+      const snapshot = retainedScrollback(ctx, owner, id, boundary.chars, latest)
       return renderCaptured(
-        partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated),
+        partialOutput(snapshot, marker, wrapped, fallback, fallbackTruncated, boundary),
         config.maxOutputChars,
       )
     }
