@@ -3,7 +3,6 @@
 import type { DesktopKeyboardApi, DesktopShortcutsApi } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import type { IpcMainInvokeEvent } from 'electron'
 import type { DesktopBrowserBridge } from '@kinetick-labs/kh-client-ui-sidebar-browser/types'
-import type { DesktopHostsRejection } from './hosts/registry.ts'
 import type { DesktopLocale } from './locale.ts'
 
 /** IPC channel names kept private to the desktop application bundle. */
@@ -52,6 +51,15 @@ export interface DesktopHostStatus {
   readonly state: DesktopHostState
   /** Cause of `state: 'unavailable'`; absent for every other state. */
   readonly reason?: DesktopHostUnavailableReason
+}
+
+/** One entry the Hosts registry reader dropped, by its position in the file. */
+export type DesktopHostsRejection = {
+  readonly index: number
+  /** Entry `id` when it was present and a string, else null. */
+  readonly id: string | null
+  readonly reason: 'kind' | 'id' | 'label' | 'origin' | 'credential' | 'runtimeDir' | 'fingerprint'
+    | 'protocolVersion' | 'timestamp' | 'requireTls' | 'duplicate-id' | 'duplicate-origin'
 }
 
 /** Everything the Hosts channel answers with: the registry, its probe state, and the active id. */

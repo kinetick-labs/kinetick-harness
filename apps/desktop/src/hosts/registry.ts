@@ -3,6 +3,9 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
+import type { DesktopHostsRejection } from '../ipc.ts'
+
+export type { DesktopHostsRejection } from '../ipc.ts'
 
 /** Schema version written and accepted by this shell. */
 export const DESKTOP_HOSTS_VERSION = '1' as const
@@ -218,15 +221,6 @@ export function isHostId(value: unknown): value is HostId {
 /** Whether `value` is a local or remote entry accepted by the current reader. */
 function isDesktopHostEntry(value: unknown): value is DesktopHostEntry {
   return typeof value === 'object' && value !== null && entryRejectionReason(value) === null
-}
-
-/** One entry the reader dropped, by its position in the file. */
-export type DesktopHostsRejection = {
-  readonly index: number
-  /** Entry `id` when it was present and a string, else null. */
-  readonly id: string | null
-  readonly reason: 'kind' | 'id' | 'label' | 'origin' | 'credential' | 'runtimeDir' | 'fingerprint'
-    | 'protocolVersion' | 'timestamp' | 'requireTls' | 'duplicate-id' | 'duplicate-origin'
 }
 
 /** Outcome of reading `desktop/hosts.json`. */

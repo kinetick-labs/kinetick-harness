@@ -153,14 +153,14 @@ describe('DesktopHosts.snapshot', () => {
     const { hosts } = runtime(file)
     await hosts.start(spawned())
     const settled = file.read
-    const gate = Promise.withResolvers<void>()
+    const gate = Promise.withResolvers<undefined>()
     file.read = async () => {
       await gate.promise
       return settled()
     }
     const restart = hosts.start(spawned())
     expect(hosts.snapshot().hosts.map(host => host.state)).toEqual(['pending', 'pending'])
-    gate.resolve()
+    gate.resolve(undefined)
     await restart
     expect(hosts.snapshot().hosts.map(host => host.state)).toEqual(['ready', 'ready'])
   })
