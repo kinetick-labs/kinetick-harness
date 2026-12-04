@@ -171,6 +171,19 @@ function endOfWrapperEcho(text: string, wrapper: string): number | undefined {
 }
 
 /**
+ * Tell the marker a command printed from the copy its echo repeats.
+ * @param text - normalised text holding the marker.
+ * @param at - offset of that marker in `text`.
+ * @param marker - the markers submitted with the command.
+ * @returns true when the marker is followed by the line break the command prints.
+ */
+function printedMarker(text: string, at: number, marker: CommandMarkers): boolean {
+  // `Write-Output` ends the printed marker with a line break; the echo of the
+  // wrapper continues with the closing quote and the next statement.
+  return /^\r?\n/.test(text.slice(at + marker.start.length))
+}
+
+/**
  * Capture the text a command printed between its markers.
  * @param snapshot - the retained terminal output for the command.
  * @param marker - the markers submitted with this command.
@@ -194,7 +207,8 @@ function commandOutput(
   const analysed = withoutEchoDecorations(text.slice(0, end))
   const startNormalised = analysed.lastIndexOf(marker.start)
   const echoEnd = endOfWrapperEcho(analysed, wrapper)
-  if (startMarker >= 0 && (echoEnd === undefined || startNormalised >= echoEnd)) {
+  if (startMarker >= 0 && printedMarker(analysed, startNormalised, marker)
+    && (echoEnd === undefined || startNormalised >= echoEnd)) {
     // The anchor is the marker the command printed, so the slice is command
     // output only and keeps whatever colour the command chose.
     const captured = text.slice(startMarker + marker.start.length, end).replaceAll(wrapper, '')
@@ -244,7 +258,8 @@ function partialOutput(
   // The echo repeats the START literal, so only a START at or after the end of
   // the last echo belongs to the command; a START inside the echo is followed
   // by the rest of the wrapper, never by output.
-  if (startMarker >= 0 && (echoEnd === undefined || startNormalised >= echoEnd)) {
+  if (startMarker >= 0 && printedMarker(analysed, startNormalised, marker)
+    && (echoEnd === undefined || startNormalised >= echoEnd)) {
     return {
       text: trimTrailingNewline(retained.slice(startMarker + marker.start.length).replace(/^\r?\n/, '')),
       incomplete: false,
