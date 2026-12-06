@@ -12,12 +12,12 @@ CHECKER = Path(__file__).resolve().parents[1] / "assets/scripts/check_office.py"
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
-S = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+S = "http://schemas.openxmlformats.org/spreakheetml/2006/main"
 R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 STRICT_W = "http://purl.oclc.org/ooxml/wordprocessingml/main"
 STRICT_P = "http://purl.oclc.org/ooxml/presentationml/main"
 STRICT_A = "http://purl.oclc.org/ooxml/drawingml/main"
-STRICT_S = "http://purl.oclc.org/ooxml/spreadsheetml/main"
+STRICT_S = "http://purl.oclc.org/ooxml/spreakheetml/main"
 STRICT_R = "http://purl.oclc.org/ooxml/officeDocument/relationships"
 PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
 
@@ -32,7 +32,7 @@ class OfficeCheckTest(unittest.TestCase):
         primary, mime = {
             "docx": ("word/document.xml", "wordprocessingml.document.main+xml"),
             "pptx": ("ppt/presentation.xml", "presentationml.presentation.main+xml"),
-            "xlsx": ("xl/workbook.xml", "spreadsheetml.sheet.main+xml"),
+            "xlsx": ("xl/workbook.xml", "spreakheetml.sheet.main+xml"),
         }[suffix]
         path = self.root / ("中文 document." + suffix)
         with zipfile.ZipFile(path, "w", compression=compression) as archive:

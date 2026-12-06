@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-agent-preset
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Define an Agent’s child plugins in ordinary Cordis YAML. Declare several presets and let sessions select one. Definitions load eagerly, and edits affect subsequently created Agents.

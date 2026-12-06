@@ -5,6 +5,8 @@ kind: "package-group"
 
 # schedule/ — Host-owned reminders
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Create one-shot, fixed-rate, daily, weekly, or cron reminders for a conversation and keep them across Host restarts. Inspect active and inactive tasks without opening their original Sessions. Use Schedule for reminder creation and delivery, and the Automation tasks page for cross-Session inspection and confirmed deletion. Due reminders arrive as ordinary follow-up messages in the original conversation, not email, SMS, or push notifications.
@@ -33,7 +35,7 @@ Choose this package for persistent reminder management.
 ## Related documentation
 
 - [Schedule subsystem](../../docs/subsystems/schedule.md) — task records, latest receipts, timing, and delivery contracts.
-- [Generated tool catalog](../../docs/tool-catalog.md#kinetick-labskh-tool-schedule) — the `schedule_create`/`schedule_list`/`schedule_update`/`schedule_delete` schemas a mounting preset contributes.
+- [Generated tool catalog](../../docs/tool-catalog.md#deepseek-aikh-tool-schedule) — the `schedule_create`/`schedule_list`/`schedule_update`/`schedule_delete` schemas a mounting preset contributes.
 - [Schedule user guide](../../docs/user/guide/schedule.md) — create reminders and inspect active or inactive tasks.
 - [Web task page and reminder catalog](../client/ui-schedule/README.md) — browser inspection of tasks and confirmed deletion.
 

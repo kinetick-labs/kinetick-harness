@@ -28,7 +28,7 @@ on:
         default: false
     secrets:
       DEEPSEEK_API_KEY_EXTERNAL:
-        description: Real DeepSeek API key for trusted installed-wheel pull-request tests.
+        description: Real Kinetick API key for trusted installed-wheel pull-request tests.
         required: false
   workflow_dispatch:
     inputs:
@@ -52,13 +52,20 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # CI runs must never report to the production telemetry endpoint baked
+  # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
+  KH_TELEMETRY_DISABLED: '1'
+
 jobs:
   # Job-level conditions cannot inspect `matrix`, so validate target names and
   # construct the matrix before the dependent jobs.
   plan:
     name: plan targets
     if: inputs.ci || inputs.release || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ inputs.ci && !inputs.release && vars.KH_CI_FAILOVER_LINUX == 'blacksmith'
+          && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -117,8 +124,10 @@ jobs:
 
   sdk-wheel:
     needs: plan
-    name: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
-    runs-on: ubuntu-latest
+    name: deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+    runs-on: >-
+      ${{ inputs.ci && !inputs.release && vars.KH_CI_FAILOVER_LINUX == 'blacksmith'
+          && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
@@ -138,8 +147,8 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
-          path: dist-python/kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+          name: deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+          path: dist-python/deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
           if-no-files-found: error
           retention-days: 7
 
@@ -147,7 +156,12 @@ jobs:
   build:
     needs: [plan, sdk-wheel]
     name: ${{ matrix.target }}
-    runs-on: ${{ matrix.runner }}
+    runs-on: >-
+      ${{ inputs.ci && !inputs.release && matrix.target == 'node24-linux-x64'
+          && vars.KH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2404'
+          || inputs.ci && !inputs.release && matrix.target == 'node24-win-x64'
+          && vars.KH_CI_FAILOVER_WINDOWS == 'blacksmith' && 'blacksmith-2vcpu-windows-2025'
+          || matrix.runner }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -258,10 +272,10 @@ jobs:
           platform="${TARGET#node24-}"
           exe="$PWD/dist-exe/kinetick-harness-sdk-runtime-$platform"
           case "$platform" in
-            linux-x64) wheel=kinetick_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl ;;
-            linux-arm64) wheel=kinetick_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_aarch64.whl ;;
-            macos-arm64) wheel=kinetick_harness_runtime_bin-$VERSION-py3-none-macosx_14_0_arm64.whl ;;
-            macos-x64) wheel=kinetick_harness_runtime_bin-$VERSION-py3-none-macosx_14_0_x86_64.whl ;;
+            linux-x64) wheel=deepseek_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl ;;
+            linux-arm64) wheel=deepseek_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_aarch64.whl ;;
+            macos-arm64) wheel=deepseek_harness_runtime_bin-$VERSION-py3-none-macosx_14_0_arm64.whl ;;
+            macos-x64) wheel=deepseek_harness_runtime_bin-$VERSION-py3-none-macosx_14_0_x86_64.whl ;;
             *) echo "::error::Unsupported runtime platform $platform"; exit 1 ;;
           esac
           [ -x "$exe" ] || { echo "::error::$exe missing or not executable"; exit 1; }
@@ -280,7 +294,7 @@ jobs:
           if ($env:TARGET -ne 'node24-win-x64') { throw "Unsupported runtime target $env:TARGET" }
           $platform = 'win-x64'
           $exe = Join-Path $PWD 'dist-exe\kinetick-harness-sdk-runtime-win-x64.exe'
-          $wheel = "kinetick_harness_runtime_bin-$env:VERSION-py3-none-win_amd64.whl"
+          $wheel = "deepseek_harness_runtime_bin-$env:VERSION-py3-none-win_amd64.whl"
           if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Runtime executable is missing at $exe" }
           "platform=$platform" >> $env:GITHUB_OUTPUT
           "exe=$exe" >> $env:GITHUB_OUTPUT
@@ -296,7 +310,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+          name: deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
           path: dist-python
 
       - name: Install local SDK and runtime wheels into a clean venv (POSIX)
@@ -304,7 +318,7 @@ jobs:
         if: runner.os != 'Windows'
         env:
           RUNTIME_WHEEL: ${{ steps.runtime-posix.outputs.wheel }}
-          SDK_WHEEL: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+          SDK_WHEEL: deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
         run: |
           set -euo pipefail
           venv="$(python -c 'import tempfile; print(tempfile.mkdtemp(prefix="kh-sdk-smoke-"))')"
@@ -321,7 +335,7 @@ jobs:
         shell: pwsh
         env:
           RUNTIME_WHEEL: ${{ steps.runtime-windows.outputs.wheel }}
-          SDK_WHEEL: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+          SDK_WHEEL: deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
         run: |
           $venv = (& python -c 'import tempfile; print(tempfile.mkdtemp(prefix="kh-sdk-smoke-"))').Trim()
           python -m venv $venv
@@ -358,7 +372,6 @@ jobs:
           }
 
       - name: Preflight installed-wheel real API test (POSIX)
-        id: live-api-posix
         if: >-
           inputs.ci
           && runner.os != 'Windows'
@@ -370,14 +383,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
-            echo "::notice::DEEPSEEK_API_KEY_EXTERNAL is not configured; skipping the installed-wheel real API test."
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "::error::DEEPSEEK_API_KEY_EXTERNAL is empty; the installed-wheel real API test cannot self-skip."
+            exit 1
           fi
 
       - name: Preflight installed-wheel real API test (Windows)
-        id: live-api-windows
         if: >-
           inputs.ci
           && runner.os == 'Windows'
@@ -389,17 +399,13 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}
         run: |
           if ([string]::IsNullOrWhiteSpace($env:DEEPSEEK_API_KEY)) {
-            Write-Output '::notice::DEEPSEEK_API_KEY_EXTERNAL is not configured; skipping the installed-wheel real API test.'
-            Add-Content -Path $env:GITHUB_OUTPUT -Value 'configured=false'
-          } else {
-            Add-Content -Path $env:GITHUB_OUTPUT -Value 'configured=true'
+            throw 'DEEPSEEK_API_KEY_EXTERNAL is empty; the installed-wheel real API test cannot self-skip.'
           }
 
       - name: Run installed-wheel real API black-box test (POSIX)
         if: >-
           inputs.ci
           && runner.os != 'Windows'
-          && steps.live-api-posix.outputs.configured == 'true'
           && (github.event_name != 'pull_request'
               || !(github.event.pull_request.head.repo.fork
                    || github.event.pull_request.user.login == 'dependabot[bot]'))
@@ -420,7 +426,6 @@ jobs:
         if: >-
           inputs.ci
           && runner.os == 'Windows'
-          && steps.live-api-windows.outputs.configured == 'true'
           && (github.event_name != 'pull_request'
               || !(github.event.pull_request.head.repo.fork
                    || github.event.pull_request.user.login == 'dependabot[bot]'))
@@ -475,7 +480,7 @@ jobs:
         env:
           RUNNER_ARCH: ${{ runner.arch }}
           RUNTIME_WHEEL: ${{ steps.runtime-posix.outputs.wheel }}
-          SDK_WHEEL: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
+          SDK_WHEEL: deepseek_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
         run: |
           set -euo pipefail
           case "$RUNNER_ARCH" in
@@ -483,7 +488,7 @@ jobs:
             ARM64) image=quay.io/pypa/manylinux_2_28_aarch64 ;;
             *) echo "::error::Unsupported Linux runner architecture $RUNNER_ARCH"; exit 1 ;;
           esac
-          docker run --rm -e RUNTIME_WHEEL -e SDK_WHEEL -v "$PWD:/work" -w /work "$image" bash -euxo pipefail -c '
+          docker run --rm -e RUNTIME_WHEEL -e SDK_WHEEL -e KH_TELEMETRY_DISABLED -v "$PWD:/work" -w /work "$image" bash -euxo pipefail -c '
             /opt/python/cp310-cp310/bin/python -m venv /tmp/kh-sdk
             /tmp/kh-sdk/bin/python -m pip install "/work/dist-python/$SDK_WHEEL" "/work/dist-python/$RUNTIME_WHEEL"
             mkdir -p /tmp/kh-sdk-manylinux-smoke

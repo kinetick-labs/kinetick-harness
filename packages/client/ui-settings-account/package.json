@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-account",
-  "description": "Manage DeepSeek login and open Platform billing pages",
+  "description": "Manage Kinetick login and open Platform billing pages",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"
@@ -69,7 +69,8 @@
     "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
     "@types/react-dom": "~18.3.0",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
-    "big.js": "^7.0.1"
+    "big.js": "^7.0.1",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
   },
   "files": [
     "lib/index.js",

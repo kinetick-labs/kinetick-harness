@@ -12,7 +12,7 @@ import type {
   PluginInventorySettingsTabInjected,
   PluginInventorySettingsTabProps,
 } from '../src/client/PluginInventorySettingsTab.tsx'
-import { en, type PluginInventoryLocaleKey , en as zh } from '../src/client/locales.ts'
+import { en, zh, type PluginInventoryLocaleKey } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 
@@ -66,7 +66,7 @@ const SNAPSHOT = {
   agentPresets: [
     {
       id: 'standard',
-      name: 'Standard mode',
+      name: '标准模式',
       isDefault: true,
       rows: [
         { entryId: 'bash', moduleName: '@kinetick-labs/kh-tool-bash', enabled: true, fiberPhase: 'active' },
@@ -153,16 +153,16 @@ describe('PluginInventorySettingsTab', () => {
     const { locale, pageProps } = localizedProps(async () => ({
       entries: [{
         entryId: 'include:navigation' as PluginEntryId, moduleName: '@acme/kh-navigation', enabled: true, fiberPhase: null,
-        meta: { title: { en: 'kh-Navigation' } },
+        meta: { title: { en: 'kh-Navigation', zh: 'kh-导航' } },
       }],
     }))
     const view = render(<PluginInventorySettingsTab {...pageProps} />)
     await screen.findByRole('searchbox', { name: en.search })
     fireEvent.click(globalToggle())
     expect(screen.getByRole('button', { name: 'kh-Navigation, include:navigation, Enabled' })).toBeTruthy()
-    locale.setLocale('en')
+    locale.setLocale('zh')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
-    expect(screen.getByRole('button', { name: 'kh-Navigation, include:navigation, Enabled' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'kh-导航, include:navigation, 已启用' })).toBeTruthy()
   })
 
   it('localizes global and preset metadata at render time while preserving identities and query state', async () => {
@@ -172,8 +172,8 @@ describe('PluginInventorySettingsTab', () => {
       entries: [{
         entryId: 'include:global-navigation' as PluginEntryId, moduleName: '@acme/navigation', enabled: true, fiberPhase: 'active',
         meta: {
-          title: { en: 'Navigation' },
-          description: { en: 'Global navigation controls' },
+          title: { en: 'Navigation', zh: '导航' },
+          description: { en: 'Global navigation controls', zh: '全局导航控件' },
           error: globalError,
         },
       }],
@@ -182,8 +182,8 @@ describe('PluginInventorySettingsTab', () => {
         rows: [{
           entryId: 'include:preset-runner', moduleName: '@acme/runner', enabled: true, fiberPhase: null,
           meta: {
-            title: { en: 'Session runner' },
-            description: { en: 'Run per session' },
+            title: { en: 'Session runner', zh: '会话执行器' },
+            description: { en: 'Run per session', zh: '运行会话命令' },
             error: presetError,
           },
         }],
@@ -207,26 +207,25 @@ describe('PluginInventorySettingsTab', () => {
     expect(screen.getByText(en.moduleLabel).nextElementSibling?.textContent).toBe('@acme/runner')
     expect(view.container.querySelector('[data-loader-entry]')?.textContent).toBe('include:preset-runner')
 
-    locale.setLocale('en')
+    locale.setLocale('zh')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
-    expect(screen.getByRole('button', { name: 'Navigation, include:global-navigation, Enabled' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Session runner, include:preset-runner, Enabled' })).toBeTruthy()
-    expect(screen.getByText('Global navigation controls')).toBeTruthy()
-    expect(screen.getByText('Run per session')).toBeTruthy()
+    expect(screen.getByRole('button', { name: '导航, include:global-navigation, 已启用' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '会话执行器, include:preset-runner, 已启用' })).toBeTruthy()
+    expect(screen.getByText('全局导航控件')).toBeTruthy()
+    expect(screen.getByText('运行会话命令')).toBeTruthy()
     expect(screen.getByText(zh.metadataError.replace('{error}', presetError))).toBeTruthy()
     expect(view.container.querySelector('[data-loader-entry]')?.textContent).toBe('include:preset-runner')
     const search = screen.getByRole('searchbox', { name: zh.search })
-    for (const query of ['Navigation', 'Global navigation controls', '@acme/navigation', 'include:global-navigation']) {
+    for (const query of ['导航', '全局导航控件', '@acme/navigation', 'include:global-navigation']) {
       fireEvent.change(search, { target: { value: query } })
       expect(screen.getAllByRole('listitem')).toHaveLength(1)
-      expect(screen.getByRole('button', { name: 'Navigation, include:global-navigation, Enabled' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: '导航, include:global-navigation, 已启用' })).toBeTruthy()
     }
-    fireEvent.change(search, { target: { value: 'Run per session' } })
+    fireEvent.change(search, { target: { value: '运行会话命令' } })
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
-    expect(screen.getByRole('button', { name: 'Session runner, include:preset-runner, Enabled' })).toBeTruthy()
-    fireEvent.change(search, { target: { value: 'does-not-match' } })
-    expect(screen.getByText(zh.emptySearch)).toBeTruthy()
+    expect(screen.getByRole('button', { name: '会话执行器, include:preset-runner, 已启用' })).toBeTruthy()
     fireEvent.change(search, { target: { value: 'Run per session' } })
+    expect(screen.getByText(zh.emptySearch)).toBeTruthy()
     locale.setLocale('en')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
     expect(screen.getByRole('button', { name: 'Session runner, include:preset-runner, Enabled' })).toBeTruthy()
@@ -242,11 +241,11 @@ describe('PluginInventorySettingsTab', () => {
       },
       {
         entryId: 'include:commands' as PluginEntryId, moduleName: '@acme/kh-sidebar/commands', enabled: true, fiberPhase: null,
-        meta: { title: { en: 'English title' }, description: { en: 'Package description.' } },
+        meta: { title: { en: 'English title' }, description: { en: 'Package description.', zh: '中文命令说明。' } },
       },
       {
         entryId: 'include:theme' as PluginEntryId, moduleName: '@acme/kh-theme/client', enabled: true, fiberPhase: null,
-        meta: { title: { en: '@acme/kh-theme' }, description: { en: '' } },
+        meta: { title: { en: '@acme/kh-theme', zh: '主题插件' }, description: { en: '', zh: '中文主题说明。' } },
       },
     ]
     const snapshot: Snapshot = scope === 'global'
@@ -265,24 +264,27 @@ describe('PluginInventorySettingsTab', () => {
     expect(theme.getAttribute('aria-describedby')).toBeNull()
     expect(screen.queryByText('中文主题说明。')).toBeNull()
 
-    locale.setLocale('en')
+    locale.setLocale('zh')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
     for (const [name, description] of [
-      ['sidebar/navigation, include:navigation, Enabled', 'Navigation description.'],
-      ['English title, include:commands, Enabled', 'Package description.'],
+      ['sidebar/navigation, include:navigation, 已启用', 'Navigation description.'],
+      ['English title, include:commands, 已启用', '中文命令说明。'],
+      ['主题插件, include:theme, 已启用', '中文主题说明。'],
     ] as const) {
       const card = screen.getByRole('button', { name })
       expect(screen.getByText(description)).toBeTruthy()
       expect(document.getElementById(card.getAttribute('aria-describedby')!)?.textContent).toBe(description)
     }
-    fireEvent.click(screen.getByRole('button', { name: '@acme/kh-theme, include:theme, Enabled' }))
+    expect(screen.queryByText('Package description.')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '主题插件, include:theme, 已启用' }))
     expect(view.container.querySelector('[data-loader-entry]')?.textContent).toBe('include:theme')
     expect(screen.getByText(zh.moduleLabel).nextElementSibling?.textContent).toBe('@acme/kh-theme/client')
 
-    fireEvent.change(screen.getByRole('searchbox', { name: zh.search }), { target: { value: 'include:theme' } })
+    fireEvent.change(screen.getByRole('searchbox', { name: zh.search }), { target: { value: '中文主题说明。' } })
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
     locale.setLocale('en')
     view.rerender(<PluginInventorySettingsTab {...pageProps} />)
+    expect(screen.getByText(en.emptySearch)).toBeTruthy()
     fireEvent.change(screen.getByRole('searchbox', { name: en.search }), { target: { value: '@acme/kh-theme/client' } })
     expect(screen.getAllByRole('listitem')).toHaveLength(1)
     expect(screen.getByRole('button', { name: '@acme/kh-theme, include:theme, Enabled' }).getAttribute('aria-describedby')).toBeNull()
@@ -310,10 +312,10 @@ describe('PluginInventorySettingsTab', () => {
     const view = await renderReady()
 
     const switcher = screen.getByRole('button', { name: en.switcherLabel })
-    expect(switcher.textContent).toBe('Standard mode (default)')
+    expect(switcher.textContent).toBe('标准模式 (default)')
     fireEvent.click(switcher)
     expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual([
-      'Standard mode (default)',
+      '标准模式 (default)',
       'ptc',
       '坏预设 (failed to load)',
     ])
@@ -342,7 +344,7 @@ describe('PluginInventorySettingsTab', () => {
     // A preset row expands into its source facts.
     fireEvent.click(screen.getByRole('button', { name: 'pwsh, Conditional' }))
     expect(screen.getByText(en.fromPreset)).toBeTruthy()
-    expect(screen.getByText('Standard mode')).toBeTruthy()
+    expect(screen.getByText('标准模式')).toBeTruthy()
     expect(screen.getByText(en.condition)).toBeTruthy()
     expect(screen.getByText('process.platform === \'win32\'')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'pwsh, Conditional' }))
@@ -455,7 +457,7 @@ describe('PluginInventorySettingsTab', () => {
     fireEvent.click(screen.getByRole('button', { name: 'tool-bash, bash-host, Via presets' }))
     expect(screen.getByText(en.presetProvidedDetail)).toBeTruthy()
     expect(screen.getByText(en.enabledIn)).toBeTruthy()
-    expect(screen.getByText('Standard mode · ptc')).toBeTruthy()
+    expect(screen.getByText('标准模式 · ptc')).toBeTruthy()
 
     // The failed global card reports its runtime state.
     fireEvent.click(screen.getByRole('button', { name: 'telemetry, Failed' }))
@@ -549,7 +551,7 @@ describe('PluginInventorySettingsTab', () => {
     fireEvent.click(screen.getByRole('button', { name: 'tool-bash, bash-host, Via presets' }))
     fireEvent.click(screen.getByRole('button', { name: en.viewInPreset }))
     expect(screen.getByRole('button', { name: en.switcherLabel }).textContent)
-      .toBe('Standard mode (default)')
+      .toBe('标准模式 (default)')
   })
 
   it('searches across scopes and points at matches in other presets', async () => {

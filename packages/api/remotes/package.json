@@ -93,6 +93,7 @@
     "@kinetick-labs/kh-client-ui-plugin-manager": "workspace:*",
     "@kinetick-labs/kh-office-to-pdf": "workspace:*",
     "@kinetick-labs/kh-api-account-controller": "workspace:*",
-    "@kinetick-labs/kh-deepseek-account": "workspace:*"
+    "@kinetick-labs/kh-deepseek-account": "workspace:*",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
   }
 }

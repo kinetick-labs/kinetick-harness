@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-skill
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Use this package to give agents and users one catalog of reusable, task-specific instructions collected from local directories, embedded plugin data, or remote services. It resolves duplicate names predictably, validates entries, tolerates unavailable sources without discarding usable results, and loads the selected skill's full instructions on demand. Mount it when a composition needs skills from multiple or non-filesystem sources; pair it with `kh-skill-filesystem` for local discovery and `kh-tool-skill` for model access, because it includes no skill content itself.
@@ -41,7 +43,7 @@ Load the plugin like any Cordis plugin. The only configuration limits how many c
 |---|---|---|
 | `collectCacheMaxEntries` | `128` | Completed cwd/provider catalogs kept in memory |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-skill) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-skill) is the exhaustive source for every accepted field.
 
 ### What the registry gives you
 
@@ -111,7 +113,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Skill subsystem reference](../../../docs/subsystems/skills.md) — the registry, provider contract, and local discovery priority.
 - [skill-filesystem package](../skill-filesystem/README.md) — the shipped local provider that discovers skills from disk.
 - [tool-skill package](../tool-skill/README.md) — the consumer that renders the session catalog and the `skill` tool.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-skill) — every config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-skill) — every config field and its source declaration.
 - [historical Skill invocation policy Agent Note](../../../.agents/notes/archived/feature/2026-07-28-skill-invocation-policy.md) — the rationale for the model and user invocation controls.
 
 -----
@@ -128,6 +130,7 @@ No direct prompt effect. The named consumer owns the durable initial catalog and
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the registry is a poor fit or needs special operational care. They are current package constraints, not a task backlog.
 

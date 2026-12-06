@@ -6,7 +6,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: mock-delegate
           - id: mock
@@ -21,8 +21,6 @@
       config:
         maxTokensAsSuccess: true
 
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
+- id: session-log-deepseek
   config:
-    provider: deepseek-official
-    model: deepseek-flash
+    enabled: false

@@ -56,6 +56,7 @@ function cleanEnvironment(root: string, khHome: string): NodeJS.ProcessEnv {
     ...env,
     KH_AGENTS_HOME: join(root, '.agents'),
     KH_HOME: khHome,
+    KH_TELEMETRY_DISABLED: '1',
     NODE_NO_WARNINGS: '1',
     SSH_CONNECTION: '',
     SSH_TTY: '',

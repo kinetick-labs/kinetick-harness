@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-session-title-first-prompt-llm",
-  "description": "First-message LLM provider plugin for KinetickHarness session titles",
+  "description": "First-message LLM provider plugin for Kinetick Harness session titles",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

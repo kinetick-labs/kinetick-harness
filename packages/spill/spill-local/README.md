@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-spill-local
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 `kh-spill-local` saves a caller's oversized text to a private, session-scoped file on the host filesystem and returns that file's path as the locator, with retrieval guidance telling the model to read or grep it. Mount it whenever a composition needs spill storage on the same machine the agent runs on. Files are private to the current user, names are unpredictable, and each session's files group under a stable directory, so a shared root cannot leak output or be redirected by a planted symlink. Configuration selects the root and the startup-cleanup retention period; previews and spill decisions live in other packages.
@@ -41,7 +43,7 @@ Loading the plugin with no config is safe: files land in a lazily-created privat
 | `root` | private 0700 temp dir | Root directory for spill files; set to keep them under a known location |
 | `cleanupPeriodDays` | `30` | File age in days before the one-shot startup cleanup may delete it; `0` disables cleanup |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-spill-local) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-spill-local) is the exhaustive source for every accepted field.
 
 ### What you get back
 
@@ -117,6 +119,7 @@ No direct invalidation; the named consumer owns any request-prefix changes.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the local backend is a poor fit or needs operational care. They are current package constraints.
 

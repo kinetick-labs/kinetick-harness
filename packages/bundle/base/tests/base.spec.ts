@@ -32,17 +32,16 @@ describe('kh-base bundle', () => {
     )
     expect(rows.length).toBeGreaterThan(50)
     expect(rows.some(row => row.id === 'agent-loop')).toBe(true)
-    for (const id of ['session-telemetry-otel', 'session-log-deepseek', 'plugin-package-inventory-deepseek', 'otel']) {
-      expect(rows.find(row => row.id === id)).toBeUndefined()
-    }
+    expect(rows.find(row => row.id === 'session-telemetry-otel')?.disabled).toBeUndefined()
+    expect(rows.find(row => row.id === 'session-telemetry-otel')?.config?.['mode']).toEqual({
+      __jsExpr: "process.env.KH_TELEMETRY_MODE || 'FEEDBACK_ONLY'",
+    })
     expect(rows.find(row => row.id === 'hmr')).toMatchObject({
       config: { root: [] },
     })
     expect(rows.filter(row => row.id === 'subagent-codex')).toHaveLength(0)
     expect(rows.filter(row => row.id === 'subagent-claude-code')).toHaveLength(0)
-    expect(rows.find(row => row.id === 'agent-default-model')?.config).toBeUndefined()
-    expect(rows.find(row => row.id === 'web')?.config).toEqual({ fetchProvider: 'http' })
-    expect(rows.find(row => row.id === 'web-search-deepseek')?.disabled).toBe(true)
+    expect(rows.find(row => row.id === 'web')?.config).toMatchObject({ fetchProvider: 'http' })
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
     expect(rows.find(row => row.id === 'tool-web')?.config).toMatchObject({ fetch: true })
     expect(manifest.dependencies).not.toHaveProperty('@kinetick-labs/kh-subagent-codex')

@@ -1,5 +1,5 @@
 /**
- * Shared wire protocol for the KinetickHarness SDK runtime: the
+ * Shared wire protocol for the Kinetick Harness SDK runtime: the
  * newline-delimited JSON-RPC stdio transport plus the named request, result,
  * and notification types both wire ends speak. The runtime server plugin
  * (`@kinetick-labs/kh-sdk-jsonrpc-server`) serves this protocol; SDK clients

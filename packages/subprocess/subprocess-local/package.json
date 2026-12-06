@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-subprocess-local",
-  "description": "Local-subprocess implementation of the KinetickHarness subprocess seam",
+  "description": "Local-subprocess implementation of the Kinetick Harness subprocess seam",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

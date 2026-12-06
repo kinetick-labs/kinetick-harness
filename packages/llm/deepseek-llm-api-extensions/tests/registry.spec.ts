@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import DeepSeekLlmApiExtensionRegistry from '../src/index.ts'
+import KinetickLlmApiExtensionRegistry from '../src/index.ts'
 
 declare module '@kinetick-labs/kh-deepseek-llm-api-extensions/types' {
-  interface DeepSeekLlmApiExtensionMap {
+  interface KinetickLlmApiExtensionMap {
     test_alpha: { readonly value: string }
     test_beta: readonly number[]
   }
@@ -19,11 +19,11 @@ afterEach(async () => {
 async function harness(): Promise<Context> {
   const ctx = new Context()
   contexts.push(ctx)
-  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(KinetickLlmApiExtensionRegistry)
   return ctx
 }
 
-describe('DeepSeekLlmApiExtensionRegistry', () => {
+describe('KinetickLlmApiExtensionRegistry', () => {
   it('prepares detached fields and accepts every provider exactly once', async () => {
     const ctx = await harness()
     const first = vi.fn()

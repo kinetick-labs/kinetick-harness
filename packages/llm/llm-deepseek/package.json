@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-llm-deepseek",
-  "description": "DeepSeek Messages adapter",
+  "description": "Kinetick Messages adapter",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"
@@ -28,6 +28,7 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-anonymous-user-id": "workspace:*",
     "@kinetick-labs/kh-atomic-write": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-deepseek-llm-api-extensions": "workspace:*",
@@ -50,6 +51,7 @@
     "@kinetick-labs/kh-llm-deepseek-account": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-anonymous-user-id": "workspace:*",
     "@kinetick-labs/kh-atomic-write": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-attachment-local": "workspace:*",
@@ -59,7 +61,9 @@
     "@kinetick-labs/kh-home-paths": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-plugin-package-inventory-deepseek": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-log-deepseek": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
     "@kinetick-labs/kh-http-proxy": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",

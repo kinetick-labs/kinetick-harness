@@ -4,6 +4,10 @@
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
+
+- id: plugin-package-inventory-deepseek
+  disabled: true
+
 - id: session-title-llm
   disabled: true
 
@@ -30,12 +34,12 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
           - id: deepseek-messages
-            name: DeepSeek Messages
+            name: Kinetick Messages
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
@@ -50,9 +54,3 @@
 - insert:
     - id: pending-confinement-fixture
       name: '../../../packages/shell/bash-sandbox/tests/fixtures/pending-confinement.ts'
-
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
-  config:
-    provider: deepseek-official
-    model: deepseek-flash

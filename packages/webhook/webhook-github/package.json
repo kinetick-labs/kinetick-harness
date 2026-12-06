@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-webhook-github",
-  "description": "Signed GitHub HTTP webhook adapter for the KinetickHarness webhook runtime",
+  "description": "Signed GitHub HTTP webhook adapter for the Kinetick Harness webhook runtime",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

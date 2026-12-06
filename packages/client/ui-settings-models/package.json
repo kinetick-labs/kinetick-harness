@@ -57,7 +57,8 @@
     "react": "^18.2.0",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
-    "@kinetick-labs/kh-remote-mock": "workspace:*"
+    "@kinetick-labs/kh-remote-mock": "workspace:*",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"

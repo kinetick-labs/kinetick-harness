@@ -38,7 +38,7 @@ export const Config: z<Config> = z.object({
 function sdkCommand(profile: string): Command {
   return new Command()
     .name(`kh --profile ${profile}`)
-    .description('Serve KinetickHarness SDK clients over stdio JSON-RPC.')
+    .description('Serve Kinetick Harness SDK clients over stdio JSON-RPC.')
     .helpOption('-h, --help', 'show this help')
     .addHelpText('after', `
 Example:

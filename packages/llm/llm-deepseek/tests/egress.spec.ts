@@ -37,8 +37,8 @@ import { join } from 'node:path'
 import { vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 
 let home: string
 beforeAll(() => {
@@ -55,8 +55,8 @@ afterAll(() => {
 async function streamOnce(): Promise<void> {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
-  await ctx.plugin(LlmDeepSeek, { baseURL: 'http://deepseek-probe.invalid/v1', models: [{ id: 'm' }] })
+  await ctx.plugin(KinetickLlmApiExtensionRegistry)
+  await ctx.plugin(LlmKinetick, { baseURL: 'http://deepseek-probe.invalid/v1', models: [{ id: 'm' }] })
   for await (const _chunk of ctx.llm.stream({ provider: 'deepseek-official', model: 'm', messages: [] })) {
     // The endpoint never answers; the proxy record is the assertion.
   }

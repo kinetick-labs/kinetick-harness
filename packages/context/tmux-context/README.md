@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tmux-context
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 `kh-tmux-context` lets the model identify the tmux session, window, pane, and pane-tree layout containing its agent process. It adds a durable, source-attributed reading on the first step of a turn only when that location changed. Terminals that merely inherit tmux environment variables without running in the named pane add nothing; failed queries also add nothing and do not fail the turn. This package is opt-in and is not included in the shipped Web or headless profiles.
@@ -43,7 +45,7 @@ The minimal mount needs no configuration. A positive `refreshIntervalMs` additio
 |---|---|---|
 | `refreshIntervalMs` | `0` (every changed turn) | Minimum milliseconds between durable injections in one session |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-tmux-context) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-tmux-context) is the exhaustive source for every accepted field and its JSDoc.
 
 ### When the location is known
 
@@ -85,7 +87,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [tmux location context decision record](../../../.agents/notes/archived/feature/2026-07-27-tmux-location-context.md) — design rationale for the tty-based detection and reading shape.
 - [Shell subsystem](../../../docs/subsystems/shell.md) — the executor service the read-only query runs through.
 - [Context group map](../README.md) — sibling request-context packages.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-tmux-context) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-tmux-context) — every accepted config field and its source declaration.
 
 -----
 
@@ -117,6 +119,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when tmux location context is a poor fit. They are current package constraints.
 

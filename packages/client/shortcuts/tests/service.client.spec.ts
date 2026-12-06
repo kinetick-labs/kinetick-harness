@@ -83,7 +83,7 @@ const command = { id: 'test.toggle' as ShortcutCommandId, label: () => 'Toggle',
   }, regions: ['page'] as const, modals: [],
   resolve: () => ({ status: 'handled' as const, run() {} }) }
 
-it('waits for the Desktop handshake and ignores older get, edit, and broadcast replies', async () => {
+it('waits for the Desktop hankhake and ignores older get, edit, and broadcast replies', async () => {
   const f = desktop(), first = deferred<ShortcutConfigSnapshot>()
   f.api.get.mockReturnValueOnce(first.promise)
   const { service } = mount()
@@ -135,7 +135,7 @@ it('retains accepted bindings when the Desktop bridge rejects reads and writes',
   expect((await service.edit({ type: 'reset-all' }, accepted.revision)).status).toBe('write-failed')
   expect(service.config.getSnapshot()).toBe(accepted)
   expect(error).toHaveBeenCalledExactlyOnceWith('Shortcut preference save failed', failure)
-  f.api.get.mockRejectedValueOnce(new Error('handshake failed'))
+  f.api.get.mockRejectedValueOnce(new Error('hankhake failed'))
   service.register(command)
   await vi.waitFor(() => { expect(service.config.getSnapshot().error).toBe('read') })
 })
@@ -168,7 +168,6 @@ it('persists Web edits and presents normalized bindings through the public servi
   } })
   await vi.waitFor(() => { expect(service.config.getSnapshot().status).toBe('ready') })
   const changed = vi.fn(); service.catalog.subscribe(changed)
-  ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
   ctx.locale.setLocale('zh'); expect(changed).toHaveBeenCalled()
   expect((await service.edit({ type: 'set', id: command.id, binding: null }, service.config.getSnapshot().revision)).status).toBe('saved')
   expect(service.catalog.getSnapshot()[0]?.keys).toEqual([])

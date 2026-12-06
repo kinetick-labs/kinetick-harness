@@ -6,4 +6,6 @@ head:
       content: 0; url=./guide/quickstart
 ---
 
-# KinetickHarness
+# Kinetick Harness
+
+English | [中文](index.zh.md)

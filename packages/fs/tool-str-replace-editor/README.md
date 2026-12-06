@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-str-replace-editor
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 `kh-tool-str-replace-editor` provides a standalone model-facing `str_replace_editor` tool over `ctx.fs`: `view` shows numbered file content or a shallow directory listing, `create` makes a new file, `str_replace` applies a unique literal replacement, and `insert` adds lines at a chosen boundary. It is composable with persistent Bash, one-shot Bash, sandboxed Bash, or another terminal surface. Mutations obey the same read-before-edit policy and sandbox fence as the rest of the fs family, enforced by whichever backend and policy plugins are mounted. Choose it when a deployment wants the Claude-Code-style single editor tool with absolute paths; the `kh-tool-fs` package provides the alternative `read`/`write`/`edit` suite.
@@ -88,7 +90,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [tool-fs](../tool-fs/README.md) — the alternative `read`/`write`/`edit` tool suite.
 - [fs-observation-policy](../fs-observation-policy/README.md) — the policy plugin that guards mutations through the `fs/*` events.
 - [fs-sandbox](../fs-sandbox/README.md) — the sandbox-enforcing backend that fences mutations.
-- [Generated tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-str-replace-editor) — the exhaustive schema this package registers.
+- [Generated tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-tool-str-replace-editor) — the exhaustive schema this package registers.
 
 -----
 
@@ -99,7 +101,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 #### What the model sees
 
-The generated [`str_replace_editor` schema](../../../docs/tool-catalog.md#kinetick-labskh-tool-str-replace-editor), including the configured `description`. The plugin contributes no standalone system-prompt section.
+The generated [`str_replace_editor` schema](../../../docs/tool-catalog.md#deepseek-aikh-tool-str-replace-editor), including the configured `description`. The plugin contributes no standalone system-prompt section.
 
 #### Token effect
 
@@ -126,6 +128,7 @@ Append-only tool results follow the reusable request prefix.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the editor tool is a poor fit or needs special operational care. They are current package constraints, not a general editor comparison or a task backlog.
 

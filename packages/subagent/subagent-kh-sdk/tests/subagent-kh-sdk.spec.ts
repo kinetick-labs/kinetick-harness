@@ -1,7 +1,7 @@
 /**
  * Keyless integration tests for the SDK subagent backend. Each spawns a REAL
  * subprocess — the SDK client package's scripted fake runtime — and drives it
- * through the REAL backend over real stdio JSON-RPC, so the handshake, the
+ * through the REAL backend over real stdio JSON-RPC, so the hankhake, the
  * turn round-trip, stop-reason mapping, cancellation, env scrubbing, and
  * quiescent disposal are all exercised end to end. No model, no key.
  */
@@ -16,14 +16,14 @@ import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { Agent, AgentOptions } from '@kinetick-labs/kh-agent'
 import {
-  DeepSeekHarness,
+  KinetickHarness,
   HarnessClient,
   HarnessSession,
   SdkProtocolError,
 } from '@kinetick-labs/kh-sdk-client'
-import { createProcessDeepSeekHarness } from '../../../sdk/client/src/api.ts'
+import { createProcessKinetickHarness } from '../../../sdk/client/src/api.ts'
 import type { RuntimeProcessOptions } from '../../../sdk/client/src/launch.ts'
-import type { DeepSeekHarnessOptions } from '@kinetick-labs/kh-sdk-client'
+import type { KinetickHarnessOptions } from '@kinetick-labs/kh-sdk-client'
 import { ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import * as sdk from '../src/index.ts'
 import {
@@ -42,7 +42,7 @@ const existingPatch = fileURLToPath(new URL(
   import.meta.url,
 ))
 const defaultCreateHarness = runInternals.createHarness.bind(runInternals)
-let createdHarnessOptions: DeepSeekHarnessOptions[] = []
+let createdHarnessOptions: KinetickHarnessOptions[] = []
 
 beforeEach(() => {
   createdHarnessOptions = []
@@ -60,7 +60,7 @@ beforeEach(() => {
       ...options.disposeEofGraceMs === undefined ? {} : { disposeEofGraceMs: options.disposeEofGraceMs },
       ...options.disposeGraceMs === undefined ? {} : { disposeGraceMs: options.disposeGraceMs },
     }
-    return createProcessDeepSeekHarness(runtime, options)
+    return createProcessKinetickHarness(runtime, options)
   }
 })
 
@@ -155,7 +155,7 @@ describe('sdkChildOutcome', () => {
 describe('kh-subagent-kh-sdk provider', () => {
   it('constructs the production kh-backed harness lazily', async () => {
     const harness = defaultCreateHarness({})
-    expect(harness).toBeInstanceOf((await import('@kinetick-labs/kh-sdk-client')).DeepSeekHarness)
+    expect(harness).toBeInstanceOf((await import('@kinetick-labs/kh-sdk-client')).KinetickHarness)
     await harness.close()
   })
 
@@ -413,7 +413,7 @@ describe('kh-subagent-kh-sdk provider', () => {
 
   it('reports only safe shutdown facts when cancelled startup rollback fails', async () => {
     const rawCleanup = 'cancelled shutdown leaked SECRET_TOKEN'
-    const spy = vi.spyOn(DeepSeekHarness.prototype, 'close').mockImplementation(async function (this: DeepSeekHarness) {
+    const spy = vi.spyOn(KinetickHarness.prototype, 'close').mockImplementation(async function (this: KinetickHarness) {
       spy.mockRestore()
       await this.close()
       throw new Error(rawCleanup)
@@ -447,8 +447,8 @@ describe('kh-subagent-kh-sdk provider', () => {
 
   it('keeps an initialize failure authoritative when a later abort flag is already set', async () => {
     const rawFailure = new SdkProtocolError('scripted initialize rejection')
-    const start = vi.spyOn(DeepSeekHarness.prototype, 'start').mockRejectedValue(rawFailure)
-    const close = vi.spyOn(DeepSeekHarness.prototype, 'close').mockResolvedValue()
+    const start = vi.spyOn(KinetickHarness.prototype, 'start').mockRejectedValue(rawFailure)
+    const close = vi.spyOn(KinetickHarness.prototype, 'close').mockResolvedValue()
     try {
       const controller = new AbortController()
       const pending = startSdkRun(request('p', controller.signal), {
@@ -524,11 +524,11 @@ describe('kh-subagent-kh-sdk provider', () => {
     await ctx.fiber.dispose()
   })
 
-  it('cancelling between handshake and publish rejects start after reap', async ({ task }) => {
+  it('cancelling between hankhake and publish rejects start after reap', async ({ task }) => {
     // The abort lands while the child is INSIDE initialize (ready-file
-    // handshake window): the fake touches READY, we abort, then GO lets the
-    // handshake complete — so the post-race `flags.cancelled` recheck must
-    // reject even though the handshake itself succeeded.
+    // hankhake window): the fake touches READY, we abort, then GO lets the
+    // hankhake complete — so the post-race `flags.cancelled` recheck must
+    // reject even though the hankhake itself succeeded.
     const tmp = mkdtempSync(join(tmpdir(), 'subagent-kh-sdk-midcancel-'))
     const ready = join(tmp, 'ready')
     const go = join(tmp, 'go')
@@ -556,7 +556,7 @@ describe('kh-subagent-kh-sdk provider', () => {
       )
       try {
         await waitForFile(ready, task.timeout)
-        controller.abort('mid-handshake')
+        controller.abort('mid-hankhake')
         writeFileSync(go, 'go\n')
         await expect(pending).rejects.toThrow('aborted before the SDK child started')
       } finally {
@@ -698,7 +698,7 @@ describe('kh-subagent-kh-sdk provider', () => {
     await ctx.fiber.dispose()
   })
 
-  it('rejects after reaping when the child dies before the handshake', async () => {
+  it('rejects after reaping when the child dies before the hankhake', async () => {
     const rawStderr = 'scripted boot failure at /private/path SECRET_TOKEN'
     const ctx = await setup({ FAKE_EXIT_BEFORE_INIT: '1', FAKE_STDERR: rawStderr })
     const failure = await ctx.subagents.start('kh-sdk', request()).then(
@@ -723,7 +723,7 @@ describe('kh-subagent-kh-sdk provider', () => {
     await ctx.fiber.dispose()
   })
 
-  it('cancelling mid-handshake rejects start after reaping the child', async () => {
+  it('cancelling mid-hankhake rejects start after reaping the child', async () => {
     const controller = new AbortController()
     const spec: SdkRunSpec = {
       profile: 'sdk',
@@ -791,7 +791,7 @@ describe('kh-subagent-kh-sdk provider', () => {
     const ctx = await setup()
     const run = await ctx.subagents.start('kh-sdk', request())
     await run.result
-    const spy = vi.spyOn(DeepSeekHarness.prototype, 'close').mockImplementation(async function (this: DeepSeekHarness) {
+    const spy = vi.spyOn(KinetickHarness.prototype, 'close').mockImplementation(async function (this: KinetickHarness) {
       spy.mockRestore()
       await this.close()
       throw new Error(rawCleanup)

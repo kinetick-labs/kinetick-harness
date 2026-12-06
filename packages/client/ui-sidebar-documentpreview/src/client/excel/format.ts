@@ -1,7 +1,7 @@
-/** Filename-to-parser selection kept outside the heavy spreadsheet chunk. */
+/** Filename-to-parser selection kept outside the heavy spreakheet chunk. */
 import { ExcelPreviewError } from './error.ts'
 
-/** File formats admitted by the spreadsheet preview. */
+/** File formats admitted by the spreakheet preview. */
 export type ExcelFormat = 'xlsx' | 'xls' | 'csv' | 'tsv'
 
 /**

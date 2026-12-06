@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-scope",
-  "description": "Scoped-context registration primitive (scope tags, scope-filtered event dispatch) for the KinetickHarness",
+  "description": "Scoped-context registration primitive (scope tags, scope-filtered event dispatch) for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

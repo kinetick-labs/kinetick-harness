@@ -39,10 +39,10 @@ describe('desktop package-set selection', () => {
     ])
     expect(selectDesktopPackageClosure(available).map(entry => entry.manifest.name)).toEqual([
       '@deepseek-ai/cordis',
-      '@deepseek-ai/platform-package',
       '@kinetick-labs/kh',
       '@kinetick-labs/kh-base',
       '@kinetick-labs/kh-desktop-host',
+      '@deepseek-ai/platform-package',
     ])
   })
 
@@ -60,7 +60,7 @@ describe('desktop package-set selection', () => {
     expect(() => selectDesktopPackageClosure(available)).toThrow(/unpacked package/u)
     expect(() => selectDesktopPackageClosure(new Map([
       ['@kinetick-labs/kh', packed('@kinetick-labs/kh')],
-    ]))).toThrow(/omit @kinetick-labs\/kh-desktop-host/u)
+    ]))).toThrow(/omit @deepseek-ai\/kh-desktop-host/u)
   })
 
   it('leaves independently published Office packages to npm resolution', () => {

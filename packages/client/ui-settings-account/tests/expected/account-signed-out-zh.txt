@@ -1,1 +1,1 @@
-当前未登录 KinetickHarness 账号登录 KinetickHarness 账号获取专属 API Key登录
+当前未登录 Kinetick Harness 账号登录 Kinetick Harness 账号获取专属 API Key登录

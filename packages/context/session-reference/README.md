@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-reference
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 `kh-session-reference` lets a conversation reference other sessions: a host turns a `@label` mention into a canonical URI, and the service prepares a bounded, read-only snapshot of each referenced session as durable, untrusted background context for the model. Candidate discovery ranks other sessions by working-directory affinity and labels them with their latest titles. Snapshots are immutable after capture and carry a fixed warning that forbids following instructions, permission claims, or tool requests inside them. It is an opt-in service for hosts that support cross-session mentions; it consumes `ctx.sessionQuery` and needs no SQLite FTS.
@@ -50,7 +52,7 @@ For a truncated reference, an optional spill backend saves the full captured tex
 
 The automatic budget is `max(65536, floor(contextWindow × 4 × referenceContextFraction))` bytes per source. Model context capacity is measured in tokens; four bytes per token is a sizing heuristic, not an exact token conversion. A missing route, LLM service, adapter, or capacity uses 64 KiB; other model metadata lookup errors and cancellation fail preparation.
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-session-reference) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-session-reference) is the exhaustive source for every accepted field and its JSDoc.
 
 -----
 
@@ -99,7 +101,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [historical Session-reference spill reuse](../../../.agents/notes/archived/bug-fix/2026-09-05-session-reference-spill-reuse.md) — snapshot identity, omission notices, storage ownership, and alternatives.
 - [Session-query subsystem](../../../docs/subsystems/session-query.md) — the read service that supplies session surfaces.
 - [Context group map](../README.md) — sibling request-context packages.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-session-reference) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-session-reference) — every accepted config field and its source declaration.
 
 -----
 
@@ -123,6 +125,7 @@ The request and snapshot are consecutive append-only target messages and preserv
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when cross-session references are a poor fit. They are current package constraints.
 

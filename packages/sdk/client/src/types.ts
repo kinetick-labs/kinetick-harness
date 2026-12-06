@@ -40,7 +40,7 @@ export interface HarnessClientOptions {
    * for the shared scrub-then-merge base).
    */
   env?: NodeJS.ProcessEnv
-  /** Bound (ms) on the initial profile handshake (default 10000). */
+  /** Bound (ms) on the initial profile hankhake (default 10000). */
   initializeTimeoutMs?: number
   /** Per-request timeout (ms); `undefined` waits indefinitely (a turn can legitimately run long). */
   requestTimeoutMs?: number
@@ -52,8 +52,8 @@ export interface HarnessClientOptions {
   disposeGraceMs?: number
 }
 
-/** Options for the high-level {@link DeepSeekHarness} wrapper. */
-export interface DeepSeekHarnessOptions extends HarnessClientOptions {
+/** Options for the high-level {@link KinetickHarness} wrapper. */
+export interface KinetickHarnessOptions extends HarnessClientOptions {
   /** Workspace cwd recorded on every SDK-created session (default: the process cwd, else `process.cwd()`). */
   cwd?: string
   /** Provider route for SDK-created agents (default `deepseek-official`). */

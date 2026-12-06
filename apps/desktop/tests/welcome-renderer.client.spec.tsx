@@ -11,11 +11,13 @@ import type { WelcomeSaveResult, WelcomeNotice } from '../src/welcome-api.ts'
 const html = readFileSync(join(import.meta.dirname, '../renderer/welcome.html'), 'utf8')
 afterEach(cleanup)
 
-function mount(language = 'en', takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined)) {
+function mount(language = 'zh-CN', takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined)) {
   cleanup()
   const stopAccount = vi.fn()
   const api = {
     takeNotice,
+    analytics: vi.fn(async (_event: string, _attributes: object) => {}),
+    analyticsEnabled: async () => true,
     onAccountState: vi.fn((_listener: (state: AccountView) => void) => stopAccount),
     startSignIn: vi.fn(async (): Promise<AccountView> => ({ links: { usageUrl: 'http://localhost/usage', topUpUrl: 'http://localhost/top_up' }, status: 'signed-out', attempt: null })),
     cancelSignIn: vi.fn(async (): Promise<AccountView> => ({ links: { usageUrl: 'http://localhost/usage', topUpUrl: 'http://localhost/top_up' }, status: 'signed-out', attempt: null })),
@@ -46,7 +48,7 @@ function mount(language = 'en', takeNotice = vi.fn<() => Promise<WelcomeNotice |
 }
 
 describe('desktop welcome presentation', () => {
-  it.each(['en', 'en'])('renders the %s entry and API-key step', async (language) => {
+  it.each(['zh-CN', 'en'])('renders the %s entry and API-key step', async (language) => {
     const view = mount(language)
     expect(view.document.documentElement.lang).toBe(language)
     expect(view.document.querySelector('img')!.getAttribute('src')).toBe('assets/welcome-brand.svg')
@@ -154,7 +156,7 @@ describe('desktop welcome presentation', () => {
   })
 })
 
-it.each(['en', 'en'])('renders %s timeout with manual retry and API-key alternative', async (language) => {
+it.each(['zh-CN', 'en'])('renders %s timeout with manual retry and API-key alternative', async (language) => {
   const view = mount(language)
   const receive = (state: AccountView) => { act(() => { view.api.onAccountState.mock.calls[0]![0](state) }) }
   receive({ status: 'signed-out', links: { usageUrl: '', topUpUrl: '' }, attempt: { id: 'expired' as NonNullable<AccountView['attempt']>['id'], phase: 'expired' } })
@@ -167,7 +169,7 @@ it.each(['en', 'en'])('renders %s timeout with manual retry and API-key alternat
   expect(view.document.querySelector('#key-form')!.hasAttribute('hidden')).toBe(false)
 })
 
-it.each(['en', 'en'])('renders %s browser fallback and copies only the active login link', async (language) => {
+it.each(['zh-CN', 'en'])('renders %s browser fallback and copies only the active login link', async (language) => {
   const view = mount(language)
   const receive = (state: AccountView) => { act(() => { view.api.onAccountState.mock.calls[0]![0](state) }) }
   const waiting: AccountView = { status: 'signed-out', links: { usageUrl: '', topUpUrl: '' },
@@ -262,7 +264,7 @@ it.each(['copied', 'failed'] as const)('restores the copy action after %s feedba
   }
 })
 
-it.each(['en', 'en'])('keeps the expiry notice visible after returning to Welcome: %s', async (language) => {
+it.each(['zh-CN', 'en'])('keeps the expiry notice visible after returning to Welcome: %s', async (language) => {
   vi.useFakeTimers()
   try {
     const takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined).mockResolvedValueOnce('session-expired')
@@ -313,7 +315,8 @@ it('ignores a notification received after its renderer unmounts', async () => {
   expect(screen.queryByRole('alert')).toBeNull()
 })
 
-it.each(['en', 'en'])('returns from completed sign-in to the initial page after sign-out: %s', async (language) => {
+
+it.each(['zh-CN', 'en'])('returns from completed sign-in to the initial page after sign-out: %s', async (language) => {
   const view = mount(language)
   const publish = view.api.onAccountState.mock.calls[0]![0]
   const links = { usageUrl: 'https://example.test/usage', topUpUrl: 'https://example.test/top_up' }
@@ -324,4 +327,17 @@ it.each(['en', 'en'])('returns from completed sign-in to the initial page after 
   expect(view.button('#sign-in').closest('[hidden]')).toBeNull()
   expect(view.document.querySelector<HTMLElement>('#auth-page')!.hidden).toBe(true)
   await expect(view.copy()).toMatchFileSnapshot(`./expected/welcome/${language}.expected.txt`)
+})
+
+it('reports each return to the welcome entry once, including account cancellation', async () => {
+  const view = mount()
+  expect(view.api.analytics).not.toHaveBeenCalled()
+  fireEvent.click(view.button('#api-key'))
+  fireEvent.click(view.button('#back-to-login'))
+  expect(view.api.analytics.mock.calls.map(([action]) => action)).toEqual(['auth_page_click', 'auth_page_view'])
+  const pending = Promise.withResolvers<AccountView>()
+  view.api.startSignIn.mockReturnValueOnce(pending.promise)
+  fireEvent.click(view.button('#sign-in'))
+  await act(async () => { pending.resolve({ links: { usageUrl: 'http://localhost/usage', topUpUrl: 'http://localhost/top_up' }, status: 'signed-out', attempt: null }) })
+  expect(view.api.analytics.mock.calls.map(([action]) => action)).toEqual(['auth_page_click', 'auth_page_view', 'auth_page_click', 'auth_page_view'])
 })

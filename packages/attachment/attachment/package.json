@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-attachment",
-  "description": "Durable immutable attachment storage seam for the KinetickHarness",
+  "description": "Durable immutable attachment storage seam for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

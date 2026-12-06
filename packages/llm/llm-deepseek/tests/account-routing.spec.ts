@@ -1,6 +1,6 @@
 /** Account route cancellation uses the real loop, registry, and tool lifecycle. */
 import { afterEach, expect, it, vi } from 'vitest'
-import { installAccountTaskCancellation, type DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
+import { installAccountTaskCancellation, type KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime, { createUserMessage, LlmAdapter, type GenerateOptions, type StreamChunk, ToolCallId } from '@kinetick-labs/kh-llm'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
@@ -9,7 +9,7 @@ import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime, { defineContentToolFixture } from '@kinetick-labs/kh-tools'
-import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as Kinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
 import { assemble } from './assemble.ts'
 
@@ -28,7 +28,7 @@ async function harness() {
     await ctx.plugin(plugin)
   }
   await ctx.plugin(AgentLoop, { agents: [] })
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
   return ctx
 }
@@ -47,7 +47,7 @@ it('never falls back to an API key while signed out', async () => {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-account', model: 'deepseek-v4-flash', messages: [] })
@@ -154,14 +154,15 @@ it('does not infer a provider while the first request is still being prepared', 
   expect(agent.session.snapshotEvents().at(-1)?.data).toMatchObject({ reason: { kind: 'error', error: { code: 'ACCOUNT_SIGN_IN_REQUIRED' } } })
 })
 
+
 it('never borrows an account token for a missing API key', async () => {
   vi.stubEnv('DEEPSEEK_API_KEY', '')
   const ctx = new Context()
   contexts.push(ctx)
   const resolveToken = vi.fn(async (_url: string) => 'fixture-account-token')
-  ctx.provide('deepseekAccount', { resolveToken: (url: string): Promise<string | undefined> => resolveToken(url) } as DeepSeekAccount)
+  ctx.provide('deepseekAccount', { resolveToken: (url: string): Promise<string | undefined> => resolveToken(url) } as KinetickAccount)
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-official', model: 'deepseek-v4-flash', messages: [] })
@@ -170,9 +171,10 @@ it('never borrows an account token for a missing API key', async () => {
   expect(fetch).not.toHaveBeenCalled()
 })
 
+
 it('propagates account sign-out to the HTTP request signal', async () => {
   const ctx = await harness()
-  ctx.provide('deepseekAccount', { resolveToken: async (_url: string) => 'fixture-account-token' } as DeepSeekAccount)
+  ctx.provide('deepseekAccount', { resolveToken: async (_url: string) => 'fixture-account-token' } as KinetickAccount)
   const started = Promise.withResolvers<AbortSignal>()
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
     const signal = init!.signal!
@@ -190,6 +192,7 @@ it('propagates account sign-out to the HTTP request signal', async () => {
   expect(signal.aborted).toBe(true)
   expect(agent.session.snapshotEvents().at(-1)?.data).toMatchObject({ reason: { kind: 'aborted', reason: { kind: 'hook', reason: 'deepseek-account/signed-out' } } })
 })
+
 
 it('cancels an account child without stopping its API-key parent', async () => {
   const ctx = await harness()
@@ -221,7 +224,7 @@ it('hides signed-out account models while retaining the official catalog without
   vi.stubEnv('DEEPSEEK_API_KEY', '')
   const ctx = await harness()
   let token: string | undefined
-  ctx.provide('deepseekAccount', { resolveToken: async (url: string) => new URL(url).origin === 'https://api.deepseek.com' ? token : undefined } as DeepSeekAccount)
+  ctx.provide('deepseekAccount', { resolveToken: async (url: string) => new URL(url).origin === 'https://api.deepseek.com' ? token : undefined } as KinetickAccount)
   expect(await ctx.llm.listModels('deepseek-account')).toEqual([])
   expect(await ctx.llm.listModels('deepseek-official')).not.toHaveLength(0)
   token = 'fixture-account-token'
@@ -236,7 +239,7 @@ it('hides signed-out account models while retaining the official catalog without
 
 it('surfaces credential storage failures during catalog discovery', async () => {
   const ctx = await harness()
-  ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => { throw new Error('storage unavailable') } } as DeepSeekAccount)
+  ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => { throw new Error('storage unavailable') } } as KinetickAccount)
   await expect(ctx.llm.listModels('deepseek-account')).rejects.toThrow('storage unavailable')
 })
 

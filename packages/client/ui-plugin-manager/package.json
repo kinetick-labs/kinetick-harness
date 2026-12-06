@@ -72,7 +72,8 @@
     "react-dom": "^18.2.0",
     "@kinetick-labs/kh-util-crypto": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings": "workspace:*",
-    "@kinetick-labs/kh-plugin-manager": "workspace:*"
+    "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
   },
   "files": [
     "lib/index.js",

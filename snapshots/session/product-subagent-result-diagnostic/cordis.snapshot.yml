@@ -6,7 +6,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
@@ -23,9 +23,3 @@
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
-
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
-  config:
-    provider: deepseek-official
-    model: deepseek-flash

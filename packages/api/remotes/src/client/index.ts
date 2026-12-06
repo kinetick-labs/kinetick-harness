@@ -1,6 +1,8 @@
 /** Platform-neutral assembly of generated Host Remote contributions. */
 
 import type { Context } from '@deepseek-ai/cordis'
+import productAnalyticsRemote from '@kinetick-labs/kh-client-product-analytics/remote'
+export type {} from '@kinetick-labs/kh-client-product-analytics/remote'
 import agentPresetsRemote from '@kinetick-labs/kh-agent-preset-registry/remote'
 import userQuestionsRemote from '@kinetick-labs/kh-user-questions/remote'
 import commandsRemote from '@kinetick-labs/kh-commands/remote'
@@ -177,7 +179,7 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
   const disposers: Array<() => Promise<void>> = []
   try {
     for (const contribution of [
-      agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
+      productAnalyticsRemote, agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
       goalsRemote, llmRemote, dynamicRemote, scheduleRemote,
       pluginInventoryRemote, pluginManagerRemote, pluginRegistryProbeRemote, messageFeedbackRemote, sessionFeedbackRemote,
       fileUploadsRemote, sessionReferencesRemote,

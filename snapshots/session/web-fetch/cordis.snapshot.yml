@@ -10,7 +10,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
@@ -29,9 +29,3 @@
   name: '@kinetick-labs/kh-tool-web'
   config:
     search: false
-
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
-  config:
-    provider: deepseek-official
-    model: deepseek-flash

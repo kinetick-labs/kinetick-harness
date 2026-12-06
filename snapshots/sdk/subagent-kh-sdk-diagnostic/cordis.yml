@@ -17,6 +17,11 @@
     root: !!js khHomePath('sessions')
     compression: !!js "process.env.KH_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
+- id: session-log-deepseek
+  name: '@kinetick-labs/kh-session-log-deepseek'
+  config:
+    enabled: true
+
 - insert:
     - id: subagent-kh-sdk-diagnostic
       name: '@kinetick-labs/kh-subagent-kh-sdk'
@@ -29,12 +34,13 @@
         provider: mock
         model: mock-echo
         env:
+          KH_TELEMETRY_DISABLED: '1'
           KH_TEST_CHILD_FAILURE: '1'
     - id: tool-subagent-kh-sdk-diagnostic
       name: '@kinetick-labs/kh-tool-subagent'
       config:
         provider: kh-sdk-diagnostic
-        toolName: subagent_dsh_sdk
+        toolName: subagent_kh_sdk
         backgroundMode: one-shot
         maxDepth: provider-managed
     - id: subagent-kh-sdk-diagnostic-background
@@ -48,13 +54,14 @@
         provider: mock
         model: mock-echo
         env:
+          KH_TELEMETRY_DISABLED: '1'
           KH_TEST_CHILD_FAILURE: '1'
           FAKE_INIT_GO: .kh-sdk-background-release
     - id: tool-subagent-kh-sdk-diagnostic-background
       name: '@kinetick-labs/kh-tool-subagent'
       config:
         provider: kh-sdk-diagnostic-background
-        toolName: subagent_dsh_sdk_background
+        toolName: subagent_kh_sdk_background
         backgroundMode: one-shot
         maxDepth: provider-managed
     - id: release-kh-sdk-background-on-job-output

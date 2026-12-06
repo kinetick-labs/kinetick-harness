@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-sandbox",
-  "description": "Abstract process-sandbox seam (ctx.sandbox) for the KinetickHarness: same-world confinement vocabulary and the SandboxProvider contract",
+  "description": "Abstract process-sandbox seam (ctx.sandbox) for the Kinetick Harness: same-world confinement vocabulary and the SandboxProvider contract",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

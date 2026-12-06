@@ -97,9 +97,9 @@ async function harness(logged?: {
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(AgentRegistry)
-  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('DeepSeek', [
-    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'DeepSeek Chat' },
-    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', description: 'Reasoning model' },
+  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('Kinetick', [
+    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'Kinetick Chat' },
+    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'Kinetick Reasoner', description: 'Reasoning model' },
   ], REASONING))
   ctx.llm.registerAdapter(['broken'], new CatalogAdapter('Broken Provider', new Error('catalog offline')))
   ctx.llm.registerAdapter(['metadata-broken'], new CatalogAdapter('Metadata Broken', [
@@ -395,12 +395,7 @@ describe('Web session model selection', () => {
     }])
     await ctx.agentDefaultModel.saveSelection({ provider: 'removed', model: 'saved' })
     const controller = createSessionTestController(ctx, {
-      defaultModelSelection: () => {
-        const selection = ctx.agentDefaultModel.currentSelection()
-        if (selection === undefined) throw new Error('test default model is configured')
-        return selection
-      },
-      cwd: '/tmp',
+      defaultModelSelection: () => ctx.agentDefaultModel.currentSelection(), cwd: '/tmp',
     })
     await controller.initializeDefaultModel()
     expect(describe).toHaveBeenCalledWith('CUSTOM_API_KEY')
@@ -426,12 +421,12 @@ describe('Web session model selection', () => {
     })
     expect(catalog.groups).toEqual([{
       id: 'deepseek-official',
-      name: 'DeepSeek',
+      name: 'Kinetick',
       models: [
-        { id: 'deepseek-chat', name: 'DeepSeek Chat', reasoning: REASONING },
+        { id: 'deepseek-chat', name: 'Kinetick Chat', reasoning: REASONING },
         {
           id: 'deepseek-reasoner',
-          name: 'DeepSeek Reasoner',
+          name: 'Kinetick Reasoner',
           description: 'Reasoning model',
           reasoning: REASONING,
         },
@@ -471,9 +466,6 @@ describe('Web session model selection', () => {
     })
 
     const catalog = await buildModelCatalog(ctx)
-    vi.spyOn(ctx.agentDefaultModel, 'currentSelection').mockReturnValueOnce(undefined)
-    const withoutDefault = await buildModelCatalog(ctx)
-    expect(withoutDefault).not.toHaveProperty('default')
     expect(catalog.groups).toEqual(expect.arrayContaining([
       { id: 'plain', name: 'Plain', models: [{ id: 'plain-model', name: 'Plain Model' }] },
       {
@@ -749,9 +741,7 @@ describe('Web session model selection', () => {
     expect(admitted).toMatchObject({ ok: true, value: { accepted: true } })
     expect(followup).toHaveBeenCalledOnce()
     const unavailableCatalog = await buildModelCatalog(ctx)
-    const unavailableSelection = currentSelection(ctx, sessionId)
-    if (unavailableSelection === undefined) throw new Error('expected a session selection')
-    expect(unavailableCatalog.routableProviders.includes(unavailableSelection.provider)).toBe(false)
+    expect(unavailableCatalog.routableProviders.includes(currentSelection(ctx, sessionId).provider)).toBe(false)
 
     expect(await remote.selectModel(request({
       sessionId, provider: 'deepseek-official', model: 'unlisted-but-served',
@@ -898,12 +888,7 @@ it('initializes the account model without reasoning metadata and rejects an empt
     { provider: 'deepseek-account', id: 'basic', name: 'Basic' },
   ]))
   const controller = createSessionTestController(ctx, {
-    defaultModelSelection: () => {
-      const selection = ctx.agentDefaultModel.currentSelection()
-      if (selection === undefined) throw new Error('test default model is configured')
-      return selection
-    },
-    cwd: '/tmp',
+    defaultModelSelection: () => ctx.agentDefaultModel.currentSelection(), cwd: '/tmp',
   })
   await controller.initializeDefaultModel()
   expect(ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'deepseek-account', model: 'basic' })

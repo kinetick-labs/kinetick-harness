@@ -82,6 +82,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime)('Excel validation sco
       env: {
         KH_PRIMARY_RUNTIME: runtime,
         KH_PERMISSION_MODE: 'danger-full-access',
+        KH_TELEMETRY_DISABLED: '1',
         KH_TOOLS_MODE: 'native',
       },
       async prepare(cwd) {

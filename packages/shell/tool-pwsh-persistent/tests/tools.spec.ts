@@ -194,7 +194,7 @@ class StubTerminalSession implements TerminalBackendSession {
       return this.operation(Promise.resolve(this.result(this.motd, 'stdin_read')), incremental)
     }
     if (this.mode === 'status-tail' || this.mode === 'continue-status-tail') {
-      const prefix = this.mode === 'status-tail' ? `${start ?? ''}\nkept  \ndsh> \n${end ?? ''}` : ''
+      const prefix = this.mode === 'status-tail' ? `${start ?? ''}\nkept  \nkh> \n${end ?? ''}` : ''
       const fragment = this.statusChunks.shift()
       if (fragment === undefined) throw new Error('missing scripted completion fragment')
       const output = prefix + fragment
@@ -392,7 +392,7 @@ describe('tool-pwsh-persistent', () => {
 
     const result = await call(ctx, owner, 'padded completion')
     expect(result.isError).not.toBe(true)
-    expect(text(result)).toBe('kept  \ndsh> ' + (exitCode === 0 ? '' : `\n[exit code: ${exitCode}]`))
+    expect(text(result)).toBe('kept  \nkh> ' + (exitCode === 0 ? '' : `\n[exit code: ${exitCode}]`))
     expect(session.sends).toBe(2)
   })
 
@@ -405,7 +405,7 @@ describe('tool-pwsh-persistent', () => {
     session.statusChunks = [tail.slice(0, split), tail.slice(split)]
     const send = vi.spyOn(session, 'startSend')
 
-    expect(text(await call(ctx, owner, 'split completion'))).toBe('kept  \ndsh> \n[exit code: 7]')
+    expect(text(await call(ctx, owner, 'split completion'))).toBe('kept  \nkh> \n[exit code: 7]')
     expect(send).toHaveBeenCalledTimes(2)
     expect(send.mock.calls[1]?.[0]).toMatchObject({ text: '', submit: false })
   })
@@ -660,6 +660,7 @@ describe('tool-pwsh-persistent', () => {
       await Promise.all([running, queued])
     }
   })
+
 
   it('settles cancellation during the first spawn and releases queued work', async () => {
     const { ctx, owner, stub } = await setup()

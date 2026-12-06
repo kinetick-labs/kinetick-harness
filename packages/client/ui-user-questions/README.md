@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-user-questions
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 The Web client shows an agent's question beside the chat input. Users choose options, enter text, skip questions, and submit one answer batch. A timed card counts down; focus pauses it, editing or `Take time` holds it, and expiry lets the agent continue while the question stays answerable. Closing a card linked to a tool call hides it; its tool row reopens it and later shows recorded answers. The Host preserves the question across restart, while this browser preserves unfinished input across reload.
@@ -41,7 +43,7 @@ A `plan-review` intent — set by `kh-plan-mode` on the `exit_plan_mode` review 
 
 ### Failure and recovery
 
-An answer field autofocuses only when its answer channel is ready and no countdown exists. Manual focus and blur during the claim handshake are retained: the countdown starts paused only if the answer surface still has focus when the remaining duration arrives.
+An answer field autofocuses only when its answer channel is ready and no countdown exists. Manual focus and blur during the claim hankhake are retained: the countdown starts paused only if the answer surface still has focus when the remaining duration arrives.
 
 Returning a local answer does not release its foreground claim: the Host closes that stream after accepting the waterfall outcome. The plugin owns the claim through this delivery interval. Explicit delegation releases it before calling the next answerer, and plugin disposal cancels any remaining claims.
 
@@ -108,6 +110,7 @@ No direct invalidation; `kh-tool-ask-user` owns the model-visible tool call and 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define question-card ownership and cross-client behavior; they are current package constraints.
 

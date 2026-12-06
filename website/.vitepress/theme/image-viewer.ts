@@ -74,7 +74,6 @@ export class ImageViewer {
   }
 
   #scan(): void {
-    void this.language()
     const images = new Set(Array.from(this.doc.querySelectorAll<HTMLImageElement>('.vp-doc p > img')).filter((image) => {
       const entry = this.#entries.get(image)
       return image.complete && image.naturalWidth > 0 && image.naturalHeight > 0 && image.alt.trim()

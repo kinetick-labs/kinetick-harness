@@ -476,7 +476,7 @@ describe('prompt and cancel errors', () => {
   it('routes an addressed child through non-activating history, continuation prompt, and interrupt only', async ({ mock, start }) => {
     const session = await sessionBench(mock, start, SID, { address: CHILD, parentAvailable: true })
     await session.open()
-    const prompted = await session.prompt([{ type: 'text', text: 'Continue' }], 'queue')
+    const prompted = await session.prompt([{ type: 'text', text: '继续' }], 'queue')
     const steered = await session.prompt([{ type: 'text', text: '现在处理' }], 'steer')
     const cancelled = await session.cancel()
 
@@ -493,7 +493,7 @@ describe('prompt and cancel errors', () => {
         requestId: expect.any(String) as unknown as string,
         ...CHILD,
         delivery: 'queue',
-        content: [{ type: 'text', text: 'Continue' }],
+        content: [{ type: 'text', text: '继续' }],
         clientTimeZone: TIME_ZONE,
       },
       {
@@ -552,7 +552,7 @@ describe('prompt and cancel errors', () => {
 
     const prompted = await session.prompt([
       { type: 'file', receiptId: 'receipt' as never },
-      { type: 'text', text: 'Continue' },
+      { type: 'text', text: '继续' },
     ], 'queue')
 
     expect(prompted).toMatchObject({
@@ -571,7 +571,7 @@ describe('prompt and cancel errors', () => {
       'subagent/not-resumable', 'subagent cannot be resumed', { childSessionId: SID },
     )))
     await session.open()
-    const prompted = await session.prompt([{ type: 'text', text: 'Continue' }], 'queue')
+    const prompted = await session.prompt([{ type: 'text', text: '继续' }], 'queue')
     const cancelled = await session.cancel()
 
     // The Host reads the durable descriptor; the wire marker stays 'continuable'.
@@ -628,7 +628,7 @@ describe('prompt and cancel errors', () => {
   it('does not await a first turn when the history already contains one', async ({ mock, start }) => {
     const session = await sessionBench(mock, start, SID)
     session.handleBlank(false)
-    const inFlight = session.prompt([{ type: 'text', text: 'Continue' }], 'queue')
+    const inFlight = session.prompt([{ type: 'text', text: '继续' }], 'queue')
     expect(session.getSnapshot()).toMatchObject({ blank: false, promptAttempted: true, awaitingFirstTurn: false })
     expect((await inFlight).ok).toBe(true)
     expect(session.getSnapshot()).toMatchObject({ blank: false, awaitingFirstTurn: false })

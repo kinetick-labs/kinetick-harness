@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-http-proxy",
-  "description": "Process-wide outbound HTTP proxy policy for KinetickHarness: resolve it from the launch environment and install it as undici's global dispatcher",
+  "description": "Process-wide outbound HTTP proxy policy for Kinetick Harness: resolve it from the launch environment and install it as undici's global dispatcher",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

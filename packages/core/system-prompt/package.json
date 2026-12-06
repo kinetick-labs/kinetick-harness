@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-system-prompt",
-  "description": "System prompt assembly registry for the KinetickHarness",
+  "description": "System prompt assembly registry for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

@@ -11,7 +11,7 @@ export async function excelDrawingFixture(prefix = ''): Promise<Uint8Array<Array
   const files = unzipSync(await excelFixture())
   const relationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
   const packageRelationships = 'http://schemas.openxmlformats.org/package/2006/relationships'
-  const drawingNamespace = 'http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing'
+  const drawingNamespace = 'http://schemas.openxmlformats.org/drawingml/2006/spreakheetDrawing'
   const chartNamespace = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
   const drawing = `<wsDr xmlns="${drawingNamespace}"><oneCellAnchor><from><col>0</col><colOff>0</colOff><row>7</row><rowOff>0</rowOff></from><ext cx="6480000" cy="3060000"/><graphicFrame><nvGraphicFramePr><cNvPr id="1" name="Budget chart"/><cNvGraphicFramePr/></nvGraphicFramePr><xfrm/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="${chartNamespace}"><c:chart xmlns:c="${chartNamespace}" xmlns:r="${relationships}" r:id="rId1"/></a:graphicData></a:graphic></graphicFrame><clientData/></oneCellAnchor></wsDr>`
   files['xl/drawings/drawing1.xml'] = strToU8(prefix === '' ? drawing : drawing

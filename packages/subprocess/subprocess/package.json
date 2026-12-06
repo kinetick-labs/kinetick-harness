@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-subprocess",
-  "description": "Subprocess seam (ctx.subprocess) for the KinetickHarness \u2014 managed process groups, bounded spill-backed output, and escalated kills behind one abstract service",
+  "description": "Subprocess seam (ctx.subprocess) for the Kinetick Harness \u2014 managed process groups, bounded spill-backed output, and escalated kills behind one abstract service",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

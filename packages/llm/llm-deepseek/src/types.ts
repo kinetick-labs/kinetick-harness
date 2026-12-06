@@ -1,11 +1,12 @@
-/** Model catalog and request-local dependencies for DeepSeek Messages. */
+/** Model catalog and request-local dependencies for Kinetick Messages. */
 import type { LlmModelInfo, ModelModality, SystemPromptUpdate, ToolUpdate, ResolvedRetryPolicy, ImageAttachmentAccess } from '@kinetick-labs/kh-llm'
 import type { AttachmentStore, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
-import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { DeepSeekFileStore, DeepSeekFilePolicy } from './file-store.ts'
+import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
+import type { KinetickLlmApiExtensionRequest, PreparedKinetickLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { KinetickFileStore, KinetickFilePolicy } from './file-store.ts'
 
 /** One optional model entry advertised by the direct-fetch adapter. */
-export interface DeepSeekCatalogModel {
+export interface KinetickCatalogModel {
   /** Wire model id accepted by the configured endpoint. */
   id: string
   /** Selector label; defaults to {@link id}. */
@@ -14,7 +15,7 @@ export interface DeepSeekCatalogModel {
   description?: string
   /** Known combined request/response context capacity; omitted when deployment metadata is unavailable. */
   contextWindow?: number
-  /** Per-request output cap for this model; omission falls back to the profile's {@link DeepSeekConnectionOptions.maxTokens}. */
+  /** Per-request output cap for this model; omission falls back to the profile's {@link KinetickConnectionOptions.maxTokens}. */
   maxTokens?: number
   /** Accepted request modalities; omission is text-only. */
   inputModalities?: ModelModality[]
@@ -47,7 +48,7 @@ export interface DeepSeekCatalogModel {
  * shape; the adapter trusts it and re-reads it per operation, which is what
  * makes a configuration change reach the next request without re-registration.
  */
-export interface DeepSeekConnectionOptions {
+export interface KinetickConnectionOptions {
   /** Messages API root; custom paths remain unchanged. */
   baseURL: string
   /** Request defaults applied to every call (thinking mode, effort). */
@@ -57,7 +58,7 @@ export interface DeepSeekConnectionOptions {
   /** Positive context capacity used when the selected model has no exact value. */
   defaultContextWindow: number
   /** Advisory models exposed to discovery consumers; requests remain unrestricted. */
-  models: readonly DeepSeekCatalogModel[]
+  models: readonly KinetickCatalogModel[]
   /** Maximum provider idle time while one stream read is outstanding. */
   streamIdleTimeoutMs: number
   /** Maximum accumulated file-referenced image bytes in one request. */
@@ -75,21 +76,21 @@ export interface DeepSeekConnectionOptions {
   /** Maximum duration of one request-image Files API resolution. */
   filesApiTimeoutMs: number
   /** Upload expiry, refresh, and quota-recovery policy. */
-  filePolicy: DeepSeekFilePolicy
+  filePolicy: KinetickFilePolicy
   /** Provider-owned model-request retry policy, already resolved. */
   retryPolicy: ResolvedRetryPolicy
 }
 
 /** Authentication captured by the provider for one request and its file operations. */
-export interface DeepSeekRequestAuth {
+export interface KinetickRequestAuth {
   /** Credential headers sent unchanged to the resolved endpoint. */
   headers: Readonly<Record<string, string>>
   /** Classify a failure using the captured credential; callback failure preserves the original error. */
   onRequestError?: (error: unknown) => Promise<unknown>
 }
 
-/** Constructor options for {@link DeepSeekAdapter}: the operation-local resolution hooks the plugin owns. */
-export interface DeepSeekAdapterOptions<Connection extends DeepSeekConnectionOptions = DeepSeekConnectionOptions> {
+/** Constructor options for {@link KinetickAdapter}: the operation-local resolution hooks the plugin owns. */
+export interface KinetickAdapterOptions<Connection extends KinetickConnectionOptions = KinetickConnectionOptions> {
   /** Report unusable native Messages replay metadata without exposing content or signatures. */
   onReplayDegrade?: (detail: { provider: string; model: string; reason: string }) => void
   /** Report extension fields omitted from one request because the merged request failed to serialize. */
@@ -101,16 +102,19 @@ export interface DeepSeekAdapterOptions<Connection extends DeepSeekConnectionOpt
   /** Current validated connection facts; called once per operation. */
   options: () => Connection
   /** Resolve authentication from this request's connection snapshot; never re-read the endpoint. */
-  resolveAuth: (connection: Connection) => Promise<DeepSeekRequestAuth>
+  resolveAuth: (connection: Connection) => Promise<KinetickRequestAuth>
+  /** Resolve the harness-home anonymous id shared with telemetry and feedback. */
+  resolveUserId: () => AnonymousUserId
   /** Resolve the current durable attachment service; absence rejects image input. */
   resolveAttachments?: () => AttachmentStore | undefined
   /** Bridge one attachment reference into the current model-tool execution world. */
   resolveImageAccess?: (attachments: AttachmentStore, ref: ImageAttachmentRef) => ImageAttachmentAccess | undefined
   /** Resolve the process-wide upload reuse store. */
-  resolveFiles?: () => DeepSeekFileStore
+  resolveFiles?: () => KinetickFileStore
   /** Prepare the official API's plugin-contributed top-level fields for one exact wire request. */
-  prepareExtensions: (request: DeepSeekLlmApiExtensionRequest) => Promise<PreparedDeepSeekLlmApiExtensions>
+  prepareExtensions: (request: KinetickLlmApiExtensionRequest) => Promise<PreparedKinetickLlmApiExtensions>
 }
+
 
 /** Adapter-level request defaults (from plugin config). */
 export interface RequestDefaults {

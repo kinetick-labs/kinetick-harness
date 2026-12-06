@@ -1,5 +1,6 @@
 /** HTTP lifecycle, routing and optional Cordis services under real composition. */
-import { installAccountTaskCancellation, type DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
+import { installAccountTaskCancellation, type KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -22,9 +23,9 @@ import { credentialRef } from '@kinetick-labs/kh-credentials'
 import LocalCredentials from '@kinetick-labs/kh-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
 import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
-import { DeepSeekAdapter } from '../src/adapter.ts'
+import { KinetickAdapter } from '../src/adapter.ts'
 import { object } from '../src/replay.ts'
-import { DeepSeekFileStore } from '../src/file-store.ts'
+import { KinetickFileStore } from '../src/file-store.ts'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
 import { adapter, assemble, chunks, MODEL, options, prepareExtensions, server, sse, textEvents, user, sourceModuleLoader } from './helpers.ts'
@@ -134,12 +135,13 @@ describe('direct Messages HTTP', () => {
     })
     expect(http.requests[0]).toMatchObject({ path: '/anthropic/v1/messages', headers: {
       'x-api-key': 'test-key', 'anthropic-version': '2023-06-01',
-      'user-agent': expect.stringContaining('kinetick-harness/') as string, 'x-deepseek-harness-compact': '1',
+      'user-agent': expect.stringContaining('kinetick-harness/') as string, 'x-kinetick-harness-user-id': 'test-user',
+      'x-kinetick-harness-session-id': 'session-test', 'x-kinetick-harness-compact': '1',
     }, body: { thinking: { type: 'enabled' }, output_config: { effort: 'high' } } })
-    expect(llm.providerInfo('deepseek-official')).toEqual({ id: 'deepseek-official', name: 'DeepSeek' })
+    expect(llm.providerInfo('deepseek-official')).toEqual({ id: 'deepseek-official', name: 'Kinetick' })
     expect(await llm.listModels('deepseek-official')).toEqual([])
     expect(await llm.resolveModel('deepseek-official', 'deepseek-flash')).toMatchObject({
-      name: 'DeepSeek-V41-Flash', inputModalities: ['text', 'image'], systemPromptUpdate: 'in-history',
+      name: 'Kinetick-V41-Flash', inputModalities: ['text', 'image'], systemPromptUpdate: 'in-history',
     })
     expect(await llm.resolveModel('deepseek-official', MODEL)).toMatchObject({ id: MODEL })
     expect(llm.imageRequestPricing('deepseek-official', MODEL)).toBeDefined()
@@ -176,10 +178,10 @@ describe('direct Messages HTTP', () => {
     })
     const accept = vi.fn(async () => {})
     const prepare = vi.fn(async () => ({ fields: {}, accept }))
-    const files = new DeepSeekFileStore()
-    const llm = new DeepSeekAdapter({
+    const files = new KinetickFileStore()
+    const llm = new KinetickAdapter({
       options: () => Messages.resolveAdapterOptions({ baseURL: source.url }),
-      resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }),
+      resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }), resolveUserId: () => 'test-user' as AnonymousUserId,
       resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files,
       prepareExtensions: prepare,
     })
@@ -195,8 +197,8 @@ describe('direct Messages HTTP', () => {
   it('freezes endpoint and defaults for a prepared call while the next call sees new settings', async () => {
     const first = await endpoint(), second = await endpoint()
     let config = Messages.resolveAdapterOptions({ baseURL: first.url, maxTokens: 10, models: [{ id: MODEL, systemPromptUpdate: 'in-history' }] })
-    const files = new DeepSeekFileStore()
-    const llm = new DeepSeekAdapter({ options: () => config, resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': snapshot.maxTokens === 10 ? 'first' : 'second' } }), resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions })
+    const files = new KinetickFileStore()
+    const llm = new KinetickAdapter({ options: () => config, resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': snapshot.maxTokens === 10 ? 'first' : 'second' } }), resolveUserId: () => 'user' as AnonymousUserId, resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions })
     const prepared = await llm.prepareCall('deepseek-official', MODEL)
     config = Messages.resolveAdapterOptions({ baseURL: second.url, maxTokens: 20 })
     expect(prepared.model.systemPromptUpdate).toBe('in-history')
@@ -255,11 +257,12 @@ describe('direct Messages HTTP', () => {
 
   it('preserves the transport failure when a provider error callback rejects', async () => {
     vi.stubGlobal('fetch', async () => new Response('Unauthorized', { status: 401 }))
-    const llm = new DeepSeekAdapter({
+    const llm = new KinetickAdapter({
       options: () => Messages.resolveAdapterOptions({}),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' },
         onRequestError: async () => { throw new Error('credential storage unavailable') },
       }),
+      resolveUserId: () => 'fixture-user' as import('@kinetick-labs/kh-anonymous-user-id').AnonymousUserId,
       prepareExtensions,
     })
     await expect(chunks(llm.stream(options()))).rejects.toMatchObject({ code: 'AUTH', failure: { status: 401 } })
@@ -339,7 +342,7 @@ describe('Cordis provider composition', () => {
     })
     const rejectToken = vi.fn(async (_token: string) => {})
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => 'fixture-token',
-      rejectToken: (token: string): Promise<void> => rejectToken(token) } as DeepSeekAccount)
+      rejectToken: (token: string): Promise<void> => rejectToken(token) } as KinetickAccount)
     expect((await chunks(ctx.llm.stream(options({ provider })))).at(-1)).toMatchObject({
       type: 'finish', reason: { kind: 'error', failure: { code: provider === 'deepseek-account' ? 'ACCOUNT_TOKEN_INVALID' : 'AUTH' } },
     })
@@ -355,7 +358,7 @@ describe('Cordis provider composition', () => {
     })
     const rejectToken = vi.fn(async (_token: string) => {})
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => token,
-      rejectToken: (value: string): Promise<void> => rejectToken(value) } as DeepSeekAccount)
+      rejectToken: (value: string): Promise<void> => rejectToken(value) } as KinetickAccount)
     await chunks(ctx.llm.stream(options({ provider: 'deepseek-account' })))
     expect(token).toBe('replacement-login')
     expect(rejectToken).toHaveBeenCalledExactlyOnceWith('first-login')
@@ -367,7 +370,7 @@ describe('Cordis provider composition', () => {
       response.end(JSON.stringify({ error: { message: 'Authentication Fails (invalid kh token)' } }))
     })
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => 'fixture-token',
-      rejectToken: async (_token: string): Promise<void> => { ctx.emit('deepseek-account/signed-out') } } as DeepSeekAccount)
+      rejectToken: async (_token: string): Promise<void> => { ctx.emit('deepseek-account/signed-out') } } as KinetickAccount)
     installAccountTaskCancellation(ctx)
     const agent = await ctx.agentLoop.create(SessionId('inference-account-expiry'), { provider: 'deepseek-account', model: MODEL })
     agent.followup(user('hello'))
@@ -383,7 +386,7 @@ describe('Cordis provider composition', () => {
       response.end(JSON.stringify({ error: { message: 'Authentication Fails (invalid kh token)' } }))
     })
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => 'fixture-token',
-      rejectToken: async (_token: string): Promise<void> => { throw new Error('credential storage unavailable') } } as DeepSeekAccount)
+      rejectToken: async (_token: string): Promise<void> => { throw new Error('credential storage unavailable') } } as KinetickAccount)
     expect((await chunks(ctx.llm.stream(options({ provider: 'deepseek-account' })))).at(-1)).toMatchObject({
       type: 'finish', reason: { kind: 'error', failure: { code: 'ACCOUNT_TOKEN_INVALID' } },
     })
@@ -396,7 +399,7 @@ describe('Cordis provider composition', () => {
     })
     const rejectToken = vi.fn(async (_token: string) => {})
     ctx.provide('deepseekAccount', { resolveToken: async (_url: string): Promise<string | undefined> => 'fixture-token',
-      rejectToken: (token: string): Promise<void> => rejectToken(token) } as DeepSeekAccount)
+      rejectToken: (token: string): Promise<void> => rejectToken(token) } as KinetickAccount)
     expect((await chunks(ctx.llm.stream(options({ provider: 'deepseek-account' })))).at(-1)).toMatchObject({
       type: 'finish', reason: { kind: 'error', failure: { code: 'AUTH' } },
     })
@@ -517,7 +520,7 @@ describe('Cordis provider composition', () => {
     const saved = JSON.stringify([assistant, result])
     const response = await assemble(ctx.llm.stream(options({ messages: [user(), assistant, result] })))
     expect(response.assembler.finish.kind).toBe('stop')
-    expect(warnings).toEqual([[`llm-deepseek: unusable Messages replay state on assistant history for route "deepseek-official/${MODEL}"; sending provider-neutral content (DeepSeek Messages replay: unsupported kind or version)`]])
+    expect(warnings).toEqual([[`llm-deepseek: unusable Messages replay state on assistant history for route "deepseek-official/${MODEL}"; sending provider-neutral content (Kinetick Messages replay: unsupported kind or version)`]])
     expect(http.requests).toHaveLength(1)
     expect(http.requests[0]?.body.messages).toEqual([
       { role: 'user', content: [{ type: 'text', text: 'hello' }] },
@@ -577,6 +580,7 @@ it('rejects invalid catalog context windows at the options resolver', () => {
   expect(() => Messages.resolveAdapterOptions({ models: [{ id: 'invalid-window', contextWindow: 0 }] })).toThrow('contextWindow must be a positive integer')
 })
 
+
 it.each([
   ['https://api.deepseek.com', 'account-token'],
   ['https://custom.example.test', 'ambient-key'],
@@ -586,7 +590,7 @@ it.each([
   // This consumer uses only resolveToken; the real provider owns origin validation in its own suite.
   ctx.provide('deepseekAccount', {
     resolveToken: (url: string) => Promise.resolve(url === 'https://api.deepseek.com' ? 'account-token' : undefined),
-  } as DeepSeekAccount)
+  } as KinetickAccount)
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(expected === 'account-token' ? AccountProvider : Messages, { baseURL })
   const request = vi.fn<typeof fetch>((_input, init) => {

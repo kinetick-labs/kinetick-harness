@@ -1,24 +1,24 @@
 [
   {
-    "label": "Check for Updates…"
+    "label": "检查更新…"
   },
   {
-    "label": "Manage kh Command…"
+    "label": "管理 kh 命令…"
   },
   {
     "role": "hide",
-    "label": "Hide KinetickHarness"
+    "label": "隐藏 Kinetick Harness"
   },
   {
     "role": "hideOthers",
-    "label": "Hide Others"
+    "label": "隐藏其他"
   },
   {
     "role": "unhide",
-    "label": "Show All"
+    "label": "显示全部"
   },
   {
     "role": "quit",
-    "label": "Quit KinetickHarness"
+    "label": "退出 Kinetick Harness"
   }
 ]

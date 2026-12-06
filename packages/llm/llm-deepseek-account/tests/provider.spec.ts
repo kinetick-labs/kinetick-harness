@@ -1,7 +1,7 @@
 /** Account and API-key plugins own independent route registrations and catalogs. */
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
 import * as ApiKey from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Account from '../src/index.ts'
@@ -18,7 +18,7 @@ it('keeps discovery and disposal independent across the two credential routes', 
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
   let token: string | undefined = 'fixture-account-token'
-  ctx.provide('deepseekAccount', { resolveToken: async (_baseURL: string): Promise<string | undefined> => token } as DeepSeekAccount)
+  ctx.provide('deepseekAccount', { resolveToken: async (_baseURL: string): Promise<string | undefined> => token } as KinetickAccount)
   const account = ctx.plugin(Account, { models: [{ id: 'account-model', name: 'Account model' }] })
   await account
   expect(ctx.llm.listProviders().map(row => row.id)).toEqual(['deepseek-account'])

@@ -1,5 +1,5 @@
 /**
- * Named wire types for the KinetickHarness SDK runtime protocol: the three
+ * Named wire types for the Kinetick Harness SDK runtime protocol: the three
  * request/result pairs and the four server-to-client notification payloads
  * exchanged over the newline-delimited JSON-RPC stdio transport. The server
  * plugin (`@kinetick-labs/kh-sdk-jsonrpc-server`) and SDK clients share these shapes;
@@ -12,7 +12,7 @@ import type { ContentBlock, ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type { SubagentStopReason } from '@kinetick-labs/kh-subagent'
 
-/** Parameters for the process-wide SDK handshake. */
+/** Parameters for the process-wide SDK hankhake. */
 export interface InitializeParams {
   /** Working directory recorded on every SDK-created session's header. */
   cwd: string

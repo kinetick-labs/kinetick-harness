@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-util-values",
-  "description": "Duplicate-install-safe value primitives for the KinetickHarness",
+  "description": "Duplicate-install-safe value primitives for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

@@ -8,186 +8,194 @@ The kh-base bundle patch shared by the web, headless, sdk, and acp profiles; the
 ```mermaid
 flowchart LR
   cfg["packages/bundle/base/cordis.patch.yml<br/>cordis.yml"]
-  plugin_dsh_base_tool_plugin_manager["tool-plugin-manager<br/>@kinetick-labs/kh-plugin-manager/tools"]
-  cfg --> plugin_dsh_base_tool_plugin_manager
-  plugin_dsh_base_plugin_manager["plugin-manager<br/>@kinetick-labs/kh-plugin-manager"]
-  cfg --> plugin_dsh_base_plugin_manager
-  plugin_dsh_base_timer["timer<br/>@deepseek-ai/cordis-plugin-timer"]
-  cfg --> plugin_dsh_base_timer
-  plugin_dsh_base_hmr["hmr<br/>@kinetick-labs/kh-hmr"]
-  cfg --> plugin_dsh_base_hmr
-  plugin_dsh_base_llm["llm<br/>@kinetick-labs/kh-llm"]
-  cfg --> plugin_dsh_base_llm
-  plugin_dsh_base_deepseek_llm_api_extensions["deepseek-llm-api-extensions<br/>@kinetick-labs/kh-deepseek-llm-api-extensions"]
-  cfg --> plugin_dsh_base_deepseek_llm_api_extensions
-  plugin_dsh_base_session["session<br/>@kinetick-labs/kh-session"]
-  cfg --> plugin_dsh_base_session
-  plugin_dsh_base_typert["typert<br/>@kinetick-labs/kh-typert-registry"]
-  cfg --> plugin_dsh_base_typert
-  plugin_dsh_base_typert_loader["typert-loader<br/>@kinetick-labs/kh-typert-loader"]
-  cfg --> plugin_dsh_base_typert_loader
-  plugin_dsh_base_typert_gateway["typert-gateway<br/>@kinetick-labs/kh-api-gateway"]
-  cfg --> plugin_dsh_base_typert_gateway
-  plugin_dsh_base_session_title["session-title<br/>@kinetick-labs/kh-session-title"]
-  cfg --> plugin_dsh_base_session_title
-  plugin_dsh_base_session_title_llm["session-title-llm<br/>@kinetick-labs/kh-session-title-first-prompt-llm"]
-  cfg --> plugin_dsh_base_session_title_llm
-  plugin_dsh_base_user_questions["user-questions<br/>@kinetick-labs/kh-user-questions"]
-  cfg --> plugin_dsh_base_user_questions
-  plugin_dsh_base_agent["agent<br/>@kinetick-labs/kh-agent"]
-  cfg --> plugin_dsh_base_agent
-  plugin_dsh_base_agent_default_model["agent-default-model<br/>@kinetick-labs/kh-agent-default-model"]
-  cfg --> plugin_dsh_base_agent_default_model
-  plugin_dsh_base_jobs["jobs<br/>@kinetick-labs/kh-jobs-local"]
-  cfg --> plugin_dsh_base_jobs
-  plugin_dsh_base_llm_retry["llm-retry<br/>@kinetick-labs/kh-llm-retry"]
-  cfg --> plugin_dsh_base_llm_retry
-  plugin_dsh_base_config_editor["config-editor<br/>@kinetick-labs/kh-config-editor"]
-  cfg --> plugin_dsh_base_config_editor
-  plugin_dsh_base_settings["settings<br/>@kinetick-labs/kh-settings"]
-  cfg --> plugin_dsh_base_settings
-  plugin_dsh_base_authorization["authorization<br/>@kinetick-labs/kh-authorization"]
-  cfg --> plugin_dsh_base_authorization
-  plugin_dsh_base_deepseek_account["deepseek-account<br/>@kinetick-labs/kh-deepseek-account-platform"]
-  cfg --> plugin_dsh_base_deepseek_account
-  plugin_dsh_base_credentials["credentials<br/>@kinetick-labs/kh-credentials-local"]
-  cfg --> plugin_dsh_base_credentials
-  plugin_dsh_base_llm_pi_ai["llm-pi-ai<br/>@kinetick-labs/kh-llm-pi-ai"]
-  cfg --> plugin_dsh_base_llm_pi_ai
-  plugin_dsh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@kinetick-labs/kh-session-persistence-jsonl"]
-  cfg --> plugin_dsh_base_session_persistence_jsonl
-  plugin_dsh_base_attachment_local["attachment-local<br/>@kinetick-labs/kh-attachment-local"]
-  cfg --> plugin_dsh_base_attachment_local
-  plugin_dsh_base_session_query_sqlite["session-query-sqlite<br/>@kinetick-labs/kh-session-query-sqlite"]
-  cfg --> plugin_dsh_base_session_query_sqlite
-  plugin_dsh_base_session_projection["session-projection<br/>@kinetick-labs/kh-session-projection"]
-  cfg --> plugin_dsh_base_session_projection
-  plugin_dsh_base_storage["storage<br/>@kinetick-labs/kh-storage"]
-  cfg --> plugin_dsh_base_storage
-  plugin_dsh_base_storage_json["storage-json<br/>@kinetick-labs/kh-storage-json"]
-  cfg --> plugin_dsh_base_storage_json
-  plugin_dsh_base_storage_domain["storage-domain<br/>@kinetick-labs/kh-storage-domain"]
-  cfg --> plugin_dsh_base_storage_domain
-  plugin_dsh_base_session_projection_cache["session-projection-cache<br/>@kinetick-labs/kh-session-projection-cache"]
-  cfg --> plugin_dsh_base_session_projection_cache
-  plugin_dsh_base_subprocess["subprocess<br/>@kinetick-labs/kh-subprocess-local"]
-  cfg --> plugin_dsh_base_subprocess
-  plugin_dsh_base_sandbox["sandbox<br/>@kinetick-labs/kh-sandbox-local"]
-  cfg --> plugin_dsh_base_sandbox
-  plugin_dsh_base_sandbox_policy["sandbox-policy<br/>@kinetick-labs/kh-sandbox-policy"]
-  cfg --> plugin_dsh_base_sandbox_policy
-  plugin_dsh_base_bash_sandbox["bash-sandbox<br/>@kinetick-labs/kh-bash-sandbox"]
-  cfg --> plugin_dsh_base_bash_sandbox
-  plugin_dsh_base_pwsh_sandbox["pwsh-sandbox<br/>@kinetick-labs/kh-pwsh-sandbox"]
-  cfg --> plugin_dsh_base_pwsh_sandbox
-  plugin_dsh_base_approval["approval<br/>@kinetick-labs/kh-user-approval"]
-  cfg --> plugin_dsh_base_approval
-  plugin_dsh_base_permission["permission<br/>@kinetick-labs/kh-permission-presets"]
-  cfg --> plugin_dsh_base_permission
-  plugin_dsh_base_shell_env["shell-env<br/>@kinetick-labs/kh-shell-env"]
-  cfg --> plugin_dsh_base_shell_env
-  plugin_dsh_base_tool_bash["tool-bash<br/>@kinetick-labs/kh-tool-bash"]
-  cfg --> plugin_dsh_base_tool_bash
-  plugin_dsh_base_tool_pwsh["tool-pwsh<br/>@kinetick-labs/kh-tool-pwsh"]
-  cfg --> plugin_dsh_base_tool_pwsh
-  plugin_dsh_base_tool_jobs["tool-jobs<br/>@kinetick-labs/kh-tool-jobs"]
-  cfg --> plugin_dsh_base_tool_jobs
-  plugin_dsh_base_fs_observation_policy["fs-observation-policy<br/>@kinetick-labs/kh-fs-observation-policy"]
-  cfg --> plugin_dsh_base_fs_observation_policy
-  plugin_dsh_base_tool_fs["tool-fs<br/>@kinetick-labs/kh-tool-fs"]
-  cfg --> plugin_dsh_base_tool_fs
-  plugin_dsh_base_tool_fs_search["tool-fs-search<br/>@kinetick-labs/kh-tool-fs-search"]
-  cfg --> plugin_dsh_base_tool_fs_search
-  plugin_dsh_base_agent_instructions["agent-instructions<br/>@kinetick-labs/kh-agent-instructions"]
-  cfg --> plugin_dsh_base_agent_instructions
-  plugin_dsh_base_skill["skill<br/>@kinetick-labs/kh-skill"]
-  cfg --> plugin_dsh_base_skill
-  plugin_dsh_base_skill_filesystem["skill-filesystem<br/>@kinetick-labs/kh-skill-filesystem"]
-  cfg --> plugin_dsh_base_skill_filesystem
-  plugin_dsh_base_skill_badge["skill-badge<br/>@kinetick-labs/kh-skill-badge"]
-  cfg --> plugin_dsh_base_skill_badge
-  plugin_dsh_base_tool_skill["tool-skill<br/>@kinetick-labs/kh-tool-skill"]
-  cfg --> plugin_dsh_base_tool_skill
-  plugin_dsh_base_commands["commands<br/>@kinetick-labs/kh-commands"]
-  cfg --> plugin_dsh_base_commands
-  plugin_dsh_base_command_feedback["command-feedback<br/>@kinetick-labs/kh-command-feedback"]
-  cfg --> plugin_dsh_base_command_feedback
-  plugin_dsh_base_goal["goal<br/>@kinetick-labs/kh-goal"]
-  cfg --> plugin_dsh_base_goal
-  plugin_dsh_base_goal_round_driver["goal-round-driver<br/>@kinetick-labs/kh-goal-round-driver"]
-  cfg --> plugin_dsh_base_goal_round_driver
-  plugin_dsh_base_command_goal["command-goal<br/>@kinetick-labs/kh-command-goal"]
-  cfg --> plugin_dsh_base_command_goal
-  plugin_dsh_base_plan_mode["plan-mode<br/>@kinetick-labs/kh-plan-mode"]
-  cfg --> plugin_dsh_base_plan_mode
-  plugin_dsh_base_token_meter["token-meter<br/>@kinetick-labs/kh-token-meter"]
-  cfg --> plugin_dsh_base_token_meter
-  plugin_dsh_base_compaction_basic["compaction-basic<br/>@kinetick-labs/kh-compaction-basic"]
-  cfg --> plugin_dsh_base_compaction_basic
-  plugin_dsh_base_command_compact["command-compact<br/>@kinetick-labs/kh-command-compact"]
-  cfg --> plugin_dsh_base_command_compact
-  plugin_dsh_base_subagent["subagent<br/>@kinetick-labs/kh-subagent"]
-  cfg --> plugin_dsh_base_subagent
-  plugin_dsh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@kinetick-labs/kh-subagent-spawn-in-process"]
-  cfg --> plugin_dsh_base_subagent_spawn_in_process
-  plugin_dsh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@kinetick-labs/kh-subagent-fork-in-process"]
-  cfg --> plugin_dsh_base_subagent_fork_in_process
-  plugin_dsh_base_tool_subagent_control["tool-subagent-control<br/>@kinetick-labs/kh-tool-subagent-control"]
-  cfg --> plugin_dsh_base_tool_subagent_control
-  plugin_dsh_base_tool_subagent_list_agents["tool-subagent-list-agents<br/>@kinetick-labs/kh-tool-subagent-control/list-agents"]
-  cfg --> plugin_dsh_base_tool_subagent_list_agents
-  plugin_dsh_base_tool_subagent["tool-subagent<br/>@kinetick-labs/kh-tool-subagent"]
-  cfg --> plugin_dsh_base_tool_subagent
-  plugin_dsh_base_tool_subagent_fork["tool-subagent-fork<br/>@kinetick-labs/kh-tool-subagent"]
-  cfg --> plugin_dsh_base_tool_subagent_fork
-  plugin_dsh_base_ptc_runtime["ptc-runtime<br/>@kinetick-labs/kh-ptc-runtime-node"]
-  cfg --> plugin_dsh_base_ptc_runtime
-  plugin_dsh_base_workflow_ptc["workflow-ptc<br/>@kinetick-labs/kh-workflow-ptc"]
-  cfg --> plugin_dsh_base_workflow_ptc
-  plugin_dsh_base_tool_workflow["tool-workflow<br/>@kinetick-labs/kh-tool-workflow"]
-  cfg --> plugin_dsh_base_tool_workflow
-  plugin_dsh_base_timeout_policy["timeout-policy<br/>@kinetick-labs/kh-tool-call-timeout-policy"]
-  cfg --> plugin_dsh_base_timeout_policy
-  plugin_dsh_base_spill_local["spill-local<br/>@kinetick-labs/kh-spill-local"]
-  cfg --> plugin_dsh_base_spill_local
-  plugin_dsh_base_spill_policy["spill-policy<br/>@kinetick-labs/kh-spill-policy"]
-  cfg --> plugin_dsh_base_spill_policy
-  plugin_dsh_base_session_checkpoint_policy["session-checkpoint-policy<br/>@kinetick-labs/kh-session-checkpoint-policy"]
-  cfg --> plugin_dsh_base_session_checkpoint_policy
-  plugin_dsh_base_tool_result_pruner["tool-result-pruner<br/>@kinetick-labs/kh-compaction-tool-result-pruner"]
-  cfg --> plugin_dsh_base_tool_result_pruner
-  plugin_dsh_base_image_offload["image-offload<br/>@kinetick-labs/kh-compaction-image-offload"]
-  cfg --> plugin_dsh_base_image_offload
-  plugin_dsh_base_tool_todo["tool-todo<br/>@kinetick-labs/kh-tool-todo"]
-  cfg --> plugin_dsh_base_tool_todo
-  plugin_dsh_base_tool_goal["tool-goal<br/>@kinetick-labs/kh-tool-goal"]
-  cfg --> plugin_dsh_base_tool_goal
-  plugin_dsh_base_tool_ralph["tool-ralph<br/>@kinetick-labs/kh-tool-ralph"]
-  cfg --> plugin_dsh_base_tool_ralph
-  plugin_dsh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@kinetick-labs/kh-repeat-tool-reminder"]
-  cfg --> plugin_dsh_base_repeat_tool_reminder
-  plugin_dsh_base_web["web<br/>@kinetick-labs/kh-web"]
-  cfg --> plugin_dsh_base_web
-  plugin_dsh_base_web_search_deepseek["web-search-deepseek<br/>@kinetick-labs/kh-web-search-deepseek"]
-  cfg --> plugin_dsh_base_web_search_deepseek
-  plugin_dsh_base_web_fetch_http["web-fetch-http<br/>@kinetick-labs/kh-web-fetch-http"]
-  cfg --> plugin_dsh_base_web_fetch_http
-  plugin_dsh_base_tool_web["tool-web<br/>@kinetick-labs/kh-tool-web"]
-  cfg --> plugin_dsh_base_tool_web
-  plugin_dsh_base_mcp_resources["mcp-resources<br/>@kinetick-labs/kh-mcp-resources"]
-  cfg --> plugin_dsh_base_mcp_resources
-  plugin_dsh_base_tools["tools<br/>@kinetick-labs/kh-tools"]
-  cfg --> plugin_dsh_base_tools
-  plugin_dsh_base_system_prompt["system-prompt<br/>@kinetick-labs/kh-system-prompt"]
-  cfg --> plugin_dsh_base_system_prompt
-  plugin_dsh_base_agent_loop["agent-loop<br/>@kinetick-labs/kh-agent-loop"]
-  cfg --> plugin_dsh_base_agent_loop
-  plugin_dsh_base_fs_sandbox["fs-sandbox<br/>@kinetick-labs/kh-fs-sandbox"]
-  cfg --> plugin_dsh_base_fs_sandbox
-  plugin_dsh_base_llm_deepseek["llm-deepseek<br/>@kinetick-labs/kh-llm-deepseek-api-key"]
-  cfg --> plugin_dsh_base_llm_deepseek
-  plugin_dsh_base_llm_deepseek_account["llm-deepseek-account<br/>@kinetick-labs/kh-llm-deepseek-account"]
-  cfg --> plugin_dsh_base_llm_deepseek_account
+  plugin_kh_base_tool_plugin_manager["tool-plugin-manager<br/>@kinetick-labs/kh-plugin-manager/tools"]
+  cfg --> plugin_kh_base_tool_plugin_manager
+  plugin_kh_base_plugin_manager["plugin-manager<br/>@kinetick-labs/kh-plugin-manager"]
+  cfg --> plugin_kh_base_plugin_manager
+  plugin_kh_base_timer["timer<br/>@deepseek-ai/cordis-plugin-timer"]
+  cfg --> plugin_kh_base_timer
+  plugin_kh_base_hmr["hmr<br/>@kinetick-labs/kh-hmr"]
+  cfg --> plugin_kh_base_hmr
+  plugin_kh_base_llm["llm<br/>@kinetick-labs/kh-llm"]
+  cfg --> plugin_kh_base_llm
+  plugin_kh_base_deepseek_llm_api_extensions["deepseek-llm-api-extensions<br/>@kinetick-labs/kh-deepseek-llm-api-extensions"]
+  cfg --> plugin_kh_base_deepseek_llm_api_extensions
+  plugin_kh_base_session["session<br/>@kinetick-labs/kh-session"]
+  cfg --> plugin_kh_base_session
+  plugin_kh_base_session_log_deepseek["session-log-deepseek<br/>@kinetick-labs/kh-session-log-deepseek"]
+  cfg --> plugin_kh_base_session_log_deepseek
+  plugin_kh_base_typert["typert<br/>@kinetick-labs/kh-typert-registry"]
+  cfg --> plugin_kh_base_typert
+  plugin_kh_base_typert_loader["typert-loader<br/>@kinetick-labs/kh-typert-loader"]
+  cfg --> plugin_kh_base_typert_loader
+  plugin_kh_base_typert_gateway["typert-gateway<br/>@kinetick-labs/kh-api-gateway"]
+  cfg --> plugin_kh_base_typert_gateway
+  plugin_kh_base_session_title["session-title<br/>@kinetick-labs/kh-session-title"]
+  cfg --> plugin_kh_base_session_title
+  plugin_kh_base_session_title_llm["session-title-llm<br/>@kinetick-labs/kh-session-title-first-prompt-llm"]
+  cfg --> plugin_kh_base_session_title_llm
+  plugin_kh_base_user_questions["user-questions<br/>@kinetick-labs/kh-user-questions"]
+  cfg --> plugin_kh_base_user_questions
+  plugin_kh_base_agent["agent<br/>@kinetick-labs/kh-agent"]
+  cfg --> plugin_kh_base_agent
+  plugin_kh_base_plugin_package_inventory_deepseek["plugin-package-inventory-deepseek<br/>@kinetick-labs/kh-plugin-package-inventory-deepseek"]
+  cfg --> plugin_kh_base_plugin_package_inventory_deepseek
+  plugin_kh_base_agent_default_model["agent-default-model<br/>@kinetick-labs/kh-agent-default-model"]
+  cfg --> plugin_kh_base_agent_default_model
+  plugin_kh_base_jobs["jobs<br/>@kinetick-labs/kh-jobs-local"]
+  cfg --> plugin_kh_base_jobs
+  plugin_kh_base_llm_retry["llm-retry<br/>@kinetick-labs/kh-llm-retry"]
+  cfg --> plugin_kh_base_llm_retry
+  plugin_kh_base_config_editor["config-editor<br/>@kinetick-labs/kh-config-editor"]
+  cfg --> plugin_kh_base_config_editor
+  plugin_kh_base_settings["settings<br/>@kinetick-labs/kh-settings"]
+  cfg --> plugin_kh_base_settings
+  plugin_kh_base_authorization["authorization<br/>@kinetick-labs/kh-authorization"]
+  cfg --> plugin_kh_base_authorization
+  plugin_kh_base_deepseek_account["deepseek-account<br/>@kinetick-labs/kh-deepseek-account-platform"]
+  cfg --> plugin_kh_base_deepseek_account
+  plugin_kh_base_credentials["credentials<br/>@kinetick-labs/kh-credentials-local"]
+  cfg --> plugin_kh_base_credentials
+  plugin_kh_base_llm_pi_ai["llm-pi-ai<br/>@kinetick-labs/kh-llm-pi-ai"]
+  cfg --> plugin_kh_base_llm_pi_ai
+  plugin_kh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@kinetick-labs/kh-session-persistence-jsonl"]
+  cfg --> plugin_kh_base_session_persistence_jsonl
+  plugin_kh_base_attachment_local["attachment-local<br/>@kinetick-labs/kh-attachment-local"]
+  cfg --> plugin_kh_base_attachment_local
+  plugin_kh_base_session_query_sqlite["session-query-sqlite<br/>@kinetick-labs/kh-session-query-sqlite"]
+  cfg --> plugin_kh_base_session_query_sqlite
+  plugin_kh_base_session_projection["session-projection<br/>@kinetick-labs/kh-session-projection"]
+  cfg --> plugin_kh_base_session_projection
+  plugin_kh_base_storage["storage<br/>@kinetick-labs/kh-storage"]
+  cfg --> plugin_kh_base_storage
+  plugin_kh_base_storage_json["storage-json<br/>@kinetick-labs/kh-storage-json"]
+  cfg --> plugin_kh_base_storage_json
+  plugin_kh_base_storage_domain["storage-domain<br/>@kinetick-labs/kh-storage-domain"]
+  cfg --> plugin_kh_base_storage_domain
+  plugin_kh_base_session_projection_cache["session-projection-cache<br/>@kinetick-labs/kh-session-projection-cache"]
+  cfg --> plugin_kh_base_session_projection_cache
+  plugin_kh_base_otel["otel<br/>@kinetick-labs/kh-otel"]
+  cfg --> plugin_kh_base_otel
+  plugin_kh_base_session_telemetry_otel["session-telemetry-otel<br/>@kinetick-labs/kh-session-telemetry-otel"]
+  cfg --> plugin_kh_base_session_telemetry_otel
+  plugin_kh_base_subprocess["subprocess<br/>@kinetick-labs/kh-subprocess-local"]
+  cfg --> plugin_kh_base_subprocess
+  plugin_kh_base_sandbox["sandbox<br/>@kinetick-labs/kh-sandbox-local"]
+  cfg --> plugin_kh_base_sandbox
+  plugin_kh_base_sandbox_policy["sandbox-policy<br/>@kinetick-labs/kh-sandbox-policy"]
+  cfg --> plugin_kh_base_sandbox_policy
+  plugin_kh_base_bash_sandbox["bash-sandbox<br/>@kinetick-labs/kh-bash-sandbox"]
+  cfg --> plugin_kh_base_bash_sandbox
+  plugin_kh_base_pwsh_sandbox["pwsh-sandbox<br/>@kinetick-labs/kh-pwsh-sandbox"]
+  cfg --> plugin_kh_base_pwsh_sandbox
+  plugin_kh_base_approval["approval<br/>@kinetick-labs/kh-user-approval"]
+  cfg --> plugin_kh_base_approval
+  plugin_kh_base_permission["permission<br/>@kinetick-labs/kh-permission-presets"]
+  cfg --> plugin_kh_base_permission
+  plugin_kh_base_shell_env["shell-env<br/>@kinetick-labs/kh-shell-env"]
+  cfg --> plugin_kh_base_shell_env
+  plugin_kh_base_tool_bash["tool-bash<br/>@kinetick-labs/kh-tool-bash"]
+  cfg --> plugin_kh_base_tool_bash
+  plugin_kh_base_tool_pwsh["tool-pwsh<br/>@kinetick-labs/kh-tool-pwsh"]
+  cfg --> plugin_kh_base_tool_pwsh
+  plugin_kh_base_tool_jobs["tool-jobs<br/>@kinetick-labs/kh-tool-jobs"]
+  cfg --> plugin_kh_base_tool_jobs
+  plugin_kh_base_fs_observation_policy["fs-observation-policy<br/>@kinetick-labs/kh-fs-observation-policy"]
+  cfg --> plugin_kh_base_fs_observation_policy
+  plugin_kh_base_tool_fs["tool-fs<br/>@kinetick-labs/kh-tool-fs"]
+  cfg --> plugin_kh_base_tool_fs
+  plugin_kh_base_tool_fs_search["tool-fs-search<br/>@kinetick-labs/kh-tool-fs-search"]
+  cfg --> plugin_kh_base_tool_fs_search
+  plugin_kh_base_agent_instructions["agent-instructions<br/>@kinetick-labs/kh-agent-instructions"]
+  cfg --> plugin_kh_base_agent_instructions
+  plugin_kh_base_skill["skill<br/>@kinetick-labs/kh-skill"]
+  cfg --> plugin_kh_base_skill
+  plugin_kh_base_skill_filesystem["skill-filesystem<br/>@kinetick-labs/kh-skill-filesystem"]
+  cfg --> plugin_kh_base_skill_filesystem
+  plugin_kh_base_skill_badge["skill-badge<br/>@kinetick-labs/kh-skill-badge"]
+  cfg --> plugin_kh_base_skill_badge
+  plugin_kh_base_tool_skill["tool-skill<br/>@kinetick-labs/kh-tool-skill"]
+  cfg --> plugin_kh_base_tool_skill
+  plugin_kh_base_commands["commands<br/>@kinetick-labs/kh-commands"]
+  cfg --> plugin_kh_base_commands
+  plugin_kh_base_command_feedback["command-feedback<br/>@kinetick-labs/kh-command-feedback"]
+  cfg --> plugin_kh_base_command_feedback
+  plugin_kh_base_goal["goal<br/>@kinetick-labs/kh-goal"]
+  cfg --> plugin_kh_base_goal
+  plugin_kh_base_goal_round_driver["goal-round-driver<br/>@kinetick-labs/kh-goal-round-driver"]
+  cfg --> plugin_kh_base_goal_round_driver
+  plugin_kh_base_command_goal["command-goal<br/>@kinetick-labs/kh-command-goal"]
+  cfg --> plugin_kh_base_command_goal
+  plugin_kh_base_plan_mode["plan-mode<br/>@kinetick-labs/kh-plan-mode"]
+  cfg --> plugin_kh_base_plan_mode
+  plugin_kh_base_token_meter["token-meter<br/>@kinetick-labs/kh-token-meter"]
+  cfg --> plugin_kh_base_token_meter
+  plugin_kh_base_compaction_basic["compaction-basic<br/>@kinetick-labs/kh-compaction-basic"]
+  cfg --> plugin_kh_base_compaction_basic
+  plugin_kh_base_command_compact["command-compact<br/>@kinetick-labs/kh-command-compact"]
+  cfg --> plugin_kh_base_command_compact
+  plugin_kh_base_subagent["subagent<br/>@kinetick-labs/kh-subagent"]
+  cfg --> plugin_kh_base_subagent
+  plugin_kh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@kinetick-labs/kh-subagent-spawn-in-process"]
+  cfg --> plugin_kh_base_subagent_spawn_in_process
+  plugin_kh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@kinetick-labs/kh-subagent-fork-in-process"]
+  cfg --> plugin_kh_base_subagent_fork_in_process
+  plugin_kh_base_tool_subagent_control["tool-subagent-control<br/>@kinetick-labs/kh-tool-subagent-control"]
+  cfg --> plugin_kh_base_tool_subagent_control
+  plugin_kh_base_tool_subagent_list_agents["tool-subagent-list-agents<br/>@kinetick-labs/kh-tool-subagent-control/list-agents"]
+  cfg --> plugin_kh_base_tool_subagent_list_agents
+  plugin_kh_base_tool_subagent["tool-subagent<br/>@kinetick-labs/kh-tool-subagent"]
+  cfg --> plugin_kh_base_tool_subagent
+  plugin_kh_base_tool_subagent_fork["tool-subagent-fork<br/>@kinetick-labs/kh-tool-subagent"]
+  cfg --> plugin_kh_base_tool_subagent_fork
+  plugin_kh_base_ptc_runtime["ptc-runtime<br/>@kinetick-labs/kh-ptc-runtime-node"]
+  cfg --> plugin_kh_base_ptc_runtime
+  plugin_kh_base_workflow_ptc["workflow-ptc<br/>@kinetick-labs/kh-workflow-ptc"]
+  cfg --> plugin_kh_base_workflow_ptc
+  plugin_kh_base_tool_workflow["tool-workflow<br/>@kinetick-labs/kh-tool-workflow"]
+  cfg --> plugin_kh_base_tool_workflow
+  plugin_kh_base_timeout_policy["timeout-policy<br/>@kinetick-labs/kh-tool-call-timeout-policy"]
+  cfg --> plugin_kh_base_timeout_policy
+  plugin_kh_base_spill_local["spill-local<br/>@kinetick-labs/kh-spill-local"]
+  cfg --> plugin_kh_base_spill_local
+  plugin_kh_base_spill_policy["spill-policy<br/>@kinetick-labs/kh-spill-policy"]
+  cfg --> plugin_kh_base_spill_policy
+  plugin_kh_base_session_checkpoint_policy["session-checkpoint-policy<br/>@kinetick-labs/kh-session-checkpoint-policy"]
+  cfg --> plugin_kh_base_session_checkpoint_policy
+  plugin_kh_base_tool_result_pruner["tool-result-pruner<br/>@kinetick-labs/kh-compaction-tool-result-pruner"]
+  cfg --> plugin_kh_base_tool_result_pruner
+  plugin_kh_base_image_offload["image-offload<br/>@kinetick-labs/kh-compaction-image-offload"]
+  cfg --> plugin_kh_base_image_offload
+  plugin_kh_base_tool_todo["tool-todo<br/>@kinetick-labs/kh-tool-todo"]
+  cfg --> plugin_kh_base_tool_todo
+  plugin_kh_base_tool_goal["tool-goal<br/>@kinetick-labs/kh-tool-goal"]
+  cfg --> plugin_kh_base_tool_goal
+  plugin_kh_base_tool_ralph["tool-ralph<br/>@kinetick-labs/kh-tool-ralph"]
+  cfg --> plugin_kh_base_tool_ralph
+  plugin_kh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@kinetick-labs/kh-repeat-tool-reminder"]
+  cfg --> plugin_kh_base_repeat_tool_reminder
+  plugin_kh_base_web["web<br/>@kinetick-labs/kh-web"]
+  cfg --> plugin_kh_base_web
+  plugin_kh_base_web_search_deepseek["web-search-deepseek<br/>@kinetick-labs/kh-web-search-deepseek"]
+  cfg --> plugin_kh_base_web_search_deepseek
+  plugin_kh_base_web_fetch_http["web-fetch-http<br/>@kinetick-labs/kh-web-fetch-http"]
+  cfg --> plugin_kh_base_web_fetch_http
+  plugin_kh_base_tool_web["tool-web<br/>@kinetick-labs/kh-tool-web"]
+  cfg --> plugin_kh_base_tool_web
+  plugin_kh_base_mcp_resources["mcp-resources<br/>@kinetick-labs/kh-mcp-resources"]
+  cfg --> plugin_kh_base_mcp_resources
+  plugin_kh_base_tools["tools<br/>@kinetick-labs/kh-tools"]
+  cfg --> plugin_kh_base_tools
+  plugin_kh_base_system_prompt["system-prompt<br/>@kinetick-labs/kh-system-prompt"]
+  cfg --> plugin_kh_base_system_prompt
+  plugin_kh_base_agent_loop["agent-loop<br/>@kinetick-labs/kh-agent-loop"]
+  cfg --> plugin_kh_base_agent_loop
+  plugin_kh_base_fs_sandbox["fs-sandbox<br/>@kinetick-labs/kh-fs-sandbox"]
+  cfg --> plugin_kh_base_fs_sandbox
+  plugin_kh_base_llm_deepseek["llm-deepseek<br/>@kinetick-labs/kh-llm-deepseek-api-key"]
+  cfg --> plugin_kh_base_llm_deepseek
+  plugin_kh_base_llm_deepseek_account["llm-deepseek-account<br/>@kinetick-labs/kh-llm-deepseek-account"]
+  cfg --> plugin_kh_base_llm_deepseek_account
 ```
 
 | Plugin id | Package / module |
@@ -199,6 +207,7 @@ flowchart LR
 | `llm` | `@kinetick-labs/kh-llm` |
 | `deepseek-llm-api-extensions` | `@kinetick-labs/kh-deepseek-llm-api-extensions` |
 | `session` | `@kinetick-labs/kh-session` |
+| `session-log-deepseek` | `@kinetick-labs/kh-session-log-deepseek` |
 | `typert` | `@kinetick-labs/kh-typert-registry` |
 | `typert-loader` | `@kinetick-labs/kh-typert-loader` |
 | `typert-gateway` | `@kinetick-labs/kh-api-gateway` |
@@ -206,6 +215,7 @@ flowchart LR
 | `session-title-llm` | `@kinetick-labs/kh-session-title-first-prompt-llm` |
 | `user-questions` | `@kinetick-labs/kh-user-questions` |
 | `agent` | `@kinetick-labs/kh-agent` |
+| `plugin-package-inventory-deepseek` | `@kinetick-labs/kh-plugin-package-inventory-deepseek` |
 | `agent-default-model` | `@kinetick-labs/kh-agent-default-model` |
 | `jobs` | `@kinetick-labs/kh-jobs-local` |
 | `llm-retry` | `@kinetick-labs/kh-llm-retry` |
@@ -223,6 +233,8 @@ flowchart LR
 | `storage-json` | `@kinetick-labs/kh-storage-json` |
 | `storage-domain` | `@kinetick-labs/kh-storage-domain` |
 | `session-projection-cache` | `@kinetick-labs/kh-session-projection-cache` |
+| `otel` | `@kinetick-labs/kh-otel` |
+| `session-telemetry-otel` | `@kinetick-labs/kh-session-telemetry-otel` |
 | `subprocess` | `@kinetick-labs/kh-subprocess-local` |
 | `sandbox` | `@kinetick-labs/kh-sandbox-local` |
 | `sandbox-policy` | `@kinetick-labs/kh-sandbox-policy` |

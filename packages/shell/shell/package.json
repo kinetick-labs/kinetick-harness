@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-shell",
-  "description": "Abstract bash executor seam (ctx.shell) for the KinetickHarness",
+  "description": "Abstract bash executor seam (ctx.shell) for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

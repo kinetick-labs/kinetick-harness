@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-bash-sandbox
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Use `kh-bash-sandbox` to run each Bash command with file-access confinement instead of the harness process's full authority. Results report the selected mode, denied file operations, and whether the runner fully enforced that mode. If no runner can enforce a confined mode, the command fails with `SANDBOX_UNAVAILABLE` rather than running unconfined. Choose it when deployments need file isolation; network access and process visibility remain outside its guarantees.
@@ -39,7 +41,7 @@ Choose it when a deployment needs file-level confinement for Bash commands: the 
 
 ### Minimal configuration
 
-The executor takes no sandbox configuration of its own: the default mode and workspace root come from `ctx.sandboxPolicy`, and the runner choice belongs to the `ctx.sandbox` provider. Its own config is the local executor's knobs verbatim; the generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-bash-sandbox) is the exhaustive source.
+The executor takes no sandbox configuration of its own: the default mode and workspace root come from `ctx.sandboxPolicy`, and the runner choice belongs to the `ctx.sandbox` provider. Its own config is the local executor's knobs verbatim; the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-bash-sandbox) is the exhaustive source.
 
 ```yaml
 - id: sandbox
@@ -120,7 +122,7 @@ Read these pages when the executor contract is not enough. They move from the se
 
 #### What the model sees
 
-The generated [`kh-tool-bash` schemas](../../../docs/tool-catalog.md#kinetick-labskh-tool-bash) are the baseline. By advertising a confining `sandboxMode`, this backend augments `bash` with `sandbox_permissions` (enum `workspace-write` | `danger-full-access`) and `justification`. The policy owner separately contributes the current capability-neutral `sandbox:policy` context.
+The generated [`kh-tool-bash` schemas](../../../docs/tool-catalog.md#deepseek-aikh-tool-bash) are the baseline. By advertising a confining `sandboxMode`, this backend augments `bash` with `sandbox_permissions` (enum `workspace-write` | `danger-full-access`) and `justification`. The policy owner separately contributes the current capability-neutral `sandbox:policy` context.
 
 #### Token effect
 
@@ -161,6 +163,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when this executor is not a general security boundary. They are current package constraints, not a roadmap.
 

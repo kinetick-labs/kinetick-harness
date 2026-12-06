@@ -1,4 +1,4 @@
-/** Official KinetickHarness occupants for the generic browser-brand slots. */
+/** Official Kinetick Harness occupants for the generic browser-brand slots. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar/client'

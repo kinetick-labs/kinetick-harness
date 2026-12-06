@@ -82,7 +82,7 @@ describe('client build environment', () => {
     const expected = {
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.3',
     } as const
 
@@ -112,7 +112,7 @@ describe('client build environment', () => {
     expect(resolveClientBuildEnvironment(parent)).toEqual({
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.3',
     })
     expect(() => {
@@ -128,13 +128,13 @@ describe('client build environment', () => {
     expect(clientBuildProcessEnvironment(parent, {
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.3',
     })).toEqual({
       PATH: '/bin',
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.3',
     })
     expect(repositoryCommitHash('/unused', { KH_CLIENT_COMMIT_HASH: COMMIT_HASH })).toBe(COMMIT_HASH.slice(0, 7))
@@ -159,7 +159,7 @@ describe('client build environment', () => {
     expect(officialClientBuildEnvironment(fixtureRoot)).toEqual({
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: commit,
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.3-rc.4',
     })
 
@@ -262,7 +262,7 @@ describe('client build environment', () => {
     const officialEnvironment = {
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: COMMIT_HASH.slice(0, 7),
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.3',
     }
     const official = buildFixture(officialEnvironment)

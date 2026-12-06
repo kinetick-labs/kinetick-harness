@@ -1,14 +1,14 @@
-/** API-key authentication and discovery for the official DeepSeek route. */
+/** API-key authentication and discovery for the official Kinetick route. */
 import type { Context } from '@deepseek-ai/cordis'
 import { assertUsableApiKey, LlmError } from '@kinetick-labs/kh-llm'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
-import { registerDeepSeekProvider, catalogModelInfo } from '@kinetick-labs/kh-llm-deepseek'
+import { registerKinetickProvider, catalogModelInfo } from '@kinetick-labs/kh-llm-deepseek'
 import { Config, plainOptions, resolveAdapterOptions } from './config.ts'
-import type { ResolvedDeepSeekOptions } from './config.ts'
+import type { ResolvedKinetickOptions } from './config.ts'
 
 export { Config, plainOptions, resolveAdapterOptions } from './config.ts'
-export type { Options, ResolvedDeepSeekOptions } from './config.ts'
+export type { Options, ResolvedKinetickOptions } from './config.ts'
 export const name = 'llm-deepseek-api-key'
 export const inject = ['llm']
 
@@ -17,7 +17,7 @@ const PROVIDER = 'deepseek-official'
 export function apply(ctx: Context, config: Config): void {
   const options = () => resolveAdapterOptions(plainOptions(config), launchEnvironmentOf(ctx))
   options()
-  const resolveApiKey = async (connection: ResolvedDeepSeekOptions): Promise<string> => {
+  const resolveApiKey = async (connection: ResolvedKinetickOptions): Promise<string> => {
     const ref = connection.apiKeyEnv
     const credentials = ctx.get('credentials')
     if (credentials !== undefined) {
@@ -34,10 +34,10 @@ export function apply(ctx: Context, config: Config): void {
     )
   }
   ctx.llm.registerConfigurableProviders([
-    { provider: PROVIDER, displayName: 'DeepSeek', settingsNs: ctx.fiber.entry?.options.id ?? name, settingsPath: [] },
+    { provider: PROVIDER, displayName: 'Kinetick', settingsNs: ctx.fiber.entry?.options.id ?? name, settingsPath: [] },
   ])
-  registerDeepSeekProvider(ctx, PROVIDER, {
-    options, providerName: 'DeepSeek',
+  registerKinetickProvider(ctx, PROVIDER, {
+    options, providerName: 'Kinetick',
     resolveAuth: async connection => ({ headers: { 'x-api-key': await resolveApiKey(connection) } }),
     discoverModels: (provider) => {
       const connection = options()

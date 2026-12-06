@@ -26,8 +26,6 @@
     enableRunInBackground: false
     maxDepth: 1
 
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
+- id: session-log-deepseek
   config:
-    provider: deepseek-official
-    model: deepseek-flash
+    enabled: false

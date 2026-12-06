@@ -309,8 +309,18 @@
       }
     },
     {
-      "type": "assistant/message",
+      "type": "session-log-deepseek/delivery-accepted",
       "seq": 20,
+      "time": 0,
+      "data": {
+        "sessionId": "{{parent}}",
+        "sessionFormatVersion": 4,
+        "throughSeq": 19
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 21,
       "time": 0,
       "data": {
         "turn": 1,
@@ -434,7 +444,7 @@
     },
     {
       "type": "tool/call",
-      "seq": 21,
+      "seq": 22,
       "time": 0,
       "data": {
         "turn": 1,
@@ -446,7 +456,7 @@
     },
     {
       "type": "tool/ptc-dispatch-start",
-      "seq": 22,
+      "seq": 23,
       "time": 0,
       "data": {
         "rootCallId": "advanced-code",
@@ -460,7 +470,7 @@
     },
     {
       "type": "tool/ptc-dispatch",
-      "seq": 23,
+      "seq": 24,
       "time": 0,
       "data": {
         "rootCallId": "advanced-code",
@@ -481,7 +491,7 @@
     },
     {
       "type": "tool/result",
-      "seq": 24,
+      "seq": 25,
       "time": 0,
       "data": {
         "turn": 1,
@@ -504,13 +514,13 @@
         }
       },
       "sourceEventSeqs": [
-        21
+        22
       ],
       "surfaceOp": "append"
     },
     {
       "type": "step/end",
-      "seq": 25,
+      "seq": 26,
       "time": 0,
       "data": {
         "turn": 1,
@@ -519,7 +529,7 @@
     },
     {
       "type": "step/start",
-      "seq": 26,
+      "seq": 27,
       "time": 0,
       "data": {
         "turn": 1,
@@ -527,8 +537,18 @@
       }
     },
     {
+      "type": "session-log-deepseek/delivery-accepted",
+      "seq": 28,
+      "time": 0,
+      "data": {
+        "sessionId": "{{parent}}",
+        "sessionFormatVersion": 4,
+        "throughSeq": 27
+      }
+    },
+    {
       "type": "assistant/message",
-      "seq": 27,
+      "seq": 29,
       "time": 0,
       "data": {
         "turn": 1,
@@ -652,7 +672,7 @@
     },
     {
       "type": "tool/call",
-      "seq": 28,
+      "seq": 30,
       "time": 0,
       "data": {
         "turn": 1,
@@ -664,7 +684,7 @@
     },
     {
       "type": "tool/result",
-      "seq": 29,
+      "seq": 31,
       "time": 0,
       "data": {
         "turn": 1,
@@ -692,13 +712,13 @@
         }
       },
       "sourceEventSeqs": [
-        28
+        30
       ],
       "surfaceOp": "append"
     },
     {
       "type": "step/end",
-      "seq": 30,
+      "seq": 32,
       "time": 0,
       "data": {
         "turn": 1,
@@ -707,7 +727,7 @@
     },
     {
       "type": "step/start",
-      "seq": 31,
+      "seq": 33,
       "time": 0,
       "data": {
         "turn": 1,
@@ -715,8 +735,18 @@
       }
     },
     {
+      "type": "session-log-deepseek/delivery-accepted",
+      "seq": 34,
+      "time": 0,
+      "data": {
+        "sessionId": "{{parent}}",
+        "sessionFormatVersion": 4,
+        "throughSeq": 33
+      }
+    },
+    {
       "type": "assistant/message",
-      "seq": 32,
+      "seq": 35,
       "time": 0,
       "data": {
         "turn": 1,
@@ -840,7 +870,7 @@
     },
     {
       "type": "tool/call",
-      "seq": 33,
+      "seq": 36,
       "time": 0,
       "data": {
         "turn": 1,
@@ -852,7 +882,7 @@
     },
     {
       "type": "tool/ptc-dispatch-start",
-      "seq": 34,
+      "seq": 37,
       "time": 0,
       "data": {
         "rootCallId": "advanced-denied-ptc",
@@ -866,7 +896,7 @@
     },
     {
       "type": "tool/ptc-dispatch",
-      "seq": 35,
+      "seq": 38,
       "time": 0,
       "data": {
         "rootCallId": "advanced-denied-ptc",
@@ -892,7 +922,7 @@
     },
     {
       "type": "tool/result",
-      "seq": 36,
+      "seq": 39,
       "time": 0,
       "data": {
         "turn": 1,
@@ -915,13 +945,13 @@
         }
       },
       "sourceEventSeqs": [
-        33
+        36
       ],
       "surfaceOp": "append"
     },
     {
       "type": "step/end",
-      "seq": 37,
+      "seq": 40,
       "time": 0,
       "data": {
         "turn": 1,
@@ -930,7 +960,7 @@
     },
     {
       "type": "step/start",
-      "seq": 38,
+      "seq": 41,
       "time": 0,
       "data": {
         "turn": 1,
@@ -938,8 +968,18 @@
       }
     },
     {
+      "type": "session-log-deepseek/delivery-accepted",
+      "seq": 42,
+      "time": 0,
+      "data": {
+        "sessionId": "{{parent}}",
+        "sessionFormatVersion": 4,
+        "throughSeq": 41
+      }
+    },
+    {
       "type": "assistant/message",
-      "seq": 39,
+      "seq": 43,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1063,7 +1103,7 @@
     },
     {
       "type": "tool/call",
-      "seq": 40,
+      "seq": 44,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1075,7 +1115,7 @@
     },
     {
       "type": "subagent/catalog",
-      "seq": 41,
+      "seq": 45,
       "time": 0,
       "data": {
         "version": 0,
@@ -1087,7 +1127,7 @@
     },
     {
       "type": "tool/result",
-      "seq": 42,
+      "seq": 46,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1110,13 +1150,13 @@
         }
       },
       "sourceEventSeqs": [
-        40
+        44
       ],
       "surfaceOp": "append"
     },
     {
       "type": "step/end",
-      "seq": 43,
+      "seq": 47,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1125,7 +1165,7 @@
     },
     {
       "type": "step/start",
-      "seq": 44,
+      "seq": 48,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1133,8 +1173,18 @@
       }
     },
     {
+      "type": "session-log-deepseek/delivery-accepted",
+      "seq": 49,
+      "time": 0,
+      "data": {
+        "sessionId": "{{parent}}",
+        "sessionFormatVersion": 4,
+        "throughSeq": 48
+      }
+    },
+    {
       "type": "assistant/message",
-      "seq": 45,
+      "seq": 50,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1258,7 +1308,7 @@
     },
     {
       "type": "tool/call",
-      "seq": 46,
+      "seq": 51,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1270,7 +1320,7 @@
     },
     {
       "type": "tool-workflow/run-start",
-      "seq": 47,
+      "seq": 52,
       "time": 0,
       "data": {
         "runId": "{{workflow-run}}",
@@ -1279,7 +1329,7 @@
     },
     {
       "type": "subagent/catalog",
-      "seq": 48,
+      "seq": 53,
       "time": 0,
       "data": {
         "version": 0,
@@ -1290,7 +1340,7 @@
     },
     {
       "type": "tool-workflow/agent-start",
-      "seq": 49,
+      "seq": 54,
       "time": 0,
       "data": {
         "runId": "{{workflow-run}}",
@@ -1302,7 +1352,7 @@
     },
     {
       "type": "tool-workflow/agent-end",
-      "seq": 50,
+      "seq": 55,
       "time": 0,
       "data": {
         "runId": "{{workflow-run}}",
@@ -1312,7 +1362,7 @@
     },
     {
       "type": "tool-workflow/run-end",
-      "seq": 51,
+      "seq": 56,
       "time": 0,
       "data": {
         "runId": "{{workflow-run}}",
@@ -1321,7 +1371,7 @@
     },
     {
       "type": "tool/result",
-      "seq": 52,
+      "seq": 57,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1344,13 +1394,13 @@
         }
       },
       "sourceEventSeqs": [
-        46
+        51
       ],
       "surfaceOp": "append"
     },
     {
       "type": "step/end",
-      "seq": 53,
+      "seq": 58,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1359,7 +1409,7 @@
     },
     {
       "type": "step/start",
-      "seq": 54,
+      "seq": 59,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1367,8 +1417,18 @@
       }
     },
     {
+      "type": "session-log-deepseek/delivery-accepted",
+      "seq": 60,
+      "time": 0,
+      "data": {
+        "sessionId": "{{parent}}",
+        "sessionFormatVersion": 4,
+        "throughSeq": 59
+      }
+    },
+    {
       "type": "assistant/message",
-      "seq": 55,
+      "seq": 61,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1476,7 +1536,7 @@
     },
     {
       "type": "step/end",
-      "seq": 56,
+      "seq": 62,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1485,7 +1545,7 @@
     },
     {
       "type": "command/run",
-      "seq": 57,
+      "seq": 63,
       "time": 0,
       "data": {
         "commandId": "{{command:1}}",
@@ -1497,7 +1557,7 @@
     },
     {
       "type": "feedback/record",
-      "seq": 58,
+      "seq": 64,
       "time": 0,
       "data": {
         "text": "The session needs a clearer explanation."
@@ -1505,17 +1565,17 @@
     },
     {
       "type": "command/done",
-      "seq": 59,
+      "seq": 65,
       "time": 0,
       "data": {
         "commandId": "{{command:1}}",
         "kind": "success",
-        "text": "Feedback recorded for session {{parent}}."
+        "text": "Feedback recorded for session {{parent}}\nAnonymous user: {{anonymous-user}}."
       }
     },
     {
       "type": "feedback/record",
-      "seq": 60,
+      "seq": 66,
       "time": 0,
       "data": {
         "category": "other"
@@ -1523,7 +1583,7 @@
     },
     {
       "type": "feedback/message-put",
-      "seq": 61,
+      "seq": 67,
       "time": 0,
       "data": {
         "sessionId": "{{parent}}",
@@ -1540,7 +1600,7 @@
     },
     {
       "type": "feedback/message-put",
-      "seq": 62,
+      "seq": 68,
       "time": 0,
       "data": {
         "sessionId": "{{parent}}",
@@ -1556,7 +1616,7 @@
     },
     {
       "type": "feedback/message-delete",
-      "seq": 63,
+      "seq": 69,
       "time": 0,
       "data": {
         "sessionId": "{{parent}}",
@@ -1565,7 +1625,7 @@
     },
     {
       "type": "turn/end",
-      "seq": 64,
+      "seq": 70,
       "time": 0,
       "data": {
         "turn": 1,
@@ -1990,8 +2050,24 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
-          "type": "assistant/message",
+          "type": "session-log-deepseek/delivery-accepted",
           "seq": 20,
+          "time": 0,
+          "data": {
+            "sessionId": "{{parent}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 19
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{parent}}",
+        "event": {
+          "type": "assistant/message",
+          "seq": 21,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2121,7 +2197,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/call",
-          "seq": 21,
+          "seq": 22,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2139,7 +2215,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/ptc-dispatch-start",
-          "seq": 22,
+          "seq": 23,
           "time": 0,
           "data": {
             "rootCallId": "advanced-code",
@@ -2159,7 +2235,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/ptc-dispatch",
-          "seq": 23,
+          "seq": 24,
           "time": 0,
           "data": {
             "rootCallId": "advanced-code",
@@ -2186,7 +2262,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/result",
-          "seq": 24,
+          "seq": 25,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2209,7 +2285,7 @@
             }
           },
           "sourceEventSeqs": [
-            21
+            22
           ],
           "surfaceOp": "append"
         }
@@ -2221,7 +2297,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/end",
-          "seq": 25,
+          "seq": 26,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2236,7 +2312,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/start",
-          "seq": 26,
+          "seq": 27,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2250,8 +2326,24 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
+          "type": "session-log-deepseek/delivery-accepted",
+          "seq": 28,
+          "time": 0,
+          "data": {
+            "sessionId": "{{parent}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 27
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{parent}}",
+        "event": {
           "type": "assistant/message",
-          "seq": 27,
+          "seq": 29,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2381,7 +2473,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/call",
-          "seq": 28,
+          "seq": 30,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2399,7 +2491,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/result",
-          "seq": 29,
+          "seq": 31,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2427,7 +2519,7 @@
             }
           },
           "sourceEventSeqs": [
-            28
+            30
           ],
           "surfaceOp": "append"
         }
@@ -2439,7 +2531,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/end",
-          "seq": 30,
+          "seq": 32,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2454,7 +2546,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/start",
-          "seq": 31,
+          "seq": 33,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2468,8 +2560,24 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
+          "type": "session-log-deepseek/delivery-accepted",
+          "seq": 34,
+          "time": 0,
+          "data": {
+            "sessionId": "{{parent}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 33
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{parent}}",
+        "event": {
           "type": "assistant/message",
-          "seq": 32,
+          "seq": 35,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2599,7 +2707,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/call",
-          "seq": 33,
+          "seq": 36,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2617,7 +2725,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/ptc-dispatch-start",
-          "seq": 34,
+          "seq": 37,
           "time": 0,
           "data": {
             "rootCallId": "advanced-denied-ptc",
@@ -2637,7 +2745,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/ptc-dispatch",
-          "seq": 35,
+          "seq": 38,
           "time": 0,
           "data": {
             "rootCallId": "advanced-denied-ptc",
@@ -2669,7 +2777,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/result",
-          "seq": 36,
+          "seq": 39,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2692,7 +2800,7 @@
             }
           },
           "sourceEventSeqs": [
-            33
+            36
           ],
           "surfaceOp": "append"
         }
@@ -2704,7 +2812,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/end",
-          "seq": 37,
+          "seq": 40,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2719,7 +2827,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/start",
-          "seq": 38,
+          "seq": 41,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2733,8 +2841,24 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
+          "type": "session-log-deepseek/delivery-accepted",
+          "seq": 42,
+          "time": 0,
+          "data": {
+            "sessionId": "{{parent}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 41
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{parent}}",
+        "event": {
           "type": "assistant/message",
-          "seq": 39,
+          "seq": 43,
           "time": 0,
           "data": {
             "turn": 1,
@@ -2864,7 +2988,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/call",
-          "seq": 40,
+          "seq": 44,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3004,7 +3128,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "subagent/catalog",
-          "seq": 41,
+          "seq": 45,
           "time": 0,
           "data": {
             "version": 0,
@@ -3244,8 +3368,24 @@
       "payload": {
         "sessionId": "{{child-1}}",
         "event": {
-          "type": "assistant/message",
+          "type": "session-log-deepseek/delivery-accepted",
           "seq": 17,
+          "time": 0,
+          "data": {
+            "sessionId": "{{child-1}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 16
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{child-1}}",
+        "event": {
+          "type": "assistant/message",
+          "seq": 18,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3359,7 +3499,7 @@
         "sessionId": "{{child-1}}",
         "event": {
           "type": "step/end",
-          "seq": 18,
+          "seq": 19,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3374,7 +3514,7 @@
         "sessionId": "{{child-1}}",
         "event": {
           "type": "turn/end",
-          "seq": 19,
+          "seq": 20,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3415,7 +3555,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/result",
-          "seq": 42,
+          "seq": 46,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3438,7 +3578,7 @@
             }
           },
           "sourceEventSeqs": [
-            40
+            44
           ],
           "surfaceOp": "append"
         }
@@ -3450,7 +3590,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/end",
-          "seq": 43,
+          "seq": 47,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3465,7 +3605,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/start",
-          "seq": 44,
+          "seq": 48,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3479,8 +3619,24 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
+          "type": "session-log-deepseek/delivery-accepted",
+          "seq": 49,
+          "time": 0,
+          "data": {
+            "sessionId": "{{parent}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 48
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{parent}}",
+        "event": {
           "type": "assistant/message",
-          "seq": 45,
+          "seq": 50,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3610,7 +3766,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/call",
-          "seq": 46,
+          "seq": 51,
           "time": 0,
           "data": {
             "turn": 1,
@@ -3628,7 +3784,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool-workflow/run-start",
-          "seq": 47,
+          "seq": 52,
           "time": 0,
           "data": {
             "runId": "{{workflow-run}}",
@@ -3765,7 +3921,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "subagent/catalog",
-          "seq": 48,
+          "seq": 53,
           "time": 0,
           "data": {
             "version": 0,
@@ -3782,7 +3938,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool-workflow/agent-start",
-          "seq": 49,
+          "seq": 54,
           "time": 0,
           "data": {
             "runId": "{{workflow-run}}",
@@ -4021,8 +4177,24 @@
       "payload": {
         "sessionId": "{{child-2}}",
         "event": {
-          "type": "assistant/message",
+          "type": "session-log-deepseek/delivery-accepted",
           "seq": 17,
+          "time": 0,
+          "data": {
+            "sessionId": "{{child-2}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 16
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{child-2}}",
+        "event": {
+          "type": "assistant/message",
+          "seq": 18,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4136,7 +4308,7 @@
         "sessionId": "{{child-2}}",
         "event": {
           "type": "step/end",
-          "seq": 18,
+          "seq": 19,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4151,7 +4323,7 @@
         "sessionId": "{{child-2}}",
         "event": {
           "type": "turn/end",
-          "seq": 19,
+          "seq": 20,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4192,7 +4364,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool-workflow/agent-end",
-          "seq": 50,
+          "seq": 55,
           "time": 0,
           "data": {
             "runId": "{{workflow-run}}",
@@ -4208,7 +4380,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool-workflow/run-end",
-          "seq": 51,
+          "seq": 56,
           "time": 0,
           "data": {
             "runId": "{{workflow-run}}",
@@ -4223,7 +4395,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "tool/result",
-          "seq": 52,
+          "seq": 57,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4246,7 +4418,7 @@
             }
           },
           "sourceEventSeqs": [
-            46
+            51
           ],
           "surfaceOp": "append"
         }
@@ -4258,7 +4430,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/end",
-          "seq": 53,
+          "seq": 58,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4273,7 +4445,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/start",
-          "seq": 54,
+          "seq": 59,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4287,8 +4459,24 @@
       "payload": {
         "sessionId": "{{parent}}",
         "event": {
+          "type": "session-log-deepseek/delivery-accepted",
+          "seq": 60,
+          "time": 0,
+          "data": {
+            "sessionId": "{{parent}}",
+            "sessionFormatVersion": 4,
+            "throughSeq": 59
+          }
+        }
+      }
+    },
+    {
+      "method": "session.event",
+      "payload": {
+        "sessionId": "{{parent}}",
+        "event": {
           "type": "assistant/message",
-          "seq": 55,
+          "seq": 61,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4402,7 +4590,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "step/end",
-          "seq": 56,
+          "seq": 62,
           "time": 0,
           "data": {
             "turn": 1,
@@ -4417,7 +4605,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "command/run",
-          "seq": 57,
+          "seq": 63,
           "time": 0,
           "data": {
             "commandId": "{{command:1}}",
@@ -4435,7 +4623,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "feedback/record",
-          "seq": 58,
+          "seq": 64,
           "time": 0,
           "data": {
             "text": "The session needs a clearer explanation."
@@ -4449,12 +4637,12 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "command/done",
-          "seq": 59,
+          "seq": 65,
           "time": 0,
           "data": {
             "commandId": "{{command:1}}",
             "kind": "success",
-            "text": "Feedback recorded for session {{parent}}."
+            "text": "Feedback recorded for session {{parent}}\nAnonymous user: {{anonymous-user}}."
           }
         }
       }
@@ -4465,7 +4653,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "feedback/record",
-          "seq": 60,
+          "seq": 66,
           "time": 0,
           "data": {
             "category": "other"
@@ -4479,7 +4667,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "feedback/message-put",
-          "seq": 61,
+          "seq": 67,
           "time": 0,
           "data": {
             "sessionId": "{{parent}}",
@@ -4502,7 +4690,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "feedback/message-put",
-          "seq": 62,
+          "seq": 68,
           "time": 0,
           "data": {
             "sessionId": "{{parent}}",
@@ -4524,7 +4712,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "feedback/message-delete",
-          "seq": 63,
+          "seq": 69,
           "time": 0,
           "data": {
             "sessionId": "{{parent}}",
@@ -4539,7 +4727,7 @@
         "sessionId": "{{parent}}",
         "event": {
           "type": "turn/end",
-          "seq": 64,
+          "seq": 70,
           "time": 0,
           "data": {
             "turn": 1,

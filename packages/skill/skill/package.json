@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-skill",
-  "description": "Agent skill provider registry for the KinetickHarness",
+  "description": "Agent skill provider registry for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

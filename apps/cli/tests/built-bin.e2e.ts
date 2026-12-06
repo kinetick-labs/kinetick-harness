@@ -366,6 +366,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     try {
       const web = await runBuiltBin(['--profile', 'web', '--help'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
       })
       expect(web.code).toBe(0)
       expect(web.stderr).toBe('')
@@ -376,6 +377,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const wildcardHost = await runBuiltBin(['web', '--host', '0.0.0.0'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
       })
       expect(wildcardHost.code).toBe(1)
       expect(wildcardHost.stdout).toBe('')
@@ -384,6 +386,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const headlessHelp = await runBuiltBin(['headless', '--help'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
       })
       expect(headlessHelp.code).toBe(0)
       expect(headlessHelp.stderr).toBe('')
@@ -391,6 +394,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const sdkHelp = await runBuiltBin(['sdk', '--help'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
       })
       expect(sdkHelp.code).toBe(0)
       expect(sdkHelp.stderr).toBe('')
@@ -398,6 +402,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const acpHelp = await runBuiltBin(['acp', '--help'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
       })
       expect(acpHelp.code).toBe(0)
       expect(acpHelp.stderr).toBe('')
@@ -405,6 +410,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const missingTask = await runBuiltBin(['--profile', 'headless'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
       })
       expect(missingTask.code).toBe(1)
       expect(missingTask.stderr).toContain('a task is required')
@@ -425,6 +431,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     try {
       const result = await runBuiltBin(['--profile', 'sdk', '--patch', patch], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'built-sdk-startup-failure-no-call',
       }, home)
       expect(result.code).toBe(0)
@@ -457,6 +464,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
       env: {
         ...process.env,
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'built-sdk-profile-no-call',
       },
       extendEnv: false,
@@ -521,6 +529,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
       env: {
         ...process.env,
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: apiKey,
         DEEPSEEK_BASE_URL: server.baseURL,
         KH_PERMISSION_MODE: 'danger-full-access',
@@ -600,6 +609,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     try {
       const result = await runBuiltBin(['--profile', 'headless', 'answer', 'from', 'the', 'published', 'entry'], {
         KH_HOME: home,
+        KH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: apiKey,
         DEEPSEEK_BASE_URL: server.baseURL,
       })
@@ -662,6 +672,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     try {
       const created = await runBuiltBin(
         ['rescue', '--from-default-profile', 'web', '--help'],
+        { KH_HOME: home, KH_TELEMETRY_DISABLED: '1' },
       )
       expect(created.code).toBe(0)
       expect(created.stderr).toBe('')
@@ -681,6 +692,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const repeated = await runBuiltBin(
         ['rescue', '--from-default-profile', 'web', '--help'],
+        { KH_HOME: home, KH_TELEMETRY_DISABLED: '1' },
       )
       expect(repeated.code).toBe(1)
       expect(repeated.stdout).toBe('')
@@ -689,6 +701,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const reopened = await runBuiltBin(
         ['rescue', '--help'],
+        { KH_HOME: home, KH_TELEMETRY_DISABLED: '1' },
       )
       expect(reopened.code).toBe(0)
       expect(reopened.stderr).toBe('')
@@ -703,6 +716,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     try {
       const failed = await runBuiltBin(
         ['--profile', 'rescue', '--from-default-profile', 'web', '--port', 'not-a-number'],
+        { KH_HOME: home, KH_TELEMETRY_DISABLED: '1' },
       )
       expect(failed.code).toBe(1)
       expect(failed.stderr).toContain('--port must be a number')
@@ -710,6 +724,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
 
       const retried = await runBuiltBin(
         ['rescue', '--help'],
+        { KH_HOME: home, KH_TELEMETRY_DISABLED: '1' },
       )
       expect(retried.code).toBe(0)
       expect(retried.stderr).toBe('')
@@ -735,6 +750,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
         ['--profile', 'environment-probe'],
         {
           KH_HOME: home,
+          KH_TELEMETRY_DISABLED: '1',
           DEEPSEEK_API_KEY: undefined,
           DEEPSEEK_BASE_URL: server.baseURL,
         },
@@ -765,6 +781,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
         KH_HOME: home,
         KH_BROWSER_OPEN_TEST_EXIT_ON_READY: '1',
         DEEPSEEK_API_KEY: 'keyless-invalid-config',
+        KH_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: `--import=${webReadyExitHook}`,
       })
       expect(result.code, result.stderr).toBe(0)
@@ -1211,9 +1228,9 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
       expect(code).toBe(0)
       expect(stderr).toBe('')
       expect(stdout).toContain("name: '@kinetick-labs/kh-headless'")
-      expect(stdout).not.toMatch(/name: '@kinetick-labs\/kh-host-/)
+      expect(stdout).not.toMatch(/name: '@deepseek-ai\/kh-host-/)
       expect(stdout).not.toContain("name: '@kinetick-labs/kh-web-app'")
-      expect(stdout).not.toMatch(/name: '@kinetick-labs\/kh-client-/)
+      expect(stdout).not.toMatch(/name: '@deepseek-ai\/kh-client-/)
     }, SPAWN_TIMEOUT_MS + 30_000)
 
     it('prints the exact standalone sdk-minimal tree without kh-base', async () => {
@@ -1228,6 +1245,8 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
         ['sdk-app-startup', '@kinetick-labs/kh-sdk-app'],
         ['sdk-jsonrpc-server', '@kinetick-labs/kh-sdk-jsonrpc-server'],
         ['deepseek-llm-api-extensions', '@kinetick-labs/kh-deepseek-llm-api-extensions'],
+        ['session-log-deepseek', '@kinetick-labs/kh-session-log-deepseek'],
+        ['plugin-package-inventory-deepseek', '@kinetick-labs/kh-plugin-package-inventory-deepseek'],
         ['llm-deepseek', '@kinetick-labs/kh-llm-deepseek-api-key'],
         ['sandbox', '@kinetick-labs/kh-sandbox-local'],
         ['session-projection', '@kinetick-labs/kh-session-projection'],

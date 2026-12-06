@@ -1,8 +1,8 @@
 /** Prepare plugin-contributed request fields and commit their delivery after HTTP acceptance. */
 
 import { LlmError } from '@kinetick-labs/kh-llm'
-import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { DeepSeekAdapterOptions } from './types.ts'
+import type { KinetickLlmApiExtensionRequest, PreparedKinetickLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { KinetickAdapterOptions } from './types.ts'
 
 /**
  * Merge contributions without replacing Messages fields. Preparation and
@@ -16,21 +16,21 @@ import type { DeepSeekAdapterOptions } from './types.ts'
  * @returns HTTP payload and a commit to invoke only after a successful HTTP response.
  */
 export async function prepareRequestExtensions(
-  body: DeepSeekLlmApiExtensionRequest['body'],
-  options: Omit<DeepSeekLlmApiExtensionRequest, 'body'>,
-  prepare: DeepSeekAdapterOptions['prepareExtensions'],
+  body: KinetickLlmApiExtensionRequest['body'],
+  options: Omit<KinetickLlmApiExtensionRequest, 'body'>,
+  prepare: KinetickAdapterOptions['prepareExtensions'],
   onOmitted: (fields: readonly string[], error: unknown) => void,
 ): Promise<{ payload: string; accept(): Promise<void> }> {
-  let extensions: PreparedDeepSeekLlmApiExtensions
+  let extensions: PreparedKinetickLlmApiExtensions
   try {
     extensions = await prepare({ body, ...options })
   } catch (error) {
-    throw new LlmError('DeepSeek request extension preparation failed', 'REQUEST_EXTENSION', { cause: error })
+    throw new LlmError('Kinetick request extension preparation failed', 'REQUEST_EXTENSION', { cause: error })
   }
   const fields = Object.keys(extensions.fields)
   for (const field of fields) {
     if (Object.hasOwn(body, field)) {
-      throw new LlmError(`DeepSeek request extension field ${JSON.stringify(field)} collides with the base request`, 'REQUEST_EXTENSION')
+      throw new LlmError(`Kinetick request extension field ${JSON.stringify(field)} collides with the base request`, 'REQUEST_EXTENSION')
     }
   }
   let payload: string
@@ -48,7 +48,7 @@ export async function prepareRequestExtensions(
       try {
         await extensions.accept()
       } catch (error) {
-        throw new LlmError('DeepSeek request extension acceptance failed', 'REQUEST_EXTENSION', { cause: error })
+        throw new LlmError('Kinetick request extension acceptance failed', 'REQUEST_EXTENSION', { cause: error })
       }
     },
   }

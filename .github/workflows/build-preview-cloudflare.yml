@@ -4,11 +4,6 @@ name: Build PR preview
 # Cloudflare Pages under its own branch alias, behind Cloudflare Access. The
 # upload carries build products only: the workflow never grants the deployment
 # platform access to this repository's sources.
-#
-# The fork has no Cloudflare secrets (CLOUDFLARE_API_TOKEN /
-# CLOUDFLARE_ACCOUNT_ID), so the deployment step is skipped while they are
-# absent: the lane still builds and packs the preview on hosted runners, and
-# publishing lights up again as soon as the secrets are configured.
 
 on:
   pull_request:
@@ -31,6 +26,9 @@ env:
   # the surface the Access application protects; the project's production branch
   # is deliberately a name no deployment uses, so no unprotected URL exists.
   CF_PROJECT: kh-build-preview
+  # CI runs must never report to the production telemetry endpoint baked into
+  # apps/cli/cordis.yml (AppCLIEntry disables the row when set).
+  KH_TELEMETRY_DISABLED: '1'
 
 jobs:
   preview:
@@ -89,20 +87,7 @@ jobs:
           find apps/web/dist -name '*.map' -delete
           cp apps/web/dist/preview.html apps/web/dist/index.html
 
-      - name: Resolve the Cloudflare gate
-        id: cloudflare
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
-            echo 'enabled=true' >> "$GITHUB_OUTPUT"
-          else
-            echo '::notice::CLOUDFLARE_API_TOKEN secret is not configured on this repository; skipping the Pages upload (build and pack still ran).'
-            echo 'enabled=false' >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Upload to Cloudflare Pages
-        if: steps.cloudflare.outputs.enabled == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -127,7 +112,6 @@ jobs:
       # Accept-Encoding is sent because a browser sends it; the assertion is
       # about what the platform does with a body that is already compressed.
       - name: Verify the protected deployment serves the image
-        if: steps.cloudflare.outputs.enabled == 'true'
         env:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}

@@ -7,7 +7,7 @@ import { promises as streamPromises } from 'node:stream'
 import { Context, Service } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
 import { z } from 'zod'
-import { DeepSeekAccount, installAccountTaskCancellation, mergePlatformCookies, platformClientHeaders, platformWireLocale, type AccountBonusBatch, type AccountBonusOrderId, type AccountClientMetadata, type AccountDetails, type AccountUserId, type AccountView, type PlatformSession, type SignInAttemptId, type SignInAttemptView } from '@kinetick-labs/kh-deepseek-account'
+import { KinetickAccount, installAccountTaskCancellation, mergePlatformCookies, platformClientHeaders, platformWireLocale, type AccountBonusBatch, type AccountBonusOrderId, type AccountClientMetadata, type AccountDetails, type AccountUserId, type AccountView, type PlatformSession, type SignInAttemptId, type SignInAttemptView } from '@kinetick-labs/kh-deepseek-account'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import type { AuthorizationSession } from '@kinetick-labs/kh-authorization'
 import { profile, readAccountDetail, readUnnotifiedBonuses, sendBonusNotified } from './details.ts'
@@ -81,7 +81,7 @@ interface Attempt {
 }
 
 /** The platform implementation owns login state and its opaque stored grant. */
-export class PlatformAccount extends DeepSeekAccount {
+export class PlatformAccount extends KinetickAccount {
   static inject = ['credentials', 'authorization']
   static Config = Config
   private readonly origin: string
@@ -136,7 +136,7 @@ export class PlatformAccount extends DeepSeekAccount {
       maxRetries: resolved.logoutMaxRetries, delayMs: resolved.logoutRetryDelayMs, requestTimeoutMs: this.requestTimeout,
     }
     ctx.authorization.registerFlow({
-      key: KEY, label: 'DeepSeek', methods: [{ id: 'browser', label: 'DeepSeek' }],
+      key: KEY, label: 'Kinetick', methods: [{ id: 'browser', label: 'Kinetick' }],
       run: (session) => {
         const attempt = this.attempt
         if (attempt === undefined) return Promise.reject(new PlatformAuthError('protocol'))
@@ -393,7 +393,7 @@ export class PlatformAccount extends DeepSeekAccount {
     if (!result.success) throw new PlatformAuthError('storage')
     // Development grants cannot authenticate production model or file requests.
     const issuer = new URL(result.data.issuer)
-    if (result.data.token.startsWith('dsh_mock_')) return undefined
+    if (result.data.token.startsWith('kh_mock_')) return undefined
     if (this.inferenceOrigin === 'https://api.deepseek.com') {
       if (['localhost', '127.0.0.1', '[::1]'].includes(issuer.hostname)) return undefined
     } else if (issuer.origin !== this.origin) return undefined
@@ -638,12 +638,13 @@ export class PlatformAccount extends DeepSeekAccount {
   private finishFailedCallback(attempt: Attempt): void {
     if (attempt.loginSource === 'web') {
       const nonce = randomBytes(16).toString('base64url')
-      const message = 'Sign-in failed. Close this tab and try again in the original tab.'
+      const message = attempt.locale === 'zh_CN' ? '登录失败，请关闭此标签页并在原页面重试。'
+        : 'Sign-in failed. Close this tab and try again in the original tab.'
       attempt.callback?.writeHead(200, {
         'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store',
         'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; frame-ancestors 'none'`,
         'referrer-policy': 'no-referrer',
-      }).end(`<!doctype html><html lang="en"><meta charset="utf-8"><title>${message}</title>`
+      }).end(`<!doctype html><html lang="${attempt.locale === 'zh_CN' ? 'zh-CN' : 'en'}"><meta charset="utf-8"><title>${message}</title>`
         + `<body><p>${message}</p><script nonce="${nonce}">window.close()</script></body></html>`)
     } else {
       // Native account subscribers focus the login window; retain the browser’s Platform document.

@@ -65,7 +65,8 @@
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
   },
   "files": [
     "lib/index.js",

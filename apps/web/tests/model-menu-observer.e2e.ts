@@ -26,7 +26,7 @@ const PROVIDERS = [
     : { id: `${provider.prefix.toLowerCase()}-model-${index + 1}`, name: `${provider.prefix} Model ${index + 1}` }),
 }))
 const EXPECTED_GROUPS = [
-  { label: 'DeepSeek', rows: ['DeepSeek-V4-Flash', 'DeepSeek-V4-Flash-Vision-Exp'] },
+  { label: 'Kinetick', rows: ['Kinetick-V4-Flash', 'Kinetick-V4-Flash-Vision-Exp'] },
   ...PROVIDERS.map(provider => ({ label: provider.name, rows: provider.models.map(model => model.name) })),
 ]
 
@@ -148,20 +148,20 @@ describe.skipIf(webSnapshotMode() === 'record').each([
     for (const entry of ['button', 'command'] as const) {
       const composer = page.locator('[data-composer-input]').first()
       const surface = entry === 'button'
-        ? page.getByRole('group', { name: 'Model and reasoning effort', exact: true })
-        : page.locator('[aria-label="/model options"]')
+        ? page.getByRole('group', { name: '模型与推理等级', exact: true })
+        : page.locator('[aria-label="/model 选项"]')
       const viewport = entry === 'button'
         ? surface.getByRole('menu', { name: '模型', exact: true })
         : surface.getByRole('listbox')
       const search = entry === 'button'
-        ? page.getByRole('searchbox', { name: 'Search models…', exact: true })
-        : page.getByRole('textbox', { name: 'Filter options', exact: true })
+        ? page.getByRole('searchbox', { name: '搜索模型…', exact: true })
+        : page.getByRole('textbox', { name: '筛选选项', exact: true })
       const open = async (): Promise<void> => {
         if (entry === 'button') {
           await page.getByRole('button', { name: /^选择模型/ }).click()
           await page.getByRole('menuitem', { name: /^模型/ }).click()
         } else {
-          await page.getByRole('button', { name: 'Add files or run commands', exact: true }).click()
+          await page.getByRole('button', { name: '添加文件或调用指令', exact: true }).click()
           await page.getByRole('option', { name: /^模型/ }).click()
         }
         await expect.poll(() => readGroups(viewport)).toEqual(EXPECTED_GROUPS)

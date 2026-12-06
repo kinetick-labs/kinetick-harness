@@ -89,6 +89,7 @@ async function runHeadlessPtySmoke(): Promise<string> {
         KH_HOME: home,
         KH_AGENTS_HOME: join(cwd, '.agents'),
         DEEPSEEK_API_KEY: 'keyless-shutdown-no-call',
+        KH_TELEMETRY_DISABLED: '1',
         KH_TEST_SHUTDOWN_ARM_FILE: join(cwd, 'shutdown-armed'),
       },
     })

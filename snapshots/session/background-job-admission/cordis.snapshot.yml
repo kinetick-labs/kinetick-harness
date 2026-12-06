@@ -1,5 +1,5 @@
 # Keyless counterpart to background-job-admission.cordis.yml: replace the
-# DeepSeek adapter with replay while preserving the app's one-task admission
+# Kinetick adapter with replay while preserving the app's one-task admission
 # config and the recorded flash route.
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
@@ -41,7 +41,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro

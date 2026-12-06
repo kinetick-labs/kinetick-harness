@@ -1,5 +1,7 @@
 # 2. Lifecycle and effects
 
+English | [中文](02-lifecycle-and-effects.zh.md)
+
 A Cordis plugin can be unloaded by a config edit, hot reload, explicit disposal, or loss of a required service. Registrations made through Cordis APIs are effects and are undone when their owning plugin unloads; resources managed outside those APIs must be wrapped in `ctx.effect()`.
 
 ## Effects
@@ -93,4 +95,4 @@ One ordering caveat: disposers start in reverse registration order, but multiple
 
 Next: [Services](03-services.md) — how plugins share capabilities.
 
-[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)
+[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/kinetick-labs/KinetickHarness)

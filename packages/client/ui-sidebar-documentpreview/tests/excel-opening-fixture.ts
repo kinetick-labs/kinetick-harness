@@ -18,7 +18,7 @@ export async function excelOpeningFixture(name: typeof excelOpeningCases[number]
     let target = path
     if (xml !== undefined) {
       if (name === 'strict') {
-        xml = xml.replaceAll('http://schemas.openxmlformats.org/spreadsheetml/2006/main', 'http://purl.oclc.org/ooxml/spreadsheetml/main')
+        xml = xml.replaceAll('http://schemas.openxmlformats.org/spreakheetml/2006/main', 'http://purl.oclc.org/ooxml/spreakheetml/main')
           .replaceAll('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'http://purl.oclc.org/ooxml/officeDocument/relationships')
       } else if (name === 'case-root' && path === '_rels/.rels') {
         xml = xml.replace('Target="xl/workbook.xml"', 'Target="XL/WORKBOOK.XML"')

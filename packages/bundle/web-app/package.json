@@ -178,7 +178,10 @@
     "@kinetick-labs/kh-api-account-controller": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-account": "workspace:*",
     "@kinetick-labs/kh-client-shortcuts": "workspace:*",
-    "@kinetick-labs/kh-client-ui-shortcuts": "workspace:*"
+    "@kinetick-labs/kh-client-ui-shortcuts": "workspace:*",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
+    "@kinetick-labs/kh-host-product-telemetry-otel": "workspace:*",
+    "@kinetick-labs/kh-client-ui-settings-session-log": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -198,6 +201,7 @@
     "@kinetick-labs/kh-shell-env": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-typert-registry": "workspace:*",
-    "@deepseek-ai/libreoffice-kit": "^0.1.5"
+    "@deepseek-ai/libreoffice-kit": "^0.1.5",
+    "@kinetick-labs/kh-otel": "workspace:*"
   }
 }

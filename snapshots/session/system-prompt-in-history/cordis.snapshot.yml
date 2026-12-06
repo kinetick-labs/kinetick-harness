@@ -22,7 +22,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-flash
                 systemPromptUpdate: in-history

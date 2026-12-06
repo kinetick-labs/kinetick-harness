@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-brand",
-  "description": "Stateless branded primitive types for the KinetickHarness",
+  "description": "Stateless branded primitive types for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

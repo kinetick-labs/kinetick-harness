@@ -151,7 +151,7 @@
           "role": "developer",
           "id": "{{messageId}}"
         },
-        "headerSeq": 19
+        "headerSeq": 20
       },
       "surfaceOp": "append"
     },

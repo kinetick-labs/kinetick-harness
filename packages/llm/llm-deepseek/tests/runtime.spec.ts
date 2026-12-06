@@ -18,11 +18,12 @@ import LlmRuntime, { ToolCallId, createUserMessage,
   userAgent,
 } from '@kinetick-labs/kh-llm'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
+import { getOrCreateAnonymousUserId, type AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { SessionId } from '@kinetick-labs/kh-session'
-import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { PreparedDeepSeekLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import { DeepSeekAdapter, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek'
+import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { PreparedKinetickLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import { KinetickAdapter, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 import { providerError } from '../src/transport.ts'
 import { resolveRequestImageTarget } from '../src/request-pricing.ts'
@@ -37,6 +38,7 @@ declare module '@kinetick-labs/kh-llm' {
   }
 }
 
+const TEST_USER_ID = '00000000-0000-4000-8000-000000000001' as AnonymousUserId
 let testHome: string
 
 beforeEach(() => {
@@ -57,26 +59,27 @@ async function harness(baseURL: string, config: object = {}) {
   vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
-  await ctx.plugin(LlmDeepSeek, { baseURL, ...config })
+  await ctx.plugin(KinetickLlmApiExtensionRegistry)
+  await ctx.plugin(LlmKinetick, { baseURL, ...config })
   return ctx
 }
 
 /** Direct adapter over the plugin's real resolve step, with a static key. */
-function noExtensions(): Promise<PreparedDeepSeekLlmApiExtensions> {
+function noExtensions(): Promise<PreparedKinetickLlmApiExtensions> {
   return Promise.resolve({ fields: {}, accept: () => Promise.resolve() })
 }
 
 /** Direct adapter over the plugin's real resolve step, with a static key. */
 function adapterOf(
-  config: Partial<LlmDeepSeek.Options> & { apiKey?: string } = {},
+  config: Partial<LlmKinetick.Options> & { apiKey?: string } = {},
   attachments?: AttachmentStore,
-  files?: Protocol.DeepSeekFileStore,
-): DeepSeekAdapter {
+  files?: Protocol.KinetickFileStore,
+): KinetickAdapter {
   const { apiKey, ...rest } = config
-  return new DeepSeekAdapter({
+  return new KinetickAdapter({
     options: () => resolveAdapterOptions({ ...rest }),
     resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': apiKey ?? 'k' } }),
+    resolveUserId: () => TEST_USER_ID,
     resolveAttachments: () => attachments,
     ...files === undefined ? {} : { resolveFiles: () => files },
     prepareExtensions: noExtensions,
@@ -124,22 +127,22 @@ function attachmentStoreOf(
 }
 
 function fileStoreOf(
-  implementation: (...args: Parameters<Protocol.DeepSeekFileStore['ensureUploaded']>) => ReturnType<Protocol.DeepSeekFileStore['ensureUploaded']>,
+  implementation: (...args: Parameters<Protocol.KinetickFileStore['ensureUploaded']>) => ReturnType<Protocol.KinetickFileStore['ensureUploaded']>,
 ) {
   const ensureUploaded = vi.fn(implementation)
   const invalidate = vi.fn(() => Promise.resolve())
   return {
-    store: Object.assign(new Protocol.DeepSeekFileStore(), { ensureUploaded, invalidate }),
+    store: Object.assign(new Protocol.KinetickFileStore(), { ensureUploaded, invalidate }),
     ensureUploaded,
     invalidate,
   }
 }
 
-function fileReference(fileId: string): Awaited<ReturnType<Protocol.DeepSeekFileStore['ensureUploaded']>> {
+function fileReference(fileId: string): Awaited<ReturnType<Protocol.KinetickFileStore['ensureUploaded']>> {
   return {
-    record: { fileId: Protocol.DeepSeekFileId(fileId) },
+    record: { fileId: Protocol.KinetickFileId(fileId) },
     uploaded: true,
-  } as Awaited<ReturnType<Protocol.DeepSeekFileStore['ensureUploaded']>>
+  } as Awaited<ReturnType<Protocol.KinetickFileStore['ensureUploaded']>>
 }
 
 function successfulSseResponse(): Response {
@@ -187,9 +190,10 @@ describe('request image target', () => {
 
   it('prices descriptor text through the serializer\'s access resolution', () => {
     const attachments = {} as AttachmentStore
-    const adapter = new DeepSeekAdapter({
+    const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ models: [{ id: 'vision', inputModalities: ['text', 'image'] }] }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
+      resolveUserId: () => TEST_USER_ID,
       resolveAttachments: () => attachments,
       resolveImageAccess: (store, ref) => (store === attachments && ref === imageRef
         ? { readonlyPath: '/world/img.png' }
@@ -201,22 +205,23 @@ describe('request image target', () => {
   })
 })
 
-describe('DeepSeekAdapter against a mock server', () => {
+describe('KinetickAdapter against a mock server', () => {
   it('merges prepared extension fields and accepts them once after HTTP 2xx', async () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const accept = vi.fn()
     const prepareExtensions = vi.fn(async () => ({
-      fields: { dsh_test: { version: 1 } },
+      fields: { kh_test: { version: 1 } },
       accept: async () => { accept() },
     }))
-    const adapter = new DeepSeekAdapter({
+    const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
+      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: prepareExtensions as never,
     })
 
     await drain(adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [], sessionId: SessionId('s') }))
-    expect(server.requests[0]).toMatchObject({ dsh_test: { version: 1 } })
+    expect(server.requests[0]).toMatchObject({ kh_test: { version: 1 } })
     expect(prepareExtensions).toHaveBeenCalledWith(expect.objectContaining({ sessionId: 's' }))
     expect(accept).toHaveBeenCalledOnce()
   })
@@ -226,15 +231,16 @@ describe('DeepSeekAdapter against a mock server', () => {
     const base = {
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
+      resolveUserId: () => TEST_USER_ID,
     }
-    const failed = new DeepSeekAdapter({
+    const failed = new KinetickAdapter({
       ...base,
       prepareExtensions: () => Promise.reject(new Error('metadata unavailable')),
     })
     await expect(drain(failed.stream({ provider: 'deepseek-official', model: 'm', messages: [] })))
       .rejects.toMatchObject({ code: 'REQUEST_EXTENSION' })
 
-    const collision = new DeepSeekAdapter({
+    const collision = new KinetickAdapter({
       ...base,
       prepareExtensions: (() => Promise.resolve({ fields: { model: 'replacement' }, accept: () => Promise.resolve() })) as never,
     })
@@ -248,9 +254,10 @@ describe('DeepSeekAdapter against a mock server', () => {
     const controller = new AbortController()
     const started = Promise.withResolvers<undefined>()
     let signalSeen: AbortSignal | undefined
-    const adapter = new DeepSeekAdapter({
+    const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
+      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: ((request: { signal: AbortSignal }) => {
         signalSeen = request.signal
         started.resolve(undefined)
@@ -312,10 +319,11 @@ describe('DeepSeekAdapter against a mock server', () => {
       { kind: 'close-early', events: textEvents.slice(0, 3) },
     ])
     const accept = vi.fn()
-    const adapter = new DeepSeekAdapter({
+    const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      prepareExtensions: () => Promise.resolve({ fields: { dsh_test: 1 }, accept: async () => { accept() } }) as never,
+      resolveUserId: () => TEST_USER_ID,
+      prepareExtensions: () => Promise.resolve({ fields: { kh_test: 1 }, accept: async () => { accept() } }) as never,
     })
     const request = { provider: 'deepseek-official', model: 'm', messages: [] }
 
@@ -328,11 +336,12 @@ describe('DeepSeekAdapter against a mock server', () => {
   it('reports a post-2xx extension acceptance failure without relabelling it as transport', async () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const failure = new Error('watermark append failed')
-    const adapter = new DeepSeekAdapter({
+    const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
+      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: () => Promise.resolve({
-        fields: { dsh_test: 1 },
+        fields: { kh_test: 1 },
         accept: () => Promise.reject(failure),
       }) as never,
     })
@@ -364,14 +373,14 @@ describe('DeepSeekAdapter against a mock server', () => {
       output_config: { effort: 'high' },
       stream: true,
     })
-    // App attribution and DeepSeek request identity are independent wire facts.
+    // App attribution and Kinetick request identity are independent wire facts.
     expect(server.headers[0]?.['user-agent']).toBe(userAgent())
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-user-id')
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-session-id')
+    expect(server.headers[0]?.['x-kinetick-harness-user-id']).toBe(getOrCreateAnonymousUserId())
+    expect(server.headers[0]).not.toHaveProperty('x-kinetick-harness-session-id')
     expect(server.headers[0]).not.toHaveProperty('http-referer')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-title')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-categories')
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-compact')
+    expect(server.headers[0]).not.toHaveProperty('x-kinetick-harness-compact')
   })
 
   it('uploads a durable image once and sends only its Files API id to the vision model', async () => {
@@ -731,7 +740,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       { messages: [{ content: [expect.objectContaining({ type: 'text' }), { type: 'image', source: { type: 'file', file_id: 'file-api-1' } }] }] },
       { messages: [{ content: [expect.objectContaining({ type: 'text' }), { type: 'image', source: { type: 'file', file_id: 'file-api-1' } }] }] },
     ])
-    expect(server.headers[1]?.['x-deepseek-harness-compact']).toBe('1')
+    expect(server.headers[1]?.['x-kinetick-harness-compact']).toBe('1')
   })
 
   it('explains a provider rejection of a normalized image and retains the raw response as cause', async () => {
@@ -1130,9 +1139,10 @@ describe('DeepSeekAdapter against a mock server', () => {
       const resolveAuth = vi.fn(() => Promise.resolve({ headers: { 'x-api-key': 'k' } }))
       const attachments = attachmentStoreOf(ref => Promise.resolve(requestImage(ref)))
       const resolveAttachments = vi.fn(() => attachments.store)
-      const adapter = new DeepSeekAdapter({
+      const adapter = new KinetickAdapter({
         options: () => resolveAdapterOptions({ baseURL: server.url }),
         resolveAuth,
+        resolveUserId: () => TEST_USER_ID,
         resolveAttachments,
         prepareExtensions: noExtensions,
       })
@@ -1154,12 +1164,13 @@ describe('DeepSeekAdapter against a mock server', () => {
   it('rejects vision input without an attachment provider before credentials or fetch', async () => {
     const server = await mockServer([])
     const resolveAuth = vi.fn(() => Promise.resolve({ headers: { 'x-api-key': 'k' } }))
-    const adapter = new DeepSeekAdapter({
+    const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({
         baseURL: server.url,
         models: [{ id: 'deepseek-v4-flash-vision-exp', inputModalities: ['text', 'image'] }],
       }),
       resolveAuth,
+      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: noExtensions,
     })
 
@@ -1193,7 +1204,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(kinds).toEqual(['block-start', 'text-delta', 'block-end', 'usage', 'finish'])
   })
 
-  it('omits harness user and session ids from provider requests', async () => {
+  it('forwards the harness user and session ids for host-side trajectory routing', async () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const ctx = await harness(server.url)
 
@@ -1206,8 +1217,8 @@ describe('DeepSeekAdapter against a mock server', () => {
       sessionId: SessionId('child-session'),
     })
 
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-session-id')
-    expect(server.headers[0]).not.toHaveProperty('x-deepseek-harness-user-id')
+    expect(server.headers[0]?.['x-kinetick-harness-session-id']).toBe('child-session')
+    expect(server.headers[0]?.['x-kinetick-harness-user-id']).toBe(getOrCreateAnonymousUserId())
   })
 
   it('marks the auxiliary compaction call on the wire', async () => {
@@ -1223,7 +1234,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       purpose: 'compaction',
     })
 
-    expect(server.headers[0]?.['x-deepseek-harness-compact']).toBe('1')
+    expect(server.headers[0]?.['x-kinetick-harness-compact']).toBe('1')
   })
 
   it('switches dynamically from the configured low default through off to max', async () => {
@@ -1386,7 +1397,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       messages: [],
     }))).rejects.toMatchObject({
       failure: { code: 'SERVER', status: 500 },
-      message: 'DeepSeek Messages request failed (500)',
+      message: 'Kinetick Messages request failed (500)',
     })
   })
 
@@ -1431,7 +1442,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     })
   })
 
-  it('parses a future Retry-After HTTP date and the DeepSeek request-id fallback', async () => {
+  it('parses a future Retry-After HTTP date and the Kinetick request-id fallback', async () => {
     const now = 1_800_000_000_000
     const dateNow = vi.spyOn(Date, 'now').mockReturnValue(now)
     try {
@@ -1505,7 +1516,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(result.finish.kind).toBe('error')
     if (result.finish.kind !== 'error') throw new Error('expected an error finish')
     expect(result.finish.failure.code).toBe('SERVER')
-    expect(result.finish.failure.message).toBe('DeepSeek Messages request failed (500)')
+    expect(result.finish.failure.message).toBe('Kinetick Messages request failed (500)')
   })
 
   it('includes the status for non-JSON error bodies', async () => {
@@ -1515,7 +1526,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(result.finish.kind).toBe('error')
     if (result.finish.kind !== 'error') throw new Error('expected an error finish')
     expect(result.finish.failure.code).toBe('SERVER')
-    expect(result.finish.failure.message).toBe('DeepSeek Messages request failed (502)')
+    expect(result.finish.failure.message).toBe('Kinetick Messages request failed (502)')
   })
 
   it('maps unusual statuses to HTTP_<status>', () => {
@@ -1530,7 +1541,7 @@ describe('DeepSeekAdapter against a mock server', () => {
       kind: 'error',
       failure: {
         code: 'TRANSPORT',
-        message: 'DeepSeek Messages transport failed',
+        message: 'Kinetick Messages transport failed',
       },
     })
   })
@@ -1572,7 +1583,7 @@ describe('DeepSeekAdapter against a mock server', () => {
     expect(result.finish.kind).toBe('error')
     if (result.finish.kind !== 'error') throw new Error('expected an error finish')
     expect(result.finish.failure.code).toBe('TRANSPORT')
-    expect(result.finish.failure.message).toBe('DeepSeek Messages transport failed')
+    expect(result.finish.failure.message).toBe('Kinetick Messages transport failed')
   })
 
   it('aborts mid-stream via the request signal', async () => {
@@ -1629,7 +1640,7 @@ describe('DeepSeekAdapter against a mock server', () => {
         for await (const _chunk of adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [] })) { /* drain */ }
       }
       await expect(drain()).rejects.toMatchObject({
-        message: 'DeepSeek Messages transport failed',
+        message: 'Kinetick Messages transport failed',
         code: 'TRANSPORT',
         cause: 'offline',
       })
@@ -1729,20 +1740,20 @@ describe('plugin registration and config', () => {
       'mapFinishReason',
       'mapUsage',
       'translate',
-    ]) expect(LlmDeepSeek).not.toHaveProperty(helper)
+    ]) expect(LlmKinetick).not.toHaveProperty(helper)
   })
 
   it('registers the deepseek provider and unregisters on dispose (HMR safety)', async () => {
     const server = await mockServer([])
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    const fiber = await ctx.plugin(LlmDeepSeek, {
+    const fiber = await ctx.plugin(LlmKinetick, {
       baseURL: server.url,
     })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'Kinetick' }])
     expect(ctx.llm.listConfigurableProviders()).toEqual([{
       provider: 'deepseek-official',
-      displayName: 'DeepSeek',
+      displayName: 'Kinetick',
       settingsNs: 'llm-deepseek-api-key',
       settingsPath: [],
     }])
@@ -1754,7 +1765,7 @@ describe('plugin registration and config', () => {
   it('registers retryPolicy from the provider config', async () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       retryPolicy: {
         mode: 'always',
@@ -1774,14 +1785,14 @@ describe('plugin registration and config', () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'catalog-fixture-key')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    await ctx.plugin(LlmKinetick, { baseURL: 'http://127.0.0.1:1' })
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'Kinetick' }])
     await expect(ctx.llm.listModels('deepseek-official')).resolves.toEqual([
-      { provider: 'deepseek-official', id: 'deepseek-flash', name: 'DeepSeek-V41-Flash', inputModalities: ['text', 'image'] },
+      { provider: 'deepseek-official', id: 'deepseek-flash', name: 'Kinetick-V41-Flash', inputModalities: ['text', 'image'] },
       {
         provider: 'deepseek-official',
         id: 'deepseek-v4-pro',
-        name: 'DeepSeek-V4-Pro',
+        name: 'Kinetick-V4-Pro',
         description: 'Stronger agentic coding, knowledge, and difficult reasoning; suited to complex or quality-critical tasks at higher cost.',
         inputModalities: ['text'],
       },
@@ -1790,7 +1801,7 @@ describe('plugin registration and config', () => {
       .resolves.toMatchObject({
         provider: 'deepseek-official',
         id: 'deepseek-flash',
-        name: 'DeepSeek-V41-Flash',
+        name: 'Kinetick-V41-Flash',
         inputModalities: ['text', 'image'],
         systemPromptUpdate: 'in-history',
         context: { contextWindow: 1_000_000 },
@@ -1810,7 +1821,7 @@ describe('plugin registration and config', () => {
   it('keeps deepseek-v4-pro available with its V4 capabilities', async () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
+    await ctx.plugin(LlmKinetick, { baseURL: 'http://127.0.0.1:1' })
     const info = await ctx.llm.resolveModelInfo('deepseek-official', 'deepseek-v4-pro')
     expect(info).toMatchObject({
       id: 'deepseek-v4-pro',
@@ -1824,7 +1835,7 @@ describe('plugin registration and config', () => {
   it.each(['off', 'low', 'max'] as const)('uses the configured %s reasoning default', async (effort) => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       reasoningEffort: effort,
     })
@@ -1845,7 +1856,7 @@ describe('plugin registration and config', () => {
   it('accepts off as the default when thinking is deployment-disabled', async () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       thinking: 'disabled',
       reasoningEffort: 'off',
@@ -1868,7 +1879,7 @@ describe('plugin registration and config', () => {
     async (reasoningEffort) => {
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(LlmKinetick, {
         baseURL: 'http://127.0.0.1:1',
         thinking: 'disabled',
         reasoningEffort,
@@ -1903,24 +1914,25 @@ describe('plugin registration and config', () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'catalog-fixture-key')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    LlmDeepSeek.apply(ctx, LlmDeepSeek.Config({ baseURL: 'http://127.0.0.1:1' }))
+    LlmKinetick.apply(ctx, LlmKinetick.Config({ baseURL: 'http://127.0.0.1:1' }))
     await expect(ctx.llm.listModels('deepseek-official')).resolves.toEqual([
-      { provider: 'deepseek-official', id: 'deepseek-flash', name: 'DeepSeek-V41-Flash', inputModalities: ['text', 'image'] },
+      { provider: 'deepseek-official', id: 'deepseek-flash', name: 'Kinetick-V41-Flash', inputModalities: ['text', 'image'] },
       {
         provider: 'deepseek-official',
         id: 'deepseek-v4-pro',
-        name: 'DeepSeek-V4-Pro',
+        name: 'Kinetick-V4-Pro',
         description: 'Stronger agentic coding, knowledge, and difficult reasoning; suited to complex or quality-critical tasks at higher cost.',
         inputModalities: ['text'],
       },
     ])
   })
 
+
   it('advertises configured models without restricting arbitrary request ids', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'catalog-fixture-key')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       models: [
         { id: 'private-fast', contextWindow: 32_000 },
@@ -1955,7 +1967,7 @@ describe('plugin registration and config', () => {
   it('uses exact model capacity before the adapter-wide default', async () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       defaultContextWindow: 256_000,
       models: [
@@ -1975,7 +1987,7 @@ describe('plugin registration and config', () => {
   it('allows an explicit empty model catalog', async () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {
+    await ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       models: [],
     })
@@ -1999,7 +2011,7 @@ describe('plugin registration and config', () => {
   it.each(invalidModels)('rejects invalid advisory model config', async (models, message) => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await expect(Reflect.apply(ctx.plugin.bind(ctx), undefined, [LlmDeepSeek, {
+    await expect(Reflect.apply(ctx.plugin.bind(ctx), undefined, [LlmKinetick, {
       baseURL: 'http://127.0.0.1:1', models: [...models],
     }])).rejects.toThrow(message)
     expect(ctx.llm.listProviders()).toEqual([])
@@ -2023,7 +2035,7 @@ describe('plugin registration and config', () => {
 
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       models: [legacyModel],
     })).rejects.toThrow(/imageDetail is no longer supported/)
@@ -2088,7 +2100,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     expect(() => {
-      LlmDeepSeek.apply(ctx, LlmDeepSeek.Config({
+      LlmKinetick.apply(ctx, LlmKinetick.Config({
         baseURL: 'http://127.0.0.1:1',
         models: [{ id: 'invalid-context', contextWindow: 0 }],
       }))
@@ -2104,7 +2116,7 @@ describe('plugin registration and config', () => {
 
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(LlmKinetick, {
         baseURL: 'http://127.0.0.1:1',
         defaultContextWindow,
       })).rejects.toThrow(/defaultContextWindow/)
@@ -2120,7 +2132,7 @@ describe('plugin registration and config', () => {
 
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(LlmKinetick, {
         baseURL: 'http://127.0.0.1:1',
         maxTokens,
       })).rejects.toThrow(/maxTokens/)
@@ -2170,7 +2182,7 @@ describe('plugin registration and config', () => {
 
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(LlmKinetick, {
         baseURL: 'http://127.0.0.1:1',
         maxRequestFilesBytes,
       })).rejects.toThrow(/maxRequestFilesBytes/)
@@ -2186,7 +2198,7 @@ describe('plugin registration and config', () => {
 
       const ctx = new Context()
       await ctx.plugin(LlmRuntime)
-      await expect(ctx.plugin(LlmDeepSeek, {
+      await expect(ctx.plugin(LlmKinetick, {
         baseURL: 'http://127.0.0.1:1',
         maxInlineRequestImageBytes,
       })).rejects.toThrow(/maxInlineRequestImageBytes/)
@@ -2199,16 +2211,16 @@ describe('plugin registration and config', () => {
     vi.stubEnv('DEEPSEEK_BASE_URL', 'http://127.0.0.1:1')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {})
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    await ctx.plugin(LlmKinetick, {})
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'Kinetick' }])
   })
 
   it('loads keyless with an empty catalog and fails requests actionably', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', '')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    await ctx.plugin(LlmKinetick, { baseURL: 'http://127.0.0.1:1' })
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'Kinetick' }])
     await expect(ctx.llm.listModels('deepseek-official')).resolves.toHaveLength(2)
     const first = await assemble(ctx, { model: 'deepseek-flash', messages: [] })
     expect(first.finish).toMatchObject({ kind: 'error', failure: { code: 'MISSING_CREDENTIAL' } })
@@ -2229,7 +2241,7 @@ describe('plugin registration and config', () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, { baseURL: server.url })
+    await ctx.plugin(LlmKinetick, { baseURL: server.url })
     await assemble(ctx, { model: 'deepseek-v4-flash', messages: [] })
     expect(server.headers[0]?.['x-api-key']).toBe('ambient-key')
   })
@@ -2238,7 +2250,7 @@ describe('plugin registration and config', () => {
     vi.stubEnv('DEEPSEEK_API_KEY', '')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, { baseURL: 'http://127.0.0.1:1' })
+    await ctx.plugin(LlmKinetick, { baseURL: 'http://127.0.0.1:1' })
     const result = await assemble(ctx, { model: 'deepseek-v4-flash', messages: [] })
     expect(result.finish).toMatchObject({ kind: 'error', failure: { code: 'MISSING_CREDENTIAL' } })
   })
@@ -2258,10 +2270,11 @@ describe('plugin registration and config', () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(LlmDeepSeek, {})
+    await ctx.plugin(LlmKinetick, {})
     await assemble(ctx,{ model: 'deepseek-v4-flash', messages: [] })
     expect(server.requests).toHaveLength(1)
   })
+
 
   it('takes DEEPSEEK_BASE_URL from any environment layer, with explicit config still on top', () => {
     const trusted = createLaunchEnvironmentSnapshot([
@@ -2287,27 +2300,29 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
     // Registration succeeds; no call is made (would hit api.deepseek.com).
-    await ctx.plugin(LlmDeepSeek, {})
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    await ctx.plugin(LlmKinetick, {})
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'Kinetick' }])
   })
 
   it('adapter is constructible directly for embedding over the shared resolver', async () => {
     const adapter = adapterOf()
-    expect(adapter).toBeInstanceOf(DeepSeekAdapter)
+    expect(adapter).toBeInstanceOf(KinetickAdapter)
     await expect(adapter.listModels('deepseek-official')).resolves.toEqual([])
-    await expect(adapter.resolveModel('deepseek-official', 'deepseek-flash')).resolves.toMatchObject({ name: 'DeepSeek-V41-Flash' })
+    await expect(adapter.resolveModel('deepseek-official', 'deepseek-flash')).resolves.toMatchObject({ name: 'Kinetick-V41-Flash' })
   })
 
   it('resolves connection facts and the credential exactly once per stream call', async () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const options = vi.fn(() => resolveAdapterOptions({ baseURL: server.url }))
     const resolveAuth = vi.fn(() => Promise.resolve({ headers: { 'x-api-key': 'per-request-key' } }))
-    const adapter = new DeepSeekAdapter({ options, resolveAuth, prepareExtensions: noExtensions })
+    const resolveUserId = vi.fn(() => TEST_USER_ID)
+    const adapter = new KinetickAdapter({ options, resolveAuth, resolveUserId, prepareExtensions: noExtensions })
 
     for await (const _chunk of adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [] })) { /* drain */ }
 
     expect(options).toHaveBeenCalledTimes(1)
     expect(resolveAuth).toHaveBeenCalledTimes(1)
+    expect(resolveUserId).toHaveBeenCalledTimes(1)
     expect(server.headers[0]?.['x-api-key']).toBe('per-request-key')
   })
 
@@ -2319,11 +2334,11 @@ describe('plugin registration and config', () => {
 
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       streamIdleTimeoutMs: 0,
     })).rejects.toThrow(/streamIdleTimeoutMs/)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       streamIdleTimeoutMs: MAX_TIMER_DELAY_MS + 1,
     })).rejects.toThrow(/streamIdleTimeoutMs/)
@@ -2337,11 +2352,11 @@ describe('plugin registration and config', () => {
 
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       filesApiTimeoutMs: 0,
     })).rejects.toThrow(/filesApiTimeoutMs/)
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       filesApiTimeoutMs: MAX_TIMER_DELAY_MS + 1,
     })).rejects.toThrow(/filesApiTimeoutMs/)
@@ -2353,7 +2368,7 @@ describe('plugin registration and config', () => {
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
 
-    await expect(ctx.plugin(LlmDeepSeek, {
+    await expect(ctx.plugin(LlmKinetick, {
       baseURL: 'http://127.0.0.1:1',
       retryPolicy: { mode: 'normal', maxRetries: -1 },
     })).rejects.toThrow(/retryPolicy/)

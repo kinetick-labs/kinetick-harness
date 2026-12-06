@@ -10,7 +10,7 @@ import { useSyncExternalStore } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { MessageId } from '@kinetick-labs/kh-api-remotes/client'
 import type {
   MessageFeedbackItem, MessageFeedbackRating, MessageFeedbackVersion,
@@ -19,7 +19,7 @@ import { MessageFeedbackActions } from '../src/client/MessageFeedbackActions.tsx
 import type {
   MessageFeedbackActionResult, MessageFeedbackView,
 } from '../src/client/controller.ts'
-import { en as zh } from '../src/client/locales.ts'
+import { zh } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 

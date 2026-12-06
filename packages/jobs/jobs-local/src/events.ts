@@ -44,7 +44,7 @@ export class JobEventHub {
   private readonly unscoped = new Set<Subscription>()
 
   /**
-   * @param layers - the scope-layer table shared with the controller handshake.
+   * @param layers - the scope-layer table shared with the controller hankhake.
    * @param warn - sink for a listener's contained failure.
    */
   constructor(

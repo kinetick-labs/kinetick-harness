@@ -122,10 +122,10 @@ exports[`sidebar shell snapshots > renders Windows caption controls in expanded 
             >
               <svg
                 aria-hidden="true"
-                data-content="79a5afa1"
+                data-content="965fe321"
                 fill="none"
-                height="24"
-                viewBox="0 0 24 24"
+                height="17.6580310880829"
+                viewBox="0 0 23.16 17.04"
                 width="24"
               />
             </div>
@@ -262,10 +262,10 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
           >
             <svg
               aria-hidden="true"
-              data-content="79a5afa1"
+              data-content="965fe321"
               fill="none"
-              height="24"
-              viewBox="0 0 24 24"
+              height="17.6580310880829"
+              viewBox="0 0 23.16 17.04"
               width="24"
             />
           </div>
@@ -374,10 +374,10 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
             >
               <svg
                 aria-hidden="true"
-                data-content="79a5afa1"
+                data-content="965fe321"
                 fill="none"
-                height="24"
-                viewBox="0 0 24 24"
+                height="17.6580310880829"
+                viewBox="0 0 23.16 17.04"
                 width="24"
               />
             </div>
@@ -500,7 +500,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
       data-window-drag="true"
     >
       <button
-        aria-label="New session"
+        aria-label="新建会话"
         class="brand wide"
         type="button"
       >
@@ -517,10 +517,10 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
             >
               <svg
                 aria-hidden="true"
-                data-content="79a5afa1"
+                data-content="965fe321"
                 fill="none"
-                height="24"
-                viewBox="0 0 24 24"
+                height="17.6580310880829"
+                viewBox="0 0 23.16 17.04"
                 width="24"
               />
             </div>
@@ -538,7 +538,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
                 <span
                   class="localBuildTitle"
                 >
-                  KH Local Build
+                  KH 本地构建
                 </span>
                 <span
                   class="buildVersion"
@@ -551,7 +551,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         </span>
       </button>
       <button
-        aria-label="Collapse sidebar"
+        aria-label="收起侧边栏"
         class="iconButton toggle"
         type="button"
       >
@@ -569,7 +569,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
       </button>
     </div>
     <button
-      aria-label="New session"
+      aria-label="新建会话"
       class="newSession"
       type="button"
     >
@@ -592,7 +592,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
           <span
             class="newSessionLabel wide"
           >
-            New Session
+            新会话
           </span>
         </span>
       </span>

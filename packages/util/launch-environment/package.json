@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-launch-environment",
-  "description": "Immutable KinetickHarness launch environment that records which layer supplied each value",
+  "description": "Immutable Kinetick Harness launch environment that records which layer supplied each value",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

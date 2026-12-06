@@ -15,7 +15,7 @@ describe('kh-skill-badge', () => {
 
     expect(await ctx.skills.list()).toEqual([{
       name: 'kh-badge',
-      description: 'Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with KinetickHarness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.',
+      description: 'Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with Kinetick Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.',
       invocation: { modelInvocable: true, userInvocable: true },
       provider: 'kh-badge',
       source: 'bundled',
@@ -29,12 +29,12 @@ describe('kh-skill-badge', () => {
     expect(await ctx.skills.list()).toEqual([])
   })
 
-  it('ships the 726×120 PNG mark', async () => {
+  it('ships the official 726×120 PNG unchanged', async () => {
     const image = await readFile(new URL('../assets/kh-badge.png', import.meta.url))
     expect(image.readUInt32BE(16)).toBe(726)
     expect(image.readUInt32BE(20)).toBe(120)
     expect(createHash('sha256').update(image).digest('hex')).toBe(
-      '627d3c1380518a48c84680975ff3796ad16d4002ed5ecaa7574bff9804ff92f3',
+      'f2c4f5ec9cbe847c0c763545c4d839efa8485bc74203733d0a0e8259f233c653',
     )
   })
 })

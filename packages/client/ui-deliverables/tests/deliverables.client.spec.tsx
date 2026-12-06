@@ -35,7 +35,7 @@ import {
   selectProducedFiles, type DeliverablesTurnData,
 } from '../src/client/turn-deliverables.ts'
 import { apply, inject } from '../src/client/index.ts'
-import { en , en as zh } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 import { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 
@@ -659,17 +659,17 @@ describe('ChangedFiles card', () => {
     const { openFile, props, view } = renderCard(controller, zh)
     controller.host.set('error')
     view.rerender(<Deliverables {...props} matched={{ changes, presented: [] }} openFile={openFile} sessionId={SessionId('child-session')} t={makeTranslate(zh)} />)
-    expect(view.getByRole('button', { name: 'Review this turn’s changes in the sidebar' })).toBeTruthy()
+    expect(view.getByRole('button', { name: '在侧边栏查看本轮改动' })).toBeTruthy()
     controller.host.set({ name: 'server', available: false, fileManager: null })
     view.rerender(<Deliverables {...props} matched={{ changes, presented: [] }} openFile={openFile} sessionId={SessionId('child-session')} t={makeTranslate(zh)} />)
-    expect(view.getByText('Edited 11 files')).toBeTruthy()
-    fireEvent.click(view.getByRole('button', { name: 'Review this turn’s changes in the sidebar' }))
+    expect(view.getByText('已编辑 11 个文件')).toBeTruthy()
+    fireEvent.click(view.getByRole('button', { name: '在侧边栏查看本轮改动' }))
     expect(props.openChangesReview).toHaveBeenLastCalledWith({ sessionId: 'child-session', seq: 5, turn: 1 }, 0)
-    fireEvent.click(view.getByRole('button', { name: 'View changes to config/design-token' }))
+    fireEvent.click(view.getByRole('button', { name: '查看 config/design-token 的改动' }))
     expect(props.openChangesReview).toHaveBeenLastCalledWith({ sessionId: 'child-session', seq: 5, turn: 1 }, 0)
     expect(openFile).not.toHaveBeenCalled()
     expect(props.openChanged).not.toHaveBeenCalled()
-    expect(view.getByRole('button', { name: 'Show all 5 changed files' }).textContent).toContain('All 5 files')
+    expect(view.getByRole('button', { name: '展开全部 5 个改动文件' }).textContent).toContain('全部 5 个文件')
   })
 
   it('preserves expanded rows when the served announcement changes', () => {
@@ -712,7 +712,7 @@ describe('ChangedFiles card', () => {
 })
 
 describe('producedFileMentions resolver', () => {
-  const label = (path: string) => `Open ${path}`
+  const label = (path: string) => `打开 ${path}`
 
   it('resolves exact paths and unique basenames; ambiguity and unknowns stay unresolved', () => {
     const opened: string[] = []
@@ -723,7 +723,7 @@ describe('producedFileMentions resolver', () => {
     )
     // Unique basename resolves to its full path; the full path rides title.
     const byBasename = resolver.resolve('index.html')
-    expect(byBasename?.label).toBe('Open out/index.html')
+    expect(byBasename?.label).toBe('打开 out/index.html')
     expect(byBasename?.title).toBe('out/index.html')
     byBasename?.open()
     expect(opened).toEqual(['out/index.html'])
@@ -737,6 +737,7 @@ describe('producedFileMentions resolver', () => {
     expect(basename('a\\b\\c.txt')).toBe('c.txt')
   })
 })
+
 
 describe('plugin registration', () => {
   it('registers the tail entry and fiber disposal removes it', async () => {
@@ -865,6 +866,7 @@ describe('plugin registration', () => {
   })
 })
 
+
 describe('presented files', () => {
   const file = (path = 'report.docx') => ({ path })
 
@@ -911,6 +913,7 @@ describe('presented files', () => {
     expect(view.container.querySelector('[data-changed-files]')).toBeNull()
   })
 })
+
 
 it.each([null, [], 'invalid'])('declines non-object delivery data: %j', (data) => {
   expect(deliverablesDefinition.match(at(1, 'deliverables/presented', data).event)).toBeNull()
@@ -969,6 +972,7 @@ it('lets one delivered file span the complete row without an expansion control',
   expect(view.queryByRole('button', { name: /delivered files/ })).toBeNull()
 })
 
+
 it.each(['opening', 'opened', 'error'] as const)('shows the %s state and permits retries after failure', (phase) => {
   const controller = new PresentedOpenController()
   controller.state.set({ 'api/present.open?sessionId=session&seq=2&index=0': phase })
@@ -979,6 +983,7 @@ it.each(['opening', 'opened', 'error'] as const)('shows the %s state and permits
   expect(view.getByText(en[`presented.${phase}`])).toBeTruthy()
   expect((view.getByRole('button', { name: 'Native file action' }) as HTMLButtonElement).disabled).toBe(phase === 'opening')
 })
+
 
 it('explains a missing desktop and retries failed Host metadata', () => {
   const controller = new PresentedOpenController()
@@ -993,6 +998,7 @@ it('explains a missing desktop and retries failed Host metadata', () => {
   view.rerender(<Deliverables {...props} matched={matched} openFile={() => {}} sessionId={SessionId('session')} t={makeTranslate(en)} />)
   expect(view.getByText(en['presented.unavailable'])).toBeTruthy()
 })
+
 
 it('loads desktop information once the tail renders and not again while it is known', () => {
   const controller = new PresentedOpenController()

@@ -24,3 +24,7 @@
 - insert:
     - id: llm-replay
       name: '@kinetick-labs/kh-llm-replay'
+
+- id: session-log-deepseek
+  config:
+    enabled: false

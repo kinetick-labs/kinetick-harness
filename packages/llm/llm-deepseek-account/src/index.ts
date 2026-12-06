@@ -1,11 +1,11 @@
-/** Account-token authentication and discovery for the DeepSeek account route. */
+/** Account-token authentication and discovery for the Kinetick account route. */
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type { Context } from '@deepseek-ai/cordis'
 import { ACCOUNT_QUOTA_EXCEEDED_CODE, LlmError, QUOTA_EXCEEDED_CODE } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-deepseek-account'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
-import { plainOptions, resolveAdapterOptions, registerDeepSeekProvider, catalogModelInfo } from '@kinetick-labs/kh-llm-deepseek'
-import type { DeepSeekRequestAuth, ResolvedDeepSeekOptions } from '@kinetick-labs/kh-llm-deepseek'
+import { plainOptions, resolveAdapterOptions, registerKinetickProvider, catalogModelInfo } from '@kinetick-labs/kh-llm-deepseek'
+import type { KinetickRequestAuth, ResolvedKinetickOptions } from '@kinetick-labs/kh-llm-deepseek'
 
 import { Config } from './config.ts'
 export { Config } from './config.ts'
@@ -17,10 +17,10 @@ const PROVIDER = 'deepseek-account'
 export function apply(ctx: Context, config: Config): void {
   const options = () => resolveAdapterOptions(plainOptions(config), launchEnvironmentOf(ctx))
   options()
-  const resolveAuth = async (connection: ResolvedDeepSeekOptions): Promise<DeepSeekRequestAuth> => {
+  const resolveAuth = async (connection: ResolvedKinetickOptions): Promise<KinetickRequestAuth> => {
     const account = ctx.get('deepseekAccount')
     const token = await account?.resolveToken(connection.baseURL)
-    if (token === undefined) throw new LlmError('Sign in to DeepSeek to use the account provider. The request destination must allow account authentication.', 'ACCOUNT_SIGN_IN_REQUIRED')
+    if (token === undefined) throw new LlmError('Sign in to Kinetick to use the account provider. The request destination must allow account authentication.', 'ACCOUNT_SIGN_IN_REQUIRED')
     return {
       headers: { 'x-kh-auth-token': token },
       onRequestError: async (error) => {
@@ -37,10 +37,10 @@ export function apply(ctx: Context, config: Config): void {
     }
   }
   ctx.llm.registerConfigurableProviders([
-    { provider: PROVIDER, displayName: 'DeepSeek Account', settingsNs: ctx.fiber.entry?.options.id ?? name, settingsPath: [] },
+    { provider: PROVIDER, displayName: 'Kinetick Account', settingsNs: ctx.fiber.entry?.options.id ?? name, settingsPath: [] },
   ])
-  registerDeepSeekProvider(ctx, PROVIDER, {
-    options, resolveAuth, providerName: 'DeepSeek Account',
+  registerKinetickProvider(ctx, PROVIDER, {
+    options, resolveAuth, providerName: 'Kinetick Account',
     discoverModels: async (provider) => {
       const connection = options()
       try { await resolveAuth(connection) }

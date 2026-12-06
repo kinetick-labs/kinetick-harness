@@ -247,7 +247,7 @@ export function testProfileResolution(mode: ExampleMode): void {
         mode, sourceImport: 'tsx/esm', tsconfigPath: join(repoRoot, 'tsconfig.json'),
         configArgs: ['--profile', 'headless'],
         env: {
-          KH_HOME: home, KH_AGENTS_HOME: join(root, 'agents'),
+          KH_HOME: home, KH_AGENTS_HOME: join(root, 'agents'), KH_TELEMETRY_DISABLED: '1',
           NODE_OPTIONS: undefined, TSX_TSCONFIG_PATH: undefined,
         },
       })

@@ -1,5 +1,7 @@
 # User Credentials
 
+English | [中文](credentials.zh.md)
+
 The credential seam of [kh-credentials](../../packages/credentials/credentials) keeps secrets out of configuration: settings sections and `cordis.yml` entries carry *references* (environment-variable names), providers such as [kh-credentials-local](../../packages/credentials/credentials-local) own the values, and consumers resolve a reference once per operation — the LLM adapters resolve once per model request, so a rotated credential reaches the very next request without any restart. One seam-wide rule binds every provider: an empty stored value is absent everywhere.
 
 Source: [`packages/credentials/credentials/src/index.ts`](../../packages/credentials/credentials/src/index.ts)
@@ -261,7 +263,7 @@ Source: [`packages/api/settings-controller/src/credentials.ts`](../../packages/a
 
 <a id="ctxdeepseekaccount--deepseekaccount-abstract-seam"></a>
 
-### `ctx.deepseekAccount` — `DeepSeekAccount` (abstract seam)
+### `ctx.deepseekAccount` — `KinetickAccount` (abstract seam)
 
 Account operations; only Host consumers can obtain a request credential.
 

@@ -19,7 +19,7 @@ export const CLIENT_BUILD_PROFILE_SELECTOR = 'KH_BUILD_CLIENT_PROFILE'
 /** Public client environment required by official KH artifacts. */
 const OFFICIAL_CLIENT_BUILD_ENVIRONMENT = {
   KH_CLIENT_BUILD_PROFILE: 'official',
-  KH_CLIENT_TITLE: 'KinetickHarness',
+  KH_CLIENT_TITLE: 'Kinetick Harness',
 } as const
 
 /** Public variable carrying the source commit embedded in client artifacts. */

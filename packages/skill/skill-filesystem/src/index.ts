@@ -51,7 +51,7 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** KinetickHarness config root. Defaults to `$KH_HOME` or `~/.kh`. */
+  /** Kinetick Harness config root. Defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
   /** Shared agent config root. Defaults to `$KH_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string

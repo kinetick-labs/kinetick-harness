@@ -23,7 +23,7 @@ import {
 import { hunkRows, MAX_RENDERED_LINES, renderedHunks, splitRows } from '../src/client/FileDiff.tsx'
 import { changesReviewDefinition } from '../src/client/review-definition.ts'
 import { createReviewStore } from '../src/client/review-store.ts'
-import { en , en as zh } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 
 afterEach(() => {
   cleanup()
@@ -69,7 +69,7 @@ describe('review addresses', () => {
     const definition = changesReviewDefinition(makeTranslate(zh))
     expect(definition).toMatchObject({ kind: 'changes-review', priority: 'builtin', patterns: ['kh-resource://changes-review/**'] })
     expect(definition.canOpen?.(ADDRESS)).toBe(true)
-    expect(definition.title(ADDRESS)).toBe('Review · turn 2')
+    expect(definition.title(ADDRESS)).toBe('第 2 轮改动')
     for (const bad of [
       'kh-resource://file/session/viewed/a.ts', 'kh-resource://changes-review/session/viewed/5',
       'kh-resource://changes-review/session//5/2', 'kh-resource://changes-review/session/viewed/x/2',
@@ -360,7 +360,7 @@ describe('ReviewTab', () => {
     summaries.state.set({ [SUMMARY_URL]: 'missing' })
     const missing = mount({ summaries, locale: zh })
     expect(missing.view.getByText(zh['diff.missing'])).toBeTruthy()
-    expect(missing.view.getByText('Review · turn 2')).toBeTruthy()
+    expect(missing.view.getByText('第 2 轮改动')).toBeTruthy()
     missing.view.unmount()
     summaries.state.set({ [SUMMARY_URL]: summary })
     const diffs = new ChangesDiffStore()
@@ -389,7 +389,7 @@ describe('ReviewTab', () => {
     })
     expect(view.container.querySelector('[data-review-view]')?.getAttribute('data-review-view')).toBe('unified')
     expect(view.container.querySelectorAll('[data-diff-line]')).toHaveLength(MAX_RENDERED_LINES)
-    expect(view.container.querySelector('[data-diff-truncated]')?.textContent).toBe(`Showing the first ${MAX_RENDERED_LINES} lines`)
+    expect(view.container.querySelector('[data-diff-truncated]')?.textContent).toBe(`只显示前 ${MAX_RENDERED_LINES} 行`)
   })
 
   it('falls back to the first file for an index the summary does not list, and forgets its state with the tab', () => {

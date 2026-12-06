@@ -4,9 +4,9 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AttachmentId, ImageVariantId } from '@kinetick-labs/kh-attachment'
 import type { ImageAttachmentRef, RequestImageAttachment } from '@kinetick-labs/kh-attachment'
-import { DeepSeekFileStore, MAX_IMAGE_BYTES } from '../src/file-store.ts'
-import { DeepSeekFileId } from '../src/file-id.ts'
-import { deepSeekFileScope, DeepSeekUploadIndex } from '../src/upload-index.ts'
+import { KinetickFileStore, MAX_IMAGE_BYTES } from '../src/file-store.ts'
+import { KinetickFileId } from '../src/file-id.ts'
+import { deepSeekFileScope, KinetickUploadIndex } from '../src/upload-index.ts'
 
 const REF: ImageAttachmentRef = {
   attachmentId: AttachmentId(`sha256:${'a'.repeat(64)}`),
@@ -66,13 +66,13 @@ function uploadFetch(now: () => number = () => NOW) {
   return { fetchImpl, uploads: () => uploads }
 }
 
-describe('DeepSeekFileStore', () => {
+describe('KinetickFileStore', () => {
   it('isolates credential values and header kinds while reusing reordered headers', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-credentials-'))
     roots.push(dir)
     const remote = uploadFetch(() => NOW)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
-    const store = new DeepSeekFileStore({ index, fetch: remote.fetchImpl, now: () => NOW })
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const store = new KinetickFileStore({ index, fetch: remote.fetchImpl, now: () => NOW })
     const first = await store.ensureUploaded(VERSION, CONNECTION, POLICY)
     const account = await store.ensureUploaded(VERSION, { ...CONNECTION, headers: { 'x-kh-auth-token': 'key' } }, POLICY)
     const replacement = await store.ensureUploaded(VERSION, { ...CONNECTION, headers: { 'x-api-key': 'new-key' } }, POLICY)
@@ -88,15 +88,15 @@ describe('DeepSeekFileStore', () => {
     roots.push(dir)
     let now = NOW
     const remote = uploadFetch(() => now)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
-    const store = new DeepSeekFileStore({ index, fetch: remote.fetchImpl, now: () => now })
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const store = new KinetickFileStore({ index, fetch: remote.fetchImpl, now: () => now })
     const alternate = { ...CONNECTION, baseURL: 'https://other.example' }
     const other = await store.ensureUploaded(VERSION, alternate, POLICY)
     const first = await store.ensureUploaded(VERSION, CONNECTION, POLICY)
     expect(first.record.scope).toBe(deepSeekFileScope(`${CONNECTION.baseURL}/v1`, JSON.stringify(Object.entries(CONNECTION.headers))))
     expect(first.record.scope).not.toBe(other.record.scope)
     expect((await store.ensureUploaded(VERSION, { ...CONNECTION, baseURL: `${CONNECTION.baseURL}/v1/` }, POLICY)).record).toEqual(first.record)
-    const reopened = new DeepSeekFileStore({ index, fetch: remote.fetchImpl, now: () => now })
+    const reopened = new KinetickFileStore({ index, fetch: remote.fetchImpl, now: () => now })
     expect((await reopened.ensureUploaded(VERSION, CONNECTION, POLICY)).record).toEqual(first.record)
     await reopened.invalidate([{ variantId: VERSION.variantId, fileId: other.record.fileId }], CONNECTION)
     expect((await reopened.ensureUploaded(VERSION, CONNECTION, POLICY)).record).toEqual(first.record)
@@ -141,7 +141,7 @@ describe('DeepSeekFileStore', () => {
         ? { data: [file('newest', 1_000), file('middle', 2_000)], last_id: 'middle', has_more: true }
         : { data: [file('oldest-owned', 3_000), file('foreign', 4_000, 'user-file.png')], has_more: false }))
     }
-    const store = new DeepSeekFileStore({ index: new DeepSeekUploadIndex(join(dir, 'index.json')), fetch: fetchImpl, now: () => NOW })
+    const store = new KinetickFileStore({ index: new KinetickUploadIndex(join(dir, 'index.json')), fetch: fetchImpl, now: () => NOW })
     await expect(store.ensureUploaded(VERSION, CONNECTION, { ...POLICY, quotaCleanupBatch: 1 })).resolves.toMatchObject({ record: { fileId: 'file-uploaded' } })
     expect(cursors).toEqual([null, 'middle'])
     expect(deleted).toEqual(['oldest-owned'])
@@ -151,9 +151,9 @@ describe('DeepSeekFileStore', () => {
   it('singleflights the first upload and reuses the durable mapping across store instances', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     const remote = uploadFetch()
-    const first = new DeepSeekFileStore({ index, now: () => NOW, fetch: remote.fetchImpl })
+    const first = new KinetickFileStore({ index, now: () => NOW, fetch: remote.fetchImpl })
 
     const [a, b] = await Promise.all([
       first.ensureUploaded(VERSION, CONNECTION, POLICY),
@@ -163,7 +163,7 @@ describe('DeepSeekFileStore', () => {
     expect(b.record.fileId).toBe('file-api-1')
     expect(remote.uploads()).toBe(1)
 
-    const resumed = new DeepSeekFileStore({ index, now: () => NOW, fetch: remote.fetchImpl })
+    const resumed = new KinetickFileStore({ index, now: () => NOW, fetch: remote.fetchImpl })
     await expect(resumed.ensureUploaded(VERSION, CONNECTION, POLICY))
       .resolves.toMatchObject({ record: { fileId: 'file-api-1' }, uploaded: false })
     expect(remote.uploads()).toBe(1)
@@ -172,7 +172,7 @@ describe('DeepSeekFileStore', () => {
   it('keeps a shared upload alive while another waiter remains', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     let complete: ((response: Response) => void) | undefined
     let uploadSignal: AbortSignal | undefined
     const fetchImpl = vi.fn((_url: string | URL | Request, init?: RequestInit) => {
@@ -184,7 +184,7 @@ describe('DeepSeekFileStore', () => {
         }, { once: true })
       })
     }) as typeof fetch
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: fetchImpl })
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: fetchImpl })
     const controller = new AbortController()
 
     const cancelled = store.ensureUploaded(VERSION, CONNECTION, POLICY, controller.signal)
@@ -211,7 +211,7 @@ describe('DeepSeekFileStore', () => {
   it('aborts the shared upload after its only waiter cancels', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     let uploadSignal: AbortSignal | undefined
     const fetchImpl = vi.fn((_url: string | URL | Request, init?: RequestInit) => {
       uploadSignal = init?.signal ?? undefined
@@ -221,7 +221,7 @@ describe('DeepSeekFileStore', () => {
         }, { once: true })
       })
     }) as typeof fetch
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: fetchImpl })
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: fetchImpl })
     const controller = new AbortController()
     const upload = store.ensureUploaded(VERSION, CONNECTION, POLICY, controller.signal)
     await vi.waitFor(() => {
@@ -245,8 +245,8 @@ describe('DeepSeekFileStore', () => {
         }, { once: true })
       })
     )) as typeof fetch
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, 'index.json')),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, 'index.json')),
       now: () => NOW,
       fetch: fetchImpl,
     })
@@ -258,7 +258,7 @@ describe('DeepSeekFileStore', () => {
     controller.abort('cancelled')
 
     await expect(upload).rejects.toMatchObject({
-      message: 'DeepSeek file upload cancelled with a non-Error reason.',
+      message: 'Kinetick file upload cancelled with a non-Error reason.',
       cause: 'cancelled',
     })
   })
@@ -283,8 +283,8 @@ describe('DeepSeekFileStore', () => {
         filename: 'kh-retry.png', mime_type: 'image/png',
       }), { status: 200 }))
     }) as typeof fetch
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, 'index.json')),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, 'index.json')),
       now: () => NOW,
       fetch: fetchImpl,
     })
@@ -302,17 +302,17 @@ describe('DeepSeekFileStore', () => {
 
   it('rejects a request version above the per-image limit before transport', async () => {
     const fetchImpl = vi.fn() as typeof fetch
-    const store = new DeepSeekFileStore({ now: () => NOW, fetch: fetchImpl })
+    const store = new KinetickFileStore({ now: () => NOW, fetch: fetchImpl })
     const oversized = { ...VERSION, bytes: MAX_IMAGE_BYTES + 1 }
     await expect(store.ensureUploaded(oversized, CONNECTION, POLICY))
-      .rejects.toMatchObject({ code: 'INVALID_REQUEST', message: 'DeepSeek image exceeds the 32 MiB per-image limit.' })
+      .rejects.toMatchObject({ code: 'INVALID_REQUEST', message: 'Kinetick image exceeds the 32 MiB per-image limit.' })
     expect(fetchImpl).not.toHaveBeenCalled()
   })
 
   it('does not persist an upload whose response is missing and retries on the next request', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     const good = uploadFetch()
     let first = true
     const fetchImpl = vi.fn((url: string | URL | Request, init?: RequestInit) => {
@@ -322,7 +322,7 @@ describe('DeepSeekFileStore', () => {
       }
       return good.fetchImpl(url, init)
     }) as typeof fetch
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: fetchImpl })
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: fetchImpl })
 
     await expect(store.ensureUploaded(VERSION, CONNECTION, POLICY))
       .rejects.toBeInstanceOf(Error)
@@ -337,8 +337,8 @@ describe('DeepSeekFileStore', () => {
       id: 'file-api-wrong-size', type: 'file', size_bytes: 2, created_at: new Date(NOW).toISOString(),
       filename: 'kh-wrong.png', mime_type: 'image/png',
     }), { status: 200 }))) as typeof fetch
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, 'index.json')),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, 'index.json')),
       now: () => NOW,
       fetch: fetchImpl,
     })
@@ -354,8 +354,8 @@ describe('DeepSeekFileStore', () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
     const remote = uploadFetch()
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, `${extension}.json`)),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, `${extension}.json`)),
       now: () => NOW,
       fetch: remote.fetchImpl,
     })
@@ -371,12 +371,12 @@ describe('DeepSeekFileStore', () => {
   it('normalizes a non-Error failure from the durable upload index', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     vi.spyOn(index, 'get').mockRejectedValue('index unavailable')
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: vi.fn() as typeof fetch })
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: vi.fn() as typeof fetch })
 
     await expect(store.ensureUploaded(VERSION, CONNECTION, POLICY)).rejects.toMatchObject({
-      message: 'DeepSeek file upload failed with a non-Error reason.',
+      message: 'Kinetick file upload failed with a non-Error reason.',
       cause: 'index unavailable',
     })
   })
@@ -384,10 +384,10 @@ describe('DeepSeekFileStore', () => {
   it('reuses the local expiry above the refresh margin and uploads again at the margin', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     let now = NOW
     const remote = uploadFetch(() => now)
-    const store = new DeepSeekFileStore({ index, now: () => now, fetch: remote.fetchImpl })
+    const store = new KinetickFileStore({ index, now: () => now, fetch: remote.fetchImpl })
 
     await expect(store.ensureUploaded(VERSION, CONNECTION, POLICY))
       .resolves.toMatchObject({ record: { fileId: 'file-api-1' }, uploaded: true })
@@ -405,9 +405,9 @@ describe('DeepSeekFileStore', () => {
   it('releases an indexed file through DELETE and removes only that mapping', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     const remote = uploadFetch()
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: remote.fetchImpl })
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: remote.fetchImpl })
     await store.ensureUploaded(VERSION, CONNECTION, POLICY)
 
     await expect(store.release(VERSION, CONNECTION, POLICY)).resolves.toBe(true)
@@ -418,14 +418,14 @@ describe('DeepSeekFileStore', () => {
   it('removes a losing upload and keeps the winning durable mapping when duplicate cleanup fails', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
     vi.spyOn(index, 'commit').mockResolvedValue({
       accepted: false,
       record: {
         scope: deepSeekFileScope(`${CONNECTION.baseURL}/v1`, JSON.stringify(Object.entries(CONNECTION.headers))),
         attachmentId: VERSION.attachment.attachmentId,
         variantId: VERSION.variantId,
-        fileId: DeepSeekFileId('file-api-winner'),
+        fileId: KinetickFileId('file-api-winner'),
         bytes: 3,
         createdAt: NOW,
         expiresAt: NOW + POLICY.expiresAfterSeconds * 1_000,
@@ -436,7 +436,7 @@ describe('DeepSeekFileStore', () => {
       if (init?.method === 'DELETE') return Promise.resolve(new Response('failed', { status: 500 }))
       return remote.fetchImpl(url, init)
     }) as typeof fetch
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: fetchImpl })
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: fetchImpl })
 
     await expect(store.ensureUploaded(VERSION, CONNECTION, POLICY)).resolves.toMatchObject({
       record: { fileId: 'file-api-winner' },
@@ -474,8 +474,8 @@ describe('DeepSeekFileStore', () => {
         first_id: 'file-api-old', last_id: 'file-api-old', has_more: false,
       }), { status: 200 }))
     }) as typeof fetch
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, 'index.json')),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, 'index.json')),
       now: () => NOW,
       fetch: fetchImpl,
     })
@@ -501,8 +501,8 @@ describe('DeepSeekFileStore', () => {
         has_more: false,
       }), { status: 200 }))
     }) as typeof fetch
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, 'index.json')),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, 'index.json')),
       now: () => NOW,
       fetch: fetchImpl,
     })
@@ -538,8 +538,8 @@ describe('DeepSeekFileStore', () => {
         has_more: after === null,
       }), { status: 200 })
     }) as typeof fetch
-    const store = new DeepSeekFileStore({
-      index: new DeepSeekUploadIndex(join(dir, 'index.json')),
+    const store = new KinetickFileStore({
+      index: new KinetickUploadIndex(join(dir, 'index.json')),
       now: () => NOW,
       fetch: fetchImpl,
     })
@@ -565,8 +565,8 @@ describe('DeepSeekFileStore', () => {
           ...lastId === undefined ? {} : { last_id: lastId },
         }), { status: 200 }))
       }) as typeof fetch
-      const store = new DeepSeekFileStore({
-        index: new DeepSeekUploadIndex(join(dir, `${mode}.json`)),
+      const store = new KinetickFileStore({
+        index: new KinetickUploadIndex(join(dir, `${mode}.json`)),
         now: () => NOW,
         fetch: fetchImpl,
       })
@@ -578,8 +578,8 @@ describe('DeepSeekFileStore', () => {
   it('releases every batch and clears the scoped upload index', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-file-store-'))
     roots.push(dir)
-    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
-    const store = new DeepSeekFileStore({ index, now: () => NOW, fetch: vi.fn() as typeof fetch })
+    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const store = new KinetickFileStore({ index, now: () => NOW, fetch: vi.fn() as typeof fetch })
     const reclaim = vi.spyOn(store, 'reclaimOldestOwned')
       .mockResolvedValueOnce(1_000)
       .mockResolvedValueOnce(2)

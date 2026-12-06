@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from deepseek_harness import DeepSeekHarness, HarnessClient, HarnessConfig
+from deepseek_harness import KinetickHarness, HarnessClient, HarnessConfig
 from deepseek_harness.errors import JsonRpcError, TransportClosedError
 from deepseek_harness_runtime import RUNTIME_MODE_ENV_VAR, resolve_bundled_launch_args
 
@@ -30,7 +30,7 @@ def _client(tmp_path: Path, mode: str, monkeypatch: pytest.MonkeyPatch, *patches
     _select_mode(mode, monkeypatch)
     return HarnessClient(
         HarnessConfig(
-            dsh_home=str(tmp_path / "home"),
+            kh_home=str(tmp_path / "home"),
             patches=tuple(str(patch) for patch in patches),
             cwd=str(tmp_path),
             env={
@@ -38,6 +38,7 @@ def _client(tmp_path: Path, mode: str, monkeypatch: pytest.MonkeyPatch, *patches
                 "DEEPSEEK_API_KEY": "sk-dummy-for-boot",
                 "DEEPSEEK_BASE_URL": "http://127.0.0.1:9",
                 "KH_PERMISSION_MODE": "danger-full-access",
+                "KH_TELEMETRY_DISABLED": "1",
             },
             request_timeout_seconds=120,
         )
@@ -70,10 +71,10 @@ def test_python_sdk_applies_an_ordered_profile_patch(
         "id": "system-prompt",
         "config": {"persona": "Python SDK ordered patch marker."},
     }]))
-    harness = DeepSeekHarness(
+    harness = KinetickHarness(
         model="deepseek-v4-pro",
         cwd=str(tmp_path),
-        dsh_home=str(tmp_path / "home"),
+        kh_home=str(tmp_path / "home"),
         patches=(str(patch),),
         env={"KH_PERMISSION_MODE": "danger-full-access"},
         api_key="sk-dummy-for-boot",

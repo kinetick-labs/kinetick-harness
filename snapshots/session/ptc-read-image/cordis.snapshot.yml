@@ -4,6 +4,10 @@
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
+
+- id: plugin-package-inventory-deepseek
+  disabled: true
+
 - id: agent-default-model
   name: '@kinetick-labs/kh-agent-default-model'
   config:
@@ -40,7 +44,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
                 inputModalities: [text]

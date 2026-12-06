@@ -59,7 +59,7 @@ describe('ShellEnvRegistry', () => {
     const ctx = new Context()
     ctx.provide('profileContext', {
       name: 'web', dir: '/profiles/web', patchPath: '/profiles/web/cordis.patch.yml', installAnchor: '/kh/package.json',
-      cwd: '/work', home: '/home', startedBundles: [], overlays: [],
+      cwd: '/work', home: '/home', startedBundles: [], overlays: [], telemetryDisabledEnv: undefined,
     })
     const registry = new ShellEnvRegistry(ctx, { khHome: './test-kh-home' })
     expect(registry.collect(execution())).toMatchObject({ KH_PROFILE: 'web', KH_PROFILE_DIR: '/profiles/web' })
@@ -151,7 +151,7 @@ describe('ShellEnvRegistry', () => {
     })).toThrow(/name must be non-empty/)
     expect(() => registry.register({
       name: 'invalid-key',
-      variables: { dsh_invalid: { description: 'Invalid key.' } } as unknown as Record<'KH_INVALID', { description: string }>,
+      variables: { kh_invalid: { description: 'Invalid key.' } } as unknown as Record<'KH_INVALID', { description: string }>,
       resolve: () => ({}),
     })).toThrow(/invalid key/)
     expect(() => registry.register({

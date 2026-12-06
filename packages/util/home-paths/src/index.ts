@@ -1,5 +1,5 @@
 /**
- * Shared filesystem path helpers for KinetickHarness user data.
+ * Shared filesystem path helpers for Kinetick Harness user data.
  *
  * @module @kinetick-labs/kh-home-paths
  */
@@ -8,13 +8,13 @@ import { opendir, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 
-/** Directory name for the default KinetickHarness home under the OS home. */
+/** Directory name for the default Kinetick Harness home under the OS home. */
 export const KH_HOME_DIR_NAME = '.kh'
 
-/** Stable user-facing display form for the default KinetickHarness home. */
+/** Stable user-facing display form for the default Kinetick Harness home. */
 export const DEFAULT_KH_HOME_DISPLAY = `~/${KH_HOME_DIR_NAME}`
 
-/** Environment variable that overrides the default KinetickHarness home. */
+/** Environment variable that overrides the default Kinetick Harness home. */
 export const KH_HOME_ENV = 'KH_HOME'
 
 /**
@@ -55,7 +55,7 @@ export async function canonicalizeWatchPath(path: string): Promise<string> {
 }
 
 /**
- * Resolve the default KinetickHarness home using Node's platform path rules.
+ * Resolve the default Kinetick Harness home using Node's platform path rules.
  * @returns the absolute default harness home path.
  */
 export function defaultKhHome(): string {
@@ -74,32 +74,24 @@ export function expandHomePath(path: string): string {
 }
 
 /**
- * Resolve the single-root KinetickHarness home.
+ * Resolve the single-root Kinetick Harness home.
  *
  * Precedence, highest first: an explicit configured path, `$KH_HOME`, then
- * `$DSH_HOME` when `$KH_HOME` is unset, then `~/.kh`. `$DSH_HOME` is the
- * previous home variable; move `~/.dsh` to `~/.kh` or keep pointing
- * `$KH_HOME` at the old directory. The harness keeps all user data under one
- * root. An empty or whitespace-only value is treated as unset, so a blank
- * override never resolves the home to the current working directory.
+ * `~/.kh`. The harness keeps all user data under one root. An empty or
+ * whitespace-only `$KH_HOME` is treated as unset, so a blank override never
+ * resolves the home to the current working directory.
  * @param configured - explicit harness-home override, which has highest precedence.
- * @param env - environment mapping used to read `KH_HOME` and `DSH_HOME`.
+ * @param env - environment mapping used to read `KH_HOME`.
  * @returns the normalized absolute harness home path.
  */
 export function resolveKhHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
   const fromEnv = env[KH_HOME_ENV]
-  const legacy = env.DSH_HOME
-  const chosen = fromEnv !== undefined && fromEnv.trim().length > 0
-    ? fromEnv
-    : legacy !== undefined && legacy.trim().length > 0
-      ? legacy
-      : undefined
-  const selected = configured ?? chosen ?? defaultKhHome()
+  const selected = configured ?? (fromEnv !== undefined && fromEnv.trim().length > 0 ? fromEnv : defaultKhHome())
   return resolve(expandHomePath(selected))
 }
 
 /**
- * Join path segments onto the resolved KinetickHarness home.
+ * Join path segments onto the resolved Kinetick Harness home.
  * @param segments - path segments appended to the Harness home; an empty list returns the home itself.
  * @returns the normalized absolute joined path.
  */

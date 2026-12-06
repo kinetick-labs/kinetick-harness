@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-pwsh-local",
-  "description": "Local PowerShell implementation of the KinetickHarness bash executor seam",
+  "description": "Local PowerShell implementation of the Kinetick Harness bash executor seam",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

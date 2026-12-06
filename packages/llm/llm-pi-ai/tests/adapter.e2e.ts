@@ -4,7 +4,7 @@ import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId, Rea
 import type { Message, ToolSchema } from '@kinetick-labs/kh-llm'
 import * as LlmPiAi from '@kinetick-labs/kh-llm-pi-ai'
 import type { PiAiProviderProfile } from '@kinetick-labs/kh-llm-pi-ai'
-import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { assemble, type AssembledResult } from './assemble.ts'
 
 /**
@@ -149,16 +149,16 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-pi-ai e2e (real API)', () =>
     const deepseekCtx = new Context()
     contexts.push(deepseekCtx)
     await deepseekCtx.plugin(LlmRuntime)
-    await deepseekCtx.plugin(LlmDeepSeek, { thinking: 'disabled' })
+    await deepseekCtx.plugin(LlmKinetick, { thinking: 'disabled' })
 
     const piCtx = await harness(FLASH)
 
     const prompt = ask('Reply with exactly the word: pong')
-    const [fromDeepSeek, fromPiAi] = await Promise.all([
+    const [fromKinetick, fromPiAi] = await Promise.all([
       assemble(deepseekCtx, { provider: 'deepseek-official', model: FLASH, messages: prompt, maxTokens: 50 }),
       assemble(piCtx, { model: FLASH, messages: prompt, maxTokens: 50 }),
     ])
-    expect(blockKinds(fromPiAi)).toEqual(blockKinds(fromDeepSeek))
-    expect(fromPiAi.finish.kind).toBe(fromDeepSeek.finish.kind)
+    expect(blockKinds(fromPiAi)).toEqual(blockKinds(fromKinetick))
+    expect(fromPiAi.finish.kind).toBe(fromKinetick.finish.kind)
   })
 })

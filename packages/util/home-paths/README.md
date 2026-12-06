@@ -1,13 +1,15 @@
 ---
-description: "Shared resolution of the KinetickHarness home and user-data paths for packages that need one consistent root, tilde expansion, and stable watch paths."
+description: "Shared resolution of the Kinetick Harness home and user-data paths for packages that need one consistent root, tilde expansion, and stable watch paths."
 kind: "package-library"
 ---
 
 # @kinetick-labs/kh-home-paths
 
+English | [中文](README.zh.md)
+
 ## Summary
 
-`@kinetick-labs/kh-home-paths` lets package authors resolve one KinetickHarness data root and derive child paths from it. An explicit path wins over `$KH_HOME`, which wins over `~/.kh`; blank environment values are ignored. Its public helpers can render the root without revealing an absolute machine path, expand only bare or current-user tilde forms, and canonicalize watch targets whose final components do not yet exist. Use it as a direct library dependency, not through `cordis.yml`.
+`@kinetick-labs/kh-home-paths` lets package authors resolve one Kinetick Harness data root and derive child paths from it. An explicit path wins over `$KH_HOME`, which wins over `~/.kh`; blank environment values are ignored. Its public helpers can render the root without revealing an absolute machine path, expand only bare or current-user tilde forms, and canonicalize watch targets whose final components do not yet exist. Use it as a direct library dependency, not through `cordis.yml`.
 
 ## Table of Contents
 
@@ -85,12 +87,14 @@ Read these pages when you need the launcher or the consumers that depend on a si
 
 - [Boot package](../../boot/app-boot/README.md) — the launcher that resolves the home before any plugin mounts.
 - [Shell environment](../../shell/shell-env/README.md) — how `KH_HOME` reaches model shell calls.
+- [Anonymous user id](../../identity/anonymous-user-id/README.md) — a stored identity file under the resolved home.
 
 -----
 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the helpers are not the right tool. They are current package constraints, not a task backlog.
 

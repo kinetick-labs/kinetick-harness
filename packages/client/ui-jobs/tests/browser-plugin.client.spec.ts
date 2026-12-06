@@ -14,7 +14,7 @@ import { apply as applyLocale, inject as localeInject } from '@kinetick-labs/kh-
 import { apply, inject } from '../src/client/index.ts'
 import type { JobListInjected } from '../src/client/JobListAction.tsx'
 import { apply as applyNode } from '../src/index.ts'
-import { en, NS , en as zh } from '../src/client/locales.ts'
+import { en, NS, zh } from '../src/client/locales.ts'
 
 /** Slot ledger reader: entry ids currently registered in the header list. */
 function headerEntryIds(ctx: Context): (string | undefined)[] {
@@ -66,7 +66,7 @@ async function bench(): Promise<{ ctx: Context; fiber: ReturnType<Context['plugi
   // These specs assert the shipped Chinese copy. There is no jsdom `window` in
   // this lane, so browser-language detection never runs and the locale comes
   // from FALLBACK_LOCALE (en): state the asserted locale explicitly.
-  ctx.locale.setLocale('en')
+  ctx.locale.setLocale('zh')
   const fiber = ctx.plugin({ inject: [...inject], apply })
   await fiber.await()
   return { ctx, fiber }

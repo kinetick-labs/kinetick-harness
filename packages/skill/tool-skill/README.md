@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-skill
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Agents can discover and load skills during a session. Before the first request, when model-invocable skills exist and the `skill` tool is visible, they receive a durable catalog of available skill names and capped descriptions, and can use the `skill` tool to load full instructions. Users can invoke a user-invocable skill with `/name`, which injects the same instructions into that step. Catalog changes append a complete replacement, including an empty catalog that retires old names; configure `catalogDescriptionMaxLength` to limit each description.
@@ -43,7 +45,7 @@ Load the plugin together with the skill registry and at least one provider. The 
 |---|---|---|
 | `catalogDescriptionMaxLength` | `500` | Maximum normalized description length rendered in the session catalog; minimum 3 |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-tool-skill) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-tool-skill) is the exhaustive source for every accepted field.
 
 ### What the model gets
 
@@ -95,7 +97,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Skill subsystem reference](../../../docs/subsystems/skills.md) — the registry and provider vocabulary behind the catalog.
 - [skill package](../skill/README.md) — the registry and the shared `renderSkillContent` rendering.
-- [Generated tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-skill) — the exact `skill` schema the model receives.
+- [Generated tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-tool-skill) — the exact `skill` schema the model receives.
 - [User-explicit skill invocation Agent Note](../../../.agents/notes/archived/feature/2026-08-08-user-explicit-skill-invocation.md) — the `/name` gesture design.
 
 -----
@@ -136,7 +138,7 @@ The initial durable catalog is appended after the existing reusable prefix. Dyna
 
 #### What the model sees
 
-The model sees the generated [`skill` schema](../../../docs/tool-catalog.md#kinetick-labskh-tool-skill).
+The model sees the generated [`skill` schema](../../../docs/tool-catalog.md#deepseek-aikh-tool-skill).
 
 #### Token effect
 
@@ -233,6 +235,7 @@ Append-only; the injection lands after the reusable request prefix inside the st
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the catalog or the loader is a poor fit. They are current package constraints, not a task backlog.
 

@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-compaction-basic",
-  "description": "Token-meter-driven compaction policy and LLM summarization backend for the KinetickHarness",
+  "description": "Token-meter-driven compaction policy and LLM summarization backend for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

@@ -5,9 +5,11 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-title-all-prompts-llm
 
+English | [中文](README.zh.md)
+
 ## Summary
 
-`kh-session-title-all-prompts-llm` summarizes every eligible human message through `ctx.llm` as an optional `ctx.sessionTitle` provider. It registers the `all-prompts` cadence and starts a new revision after each new human prompt, using seeded history and child-session prompts. A newer revision aborts and supersedes older work, and even a provider that ignores cancellation cannot commit stale output. It uses the complete required shared LLM configuration from `dsh-session-title-llm`, so route, prompt, budget, and cancellation behavior cannot drift. Automatic behavior and configuration come first; the implementation is a thin registration over the shared policy.
+`kh-session-title-all-prompts-llm` summarizes every eligible human message through `ctx.llm` as an optional `ctx.sessionTitle` provider. It registers the `all-prompts` cadence and starts a new revision after each new human prompt, using seeded history and child-session prompts. A newer revision aborts and supersedes older work, and even a provider that ignores cancellation cannot commit stale output. It uses the complete required shared LLM configuration from `kh-session-title-llm`, so route, prompt, budget, and cancellation behavior cannot drift. Automatic behavior and configuration come first; the implementation is a thin registration over the shared policy.
 
 ## Table of Contents
 
@@ -31,7 +33,7 @@ A new revision starts after each new eligible human prompt, including prompts in
 
 ### Configuration
 
-The plugin accepts the complete required [shared LLM configuration](../session-title-llm/README.md#configuration): `targetWords`, `targetCjkCharacters`, `maxInputBytes`, `maxOutputTokens`, `timeoutMs`, and the optional paired `provider`/`model` route. Omit both to inherit the exact route from each current logged main request, or set both to route title generation independently. The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-session-title-all-prompts-llm) is the exhaustive source for every accepted field.
+The plugin accepts the complete required [shared LLM configuration](../session-title-llm/README.md#configuration): `targetWords`, `targetCjkCharacters`, `maxInputBytes`, `maxOutputTokens`, `timeoutMs`, and the optional paired `provider`/`model` route. Omit both to inherit the exact route from each current logged main request, or set both to route title generation independently. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-session-title-all-prompts-llm) is the exhaustive source for every accepted field.
 
 ### Failures and recovery
 
@@ -73,7 +75,7 @@ Read these pages when the provider contract is not enough. They move from the sh
 - [Shared LLM title policy](../session-title-llm/README.md) — the generation helper this provider uses.
 - [First-message title provider](../session-title-first-prompt-llm/README.md) — the cadence that titles a session once from its first prompt.
 - [Session title service](../session-title/README.md) — fallback behavior, rename, refresh, and provider registration.
-- [Session package map](../README.md) — adjacent persistence, projection, and title packages.
+- [Session package map](../README.md) — adjacent persistence, projection, title, and telemetry packages.
 
 -----
 
@@ -97,6 +99,7 @@ No main-request invalidation. Auxiliary input grows or changes after each prompt
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define how the provider treats long and heterogeneous sessions. They are current package constraints.
 

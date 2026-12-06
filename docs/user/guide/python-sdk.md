@@ -1,5 +1,7 @@
 # Get started with the Python SDK
 
+English | [中文](python-sdk.zh.md)
+
 This tutorial installs the published Python SDK, runs the shipped standalone minimal profile, and shows how to customize the same `kh` profile from your own program.
 
 ## Prerequisites
@@ -7,7 +9,7 @@ This tutorial installs the published Python SDK, runs the shipped standalone min
 - Python 3.10 or newer
 - Git
 - Linux x64, Linux arm64, macOS 14 or newer on arm64, or Windows x64
-- An API endpoint and credential for the provider you configure
+- A Kinetick-compatible API endpoint and credential
 - An isolated workspace and an isolated Harness home
 
 ## Install the SDK
@@ -21,7 +23,7 @@ This tutorial installs the published Python SDK, runs the shipped standalone min
 
 ```sh [Linux/macOS]
 git clone https://github.com/kinetick-labs/KinetickHarness.git
-cd KinetickHarness
+cd kinetick-harness
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install kinetick-harness-sdk
@@ -29,7 +31,7 @@ python -m pip install kinetick-harness-sdk
 
 ```powershell [Windows PowerShell]
 git clone https://github.com/kinetick-labs/KinetickHarness.git
-Set-Location KinetickHarness
+Set-Location kinetick-harness
 py -3.10 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install kinetick-harness-sdk
@@ -96,16 +98,16 @@ The script prints the final assistant response. The selected home receives the g
 ```python
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness
+from deepseek_harness import KinetickHarness
 
 workspace = Path("/absolute/path/to/disposable-workspace").resolve()
-dsh_home = Path("/absolute/path/to/example-kh-home").resolve()
-with DeepSeekHarness(
+kh_home = Path("/absolute/path/to/example-kh-home").resolve()
+with KinetickHarness(
     provider="deepseek-official",
     model="deepseek-v4-flash",
     max_tokens=49_152,
     cwd=str(workspace),
-    dsh_home=str(dsh_home),
+    kh_home=str(kh_home),
     profile="sdk-minimal",
 ) as harness:
     result = harness.run(
@@ -162,7 +164,7 @@ The bundled runtime includes `str_replace_editor`, but `sdk-minimal` omits it fr
       name: '@kinetick-labs/kh-tool-str-replace-editor'
 ```
 
-Pass `patches=("/absolute/path/to/editor.patch.yml",)` when constructing `DeepSeekHarness(profile="sdk-minimal", ...)`, or put the patch in `$KH_HOME/profiles/sdk-minimal/cordis.patch.yml` for persistent configuration. On the next runtime launch, model requests include `str_replace_editor` beside the persistent shell. The local filesystem provider uses the runtime working directory for relative paths; like the minimal shell, it does not confine access to that directory. For the standard `sdk` profile, insert only the editor row so it uses the existing filesystem provider and policies.
+Pass `patches=("/absolute/path/to/editor.patch.yml",)` when constructing `KinetickHarness(profile="sdk-minimal", ...)`, or put the patch in `$KH_HOME/profiles/sdk-minimal/cordis.patch.yml` for persistent configuration. On the next runtime launch, model requests include `str_replace_editor` beside the persistent shell. The local filesystem provider uses the runtime working directory for relative paths; like the minimal shell, it does not confine access to that directory. For the standard `sdk` profile, insert only the editor row so it uses the existing filesystem provider and policies.
 
 ## Understand the minimal profile
 
@@ -173,9 +175,9 @@ Pass `patches=("/absolute/path/to/editor.patch.yml",)` when constructing `DeepSe
 | Model-facing tool | Persistent `bash` on Linux/macOS or `pwsh` on Windows |
 | Shell timeout | 300 seconds |
 | Runtime context and compaction | Absent |
-| Session persistence | Uncompressed JSONL under `<dsh_home>/sessions` |
+| Session persistence | Uncompressed JSONL under `<kh_home>/sessions` |
 
-The profile's sole bundle inserts the complete tree over an empty root and does not include `kh-base`; later base-profile tools therefore cannot appear implicitly. It contains the SDK protocol, one environment-configured DeepSeek adapter, local execution, and persistence, while filesystem tools, settings, managed credentials, Web tools, subagents, local instruction discovery, and compaction are absent. Official requests do not attach a session log or package inventory. It pins `danger-full-access`, so the platform-selected persistent shell can modify any path visible to the runtime; use a disposable checkout or container.
+The profile's sole bundle inserts the complete tree over an empty root and does not include `kh-base`; later base-profile tools therefore cannot appear implicitly. It contains the SDK protocol, one environment-configured Kinetick adapter, local execution, and persistence, while filesystem tools, settings, managed credentials, OTel telemetry, Web tools, subagents, local instruction discovery, and compaction are absent. The [Kinetick session-log contributor](../../../packages/session/session-log-deepseek/README.md) uploads unaccepted log events with Kinetick requests by default, at most `maxBytes` (8 MiB) per request; set `session-log-deepseek.enabled: false` in a profile patch to disable it. It pins `danger-full-access`, so the platform-selected persistent shell can modify any path visible to the runtime; use a disposable checkout or container.
 
 The installed wheel still packages the full `web` profile and frontend assets. Run `kh web` against an explicit `KH_HOME` when a Python SDK deployment also needs the browser application; `web` is a separate CLI application and cannot serve a Python SDK client.
 

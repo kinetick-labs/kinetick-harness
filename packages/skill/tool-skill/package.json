@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-tool-skill",
-  "description": "Model-facing skill loading tool for the KinetickHarness",
+  "description": "Model-facing skill loading tool for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

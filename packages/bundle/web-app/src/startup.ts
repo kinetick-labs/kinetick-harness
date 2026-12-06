@@ -54,7 +54,7 @@ interface WebOptions {
 function webCommand(): Command {
   return new Command()
     .name('kh --profile web')
-    .description('Serve the KinetickHarness browser UI.')
+    .description('Serve the Kinetick Harness browser UI.')
     .helpOption('-h, --help', 'show this help')
     .option('--host <host>', 'bind host')
     .option('--no-open', 'do not open the Web UI in the default browser')

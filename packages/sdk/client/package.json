@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-sdk-client",
-  "description": "TypeScript client SDK for driving a KinetickHarness runtime subprocess over stdio JSON-RPC: the DeepSeekHarness high-level turns API and the lower-level HarnessClient",
+  "description": "TypeScript client SDK for driving a Kinetick Harness runtime subprocess over stdio JSON-RPC: the KinetickHarness high-level turns API and the lower-level HarnessClient",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

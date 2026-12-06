@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-goal",
-  "description": "Event-sourced same-session goal state and lifecycle service for the KinetickHarness",
+  "description": "Event-sourced same-session goal state and lifecycle service for the Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

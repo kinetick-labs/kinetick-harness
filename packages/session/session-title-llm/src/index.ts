@@ -10,7 +10,7 @@ import { createUserMessage, BlockAssembler } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {
-    'dsh-session-title-llm': { kind: 'dsh-session-title-llm' } & ContextFormed
+    'kh-session-title-llm': { kind: 'kh-session-title-llm' } & ContextFormed
   }
 }
 
@@ -254,7 +254,7 @@ export async function generateSessionTitleWithLlm(
   const route = resolveRoute(config, request)
   const messages: Message[] = [createUserMessage({
     content: [{ type: 'text', text: framedInput }],
-    source: { kind: 'dsh-session-title-llm' },
+    source: { kind: 'kh-session-title-llm' },
   })]
   const system = systemPrompt(config)
   using callDeadline = deadline(request.signal, config.timeoutMs, SESSION_TITLE_TIMEOUT_CODE)

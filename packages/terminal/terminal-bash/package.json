@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-terminal-bash",
-  "description": "Persistent shell PTY backend over the KinetickHarness subprocess terminal primitive",
+  "description": "Persistent shell PTY backend over the Kinetick Harness subprocess terminal primitive",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

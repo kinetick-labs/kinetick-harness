@@ -1,5 +1,7 @@
 # Python contributor workflows
 
+English | [中文](development.zh.md)
+
 Follow the workflow for the contributor outcome you need: build runtime artifacts, validate the SDK, run against source, or build distributions. Package behavior belongs in the [SDK reference](sdk/README.md) and [runtime carrier reference](sdk-runtime/README.md).
 
 ## Build runtime artifacts
@@ -43,9 +45,9 @@ Trusted pull requests and master pushes also run `--scenario sdk-live --installe
 An interactive smoke test needs `DEEPSEEK_API_KEY` in the environment or repository-root `.env`:
 
 ```python
-from deepseek_harness import DeepSeekHarness
+from deepseek_harness import KinetickHarness
 
-with DeepSeekHarness(dsh_home="/absolute/path/to/test-kh-home") as harness:
+with KinetickHarness(kh_home="/absolute/path/to/test-kh-home") as harness:
     print(harness.run("say hi").final_response)
 ```
 
@@ -56,7 +58,7 @@ Alternatively export a non-empty `KH_HOME`. The SDK rejects a launch that would 
 Repository contributors can select either development route; both execute the normal `kh --profile sdk` launcher:
 
 - Set `KH_RUNTIME_MODE=node` to use the built Node carrier on system Node `>=22.19`. The build script refreshes this carrier, but distributions never include or auto-select it.
-- Set `dsh_bin` to the absolute built `apps/cli/lib/bin.js` path to exercise the checkout's CLI directly. Supply an explicit `dsh_home`, plus `profile` and ordered `patches` as needed.
+- Set `kh_bin` to the absolute built `apps/cli/lib/bin.js` path to exercise the checkout's CLI directly. Supply an explicit `kh_home`, plus `profile` and ordered `patches` as needed.
 
 `python/sdk/tests/manual_sdk_agent_smoke.py` uses the internal `_launch_args` test adapter to exercise the unbuilt TypeScript CLI under tsx. Arbitrary argv replacement is intentionally absent from the public SDK.
 

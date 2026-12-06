@@ -66,7 +66,7 @@ export type ApiSessionAgentResult =
   | { readonly error: ApiSessionAgentError }
 
 type InstalledSelection = ModelSelectionRef & {
-  current: AgentModelSelection | undefined
+  current: AgentModelSelection
   consume(provider: string, model: string, reasoningEffort: string | undefined): boolean
 }
 
@@ -292,7 +292,7 @@ export class ApiSessionAgentController {
       : agentModelSelection(projectionState.pending)
     const defaultModel = this.ctx.agentDefaultModel
     const selection: InstalledSelection = {
-      get current(): AgentModelSelection | undefined {
+      get current(): AgentModelSelection {
         if (picked !== undefined) return picked
         const loggedHeader = agent.session.requestHeader()
         if (loggedHeader === undefined) return defaultModel.currentSelection()
@@ -495,9 +495,8 @@ export class ApiSessionAgentController {
   }
 
   private agentOptions(): AgentOptions {
-    const selection = this.ctx.agentDefaultModel.currentSelection()
-    if (selection === undefined) return {}
-    return { provider: selection.provider, model: selection.model }
+    const { provider, model } = this.ctx.agentDefaultModel.currentSelection()
+    return { provider, model }
   }
 
   private installSelection(agent: Agent): void {

@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-web-search-perplexity
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 With `kh-web-search-perplexity`, the harness searches the web through Perplexity and gets a model-generated answer plus citeable sources in one call. Choose it when a deployment has a Perplexity API key and wants a generated answer. Perplexity has no result-count control, so the returned sources are truncated to the requested bound after the fact. When Perplexity omits structured result metadata, sources fall back to URL-only citations. The model-facing `web_search` tool lives in `kh-tool-web`.
@@ -48,7 +50,7 @@ Load the web service and the provider; the API key falls back to `$PERPLEXITY_AP
 | `maxTokens` | `1024` | Upper bound on generated answer tokens (`max_tokens`); must be a positive integer |
 | `searchRecency` | (unset) | Recency window sent as `search_recency_filter`: `day`, `week`, `month`, or `year`. Unset sends no filter |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web-search-perplexity) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-web-search-perplexity) is the exhaustive source for every accepted field and its JSDoc.
 
 ### What a search returns
 
@@ -100,7 +102,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Web package map](../README.md) — the six-package family and each role.
 - [kh-web](../web/README.md) — the web service this provider registers into.
 - [kh-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web-search-perplexity) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-web-search-perplexity) — every accepted config field and its source declaration.
 - [Web capability seam decision](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md) — why search and fetch share one provider-selection service.
 
 -----
@@ -139,6 +141,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the provider is a poor fit. They are current package constraints.
 

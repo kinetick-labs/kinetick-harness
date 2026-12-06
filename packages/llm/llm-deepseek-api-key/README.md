@@ -1,9 +1,11 @@
 ---
-description: "DeepSeek api-key authentication and model discovery."
+description: "Kinetick api-key authentication and model discovery."
 kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-llm-deepseek-api-key
+
+English | [中文](README.zh.md)
 
 ## Summary
 

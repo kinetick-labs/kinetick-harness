@@ -6,7 +6,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { SESSION_FORMAT_VERSION, SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { CompactionId } from '@kinetick-labs/kh-compaction'
-import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import LlmRuntime, {
   AssistantStreamAccumulator,
   BlockAssembler,
@@ -37,7 +37,7 @@ import {
 } from '../src/index.ts'
 
 declare module '@kinetick-labs/kh-deepseek-llm-api-extensions/types' {
-  interface DeepSeekLlmApiExtensionMap {
+  interface KinetickLlmApiExtensionMap {
     test_replay: { readonly version: 1 }
   }
 }
@@ -1401,7 +1401,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
       providers: [
         {
           id: 'deepseek',
-          name: 'DeepSeek',
+          name: 'Kinetick',
           retryPolicy: {
             mode: 'normal',
             maxRetries: 2,
@@ -1426,7 +1426,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     })
 
     expect(ctx.llm.listProviders()).toEqual([
-      { id: 'deepseek', name: 'DeepSeek' },
+      { id: 'deepseek', name: 'Kinetick' },
       { id: 'empty', name: 'empty' },
     ])
     await expect(ctx.llm.listModels('deepseek')).resolves.toEqual([
@@ -1503,11 +1503,11 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     expect(await drain(ctx.llm.stream({ provider: 'm', model: 'm', messages: [] }))).toEqual(second)
   })
 
-  it('settles official DeepSeek request extensions before replayed chunks', async () => {
+  it('settles official Kinetick request extensions before replayed chunks', async () => {
     writeLog(TEXT_CHUNKS, TEXT_CHUNKS, TEXT_CHUNKS)
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+    await ctx.plugin(KinetickLlmApiExtensionRegistry)
     const accepted = vi.fn()
     ctx.deepseekLlmApiExtensions.register('test_replay', {
       prepare: () => ({ value: { version: 1 }, accept: accepted }),
@@ -1534,7 +1534,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     writeLog(TEXT_CHUNKS)
     const withRegistry = new Context()
     await withRegistry.plugin(LlmRuntime)
-    await withRegistry.plugin(DeepSeekLlmApiExtensionRegistry)
+    await withRegistry.plugin(KinetickLlmApiExtensionRegistry)
     const accepted = vi.fn()
     withRegistry.deepseekLlmApiExtensions.register('test_replay', {
       prepare: () => ({ value: { version: 1 }, accept: accepted }),
@@ -1560,7 +1560,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     ]), 'utf8')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+    await ctx.plugin(KinetickLlmApiExtensionRegistry)
     const accepted = vi.fn()
     ctx.deepseekLlmApiExtensions.register('test_replay', {
       prepare: () => ({ value: { version: 1 }, accept: accepted }),

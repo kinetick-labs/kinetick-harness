@@ -8,7 +8,7 @@ import { SessionId } from '@kinetick-labs/kh-session'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AgentInstructions from '@kinetick-labs/kh-agent-instructions'
 import { candidateScopeKey } from '../src/render.ts'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
@@ -32,7 +32,7 @@ afterEach(async () => {
 async function harness(): Promise<{ ctx: Context; agent: Agent }> {
   workdir = await mkdtemp(join(tmpdir(), 'kh-workspace-context-e2e-'))
   await mkdir(join(workdir, '.git'), { recursive: true })
-  await writeFile(join(workdir, 'AGENTS.md'), `If the user asks for the workspace context handshake, reply with exactly this string and nothing else: ${PROBE}.\n`)
+  await writeFile(join(workdir, 'AGENTS.md'), `If the user asks for the workspace context hankhake, reply with exactly this string and nothing else: ${PROBE}.\n`)
   ctx = new Context()
   await mountAgentLoopTestDependencies(ctx, {
     systemPrompt: { personaPrefix: 'Answer the user exactly and concisely.' },
@@ -41,7 +41,7 @@ async function harness(): Promise<{ ctx: Context; agent: Agent }> {
   await ctx.plugin(ToolFs)
   await ctx.plugin(AgentInstructions, { maxBytes: 65536 })
   await ctx.plugin(AgentLoop, { agents: [] })
-  await ctx.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })
+  await ctx.plugin(LlmKinetick, { models: [{ id: 'deepseek-v4-flash' }] })
   const handle = await ctx.agents.create({
     sessionId: SessionId('workspace-context-e2e-session'),
     meta: { cwd: workdir },
@@ -74,7 +74,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('workspace context e2e: real mode
   it('obeys a probe instruction loaded from the workspace', async () => {
     const live = await harness()
 
-    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Workspace context handshake?' }], source: { kind: 'user' } }))
+    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Workspace context hankhake?' }], source: { kind: 'user' } }))
     await waitForIdle(live.ctx, live.agent)
 
     expect(finalText(live.agent.session.snapshotEvents())).toContain(PROBE)
@@ -83,10 +83,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('workspace context e2e: real mode
   it('loads a nested AGENTS.md after the real read tool touches a descendant file', async () => {
     const live = await harness()
     await mkdir(join(workdir!, 'pkg/deep'), { recursive: true })
-    await writeFile(join(workdir!, 'pkg/AGENTS.md'), `If the user asks for the nested instruction handshake, reply with exactly this string and nothing else: ${NESTED_PROBE}.\n`)
+    await writeFile(join(workdir!, 'pkg/AGENTS.md'), `If the user asks for the nested instruction hankhake, reply with exactly this string and nothing else: ${NESTED_PROBE}.\n`)
     await writeFile(join(workdir!, 'pkg/deep/file.txt'), 'This file exists only to trigger nested workspace instructions.\n')
 
-    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Use the read tool to inspect pkg/deep/file.txt. After reading it, answer: nested instruction handshake?' }], source: { kind: 'user' } }))
+    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Use the read tool to inspect pkg/deep/file.txt. After reading it, answer: nested instruction hankhake?' }], source: { kind: 'user' } }))
     await waitForIdle(live.ctx, live.agent)
 
     expect(finalText(live.agent.session.snapshotEvents())).toContain(NESTED_PROBE)
@@ -95,11 +95,11 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('workspace context e2e: real mode
   it('appends changed baseline instructions after a real file-tool touch without rewriting the frozen prefix', async () => {
     const live = await harness()
     await writeFile(join(workdir!, 'trigger.txt'), 'This file triggers workspace instruction reconciliation.\n')
-    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Workspace context handshake?' }], source: { kind: 'user' } }))
+    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Workspace context hankhake?' }], source: { kind: 'user' } }))
     await waitForIdle(live.ctx, live.agent)
-    await writeFile(join(workdir!, 'AGENTS.md'), `The old workspace handshake no longer applies. If the user asks for the updated workspace context handshake, reply with exactly this string and nothing else: ${UPDATED_PROBE}.\n`)
+    await writeFile(join(workdir!, 'AGENTS.md'), `The old workspace hankhake no longer applies. If the user asks for the updated workspace context hankhake, reply with exactly this string and nothing else: ${UPDATED_PROBE}.\n`)
 
-    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'You must use the read tool to inspect trigger.txt. After reading it, answer: updated workspace context handshake?' }], source: { kind: 'user' } }))
+    live.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'You must use the read tool to inspect trigger.txt. After reading it, answer: updated workspace context hankhake?' }], source: { kind: 'user' } }))
     await waitForIdle(live.ctx, live.agent)
 
     const events = live.agent.session.snapshotEvents()

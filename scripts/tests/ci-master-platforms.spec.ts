@@ -92,7 +92,7 @@ describe('master-only platform scheduling', () => {
     }))
   })
 
-  it('runs all three deferred carriers on master pushes and skips the live API smoke without a key', () => {
+  it('runs all three deferred carriers on master pushes with fail-loud API credentials', () => {
     const master = workflow('ci-master.yml')
     expect(master.on.push).toEqual({ branches: ['master'] })
     expect(Object.keys(master.on).sort()).toEqual(['push', 'workflow_dispatch'])
@@ -115,10 +115,7 @@ describe('master-only platform scheduling', () => {
     expect(preflight.if).toContain("github.event_name != 'pull_request'")
     expect(preflight.if).toContain('github.event.pull_request.head.repo.fork')
     expect(preflight.if).toContain("github.event.pull_request.user.login == 'dependabot[bot]'")
-    expect(preflight.run).toContain('configured=false')
-    expect(preflight.run).not.toContain('exit 1')
-    const live = build.steps!.find(step => step.name === 'Run installed-wheel real API black-box test (POSIX)')!
-    expect(live.if).toContain("steps.live-api-posix.outputs.configured == 'true'")
+    expect(preflight.run).toContain('exit 1')
   })
 
   it('runs Wine once on hosted master CI and seeds its own apt cache', () => {

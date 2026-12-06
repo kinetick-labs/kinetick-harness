@@ -1,5 +1,5 @@
 import { Context } from '@deepseek-ai/cordis'
-import { DeepSeekAccount, type AccountView, type PlatformSession } from '@kinetick-labs/kh-deepseek-account'
+import { KinetickAccount, type AccountView, type PlatformSession } from '@kinetick-labs/kh-deepseek-account'
 import { expect, it } from 'vitest'
 import { installPlatformSessionPublisher } from '../src/platform-session.ts'
 
@@ -8,7 +8,7 @@ const state: AccountView = {
   links: { usageUrl: 'https://platform.example/usage', topUpUrl: 'https://platform.example/top_up' },
 }
 
-class Account extends DeepSeekAccount {
+class Account extends KinetickAccount {
   getDeviceIdentity = async () => ({ osVersion: 'test-os' })
   fail = false
   ended = Promise.withResolvers<undefined>()

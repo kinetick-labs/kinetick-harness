@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-host-frontend-static
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Serve the built Web shell to browsers from its configured distribution directory. The root and configured index path render the bootstrapped index; existing assets are served directly, while missing or non-file paths return 404, traversal returns 403, and unsupported methods return 405. Index access requires a valid process token or browser cookie, but static assets remain public. Only one instance can handle unmatched routes at a time; a second activation fails, and unloading the active instance makes unmatched requests return 404.
@@ -81,7 +83,7 @@ Read these when the serving contract is not enough: the seat owner's contract, t
 - [Webserver](../webserver/README.md) — the fallback seat this plugin claims and the index taps it runs.
 - [kh-web-app bundle](../../bundle/web-app/README.md) — the application that resolves `distIndex` and mounts this plugin.
 - [HTTP server subsystem](../../../docs/subsystems/web-server.md) — how the fallback seat fits the route tables.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-host-frontend-static) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-host-frontend-static) — every accepted config field and its source declaration.
 
 -----
 
@@ -97,6 +99,7 @@ None; this package neither assembles nor sends a provider request.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when a served asset class is not yet covered. They are current package constraints, not a task backlog.
 

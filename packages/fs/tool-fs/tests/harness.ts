@@ -5,7 +5,7 @@ import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-tes
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import * as FsPolicy from '@kinetick-labs/kh-fs-observation-policy'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
-import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session
@@ -16,7 +16,7 @@ export async function fsHarness(fsCwd: string, persona = ''): Promise<Context> {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx, { systemPrompt: { personaPrefix: persona } })
   await ctx.plugin(AgentLoop, { agents: [] })
-  await ctx.plugin(LlmDeepSeek)
+  await ctx.plugin(LlmKinetick)
   await ctx.plugin(LocalFileSystem, { cwd: fsCwd })
   await ctx.plugin(FsPolicy)
   await ctx.plugin(ToolFs)

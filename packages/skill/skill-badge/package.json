@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-skill-badge",
-  "description": "Bundled kh badge skill provider for KinetickHarness",
+  "description": "Bundled kh badge skill provider for Kinetick Harness",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

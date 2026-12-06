@@ -119,7 +119,7 @@ it('samples one local environment at startup without validating watcher outputs'
     writeClientBuildRecord(root, {
       KH_CLIENT_BUILD_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: 'fffffff',
-      KH_CLIENT_TITLE: 'KinetickHarness',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
       KH_CLIENT_VERSION: '1.2.2',
     })
     await writeFile(join(root, 'packages/client/example/lib/client.js'), 'module.exports = { changed: true }\n')

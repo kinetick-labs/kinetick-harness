@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-storage-sqlite",
-  "description": "SQLite storage backend (kv facet) for the KinetickHarness storage hub",
+  "description": "SQLite storage backend (kv facet) for the Kinetick Harness storage hub",
   "version": "0.2.1-alpha.1",
   "publishConfig": {
     "access": "public"

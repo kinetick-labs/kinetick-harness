@@ -10,7 +10,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
@@ -39,8 +39,5 @@
         backgroundMode: one-shot
         maxDepth: provider-managed
 
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
-  config:
-    provider: deepseek-official
-    model: deepseek-flash
+- id: plugin-package-inventory-deepseek
+  disabled: true
