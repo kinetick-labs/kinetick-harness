@@ -10,7 +10,6 @@ import type {
 } from '@kinetick-labs/kh-api-remotes/client'
 import type { ModelCatalogFailure, ModelProviderGroup } from '@kinetick-labs/kh-api-settings-controller/types'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
-import type { SessionId } from '@kinetick-labs/kh-api-remotes/client'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import type { ObservableSnapshot, SnapshotStore } from '@kinetick-labs/kh-client-store'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'

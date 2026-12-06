@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { readDesktopLocaleCache, writeDesktopLocaleCache } from '../src/locale-cache.ts'
-import { resolveDesktopLocale, resolveDesktopStartupLocale } from '../src/locale.ts'
+import { resolveDesktopLocale } from '../src/locale.ts'
 
 function fixture() {
   const directory = mkdtempSync(join(tmpdir(), 'desktop-locale-'))
