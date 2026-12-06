@@ -1320,7 +1320,6 @@ describe('Session', () => {
   })
 })
 
-
 describe('SessionStore', () => {
   it('publishes an entered session and emits session/created and session/event', async () => {
     const ctx = new Context()

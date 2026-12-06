@@ -1,5 +1,4 @@
 /** Account settings registration and reconnecting Remote subscription. */
-import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type { TranscriptViewMode } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-client-locale/client'
@@ -296,7 +295,6 @@ export function apply(ctx: Context): void {
         update: (change: OnboardingChange) => controller.update(change),
         complete: (reason: 'completed' | 'skipped') => controller.complete(reason),
         retry: () => controller.retry(),
-        track: (name, attributes) => ctx.get('productAnalytics')?.track(name, attributes),
       }),
     }, DesktopOnboardingEntry))
   }

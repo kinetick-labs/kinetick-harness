@@ -7,7 +7,7 @@ import argparse
 import os
 from pathlib import Path
 
-from deepseek_harness import KinetickHarness
+from deepseek_harness import DeepSeekHarness
 
 
 def main() -> None:
@@ -27,17 +27,17 @@ def main() -> None:
     parser.add_argument("--model", default=os.environ.get("KH_MODEL", "deepseek-v4-flash"))
     parser.add_argument("--max-tokens", type=int)
     args = parser.parse_args()
-    if args.kh_home is None:
+    if args.dsh_home is None:
         parser.error("--kh-home or a non-empty KH_HOME is required")
 
     workspace = args.workspace.resolve()
-    kh_home = args.kh_home.resolve()
-    with KinetickHarness(
+    dsh_home = args.dsh_home.resolve()
+    with DeepSeekHarness(
         provider=args.provider,
         model=args.model,
         max_tokens=args.max_tokens,
         cwd=str(workspace),
-        kh_home=str(kh_home),
+        dsh_home=str(dsh_home),
         profile=args.profile,
     ) as harness:
         result = harness.run(args.prompt, session_id=args.session_id)

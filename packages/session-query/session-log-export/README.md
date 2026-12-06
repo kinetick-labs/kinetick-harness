@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-log-export
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-session-log-export` lets the Web interface export a session's complete history. The Session Header's more-actions menu offers `Copy Session as Markdown` and `Download session log`; an `/export` slash command also starts the ZIP download. The ZIP contains the session, its subagents (`origin: 'subagent'`), and attachments; side conversations and ordinary forks that retained a parent id are separate conversations and are not included. The package owns both authenticated Host routes, the Markdown transcript formatter, and the browser controls and feedback. The browser chooses the download destination and owns the clipboard. Setup and usage come first; implementation details follow.
@@ -150,7 +148,6 @@ None. The log-only command lifecycle, browser download, and clipboard write do n
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when this package is a poor fit or needs special operational care. They are current package constraints, not a task backlog.
 

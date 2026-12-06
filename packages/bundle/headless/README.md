@@ -5,8 +5,6 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-headless
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-headless` runs one kh task from the command line and prints the final answer, then exits — no GUI, no server, no browser. Type `kh --profile headless "run the tests"` and the agent handles it with the same model, tools, and safety defaults as every other surface. It suits scripts, CI, and one-off jobs: it opens no ports and leaves nothing running behind. It also offers a JSON event stream (`--json`) and `--session-id` to resume a conversation. Exit code 0 means the task completed; 1 means it aborted or errored. The boundary: one task per invocation, no interactive follow-up.
@@ -33,6 +31,8 @@ Run one task, get the final answer, and exit. The task is the command-line argum
 kh --profile headless "run the tests"
 ```
 
+A fresh profile has no default model. Pass a provider patch, for example `kh --profile headless --patch apps/cli/config/examples/providers/openai.cordis.yml "run the tests"`. Without one, the process exits 1 and stderr contains `no default model is configured`.
+
 The agent works through the task, streams each non-empty provider reasoning delta to stderr under a `kh: reasoning:` heading, then prints the final answer on stdout and exits. Consecutive reasoning deltas stay in one section, and the runner closes that section before later output when the provider supplied no trailing newline. A successful run without reasoning keeps stderr empty; a failure exits 1 and prints `kh: <code>: <message>` to stderr. The task comes from the positional argument, or from stdin when the argument is omitted or is a lone `-`; a blank positional argument or an empty pipe is rejected before anything runs. A positional task is used as-is and stdin is not read, so put the whole prompt in the pipe when you want piped input; a piped task is sent verbatim, its trailing newline included.
 
 ```sh
@@ -48,7 +48,7 @@ The task and run options use these settings:
 | `json` | `false` | Project the run as newline-delimited events on stdout |
 | `permissionMode` | session policy | Apply a configured permission preset before submitting the task, including on resume |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-headless) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-headless) is the exhaustive source for every accepted field and its JSDoc.
 
 <a id="credentials"></a>
 ### Credentials
@@ -160,7 +160,7 @@ Read these pages when you want to go deeper into the shared core, the sibling GU
 - [kh-base](../base/README.md) — the shared core headless runs on.
 - [kh-web-app](../web-app/README.md) — the interactive browser sibling for multi-turn work.
 - [kh-cmdline](../../boot/cmdline/README.md) — how the launcher hands the command line to the app.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-headless) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-headless) — every accepted config field and its source declaration.
 
 -----
 
@@ -176,7 +176,6 @@ The runner adds nothing to the request prefix; it only drives one user message t
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits tell you when headless does not fit and what it needs from the `kh` launcher. They are current package constraints, not a general CLI comparison or a task backlog.
 

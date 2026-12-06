@@ -8,6 +8,7 @@ import type { IpcMainInvokeEvent } from 'electron'
 import type { DesktopBrowserBridge } from '@kinetick-labs/kh-client-ui-sidebar-browser/types'
 import type { DesktopFileDrag } from '@kinetick-labs/kh-util-file-drag'
 import type { SharedTextureClientExport } from '@kinetick-labs/kh-shared-texture/types'
+import type { DesktopLocale } from './locale.ts'
 
 /** IPC channel names kept private to the desktop application bundle. */
 export const DESKTOP_IPC = {
@@ -49,7 +50,90 @@ export const DESKTOP_IPC = {
   sharedTexture: 'kh-desktop:shared-texture',
   sharedTextureImported: 'kh-desktop:shared-texture-imported',
   sharedTextureReleased: 'kh-desktop:shared-texture-released',
+  hosts: 'kh-desktop:hosts',
+  hostForm: 'kh-desktop:host-form',
+  hostFormClose: 'kh-desktop:host-form-close',
 } as const
+
+/** Availability of one registry Host as the shell last probed it. */
+export type DesktopHostState = 'pending' | 'ready' | 'unavailable'
+
+/** Why a Host has no session; the UI selects its own wording from this cause. */
+export type DesktopHostUnavailableReason = 'unreachable' | 'authentication' | 'refused' | 'not-spawned'
+
+/** One registered Host and whether the shell can proxy to it right now. */
+export interface DesktopHostStatus {
+  readonly id: string
+  readonly kind: 'local' | 'remote'
+  readonly label: string
+  readonly state: DesktopHostState
+  /** Cause of `state: 'unavailable'`; absent for every other state. */
+  readonly reason?: DesktopHostUnavailableReason
+}
+
+/** One entry the Hosts registry reader dropped, by its position in the file. */
+export type DesktopHostsRejection = {
+  readonly index: number
+  /** Entry `id` when it was present and a string, else null. */
+  readonly id: string | null
+  readonly reason: 'kind' | 'id' | 'label' | 'origin' | 'credential' | 'runtimeDir' | 'fingerprint'
+    | 'protocolVersion' | 'timestamp' | 'requireTls' | 'duplicate-id' | 'duplicate-origin'
+}
+
+/** Everything the Hosts channel answers with: the registry, its probe state, and the active id. */
+export interface DesktopHostsSnapshot {
+  /** Host the shell currently proxies to, or null before the spawned Host is registered. */
+  readonly activeHostId: string | null
+  readonly hosts: readonly DesktopHostStatus[]
+  /** Entries the registry reader dropped, so the UI can explain a Host that is missing. */
+  readonly rejected: readonly DesktopHostsRejection[]
+}
+
+/** Request the Hosts channel accepts; every operation replies with a {@link DesktopHostsSnapshot}. */
+export type DesktopHostsRequest =
+  | { readonly operation: 'list' }
+  | { readonly operation: 'active' }
+  | { readonly operation: 'switch'; readonly hostId: string }
+
+/** Hosts operations the product document may call; each answer is one whole snapshot. */
+export interface DesktopHostsApi {
+  /** @returns Every registered Host with its probe state and the active id. */
+  list(): Promise<DesktopHostsSnapshot>
+  /** @returns The same snapshot shape, so the caller never stitches two replies together. */
+  active(): Promise<DesktopHostsSnapshot>
+  /**
+   * Make a registered Host the one the window proxies to.
+   * @param hostId - Registry id of the Host to activate.
+   * @returns The snapshot after activation.
+   */
+  switch(hostId: string): Promise<DesktopHostsSnapshot>
+}
+
+/** Values the isolated Add Host form submits; every field is raw user input. */
+export interface HostFormValues {
+  readonly label: string
+  readonly origin: string
+  readonly token: string
+}
+
+/** Outcome shown inside the form; a failure keeps the window open with locale-owned copy. */
+export type HostFormSubmitResult =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly message: string }
+
+/** The only surface the Add Host document receives. */
+export interface HostFormApi {
+  /** Copy and language the main process selected for this window. */
+  readonly locale: DesktopLocale
+  /**
+   * Validate and add a Host.
+   * @param values - Name, address, and token exactly as typed.
+   * @returns Success, or a localized message to display without closing the form.
+   */
+  submit(values: HostFormValues): Promise<HostFormSubmitResult>
+  /** Ask the shell to close the form; the document has no other window controls. */
+  close(): Promise<void>
+}
 
 /** Desktop release update state rendered by desktop-owned UI. */
 export type DesktopUpdatePreparationFailureKind = 'stop-failed' | 'tasks-changed' | 'tasks-unavailable' | 'fullscreen-timeout'
@@ -100,6 +184,8 @@ export interface KhDesktopProductApi {
   readonly protocolVersion: 1
   readonly browser: DesktopBrowserBridge
   readonly fileDrag: DesktopFileDrag
+  /** Host registry reads and switching; the wire types stay in this module. */
+  readonly hosts: DesktopHostsApi
   readonly keyboard: DesktopKeyboardApi
   readonly shortcuts: DesktopShortcutsApi
   /**

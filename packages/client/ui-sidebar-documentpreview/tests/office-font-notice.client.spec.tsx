@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { createDocumentPortal } from '@kinetick-labs/kh-client-ui-renderer/src/client/document-portal.tsx'
 import { FontNotice, type FontNoticeProps } from '../src/client/office/FontNotice.tsx'
-import { en, zh } from '../src/client/office/locales.ts'
+import { en , en as zh } from '../src/client/office/locales.ts'
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class {

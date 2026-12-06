@@ -17,10 +17,6 @@
     root: !!js khHomePath('sessions')
     compression: !!js "process.env.KH_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
-- id: session-log-deepseek
-  name: '@kinetick-labs/kh-session-log-deepseek'
-  config:
-    enabled: true
 
 - insert:
     - id: subagent-kh-sdk-diagnostic

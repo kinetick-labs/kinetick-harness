@@ -5,7 +5,7 @@ export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly copyright: string
   readonly artifactName: string
-  readonly protocols: readonly [{ readonly name: 'Kinetick Harness'; readonly schemes: readonly ['kh'] }]
+  readonly protocols: readonly [{ readonly name: 'KinetickHarness'; readonly schemes: readonly ['kh'] }]
   readonly directories: {
     readonly output: string
   }

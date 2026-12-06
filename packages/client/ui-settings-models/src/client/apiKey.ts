@@ -7,7 +7,7 @@
  * Twin of `normalizeApiKey` in `@kinetick-labs/kh-credentials`: printable ASCII, space
  * excluded. Client packages reference only client packages, so the charset
  * rule is mirrored here rather than imported; keep the two in step, as
- * `validateKinetickModels` is kept in step with the host's `catalogModel`.
+ * `validateDeepSeekModels` is kept in step with the host's `catalogModel`.
  */
 const LEGAL_API_KEY = /^[\x21-\x7E]+$/
 

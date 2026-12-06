@@ -1,0 +1,13 @@
+# OpenCode Go chat. Store OPENCODE_API_KEY in the environment or in the
+# credentials file. Replace the model id with one the installed catalog lists.
+
+- id: llm-pi-ai
+  config:
+    providers:
+      opencode-go:
+        apiKeyEnv: OPENCODE_API_KEY
+
+- id: agent-default-model
+  config:
+    provider: opencode-go
+    model: glm-5.3-flash

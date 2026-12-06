@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-goal
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-goal` lets one long-running completion objective persist across turns, session resume, fork, and process restarts. Users and agents can create, edit, pause, resume, complete, block, or clear it; compare-and-set updates reject stale views. A configurable round cap (256 by default) bounds automatic continuation, and blocked goals retain a stable policy code with a human-readable explanation. The package stores goal state but does not schedule work, and continuation permission remains process-local rather than durable. Choose it for one objective spanning many turns; skip it for routine single-turn work or parallel objectives.
@@ -45,7 +43,7 @@ Load the package with a composition entry; the only deployment choice is the def
 |---|---|---|
 | `defaultMaxGoalRounds` | `256` | Round cap applied when a create request omits its own |
 
-`defaultMaxGoalRounds` must be a positive safe integer; a create request that names its own cap overrides it. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-goal) is the exhaustive source for every accepted field.
+`defaultMaxGoalRounds` must be a positive safe integer; a create request that names its own cap overrides it. The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-goal) is the exhaustive source for every accepted field.
 
 ### Session projection
 
@@ -125,7 +123,7 @@ The package-level contract is enough for most consumers; read these when you nee
 
 - [Goal subsystem](../../../docs/subsystems/goal.md) — the goal types, durable change payloads, and generated service API.
 - [Goal group map](../README.md) — the goal packages and how they compose.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-goal) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-goal) — every accepted config field and its source declaration.
 - [historical Goal domain Agent Note](../../../.agents/notes/archived/feature/2026-07-19-persisted-same-session-goal-domain.md) — the domain design, alternatives, and decisions.
 
 -----
@@ -150,7 +148,6 @@ There is no KV-cache effect until another component exposes goal state in model-
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the goal service is a poor fit or needs special care. They are current package constraints, not a task backlog.
 

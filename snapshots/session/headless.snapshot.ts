@@ -1001,7 +1001,6 @@ async function verifyProviderCwdResume(
     KH_SNAPSHOT_PROVIDER: model.provider,
     KH_SNAPSHOT_MODEL: model.model,
     KH_PERMISSION_MODE: 'read-only',
-    KH_TELEMETRY_DISABLED: '1',
     NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
   }
   const launch = {
@@ -1281,7 +1280,7 @@ describe('headless recorded-session snapshots', () => {
       { type: 'turn/end', data: { turn: 1, reason: { kind: 'completed' } } },
     ].map(record => JSON.stringify(record)).join('\n')
 
-    expect(stderrFromSession(log)).toBe('kh: reasoning:\nfirst thought\nkh: reasoning:\nsecond\n')
+    expect(stderrFromSession(log)).toBe('kh: reasoning:\nfirst thought\ndsh: reasoning:\nsecond\n')
   })
 
   it.each([10, 20])('assigns sibling roles by catalog order when the first child timestamp is %i', async (firstCreatedAt) => {
@@ -1501,7 +1500,6 @@ describe('headless recorded-session snapshots', () => {
               KH_MCP_RESOURCES_FIXTURE: join(repoRoot, 'packages/mcp/mcp-client/tests/fixtures/resources-server.ts'),
             } : {}),
             NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
-            KH_TELEMETRY_DISABLED: '1',
             ...(mcpDemo === undefined ? {} : { KH_MCP_DEMO_URL: mcpDemo.url }),
           },
           prepare: async (cwd) => {

@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-file-reference-local
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Agents and host UIs can complete `@file` mentions with ranked paths from each agent's local workspace, with bounded discovery that stays responsive in large repositories. Results refresh after tool activity without blocking completion, and directory symlinks are never followed. The model also receives stable guidance for interpreting referenced paths with the `read` tool. Choose this package when `read` uses the Harness host filesystem; remote or virtual namespaces need matching discovery.
@@ -89,7 +87,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [File-reference seam](../file-reference/README.md) — the service contract and `@file` grammar this provider implements.
 - [Session-reference subsystem](../../../docs/subsystems/session-reference.md) — the shared file-reference contract behind host UIs.
-- [Filesystem tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-tool-fs) — the `read` tool whose namespace discovery must match.
+- [Filesystem tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-fs) — the `read` tool whose namespace discovery must match.
 - [Context group map](../README.md) — sibling request-context packages.
 
 -----
@@ -120,7 +118,6 @@ The stable sentence joins the system-prompt prefix. Mounting or removing this pr
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the provider is a poor fit. They are current package constraints.
 

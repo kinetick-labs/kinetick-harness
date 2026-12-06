@@ -239,8 +239,11 @@ describe.skipIf(!hasPwsh)('persistent pwsh through a real cordis.yml Loader comp
 
     expect(context.tools.getAll().map(schema => schema.name)).toEqual(['pwsh'])
     await execute('state', '$env:KEEP = "loader"; New-Item -ItemType Directory -Force -Path nested | Out-Null; Set-Location nested')
-    const observed = text(await execute('observe', 'Write-Output "cwd=$PWD keep=$env:KEEP"'))
-    expect(observed).toContain(`cwd=${join(root, 'nested')} keep=loader`)
+    const observe = await execute('observe', 'Write-Output "cwd=$PWD keep=$env:KEEP"')
+    const observed = text(observe)
+    // Wrapper text in place of output means the terminal echoed the command and
+    // never printed the completion marker; the raw blocks say which.
+    expect(observed, JSON.stringify(observe.content)).toContain(`cwd=${join(root, 'nested')} keep=loader`)
     expect(observed).not.toContain('KH_PERSISTENT_PWSH')
 
     const multiline = text(await execute(

@@ -1,4 +1,4 @@
-/** SDK fixture for native registry changes and unmodified Kinetick request observation. */
+/** SDK fixture for native registry changes and unmodified DeepSeek request observation. */
 import { appendFile } from 'node:fs/promises'
 import { defineTool } from '@kinetick-labs/kh-tools'
 

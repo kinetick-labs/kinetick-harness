@@ -27,7 +27,7 @@
 - id: session-persistence-jsonl
   name: '@kinetick-labs/kh-session-persistence-jsonl'
   config:
-    root: !!js process.env.KH_SNAPSHOT_SESSIONS_ROOT ?? khHomePath('sessions')
+    root: !!js process.env.KH_SNAPSHOT_SESSIONS_ROOT ?? './.sessions'
     compression: !!js "process.env.KH_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
 - id: acp
@@ -79,7 +79,3 @@
       name: '@kinetick-labs/kh-hooks-codex'
       config:
         configPath: ./codex-hooks.json
-
-- id: session-log-deepseek
-  config:
-    enabled: false

@@ -58,7 +58,6 @@
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",

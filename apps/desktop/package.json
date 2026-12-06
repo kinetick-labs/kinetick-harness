@@ -93,7 +93,6 @@
     "@kinetick-labs/kh-client-ui-theme": "workspace:*",
     "@kinetick-labs/kh-client-shortcuts": "workspace:*",
     "@kinetick-labs/kh-atomic-write": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-plugin-manager": "workspace:*",
     "zod": "4.6.6",
     "@kinetick-labs/kh-util-file-drag": "workspace:*",

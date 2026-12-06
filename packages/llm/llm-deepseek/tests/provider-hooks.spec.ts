@@ -2,7 +2,6 @@
 import { afterEach, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime, { LlmError } from '@kinetick-labs/kh-llm'
-import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { KinetickAdapter, registerKinetickProvider, resolveAdapterOptions } from '../src/index.ts'
 import type { KinetickAdapterOptions, KinetickCatalogModel } from '../src/index.ts'
 import { options as request, prepareExtensions } from './helpers.ts'
@@ -60,7 +59,6 @@ it('refuses a model on a direct adapter stream', () => {
   const adapter = new KinetickAdapter({
     options: () => endpoint(),
     resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' } }),
-    resolveUserId: () => 'fixture-user' as AnonymousUserId,
     prepareExtensions,
     admit: () => { throw new LlmError('blocked by fixture', 'MODEL_UNSUPPORTED') },
   })

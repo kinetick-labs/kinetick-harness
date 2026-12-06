@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-lsp
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-tool-lsp` lets a model navigate code through one read-only `lsp` tool: open a symbol's definition, find references and implementations, or read hover documentation. Requests use one-based UTF-16 line and character positions. Navigation results are bounded, grouped by file, and labeled when locations are omitted or text is truncated; hover results are normalized and distinguish missing information from errors. The package requires a configured LSP provider and a session workspace root. Choose it when textual search is ambiguous or a change needs precise symbol relationships; ordinary navigation should continue to use `search` and `read`.
@@ -45,7 +43,7 @@ Navigation returns `path:line:character` locations grouped by file (one-based); 
 | `maxResultChars` | `16000` | Largest complete rendered result, including truncation metadata |
 | `timeoutMs` | `60000` | Tool-call timeout budget enforced by `kh-tool-call-timeout-policy`; covers the complete queued open/query/close lifecycle and is not model-configurable |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-tool-lsp) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-tool-lsp) is the exhaustive source for every accepted field.
 
 ### Failures and recovery
 
@@ -120,7 +118,7 @@ Prefix-stable while the plugin scope and guidance text are unchanged; activation
 
 #### What the model sees
 
-The model sees the generated [`lsp` schema](../../../docs/tool-catalog.md#deepseek-aikh-tool-lsp).
+The model sees the generated [`lsp` schema](../../../docs/tool-catalog.md#kinetick-labskh-tool-lsp).
 
 #### Token effect
 
@@ -161,7 +159,6 @@ None; UI presentation is outside the model request.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the tool is a poor fit. They are current package constraints, not a task backlog.
 

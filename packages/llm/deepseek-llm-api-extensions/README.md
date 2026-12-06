@@ -33,7 +33,7 @@ Each field provider sees the exact serialized Messages body, the destination hos
 
 Request `purpose` is the producer-defined string forwarded by the adapter, or absent for ordinary conversation requests. The registry forwards unfamiliar purposes without choosing field-specific policy.
 
-The registry owns addition and lifecycle, not field or header semantics. `@kinetick-labs/kh-session-log-deepseek` owns `kh_session_log` and the `x-kinetick-harness-session-type` and `x-kinetick-harness-subagent-parent-session-id` headers; `@kinetick-labs/kh-plugin-package-inventory-deepseek` owns `kh_plugin_packages`. The [Kinetick wire reference](../../../docs/deepseek-llm-api-wire-extensions.md) defines their values. The provider-neutral LLM seam and `llm-pi-ai` do not consume this registry.
+The registry owns addition and lifecycle, not field or header semantics. The [Kinetick wire reference](../../../docs/deepseek-llm-api-wire-extensions.md) defines the wire contract of each registered contribution. The provider-neutral LLM seam and `llm-pi-ai` do not consume this registry.
 
 <a id="model-experience"></a>
 ## Model Experience

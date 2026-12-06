@@ -31,7 +31,7 @@ FEATURES = ['chart', 'image', 'comment', 'conditional', 'conditional-databar', '
 ERRORS = ['#NULL!', '#DIV/0!', '#VALUE!', '#REF!', '#NAME?', '#NUM!', '#N/A',
           '#SPILL!', '#CALC!', '#GETTING_DATA']
 PNG = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
-MAIN_NS = 'http://schemas.openxmlformats.org/spreakheetml/2006/main'
+MAIN_NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 
 
 def fixed_zip(files, compression=zipfile.ZIP_DEFLATED, reverse=False, comment=b''):
@@ -257,11 +257,11 @@ def mutate(data, mutation):
         for path in list(files):
             if re.fullmatch(r'xl/drawings/[^/]+\.xml', path):
                 xml = files[path].decode()
-                match = re.search(r'xmlns(?::([\w]+))?="http://schemas.openxmlformats.org/drawingml/2006/spreakheetDrawing"', xml)
+                match = re.search(r'xmlns(?::([\w]+))?="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing"', xml)
                 if match:
                     old = match.group(1)
                     new = '' if mutation == 'drawing-default' else 'draw'
-                    xml = xml.replace(match.group(0), f'xmlns{":" + new if new else ""}="http://schemas.openxmlformats.org/drawingml/2006/spreakheetDrawing"')
+                    xml = xml.replace(match.group(0), f'xmlns{":" + new if new else ""}="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing"')
                     if old:
                         xml = re.sub(r'<(/?)' + re.escape(old) + ':', r'<\1' + (new + ':' if new else ''), xml)
                     elif new:

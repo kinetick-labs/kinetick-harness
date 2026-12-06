@@ -70,7 +70,6 @@
     "@kinetick-labs/kh-llm-deepseek-account": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
     "@kinetick-labs/kh-deepseek-llm-api-extensions": "workspace:*",
-    "@kinetick-labs/kh-session-log-deepseek": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-query-sqlite": "workspace:*",
     "@kinetick-labs/kh-deepseek-auth": "workspace:*",

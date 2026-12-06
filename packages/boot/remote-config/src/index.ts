@@ -1,7 +1,6 @@
 /** Read-only remote configuration service; consumers decide whether and how to use its values. */
 import { Context, Service } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-deepseek-account'
-import { getOrCreateAnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { requestConfiguration } from './request.ts'
 import { DomainCache } from './cache.ts'
 import { ConfigController } from './controller.ts'
@@ -37,7 +36,6 @@ export class RemoteConfig extends Service {
     ctx.effect(() => {
       this.controller = new ConfigController(config, new DomainCache(ctx.storageDomain), logger,
         (settings, signal) => requestConfiguration(settings, signal, {
-          anonymousId: getOrCreateAnonymousUserId,
           userId: async () => (await ctx.get('deepseekAccount')?.getDeviceIdentity())?.userId,
         }))
       return () => this.controller.stop()

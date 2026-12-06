@@ -1,3 +1,10 @@
+import { HostSessionTable } from './hosts/sessions.ts'
+import { DesktopHosts, parseDesktopHostsRequest } from './hosts/desktop-hosts.ts'
+import { desktopHostsMenu } from './hosts/hosts-menu.ts'
+import { DesktopHostsFile } from './hosts/registry.ts'
+import { DesktopHostSecrets } from './hosts/secrets.ts'
+import { resolveHostCredential } from './hosts/credentials.ts'
+import { openHostFormWindow, hostFormFailureMessage } from './host-form-window.ts'
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
 
 import { installFileActions } from './file-actions.ts'
@@ -5,7 +12,6 @@ import { configurationFailure, channelSaveFailure, configurationMessage } from '
 import type { DesktopChannelState, DesktopChannelChangeResult } from '@kinetick-labs/kh-client-ui-settings-general/types'
 import { DesktopUpdateSettings, type DesktopUpdateConfigVersion } from './update-settings.ts'
 import { isDesktopUpdateChannel } from './settings-file.ts'
-import type { ProductEventMap, ProductEvent } from '@kinetick-labs/kh-client-product-analytics/types'
 import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 import { access, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -24,6 +30,7 @@ import {
   session,
   shell,
   type IpcMainEvent,
+  safeStorage,
   type IpcMainInvokeEvent,
   type MenuItemConstructorOptions,
 } from 'electron'
@@ -36,7 +43,7 @@ import { installDesktopFileDrag } from './file-drag.ts'
 import { installDesktopDirectoryPicker } from './directory-picker.ts'
 import { installMicrophonePermissions } from './microphone-permissions.ts'
 import { DesktopBackendController } from './backend-controller.ts'
-import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopUpdateState } from './ipc.ts'
+import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopHostsSnapshot, type DesktopUpdateState } from './ipc.ts'
 import { readDeviceInfo } from './device-info.ts'
 import { desktopUpdateReadyConfirmation, formatDesktopMessage, resolveDesktopLocale, resolveDesktopStartupLocale } from './locale.ts'
 import type { DesktopMessages } from './locale.ts'
@@ -44,7 +51,7 @@ import { claimDesktopSingleInstance } from './single-instance.ts'
 import { DesktopUpdateCoordinator } from './update-coordinator.ts'
 import { prepareDesktopUpdateWindow } from './update-window.ts'
 import { DesktopCommandManager } from './command-management.ts'
-import { serveWebDocument, forwardWebRequest, removeLegacyHostCookies } from './web-document.ts'
+import { serveWebDocument, forwardWebRequest, removeLegacyHostCookies, authenticateWebHost } from './web-document.ts'
 import { DesktopFatalRecovery } from './fatal-recovery.ts'
 import { pruneCrashReports, RendererConsoleTail, writeCrashReport, type CrashReportSource } from './crash-report.ts'
 import { OperationJournal } from './operation-journal.ts'
@@ -494,19 +501,28 @@ async function main(): Promise<void> {
   })
   const appPreload = fileURLToPath(new URL('./preload-app.cjs', import.meta.url))
   const applicationUrl = `${SCHEME}://app/`
+  // The spawned Host's URL, kept for the file actions that resolve relative to it.
   let hostUrl: string | undefined
-  let hostCookie: string | undefined
-  const browserGuests = new DesktopBrowserGuests(() => hostUrl)
+  const hostSessions = new HostSessionTable()
+  // The registry is the only source of attachable Hosts; the spawned entry is written back on
+  // every launch so its runtime directory and last-used time follow the child this shell runs.
+  // A remote entry's credential reference is resolved from the encrypted store and passed to the
+  // same cookie exchange the spawned Host uses, so there is no second authentication path.
+  const hostSecrets = new DesktopHostSecrets(app.getPath('userData'), safeStorage)
+  const hosts = new DesktopHosts({
+    file: new DesktopHostsFile(app.getPath('userData')),
+    sessions: hostSessions,
+    secrets: hostSecrets,
+    authenticate: async target => authenticateWebHost(
+      target.origin, await resolveHostCredential(target, hostSecrets),
+    ),
+  })
+  const browserGuests = new DesktopBrowserGuests(() => hostSessions.active()?.origin)
+  // The native Hosts menu has no subscription of its own, so the shell keeps the last published
+  // snapshot and rebuilds the menu from it whenever a switch or startup changes it.
+  let hostsSnapshot: DesktopHostsSnapshot = { activeHostId: null, hosts: [], rejected: [] }
   let injections: readonly unknown[] = []
   let welcomeBackend: DesktopWelcomeBackend | undefined
-  let reportedLaunch = false
-  let analyticsEnabled = false
-  const track = async <K extends keyof ProductEventMap>(eventName: K, attributes: ProductEventMap[K]): Promise<void> => {
-    const event = { eventName, attributes, timestamp: Date.now() } as ProductEvent
-    try {
-      if (analyticsEnabled) await welcomeBackend?.report(event)
-    } catch (_error) { /* Analytics cannot interrupt native actions. */ }
-  }
   let stopAccount: (() => void) | undefined
   let openedAttempt: string | undefined
   let returnedAttempt: string | undefined
@@ -569,15 +585,19 @@ async function main(): Promise<void> {
       start: async () => {
         const ready = await host.start()
         const cookie = ready.authenticationCookie
-        hostCookie = cookie
         hostUrl = ready.url
         void removeLegacyHostCookies(session.defaultSession.cookies, ready.url)
           .catch((error: unknown) => { console.error('desktop: legacy Host cookie cleanup failed', error) })
+        // Loads the persisted registry, registers this child under its local id, and attaches
+        // every remote Host; an unavailable remote never rejects, so the window still opens.
+        publishHostsSnapshot(await hosts.start({
+          origin: new URL(ready.url).origin,
+          cookie,
+          runtimeDir: resources.kh,
+        }))
         if (ready.injections === undefined) throw new Error('Desktop Host did not provide boot injections')
         injections = ready.injections
         welcomeBackend = connectDesktopWelcome(ready.url, cookie)
-        analyticsEnabled = await welcomeBackend.analyticsEnabled().catch(() => false)
-        if (!reportedLaunch) { reportedLaunch = true; void track('desktop_app_launch', {}) }
         stopAccount?.()
         const accountBackend = welcomeBackend.account
         stopAccount = accountBackend.watch((state) => {
@@ -621,10 +641,9 @@ async function main(): Promise<void> {
             const state = await accountBackend.state()
             if (welcomeWindow !== undefined && !welcomeWindow.isDestroyed()) welcomeWindow.webContents.send(WELCOME_IPC.state, state)
           }).catch(() => undefined)
-        }, (enabled) => { analyticsEnabled = enabled })
+        })
       },
       stop: async () => {
-        analyticsEnabled = false
         stopAccount?.()
         try { await host.stop(requireCleanStop) }
         catch (error) {
@@ -767,8 +786,6 @@ async function main(): Promise<void> {
         const result = await updateDialog.show(parent, confirmation)
         if (result.response !== 0 || isMandatory()) return false
       }
-      // The update lock rejects new HTTP requests, including analytics intake.
-      await track('desktop_upgrade_install_restart_click', {})
       if (backend.host !== host) throw new DesktopUpdatePreparationError('tasks-unavailable', locale.messages.updateTasksUnavailable)
       try {
         const stillActive = await host.updateTasks('lock')
@@ -798,7 +815,7 @@ async function main(): Promise<void> {
       return true
     },
     undefined, undefined, undefined,
-    (success, reason) => { void track('desktop_upgrade_download_result', { is_success: success, ...reason === undefined ? {} : { error_reason: reason } }) },
+    undefined,
     updateChannel,
     undefined,
     () => ({ configVersion, unlocked: channelState?.unlocked ?? false, bundledKhVersion: readBundledKhVersion() }),
@@ -817,7 +834,6 @@ async function main(): Promise<void> {
   const updateSchedule = new DesktopUpdateSchedule(updates, resolveDesktopUpdateScheduleConfig(process.env))
 
   const downloadUpdate = async (version: string, revision = updates.revision): Promise<DesktopUpdateState> => {
-    void track('desktop_upgrade_click', {})
     updateJournal?.action('download-requested')
     const state = await updates.download(version, revision)
     if (state.phase !== 'ready' || quitting) return state
@@ -844,12 +860,13 @@ async function main(): Promise<void> {
     if (url.hostname === 'app') {
       if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname.startsWith('/assets/')
         || ['/favicon.svg', '/manifest.webmanifest'].includes(url.pathname)) {
-        return serveWebDocument(request, join(resources.kh, 'node_modules', '@deepseek-ai', 'kh-web-frontend', 'dist'))
+        return serveWebDocument(request, join(resources.kh, 'node_modules', '@kinetick-labs', 'kh-web-frontend', 'dist'))
       }
-      if (backend.host === undefined || hostUrl === undefined || hostCookie === undefined) {
+      const session = hostSessions.active()
+      if (backend.host === undefined || session === null) {
         return Promise.resolve(new Response(null, { status: 503 }))
       }
-      return forwardWebRequest(request, hostUrl, hostCookie)
+      return forwardWebRequest(request, session.origin, session.cookie)
     }
     return Promise.resolve(new Response(null, { status: 404 }))
   })
@@ -863,8 +880,20 @@ async function main(): Promise<void> {
   ipcMain.handle(DESKTOP_IPC.boot, async (event) => {
     assertDesktopSender(event, ['app'])
     await startup
-    if (backend.host === undefined || hostUrl === undefined) throw new Error('Desktop Host is unavailable')
-    return { injections, streamBaseUrl: new URL(hostUrl).origin }
+    const session = hostSessions.active()
+    if (backend.host === undefined || session === null) throw new Error('Desktop Host is unavailable')
+    return { injections, streamBaseUrl: session.origin }
+  })
+
+  // One channel for the Host list, its probe state, the active Host, and switching: the UI keeps
+  // a single snapshot instead of stitching several replies together.
+  ipcMain.handle(DESKTOP_IPC.hosts, async (event, request: unknown) => {
+    assertDesktopSender(event, ['app'])
+    const snapshot = await hosts.dispatch(parseDesktopHostsRequest(request))
+    // A switch made by the page changes what the native menu must show; reads republish only when
+    // the probe state actually moved, because publishing rebuilds the application menu.
+    publishHostsSnapshot(snapshot)
+    return snapshot
   })
 
   ipcMain.handle(DESKTOP_IPC.bootFailed, (event, message: unknown) => {
@@ -886,16 +915,17 @@ async function main(): Promise<void> {
   })
 
   session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['ws://127.0.0.1/*', 'wss://127.0.0.1/*'] }, (details, callback) => {
-    if (hostUrl === undefined || hostCookie === undefined || details.webContentsId !== mainWindow?.webContents.id) {
+    const session = hostSessions.active()
+    if (session === null || details.webContentsId !== mainWindow?.webContents.id) {
       callback({})
       return
     }
-    const target = new URL(hostUrl)
+    const target = new URL(session.origin)
     const requested = new URL(details.url)
     if (requested.host !== target.host || requested.protocol !== (target.protocol === 'https:' ? 'wss:' : 'ws:')) { callback({}); return }
     const headers = Object.fromEntries(Object.entries(details.requestHeaders).map(([name, value]) => [name.toLowerCase(), value]))
     if (headers.origin !== 'kh-app://app') { callback({ cancel: true }); return }
-    callback({ requestHeaders: { ...headers, origin: target.origin, cookie: hostCookie, 'sec-fetch-site': 'same-origin' } })
+    callback({ requestHeaders: { ...headers, origin: target.origin, cookie: session.cookie, 'sec-fetch-site': 'same-origin' } })
   })
 
   const assertMainApplication = (event: IpcMainInvokeEvent): BrowserWindow => {
@@ -1278,9 +1308,51 @@ async function main(): Promise<void> {
     ] },
     { label: messages.speechMenu, submenu: [{ role: 'startSpeaking' }, { role: 'stopSpeaking' }] },
   ] })
+  const addRemoteHost = async (): Promise<void> => {
+    await openHostFormWindow({
+      locale: currentDesktopLocale(),
+      submit: async (values) => {
+        try {
+          publishHostsSnapshot(await hosts.addRemoteHost(values))
+          return { ok: true }
+        } catch (error) {
+          // The form stays open on a refusal; the token itself is never logged.
+          console.error(error)
+          return { ok: false, message: hostFormFailureMessage(error, currentDesktopLocale().messages) }
+        }
+      },
+    })
+  }
+  const removeRemoteHost = async (hostId: string): Promise<void> => {
+    const status = hostsSnapshot.hosts.find(host => host.id === hostId)
+    // The menu already excludes these, but the confirmation is the last gate before a deletion.
+    if (status === undefined || status.kind !== 'remote' || hostId === hostsSnapshot.activeHostId) return
+    const messages = currentDesktopLocale().messages
+    const confirmed = await ordinaryMessageBox({
+      type: 'warning',
+      title: messages.hostsRemoveConfirmTitle,
+      message: formatDesktopMessage(messages.hostsRemoveConfirmMessage, { host: status.label }),
+      buttons: [messages.hostsRemoveConfirm, messages.cancel],
+      cancelId: 1,
+    })
+    if (confirmed.response !== 0) return
+    try {
+      publishHostsSnapshot(await hosts.removeRemoteHost(hostId))
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  // The Hosts rows come from one snapshot the shell republishes on every change, so the menu can
+  // never list a Host the window has already left behind.
+  const hostsSection = (): MenuItemConstructorOptions => desktopHostsMenu(hostsSnapshot, {
+    messages: currentDesktopLocale().messages,
+    switchTo: (hostId) => { void switchHost(hostId) },
+    addHost: () => { void addRemoteHost().catch((error: unknown) => { console.error(error) }) },
+    removeHost: (hostId) => { void removeRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
+  })
   const platformMenus = (): MenuItemConstructorOptions[] => darwin
-    ? [shortcuts.fileMenu(currentDesktopLocale().messages), macEditMenu(currentDesktopLocale().messages), { role: 'windowMenu' }]
-    : [{ role: 'editMenu' }]
+    ? [shortcuts.fileMenu(currentDesktopLocale().messages), macEditMenu(currentDesktopLocale().messages), hostsSection(), { role: 'windowMenu' }]
+    : process.platform === 'win32' ? [{ role: 'editMenu' }] : [hostsSection(), { role: 'editMenu' }]
   const hideCommands: MenuItemConstructorOptions[] = darwin
     ? [{ role: 'hide', label: currentDesktopLocale().messages.hideApplication },
       { role: 'hideOthers', label: currentDesktopLocale().messages.hideOtherApplications },
@@ -1301,7 +1373,9 @@ async function main(): Promise<void> {
     ...process.platform === 'darwin' || process.platform === 'win32'
       ? [{ label: currentDesktopLocale().messages.cliCommandMenu, click: () => { void commandManager.show() } }] : [],
     { type: 'separator' },
-    ...development ? [
+    // Windows draws its menu bar in the window, so the native application menu is dev-only there
+    // and the Hosts section has to ride in the Application popup instead.
+    ...process.platform === 'win32' ? [hostsSection()] : [],
       { label: currentDesktopLocale().messages.reloadPageMenu, role: 'reload' as const },
       { label: currentDesktopLocale().messages.restartAppHostMenu, click: () => {
         if (quitting) return
@@ -1329,6 +1403,21 @@ async function main(): Promise<void> {
     tray?.relabel()
   }
   refreshApplicationMenu()
+  // Republishing rebuilds the native menu, so an unchanged snapshot (a `list` poll from the page)
+  // leaves the menu alone; only a switch or a completed startup reaches Menu.setApplicationMenu.
+  const publishHostsSnapshot = (snapshot: DesktopHostsSnapshot): void => {
+    if (JSON.stringify(snapshot) === JSON.stringify(hostsSnapshot)) return
+    hostsSnapshot = snapshot
+    refreshApplicationMenu()
+  }
+  const switchHost = async (hostId: string): Promise<void> => {
+    try {
+      publishHostsSnapshot(await hosts.dispatch({ operation: 'switch', hostId }))
+    } catch (error) {
+      // The registry write failed, so the previous Host stays active and the menu stays truthful.
+      console.error(error)
+    }
+  }
   const trayIconPath = development ? join(app.getAppPath(), 'resources', 'tray-windows.ico') : join(process.resourcesPath, 'tray.ico')
   if (process.platform === 'win32') {
     // The tray is the way back to a hidden window; without it, relaunching the application still focuses it.
@@ -1495,15 +1584,12 @@ async function main(): Promise<void> {
   const showWelcome = (): Promise<void> => {
     if (quitting) return Promise.resolve()
     if (welcomeWindow !== undefined && !welcomeWindow.isDestroyed()) {
-      if (!welcomeWindow.isVisible()) void track('auth_page_view', {})
       welcomeWindow.show()
       welcomeWindow.focus()
       return Promise.resolve()
     }
     openingWelcome ??= (async () => {
       welcomeWindow = await openWelcomeWindow(locale, {
-        analytics: track,
-        analyticsEnabled: () => Promise.resolve(analyticsEnabled),
         takeNotice: () => {
           const notice = pendingWelcomeNotice
           pendingWelcomeNotice = undefined

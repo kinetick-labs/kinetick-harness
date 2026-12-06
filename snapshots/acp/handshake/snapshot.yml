@@ -1,5 +1,5 @@
 version: 1
-scenario: hankhake
+scenario: handshake
 profile: acp
 composition: acp-default
 recording: authored

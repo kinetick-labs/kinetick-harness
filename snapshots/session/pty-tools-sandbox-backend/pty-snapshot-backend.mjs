@@ -6,7 +6,7 @@ class SnapshotSession {
   scrollback = 'kh> '
 
   startSend(request) {
-    const viewport = `${request.text}\nPTY_OK\nkh> `
+    const viewport = `${request.text}\nPTY_OK\ndsh> `
     this.scrollback += viewport
     const result = {
       viewport,

@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-subagent-spawn-in-process
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-subagent-spawn-in-process` is an in-process subagent backend: it runs each delegated task in a fresh child agent that shares this process and its agent factory, LLM, and tool services. The child starts with an empty conversation, so a task prompt must stand alone; it inherits the parent's working directory, session lineage, provider, model, reasoning effort, and output-token limit unless `agentOptions` overrides them. A delegation tool or API call reaches it under the `spawn` provider name. Choose it for the cheapest delegation transport; choose the fork backend when the child must build on the parent's completed conversation turns.
@@ -47,7 +45,7 @@ Load the subagent service and this backend, then configure one delegation tool p
 |---|---|---|
 | `providerName` | `spawn` | Provider name registered on `ctx.subagents` |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-subagent-spawn-in-process) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-subagent-spawn-in-process) is the exhaustive source for every accepted field and its JSDoc.
 
 ### What a delegation does
 
@@ -95,7 +93,7 @@ Read these pages when the package-level contract is not enough; they move from t
 - [Subagent subsystem](../../../docs/subsystems/subagent.md) — start requests, results, live runs, and the provider contract.
 - [kh-subagent-fork-in-process](../subagent-fork-in-process/README.md) — the sibling backend that seeds completed parent turns.
 - [kh-tool-subagent](../tool-subagent/README.md) — the model-facing delegation tool that reaches this provider.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-subagent-spawn-in-process) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-subagent-spawn-in-process) — every accepted config field and its source declaration.
 
 -----
 
@@ -133,7 +131,6 @@ Append-only; newly visible content follows the reusable request prefix and does 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the backend is the wrong choice; they are current package constraints.
 

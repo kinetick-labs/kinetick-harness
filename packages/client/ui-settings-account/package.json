@@ -72,7 +72,6 @@
     "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
     "big.js": "^7.0.1",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-client-ui-responsive": "workspace:*"
   },
   "files": [

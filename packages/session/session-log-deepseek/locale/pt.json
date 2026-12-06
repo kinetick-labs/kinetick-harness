@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Kinetick Upload do registro da sessão",
-    "description": "Quando ativado, os logs de sessão são enviados para Kinetick com solicitações de modelo oficial API."
-  }
-}

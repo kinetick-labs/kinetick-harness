@@ -137,7 +137,7 @@ async function fixture(
       count++
       exchanged.resolve(undefined)
       if (hold) await release.promise
-      value = { user: null, token: 'kh_mock_test', authorized_url: `${origin}/kh/authorized?result=test&locale=zh_CN`, ...exchangeOverride }
+      value = { user: null, token: 'dsh_mock_test', authorized_url: `${origin}/kh/authorized?result=test&locale=zh_CN`, ...exchangeOverride }
     }
     res.setHeader('content-type', 'application/json')
     res.end(JSON.stringify({ code: 0, data: { biz_code: businessCode, biz_msg: 'sensitive diagnostic', biz_data: value } }))
@@ -333,10 +333,10 @@ it('stores a grant before redirecting, restores account presence, and signs out 
   expect(f.init()).not.toHaveProperty('client_type')
   expect(response.headers.get('location')).toBe(`${f.origin}/kh/authorized?result=test&locale=zh_CN&login_source=desktop`)
   expect((await f.account.getState()).status).toBe('credential-stored')
-  expect(await readFile(join(f.home, 'credentials.yaml'), 'utf8')).toContain('kh_mock_test')
+  expect(await readFile(join(f.home, 'credentials.yaml'), 'utf8')).toContain('dsh_mock_test')
   // The Host publishes identity from a separate profile read; the snapshot only reuses it.
   await f.account.getProfile(clientMetadata())
-  expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'kh_mock_test',
+  expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'dsh_mock_test',
     requestHeaders: {} })
   expect(await f.account.resolveRequestCredential('https://api.deepseek.com')).toBeUndefined()
   await f.account.signOut(clientMetadata())
@@ -495,7 +495,6 @@ it.each([2, 17])('uses the generic failure for business code %s without guessing
   expect(JSON.stringify(state)).not.toContain('sensitive diagnostic')
 })
 
-
 it('removes its callback route without closing the shared server on disposal', async () => {
   const f = await fixture()
   await f.account.startSignIn(clientMetadata(), f.callbackOrigin, 'desktop')
@@ -506,7 +505,6 @@ it('removes its callback route without closing the shared server on disposal', a
   await expect(f.account.startSignIn(clientMetadata(), f.callbackOrigin, 'desktop')).rejects.toThrow()
   expect(await f.ctx.credentials.readRecord(credentialKey('deepseek-account-platform', 'default'))).toBeUndefined()
 })
-
 
 it('derives every portal link from the private platform origin', async () => {
   const f = await fixture()
@@ -769,7 +767,7 @@ it('adds private deployment cookies to every Platform request without exposing t
   expect(paths.at(-1)).toBe('/auth-api/v0/users/logout')
   expect(headers.every(item => item.cookie === 'test_gate=synthetic')).toBe(true)
   const grantedPaths = new Set(['/auth-api/v0/users/current', '/api/v0/users/get_user_summary', '/auth-api/v0/users/logout'])
-  expect(headers.filter(item => grantedPaths.has(item.path ?? '')).every(item => item.authorization === 'kh_mock_test')).toBe(true)
+  expect(headers.filter(item => grantedPaths.has(item.path ?? '')).every(item => item.authorization === 'dsh_mock_test')).toBe(true)
   expect(headers.filter(item => !grantedPaths.has(item.path ?? '')).every(item => item.authorization === undefined)).toBe(true)
 })
 
@@ -947,7 +945,6 @@ it('returns the profile while the balance request is still pending', async () =>
   expect(await balance).toMatchObject({ status: 'ready' })
 })
 
-
 it('uses exchange user for the first profile read and fetches current on refresh', async () => {
   const f = await fixture()
   f.exchangeResponse({ user: { id: 'exchange-user', email: 'e***@example.invalid', id_profile: { name: 'Exchange User' }, token: 'discard-me' } })
@@ -981,7 +978,6 @@ it.each([undefined, null, { email: 123 }])('fetches current when exchange user i
   expect(f.detailRequests).toHaveLength(1)
 })
 
-
 it('uses the initialization payload ID for cancellation without extracting it from the browser URL', async () => {
   const f = await fixture()
   f.initResponse({ authorize_id: 'payload-id', authorize_url: `${f.origin}/kh/authorize?opaque=value` })
@@ -1000,7 +996,6 @@ it.each([undefined, '', 123])('rejects an invalid initialization authorize_id: %
   expect(f.count()).toBe(0)
 })
 
-
 it('overlays account cookies without changing authorization or logout routing', async () => {
   const f = await fixture(undefined, { Cookie: 'gate=private; route=auth', 'x-private': 'keep' }, false, { Cookie: 'route=account' })
   await f.account.startSignIn(clientMetadata(), f.callbackOrigin, 'desktop')
@@ -1017,7 +1012,6 @@ it('overlays account cookies without changing authorization or logout routing', 
   expect(JSON.stringify(await f.account.getState())).not.toContain('private')
 })
 
-
 it('sends a development grant only to its configured inference origin', async () => {
   const f = await fixture(undefined, {}, false, {}, 'http://inference.example.test:8094')
   f.exchangeResponse({ token: 'test-account-token' })
@@ -1032,7 +1026,6 @@ it('sends a development grant only to its configured inference origin', async ()
     expect(await f.account.resolveRequestCredential(url)).toBeUndefined()
   }
 })
-
 
 it('starts signed out after discarding another Platform issuer without remote logout or unrelated credential loss', async () => {
   const accountKey = credentialKey('deepseek-account-platform', 'default')
@@ -1075,7 +1068,7 @@ it('carries the configured embedded frontend selector in the private Platform se
   await f.wait('waiting-browser')
   await fetch(f.callback(), { redirect: 'manual' })
   await f.account.getProfile(clientMetadata())
-  expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'kh_mock_test', embeddedPageDist: 'feat/test',
+  expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'dsh_mock_test', embeddedPageDist: 'feat/test',
     requestHeaders: {} })
 })
 
@@ -1098,7 +1091,7 @@ it.each([
   await f.wait('waiting-browser')
   await fetch(f.callback(), { redirect: 'manual' })
   await readDetails(f.account)
-  expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'kh_mock_test',
+  expect(await f.account.getPlatformSession()).toEqual({ origin: f.origin, userId: 'test-user', token: 'dsh_mock_test',
     requestHeaders: { cookie: 'test_gate=synthetic', ...overrides } })
   await f.account.signOut(clientMetadata())
   await expect.poll(f.logoutCount).toBe(1)
@@ -1339,7 +1332,7 @@ it.each([null, []])('rejects invalid initialization and exchange payload fields:
   await f.wait('waiting-browser')
   const callback = await fetch(f.callback(), { redirect: 'manual' })
   expect(callback.status).toBe(200)
-  expect(await callback.text()).toContain('登录失败')
+  expect(await callback.text()).toContain('Sign-in failed. Close this tab and try again in the original tab.')
   expect((await f.wait('failed')).status).toBe('signed-out')
 })
 
@@ -1855,7 +1848,6 @@ it('ignores an inference rejection while already signed out', async () => {
   expect(await f.account.getState()).not.toHaveProperty('signOutReason')
 })
 
-
 it('clears a completed login from snapshots while credential deletion is still settling', async () => {
   const f = await fixture()
   await f.account.startSignIn(clientMetadata('en'), f.callbackOrigin, 'desktop')
@@ -1880,7 +1872,6 @@ it('clears a completed login from snapshots while credential deletion is still s
     deletion.mockRestore()
   }
 })
-
 
 it('reads credential-free device identity without minting a device', async () => {
   const f = await fixture()

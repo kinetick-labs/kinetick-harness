@@ -6,7 +6,7 @@ import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ShortcutCatalogEntry, ShortcutCommandId } from '@kinetick-labs/kh-client-shortcuts/client'
 import { OpenInAppAction, type OpenInAppActionProps } from '../src/client/OpenInAppAction.tsx'
 import { OpenInAppController } from '../src/client/controller.ts'
-import { zh } from '../src/client/locales.ts'
+import { en as zh } from '../src/client/locales.ts'
 
 afterEach(() => {
   cleanup()
@@ -126,7 +126,7 @@ describe('OpenInAppAction launching', () => {
     const b = bench({ apps: ['finder', 'cursor', 'terminal'], absolutePath: '/w/dir' })
     render(<OpenInAppAction {...b.props} />)
     fireEvent.click(screen.getByRole('button', { name: zh['path.more'] }))
-    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['访达（默认）', 'Cursor', '终端'])
+    expect(screen.getAllByRole('menuitem').map(item => item.textContent)).toEqual(['Finder (default)', 'Cursor', 'Terminal'])
     expect(screen.queryByText(zh['path.reveal'])).toBeNull()
     await act(async () => { fireEvent.click(screen.getByRole('menuitem', { name: 'Cursor' })) })
     expect(b.launch).toHaveBeenCalledWith('cursor', '/w/dir')
@@ -153,7 +153,6 @@ describe('OpenInAppAction launching', () => {
     expect(await screen.findByText(t('open.title', { app: zh['app.finder'] }))).toBeTruthy()
   })
 })
-
 
 it('omits the dropdown when only one directory application is available', () => {
   render(<OpenInAppAction {...bench({ apps: ['finder'], absolutePath: '/w' }).props} />)

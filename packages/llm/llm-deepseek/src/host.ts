@@ -4,7 +4,6 @@ import type {} from '@kinetick-labs/kh-settings'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@kinetick-labs/kh-fs'
 import { resolveImageAttachmentAccess } from '@kinetick-labs/kh-llm'
-import { getOrCreateAnonymousUserId, type AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { deepEqualJson } from '@kinetick-labs/kh-util-values'
 import { KinetickAdapter } from './adapter.ts'
 import type { KinetickAdapterOptions, KinetickConnectionOptions } from './types.ts'
@@ -47,14 +46,12 @@ export function registerKinetickProvider<C extends KinetickConnectionOptions>(
   ctx: Context, provider: string, dependencies: Pick<KinetickAdapterOptions<C>,
   'options' | 'resolveAuth' | 'missingCredential' | 'providerName' | 'discoverModels' | 'connect' | 'admit'>): void {
   ctx.inject(['settings'], (child) => { child.effect(() => child.settings.configure({ auto: false }, ctx.fiber)) })
-  let userId: AnonymousUserId | undefined
   // These conditions repeat on every request of a route; log each first occurrence only.
   const degradedReplays = new Set<string>()
   const omittedRoutes = new Set<string>()
   const unacceptedRoutes = new Set<string>()
   const adapter = new KinetickAdapter({
     ...dependencies,
-    resolveUserId: () => userId ??= getOrCreateAnonymousUserId(),
     onReplayDegrade: ({ provider, model, reason }) => {
       const key = `${provider}/${model}\u0000${reason}`
       if (degradedReplays.has(key)) return

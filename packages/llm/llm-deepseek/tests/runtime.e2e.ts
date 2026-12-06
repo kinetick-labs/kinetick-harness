@@ -28,8 +28,6 @@ import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as PluginPackageInventoryKinetick from '@kinetick-labs/kh-plugin-package-inventory-deepseek'
-import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type { Options as Config } from '@kinetick-labs/kh-llm-deepseek'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
@@ -233,7 +231,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     }
   })
 
-  it('accepts subagent headers alongside the session-log and plugin-package request fields', async () => {
+  it('serves a real request for a subagent-created session', async () => {
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(Loader)
@@ -243,8 +241,6 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(SessionStore)
     await ctx.plugin(KinetickLlmApiExtensionRegistry)
-    await ctx.plugin(SessionLogKinetick, { enabled: true })
-    await ctx.plugin(PluginPackageInventoryKinetick)
     await ctx.plugin(KinetickAuth)
     await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL, thinking: 'disabled' })
     const parent = await createLiveSession(ctx, { id: brandString<SessionId>('real-subagent-header-parent') })
@@ -262,7 +258,6 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     })
     expect(result.finish.kind).toBe('stop')
     expect(textOf(result).toLowerCase()).toContain('pong')
-    expect(SessionLogKinetick.acceptedThrough(session)).toBe(0)
   })
 
   it('serves a real request with the key held only by a credentials-local document', async () => {

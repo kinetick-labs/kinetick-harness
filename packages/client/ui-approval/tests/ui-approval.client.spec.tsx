@@ -239,14 +239,14 @@ describe('approval Remote Event consumer', () => {
       toolName: 'bash',
       callId: 'call-1',
       reason: 'needs access',
-      displayReason: { en: 'Display reason', zh: '展示原因' },
+      displayReason: { en: 'Display reason' },
       signal: controller.signal,
     }, next)
     const pending = bench.pending.getSnapshot()[0]!
     const { options, component } = bench.registration()
 
     expect(component).toBe(ApprovalPanel)
-    expect(pending.displayReason).toEqual({ en: 'Display reason', zh: '展示原因' })
+    expect(pending.displayReason).toEqual({ en: 'Display reason' })
     expect(options.inject().resolveReason(pending.displayReason!)).toBe('Display reason')
     expect(options.select({ pendingInteraction: undefined })).toBeNull()
     expect(options.select({ pendingInteraction: pending })).toBe(pending)

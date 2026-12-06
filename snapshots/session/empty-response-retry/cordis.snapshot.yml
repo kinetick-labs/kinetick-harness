@@ -1,4 +1,4 @@
-# Keyless replay for the retry overlay: disable the key-requiring Kinetick
+# Keyless replay for the retry overlay: disable the key-requiring DeepSeek
 # adapter, insert `llm-replay`, and give its provider the same deterministic
 # 1 ms zero-jitter retry policy as the live sibling. The app patch still
 # restates its whole config for raw JSONL persistence and the recorded model.
@@ -37,7 +37,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: Kinetick
+            name: DeepSeek
             retryPolicy:
               mode: normal
               maxRetries: 2

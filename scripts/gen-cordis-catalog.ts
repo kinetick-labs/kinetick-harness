@@ -57,9 +57,6 @@ export const SERVICE_PAGE: Record<string, string> = {
   speechController: 'voice-input.md',
   textToSpeech: 'read-aloud.md',
   readAloud: 'read-aloud.md',
-  otel: 'otel.md',
-  productTelemetry: 'product-telemetry.md',
-  productAnalytics: 'product-telemetry.md',
   connection: 'web-server.md',
   remoteConnection: 'web-server.md',
   'connection.authentication': 'web-server.md',
@@ -151,7 +148,6 @@ export const SERVICE_PAGE: Record<string, string> = {
   sessionStatus: 'web-client.md',
   sessionSkillCatalog: 'skills.md',
   sessions: 'session.md',
-  sessionLogKinetick: 'session.md',
   settings: 'settings.md',
   sessionTitle: 'session-title.md',
   skills: 'skills.md',
@@ -166,7 +162,6 @@ export const SERVICE_PAGE: Record<string, string> = {
   systemPrompt: 'system-prompt.md',
   jobs: 'jobs.md',
   jobController: 'jobs.md',
-  sessionTelemetry: 'session-telemetry.md',
   liveshareShares: 'liveshare.md',
   agentTeams: 'agent-team.md',
   claudeCodeMods: 'claude-code-mods.md',
@@ -308,7 +303,6 @@ export const EVENT_SCOPE_PAGE: Record<string, string> = {
   'skills': 'skills.md',
   'subagent': 'subagent.md',
   'system-prompt': 'system-prompt.md',
-  'session-telemetry': 'session-telemetry.md',
   'tools': 'tools.md',
   'user-questions': 'user-questions.md',
   'web': 'web.md',
@@ -1185,7 +1179,6 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   WorkspaceValue: 'workspace.md',
   ClientArtifactBaseline: 'client-modules.md',
   WebBootGraph: 'client-modules.md',
-  SessionTelemetryRecord: 'session-telemetry.md',
   WorkflowRunInfo: 'workflow.md',
   WorkflowStartRequest: 'workflow.md',
   ProjectionDefinition: 'session-projection.md',
@@ -1269,7 +1262,6 @@ export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
   SessionAutoResumeView: 'recovery card frames are owned by packages/experimental/session-auto-resume/src/types.ts',
   SessionAutoResumeDecision: 'recovery card decisions are owned by packages/experimental/session-auto-resume/src/types.ts',
   SidechatForkValue: 'side conversation fork value is owned by packages/experimental/client-ui-sidechat/README.md and src/types.ts',
-  ProductEvent: 'Desktop event fields are owned by packages/client/product-analytics/README.md and src/events.ts',
   ConnectionFetchHandler: 'shared Fetch dispatch is owned by packages/client/connection/src/rpc.ts',
   ConnectionTrustRequest: 'transport authentication input is owned by packages/client/connection/src/rpc.ts',
   PeerAdmission: 'Peer admission outcome is owned by packages/client/connection/src/rpc.ts',
@@ -1667,7 +1659,8 @@ export function computeOutputs(): [string, string][] {
       events.filter(e => EVENT_SCOPE_PAGE[e.scope] === page),
       CORDIS_CATALOG_POLICY,
     )
-    for (const side of [page, page.replace(/\.md$/, '.zh.md')]) {
+    // Chinese locales were dropped from the fork: English side only.
+    for (const side of [page]) {
       const rel = `${SUBSYSTEMS_DIR}/${side}`
       const localizedRegion = localizePageRegion(region, rel)
       let current: string

@@ -109,11 +109,33 @@ type StubMode =
   | 'empty-page-after-latest'
   | 'paged-scrollback'
   | 'with-echo'
+  | 'scrolled-echo'
+  | 'scrolled-echo-head'
+  | 'scrolled-echo-colour'
   | 'exit-after-send'
+  | 'silent'
+  | 'silent-echo'
+  | 'stale-viewport'
   | 'prompt-collision'
 
 const START_PATTERN = /__KH_PERSISTENT_PWSH_START_[^_]+(?:-[^_]+)*__/
 const END_PATTERN = /__KH_PERSISTENT_PWSH_END_[^:]+:/
+
+/**
+ * Render a submitted line the way PSReadLine echoes it into the stream: SGR
+ * colour around each wrapped segment and a coloured `> ` continuation prompt
+ * after every terminal-width break.
+ * @param line - the submitted input line.
+ * @param width - columns before PSReadLine wraps.
+ * @returns the coloured, wrapped echo.
+ */
+function psreadlineEcho(line: string, width: number): string {
+  const chunks: string[] = []
+  for (let index = 0; index < line.length; index += width) chunks.push(line.slice(index, index + width))
+  return chunks
+    .map((chunk, index) => `${index === 0 ? '' : '\r\n\x1b[91m> \x1b[0m'}\x1b[93m${chunk}\x1b[0m`)
+    .join('')
+}
 
 class StubTerminalSession implements TerminalBackendSession {
   readonly motd = 'stub> '
@@ -177,10 +199,44 @@ class StubTerminalSession implements TerminalBackendSession {
     this.pendingText = ''
     const start = START_PATTERN.exec(sent)?.[0]
     const end = END_PATTERN.exec(sent)?.[0]
+    if (this.mode === 'silent') {
+      // The command printed nothing at all: no echo and no markers.
+      return this.operation(Promise.resolve(this.result('', 'stdin_read')))
+    }
+    if (this.mode === 'silent-echo') {
+      // PSReadLine renders the submitted line and the command then produces
+      // nothing: no marker the command printed ever reaches the stream.
+      const output = `${sent}\n`
+      this.scrollback += output
+      return this.operation(Promise.resolve(this.result(output, 'stdin_read')))
+    }
+    if (this.mode === 'stale-viewport') {
+      // A backend that reports the visible buffer as the send viewport hands
+      // back the earlier calls' output the session had already retained.
+      const delta = this.scrollback
+      return this.operation(Promise.resolve(this.result('', 'stdin_read')), delta)
+    }
     if (this.mode === 'with-echo') {
       // The PSReadLine echo renders the submitted wrapper before the real
       // markers; the tool must strip it from the captured result.
       const output = `${sent}\n${start ?? ''}\nhello from stub\n${end ?? ''}0\n${this.motd}`
+      this.scrollback += output
+      return this.operation(Promise.resolve(this.result(output, 'stdin_read')))
+    }
+    if (this.mode === 'scrolled-echo' || this.mode === 'scrolled-echo-head' || this.mode === 'scrolled-echo-colour') {
+      // The retained window starts inside the PSReadLine echo: the real START
+      // marker this command prints is gone, and only the coloured, wrapped
+      // echo (whole, or cut after its own START marker) survives before the
+      // real output and the real END marker.
+      const startText = start ?? ''
+      const cut = this.mode === 'scrolled-echo-head'
+        ? sent.indexOf(startText) + startText.length + 2
+        : 0
+      const echo = psreadlineEcho(sent.slice(cut), 40)
+      const kept = this.mode === 'scrolled-echo-colour'
+        ? '\x1b[32mkept colour\x1b[0m'
+        : 'kept marker'
+      const output = `${echo}\r\n${kept}\r\n${end ?? ''}0\r\n${this.motd}`
       this.scrollback += output
       return this.operation(Promise.resolve(this.result(output, 'stdin_read')))
     }
@@ -201,7 +257,7 @@ class StubTerminalSession implements TerminalBackendSession {
       return this.operation(Promise.resolve(this.result(this.motd, 'stdin_read')), incremental)
     }
     if (this.mode === 'status-tail' || this.mode === 'continue-status-tail') {
-      const prefix = this.mode === 'status-tail' ? `${start ?? ''}\nkept  \nkh> \n${end ?? ''}` : ''
+      const prefix = this.mode === 'status-tail' ? `${start ?? ''}\nkept  \ndsh> \n${end ?? ''}` : ''
       const fragment = this.statusChunks.shift()
       if (fragment === undefined) throw new Error('missing scripted completion fragment')
       const output = prefix + fragment
@@ -380,6 +436,92 @@ describe('tool-pwsh-persistent', () => {
     expect(result).not.toContain('Invoke-Expression')
   })
 
+  it.each(['scrolled-echo', 'scrolled-echo-head'] as const)(
+    'never returns the echoed wrapper as output when the start marker scrolled out (%s)',
+    async (mode) => {
+      const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+      await call(ctx, owner, 'warm up')
+      const session = stub.sessions[0]!
+      session.mode = mode
+      session.scrollback = ''
+
+      const result = await call(ctx, owner, 'Write-Output "kept marker"')
+      const rendered = text(result)
+
+      expect(rendered).toContain('kept marker')
+      // The START marker is genuinely gone, so the truncation notice stays.
+      expect(rendered).toContain('beginning of this command output was dropped')
+      // The echo is not output: no wrapper fragment, no colour, no prompt tail.
+      expect(rendered).not.toContain('$LASTEXITCODE')
+      expect(rendered).not.toContain('Invoke-Expression')
+      expect(rendered).not.toContain("Write-Output '")
+      expect(rendered).not.toContain('\x1b')
+      expect(rendered).not.toContain('> $null')
+      // The capture resumes after the echo and stops at the output's end.
+      expect(rendered).toContain('kept marker<response clipped>')
+    },
+  )
+
+  it('returns an empty result when the command printed nothing at all', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    stub.sessions[0]!.mode = 'silent'
+
+    const rendered = text(await call(ctx, owner, 'prints nothing'))
+
+    // Nothing of this command survives, so a clip notice would be a lie.
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('beginning of this command output was dropped')
+    expect(rendered).toBe('')
+  })
+
+  it('returns nothing when the command printed nothing but its echo', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    session.mode = 'silent-echo'
+
+    const rendered = text(await call(ctx, owner, 'Write-Output "never printed"'))
+
+    // The retained scrollback still holds the warm-up output, and the only
+    // trace of this call is PSReadLine's echo of the wrapper.
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('Invoke-Expression')
+    expect(rendered).not.toContain('$LASTEXITCODE')
+    // Nothing of this command was dropped, so no clipping notice either.
+    expect(rendered).not.toContain('beginning of this command output was dropped')
+    expect(rendered).toBe('')
+  })
+
+  it('bounds a recovered end marker to the output the current command printed', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    // The end marker and the output arrive, but the start marker and the echo
+    // are gone; the session still retains the warm-up command's output.
+    session.mode = 'end-only'
+
+    const rendered = text(await call(ctx, owner, 'recover marker'))
+
+    expect(rendered).toContain('recovered output')
+    expect(rendered).toContain('beginning of this command output was dropped')
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('KH_PERSISTENT_PWSH')
+  })
+
+  it('ignores a send viewport that repeats output retained before the command', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    session.mode = 'stale-viewport'
+
+    const rendered = text(await call(ctx, owner, 'silent send'))
+
+    expect(rendered).not.toContain('hello from stub')
+    expect(rendered).not.toContain('KH_PERSISTENT_PWSH')
+    expect(rendered).toBe('')
+  })
+
   it("preserves command output that equals the backend's prompt text", async () => {
     const { ctx, owner, stub } = await setup({ backendType: 'stub' })
     await call(ctx, owner, 'warm up')
@@ -403,7 +545,7 @@ describe('tool-pwsh-persistent', () => {
 
     const result = await call(ctx, owner, 'padded completion')
     expect(result.isError).not.toBe(true)
-    expect(text(result)).toBe('kept  \nkh> ' + (exitCode === 0 ? '' : `\n[exit code: ${exitCode}]`))
+    expect(text(result)).toBe('kept  \ndsh> ' + (exitCode === 0 ? '' : `\n[exit code: ${exitCode}]`))
     expect(session.sends).toBe(2)
   })
 
@@ -416,7 +558,7 @@ describe('tool-pwsh-persistent', () => {
     session.statusChunks = [tail.slice(0, split), tail.slice(split)]
     const send = vi.spyOn(session, 'startSend')
 
-    expect(text(await call(ctx, owner, 'split completion'))).toBe('kept  \nkh> \n[exit code: 7]')
+    expect(text(await call(ctx, owner, 'split completion'))).toBe('kept  \ndsh> \n[exit code: 7]')
     expect(send).toHaveBeenCalledTimes(2)
     expect(send.mock.calls[1]?.[0]).toMatchObject({ text: '', submit: false })
   })
@@ -569,6 +711,22 @@ describe('tool-pwsh-persistent', () => {
     expect(text(await call(ctx, owner, 'empty continuation page'))).toContain('hello from stub')
   })
 
+  it('drops the echo decorations a surviving output cannot be relocated through', async () => {
+    const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 4_000 })
+    await call(ctx, owner, 'warm up')
+    const session = stub.sessions[0]!
+    session.mode = 'scrolled-echo-colour'
+    session.scrollback = ''
+
+    const rendered = text(await call(ctx, owner, 'Write-Output "' + '\x1b[32mkept colour\x1b[0m' + '"'))
+
+    expect(rendered).toContain('kept colour')
+    // The retained span carries its own SGR, so the capture comes from the
+    // analysed text and the colour does not survive.
+    expect(rendered).not.toContain('\x1b')
+    expect(rendered).not.toContain('$LASTEXITCODE')
+  })
+
   it('assembles retained output across backward scrollback pages', async () => {
     const { ctx, owner, stub } = await setup({ backendType: 'stub', maxOutputChars: 1_000 })
     await call(ctx, owner, 'warm up')
@@ -671,7 +829,6 @@ describe('tool-pwsh-persistent', () => {
       await Promise.all([running, queued])
     }
   })
-
 
   it('settles cancellation during the first spawn and releases queued work', async () => {
     const { ctx, owner, stub } = await setup()

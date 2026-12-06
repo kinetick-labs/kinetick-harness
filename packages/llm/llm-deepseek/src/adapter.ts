@@ -155,7 +155,6 @@ export class KinetickAdapter<C extends Connection = Connection> extends LlmAdapt
             'content-type': 'application/json', 'accept': 'text/event-stream',
             'anthropic-version': '2023-06-01',
             ...betas.length === 0 ? {} : { 'anthropic-beta': betas.join(',') },
-            'x-kinetick-harness-user-id': this.dependencies.resolveUserId(),
             ...options.sessionId === undefined ? {} : { 'x-kinetick-harness-session-id': String(options.sessionId) },
             ...this.dependencies.resolveHeaders?.(requestIdentity),
             ...auth.headers,

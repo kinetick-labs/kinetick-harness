@@ -5,7 +5,6 @@
  * official Kinetick route. The step reuses that page's credential editor in
  * the onboarding plugin's shared modal, so the key is entered once.
  */
-import type { TrackProductEvent } from '@kinetick-labs/kh-client-product-analytics/client'
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { ObservableSnapshot, SnapshotStore } from '@kinetick-labs/kh-client-store'
@@ -22,8 +21,6 @@ import styles from './KinetickOnboardingDialog.module.css'
 
 /** Registration-side dependencies of {@link KinetickOnboardingDialog}. */
 export interface KinetickOnboardingInjected {
-  /** Desktop-only event collection. */
-  track?: TrackProductEvent
   hooks: {
     /** Shared Models-page join state, bound by the slot renderer. */
     models: SnapshotStore<ModelsSettingsState>
@@ -59,7 +56,7 @@ function assertNever(_value: never): never {
  * @returns the onboarding modal or null when onboarding needs no intervention.
  */
 export function KinetickOnboardingDialog(props: KinetickOnboardingDialogProps): ReactNode {
-  const { complete, controller, useModels, useAutomatic, operations, schema, t, renderSlot, track, explicit = false } = props
+  const { complete, controller, useModels, useAutomatic, operations, schema, t, renderSlot, explicit = false } = props
   const [apiKey, setApiKey] = useState(explicit)
   const automaticOnMount = useAutomatic(value => value)
   const [automatic] = useState(automaticOnMount)
@@ -87,7 +84,7 @@ export function KinetickOnboardingDialog(props: KinetickOnboardingDialogProps): 
     void controller.load()
   }, [complete, controller])
 
-  const onSubmitCredential = useCallback((): void => { track?.('api_key_save_click', {}) }, [track])
+  const onSubmitCredential = useCallback((): void => {}, [])
 
   if (!automatic && !explicit) return null
 

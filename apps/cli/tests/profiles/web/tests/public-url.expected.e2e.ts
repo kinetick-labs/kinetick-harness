@@ -56,7 +56,6 @@ function spawnWeb(root: string, patch: string, interrupt: string, flags: string[
       DEEPSEEK_API_KEY: 'keyless-web-public-url-no-call',
       KH_AGENTS_HOME: join(root, '.agents'),
       KH_HOME: join(root, 'home'),
-      KH_TELEMETRY_DISABLED: '1',
       NODE_NO_WARNINGS: '1',
       WEB_INTERRUPT_FILE: interrupt,
     },

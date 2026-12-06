@@ -33,12 +33,12 @@ describe('DocumentTitle', () => {
   it('projects a durable title and restores the product title', () => {
     const { sessionId, sessions, props } = titleSources()
     document.title = 'stale title'
-    const mounted = render(<DocumentTitle {...props} productTitle="Kinetick Harness" />)
-    expect(document.title).toBe('Kinetick Harness')
+    const mounted = render(<DocumentTitle {...props} productTitle="KinetickHarness" />)
+    expect(document.title).toBe('KinetickHarness')
     act(() => { sessions.update((state) => { state.byId[sessionId]!.title = 'First title' }) })
-    expect(document.title).toBe('First title — Kinetick Harness')
+    expect(document.title).toBe('First title — KinetickHarness')
     act(() => { sessions.update((state) => { state.byId[sessionId]!.title = 'Revised title' }) })
-    expect(document.title).toBe('Revised title — Kinetick Harness')
+    expect(document.title).toBe('Revised title — KinetickHarness')
     act(() => {
       const state = sessions.getSnapshot()
       sessions.set({
@@ -46,9 +46,9 @@ describe('DocumentTitle', () => {
         byId: { ...state.byId, [sessionId]: { ...state.byId[sessionId]!, retainedBy: {} } },
       })
     })
-    expect(document.title).toBe('Kinetick Harness')
+    expect(document.title).toBe('KinetickHarness')
     mounted.unmount()
-    expect(document.title).toBe('Kinetick Harness')
+    expect(document.title).toBe('KinetickHarness')
   })
 
   it('uses the localized product title supplied by the frame', () => {

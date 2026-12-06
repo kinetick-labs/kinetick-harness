@@ -4,7 +4,6 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
@@ -40,7 +39,6 @@ it('continues the parent through default Messages after a reasoning-bearing cont
     const adapter = new KinetickAdapter({
       options: () => connection,
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }),
-      resolveUserId: () => '00000000-0000-4000-8000-000000000001' as AnonymousUserId,
       prepareExtensions: () => Promise.resolve({ fields: {}, accept: () => Promise.resolve() }),
     })
     await mountAgentLoopTestDependencies(ctx, { workingDirectory: true })

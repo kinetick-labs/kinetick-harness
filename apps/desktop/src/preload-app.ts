@@ -13,6 +13,7 @@ import { installMandatoryUpdateOverlay } from './preload-mandatory-overlay.ts'
 import { createDesktopBrowserBridge } from './preload-browser.ts'
 import type { FileDragHandle } from '@kinetick-labs/kh-util-file-drag'
 import { createSharedTextureClientExport } from './shared-texture/preload.ts'
+import { createDesktopHostsApi } from './preload-hosts.ts'
 
 function createProductApi(): KhDesktopProductApi {
   return {
@@ -34,6 +35,7 @@ function createProductApi(): KhDesktopProductApi {
         // Main-process shutdown also releases every prepared file.
       }) },
     },
+    hosts: createDesktopHostsApi(),
     deviceInfo: () => ipcRenderer.invoke(DESKTOP_IPC.deviceInfo) as Promise<string>,
     keyboard: {
       closeWindow: revision => ipcRenderer.invoke(DESKTOP_IPC.shortcutsCloseWindow, revision) as Promise<void>,

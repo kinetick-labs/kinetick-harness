@@ -70,7 +70,6 @@
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "clsx": "^2.1.1",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-util-text-search": "workspace:*",
     "@kinetick-labs/kh-client-ui-responsive": "workspace:*"
   },

@@ -1,8 +1,6 @@
 # kinetick-harness-runtime-bin
 
-English | [中文](README.zh.md)
-
-Platform runtime wheel for the Kinetick Harness Python SDK. It packages the normal `kh` CLI and its closed Node dependency tree into a native executable, so SDK use requires no system Node.js. This package publishes wheels only.
+Platform runtime wheel for the KinetickHarness Python SDK. It packages the normal `kh` CLI and its closed Node dependency tree into a native executable, so SDK use requires no system Node.js. This package publishes wheels only.
 
 ## Installed commands and artifacts
 

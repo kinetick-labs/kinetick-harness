@@ -1286,8 +1286,6 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
         ['sdk-app-startup', '@kinetick-labs/kh-sdk-app'],
         ['sdk-jsonrpc-server', '@kinetick-labs/kh-sdk-jsonrpc-server'],
         ['deepseek-llm-api-extensions', '@kinetick-labs/kh-deepseek-llm-api-extensions'],
-        ['session-log-deepseek', '@kinetick-labs/kh-session-log-deepseek'],
-        ['plugin-package-inventory-deepseek', '@kinetick-labs/kh-plugin-package-inventory-deepseek'],
         ['deepseek-auth', '@kinetick-labs/kh-deepseek-auth'],
         ['llm-deepseek', '@kinetick-labs/kh-llm-deepseek-api-key'],
         ['sandbox', '@kinetick-labs/kh-sandbox-local'],

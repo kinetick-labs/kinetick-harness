@@ -4,7 +4,6 @@
  * catalog subscription. Saved drafts enter the model before the first lookup
  * returns; Session-scope disposal releases the shell and its resources.
  */
-import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type { PlanProjection } from '@kinetick-labs/kh-plan-mode/types'
 import type { GoalProjection } from '@kinetick-labs/kh-goal/types'
 import type { Context } from '@deepseek-ai/cordis'

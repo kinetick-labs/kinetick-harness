@@ -19,7 +19,6 @@ import LlmRuntime, { type ToolCallId, createUserMessage,
   userAgent,
 } from '@kinetick-labs/kh-llm'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
-import { getOrCreateAnonymousUserId, type AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import type { PreparedKinetickLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
@@ -40,7 +39,6 @@ declare module '@kinetick-labs/kh-llm' {
   }
 }
 
-const TEST_USER_ID = '00000000-0000-4000-8000-000000000001' as AnonymousUserId
 let testHome: string
 
 beforeEach(() => {
@@ -82,7 +80,6 @@ function adapterOf(
   return new KinetickAdapter({
     options: () => resolveAdapterOptions({ ...rest }),
     resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': apiKey ?? 'k' } }),
-    resolveUserId: () => TEST_USER_ID,
     resolveAttachments: () => attachments,
     ...files === undefined ? {} : { resolveFiles: () => files },
     prepareExtensions: noExtensions,
@@ -212,7 +209,6 @@ describe('request image target', () => {
     const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ models: [{ id: 'vision', inputModalities: ['text', 'image'] }] }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      resolveUserId: () => TEST_USER_ID,
       resolveAttachments: () => attachments,
       resolveImageAccess: (store, ref) => (store === attachments && ref === imageRef
         ? { readonlyPath: '/world/img.png' }
@@ -235,7 +231,6 @@ describe('KinetickAdapter against a mock server', () => {
     const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: prepareExtensions as never,
     })
 
@@ -250,7 +245,6 @@ describe('KinetickAdapter against a mock server', () => {
     const base = {
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      resolveUserId: () => TEST_USER_ID,
     }
     const failed = new KinetickAdapter({
       ...base,
@@ -279,7 +273,6 @@ describe('KinetickAdapter against a mock server', () => {
     const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: ((request: { signal: AbortSignal }) => {
         signalSeen = request.signal
         started.resolve(undefined)
@@ -344,7 +337,6 @@ describe('KinetickAdapter against a mock server', () => {
     const adapter = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: () => Promise.resolve({ fields: { kh_test: 1 }, accept: async () => { accept() } }) as never,
     })
     const request = { provider: 'deepseek-official', model: 'm', messages: [] }
@@ -362,7 +354,6 @@ describe('KinetickAdapter against a mock server', () => {
     const base = {
       options: () => resolveAdapterOptions({ baseURL: server.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'k' } }),
-      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: () => Promise.resolve({
         fields: { kh_test: 1 },
         accept: () => Promise.reject(failure),
@@ -398,9 +389,8 @@ describe('KinetickAdapter against a mock server', () => {
       output_config: { effort: 'high' },
       stream: true,
     })
-    // App attribution and Kinetick request identity are independent wire facts.
+    // App attribution is a wire fact.
     expect(server.headers[0]?.['user-agent']).toBe(userAgent())
-    expect(server.headers[0]?.['x-kinetick-harness-user-id']).toBe(getOrCreateAnonymousUserId())
     expect(server.headers[0]).not.toHaveProperty('x-kinetick-harness-session-id')
     expect(server.headers[0]).not.toHaveProperty('http-referer')
     expect(server.headers[0]).not.toHaveProperty('x-openrouter-title')
@@ -1174,7 +1164,6 @@ describe('KinetickAdapter against a mock server', () => {
       const adapter = new KinetickAdapter({
         options: () => resolveAdapterOptions({ baseURL: server.url }),
         resolveAuth,
-        resolveUserId: () => TEST_USER_ID,
         resolveAttachments,
         prepareExtensions: noExtensions,
       })
@@ -1202,7 +1191,6 @@ describe('KinetickAdapter against a mock server', () => {
         models: [{ id: 'deepseek-v4-flash-vision-exp', inputModalities: ['text', 'image'] }],
       }),
       resolveAuth,
-      resolveUserId: () => TEST_USER_ID,
       prepareExtensions: noExtensions,
     })
 
@@ -1236,7 +1224,7 @@ describe('KinetickAdapter against a mock server', () => {
     expect(kinds).toEqual(['block-start', 'text-delta', 'block-end', 'usage', 'finish'])
   })
 
-  it('forwards the harness user and session ids for host-side trajectory routing', async () => {
+  it('forwards the harness session id for host-side trajectory routing', async () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const ctx = await harness(server.url)
 
@@ -1250,7 +1238,6 @@ describe('KinetickAdapter against a mock server', () => {
     })
 
     expect(server.headers[0]?.['x-kinetick-harness-session-id']).toBe('child-session')
-    expect(server.headers[0]?.['x-kinetick-harness-user-id']).toBe(getOrCreateAnonymousUserId())
   })
 
   it('marks the auxiliary compaction call on the wire', async () => {
@@ -2380,14 +2367,12 @@ describe('plugin registration and config', () => {
     const server = await mockServer([{ kind: 'sse', events: textEvents }])
     const options = vi.fn(() => resolveAdapterOptions({ baseURL: server.url }))
     const resolveAuth = vi.fn(() => Promise.resolve({ headers: { 'x-api-key': 'per-request-key' } }))
-    const resolveUserId = vi.fn(() => TEST_USER_ID)
-    const adapter = new KinetickAdapter({ options, resolveAuth, resolveUserId, prepareExtensions: noExtensions })
+    const adapter = new KinetickAdapter({ options, resolveAuth, prepareExtensions: noExtensions })
 
     for await (const _chunk of adapter.stream({ provider: 'deepseek-official', model: 'm', messages: [] })) { /* drain */ }
 
     expect(options).toHaveBeenCalledTimes(1)
     expect(resolveAuth).toHaveBeenCalledTimes(1)
-    expect(resolveUserId).toHaveBeenCalledTimes(1)
     expect(server.headers[0]?.['x-api-key']).toBe('per-request-key')
   })
 

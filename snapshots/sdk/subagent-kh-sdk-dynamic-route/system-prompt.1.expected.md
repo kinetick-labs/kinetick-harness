@@ -1,4 +1,4 @@
-You are an AI agent powered by Kinetick Harness.
+You are an AI agent powered by KinetickHarness.
 
 Echo where you run.
 

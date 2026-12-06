@@ -18,7 +18,6 @@ import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
  * its relative time and its trailing status line. Export discipline:
  * packages/client/AGENTS.md.
  */
-import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type { Context } from '@deepseek-ai/cordis'
 import type { SyncedConfig } from '@kinetick-labs/kh-client-config/types'
 import type { WorkspaceNavigationConfig } from '../types.ts'
@@ -292,7 +291,6 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
   const forkInjected = (): ForkSessionInjected => ({
     forkSession: (sessionId) => {
       uiWorkspace.forkSession(sessionId, (childId) => {
-        ctx.get('productAnalytics')?.track('branch_session_click', { session_id: childId, parent_session_id: sessionId, click_position: 'sidebar' })
       }, { allowMigration: false }).catch((error: unknown) => {
         if (error instanceof Error && error.name === 'SessionForkError'
           && (error as SessionForkError).rpcError.code === 'session/migration-required') {

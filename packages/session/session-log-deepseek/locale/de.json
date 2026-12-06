@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Kinetick Hochladen des Sitzungsprotokolls",
-    "description": "Wenn diese Option aktiviert ist, werden Sitzungsprotokolle mit offiziellen Modell-API-Anfragen auf Kinetick hochgeladen."
-  }
-}

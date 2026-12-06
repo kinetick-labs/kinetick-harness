@@ -27,6 +27,21 @@ it('serves the Web entry and assets without starting or contacting a Host', asyn
   expect((await serveWebDocument(new Request('kh-app://app/missing.js'), root)).status).toBe(404)
 })
 
+
+it('requires the Host authentication exchange and retains only its cookie value', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(new Response(null, { status: 303, headers: { 'set-cookie': 'session=owned; HttpOnly; SameSite=Strict' } }))
+    .mockResolvedValueOnce(new Response(null, { status: 303, headers: { 'set-cookie': 'session=remote' } }))
+    .mockResolvedValueOnce(new Response('unauthorized', { status: 401 }))
+  vi.stubGlobal('fetch', fetch)
+  expect(await authenticateWebHost('http://127.0.0.1:1234/?token=owned')).toBe('session=owned')
+  expect(fetch.mock.calls[0]).toEqual(['http://127.0.0.1:1234/?token=owned', { redirect: 'manual' }])
+  expect(await authenticateWebHost('https://spark.lab.ts.net', 'remote-token')).toBe('session=remote')
+  expect(fetch.mock.calls[1]).toEqual(['https://spark.lab.ts.net', {
+    redirect: 'manual', headers: { authorization: 'Bearer remote-token' },
+  }])
+  await expect(authenticateWebHost('http://127.0.0.1:1234/')).rejects.toThrow('authentication failed')
+})
+
 it('forwards upload bytes and cancellation with Host credentials while keeping the response streaming', async () => {
   const body = new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('stream')); controller.close() } })
   const fetch = vi.fn().mockResolvedValue(new Response(body, { headers: { 'content-encoding': 'gzip', 'set-cookie': 'private' } }))

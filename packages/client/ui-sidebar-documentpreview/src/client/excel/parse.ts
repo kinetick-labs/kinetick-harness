@@ -1,4 +1,4 @@
-/** Browser lifetime for the isolated spreakheet parser. */
+/** Browser lifetime for the isolated spreadsheet parser. */
 import workerSource from './worker.ts?raw'
 import type { ExcelFormat } from './format.ts'
 import { EXCEL_UNSUPPORTED_FEATURES, type ExcelLimits, type ExcelPreview } from './model.ts'

@@ -14,7 +14,7 @@ export interface ExcelLimits {
 /** Content categories reported in stable order when XLSX preview omits them. */
 export const EXCEL_UNSUPPORTED_FEATURES = ['charts', 'images', 'shapes', 'conditionalFormatting'] as const
 
-/** A detected workbook feature that the spreakheet preview does not display. */
+/** A detected workbook feature that the spreadsheet preview does not display. */
 export type ExcelUnsupportedFeature = typeof EXCEL_UNSUPPORTED_FEATURES[number]
 
 /** Preview data, missing formula results, and detected content that is not displayed. */

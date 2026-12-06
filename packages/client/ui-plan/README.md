@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-plan
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Plan mode lets you review a plan before implementation. Enter with `/plan` and leave with the composer chip. Submitted plans open automatically in the right sidebar for review and remain available from cards in the completed Turn’s final artifact area after approval, rejection, or dismissal. Reopening a plan focuses its existing tab, and browser reload restores the document from Session history.
@@ -68,7 +66,7 @@ Read these pages when the plan surface is not enough. They move from the chip to
 
 - [kh-plan-mode](../../plan/plan-mode/README.md) — owns plan mode, the `/plan` command, the projection, and the policy section.
 - [ui-conversation](../ui-conversation/README.md) — declares the composer's `conversation.input.plan` seat and the placeholder locale keys.
-- [Tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-plan-mode) — the `exit_plan_mode` tool schema the model uses to leave plan mode.
+- [Tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-plan-mode) — the `exit_plan_mode` tool schema the model uses to leave plan mode.
 - [Client package map](../README.md) — adjacent browser UI packages.
 
 -----
@@ -85,7 +83,6 @@ Entering or leaving plan mode changes the active `plan:policy` system-prompt sec
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define the current plan chip. They are current package constraints, not a plan-mode comparison or a task backlog.
 

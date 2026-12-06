@@ -1,6 +1,5 @@
 /** Real Loader/native adapters with fixture-owned credentials and a bounded loopback wire. */
 import { prepareStoredSession, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
-import { mockKinetickDomain } from '../../../test-support/llm-mock-server/tests/deepseek-domain.ts'
 import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import { boot } from '@kinetick-labs/kh-app-boot'
 import LlmRuntime from '@kinetick-labs/kh-llm'
@@ -14,7 +13,6 @@ import * as Official from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import * as Account from '@kinetick-labs/kh-llm-deepseek-account'
 import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { once } from 'node:events'
 import { createServer, type ServerResponse } from 'node:http'
@@ -65,7 +63,6 @@ export interface FixtureOptions {
   credentialConfigured?: boolean
   ambientConfigured?: boolean
   signedIn?: boolean
-  withSessionLog?: boolean
   responseStatus?: number
   reply?: (response: ServerResponse, request: NativeRequest) => void | Promise<void>
 }
@@ -129,7 +126,7 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
   const address = server.address()
   if (address === null || typeof address === 'string') throw new Error('Expected allocated loopback listener')
   const localURL = `http://127.0.0.1:${address.port}/anthropic`
-  const baseURL = options.withSessionLog === true ? mockKinetickDomain(localURL) : localURL
+  const baseURL = localURL
   let configured = options.credentialConfigured ?? true, signedIn = options.signedIn ?? true
   const configPath = join(root, 'cordis.yml'), storedRoot = join(root, 'sessions')
   let translator = options.translator ?? {}, withNativeOwners = true
@@ -152,10 +149,6 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
       { id: 'account-custom-id', name: '@kinetick-labs/kh-llm-deepseek-account', disabled: !withNativeOwners, config: { baseURL } },
       { id: 'translator', name: '@kinetick-labs/kh-experimental-translator', config: translator },
       ...sessionRows,
-      ...options.withSessionLog === true ? [
-        { id: 'deepseek-llm-api-extensions', name: '@kinetick-labs/kh-deepseek-llm-api-extensions' },
-        { id: 'session-log-deepseek', name: '@kinetick-labs/kh-session-log-deepseek' },
-      ] : [],
     ]
   }
   await writeFile(configPath, JSON.stringify(rows()))
@@ -168,7 +161,6 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
     [options.officialName ?? '@kinetick-labs/kh-llm-deepseek-api-key', Official],
     ['@kinetick-labs/kh-llm-deepseek-account', Account], ['@kinetick-labs/kh-experimental-translator', Translator],
     ['@kinetick-labs/kh-deepseek-llm-api-extensions', KinetickLlmApiExtensionRegistry],
-    ['@kinetick-labs/kh-session-log-deepseek', SessionLogKinetick],
   ])
   const start = () => boot('paid-translator-composition', configPath, [], (host) => {
     const sourceModules: ModuleLoaderV2 = {

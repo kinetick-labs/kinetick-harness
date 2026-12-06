@@ -1,7 +1,6 @@
 /** The adapter refuses a request whose provider releases no credential, with the provider's diagnostic when it names one. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { LlmError } from '@kinetick-labs/kh-llm'
-import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { KinetickAdapter, resolveAdapterOptions } from '../src/index.ts'
 import type { KinetickAdapterOptions } from '../src/index.ts'
 import { chunks, options as request, prepareExtensions } from './helpers.ts'
@@ -15,7 +14,6 @@ function adapterWithout(missingCredential?: KinetickAdapterOptions['missingCrede
   return new KinetickAdapter({
     options: connection,
     resolveAuth: () => Promise.resolve(undefined),
-    resolveUserId: () => 'fixture-user' as AnonymousUserId,
     prepareExtensions,
     ...missingCredential === undefined ? {} : { missingCredential },
   })
