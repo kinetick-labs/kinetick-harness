@@ -269,7 +269,7 @@ describe('DesktopHostsFile.save', () => {
     )
     vi.mocked(atomic.writeFileAtomic).mockImplementation(async (path, data) => {
       await (await import('node:fs/promises')).mkdir(join(dir, 'desktop'), { recursive: true })
-      await writeFile(path as string, data as string, 'utf8')
+      await writeFile(path, data, 'utf8')
     })
     await file.save(document)
     expect(await file.read()).toMatchObject({ kind: 'ready', hosts: [local, remote] })

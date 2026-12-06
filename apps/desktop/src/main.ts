@@ -971,7 +971,8 @@ async function main(): Promise<void> {
       || typeof next !== 'string') return
     const current = resolveDesktopStartupLocale(next, systemLanguages)
     writeDesktopLocaleCache(app.getPath('userData'), current.id)
-    if (current.id === locale.id) return
+    const currentId: string = current.id
+    if (currentId === locale.id) return
     locale = current
     platformView.notifyLocaleChanged()
     windowsLanguage = locale.id

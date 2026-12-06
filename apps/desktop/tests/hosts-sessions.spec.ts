@@ -18,7 +18,7 @@ describe('HostSessionTable', () => {
 
   it('refuses a non-normalized origin', () => {
     const table = new HostSessionTable()
-    expect(() => table.register({ ...spark, origin: 'https://SPARK.lab.ts.net:443/' })).toThrow(TypeError)
+    expect(() => { table.register({ ...spark, origin: 'https://SPARK.lab.ts.net:443/' }) }).toThrow(TypeError)
     expect(table.ids()).toEqual([])
   })
 
@@ -32,7 +32,7 @@ describe('HostSessionTable', () => {
 
   it('throws on activating an unknown Host', () => {
     const table = new HostSessionTable()
-    expect(() => table.activate('ghost')).toThrow(UnknownHostSessionError)
+    expect(() => { table.activate('ghost') }).toThrow(UnknownHostSessionError)
     try { table.activate('ghost') } catch (error) {
       expect(error).toMatchObject({ hostId: 'ghost', name: 'UnknownHostSessionError' })
       expect((error as Error).message).toContain('ghost')

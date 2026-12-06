@@ -48,7 +48,9 @@ export interface TunnelInitFrame {
   readonly overlays: readonly string[]
 }
 /** Every frame the page sends the worker. */
-export type TunnelInboundFrame = TunnelInitFrame | TunnelRequestFrame | TunnelStreamOpenFrame | TunnelStreamUplinkItemFrame | TunnelStreamUplinkEndFrame | TunnelAbortFrame
+export type TunnelInboundFrame =
+  | TunnelInitFrame | TunnelRequestFrame | TunnelStreamOpenFrame
+  | TunnelStreamUplinkItemFrame | TunnelStreamUplinkEndFrame | TunnelAbortFrame
 /** Complete response for unary requests and static files. */
 export interface TunnelResponseFrame {
   readonly t: 'res'
@@ -116,7 +118,10 @@ export interface TunnelViewTextFrame {
   readonly text: string
 }
 /** Frames the worker emits. */
-export type TunnelOutboundFrame = TunnelViewTextFrame | TunnelResponseFrame | TunnelResponseHeadFrame | TunnelResponseChunkFrame | TunnelResponseEndFrame | TunnelResponseErrorFrame | TunnelStreamItemFrame | TunnelStreamEndFrame | TunnelStreamErrorFrame
+export type TunnelOutboundFrame =
+  | TunnelViewTextFrame | TunnelResponseFrame | TunnelResponseHeadFrame
+  | TunnelResponseChunkFrame | TunnelResponseEndFrame | TunnelResponseErrorFrame
+  | TunnelStreamItemFrame | TunnelStreamEndFrame | TunnelStreamErrorFrame
 /**
  * Validate a `postMessage` payload as a tunnel frame.
  * @param data - Message data received by the worker.

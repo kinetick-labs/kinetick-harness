@@ -288,7 +288,7 @@ export class DesktopHostsFile {
     const knownIds = new Set<string>()
     const knownOrigins = new Set<string>()
     for (let index = 0; index < hostsValue.length; index += 1) {
-      const value = hostsValue[index]
+      const value: unknown = hostsValue[index]
       const record = typeof value === 'object' && value !== null ? value as Record<string, unknown> : null
       const id = typeof record?.['id'] === 'string' ? record['id'] : null
       const drop = (reason: DesktopHostsRejection['reason']): void => {
@@ -370,7 +370,8 @@ function validateSaveDocument(document: DesktopHostsDocument, path: string): voi
 
 /** Whether `value` matches {@link DesktopHostsDocument} field by field. */
 function isDesktopHostsDocument(value: DesktopHostsDocument): boolean {
-  if (value.version !== DESKTOP_HOSTS_VERSION) return false
+  const version: string = value.version
+  if (version !== DESKTOP_HOSTS_VERSION) return false
   if (!Array.isArray(value.hosts) || !value.hosts.every(isDesktopHostEntry)) return false
   if (value.activeHostId !== null && !isHostId(value.activeHostId)) return false
   if (!Array.isArray(value.openHostIds) || !value.openHostIds.every(isHostId)) return false

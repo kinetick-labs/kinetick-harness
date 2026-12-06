@@ -172,7 +172,7 @@ export class InputHub implements SessionInputResolver {
           ...typeof agentPreset === 'string' ? { agentPreset } : {},
         })
       },
-        inputTriggers: () => this.controller(actx),
+      inputTriggers: () => this.controller(actx),
       popup: () => this.popup(actx),
       inbox: session.projections.faceOf('inbox') as ObservableSnapshot<InboxState | undefined>,
       events: binding.eventSource,
