@@ -54,7 +54,7 @@ jobs:
       build-key: ${{ steps.build-inputs.outputs.build-key }}
     env:
       KH_PACKAGING_PRESET: ${{ inputs.preset }}
-      KH_TELEMETRY_DISABLED: '1'
+      DSH_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v7.0.1
         with:

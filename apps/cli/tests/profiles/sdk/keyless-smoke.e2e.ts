@@ -110,7 +110,7 @@ describe('Python SDK kh profile keyless smoke', () => {
         ...launch.env,
         KH_HOME: join(root, '.kh'),
         KH_PERMISSION_MODE: 'danger-full-access',
-        KH_TELEMETRY_DISABLED: '1',
+        DSH_TELEMETRY_DISABLED: '1',
         KH_TOOLS_MODE: ptc ? 'native' : 'ptc',
         DEEPSEEK_API_KEY: 'keyless-smoke-no-call',
         DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}`,
@@ -449,7 +449,7 @@ describe('Python SDK kh profile keyless smoke', () => {
       ...launch.args, '--profile', 'sdk', '--patch', patch,
     ], {
       cwd: repoRoot,
-      env: { ...launch.env, KH_HOME: home, KH_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'keyless-no-call' },
+      env: { ...launch.env, KH_HOME: home, DSH_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'keyless-no-call' },
       stdin: 'pipe',
       stripFinalNewline: false,
       timeout: 25_000,
@@ -506,7 +506,7 @@ describe('Python SDK kh profile keyless smoke', () => {
       env: {
         ...launch.env,
         KH_HOME: join(root, '.kh'),
-        KH_TELEMETRY_DISABLED: '1',
+        DSH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'keyless-smoke-no-call',
         DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}`,
         TZ: tz,
@@ -653,7 +653,7 @@ it.each(['unset', 'empty', 'full', 'python-only', 'python-only-patched', 'wrong-
     srcBin: fileURLToPath(new URL('../../../src/bin.ts', import.meta.url)), mode: 'lib',
     configArgs: ['--profile', 'sdk', '--patch', cliPatch],
     env: { KH_HOME: home, KH_PRIMARY_RUNTIME: mode === 'unset' ? undefined : mode === 'empty' ? '' : source + '/',
-      KH_PERMISSION_MODE: 'danger-full-access', KH_TELEMETRY_DISABLED: '1',
+      KH_PERMISSION_MODE: 'danger-full-access', DSH_TELEMETRY_DISABLED: '1',
       DEEPSEEK_API_KEY: 'local-fixture', DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}` },
   })
   const child = execa(officeLaunch.command, officeLaunch.args, { cwd: repoRoot, env: officeLaunch.env, timeout: 60_000, reject: false })
@@ -752,7 +752,7 @@ it.each(['standard', 'ptc'] as const)('lists and loads the packaged kh-doc skill
   const launch = resolveExampleLaunch({
     srcBin: fileURLToPath(new URL('../../../src/bin.ts', import.meta.url)), mode: 'lib',
     configArgs: ['--profile', 'sdk', ...mode === 'ptc' ? ['--patch', join(repoRoot, 'apps/cli/config/examples/ptc.yml')] : []],
-    env: { KH_HOME: join(root, 'home'), KH_PRIMARY_RUNTIME: '', KH_PERMISSION_MODE: 'danger-full-access', KH_TELEMETRY_DISABLED: '1',
+    env: { KH_HOME: join(root, 'home'), KH_PRIMARY_RUNTIME: '', KH_PERMISSION_MODE: 'danger-full-access', DSH_TELEMETRY_DISABLED: '1',
       DEEPSEEK_API_KEY: 'local-fixture', DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}` },
   })
   const child = execa(launch.command, launch.args, { cwd: repoRoot, env: launch.env, timeout: 60_000, reject: false })
@@ -816,7 +816,7 @@ it('inspects the Host runtime through cordis_inspect in the SDK profile', async 
   const launch = resolveExampleLaunch({
     srcBin: fileURLToPath(new URL('../../../src/bin.ts', import.meta.url)), mode: 'lib',
     configArgs: ['--profile', 'sdk'],
-    env: { KH_HOME: join(root, 'home'), KH_PRIMARY_RUNTIME: '', KH_PERMISSION_MODE: 'danger-full-access', KH_TELEMETRY_DISABLED: '1',
+    env: { KH_HOME: join(root, 'home'), KH_PRIMARY_RUNTIME: '', KH_PERMISSION_MODE: 'danger-full-access', DSH_TELEMETRY_DISABLED: '1',
       DEEPSEEK_API_KEY: 'local-fixture', DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}` },
   })
   const child = execa(launch.command, launch.args, { cwd: repoRoot, env: launch.env, timeout: 60_000, reject: false })

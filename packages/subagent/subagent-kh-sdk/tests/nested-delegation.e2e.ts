@@ -30,7 +30,7 @@ describe('external tasks with a nested fork', () => {
     const idle = join(root, 'idle')
     const patch = join(root, 'nested.patch.yml')
     const env = {
-      KH_HOME: join(root, 'home'), KH_TELEMETRY_DISABLED: '1',
+      KH_HOME: join(root, 'home'), DSH_TELEMETRY_DISABLED: '1',
       KH_TEST_CHILD_READY: ready, KH_TEST_CHILD_RELEASE: release, KH_TEST_ROOT_IDLE: idle,
       KH_TEST_SUMMARY_ERROR: outcome === 'error' ? '1' : '0',
     }

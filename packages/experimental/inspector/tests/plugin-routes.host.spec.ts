@@ -194,7 +194,7 @@ describe('experimental Inspector Host DevTools routes', () => {
       'sec-websocket-protocol': ['kh-fixture', 'kh-other'],
       'sec-websocket-extensions': undefined,
       'user-agent': 'fixture',
-    }), selected.server, clientTextFrame(JSON.stringify({ id: 1, method: 'KHInspector.getSources' })))
+    }), selected.server, clientTextFrame(JSON.stringify({ id: 1, method: 'DSHInspector.getSources' })))
     const answered = await reply
     expect(answered.status).toMatch(/^HTTP\/1\.1 101 /u)
     expect(answered.headers.toLowerCase()).toContain('sec-websocket-protocol: kh-fixture')
@@ -205,7 +205,7 @@ describe('experimental Inspector Host DevTools routes', () => {
     const later = readUpgrade(unselected.client)
     await dispatchUpgrade(context!, upgrade, upgradeRequest(undefined, {}), unselected.server, Buffer.alloc(0))
     await vi.waitFor(() => { expect(unselected.received().toString('latin1')).toMatch(/^HTTP\/1\.1 101 /u) })
-    unselected.client.write(clientTextFrame(JSON.stringify({ id: 1, method: 'KHInspector.getSources' })))
+    unselected.client.write(clientTextFrame(JSON.stringify({ id: 1, method: 'DSHInspector.getSources' })))
     expect((await later).message).toMatchObject({ id: 1 })
 
     const reset = await socketPair()

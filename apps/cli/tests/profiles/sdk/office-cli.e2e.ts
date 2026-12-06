@@ -66,7 +66,7 @@ it.skipIf(!process.env.DEEPSEEK_API_KEY || process.platform === 'win32')(`agent 
     ], {
       cwd: root, env: {
         PATH: path, KH_HOME: join(root, 'home'), KH_AGENTS_HOME: join(root, 'agents'),
-        KH_PERMISSION_MODE: 'danger-full-access', KH_TELEMETRY_DISABLED: '1',
+        KH_PERMISSION_MODE: 'danger-full-access', DSH_TELEMETRY_DISABLED: '1',
         KH_PRIMARY_RUNTIME: carrier === 'sdk' ? undefined : process.env.KH_PRIMARY_RUNTIME,
       },
       timeout: 110_000, killSignal: 'SIGKILL', reject: false,

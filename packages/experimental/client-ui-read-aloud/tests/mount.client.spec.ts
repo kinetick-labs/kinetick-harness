@@ -113,7 +113,7 @@ it('registers the control, the notice, and the bundle details, and reads through
 })
 
 it('turns a refused plan into a notice the Session can retire', async () => {
-  const error = Object.assign(new Error('gone'), { isKHRemoteError: true, code: 'readAloud/message-not-found', details: {} })
+  const error = Object.assign(new Error('gone'), { isDSHRemoteError: true, code: 'readAloud/message-not-found', details: {} })
   const b = await fixture(async () => ({ ok: false, error }))
   try {
     await b.ctx.plugin({ inject: [...inject], apply: ctx => mountReadAloud(ctx, REMOTE) })

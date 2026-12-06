@@ -9,7 +9,7 @@ import type {
 } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type {} from '@kinetick-labs/kh-client-locale/client'
 import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type { SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { DirectoryFlowOwnerProps, WorkspacePickerProps } from '../src/client/contract/slots.ts'
 import { WorkspacePicker } from '../src/client/WorkspacePicker.tsx'

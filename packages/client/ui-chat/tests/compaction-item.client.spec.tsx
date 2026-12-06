@@ -9,7 +9,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type { ChatNodeViewProps } from '../src/client/contract/slots.ts'
 import type { CompactionSummaryNode } from '../src/client/contract/snapshot.ts'
 import { CompactionItem } from '../src/client/chat/CompactionItem.tsx'

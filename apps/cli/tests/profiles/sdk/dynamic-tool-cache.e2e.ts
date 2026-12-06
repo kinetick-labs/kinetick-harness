@@ -90,7 +90,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with rea
     const harness = new KinetickHarness({
       khBin, profile: 'sdk', patches: [patch], khHome: join(root, 'home'),
       cwd: root, processCwd: root, provider: 'deepseek-official', model: 'deepseek-flash',
-      env: { ...process.env, KH_TELEMETRY_DISABLED: '1', KH_PERMISSION_MODE: 'danger-full-access' },
+      env: { ...process.env, DSH_TELEMETRY_DISABLED: '1', KH_PERMISSION_MODE: 'danger-full-access' },
       initializeTimeoutMs: 30_000,
     })
     onTestFinished(async () => { await harness.close() })

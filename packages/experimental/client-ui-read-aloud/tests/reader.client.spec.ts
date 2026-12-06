@@ -22,7 +22,7 @@ const settle = async (ms = 0): Promise<void> => { await vi.advanceTimersByTimeAs
 
 /** A failure as the Remote face throws it. */
 function remoteFailure(code: string, details: object): Error {
-  return Object.assign(new Error(code), { isKHRemoteError: true, code, details })
+  return Object.assign(new Error(code), { isDSHRemoteError: true, code, details })
 }
 
 /** One synthesis stream the test feeds by hand; a `deaf` one keeps delivering after its request was cancelled. */

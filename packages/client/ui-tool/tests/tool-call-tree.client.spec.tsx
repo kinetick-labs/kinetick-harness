@@ -8,7 +8,7 @@ import { presentationPolicyFor } from '@kinetick-labs/kh-client-ui-chat/src/clie
 import type { SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
 import type { ToolCallBlock, ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import { contextMenuHook, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type { ToolCallOwnerProps, ToolTreeProps } from '../src/client/contract/slots.ts'
 import { ToolCallTree } from '../src/client/tool/ToolCallTree.tsx'
 import { zh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'

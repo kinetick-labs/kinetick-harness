@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { stubConfigForm, type StubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import type { LocaleSettings, LocaleSnapshot } from '@kinetick-labs/kh-client-locale/client'
-import { zh, en, ja } from '../src/locales/settings.ts'
+import { en, en as zh, en as ja } from '../src/locales/settings.ts'
 import { FALLBACK_LOCALE, LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 const make = (host?: StubConfigForm<LocaleSettings>): {
   ctx: Context

@@ -30,7 +30,7 @@
         provider: mock
         model: mock-echo
         env:
-          KH_TELEMETRY_DISABLED: '1'
+          DSH_TELEMETRY_DISABLED: '1'
           KH_TEST_CHILD_FAILURE: '1'
     - id: tool-subagent-kh-sdk-diagnostic
       name: '@kinetick-labs/kh-tool-subagent'
@@ -49,7 +49,7 @@
         provider: mock
         model: mock-echo
         env:
-          KH_TELEMETRY_DISABLED: '1'
+          DSH_TELEMETRY_DISABLED: '1'
           KH_TEST_CHILD_FAILURE: '1'
     - id: tool-subagent-kh-sdk-diagnostic-second
       name: '@kinetick-labs/kh-tool-subagent'
