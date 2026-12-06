@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-agent",
   "description": "Agent interface, registry, initiator scope, and event vocabulary for the Kinetick Harness",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,18 +23,24 @@
       "default": "./lib/types/types.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
@@ -51,12 +57,20 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-typert-registry": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-workspace": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+  },
+  "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "zod": "4.6.6"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-title-first-prompt-llm",
   "description": "First-message LLM provider plugin for Kinetick Harness session titles",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -18,9 +18,17 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
-  "files": ["lib/index.js", "lib/types/**/*.d.ts"],
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
   "license": "MIT",
   "peerDependencies": {
     "@kinetick-labs/kh-llm": "workspace:*",
@@ -30,6 +38,8 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
@@ -38,11 +48,16 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",
+    "@kinetick-labs/kh-llm-pi-ai": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",
     "@kinetick-labs/kh-session-title-llm": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-agent-loop": "workspace:*"
+    "@kinetick-labs/kh-agent-loop": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

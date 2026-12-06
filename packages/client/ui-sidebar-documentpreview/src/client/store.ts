@@ -14,7 +14,7 @@
  */
 import type { RemoteFailure } from '@kinetick-labs/kh-api-remotes/client'
 import { defineStore, type EngineStoreHandle } from '@kinetick-labs/kh-client-store'
-import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit'
+import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 import type { WorkspaceFileText } from '@kinetick-labs/kh-api-workspace-files/types'
 import type { DocumentFileBytes } from './rpc.ts'
 import type { DocumentLoadMode } from './document/registry.ts'

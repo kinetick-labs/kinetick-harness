@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp",
   "description": "Experimental computer use through an installed Cua Driver MCP executable",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -25,10 +25,14 @@
   "files": [
     "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@kinetick-labs/kh-mcp-client": "workspace:*"
   },
@@ -42,12 +46,16 @@
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@kinetick-labs/kh-computer-use": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-loop": "workspace:*",
     "@kinetick-labs/kh-attachment-local": "workspace:*",
-    "@kinetick-labs/kh-session-projection": "workspace:*"
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

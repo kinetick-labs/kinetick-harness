@@ -11,7 +11,6 @@
           - id: persona
             name: '@kinetick-labs/kh-persona'
             config:
-              suffix: Your working directory is {{cwd}}.
               prefix: You are a coding agent powered by the {{model}} model.
           - id: agent-instructions
             name: '@kinetick-labs/kh-agent-instructions'
@@ -37,6 +36,9 @@
             name: '@kinetick-labs/kh-tool-schedule'
           - id: skill-filesystem
             name: '@kinetick-labs/kh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@kinetick-labs/kh-agent-preset/package.json')), 'skills')
           - id: tool-skill
             name: '@kinetick-labs/kh-tool-skill'
           - id: command-goal
@@ -53,7 +55,7 @@
                 name: '@kinetick-labs/kh-plan-mode'
                 config:
                   section: |
-                    You are in plan mode. Stay in plan mode until exit_plan_mode succeeds or the user switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+                    You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
 
                     Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
 
@@ -89,61 +91,26 @@
             config:
               - id: tool-subagent-control
                 name: '@kinetick-labs/kh-tool-subagent-control'
-              - id: tool-subagent-list-agents
-                name: '@kinetick-labs/kh-tool-subagent-control/list-agents'
+                config:
+                  interrupt: false
               - id: tool-subagent
                 name: '@kinetick-labs/kh-tool-subagent'
                 config:
                   provider: spawn
                   toolName: subagent
-                  modelSelectionSettings: true
-                  backgroundMode: continuable
-                  toolFilter:
-                    deny:
-                      - schedule_create
-                      - schedule_delete
-                      - schedule_list
-                      - schedule_update
+                  modelSelection: true
+                  modelDiscovery: true
               - id: tool-subagent-fork
                 name: '@kinetick-labs/kh-tool-subagent'
                 config:
                   provider: fork
                   toolName: subagent_fork
-                  backgroundMode: continuable
-                  toolFilter:
-                    deny:
-                      - schedule_create
-                      - schedule_delete
-                      - schedule_list
-                      - schedule_update
-              - id: tool-subagent-codex
-                name: '@kinetick-labs/kh-tool-subagent'
-                disabled: true
-                config:
-                  provider: codex
-                  toolName: subagent_codex
-                  backgroundMode: one-shot
-                  maxDepth: provider-managed
-              - id: tool-subagent-claude-code
-                name: '@kinetick-labs/kh-tool-subagent'
-                disabled: true
-                config:
-                  provider: claude-code
-                  toolName: subagent_claude_code
-                  backgroundMode: one-shot
-                  maxDepth: provider-managed
               - id: workflow-ptc
                 name: '@kinetick-labs/kh-workflow-ptc'
                 config:
                   provider: spawn
               - id: tool-workflow
                 name: '@kinetick-labs/kh-tool-workflow'
-              - id: tool-ralph
-                name: '@kinetick-labs/kh-tool-ralph'
-                disabled: true
-                config:
-                  subagentProvider: spawn
-                  maxRounds: 64
           - id: tool-ask-user
             name: '@kinetick-labs/kh-tool-ask-user'
           - id: tool-todo
@@ -155,8 +122,15 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@kinetick-labs/kh-tool-cordis'
           - id: present
             name: '@kinetick-labs/kh-tool-present'
+          - id: tool-document
+            name: '@kinetick-labs/kh-tool-document'
           - id: tool-plugin-manager
             name: '@kinetick-labs/kh-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"
+          - id: tool-plugin-market
+            name: '@kinetick-labs/kh-plugin-market/tools'
             disabled: true

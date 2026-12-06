@@ -1,6 +1,6 @@
 /** Menu reservations contributed by the product's shortcut reference integration. */
 import type { ShortcutFixedCommand, ShortcutCommandId } from '@kinetick-labs/kh-client-shortcuts/client'
-import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 
 /**
  * Describe shared menu actions for display and conflict checking.

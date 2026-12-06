@@ -2,15 +2,15 @@
 import type { ComponentType } from 'react'
 import type { InputTriggerCandidate } from '@kinetick-labs/kh-client-ui-input-trigger/client'
 import {
-  IconCompactOutlineRegular, IconDownloadOutlineRegular, IconGoalOutlineRegular, IconPaperPlaneOutlineRegular, IconPlanOutlineRegular,
+  IconCompactOutlineRegular, IconDownloadOutlineRegular,
+  IconGoalOutlineRegular, IconPaperPlaneOutlineRegular, IconPlanOutlineRegular,
   PermissionIconFullAccessRegular,
-} from '@kinetick-labs/kh-client-ui-primitives'
-import type { IconProps } from '@kinetick-labs/kh-client-ui-primitives'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { IconProps } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-locale/client'
 import type { CommandDescriptor } from '@kinetick-labs/kh-commands/types'
 import type { CommandKey } from './locales.ts'
-import { builtinCommandName } from './resolution.ts'
-import type { BuiltinCommandName } from './resolution.ts'
+import { builtinCommandName, type BuiltinCommandName } from '@kinetick-labs/kh-commands/builtin'
 
 /** The menu's two sections. */
 export type MenuSection = 'add' | 'commands'

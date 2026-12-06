@@ -1,0 +1,5 @@
+- insert:
+    - id: worktree
+      name: '@kinetick-labs/kh-experimental-worktree'
+    - id: tool-worktree
+      name: '@kinetick-labs/kh-experimental-tool-worktree'

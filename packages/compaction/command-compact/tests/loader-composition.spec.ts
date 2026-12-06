@@ -8,8 +8,9 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import CommandRuntime from '@kinetick-labs/kh-commands'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
 import {
-  CompactionId,
   CompactionEngine,
   type CompactionAgentContext,
   type CompactionResult,
@@ -17,9 +18,10 @@ import {
   type ManualCompactAgentContext,
 } from '@kinetick-labs/kh-compaction'
 import * as commandCompact from '@kinetick-labs/kh-command-compact'
-import { Session, SessionId, SessionSeq } from '@kinetick-labs/kh-session'
+import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 
-const COMPACTION_ID = CompactionId('loader-command-compact-test')
+const COMPACTION_ID = brandString<CompactionId>('loader-command-compact-test')
 
 const RESULT: CompactionResult = {
   compactionId: COMPACTION_ID,
@@ -93,6 +95,7 @@ describe('command-compact real Loader composition', () => {
     context = new Context()
     context.baseUrl = pathToFileURL(root).href + '/'
     await context.plugin(Loader)
+    await context.plugin(MemorySessionDataService)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
       ['@kinetick-labs/kh-commands', CommandRuntime],
@@ -112,7 +115,7 @@ describe('command-compact real Loader composition', () => {
     })
     await context.loader.await()
 
-    const session = Session.create(SessionId('loader-command-compact'))
+    const session = await createUnpublishedSession(context, { id: brandString<SessionId>('loader-command-compact') })
     const agent = {
       session,
       status: 'idle',

@@ -1,10 +1,22 @@
 - insert:
-    - id: office-skills
+    - id: office-kit
+      name: '@kinetick-labs/kh-office-kit'
+      config:
+        outputDirectory: !!js khHomePath('office-kit', 'outputs')
+
+    - id: tool-document
+      name: '@kinetick-labs/kh-tool-document'
+
+    - id: workspace-dependencies
+      name: '@kinetick-labs/kh-tool-workspace-dependencies'
+      config:
+        source: !!js process.cwd() + '/runtime-source'
+        root: !!js process.cwd() + '/runtime-installed'
+
+    - id: skill-office
       name: '@kinetick-labs/kh-skill-office'
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
-        node: !!js process.cwd() + '/office-node'
-        cli: !!js process.cwd() + '/office-cli.js'
 
 - id: tool-bash
   disabled: true

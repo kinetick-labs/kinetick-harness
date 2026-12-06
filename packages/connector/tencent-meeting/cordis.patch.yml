@@ -1,0 +1,3 @@
+- insert:
+    - id: tencent-meeting
+      name: '@kinetick-labs/kh-tencent-meeting'

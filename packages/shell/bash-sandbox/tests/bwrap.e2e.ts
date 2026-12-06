@@ -7,8 +7,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { LocalSandboxProvider } from '@kinetick-labs/kh-sandbox-local'
 import { SandboxPolicyService } from '@kinetick-labs/kh-sandbox-policy'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { bwrapProfileArgs } from '@kinetick-labs/kh-sandbox-local/src/profiles.ts'
+import { bwrapProfileArgs } from '@kinetick-labs/kh-util-bwrap'
 import { SandboxBashExecutor } from '@kinetick-labs/kh-bash-sandbox'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import type { ShellExecSpec, ShellExecution, ShellRunResult } from '@kinetick-labs/kh-shell'
@@ -55,6 +56,7 @@ async function tempDir(base: string): Promise<string> {
 async function sandboxedBash(workspace: string, mode: 'read-only' | 'workspace-write'): Promise<SandboxBashExecutor> {
   ctx = new Context()
   await ctx.plugin(LocalSandboxProvider, {})
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SandboxPolicyService, { mode, workspaceRoot: workspace })
   await ctx.plugin(LocalSubprocessRuntime)

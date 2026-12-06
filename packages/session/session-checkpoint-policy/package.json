@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-checkpoint-policy",
   "description": "Semantic session durability checkpoints before model requests and tool side effects",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,11 +19,16 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -35,6 +40,7 @@
     "@kinetick-labs/kh-tools": "workspace:*"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
@@ -42,10 +48,14 @@
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
-    "@kinetick-labs/kh-tools": "workspace:*"
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

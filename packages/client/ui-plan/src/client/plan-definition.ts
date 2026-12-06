@@ -1,5 +1,5 @@
 /** Per-invocation plans use resolved Conversation locations for final Turn artifacts. */
-import type {} from '@kinetick-labs/kh-tools/types'
+import type {} from '@kinetick-labs/kh-tool-registry-ptc/client'
 import type { ChatNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { ConversationNodeDefinition } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { submittedPlan, type SubmittedPlan } from './plan.ts'

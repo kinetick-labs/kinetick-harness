@@ -1,0 +1,95 @@
+{
+  "name": "@kinetick-labs/kh-cua-mcp",
+  "description": "Computer Use as an MCP stdio server: a kh profile bundle that exposes cua_run_code to external agent harnesses",
+  "version": "0.2.3-alpha.4",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/experimental/cua-mcp"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "kh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-app-boot": "workspace:*"
+  },
+  "dependencies": {
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-loop": "workspace:*",
+    "@kinetick-labs/kh-agent-preset": "workspace:*",
+    "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
+    "@kinetick-labs/kh-attachment-local": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-cmdline": "workspace:*",
+    "@kinetick-labs/kh-computer-use": "workspace:*",
+    "@kinetick-labs/kh-cua": "workspace:*",
+    "@kinetick-labs/kh-fs-sandbox": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-sandbox-local": "workspace:*",
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-storage": "workspace:*",
+    "@kinetick-labs/kh-storage-domain": "workspace:*",
+    "@kinetick-labs/kh-storage-json": "workspace:*",
+    "@kinetick-labs/kh-subprocess-local": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-user-approval": "workspace:*",
+    "@kinetick-labs/kh-user-questions": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@modelcontextprotocol/server": "2.2.0",
+    "commander": "^15.0.0"
+  },
+  "optionalDependencies": {
+    "@kinetick-labs/kh-cua-macos": "workspace:*",
+    "@kinetick-labs/kh-cua-windows": "workspace:*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-app-boot": "workspace:*",
+    "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-fs-local": "workspace:*",
+    "@kinetick-labs/kh-ptc-runtime-node": "workspace:*",
+    "@modelcontextprotocol/client": "2.2.0"
+  }
+}

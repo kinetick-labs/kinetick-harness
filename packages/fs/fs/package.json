@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-fs",
   "description": "Abstract filesystem capability seam (ctx.fs) for the Kinetick Harness — vocabulary types, the FileSystem service (text IO + optional version-guarded atomic mutations), and the fs/* policy event vocabulary",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,11 +23,13 @@
   },
   "files": [
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
@@ -37,5 +39,8 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@kinetick-labs/kh-fs-patch": "workspace:*"
   }
 }

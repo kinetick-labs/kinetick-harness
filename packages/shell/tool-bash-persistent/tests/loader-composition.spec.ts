@@ -1,13 +1,17 @@
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
-import { SESSION_FORMAT_VERSION, Session, SessionId } from '@kinetick-labs/kh-session'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import TerminalSessionService from '@kinetick-labs/kh-terminal'
@@ -15,15 +19,23 @@ import * as TerminalLocal from '@kinetick-labs/kh-terminal-bash'
 import SandboxProvider from '@kinetick-labs/kh-sandbox'
 import type { ConfinedArgv, SandboxPolicy } from '@kinetick-labs/kh-sandbox'
 import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import * as ToolBashPersistent from '@kinetick-labs/kh-tool-bash-persistent'
-import { unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
+
+/** A fresh Memory-backed provider owned by the calling test. */
+async function memoryFixtureContext(): Promise<Context> {
+  const fixtureCtx = new Context()
+  onTestFinished(() => fixtureCtx.fiber.dispose())
+  await fixtureCtx.plugin(MemorySessionDataService)
+  return fixtureCtx
+}
 
 afterEach(async () => {
   await context?.fiber.dispose()
@@ -39,15 +51,16 @@ class PassthroughSandbox extends SandboxProvider {
 }
 
 async function agent(ctx: Context, cwd: string): Promise<Agent> {
-  const id = SessionId('persistent-bash-loader-agent')
+  const id = brandString<SessionId>('persistent-bash-loader-agent')
   const scope = ctx.plugin(() => {})
-  const session = Session.create(id, [], {
-    version: SESSION_FORMAT_VERSION, id, createdAt: 0, cwd, isSeeded: false,
+  const session = await createUnpublishedSession(await memoryFixtureContext(), {
+    id, seed: [], header: { version: SESSION_FORMAT_VERSION, id, createdAt: 0, cwd, isSeeded: false },
   })
   const value: Agent = {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     status: 'idle',
     ctx: scope.ctx,
@@ -77,8 +90,10 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       "- name: '@kinetick-labs/kh-agent'",
       "- name: '@kinetick-labs/kh-system-prompt'",
       "- name: '@kinetick-labs/kh-tools'",
+      "- name: '@kinetick-labs/kh-tool-registry-native'",
       "- name: '@kinetick-labs/kh-terminal'",
       "- name: '@kinetick-labs/kh-test-sandbox'",
+      "- name: '@kinetick-labs/kh-session-data-persisted'",
       "- name: '@kinetick-labs/kh-session-projection'",
       "- name: '@kinetick-labs/kh-sandbox-policy'",
       '  config:',
@@ -104,6 +119,8 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
     ].join('\n'))
 
     context = new Context()
+
+    provideWorkingDirectoryFixture(context)
     context.baseUrl = pathToFileURL(root).href + '/'
     await context.plugin(Loader)
     context.loader.builtins.include = Include
@@ -111,8 +128,10 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       ['@kinetick-labs/kh-agent', AgentRegistry],
       ['@kinetick-labs/kh-system-prompt', SystemPrompt],
       ['@kinetick-labs/kh-tools', ToolRuntime],
+      ['@kinetick-labs/kh-tool-registry-native', NativeToolRegistry],
       ['@kinetick-labs/kh-terminal', TerminalSessionService],
       ['@kinetick-labs/kh-test-sandbox', PassthroughSandbox],
+      ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
       ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
       ['@kinetick-labs/kh-sandbox-policy', SandboxPolicyService],
       ['@kinetick-labs/kh-subprocess-local', LocalSubprocessRuntime],
@@ -131,15 +150,15 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
 
     const owner = await agent(context, root)
     const signal = new AbortController().signal
-    const execute = (id: string, command: string) => context!.tools.execute({
+    const execute = (id: string, command: string) => executeToolFixture(context!, {
       signal,
-      callId: ToolCallId(id),
+      callId: brandString<ToolCallId>(id),
       name: 'bash',
       arguments: { command },
       agent: owner,
     })
 
-    expect(context.tools.schemas().map(schema => schema.name)).toEqual(['bash'])
+    expect(context.tools.getAll().map(schema => schema.name)).toEqual(['bash'])
     await execute('state', 'export KEEP=loader; mkdir -p nested; cd nested')
     const observed = text(await execute('observe', 'printf "cwd=%s keep=%s\\n" "$PWD" "$KEEP"'))
     expect(observed).toContain(`cwd=${join(root, 'nested')} keep=loader`)
@@ -157,6 +176,14 @@ suite('persistent Bash through a real cordis.yml Loader composition', () => {
       "cat <<'EOF'\nalpha\nbeta\nEOF",
     ))
     expect(heredoc).toBe('alpha\nbeta\n[Command finished with exit code 0]')
+
+    // Interactive bash applies history expansion to typed input before parsing;
+    // it must neither rewrite `!` sequences nor drop the whole wrapper line.
+    const history = text(await execute(
+      'history-expansion',
+      "echo '<!doctype html>' > page.html; cat page.html; echo 'it'; echo hi!!",
+    ))
+    expect(history).toBe('<!doctype html>\nit\nhi!!\n[Command finished with exit code 0]')
 
     const pipeline = text(await execute(
       'pipeline',

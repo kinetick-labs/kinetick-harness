@@ -5,6 +5,7 @@
  * @module @kinetick-labs/kh-tool-pwsh-persistent
  */
 
+import type {} from '@kinetick-labs/kh-working-directory'
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
@@ -12,7 +13,7 @@ import type { Agent } from '@kinetick-labs/kh-agent'
 import { truncateWithoutSplittingSurrogatePair } from '@kinetick-labs/kh-output-retention'
 import type { TerminalReadResult, TerminalSessionId } from '@kinetick-labs/kh-terminal'
 import { deadline, timeoutOf } from '@kinetick-labs/kh-timeout'
-import { defineTool } from '@kinetick-labs/kh-tools'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@kinetick-labs/kh-tools'
 
 // TODO: Replace the file-search advice; arbitrary command output need not come from a searchable file.
 const TRUNCATED_MESSAGE = '<response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with Select-String in order to find the line numbers of what you are looking for.</NOTE>'
@@ -276,10 +277,10 @@ function persistentShells(ctx: Context, config: ResolvedConfig): PersistentShell
     const combinedSignal = AbortSignal.any([signal, lifecycle.signal])
     const creation = (async () => {
       try {
-        const cwd = owner.session.header.cwd
+        const cwd = await ctx.workingDirectory.ensure(owner, combinedSignal)
         const spawned = await ctx.terminals.spawn(owner, {
           type: config.backendType,
-          ...cwd === undefined ? {} : { cwd },
+          cwd,
         }, combinedSignal)
         live.set(owner, spawned.sessionId)
         if (!ownerCleanupInstalled.has(owner)) {
@@ -438,9 +439,9 @@ function registerPersistentPwsh(ctx: Context, config: ResolvedConfig): void {
       render: (_args, value) => [{ type: 'text', text: value }],
     },
     async execute(args, exec) {
-      if (args.command.trim().length === 0) throw new Error('command must be a non-empty string')
+      if (args.command.trim().length === 0) throw new ToolArgsError(['command must be a non-empty string'])
       const owner = exec.agent
-      if (owner === undefined) throw new Error('pwsh requires an owning agent session')
+      if (owner === undefined) throw new ToolContextUnavailableError('pwsh requires an owning agent session')
       return serialized(owner, async () => {
         if (exec.signal.aborted) return '' // ToolRuntime publishes ABORTED after settlement.
         return executeCommand(ctx, shells, owner, args.command, config, exec.signal)
@@ -451,7 +452,7 @@ function registerPersistentPwsh(ctx: Context, config: ResolvedConfig): void {
 }
 
 export const name = 'tool-pwsh-persistent'
-export const inject = ['tools', 'terminals']
+export const inject = ['tools', 'terminals', 'workingDirectory']
 
 /** Configuration for the persistent pwsh tool. */
 export interface Config {

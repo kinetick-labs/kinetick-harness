@@ -2,8 +2,10 @@
 /** Test driver: one delegation turn through a headless Loader composition. */
 
 import { resolveConfigPath } from '@kinetick-labs/kh-app-boot'
+import type { SessionId } from '@kinetick-labs/kh-session'
 import { runFixtureTurn } from '@kinetick-labs/kh-loader-smoke'
 import { bootProductionProfile } from '../../../../../test-support/loader-smoke/tests/fixtures/production-profile.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const configPath = process.argv[2]
 if (configPath === undefined) throw new Error('sdk-subagent cwd driver requires a config path')
@@ -14,7 +16,12 @@ const ctx = await bootProductionProfile({
   overlayPaths: [resolveConfigPath(configPath, undefined)],
 })
 try {
-  await runFixtureTurn(ctx, { task: 'delegate' })
+  const result = await runFixtureTurn(ctx, { task: 'delegate' })
+  const parent = ctx.agents.get(brandString<SessionId>(result.sessionId))
+  if (parent === undefined) throw new Error('delegating parent is unavailable')
+  await ctx.subagents.waitForTreeWork(parent)
+  await parent.whenIdle()
+  await ctx.sessions.flush(parent.session)
 } finally {
   await ctx.fiber.dispose()
 }

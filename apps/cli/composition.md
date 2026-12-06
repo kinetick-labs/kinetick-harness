@@ -20,7 +20,7 @@ flowchart LR
   cfg --> plugin_kh_base_llm
   plugin_kh_base_deepseek_llm_api_extensions["deepseek-llm-api-extensions<br/>@kinetick-labs/kh-deepseek-llm-api-extensions"]
   cfg --> plugin_kh_base_deepseek_llm_api_extensions
-  plugin_kh_base_session["session<br/>@kinetick-labs/kh-session"]
+  plugin_kh_base_session["session<br/>@kinetick-labs/kh-session-store"]
   cfg --> plugin_kh_base_session
   plugin_kh_base_session_log_deepseek["session-log-deepseek<br/>@kinetick-labs/kh-session-log-deepseek"]
   cfg --> plugin_kh_base_session_log_deepseek
@@ -30,6 +30,8 @@ flowchart LR
   cfg --> plugin_kh_base_typert_loader
   plugin_kh_base_typert_gateway["typert-gateway<br/>@kinetick-labs/kh-api-gateway"]
   cfg --> plugin_kh_base_typert_gateway
+  plugin_kh_base_remote_access["remote-access<br/>@kinetick-labs/kh-api-remote-access"]
+  cfg --> plugin_kh_base_remote_access
   plugin_kh_base_session_title["session-title<br/>@kinetick-labs/kh-session-title"]
   cfg --> plugin_kh_base_session_title
   plugin_kh_base_session_title_llm["session-title-llm<br/>@kinetick-labs/kh-session-title-first-prompt-llm"]
@@ -52,20 +54,28 @@ flowchart LR
   cfg --> plugin_kh_base_settings
   plugin_kh_base_authorization["authorization<br/>@kinetick-labs/kh-authorization"]
   cfg --> plugin_kh_base_authorization
-  plugin_kh_base_deepseek_account["deepseek-account<br/>@kinetick-labs/kh-deepseek-account-platform"]
+  plugin_kh_base_deepseek_account["deepseek-account<br/>@kinetick-labs/kh-deepseek-account"]
   cfg --> plugin_kh_base_deepseek_account
+  plugin_kh_base_deepseek_auth["deepseek-auth<br/>@kinetick-labs/kh-deepseek-auth"]
+  cfg --> plugin_kh_base_deepseek_auth
   plugin_kh_base_credentials["credentials<br/>@kinetick-labs/kh-credentials-local"]
   cfg --> plugin_kh_base_credentials
   plugin_kh_base_llm_pi_ai["llm-pi-ai<br/>@kinetick-labs/kh-llm-pi-ai"]
   cfg --> plugin_kh_base_llm_pi_ai
   plugin_kh_base_session_persistence_jsonl["session-persistence-jsonl<br/>@kinetick-labs/kh-session-persistence-jsonl"]
   cfg --> plugin_kh_base_session_persistence_jsonl
+  plugin_kh_base_session_data_persisted["session-data-persisted<br/>@kinetick-labs/kh-session-data-persisted"]
+  cfg --> plugin_kh_base_session_data_persisted
   plugin_kh_base_attachment_local["attachment-local<br/>@kinetick-labs/kh-attachment-local"]
   cfg --> plugin_kh_base_attachment_local
   plugin_kh_base_session_query_sqlite["session-query-sqlite<br/>@kinetick-labs/kh-session-query-sqlite"]
   cfg --> plugin_kh_base_session_query_sqlite
+  plugin_kh_base_working_directory["working-directory<br/>@kinetick-labs/kh-working-directory"]
+  cfg --> plugin_kh_base_working_directory
   plugin_kh_base_session_projection["session-projection<br/>@kinetick-labs/kh-session-projection"]
   cfg --> plugin_kh_base_session_projection
+  plugin_kh_base_agent_preset_registry["agent-preset-registry<br/>@kinetick-labs/kh-agent-preset-registry"]
+  cfg --> plugin_kh_base_agent_preset_registry
   plugin_kh_base_storage["storage<br/>@kinetick-labs/kh-storage"]
   cfg --> plugin_kh_base_storage
   plugin_kh_base_storage_json["storage-json<br/>@kinetick-labs/kh-storage-json"]
@@ -80,6 +90,8 @@ flowchart LR
   cfg --> plugin_kh_base_session_telemetry_otel
   plugin_kh_base_subprocess["subprocess<br/>@kinetick-labs/kh-subprocess-local"]
   cfg --> plugin_kh_base_subprocess
+  plugin_kh_base_cli_account["cli-account<br/>@kinetick-labs/kh-cli-account"]
+  cfg --> plugin_kh_base_cli_account
   plugin_kh_base_sandbox["sandbox<br/>@kinetick-labs/kh-sandbox-local"]
   cfg --> plugin_kh_base_sandbox
   plugin_kh_base_sandbox_policy["sandbox-policy<br/>@kinetick-labs/kh-sandbox-policy"]
@@ -112,10 +124,10 @@ flowchart LR
   cfg --> plugin_kh_base_skill
   plugin_kh_base_skill_filesystem["skill-filesystem<br/>@kinetick-labs/kh-skill-filesystem"]
   cfg --> plugin_kh_base_skill_filesystem
-  plugin_kh_base_skill_badge["skill-badge<br/>@kinetick-labs/kh-skill-badge"]
-  cfg --> plugin_kh_base_skill_badge
   plugin_kh_base_tool_skill["tool-skill<br/>@kinetick-labs/kh-tool-skill"]
   cfg --> plugin_kh_base_tool_skill
+  plugin_kh_base_upstream_skills["upstream-skills<br/>@kinetick-labs/kh-upstream-skills"]
+  cfg --> plugin_kh_base_upstream_skills
   plugin_kh_base_commands["commands<br/>@kinetick-labs/kh-commands"]
   cfg --> plugin_kh_base_commands
   plugin_kh_base_command_feedback["command-feedback<br/>@kinetick-labs/kh-command-feedback"]
@@ -136,14 +148,16 @@ flowchart LR
   cfg --> plugin_kh_base_command_compact
   plugin_kh_base_subagent["subagent<br/>@kinetick-labs/kh-subagent"]
   cfg --> plugin_kh_base_subagent
+  plugin_kh_base_agent_team["agent-team<br/>@kinetick-labs/kh-agent-team"]
+  cfg --> plugin_kh_base_agent_team
+  plugin_kh_base_tool_agent_team["tool-agent-team<br/>@kinetick-labs/kh-tool-agent-team"]
+  cfg --> plugin_kh_base_tool_agent_team
   plugin_kh_base_subagent_spawn_in_process["subagent-spawn-in-process<br/>@kinetick-labs/kh-subagent-spawn-in-process"]
   cfg --> plugin_kh_base_subagent_spawn_in_process
   plugin_kh_base_subagent_fork_in_process["subagent-fork-in-process<br/>@kinetick-labs/kh-subagent-fork-in-process"]
   cfg --> plugin_kh_base_subagent_fork_in_process
   plugin_kh_base_tool_subagent_control["tool-subagent-control<br/>@kinetick-labs/kh-tool-subagent-control"]
   cfg --> plugin_kh_base_tool_subagent_control
-  plugin_kh_base_tool_subagent_list_agents["tool-subagent-list-agents<br/>@kinetick-labs/kh-tool-subagent-control/list-agents"]
-  cfg --> plugin_kh_base_tool_subagent_list_agents
   plugin_kh_base_tool_subagent["tool-subagent<br/>@kinetick-labs/kh-tool-subagent"]
   cfg --> plugin_kh_base_tool_subagent
   plugin_kh_base_tool_subagent_fork["tool-subagent-fork<br/>@kinetick-labs/kh-tool-subagent"]
@@ -170,14 +184,14 @@ flowchart LR
   cfg --> plugin_kh_base_tool_todo
   plugin_kh_base_tool_goal["tool-goal<br/>@kinetick-labs/kh-tool-goal"]
   cfg --> plugin_kh_base_tool_goal
-  plugin_kh_base_tool_ralph["tool-ralph<br/>@kinetick-labs/kh-tool-ralph"]
-  cfg --> plugin_kh_base_tool_ralph
   plugin_kh_base_repeat_tool_reminder["repeat-tool-reminder<br/>@kinetick-labs/kh-repeat-tool-reminder"]
   cfg --> plugin_kh_base_repeat_tool_reminder
   plugin_kh_base_web["web<br/>@kinetick-labs/kh-web"]
   cfg --> plugin_kh_base_web
   plugin_kh_base_web_search_deepseek["web-search-deepseek<br/>@kinetick-labs/kh-web-search-deepseek"]
   cfg --> plugin_kh_base_web_search_deepseek
+  plugin_kh_base_web_deepseek_api["web-deepseek-api<br/>@kinetick-labs/kh-web-deepseek-api"]
+  cfg --> plugin_kh_base_web_deepseek_api
   plugin_kh_base_web_fetch_http["web-fetch-http<br/>@kinetick-labs/kh-web-fetch-http"]
   cfg --> plugin_kh_base_web_fetch_http
   plugin_kh_base_tool_web["tool-web<br/>@kinetick-labs/kh-tool-web"]
@@ -186,6 +200,10 @@ flowchart LR
   cfg --> plugin_kh_base_mcp_resources
   plugin_kh_base_tools["tools<br/>@kinetick-labs/kh-tools"]
   cfg --> plugin_kh_base_tools
+  plugin_kh_base_tool_registry_native["tool-registry-native<br/>@kinetick-labs/kh-tool-registry-native"]
+  cfg --> plugin_kh_base_tool_registry_native
+  plugin_kh_base_tool_registry_ptc["tool-registry-ptc<br/>@kinetick-labs/kh-tool-registry-ptc"]
+  cfg --> plugin_kh_base_tool_registry_ptc
   plugin_kh_base_system_prompt["system-prompt<br/>@kinetick-labs/kh-system-prompt"]
   cfg --> plugin_kh_base_system_prompt
   plugin_kh_base_agent_loop["agent-loop<br/>@kinetick-labs/kh-agent-loop"]
@@ -206,11 +224,12 @@ flowchart LR
 | `hmr` | `@kinetick-labs/kh-hmr` |
 | `llm` | `@kinetick-labs/kh-llm` |
 | `deepseek-llm-api-extensions` | `@kinetick-labs/kh-deepseek-llm-api-extensions` |
-| `session` | `@kinetick-labs/kh-session` |
+| `session` | `@kinetick-labs/kh-session-store` |
 | `session-log-deepseek` | `@kinetick-labs/kh-session-log-deepseek` |
 | `typert` | `@kinetick-labs/kh-typert-registry` |
 | `typert-loader` | `@kinetick-labs/kh-typert-loader` |
 | `typert-gateway` | `@kinetick-labs/kh-api-gateway` |
+| `remote-access` | `@kinetick-labs/kh-api-remote-access` |
 | `session-title` | `@kinetick-labs/kh-session-title` |
 | `session-title-llm` | `@kinetick-labs/kh-session-title-first-prompt-llm` |
 | `user-questions` | `@kinetick-labs/kh-user-questions` |
@@ -222,13 +241,17 @@ flowchart LR
 | `config-editor` | `@kinetick-labs/kh-config-editor` |
 | `settings` | `@kinetick-labs/kh-settings` |
 | `authorization` | `@kinetick-labs/kh-authorization` |
-| `deepseek-account` | `@kinetick-labs/kh-deepseek-account-platform` |
+| `deepseek-account` | `@kinetick-labs/kh-deepseek-account` |
+| `deepseek-auth` | `@kinetick-labs/kh-deepseek-auth` |
 | `credentials` | `@kinetick-labs/kh-credentials-local` |
 | `llm-pi-ai` | `@kinetick-labs/kh-llm-pi-ai` |
 | `session-persistence-jsonl` | `@kinetick-labs/kh-session-persistence-jsonl` |
+| `session-data-persisted` | `@kinetick-labs/kh-session-data-persisted` |
 | `attachment-local` | `@kinetick-labs/kh-attachment-local` |
 | `session-query-sqlite` | `@kinetick-labs/kh-session-query-sqlite` |
+| `working-directory` | `@kinetick-labs/kh-working-directory` |
 | `session-projection` | `@kinetick-labs/kh-session-projection` |
+| `agent-preset-registry` | `@kinetick-labs/kh-agent-preset-registry` |
 | `storage` | `@kinetick-labs/kh-storage` |
 | `storage-json` | `@kinetick-labs/kh-storage-json` |
 | `storage-domain` | `@kinetick-labs/kh-storage-domain` |
@@ -236,6 +259,7 @@ flowchart LR
 | `otel` | `@kinetick-labs/kh-otel` |
 | `session-telemetry-otel` | `@kinetick-labs/kh-session-telemetry-otel` |
 | `subprocess` | `@kinetick-labs/kh-subprocess-local` |
+| `cli-account` | `@kinetick-labs/kh-cli-account` |
 | `sandbox` | `@kinetick-labs/kh-sandbox-local` |
 | `sandbox-policy` | `@kinetick-labs/kh-sandbox-policy` |
 | `bash-sandbox` | `@kinetick-labs/kh-bash-sandbox` |
@@ -252,8 +276,8 @@ flowchart LR
 | `agent-instructions` | `@kinetick-labs/kh-agent-instructions` |
 | `skill` | `@kinetick-labs/kh-skill` |
 | `skill-filesystem` | `@kinetick-labs/kh-skill-filesystem` |
-| `skill-badge` | `@kinetick-labs/kh-skill-badge` |
 | `tool-skill` | `@kinetick-labs/kh-tool-skill` |
+| `upstream-skills` | `@kinetick-labs/kh-upstream-skills` |
 | `commands` | `@kinetick-labs/kh-commands` |
 | `command-feedback` | `@kinetick-labs/kh-command-feedback` |
 | `goal` | `@kinetick-labs/kh-goal` |
@@ -264,10 +288,11 @@ flowchart LR
 | `compaction-basic` | `@kinetick-labs/kh-compaction-basic` |
 | `command-compact` | `@kinetick-labs/kh-command-compact` |
 | `subagent` | `@kinetick-labs/kh-subagent` |
+| `agent-team` | `@kinetick-labs/kh-agent-team` |
+| `tool-agent-team` | `@kinetick-labs/kh-tool-agent-team` |
 | `subagent-spawn-in-process` | `@kinetick-labs/kh-subagent-spawn-in-process` |
 | `subagent-fork-in-process` | `@kinetick-labs/kh-subagent-fork-in-process` |
 | `tool-subagent-control` | `@kinetick-labs/kh-tool-subagent-control` |
-| `tool-subagent-list-agents` | `@kinetick-labs/kh-tool-subagent-control/list-agents` |
 | `tool-subagent` | `@kinetick-labs/kh-tool-subagent` |
 | `tool-subagent-fork` | `@kinetick-labs/kh-tool-subagent` |
 | `ptc-runtime` | `@kinetick-labs/kh-ptc-runtime-node` |
@@ -281,14 +306,16 @@ flowchart LR
 | `image-offload` | `@kinetick-labs/kh-compaction-image-offload` |
 | `tool-todo` | `@kinetick-labs/kh-tool-todo` |
 | `tool-goal` | `@kinetick-labs/kh-tool-goal` |
-| `tool-ralph` | `@kinetick-labs/kh-tool-ralph` |
 | `repeat-tool-reminder` | `@kinetick-labs/kh-repeat-tool-reminder` |
 | `web` | `@kinetick-labs/kh-web` |
 | `web-search-deepseek` | `@kinetick-labs/kh-web-search-deepseek` |
+| `web-deepseek-api` | `@kinetick-labs/kh-web-deepseek-api` |
 | `web-fetch-http` | `@kinetick-labs/kh-web-fetch-http` |
 | `tool-web` | `@kinetick-labs/kh-tool-web` |
 | `mcp-resources` | `@kinetick-labs/kh-mcp-resources` |
 | `tools` | `@kinetick-labs/kh-tools` |
+| `tool-registry-native` | `@kinetick-labs/kh-tool-registry-native` |
+| `tool-registry-ptc` | `@kinetick-labs/kh-tool-registry-ptc` |
 | `system-prompt` | `@kinetick-labs/kh-system-prompt` |
 | `agent-loop` | `@kinetick-labs/kh-agent-loop` |
 | `fs-sandbox` | `@kinetick-labs/kh-fs-sandbox` |

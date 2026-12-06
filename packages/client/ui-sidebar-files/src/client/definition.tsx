@@ -3,13 +3,15 @@
  *
  * The type is a page, not a viewer: it claims no address. The guide page offers
  * it as an entry box, and the tree opens files through `tabActions.openResource`
- * for the `kh-resource://file` viewers to claim.
+ * for the `kh-resource://file` viewers to claim. A directory link opens it
+ * with the directory to show, so the page reveals that folder instead of the
+ * workspace root.
  */
 import type { ShortcutCommandId } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { SidebarRightTabDefinition } from '@kinetick-labs/kh-client-ui-sidebar-right/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-locale/client'
 import type {} from './locales.ts'
-import { GuideArtworkFiles } from '@kinetick-labs/kh-client-ui-primitives'
+import { GuideArtworkFiles } from '@kinetick-labs/kh-client-ui-primitives/client'
 
 /** The tab kind this package owns. */
 export const FILES_KIND = 'files'

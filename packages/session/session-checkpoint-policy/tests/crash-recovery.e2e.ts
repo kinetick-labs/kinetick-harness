@@ -5,16 +5,18 @@ import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import SessionStore, {
-  SessionId, TOOL_OUTCOME_UNKNOWN, interruptedTurnClosers,
+import {
+  type SessionId, TOOL_OUTCOME_UNKNOWN, interruptedTurnClosers,
   type SessionEvent,
 } from '@kinetick-labs/kh-session'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 const childScript = fileURLToPath(new URL('./fixtures/crash-child.ts', import.meta.url))
 const tsxLoader = fileURLToPath(import.meta.resolve('tsx'))
-const sessionId = SessionId('semantic-checkpoint-crash')
+const sessionId = brandString<SessionId>('semantic-checkpoint-crash')
 const roots: string[] = []
 const CHILD_FAILPOINT_TIMEOUT_MS = 30_000
 

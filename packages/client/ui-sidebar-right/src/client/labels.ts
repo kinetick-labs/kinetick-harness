@@ -6,7 +6,7 @@
  * home for copy: the strings live in `locales.ts`.
  */
 import type { ShortcutCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
-import type { DockLabels } from '@kinetick-labs/kh-client-ui-dockkit'
+import type { DockLabels } from '@kinetick-labs/kh-client-ui-dockkit/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-locale/client'
 
 /**

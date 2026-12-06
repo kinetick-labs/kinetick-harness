@@ -1,12 +1,18 @@
+import AgentRegistry from '@kinetick-labs/kh-agent'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import SessionTitleService from '@kinetick-labs/kh-session-title'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as FirstMessageTitleProvider from '@kinetick-labs/kh-session-title-first-prompt-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const contexts: Context[] = []
 
@@ -19,9 +25,12 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(LlmRuntime)
+    await ctx.plugin(KinetickAuth)
     await ctx.plugin(LlmKinetick, { thinking: 'disabled' })
     await ctx.plugin(SessionStore)
+    await ctx.plugin(PersistedSessionDataService)
     await ctx.plugin(SessionProjectionRegistry)
+    await ctx.plugin(AgentRegistry)
     await ctx.plugin(SessionTitleService, {
       fallbackMaxWords: 5,
       fallbackMaxBytes: 40,
@@ -36,7 +45,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with
       provider: 'deepseek-official',
       model: 'deepseek-v4-flash',
     })
-    const session = ctx.sessions.create(SessionId('real-title-provider'))
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('real-title-provider') })
     session.append('turn/start', {
       turn: 1,
     })

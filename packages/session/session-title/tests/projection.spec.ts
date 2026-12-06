@@ -1,19 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import type { Session, SessionSeq as SessionSeqType } from '@kinetick-labs/kh-session'
+import AgentRegistry from '@kinetick-labs/kh-agent'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SessionTitleService from '@kinetick-labs/kh-session-title'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }
 
 async function harness(withTitleService: boolean): Promise<{ ctx: Context; session: Session }> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
+  await ctx.plugin(AgentRegistry)
   if (withTitleService) await ctx.plugin(SessionTitleService, CONFIG)
-  return { ctx, session: ctx.sessions.create(SessionId('titled')) }
+  return { ctx, session: await createLiveSession(ctx, { id: brandString<SessionId>('titled') }) }
 }
 
 function appendTitle(session: Session, title: string): SessionSeqType {
@@ -45,7 +52,7 @@ describe('title projection unit', () => {
     const firstSeq = appendTitle(session, 'First title')
     const secondSeq = appendTitle(session, 'Second title')
     session.append('turn/start', { turn: 1 })
-    expect(changes).toEqual([
+    expect(changes.filter(change => change.key === 'title')).toEqual([
       { key: 'title', value: 'First title', seq: firstSeq },
       { key: 'title', value: 'Second title', seq: secondSeq },
     ])
@@ -90,10 +97,8 @@ describe('title projection unit', () => {
     }
     await ctx.plugin(SessionTitleService, CONFIG)
 
-    const state = ctx.sessionProjections.stateOf(session, 'titleInput')
-    expect(state?.count).toBe(5_000)
-    expect(state?.first?.text).toBe('message 0')
-    expect(state?.lastSeq).toBe(session.seq - 1)
+    const state = ctx.sessionProjections.checkpoint(session).titleInput?.val
+    expect(state).toMatchObject({ count: 5_000, first: { text: 'message 0' }, lastSeq: session.seq - 1 })
     expect(ctx.sessionProjections.checkpoint(session).titleInput).toBeDefined()
   })
 

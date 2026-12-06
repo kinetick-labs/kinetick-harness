@@ -3,7 +3,7 @@
 import { beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots'
+import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { createConversationStore } from '../src/client/stores.ts'
 
 const sid = (value: string): SessionId => value as SessionId

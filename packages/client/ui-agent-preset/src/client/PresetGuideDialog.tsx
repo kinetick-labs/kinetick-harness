@@ -1,8 +1,8 @@
 /** Read-only help stays local to Settings and never changes the selected preset. */
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
-import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots'
-import { Button, IconCloseOutlineRegular, IconListPenOutlineRegular, MarkdownText, Modal, SegmentedTabs, Tag } from '@kinetick-labs/kh-client-ui-primitives'
+import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
+import { Button, IconCloseOutlineRegular, IconListPenOutlineRegular, MarkdownText, Modal, SegmentedTabs, Tag } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { AgentPresetSettingsKey } from './locales.ts'
 import css from './PresetGuideDialog.module.css'
 

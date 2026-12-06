@@ -1,0 +1,49 @@
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-flash-vision-exp
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js khHomePath('sessions')
+    compression: none
+
+- id: agent-instructions
+  name: '@kinetick-labs/kh-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: system-prompt
+  name: '@kinetick-labs/kh-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model. Your bash tool runs under a file sandbox — a `[sandbox: file access denied …]` result is policy, not a command bug.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- id: tool-registry-native
+  disabled: true
+
+- id: tool-registry-ptc
+  disabled: false
+
+- id: attachment-local
+  name: '@kinetick-labs/kh-attachment-local'
+
+- insert:
+    - id: computer-use
+      name: '@kinetick-labs/kh-computer-use'
+    - id: computer-use-cua-driver-mcp
+      name: '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp'
+      config:
+        command: !!js process.execPath
+        args: [driver.mjs, .kh/computer-use-fixture]
+        reconnect:
+          enabled: false
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
+  config:
+    executionMode: per-call

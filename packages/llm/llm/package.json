@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm",
   "description": "Provider-neutral LLM service interface for the Kinetick Harness",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -22,10 +22,6 @@
       "types": "./lib/types/types.d.ts",
       "default": "./lib/types/types.js"
     },
-    "./brand": {
-      "types": "./lib/types/brand.d.ts",
-      "default": "./lib/types/brand.js"
-    },
     "./message": {
       "types": "./lib/types/message.d.ts",
       "default": "./lib/types/message.js"
@@ -43,25 +39,32 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
+    "@kinetick-labs/kh-error": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
     "@kinetick-labs/kh-util-crypto": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3",
+    "zod": "4.6.6",
     "@kinetick-labs/kh-timeout": "workspace:*",
     "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
@@ -69,6 +72,8 @@
   },
   "devDependencies": {
     "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
+    "@kinetick-labs/kh-package-manifest": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   }
 }

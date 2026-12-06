@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
+import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots/client'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { bindSnapshotSelector, RemoteError } from '@kinetick-labs/kh-client-test-runtime'
+import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@kinetick-labs/kh-client-test-runtime'
 import { Context } from '@deepseek-ai/cordis'
 import { SettingsSchemaService } from '@kinetick-labs/kh-client-ui-settings/src/client/schema.ts'
 import { SettingsDescribeMirror } from '@kinetick-labs/kh-client-ui-settings/src/client/settings-mirror.ts'
@@ -81,7 +82,6 @@ function mount(
     ctx,
     { namespace: WELCOME_NOTICE_SETTINGS_NAMESPACE, decode: decodeWelcomeSection },
     mirror,
-    'host',
     schemaService,
   )
   const controller = new WelcomeNoticeStore(scope)
@@ -96,6 +96,9 @@ function mount(
     useSessionStatus,
     usePanelInfo, useSessionRetainInfo: () => undefined, useResource,
     useWorkspaces: unusedHook,
+    ...allowAllAccess,
+    useContextMenu: contextMenuHook(),
+    ...responsiveHooks(), ...themeHooks(),
     controller,
     useWelcome: bindSnapshotSelector(controller.store),
     t: key => zh[key],

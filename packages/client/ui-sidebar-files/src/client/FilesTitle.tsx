@@ -5,8 +5,8 @@
  * this one.
  */
 import type { ReactNode } from 'react'
-import { FileTypeIcon } from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
+import { FileTypeIcon } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import css from './FilesBody.module.css'
 
 /**

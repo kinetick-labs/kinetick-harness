@@ -1,7 +1,7 @@
 /** Carrier-independent tab commands and renderer-facing state. */
 import { createSnapshotStore, type BoundActions, type SnapshotStore } from '@kinetick-labs/kh-client-store'
-import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit'
-import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots'
+import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
+import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { BrowserFrameState } from './BrowserFrame.ts'
 import type { BrowserPage, BrowserPageFactory } from './BrowserPage.ts'
 import { currentBrowserTarget, type BrowserTabState } from './BrowserPersistence.ts'

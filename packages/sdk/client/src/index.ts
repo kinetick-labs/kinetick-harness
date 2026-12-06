@@ -9,7 +9,7 @@
  * @module @kinetick-labs/kh-sdk-client
  */
 
-export { KinetickHarness, HarnessSession } from './api.ts'
+export { KinetickHarness, HarnessSession, validatedSessionEvent } from './api.ts'
 export type { RunOptions } from './api.ts'
 export {
   HarnessClient,
@@ -21,7 +21,11 @@ export type { NotificationSubscription } from './client.ts'
 export { JsonRpcResponseError } from '@kinetick-labs/kh-sdk-protocol'
 export type {
   ContentBlock,
+  SdkEncodedImageBlock,
   SdkPromptContentBlock,
+  SdkUserQuestionAnswer,
+  SdkUserQuestionResult,
+  SdkUserQuestionRequest,
   KinetickHarnessOptions,
   HarnessClientOptions,
   HarnessNotification,

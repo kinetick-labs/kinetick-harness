@@ -1,0 +1,75 @@
+{
+  "name": "@kinetick-labs/kh-client-ui-file-actions",
+  "description": "Original-file saving and image clipboard actions for Web and Desktop",
+  "version": "0.2.3-alpha.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/client/ui-file-actions"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    }
+  },
+  "kh": {
+    "client": {
+      "inject": [
+        "@kinetick-labs/kh-client-locale",
+        "@kinetick-labs/kh-client-ui-context-menu",
+        "@kinetick-labs/kh-api-workspace-files"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "react": "^19.3.1",
+    "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-test-runtime": "workspace:*",
+    "@kinetick-labs/kh-util-file-drag": "workspace:*",
+    "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
+    "@kinetick-labs/kh-api-workspace-files": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-util-workspace-path": "workspace:*",
+    "mime": "^4.1.0",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-cordis",
   "description": "Cordis dynamic-plugin definition card: the keyed cordis_define tool row with its run/stop switch",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -49,6 +50,7 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-cordis-client-runner": "workspace:*",
@@ -61,13 +63,16 @@
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-client-ui-tool": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
-    "@types/react": "~18.3.1",
     "@deepseek-ai/cordis": "workspace:~",
-    "react": "^18.2.0"
+    "react": "^19.3.1"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

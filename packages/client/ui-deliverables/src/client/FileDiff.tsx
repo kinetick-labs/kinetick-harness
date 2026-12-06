@@ -1,9 +1,9 @@
 /** Shared file comparison for the turn-tail hover preview and Sidebar review. */
 import { useMemo, useRef } from 'react'
 import type { ReactNode, UIEvent } from 'react'
-import { Button, languageForPath, useCodeHighlighter } from '@kinetick-labs/kh-client-ui-primitives'
-import type { CodeHighlighter, HighlightSpan } from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import { Button, languageForPath, useCodeHighlighter } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { CodeHighlighter, HighlightSpan } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { WorkspaceDiffHunk } from '@kinetick-labs/kh-workspace-changes/types'
 import type { ChangesDiff } from '../changes.ts'
 import type { ChangesDiffState } from './changes-diff.ts'

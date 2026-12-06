@@ -7,8 +7,8 @@ import type {
   ReadBlockLabels,
   SearchBlockLabels,
   WebBlockLabels,
-} from '@kinetick-labs/kh-client-ui-primitives'
-import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 
 type T = TranslateNS<'conversation'>
 

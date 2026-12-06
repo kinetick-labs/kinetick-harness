@@ -3,8 +3,9 @@ import { LocalSpillStore } from '@kinetick-labs/kh-spill-local'
 import { LocalFileSystem } from '@kinetick-labs/kh-fs-local'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import { LocalBashExecutor } from '@kinetick-labs/kh-bash-local'
-import { SessionId } from '@kinetick-labs/kh-session'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { SessionId } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -31,8 +32,8 @@ it.skipIf(process.platform === 'win32')('resolves the exact spill verifier, reta
     disposers.push(() => mapping.dispose())
     await mapping
     const saved = await ctx.spillStore.saveText({
-      owner: { sessionId: SessionId('query-verifier') },
-      source: { kind: 'tool', toolName: 'session_event_read', callId: ToolCallId('query'), label: 'result' },
+      owner: { sessionId: brandString<SessionId>('query-verifier') },
+      source: { kind: 'tool', toolName: 'session_event_read', callId: brandString<ToolCallId>('query'), label: 'result' },
       suggestedName: 'session_event_read.txt', content: 'request/header session_event_search',
     })
     const adapter = ctx.plugin(commands)

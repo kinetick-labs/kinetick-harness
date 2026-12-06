@@ -1,0 +1,17 @@
+- insert:
+    - id: cua-provider-registry
+      name: '@kinetick-labs/kh-computer-use'
+    - id: cua-macos
+      name: '@kinetick-labs/kh-cua-macos'
+      inject: [cuaInputPreference]
+      disabled: !!js process.platform !== 'darwin'
+      config:
+        agentPreset: ptc
+    - id: cua-windows
+      name: '@kinetick-labs/kh-cua-windows'
+      inject: [cuaInputPreference]
+      disabled: !!js process.platform !== 'win32'
+      config:
+        agentPreset: ptc
+    - id: ui-cua
+      name: '@kinetick-labs/kh-cua'

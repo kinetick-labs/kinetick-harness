@@ -13,7 +13,7 @@ import {
   type AgentUnderTest,
   type LaunchedAcpTestAgent,
 } from '@kinetick-labs/kh-session-snapshot'
-import { bwrapProfileArgs } from '@kinetick-labs/kh-sandbox-local/src/profiles.ts'
+import { bwrapProfileArgs } from '@kinetick-labs/kh-util-bwrap'
 import { cleanupAcpExampleTest } from './cleanup.ts'
 
 /**

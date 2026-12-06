@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-workflow-run",
   "description": "Durable workflow-run Conversation Node and nested member disclosure for kh web",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -34,6 +35,7 @@
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-renderer",
         "@kinetick-labs/kh-client-ui-session",
+        "@kinetick-labs/kh-client-ui-session-status",
         "@kinetick-labs/kh-client-ui-workspace"
       ],
       "platform": "web"
@@ -44,9 +46,13 @@
     "watch": "tsdown --watch"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -63,12 +69,12 @@
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session-status": "workspace:*",
     "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-tool-workflow": "workspace:*",
     "@kinetick-labs/kh-workflow": "workspace:*",
-    "@types/react": "~18.3.1",
     "@deepseek-ai/cordis": "workspace:~",
-    "react": "^18.2.0"
+    "react": "^19.3.1"
   }
 }

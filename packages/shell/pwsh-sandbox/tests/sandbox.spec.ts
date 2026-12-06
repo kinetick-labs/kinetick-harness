@@ -15,6 +15,7 @@ import { Context, Service } from '@deepseek-ai/cordis'
 import { SandboxProvider, SandboxUnavailableError } from '@kinetick-labs/kh-sandbox'
 import type { ConfinedArgv, RunnerFailureRule, SandboxExecutionPolicy, SandboxPolicy } from '@kinetick-labs/kh-sandbox'
 import { resolvePwshPath } from '@kinetick-labs/kh-pwsh-local'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { SandboxPolicyService } from '@kinetick-labs/kh-sandbox-policy'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
@@ -77,6 +78,7 @@ async function setup(
     }
   }
   const ctx = new Context()
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(FakeSandboxProvider)
   await ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: spillDir })

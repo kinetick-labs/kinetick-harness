@@ -6,7 +6,7 @@ import type {
 } from '../../types.ts'
 import { expandAssistantStream } from '@kinetick-labs/kh-llm/assistant-stream'
 import type { AssistantStreamRecord } from '@kinetick-labs/kh-llm/assistant-stream'
-import type { LlmAttemptId } from '@kinetick-labs/kh-llm/brand'
+import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
 import type {
   SessionAssistantSettlementEntry,
   SessionEventLikeEntry,

@@ -1,15 +1,16 @@
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import { SessionPersistenceCorruptionError } from '@kinetick-labs/kh-session-persistence'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { generationLogPath } from '../src/format.ts'
 import { compressZstdFrame } from '../src/zstd.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
 
-const id = SessionId('native-source-admission')
+const id = brandString<SessionId>('native-source-admission')
 const modes = (['none', 'zstd'] as const).flatMap(compression => (['read', 'write'] as const).map(access => ({ compression, access })))
 let root: string
 const contexts: Context[] = []

@@ -1,7 +1,7 @@
 /** Question composer props and one pending Remote waterfall response. */
-import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots'
+import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
 // The client module declares the conversation.composer SlotMap entry required by PropsRuntime.
-import type { ToolCallId } from '@kinetick-labs/kh-llm/brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type {
   AskUserQuestionAnswer, AskUserQuestionAnswerItem, AskUserQuestionItem, UserQuestionState,
@@ -15,7 +15,7 @@ declare module '@kinetick-labs/kh-client-ui-session/client' {
   }
 }
 
-declare module '@kinetick-labs/kh-client-ui-slots' {
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface SlotMap {
     /** Actions for the exact plan under review; approval remains with the question composer. */
     'conversation.plan-review.actions': { kind: 'list'; scope: 'session'; owner: { review: PlanReview; requestKey: PendingQuestion['key'] } }

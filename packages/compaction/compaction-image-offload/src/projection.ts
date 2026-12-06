@@ -2,7 +2,7 @@
 
 import type { Message } from '@kinetick-labs/kh-llm'
 import type { SessionSeq } from '@kinetick-labs/kh-session/types'
-import type { SessionMessageProjection } from '@kinetick-labs/kh-session/surface'
+import type { SessionMessageProjection } from '@kinetick-labs/kh-session/types'
 import { offloadMessageImages } from './project-message.ts'
 
 /** Exact input-image occurrences selected by one durable offload decision. */

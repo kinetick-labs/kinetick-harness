@@ -1,6 +1,5 @@
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
-import type { CommandId } from '@kinetick-labs/kh-commands/brand'
-import type {} from '@kinetick-labs/kh-commands/types'
+import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import type {
   ConversationNodeDefinition,
 } from '@kinetick-labs/kh-client-ui-conversation/client'

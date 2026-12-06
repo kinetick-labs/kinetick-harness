@@ -1,7 +1,7 @@
 /** One Sidebar view's Session reference, retained bodies and committed mount lifetime. */
 import type { ISessions, SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit'
+import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 
 declare module '@kinetick-labs/kh-api-session-controller/client' {
   interface SessionReferenceSourceMap {
@@ -30,7 +30,7 @@ export class SidebarSessionView {
     private readonly onDispose: (view: SidebarSessionView) => void,
     private readonly onTabRelease: (view: SidebarSessionView) => void,
   ) {
-    this.reference = sessions.retain(sessionId, { source: 'sidebarView' })
+    this.reference = sessions.retain(sessionId, { source: 'sidebarView', facets: { conversation: true } })
     void this.reference.ready.catch((error: unknown) => { console.error('Sidebar Session opening failed:', error) })
   }
 

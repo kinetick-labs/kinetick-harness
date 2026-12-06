@@ -10,7 +10,8 @@ import type { Volatile } from '@deepseek-ai/cordis'
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type { ModelSelection } from '@kinetick-labs/kh-agent'
-import { ReasoningEffortId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-config-editor'
 
 declare module '@deepseek-ai/cordis' {
@@ -37,7 +38,7 @@ function selection(settings: { provider: string; model: string; reasoningEffort?
     model: settings.model,
     ...settings.reasoningEffort === undefined
       ? {}
-      : { reasoningEffort: ReasoningEffortId(settings.reasoningEffort) },
+      : { reasoningEffort: brandString<ReasoningEffortId>(settings.reasoningEffort) },
   }
 }
 

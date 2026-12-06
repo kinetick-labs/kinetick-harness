@@ -11,8 +11,8 @@
 
 import {
   IconClockOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
 import {
   useSessionScheduleFacts, type SessionScheduleCatalogObservable,

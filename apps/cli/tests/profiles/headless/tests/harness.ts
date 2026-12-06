@@ -9,9 +9,10 @@ import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import * as ToolTodo from '@kinetick-labs/kh-tool-todo'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import ToolResultPruner from '@kinetick-labs/kh-compaction-tool-result-pruner'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import * as SessionCheckpointPolicy from '@kinetick-labs/kh-session-checkpoint-policy'
 import { BasicCompactionEngine } from '@kinetick-labs/kh-compaction-basic'
 import type { BasicCompactionConfig } from '@kinetick-labs/kh-compaction-basic'
@@ -66,9 +67,11 @@ export interface CodingHarnessOptions {
 export async function codingHarness(workdir: string, options: CodingHarnessOptions = {}): Promise<Context> {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx, {
+    workingDirectory: true,
     systemPrompt: { personaPrefix: options.personaPrefix ?? '' },
   })
   await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick, {
     ...options.modelContextWindow === undefined && options.modelMaxTokens === undefined ? {} : {
       models: [{

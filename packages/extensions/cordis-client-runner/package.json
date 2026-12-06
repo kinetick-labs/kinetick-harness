@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-cordis-client-runner",
   "description": "Browser half of dynamic dual-half plugin packages: event subscription, closure evaluation, guard facade, and loader entries",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -45,19 +46,24 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-client-modules": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-theme": "workspace:*",
-    "@types/react": "~18.3.1",
     "@deepseek-ai/cordis": "workspace:~",
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "@kinetick-labs/kh-util-values": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

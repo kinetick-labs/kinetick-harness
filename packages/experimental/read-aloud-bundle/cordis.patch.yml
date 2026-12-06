@@ -1,0 +1,11 @@
+- insert:
+    - id: text-to-speech
+      name: '@kinetick-labs/kh-text-to-speech'
+      config:
+        defaultProvider: deepseek-tts
+    - id: text-to-speech-deepseek
+      name: '@kinetick-labs/kh-text-to-speech-deepseek'
+    - id: read-aloud
+      name: '@kinetick-labs/kh-read-aloud'
+    - id: ui-read-aloud
+      name: '@kinetick-labs/kh-client-ui-read-aloud'

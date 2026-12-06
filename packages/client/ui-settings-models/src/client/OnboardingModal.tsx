@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { Modal } from '@kinetick-labs/kh-client-ui-primitives'
+import { Modal } from '@kinetick-labs/kh-client-ui-primitives/client'
 import css from './OnboardingModal.module.css'
 
 const ignoreImplicitDismiss = (): void => {}

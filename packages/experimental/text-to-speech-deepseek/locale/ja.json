@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kinetick クラウド合成",
+    "description": "Kinetick アカウントへのサインインまたは Kinetick API Key で、Kinetick クラウドサービスにより音声を合成します。"
+  }
+}

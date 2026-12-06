@@ -1,6 +1,6 @@
 /** Focus continuity after page operations replace docked or floating pane elements. */
 import { flushSync } from 'react-dom'
-import type { PaneId } from '@kinetick-labs/kh-client-ui-dockkit'
+import type { PaneId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { visibleSidebarPane } from '../focus.ts'
 

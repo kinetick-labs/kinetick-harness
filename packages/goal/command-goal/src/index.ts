@@ -4,7 +4,8 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { CommandDefinitionId } from '@kinetick-labs/kh-commands/brand'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { CommandDefinitionId } from '@kinetick-labs/kh-commands/types'
 import type { CommandInvocation, CommandResult } from '@kinetick-labs/kh-commands'
 import { GoalError } from '@kinetick-labs/kh-goal'
 import type { GoalPhase, GoalRef, GoalView } from '@kinetick-labs/kh-goal'
@@ -176,7 +177,8 @@ function executeGoalCommand(ctx: Context, invocation: CommandInvocation): Comman
       default: return assertNever(command, 'goal command')
     }
   } catch (error: unknown) {
-    if (error instanceof GoalError) {
+    // Corrupt goal state is not a command-shape problem; the command runtime reports its cause.
+    if (error instanceof GoalError && error.code !== 'GOAL_STATE_CORRUPT') {
       return {
         kind: 'error',
         text: 'The goal command is not valid for the current state. Run /goal to view available commands.',
@@ -189,7 +191,7 @@ function executeGoalCommand(ctx: Context, invocation: CommandInvocation): Comman
 /** Register the Codex-shaped `/goal` command for every composed command adapter. */
 export function apply(ctx: Context): void {
   ctx.commands.register({
-    definitionId: CommandDefinitionId('@kinetick-labs/kh-command-goal'),
+    definitionId: brandString<CommandDefinitionId>('@kinetick-labs/kh-command-goal'),
     name: 'goal',
     description: 'Set or view the goal for a long-running task',
     input: { hint: '[<objective>|clear|edit <objective>|pause|resume]', attachments: true },

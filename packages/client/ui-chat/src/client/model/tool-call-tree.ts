@@ -1,5 +1,5 @@
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
-import type {} from '@kinetick-labs/kh-tools/types'
+import type {} from '@kinetick-labs/kh-tool-registry-ptc/client'
 import type {
   ConversationNode, RunningToolCall, ToolCallBlock, ToolResultNode,
 } from '@kinetick-labs/kh-client-ui-conversation/client'

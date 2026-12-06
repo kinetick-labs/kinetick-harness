@@ -13,12 +13,16 @@ import { describe, expect, expectTypeOf, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import type { Session, SessionEvent } from '@kinetick-labs/kh-session'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import * as SessionTurnOutlinePlugin from '@kinetick-labs/kh-session-turn-outline'
 import { turnOutlineProjectionDefinition } from '@kinetick-labs/kh-session-turn-outline/src/projection.ts'
 import type { TurnOutlineEntry, TurnOutlineState } from '@kinetick-labs/kh-session-turn-outline/types'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {
@@ -29,9 +33,10 @@ declare module '@kinetick-labs/kh-llm' {
 async function harness(withOutlinePlugin: boolean): Promise<{ ctx: Context; session: Session }> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   if (withOutlinePlugin) await ctx.plugin(SessionTurnOutlinePlugin)
-  return { ctx, session: ctx.sessions.create(SessionId('outlined')) }
+  return { ctx, session: await createLiveSession(ctx, { id: brandString<SessionId>('outlined') }) }
 }
 
 /** Append one human prompt; returns its seq. */
@@ -97,7 +102,7 @@ describe('turn outline projection unit', () => {
     appendPrompt(session, 'prompt')
     appendAssistant(session, 1, 1, 'streamed but unsettled')
     expect(outlineOf(ctx, session)[0]?.response).toBe('')
-    expect(ctx.sessionProjections.stateOf(session, 'turnOutline')?.draft).toBe('streamed but unsettled')
+    expect(ctx.sessionProjections.checkpoint(session).turnOutline?.val).toMatchObject({ draft: 'streamed but unsettled' })
     endTurn(session, 1)
     expect(outlineOf(ctx, session)[0]?.response).toBe('streamed but unsettled')
   })

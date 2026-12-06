@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-modules",
   "description": "Client module system, dual-face: node half composes the __KH_BOOT__ entry graph (incremental kh.client scan, bundle route, index tap, webPlugins service); browser half is the lazy-CJS module table the vendored cordis Loader consumes as its internal seam",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -18,12 +18,16 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
     "./client": {
       "types": "./lib/types/client/index.d.ts",
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -42,12 +46,21 @@
     "@kinetick-labs/kh-host-webserver": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-package-manifest": "workspace:*",
-    "@kinetick-labs/kh-client-store": "workspace:*"
+    "@kinetick-labs/kh-client-store": "workspace:*",
+    "@kinetick-labs/kh-client-script-realm": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@kinetick-labs/kh-client-config": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

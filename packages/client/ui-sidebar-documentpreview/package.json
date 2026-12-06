@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-sidebar-documentpreview",
   "description": "Extensible Sidebar previews for Office documents, spreakheets, Markdown, code, images, PDF, HTML, and plain text",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -35,7 +36,9 @@
         "@kinetick-labs/kh-client-ui-session",
         "@kinetick-labs/kh-api-remotes",
         "@kinetick-labs/kh-client-locale",
-        "@kinetick-labs/kh-client-ui-settings"
+        "@kinetick-labs/kh-client-ui-settings",
+        "@kinetick-labs/kh-client-ui-file-drag",
+        "@kinetick-labs/kh-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -49,6 +52,7 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
@@ -63,36 +67,42 @@
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings": "workspace:*",
+    "@kinetick-labs/kh-client-ui-sidebar-files": "workspace:*",
     "@kinetick-labs/kh-client-ui-sidebar-right": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
-    "@kinetick-labs/kh-office-to-pdf": "workspace:*",
+    "@kinetick-labs/kh-office-kit": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
-    "@kinetick-labs/kh-office-to-pdf": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
     "@fortune-sheet/core": "1.0.4",
     "@fortune-sheet/react": "1.0.4",
-    "@testing-library/react": "^16.1.0",
+    "@testing-library/react": "^16.3.3",
     "@types/papaparse": "^5.3.16",
-    "@types/react": "~18.3.1",
-    "@types/react-dom": "~18.3.0",
     "clsx": "^2.0.0",
-    "dompurify": "^3.4.11",
+    "dompurify": "^3.4.16",
     "exceljs": "4.4.0",
     "fast-xml-parser": "5.11.1",
     "fflate": "^0.8.3",
-    "papaparse": "5.5.3",
+    "papaparse": "5.7.0",
     "pdfjs-dist": "6.3.289",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.0",
+    "@kinetick-labs/kh-client-ui-file-drag": "workspace:*",
+    "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
+    "@kinetick-labs/kh-client-config": "workspace:*",
+    "@kinetick-labs/kh-api-session-controller": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
     "lib/client.*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"

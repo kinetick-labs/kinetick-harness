@@ -23,6 +23,9 @@
     - id: plugin-package-inventory-deepseek
       name: '@kinetick-labs/kh-plugin-package-inventory-deepseek'
 
+    - id: deepseek-auth
+      name: '@kinetick-labs/kh-deepseek-auth'
+
     - id: llm-deepseek
       name: '@kinetick-labs/kh-llm-deepseek-api-key'
       config:
@@ -35,8 +38,34 @@
 
     # Shared projection registry: sandbox-policy and terminal-bash fold
     # sandbox-mode state through its units and require it as a hard injection.
+    - id: filesystem
+      name: '@kinetick-labs/kh-fs-local'
+
+    - id: attachment-local
+      name: '@kinetick-labs/kh-attachment-local'
+
+    - id: tool-fs
+      name: '@kinetick-labs/kh-tool-fs'
+      config:
+        read: false
+        readImage: true
+        write: false
+        edit: false
+
+    - id: working-directory
+      name: '@kinetick-labs/kh-working-directory'
+
     - id: session-projection
       name: '@kinetick-labs/kh-session-projection'
+
+    - id: token-meter
+      name: '@kinetick-labs/kh-token-meter'
+
+    - id: compaction-basic
+      name: '@kinetick-labs/kh-compaction-basic'
+
+    - id: image-offload
+      name: '@kinetick-labs/kh-compaction-image-offload'
 
     - id: sandbox-policy
       name: '@kinetick-labs/kh-sandbox-policy'
@@ -72,7 +101,7 @@
       name: '@kinetick-labs/kh-llm'
 
     - id: session
-      name: '@kinetick-labs/kh-session'
+      name: '@kinetick-labs/kh-session-store'
 
     - id: session-title
       name: '@kinetick-labs/kh-session-title'
@@ -91,11 +120,15 @@
     - id: tools
       name: '@kinetick-labs/kh-tools'
 
+    - id: tool-registry-native
+      name: '@kinetick-labs/kh-tool-registry-native'
+
     - id: mcp-resources
       name: '@kinetick-labs/kh-mcp-resources'
 
     - id: agent
       name: '@kinetick-labs/kh-agent'
+
 
     - id: llm-retry
       name: '@kinetick-labs/kh-llm-retry'
@@ -141,3 +174,11 @@
       config:
         root: !!js khHomePath('sessions')
         compression: none
+
+    # Session data for the Agent factory: in-memory Session logs stored through
+    # the persistence backend above.
+    - id: session-data-persisted
+      name: '@kinetick-labs/kh-session-data-persisted'
+
+    - id: session-checkpoint-policy
+      name: '@kinetick-labs/kh-session-checkpoint-policy'

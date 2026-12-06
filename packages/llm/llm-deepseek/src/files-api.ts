@@ -2,7 +2,8 @@
 
 import { attributionHeaders, LlmError } from '@kinetick-labs/kh-llm'
 import type { ImageMediaType } from '@kinetick-labs/kh-attachment'
-import { KinetickFileId } from './file-id.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { retryAfterMs } from './transport.ts'
 import type { KinetickFileId as KinetickFileIdType } from './file-id.ts'
 import { messagesApiRoot, MESSAGES_FILES_BETA } from './messages-api.ts'
 
@@ -44,15 +45,17 @@ export class KinetickFilesError extends LlmError {
    * @param message - user-readable provider failure.
    * @param status - HTTP status returned by the Files API.
    * @param detail - provider error fields joined for classification.
+   * @param headers - Files response headers carrying Retry-After.
    */
-  constructor(message: string, status: number, detail: string) {
+  constructor(message: string, status: number, detail: string, headers?: Headers) {
+    const wait = retryAfterMs(headers)
     super(message, status === 401 || status === 403
       ? 'AUTH'
       : status === 429
         ? 'RATE_LIMIT'
         : status >= 500
           ? 'SERVER'
-          : 'FILES_API', { status })
+          : 'FILES_API', { status, ...wait === undefined ? {} : { providerRetryAfterMs: wait } })
     this.name = 'KinetickFilesError'
     this.detail = detail
   }
@@ -106,7 +109,7 @@ function parseFileObject(value: unknown, operation: string): KinetickFileObject 
     throw invalidResponse(operation)
   }
   return {
-    id: KinetickFileId(wire.id),
+    id: brandString<KinetickFileIdType>(wire.id),
     bytes: wire.size_bytes,
     createdAt,
     filename: wire.filename,
@@ -163,7 +166,7 @@ export class KinetickFilesClient {
     let parsed: unknown
     try {
       parsed = await response.json()
-    } catch {
+    } catch (_nonJsonErrorBody) {
       // A status remains sufficient to report the provider failure.
     }
     const { message, detail } = providerErrorDetail(parsed)
@@ -171,6 +174,7 @@ export class KinetickFilesClient {
       message ?? `Kinetick Files API error (HTTP ${response.status})`,
       response.status,
       detail,
+      response.headers,
     )
   }
 
@@ -230,8 +234,8 @@ export class KinetickFilesClient {
     }
     return {
       data: wire.data.map(item => parseFileObject(item, 'list')),
-      ...typeof firstId === 'string' ? { firstId: KinetickFileId(firstId) } : {},
-      ...typeof lastId === 'string' ? { lastId: KinetickFileId(lastId) } : {},
+      ...typeof firstId === 'string' ? { firstId: brandString<KinetickFileIdType>(firstId) } : {},
+      ...typeof lastId === 'string' ? { lastId: brandString<KinetickFileIdType>(lastId) } : {},
       hasMore: wire.has_more,
     }
   }

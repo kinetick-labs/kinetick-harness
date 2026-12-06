@@ -1,4 +1,6 @@
 /** Real upstream MCP browser checks against private loopback pages and disposable Chromium. */
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -14,11 +16,16 @@ import BrowserUse from '@kinetick-labs/kh-browser-use'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import Tools from '@kinetick-labs/kh-tools'
 import Llm from '@kinetick-labs/kh-llm'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
-import Sessions, { SessionId } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import Sessions from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import Agents from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import Projections from '@kinetick-labs/kh-session-projection'
+import LocalFileSystem from '@kinetick-labs/kh-fs-local'
+import WorkingDirectory from '@kinetick-labs/kh-working-directory'
 import { expect, vi } from 'vitest'
 import type { BrowserMcpConfig } from '../src/mcp.ts'
 
@@ -56,8 +63,10 @@ export async function verifyMcpBrowser(
       browserConfig = { mode: 'attach', endpoint: `http://127.0.0.1:${port}` }
     }
     const modules = new Map<string, unknown>([
-      ['browserUse', BrowserUse], ['prompt', SystemPrompt], ['tools', Tools], ['llm', Llm],
-      ['sessions', Sessions], ['agents', Agents], ['loop', AgentLoop], ['projections', Projections], ['browser', provider],
+      ['browserUse', BrowserUse], ['prompt', SystemPrompt], ['tools', Tools], ['toolRegistry', NativeToolRegistry], ['llm', Llm],
+      ['sessions', Sessions], ['sessionData', PersistedSessionDataService], ['agents', Agents], ['loop', AgentLoop], ['projections', Projections],
+      ['browser', provider],
+      ['fs', LocalFileSystem], ['workingDirectory', WorkingDirectory],
     ])
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, JSON.stringify([...modules.keys()].map(name => ({ id: name, name, config: name === 'loop' ? { agents: [] } : name === 'browser' ? browserConfig : {} }))))
@@ -73,18 +82,18 @@ export async function verifyMcpBrowser(
     } as unknown as NonNullable<typeof ctx.loader.internal>
     await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
     await ctx.loader.await()
-    const owner = await ctx.agents.create({ sessionId: SessionId('browser-upstream'), meta: { cwd: root } })
+    const owner = await ctx.agents.create({ sessionId: brandString<SessionId>('browser-upstream'), meta: { cwd: root } })
     await owner.agent.whenIdle()
     await ctx.systemPrompt.assemble({ agent: owner.agent, scope: owner.agent, signal: new AbortController().signal })
-    const schemas = ctx.tools.schemas(owner.agent)
+    const schemas = ctx.tools.getAll(owner.agent)
     expect(schemas.length).toBeGreaterThan(5)
     expect(schemas.every(tool => tool.name.startsWith(`mcp__${namespace}__`))).toBe(true)
-    const result = await ctx.tools.execute({ agent: owner.agent, name: `mcp__${namespace}__${navigate.name}`, arguments: navigate.arguments(url), callId: ToolCallId('navigate'), signal: new AbortController().signal })
+    const result = await executeToolFixture(ctx, { agent: owner.agent, name: `mcp__${namespace}__${navigate.name}`, arguments: navigate.arguments(url), callId: brandString<ToolCallId>('navigate'), signal: new AbortController().signal })
     expect(result.isError, JSON.stringify(result.content)).toBe(false)
     expect(observed.has(`/${namespace}-${mode}`)).toBe(true)
     expect(result.content.length).toBeGreaterThan(0)
     await owner.dispose()
-    expect(ctx.tools.schemas(owner.agent)).toEqual([])
+    expect(ctx.tools.getAll(owner.agent)).toEqual([])
     if (browserConfig.mode === 'attach') {
       expect(external?.exitCode).toBeNull()
       const response = await fetch(`${browserConfig.endpoint}/json/list`)

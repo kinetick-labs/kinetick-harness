@@ -1,26 +1,16 @@
-/**
- * kh-jobs' owned branded id, carried across the registry, the model-facing
- * control surface, and the client wire.
- *
- * It lives in its own leaf because the package root and `./types` both reach
- * `kh-agent` through the owner and listener signatures, which a Client program
- * cannot resolve even as a type. A browser-safe consumer imports the id here;
- * `Branded<B>` itself comes from the zero-dependency `@kinetick-labs/kh-brand`.
- *
- * @module @kinetick-labs/kh-jobs/brand
- */
+/** Job identities and compatibility constructors, independent of the registry implementation. */
 
 import type { Branded } from '@kinetick-labs/kh-brand'
 
 /**
- * Identifies a background job. The registry generates `<kind>-N`; predictable
- * ids rely on owner authorization rather than secrecy.
+ * Identifies one job across registry lifetimes. The registry generates `<kind>-<short-uuid>`;
+ * access still requires owner authorization.
  */
 export type JobId = Branded<'JobId'>
 
 /**
  * Brand a string as a {@link JobId}.
- * @param id - the raw job-id string (the registry generates `<kind>-N`).
+ * @param id - the raw job-id string (the registry generates 16 UUID hex characters after the kind).
  * @returns the same string, branded; no validation is performed.
  */
 export function JobId(id: string): JobId {

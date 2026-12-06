@@ -8,8 +8,8 @@
  */
 import type { ConnectionState } from '@kinetick-labs/kh-client-connection/client'
 import type {
-  HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime,
-} from '@kinetick-labs/kh-client-ui-slots'
+  HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime,
+} from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: pulls ui-sidebar's SlotMap merge (the 'sidebar.settings' entry)
 // into every program that sees this contract.
 import type {} from '@kinetick-labs/kh-client-ui-sidebar/client'
@@ -67,13 +67,15 @@ export type SettingsRootComponentProps =
   PropsRuntime<'sidebar.settings'>
   & PropsRenderSlots<
     | 'settings.launcher'
+    | 'settings.notice'
     | 'settings.trigger'
     | 'settings.header'
     | 'settings.action'
     | 'settings.close'
-    | 'settings.section'
+    | 'settings.section.icon'
     | 'settings.onboarding'
   >
+  & PropsRenderFactories
   & InjectFace<SettingsRootInjected>
   & PropsLocale<'settings'>
   & PropsStore<ReturnType<typeof createSettingsShellStore>>

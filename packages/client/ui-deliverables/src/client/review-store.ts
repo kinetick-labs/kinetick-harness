@@ -5,7 +5,7 @@
  * tab record's signal.
  */
 import { defineStore, type EngineStoreHandle } from '@kinetick-labs/kh-client-store'
-import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit'
+import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 
 /** One review tab's choices. */
 export interface ReviewTabState {

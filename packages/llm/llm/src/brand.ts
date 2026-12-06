@@ -7,7 +7,7 @@
  * without depending on kh-llm; see that package's README for the
  * nominal-typing policy.
  *
- * @module @kinetick-labs/kh-llm/brand
+ * @module @kinetick-labs/kh-llm/src/brand.ts
  */
 
 import { brandString, type Branded } from '@kinetick-labs/kh-brand'

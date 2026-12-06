@@ -18,12 +18,14 @@ import {
   type SessionNotification,
   type Stream,
 } from '@agentclientprotocol/sdk'
-import AttachmentStore, { AttachmentError, AttachmentId } from '@kinetick-labs/kh-attachment'
+import AttachmentStore, { AttachmentError } from '@kinetick-labs/kh-attachment'
+import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
+import { brandString } from '@kinetick-labs/kh-brand'
 import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, StoredImageAttachment } from '@kinetick-labs/kh-attachment'
-import { type GenerateOptions, LlmAdapter, ReasoningEffortId, type LlmResolvedModelInfo, type StreamChunk } from '@kinetick-labs/kh-llm'
+import { type GenerateOptions, LlmAdapter, type ReasoningEffortId, type LlmResolvedModelInfo, type StreamChunk } from '@kinetick-labs/kh-llm'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import * as AcpPlugin from '../src/index.ts'
 import type { AcpConfig } from '../src/index.ts'
@@ -73,10 +75,10 @@ class MockAdapter extends LlmAdapter {
       ...model === 'mock' ? {
         reasoning: {
           efforts: [
-            { id: ReasoningEffortId('low'), name: 'Low' },
-            { id: ReasoningEffortId('high'), name: 'High' },
+            { id: brandString<ReasoningEffortId>('low'), name: 'Low' },
+            { id: brandString<ReasoningEffortId>('high'), name: 'High' },
           ],
-          defaultEffort: ReasoningEffortId('high'),
+          defaultEffort: brandString<ReasoningEffortId>('high'),
         },
       } : {},
     })
@@ -131,7 +133,7 @@ class MemoryAttachmentStore extends AttachmentStore {
     this.saved.push(input)
     const digest = createHash('sha256').update(input.data).digest('hex')
     const ref: ImageAttachmentRef = {
-      attachmentId: AttachmentId(`sha256:${digest}`),
+      attachmentId: brandString<AttachmentId>(`sha256:${digest}`),
       mediaType: input.mediaType,
       bytes: input.data.byteLength,
       width: 1,

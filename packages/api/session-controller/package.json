@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-session-controller",
   "description": "Session Remote commands, cold reads, and live control transport",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -30,6 +30,10 @@
       "types": "./lib/types/client/index.d.ts",
       "default": "./lib/client.js"
     },
+    "./client/directories": {
+      "types": "./lib/types/client/sessions/directories.d.ts",
+      "default": "./lib/types/client/sessions/directories.js"
+    },
     "./typert": {
       "types": "./lib/typert.host.d.ts",
       "default": "./lib/typert.host.js"
@@ -39,7 +43,8 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -58,22 +63,28 @@
     "watch": "tsdown --watch"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-deque": "workspace:*",
+    "@kinetick-labs/kh-timeout": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "mime-types": "^3.0.2",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -85,11 +96,8 @@
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-file-upload": "workspace:*",
     "@kinetick-labs/kh-commands": "workspace:*",
-    "@kinetick-labs/kh-credentials": "workspace:*",
-    "@kinetick-labs/kh-file-reference": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-native-command": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
@@ -97,7 +105,6 @@
     "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",
-    "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-skill": "workspace:*",
     "@kinetick-labs/kh-subagent": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
@@ -105,7 +112,8 @@
     "@kinetick-labs/kh-util-time": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
-    "@kinetick-labs/kh-workspace": "workspace:*"
+    "@kinetick-labs/kh-workspace": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@kinetick-labs/kh-session-persistence": {
@@ -113,12 +121,10 @@
     },
     "@kinetick-labs/kh-session-projection-cache": {
       "optional": true
-    },
-    "@kinetick-labs/kh-settings": {
-      "optional": true
     }
   },
   "devDependencies": {
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-default-model": "workspace:*",
@@ -127,27 +133,26 @@
     "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-attachment-local": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-file-upload": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-commands": "workspace:*",
-    "@kinetick-labs/kh-credentials": "workspace:*",
-    "@kinetick-labs/kh-file-reference": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-native-command": "workspace:*",
     "@kinetick-labs/kh-permission-presets": "workspace:*",
     "@kinetick-labs/kh-remote-mock": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",
-    "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-skill": "workspace:*",
     "@kinetick-labs/kh-storage": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*",
@@ -160,6 +165,8 @@
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
     "@kinetick-labs/kh-workspace": "workspace:*",
-    "@types/mime-types": "^3.0.1"
+    "@types/mime-types": "^3.0.1",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

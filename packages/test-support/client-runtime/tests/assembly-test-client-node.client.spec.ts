@@ -7,6 +7,8 @@ import { TestClient, remoteDefaultResponses, webApp } from '../src/assembly/inde
 /** The Gateway client and what it injects: the Typert registry and the Connection. */
 const API_ROSTER = webApp.closure(['@kinetick-labs/kh-api-gateway'])
 const TYPERT_ONLY = webApp.pick(['@kinetick-labs/kh-typert-registry'])
+/** A row on the Web client's required list, so its failure rejects the boot. */
+const RENDERER_ONLY = webApp.pick(['@kinetick-labs/kh-client-ui-renderer'])
 const globals = globalThis as { __KH_TRANSPORT__?: ClientTransportHooks }
 
 describe('TestClient (node environment)', () => {
@@ -38,20 +40,62 @@ describe('TestClient (node environment)', () => {
     await client.dispose() // idempotent after a failed teardown
   })
 
-  it('rethrows a row that fails to apply and lets the next client boot', async () => {
+  it('rethrows a required row that fails to apply and lets the next client boot', async () => {
     const failing = { apply(): void { throw new Error('apply boom') } }
-    await expect(TestClient.start({ roster: TYPERT_ONLY, provide: { '@kinetick-labs/kh-typert-registry': failing } }, RemoteMock.create()))
-      .rejects.toThrow(/apply boom|typert-registry/)
+    await expect(TestClient.start({ roster: RENDERER_ONLY, provide: { '@kinetick-labs/kh-client-ui-renderer': failing } }, RemoteMock.create()))
+      .rejects.toThrow('@kinetick-labs/kh-client-ui-renderer (required): failed')
     const mock = RemoteMock.create().load(remoteDefaultResponses)
     const client = await TestClient.start({ roster: API_ROSTER }, mock)
     onTestFinished(() => client.dispose())
     expect(client.connection.state.getSnapshot()).toBe('connected')
   })
 
-  it('refuses a provide entry for the api-remotes row, whose services are the proxies', async () => {
-    const roster = webApp.closure(['@kinetick-labs/kh-api-remotes'])
-    await expect(TestClient.start({ roster, provide: { '@kinetick-labs/kh-api-remotes': { apply() {} } } }, RemoteMock.create()))
-      .rejects.toThrow('@kinetick-labs/kh-api-remotes cannot be provided; its remote.<ns> services are the tier\'s proxies')
+  it('rejects an optional row that fails to apply by default and names the opt-out', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    onTestFinished(() => { warn.mockRestore() })
+    const failing = { apply(): void { throw new Error('apply boom') } }
+    await expect(TestClient.start(
+      { roster: TYPERT_ONLY, provide: { '@kinetick-labs/kh-typert-registry': failing } },
+      RemoteMock.create(),
+      { awaitConnected: false },
+    )).rejects.toThrow([
+      'client-test-runtime: every roster entry must activate; pass allowInactiveEntries to tolerate it',
+      'web boot: warning: 1 entry did not activate',
+      '@kinetick-labs/kh-typert-registry: failed: Error: apply boom',
+    ].join('\n'))
+  })
+
+  it('tolerates an inactive optional row when allowInactiveEntries is set', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    onTestFinished(() => { warn.mockRestore() })
+    const failing = { apply(): void { throw new Error('apply boom') } }
+    const client = await TestClient.start(
+      { roster: TYPERT_ONLY, provide: { '@kinetick-labs/kh-typert-registry': failing } },
+      RemoteMock.create(),
+      { awaitConnected: false, allowInactiveEntries: true },
+    )
+    onTestFinished(() => client.dispose())
+    expect(warn).toHaveBeenCalledExactlyOnceWith(
+      'web boot: warning: 1 entry did not activate\n@kinetick-labs/kh-typert-registry: failed: Error: apply boom',
+    )
+  })
+
+  it.each(['@kinetick-labs/kh-api-remotes', '@kinetick-labs/kh-api-remote-access'])(
+    'refuses a provide entry for the %s row, whose generated Remote mount the tier replaces',
+    async (name) => {
+      const roster = webApp.closure([name])
+      await expect(TestClient.start({ roster, provide: { [name]: { apply() {} } } }, RemoteMock.create()))
+        .rejects.toThrow(`${name} cannot be provided; the tier replaces its generated Remote mount`)
+    },
+  )
+
+  it('drops the remote-access row and answers every access question with true', async () => {
+    const mock = RemoteMock.create().load(remoteDefaultResponses)
+    const client = await TestClient.start({ roster: webApp.closure(['@kinetick-labs/kh-api-remote-access']) }, mock)
+    onTestFinished(() => client.dispose())
+    expect(client.ctx.get('remoteAccess')?.source('session', 's1', 'session/fork').getSnapshot()).toBe(true)
+    // The dropped row never mounts its namespace, so no access stream opens.
+    expect(mock.log.streams('remoteAccess/follow')).toEqual([])
   })
 
   it('reports unmatched requests alongside a failed teardown instead of hiding them', async () => {

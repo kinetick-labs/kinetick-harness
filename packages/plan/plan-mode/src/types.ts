@@ -8,7 +8,7 @@
  * @module @kinetick-labs/kh-plan-mode/types
  */
 
-import type { CommandId } from '@kinetick-labs/kh-commands/brand'
+import type { CommandId } from '@kinetick-labs/kh-commands/types'
 
 /**
  * The plan projection's wire value. `active` is the logged state in force
@@ -31,15 +31,11 @@ export interface PlanUnitState {
   wanted: boolean | null
   /** The latest plan command awaiting its paired settlement. */
   running: { commandId: CommandId; wanted: boolean } | null
-  /** Active state recorded by the latest `request/header`, or null. */
-  activeAtLastHeader: boolean | null
+  /** Whether a logged `plan/mode` has ever activated plan mode in this Session. */
+  entered: boolean
 }
 
 declare module '@kinetick-labs/kh-session-projection/types' {
-  interface SessionProjectionStateMap {
-    /** Host plan-mode fold state. */
-    plan: PlanUnitState
-  }
   interface SessionProjectionMap {
     /** Plan collaboration state folded from the plan command lifecycle and `plan/mode` events. */
     plan: PlanProjection

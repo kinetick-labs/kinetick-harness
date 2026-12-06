@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
+import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { allowAllAccess } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import type { ToolCallId } from '@kinetick-labs/kh-llm/brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import {
   createWaterfallRequest, PendingQuestion, planReviewOf, type QuestionComposerProps, type QuestionWait,
 } from '../src/client/contract/slots.ts'
@@ -41,7 +43,7 @@ const sessionState: SessionState = {
   openState: 'open',
   openError: null,
   hasMore: false,
-  loadingOlder: false,
+  loadingOlder: false, historyLoadStatus: 'idle', historyWasPartial: false,
   promptError: null,
   blank: false,
   lastAgentError: null,
@@ -74,6 +76,7 @@ const chatState: ChatState = {
   nodes: {
     get: () => undefined,
     source: () => emptyNodeSource,
+    bottomSource: () => ({ getSnapshot: () => false, subscribe: () => () => {} }),
     turnDataSource: () => { throw new Error('unused') },
     processSource: () => emptyNodeSource,
     values: () => [],
@@ -122,12 +125,16 @@ const kit: Omit<QuestionComposerProps, 'matched'> = {
   useSessionStatus: selector => selector(attentionState),
   useSessionRetainInfo: () => undefined,
   useWorkspaces: selector => selector(workspaceState),
+  ...allowAllAccess,
+  useContextMenu: contextMenuHook(),
+  ...responsiveHooks(), ...themeHooks(),
   useConversation: selector => selector(conversationState),
   useChat: selector => selector(chatState),
   useTrajectory: selector => selector(trajectoryState),
   useProjection: (() => undefined),
   useInput: selector => selector(inputState),
   inputActions: {
+    insertQuote: () => false,
     captureInsertion: () => ({ start: 0, end: 0, draftRev: 0 }),
     insertText: () => false,
     setDraft: () => { throw new Error('unused') },

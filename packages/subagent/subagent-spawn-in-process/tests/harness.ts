@@ -1,3 +1,6 @@
+import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
+import { join } from 'node:path'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
@@ -9,6 +12,7 @@ import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import * as Spawn from '../src/index.ts'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import * as ToolSubagent from '@kinetick-labs/kh-tool-subagent'
 
 /**
@@ -25,14 +29,18 @@ export async function spawnHarness(workdir: string): Promise<Context> {
   // delegation nudge lives in the e2e's user prompt and the subagent tool's
   // own description.
   await mountAgentLoopTestDependencies(ctx, {
+    workingDirectory: true,
     systemPrompt: { personaPrefix: 'You are a coding agent. Report only when the requested work is done.' },
   })
   await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick)
   await ctx.plugin(LocalSubprocessRuntime)
   await ctx.plugin(BashEnvPlugin)
   await ctx.plugin(LocalBashExecutor, { cwd: workdir, timeoutMs: 30_000 })
   await ctx.plugin(ToolBash)
+  await ctx.plugin(JsonlSessionPersistence, { root: join(workdir, '.sessions') })
+  await mountWorkingDirectoryFixture(ctx)
   await ctx.plugin(SubagentRuntime)
   await ctx.plugin(Spawn, { providerName: 'spawn' })
   // The model-facing subagent tool, bound to the spawn backend.
@@ -40,13 +48,8 @@ export async function spawnHarness(workdir: string): Promise<Context> {
   return ctx
 }
 
-export function waitForIdle(ctx: Context, agent: Agent): Promise<void> {
-  return new Promise((resolve) => {
-    const dispose = ctx.on('agent/status', ({ agent: subject, status }) => {
-      if (subject === agent && status === 'idle') {
-        dispose()
-        resolve()
-      }
-    })
-  })
+export async function waitForIdle(ctx: Context, agent: Agent): Promise<void> {
+  do {
+    await agent.whenIdle()
+  } while (await ctx.subagents.waitForTreeWork(agent))
 }

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-agent-preset-registry",
   "description": "Declarative Agent preset registry and profile-backed editing",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -35,16 +35,22 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -63,10 +69,10 @@
   "dependencies": {
     "@kinetick-labs/kh-app-boot": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3",
-    "js-yaml": "^4.2.0"
+    "zod": "4.6.6"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis-plugin-group": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
@@ -76,17 +82,25 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-hmr": "workspace:*",
+    "@kinetick-labs/kh-ptc-runtime": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
     "@kinetick-labs/kh-agent-preset": "workspace:*",
-    "@types/js-yaml": "^4.0.9"
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
   }
 }

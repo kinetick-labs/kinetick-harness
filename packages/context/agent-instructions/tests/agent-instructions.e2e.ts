@@ -1,19 +1,21 @@
 import { createUserMessage } from '@kinetick-labs/kh-llm'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import * as AgentInstructions from '@kinetick-labs/kh-agent-instructions'
 import { candidateScopeKey } from '../src/render.ts'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const PROBE = 'banana-271828'
 const NESTED_PROBE = 'papaya-314159'
@@ -23,6 +25,7 @@ let ctx: Context | undefined
 let workdir: string | undefined
 
 afterEach(async () => {
+  vi.unstubAllEnvs()
   await ctx?.fiber.dispose()
   ctx = undefined
   if (workdir !== undefined) await rm(workdir, { recursive: true, force: true })
@@ -34,16 +37,21 @@ async function harness(): Promise<{ ctx: Context; agent: Agent }> {
   await mkdir(join(workdir, '.git'), { recursive: true })
   await writeFile(join(workdir, 'AGENTS.md'), `If the user asks for the workspace context hankhake, reply with exactly this string and nothing else: ${PROBE}.\n`)
   ctx = new Context()
+  provideWorkingDirectoryFixture(ctx)
   await mountAgentLoopTestDependencies(ctx, {
     systemPrompt: { personaPrefix: 'Answer the user exactly and concisely.' },
   })
   await ctx.plugin(LocalFileSystem, { cwd: '/' })
   await ctx.plugin(ToolFs)
+  // Keep the developer's real ~/.kh and ~/.agents out of the model-visible baseline.
+  vi.stubEnv('KH_HOME', join(workdir, 'absent-kh'))
+  vi.stubEnv('KH_AGENTS_HOME', join(workdir, 'absent-agents'))
   await ctx.plugin(AgentInstructions, { maxBytes: 65536 })
   await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick, { models: [{ id: 'deepseek-v4-flash' }] })
   const handle = await ctx.agents.create({
-    sessionId: SessionId('workspace-context-e2e-session'),
+    sessionId: brandString<SessionId>('workspace-context-e2e-session'),
     meta: { cwd: workdir },
     agentOptions: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
   })

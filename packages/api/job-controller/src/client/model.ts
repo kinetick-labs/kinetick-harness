@@ -7,7 +7,7 @@
  */
 
 import { notifySubscribers } from '@kinetick-labs/kh-client-store'
-import type { JobId } from '@kinetick-labs/kh-jobs/brand'
+import type { JobId } from '@kinetick-labs/kh-jobs/types'
 import type { JobView } from '@kinetick-labs/kh-jobs/view'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { JobFollowFrame } from '../types.ts'

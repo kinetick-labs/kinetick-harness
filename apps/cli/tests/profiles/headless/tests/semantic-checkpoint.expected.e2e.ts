@@ -6,12 +6,14 @@ import {
   fixtureContext,
   normalizeSessionSnapshot,
   normalizeSessionSnapshots,
+  REPLAY_CREDENTIAL_ENV,
   type NormalizeContext,
 } from '@kinetick-labs/kh-session-snapshot'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
-import { createUserMessage, ToolCallId, createMessage } from '@kinetick-labs/kh-llm'
-import { SessionSeq, SESSION_FORMAT_VERSION, SessionId, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createUserMessage, type ToolCallId, createMessage } from '@kinetick-labs/kh-llm'
+import { SessionSeq, SESSION_FORMAT_VERSION, type SessionId, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { logPath } from '../../../../../../packages/session/session-persistence-jsonl/src/format.ts'
 import { describe, expect, it } from 'vitest'
 
@@ -22,7 +24,7 @@ const sessionExpected = join(fixtureDir, 'session.expected.jsonl')
 const configPath = fileURLToPath(new URL('../semantic-checkpoint-snapshot.patch.yml', import.meta.url))
 const binScript = fileURLToPath(new URL('../../../../../../packages/test-support/loader-smoke/tests/fixtures/headless-driver.ts', import.meta.url))
 const tsconfigPath = fileURLToPath(new URL('../../../../../../tsconfig.json', import.meta.url))
-const sessionId = SessionId('semantic-checkpoint-unknown-outcome')
+const sessionId = brandString<SessionId>('semantic-checkpoint-unknown-outcome')
 const refreshing = process.env.KH_SNAPSHOT === 'refresh'
 const task = 'Continue safely from the interrupted operation.'
 
@@ -68,7 +70,7 @@ async function seedInterruptedSession(root: string, cwd: string): Promise<string
         stream: [],
         message: createMessage({
           role: 'assistant',
-          content: [{ type: 'tool-call', id: ToolCallId('unknown-outcome-call'), name: 'write_remote', arguments: '{"value":1}' }],
+          content: [{ type: 'tool-call', id: brandString<ToolCallId>('unknown-outcome-call'), name: 'write_remote', arguments: '{"value":1}' }],
           source: {
             kind: 'model',
             ...{ provider: 'deepseek-official', model: 'deepseek-v4-flash' },
@@ -84,7 +86,7 @@ async function seedInterruptedSession(root: string, cwd: string): Promise<string
       data: {
         turn: 1,
         step: 1,
-        callId: ToolCallId('unknown-outcome-call'),
+        callId: brandString<ToolCallId>('unknown-outcome-call'),
         name: 'write_remote',
         arguments: '{"value":1}',
       },
@@ -113,6 +115,7 @@ describe('semantic checkpoint recovery snapshot', () => {
       binArgs: [configPath, task],
       tsconfigPath,
       env: {
+        ...REPLAY_CREDENTIAL_ENV,
         KH_SNAPSHOT_FILE: replayFixture,
         KH_SNAPSHOT_OVERRIDE: replayOverride,
       },

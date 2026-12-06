@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-agent-preset",
   "description": "Declare an Agent capability composition in Cordis YAML",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,12 +19,17 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "skills",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -41,10 +46,9 @@
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
     "@kinetick-labs/kh-compaction-tool-result-pruner": "workspace:*",
+    "@kinetick-labs/kh-plugin-detail": "workspace:*",
     "@kinetick-labs/kh-skill": "workspace:*",
     "@kinetick-labs/kh-skill-filesystem": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@types/js-yaml": "^4.0.9",
-    "js-yaml": "^4.2.0"
+    "@deepseek-ai/schemastery": "workspace:~"
   }
 }

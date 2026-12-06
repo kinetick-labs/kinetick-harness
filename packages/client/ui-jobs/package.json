@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-jobs",
-  "description": "Session-header background-job list with on-demand streaming record panels",
-  "version": "0.2.1-alpha.1",
+  "description": "Session panel background-job list with on-demand streaming record panels",
+  "version": "0.2.3-alpha.4",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -15,7 +15,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "scripts": {
     "bundle": "tsdown",
@@ -36,30 +37,36 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-job-controller": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
-    "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session-panel": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-jobs": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "kh": {
     "client": {
       "inject": [
         "@kinetick-labs/kh-api-job-controller",
         "@kinetick-labs/kh-client-locale",
-        "@kinetick-labs/kh-client-ui-conversation",
-        "@kinetick-labs/kh-client-ui-primitives"
+        "@kinetick-labs/kh-client-ui-primitives",
+        "@kinetick-labs/kh-client-ui-session-panel"
       ],
       "platform": "web"
     }

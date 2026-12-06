@@ -1,11 +1,15 @@
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
-import { unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { JobId } from '@kinetick-labs/kh-jobs'
+import type { JobId } from '@kinetick-labs/kh-jobs'
+import { brandString } from '@kinetick-labs/kh-brand'
 import LocalJobRegistry from '@kinetick-labs/kh-jobs-local'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import { JobController } from '../src/index.ts'
 import { observeJobOutput } from '../src/observe.ts'
@@ -136,7 +140,7 @@ describe('observeJobOutput', () => {
 
     const abortUnknown = new AbortController()
     await expect(collect(
-      observeJobOutput(ctx.jobs, { jobId: JobId('bash-999') }, OBSERVE, abortUnknown.signal),
+      observeJobOutput(ctx.jobs, { jobId: brandString<JobId>('bash-999') }, OBSERVE, abortUnknown.signal),
       1,
       abortUnknown,
     )).rejects.toThrow(/unknown job/)
@@ -215,6 +219,8 @@ describe('JobController', () => {
   async function controllerHarness() {
     const ctx = new Context()
     await ctx.plugin(SessionStore)
+    await ctx.plugin(PersistedSessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(LocalJobRegistry)
     await ctx.plugin(TypertRegistry)
@@ -224,11 +230,12 @@ describe('JobController', () => {
   }
 
   async function liveOwner(ctx: Context, rawId: string): Promise<Agent> {
-    const session = ctx.sessions.create(SessionId(rawId))
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>(rawId) })
     const owner: Agent = {
       id: session.id,
       options: {},
       session,
+      model: unsupportedModel(),
       inbox: unsupportedInbox(),
       status: 'idle',
       ctx,
@@ -247,6 +254,8 @@ describe('JobController', () => {
   it('waits for the job registry instead of serving without one', async () => {
     const ctx = new Context()
     await ctx.plugin(SessionStore)
+    await ctx.plugin(PersistedSessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(TypertRegistry)
     ctx.plugin(JobController, {})

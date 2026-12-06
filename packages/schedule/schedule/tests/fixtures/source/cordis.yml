@@ -1,0 +1,25 @@
+- name: '@kinetick-labs/kh-llm'
+- name: '@kinetick-labs/kh-session-store'
+- name: '@kinetick-labs/kh-session-data-persisted'
+- name: '@kinetick-labs/kh-session-projection'
+- name: '@kinetick-labs/kh-agent'
+- name: '@kinetick-labs/kh-system-prompt'
+- name: '@kinetick-labs/kh-tools'
+- name: '@kinetick-labs/kh-tool-registry-native'
+- name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: ./sessions
+    compression: none
+- name: '@kinetick-labs/kh-agent-loop'
+- name: '@kinetick-labs/kh-storage'
+- name: '@kinetick-labs/kh-storage-json'
+  config:
+    root: ./storage
+- name: '@kinetick-labs/kh-storage-domain'
+  config:
+    backend: json
+- id: schedule
+  name: ./schedule-provider.ts
+- name: ./world.ts
+- id: source-owner
+  name: ./source-owner.ts

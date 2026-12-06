@@ -1,6 +1,6 @@
 /** Persisted Browser tab snapshots shared by the body and title slots. */
 import { defineStore, type EngineStoreHandle } from '@kinetick-labs/kh-client-store'
-import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit'
+import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 import type { BrowserTabState } from './BrowserPersistence.ts'
 
 /** All Browser tabs in one Session-scoped store. */

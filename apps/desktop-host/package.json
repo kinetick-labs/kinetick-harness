@@ -1,35 +1,60 @@
 {
   "name": "@kinetick-labs/kh-desktop-host",
   "description": "Private Node-mode host process for the Electron desktop application",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "private": true,
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    }
+  },
   "files": [
     "lib/index.js",
-    "lib/cli.js"
+    "lib/cli.js",
+    "cordis.patch.yml"
   ],
   "dependencies": {
-    "koffi": "^3.1.0",
-    "@deepseek-ai/libreoffice-kit": "^0.1.5",
+    "koffi": "3.1.1",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-app-boot": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
-    "@kinetick-labs/kh-home-paths": "workspace:*",
+    "@kinetick-labs/kh-host-authentication-desktop": "workspace:*",
     "@kinetick-labs/kh-jobs": "workspace:*",
     "@kinetick-labs/kh-schedule": "workspace:*",
-    "@kinetick-labs/kh-tool-workspace-dependencies": "workspace:*",
-    "@kinetick-labs/kh-skill-office": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
-    "@kinetick-labs/kh-workspace": "workspace:*"
+    "@kinetick-labs/kh-workspace": "workspace:*",
+    "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-shared-texture": "workspace:*",
+    "@kinetick-labs/kh-remote-config": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@kinetick-labs/kh-skill": "workspace:*"
+    "ws": "^8.21.3",
+    "@types/ws": "^8.18.1",
+    "@kinetick-labs/kh-api-gateway": "workspace:*",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
+    "@kinetick-labs/kh-typert-registry": "workspace:*",
+    "@kinetick-labs/kh-fs": "workspace:*",
+    "@kinetick-labs/kh-fs-local": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
+    "@kinetick-labs/kh-util-workspace-path": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-api-workspace-files": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+  },
+  "kh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
   }
 }

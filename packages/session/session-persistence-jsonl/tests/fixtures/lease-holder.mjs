@@ -7,7 +7,7 @@
 
 import { Context } from '@deepseek-ai/cordis'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 
 const [root, sessionId] = process.argv.slice(2)
 const ctx = new Context()

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-compaction-basic",
   "description": "Token-meter-driven compaction policy and LLM summarization backend for the Kinetick Harness",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,11 +19,16 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -34,6 +39,7 @@
     "@kinetick-labs/kh-compaction-tool-result-pruner": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-token-meter": "workspace:*"
   },
   "peerDependenciesMeta": {
@@ -42,8 +48,10 @@
     }
   },
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@deepseek-ai/schemastery": "workspace:~",
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -58,9 +66,12 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-retry": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-token-meter": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
-    "@kinetick-labs/kh-compaction-image-offload": "workspace:*"
+    "@kinetick-labs/kh-compaction-image-offload": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

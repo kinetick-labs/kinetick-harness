@@ -8,13 +8,16 @@ import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import SessionStore, { SessionSeq, SESSION_FORMAT_VERSION, SessionId } from '@kinetick-labs/kh-session'
+import { SessionSeq, SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import SqliteSessionQueryEngine, * as queryModule from '@kinetick-labs/kh-session-query-sqlite'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const temporaryDirectories: string[] = []
 
@@ -35,6 +38,7 @@ describe('kh-session-query-sqlite real Loader path', () => {
     const persistenceRoot = await temporaryPath('canonical')
     const searchPath = await temporaryPath('derived.db')
     const ctx = new Context()
+    await ctx.plugin(PersistedSessionDataService)
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SessionStore)
     const persistence = await ctx.plugin(JsonlSessionPersistence, {
@@ -47,7 +51,7 @@ describe('kh-session-query-sqlite real Loader path', () => {
     expect(unwrapped).toBe(SqliteSessionQueryEngine)
     const query = await ctx.plugin(unwrapped, { path: searchPath })
 
-    const id = SessionId('loader-path')
+    const id = brandString<SessionId>('loader-path')
     const writer = await ctx.sessionPersistence.create({ version: SESSION_FORMAT_VERSION, id, createdAt: 10, isSeeded: false })
     await writer.append([{
       type: 'user/message',

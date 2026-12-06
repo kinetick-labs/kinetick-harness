@@ -1,7 +1,7 @@
 import { clientBundle } from '../../client/tsdown.client.ts'
 
 export default clientBundle(
-  '@kinetick-labs/kh-session-log-export',
+  import.meta.dirname,
   ['lib/types/index.js'],
   { hostPhase: true },
 )

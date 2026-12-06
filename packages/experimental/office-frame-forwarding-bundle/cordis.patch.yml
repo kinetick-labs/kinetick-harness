@@ -1,0 +1,5 @@
+- insert:
+    - id: frame-forwarding
+      name: '@kinetick-labs/kh-frame-forwarding'
+    - id: office-preview
+      name: '@kinetick-labs/kh-client-ui-office-frame-forwarding'

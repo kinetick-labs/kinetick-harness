@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kinetick アカウントモデル接続",
+    "description": "ログイン済みの Kinetick アカウントでモデルサービスに接続します。"
+  }
+}

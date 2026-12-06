@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Synthèse cloud Kinetick",
+    "description": "Synthétise la voix avec le service cloud Kinetick via une connexion à un compte Kinetick ou une Kinetick API Key."
+  }
+}

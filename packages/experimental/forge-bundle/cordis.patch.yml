@@ -1,0 +1,15 @@
+- insert:
+    - id: worktree
+      name: '@kinetick-labs/kh-experimental-worktree'
+    - id: tool-worktree
+      name: '@kinetick-labs/kh-experimental-tool-worktree'
+    - id: forge
+      name: '@kinetick-labs/kh-experimental-forge'
+    - id: forge-github
+      name: '@kinetick-labs/kh-experimental-forge-github'
+    - id: forge-gitlab
+      name: '@kinetick-labs/kh-forge-gitlab'
+    - id: forge-session
+      name: '@kinetick-labs/kh-experimental-forge-session'
+    - id: forge-panel
+      name: '@kinetick-labs/kh-experimental-client-ui-forge'

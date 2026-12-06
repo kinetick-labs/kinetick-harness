@@ -1,5 +1,6 @@
 import type { GenerateOptions, LlmModelReasoningInfo, LlmResolvedModelInfo, StreamChunk, SystemPromptUpdate, ToolUpdate } from '@kinetick-labs/kh-llm'
-import { ToolCallId, LlmAdapter } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { type ToolCallId, LlmAdapter } from '@kinetick-labs/kh-llm'
 
 /** Helpers to write scripted responses tersely. */
 export function textResponse(text: string): StreamChunk[] {
@@ -28,7 +29,7 @@ export function maxTokensResponse(text: string): StreamChunk[] {
 }
 
 export function toolCallResponse(rawCallId: string, name: string, args: object, text?: string): StreamChunk[] {
-  const callId = ToolCallId(rawCallId)
+  const callId = brandString<ToolCallId>(rawCallId)
   const argumentsJson = JSON.stringify(args)
   const chunks: StreamChunk[] = []
   let index = 0

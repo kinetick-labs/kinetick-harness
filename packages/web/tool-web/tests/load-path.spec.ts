@@ -5,9 +5,13 @@
  * postmortem 0001.
  */
 
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
+import AgentRegistry from '@kinetick-labs/kh-agent'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import WebRuntime from '@kinetick-labs/kh-web'
@@ -21,21 +25,25 @@ describe('kh-tool-web real-load-path guard', () => {
     const unwrapped = loader.unwrapExports(toolWeb) as Record<string, unknown>
     expect(unwrapped).toBe(toolWeb)
     expect(unwrapped.name).toBe('tool-web')
-    expect(unwrapped.inject).toEqual(['tools', 'web', 'systemPrompt'])
+    expect(unwrapped.inject).toEqual(['tools', 'web', 'systemPrompt', 'agents'])
     expect(typeof unwrapped.apply).toBe('function')
   })
 
   it('boots over ctx.web through the unwrapped module without an inject error', async () => {
     const ctx = new Context()
+    await ctx.plugin(PersistedSessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolRegistry)
+    await ctx.plugin(AgentRegistry)
     await ctx.plugin(WebRuntime, {})
 
     const loader = Object.create(Loader.prototype) as Loader
     const unwrapped = loader.unwrapExports(toolWeb) as Parameters<Context['plugin']>[0]
     // Mounting the collapsed shape would throw for missing injection here.
     const fiber = await ctx.plugin(unwrapped)
-    expect(ctx.tools.schemas().map(s => s.name)).toEqual(expect.arrayContaining(['web_search', 'web_fetch']))
+    expect(ctx.tools.getAll().map(s => s.name)).toEqual(expect.arrayContaining(['web_search', 'web_fetch']))
     await fiber.dispose()
   })
 })

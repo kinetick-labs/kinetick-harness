@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-plugin-manager",
   "description": "Current-profile plugin and bundle management shared by kh CLI, Web and agent tools",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -21,6 +21,14 @@
     "./types": {
       "types": "./lib/types/types.d.ts",
       "default": "./lib/types/types.js"
+    },
+    "./catalog": {
+      "types": "./lib/types/catalog.d.ts",
+      "default": "./lib/types/catalog.js"
+    },
+    "./grammar": {
+      "types": "./lib/types/grammar.d.ts",
+      "default": "./lib/types/grammar.js"
     },
     "./registry": {
       "types": "./lib/types/registry.d.ts",
@@ -43,36 +51,54 @@
     "./tools": {
       "types": "./lib/types/tools.d.ts",
       "default": "./lib/types/tools.js"
+    },
+    "./tools/locale/*.json": "./locale/tools/*.json",
+    "./locale/*.json": "./locale/*.json",
+    "./diagnostic": {
+      "types": "./lib/types/diagnostic.d.ts",
+      "default": "./lib/types/diagnostic.js"
     }
   },
   "files": [
+    "locale/*.json",
+    "locale/tools/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
     "@kinetick-labs/kh-app-boot": "workspace:*",
     "@kinetick-labs/kh-atomic-write": "workspace:*",
+    "@kinetick-labs/kh-official-bundles": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "execa": "^10.0.0",
+    "execa": "^10.0.1",
+    "semver": "^7.8.5",
     "yaml": "^2.9.0",
-    "zod": "^4.4.3",
-    "@kinetick-labs/kh-util-values": "workspace:*"
+    "zod": "4.6.6",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@kinetick-labs/kh-plugin-detail": "workspace:*",
+    "@kinetick-labs/kh-timeout": "workspace:*",
+    "hosted-git-info": "^9.0.3"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@kinetick-labs/kh-host-plugin-inventory": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-hmr": "workspace:*",
-    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*"
@@ -87,13 +113,19 @@
   },
   "devDependencies": {
     "chokidar": "^4.0.3",
+    "@types/semver": "^7.8.0",
     "@kinetick-labs/kh-package-manifest": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@kinetick-labs/kh-host-plugin-inventory": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-hmr": "workspace:*",
     "@deepseek-ai/cordis-plugin-timer": "workspace:~",
@@ -101,8 +133,12 @@
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
-    "@kinetick-labs/kh-user-approval": "workspace:*"
+    "@kinetick-labs/kh-user-approval": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
+    "@types/hosted-git-info": "^3.0.5",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

@@ -46,7 +46,7 @@
 - id: system-prompt
   name: '@kinetick-labs/kh-system-prompt'
   config:
-    personaPrefix: You are a concise snapshot agent working in {{cwd}}.
+    personaPrefix: You are a concise snapshot agent.
 
 - id: goal
   name: '@kinetick-labs/kh-goal'
@@ -74,6 +74,10 @@
 
 - id: tool-skill
   name: '@kinetick-labs/kh-tool-skill'
+  disabled: true
+
+- id: upstream-skills
+  name: '@kinetick-labs/kh-upstream-skills'
   disabled: true
 
 - id: tool-bash

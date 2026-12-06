@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-auto-review",
   "description": "Per-tool LLM authorization review for the Kinetick Harness Auto permission preset",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "icon": "./icon.svg",
   "repository": {
     "type": "git",
@@ -24,9 +24,13 @@
   "files": [
     "icon.svg",
     "locale/*.json",
+    "docs",
     "lib/index.js",
     "cordis.patch.yml",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -36,12 +40,14 @@
     "@kinetick-labs/kh-permission-presets": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-util-values": "workspace:*"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-instructions": "workspace:*",
     "@kinetick-labs/kh-agent-loop": "workspace:*",
@@ -59,6 +65,7 @@
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-shell": "workspace:*",
     "@kinetick-labs/kh-shell-env": "workspace:*",
@@ -66,11 +73,17 @@
     "@kinetick-labs/kh-subprocess-local": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-tool-bash": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
     "@kinetick-labs/kh-tool-fs": "workspace:*",
     "@kinetick-labs/kh-tool-subagent": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   },
   "publishConfig": {
     "access": "public"

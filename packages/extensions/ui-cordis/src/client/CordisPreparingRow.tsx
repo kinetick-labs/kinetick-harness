@@ -1,7 +1,7 @@
 /** Argument-free Cordis tool prefix shared by its three card families. */
 import type { ReactNode } from 'react'
-import { DisclosureRow } from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import { DisclosureRow } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '@kinetick-labs/kh-client-ui-tool/client'
 
 /* v8 ignore next -- Non-expandable rows never invoke DisclosureRow's required toggle callback. */

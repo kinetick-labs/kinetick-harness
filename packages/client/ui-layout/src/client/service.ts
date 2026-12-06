@@ -8,7 +8,7 @@
  * right-panel show/hide from ui-sidebar-right) — writes stay inside the
  * store's declared action set, shared with the root registration.
  */
-import type { BoundActions, HostObservable } from '@kinetick-labs/kh-client-ui-slots'
+import type { BoundActions, HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { Branded } from '@kinetick-labs/kh-brand'
 import type { createLayoutStore } from './stores.ts'
 

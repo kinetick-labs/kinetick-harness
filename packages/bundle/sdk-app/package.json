@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-app",
   "description": "The kh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over kh-base",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -20,12 +20,17 @@
     },
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "cordis.patch.yml",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "kh": {
@@ -34,12 +39,32 @@
     }
   },
   "dependencies": {
+    "@kinetick-labs/kh-action-cards": "workspace:*",
+    "@kinetick-labs/kh-agent-preset": "workspace:*",
     "@kinetick-labs/kh-cmdline": "workspace:*",
+    "@kinetick-labs/kh-creation-recommendations": "workspace:*",
+    "@kinetick-labs/kh-office-kit": "workspace:*",
+    "@kinetick-labs/kh-plugin-recommendations": "workspace:*",
     "@kinetick-labs/kh-sdk-jsonrpc-server": "workspace:*",
+    "@kinetick-labs/kh-tool-document": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "commander": "^15.0.0",
     "@kinetick-labs/kh-skill-office": "workspace:*",
-    "@kinetick-labs/kh-tool-workspace-dependencies": "workspace:*"
+    "@kinetick-labs/kh-tool-workspace-dependencies": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
+    "@kinetick-labs/kh-client-file-upload": "workspace:*",
+    "@kinetick-labs/kh-workspace": "workspace:*",
+    "@kinetick-labs/kh-schedule": "workspace:*",
+    "@kinetick-labs/kh-time-context": "workspace:*",
+    "@kinetick-labs/kh-tool-schedule": "workspace:*",
+    "@kinetick-labs/kh-tool-ask-user": "workspace:*",
+    "@kinetick-labs/kh-tool-present": "workspace:*",
+    "@kinetick-labs/kh-file-reference": "workspace:*",
+    "@kinetick-labs/kh-file-reference-local": "workspace:*",
+    "@kinetick-labs/kh-deliverable-file-references": "workspace:*",
+    "@kinetick-labs/kh-cordis-host-runner": "workspace:*",
+    "@kinetick-labs/kh-tool-cordis": "workspace:*",
+    "@kinetick-labs/kh-mcp-manager": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

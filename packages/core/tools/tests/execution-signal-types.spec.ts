@@ -1,6 +1,7 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import { defineTool } from '@kinetick-labs/kh-tools'
 import type {
   ToolDispatchExecution,
@@ -15,7 +16,7 @@ function inputAndExecutionContracts(
   run: ToolRunContext,
 ): void {
   // @ts-expect-error -- every typed invocation must supply a caller-owned signal.
-  const missingSignal: ToolExecutionInput = { callId: ToolCallId('missing'), name: 'probe', arguments: {} }
+  const missingSignal: ToolExecutionInput = { callId: brandString<ToolCallId>('missing'), name: 'probe', arguments: {} }
   void missingSignal
 
   // @ts-expect-error -- caller input is readonly after construction.

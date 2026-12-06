@@ -1,3 +1,4 @@
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,11 +11,14 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import LlmRuntime, { createUserMessage, LlmAdapter, LlmError, resolveRetryPolicy  } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, ResolvedRetryPolicy, StreamChunk } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import * as retry from '../src/index.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -60,10 +64,13 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
     ['@kinetick-labs/kh-llm', LlmRuntime],
-    ['@kinetick-labs/kh-session', SessionStore],
+    ['@kinetick-labs/kh-session-store', SessionStore],
+    ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
+
     ['@kinetick-labs/kh-system-prompt', SystemPrompt],
     ['@kinetick-labs/kh-tools', ToolRuntime],
+    ['@kinetick-labs/kh-tool-registry-native', NativeToolRegistry],
     ['@kinetick-labs/kh-agent', AgentRegistry],
     ['@kinetick-labs/kh-llm-retry', retry],
     ['@kinetick-labs/kh-agent-loop', AgentLoop],
@@ -90,10 +97,12 @@ describe('real Loader composition', () => {
   it('loads provider-supplied policy and records recovery through the shipping loop', { timeout: 60_000 }, async () => {
     const loaded = await loadYaml([
       "- name: '@kinetick-labs/kh-llm'",
-      "- name: '@kinetick-labs/kh-session'",
+      "- name: '@kinetick-labs/kh-session-store'",
+      "- name: '@kinetick-labs/kh-session-data-persisted'",
       "- name: '@kinetick-labs/kh-session-projection'",
       "- name: '@kinetick-labs/kh-system-prompt'",
       "- name: '@kinetick-labs/kh-tools'",
+      "- name: '@kinetick-labs/kh-tool-registry-native'",
       "- name: '@kinetick-labs/kh-agent'",
       "- name: '@kinetick-labs/kh-llm-retry'",
       "- name: '@kinetick-labs/kh-agent-loop'",
@@ -107,7 +116,7 @@ describe('real Loader composition', () => {
 
     const adapter = new TransientOnceAdapter()
     loaded.llm.registerAdapter(['mock'], adapter)
-    const agent = await loaded.agentLoop.create(SessionId('loader-retry'), { provider: 'mock', model: 'mock' })
+    const agent = await loaded.agentLoop.create(brandString<SessionId>('loader-retry'), { provider: 'mock', model: 'mock' })
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'recover' }], source: { kind: 'user' } }))
     await agent.whenIdle()
 

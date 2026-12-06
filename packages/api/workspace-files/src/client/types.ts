@@ -7,7 +7,7 @@
 import type {} from '@kinetick-labs/kh-client-resources/client'
 import type { WorkspaceFileStat } from '../types.ts'
 
-declare module '@kinetick-labs/kh-client-ui-slots' {
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface ResourceProtocolMap {
     /**
      * One workspace file's metadata, addressed as

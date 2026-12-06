@@ -3,14 +3,20 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
+  AGENTS_HOME_DIR_NAME,
+  DEFAULT_AGENTS_HOME_DISPLAY,
   DEFAULT_KH_HOME_DISPLAY,
   KH_HOME_DIR_NAME,
+  agentsHomeDisplay,
   canonicalizeWatchPath,
+  defaultAgentsHome,
   defaultKhHome,
   khCachePath,
   khHomeDisplay,
   khHomePath,
+  khPath,
   expandHomePath,
+  resolveAgentsHome,
   resolveKhHome,
 } from '@kinetick-labs/kh-home-paths'
 
@@ -57,6 +63,30 @@ describe('kh path helpers', () => {
     expect(khHomeDisplay('/some/other/root')).toBe('$KH_HOME')
   })
 
+  it('owns the shared default agents home directory name', () => {
+    expect(AGENTS_HOME_DIR_NAME).toBe('.agents')
+    expect(DEFAULT_AGENTS_HOME_DISPLAY).toBe('~/.agents')
+    expect(defaultAgentsHome()).toBe(join(homedir(), '.agents'))
+  })
+
+  it('resolves an explicit agents home before KH_AGENTS_HOME and the default', () => {
+    const envHome = join(homedir(), 'env-agents')
+
+    expect(resolveAgentsHome('/tmp/explicit-agents', { KH_AGENTS_HOME: '~/env-agents' })).toBe(resolve('/tmp/explicit-agents'))
+    expect(resolveAgentsHome(undefined, { KH_AGENTS_HOME: '~/env-agents' })).toBe(envHome)
+    expect(resolveAgentsHome(undefined, {})).toBe(defaultAgentsHome())
+  })
+
+  it('treats an empty or whitespace-only KH_AGENTS_HOME as unset', () => {
+    expect(resolveAgentsHome(undefined, { KH_AGENTS_HOME: '' })).toBe(defaultAgentsHome())
+    expect(resolveAgentsHome(undefined, { KH_AGENTS_HOME: '   ' })).toBe(defaultAgentsHome())
+  })
+
+  it('labels a resolved agents home by whether it is the default root', () => {
+    expect(agentsHomeDisplay(resolve(defaultAgentsHome()))).toBe('~/.agents')
+    expect(agentsHomeDisplay('/some/other/root')).toBe('$KH_AGENTS_HOME')
+  })
+
   it.each([
     [undefined, join(homedir(), '.kh')],
     ['', join(homedir(), '.kh')],
@@ -83,6 +113,25 @@ describe('kh path helpers', () => {
     } finally {
       vi.unstubAllEnvs()
     }
+  })
+
+  it.each([
+    [undefined, join(homedir(), '.kh')],
+    ['', join(homedir(), '.kh')],
+    ['~/env-kh', join(homedir(), 'env-kh')],
+    ['./relative-kh', resolve('./relative-kh')],
+  ] as const)('resolves category paths with KH_HOME=%j', (home, expectedHome) => {
+    vi.stubEnv('KH_HOME', home)
+    for (const category of ['config', 'data', 'state', 'cache', 'backup'] as const) {
+      expect(khPath(category)).toBe(join(expectedHome, category))
+      expect(khPath(category, 'owner', 'file.json')).toBe(join(expectedHome, category, 'owner', 'file.json'))
+    }
+  })
+
+  it('resolves a configured category home before the environment', () => {
+    vi.stubEnv('KH_HOME', '~/env-kh')
+    expect(khPath({ category: 'state', khHome: '~/explicit-kh' }, 'logs')).toBe(join(homedir(), 'explicit-kh', 'state', 'logs'))
+    expect(khPath({ category: 'data', khHome: undefined })).toBe(join(homedir(), 'env-kh', 'data'))
   })
 
   it('canonicalizes a watcher ancestor while preserving a missing suffix', async () => {

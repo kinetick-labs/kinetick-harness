@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
+import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { bindSnapshotSelector, RemoteError } from '@kinetick-labs/kh-client-test-runtime'
+import { allowAllAccess, bindSnapshotSelector, RemoteError } from '@kinetick-labs/kh-client-test-runtime'
 import type { SettingsNamespaceView } from '@kinetick-labs/kh-api-remotes/client'
 import { PermissionRow, type PermissionRowProps } from '../src/client/PermissionRow.tsx'
 import { zh } from '../src/client/locales.ts'
@@ -63,6 +64,9 @@ const runtime = {
   useSessionStatus,
   usePanelInfo, useSessionRetainInfo: () => undefined, useResource,
   useWorkspaces: (() => { throw new Error('unused') }) as never,
+  ...allowAllAccess,
+  useContextMenu: contextMenuHook(),
+  ...responsiveHooks(), ...themeHooks(),
 }
 
 function mount(controller: PermissionPresetSettingsController) {

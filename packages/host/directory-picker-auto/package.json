@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-host-directory-picker-auto",
-  "description": "Adaptive chooser of the directory-picker seam: resolves the host situation at boot and mounts the native or browse backend for the Kinetick Harness web GUI host",
-  "version": "0.2.1-alpha.1",
+  "description": "Adaptive directory picker: resolves the host situation at boot, mounts the native or browse backend, and advertises that choice to its browser half, which fills ui-workspace's directory flows with the matching surface Factory",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -18,33 +18,60 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
+  "kh": {
+    "client": {
+      "inject": [
+        "@kinetick-labs/kh-client-ui-renderer",
+        "@kinetick-labs/kh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@kinetick-labs/kh-client-ui-directory-picker-browse": "workspace:*",
-    "@kinetick-labs/kh-client-ui-directory-picker-native": "workspace:*",
-    "@kinetick-labs/kh-host-directory-picker-browse": "workspace:*",
-    "@kinetick-labs/kh-host-directory-picker-native": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
+    "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-directory-picker-browse": "workspace:*",
     "@kinetick-labs/kh-client-ui-directory-picker-native": "workspace:*",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
+    "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
     "@kinetick-labs/kh-host-directory-picker": "workspace:*",
     "@kinetick-labs/kh-host-directory-picker-browse": "workspace:*",
     "@kinetick-labs/kh-host-directory-picker-native": "workspace:*",
-    "@kinetick-labs/kh-host-webserver": "workspace:*"
+    "@kinetick-labs/kh-host-webserver": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "dependencies": {
     "@kinetick-labs/kh-launch-environment": "workspace:*"

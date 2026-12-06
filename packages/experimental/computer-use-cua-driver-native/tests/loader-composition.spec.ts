@@ -1,5 +1,7 @@
 /** Real Loader and AgentLoop composition with only external native/model fixtures. */
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -12,9 +14,12 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import ComputerUseRegistry from '@kinetick-labs/kh-computer-use'
 import LocalAttachmentStore from '@kinetick-labs/kh-attachment-local'
-import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
@@ -33,7 +38,7 @@ class VisualModel extends LlmAdapter {
   async * stream(options: GenerateOptions): AsyncIterable<StreamChunk> {
     this.requests.push(options)
     if (this.requests.length === 1) {
-      const call = { type: 'tool-call' as const, id: ToolCallId('native-window'), name: 'cua_driver_native__get_window_state', arguments: '{"pid":9,"window_id":7}' }
+      const call = { type: 'tool-call' as const, id: brandString<ToolCallId>('native-window'), name: 'cua_driver_native__get_window_state', arguments: '{"pid":9,"window_id":7}' }
       yield { type: 'block-start', index: 0, blockType: 'tool-call' }
       yield { type: 'block-end', index: 0, block: call }
       yield { type: 'finish', reason: { kind: 'tool-calls' } }
@@ -61,10 +66,13 @@ it('loads from cordis.yml and logs the native screenshot before the next model r
   const configPath = join(root, 'cordis.yml')
   const modules = new Map<string, unknown>([
     ['@kinetick-labs/kh-llm', LlmRuntime],
-    ['@kinetick-labs/kh-session', SessionStore],
+    ['@kinetick-labs/kh-session-store', SessionStore],
+    ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
+
     ['@kinetick-labs/kh-system-prompt', SystemPrompt],
     ['@kinetick-labs/kh-tools', ToolRuntime],
+    ['@kinetick-labs/kh-tool-registry-native', NativeToolRegistry],
     ['@kinetick-labs/kh-agent', AgentRegistry],
     ['@kinetick-labs/kh-agent-loop', AgentLoop],
     ['@kinetick-labs/kh-attachment-local', LocalAttachmentStore],
@@ -92,7 +100,7 @@ it('loads from cordis.yml and logs the native screenshot before the next model r
   for (const entry of context.loader.entries()) await entry.fiber?.await()
   const model = new VisualModel()
   context.llm.registerAdapter(['native-fixture'], model)
-  const agent = await context.agentLoop.create(SessionId('native-loader'), { provider: 'native-fixture', model: 'vision' })
+  const agent = await context.agentLoop.create(brandString<SessionId>('native-loader'), { provider: 'native-fixture', model: 'vision' })
   const idle: PromiseWithResolvers<void> = Promise.withResolvers()
   const stop = context.on('agent/status', ({ agent: subject, status }) => {
     if (subject === agent && status === 'idle') idle.resolve()
@@ -116,8 +124,8 @@ it('loads from cordis.yml and logs the native screenshot before the next model r
   expect(Buffer.from(stored.data).toString('base64')).toBe(screenshotBase64)
   expect(JSON.stringify(model.requests[1]?.messages)).toContain(JSON.stringify(image.attachment))
   expect(JSON.stringify(toolResult.content)).not.toContain(screenshotBase64)
-  const direct = await context.tools.execute({
-    agent, signal: new AbortController().signal, callId: ToolCallId('programmatic-window'),
+  const direct = await executeToolFixture(context, {
+    agent, signal: new AbortController().signal, callId: brandString<ToolCallId>('programmatic-window'),
     name: 'cua_driver_native__get_window_state', arguments: { pid: 9, window_id: 7 },
   })
   if (direct.isError) throw new Error('Programmatic native screenshot failed')

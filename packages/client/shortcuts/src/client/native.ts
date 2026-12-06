@@ -1,5 +1,5 @@
 /** Desktop gestures use live focus, modal state, and verified embedding ownership. */
-import { modalSelector } from '@kinetick-labs/kh-client-ui-primitives'
+import { modalSelector } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { DesktopKeyboardApi, ShortcutConfigSnapshot } from '../protocol.ts'
 import type { ShortcutRegistry } from './registry.ts'
 

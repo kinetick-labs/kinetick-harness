@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-token-meter",
   "description": "Replay-aware token measurement service (ctx.tokenMeter) for the Kinetick Harness",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -27,12 +27,17 @@
     "./estimate": {
       "types": "./lib/types/estimate.d.ts",
       "default": "./lib/types/estimate.js"
-    }
+    },
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -41,21 +46,26 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-retry": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-compaction-image-offload": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-compaction": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-retry": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-compaction-image-offload": "workspace:*"
+    "@kinetick-labs/kh-compaction-image-offload": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

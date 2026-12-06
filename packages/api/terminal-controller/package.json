@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-terminal-controller",
   "description": "Session-owned interactive terminals with shell discovery, screen recovery and typed Remote control",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -35,7 +35,8 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -57,10 +58,11 @@
     "@kinetick-labs/kh-deque": "workspace:*",
     "@kinetick-labs/kh-lazy-require": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "@xterm/headless": "^6.0.0",
     "@xterm/addon-serialize": "^0.14.0",
-    "zod": "^4.4.3"
+    "@xterm/headless": "^6.0.0",
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@kinetick-labs/kh-subprocess": "workspace:*",
@@ -71,6 +73,7 @@
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-remote-mock": "workspace:*",
@@ -80,16 +83,22 @@
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-subprocess-local": "workspace:*",
-    "@kinetick-labs/kh-util-crypto": "workspace:*"
+    "@kinetick-labs/kh-util-crypto": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ]
 }

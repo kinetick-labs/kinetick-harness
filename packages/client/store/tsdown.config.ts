@@ -1,6 +1,6 @@
 import { staticLinked } from '../tsdown.client.ts'
 
 export default staticLinked(
-  '@kinetick-labs/kh-client-store',
+  import.meta.dirname,
   ['lib/types/index.js'],
 )

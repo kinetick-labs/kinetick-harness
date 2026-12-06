@@ -2,11 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { runInNewContext } from 'node:vm'
 import AgentRegistry from '@kinetick-labs/kh-agent'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 function agent(id: string): Agent {
-  return { id: SessionId(id) } as Agent
+  return { id: brandString<SessionId>(id) } as Agent
 }
 
 async function harness(): Promise<{
@@ -15,6 +18,8 @@ async function harness(): Promise<{
   dispose: () => Promise<void>
 }> {
   const ctx = new Context()
+  await ctx.plugin(PersistedSessionDataService)
+  await ctx.plugin(SessionProjectionRegistry)
   const fiber = await ctx.plugin(AgentRegistry)
   return {
     ctx,

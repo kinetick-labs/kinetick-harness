@@ -13,7 +13,7 @@ import { act, render } from '@testing-library/react'
 import { Context } from '@deepseek-ai/cordis'
 import { useSyncExternalStore } from 'react'
 import type { SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
-import type { SessionProviderComponent, StoredEntry } from '@kinetick-labs/kh-client-ui-slots'
+import type { SessionProviderComponent, StoredEntry } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-session/client'
 import type {
   ScopedStandardSourceBinding, SlotRendererHost, SlotScopeAdapter, StandardSourceBinding,

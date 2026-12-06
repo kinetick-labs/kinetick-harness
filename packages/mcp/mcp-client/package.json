@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-mcp-client",
   "description": "MCP client bridge: connects to MCP servers and registers their tools on ctx.tools",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -18,53 +18,93 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-mcp-resources": "workspace:*",
-    "@kinetick-labs/kh-system-prompt": "workspace:*"
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-credentials": "workspace:*",
+    "@kinetick-labs/kh-authorization": "workspace:*",
+    "@kinetick-labs/kh-host-webserver": "workspace:*",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-output-retention": "workspace:*"
   },
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~",
-    "@modelcontextprotocol/client": "2.0.0",
-    "@kinetick-labs/kh-util-values": "workspace:*"
+    "@modelcontextprotocol/client": "2.2.0",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@modelcontextprotocol/core": "2.2.0",
+    "zod": "4.6.6"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-attachment-local": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
-    "@modelcontextprotocol/server-everything": "^2026.7.4",
-    "@modelcontextprotocol/server-filesystem": "^2026.7.4",
+    "@modelcontextprotocol/server-everything": "^2026.8.31",
+    "@modelcontextprotocol/server-filesystem": "^2026.8.31",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-http-proxy": "workspace:*",
-    "@modelcontextprotocol/server": "2.0.0",
+    "@modelcontextprotocol/server": "2.2.0",
     "@modelcontextprotocol/node": "2.0.0",
-    "zod": "^4.4.3",
     "@kinetick-labs/kh-mcp-resources": "workspace:*",
-    "@kinetick-labs/kh-system-prompt": "workspace:*"
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-credentials": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-authorization": "workspace:*",
+    "@kinetick-labs/kh-host-webserver": "workspace:*",
+    "@kinetick-labs/kh-credentials-local": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-output-retention": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@kinetick-labs/kh-mcp-resources": {
       "optional": true
     },
     "@kinetick-labs/kh-system-prompt": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-authorization": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-host-webserver": {
       "optional": true
     }
   }

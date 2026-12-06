@@ -10,8 +10,8 @@
 
 import { useEffect } from 'react'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
-import { IconAgentPresetOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
+import { IconAgentPresetOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the header actions).
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {} from '@kinetick-labs/kh-agent-preset-registry/types'

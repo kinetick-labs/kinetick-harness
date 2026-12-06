@@ -11,7 +11,6 @@
 - id: agent-instructions
   config:
     maxBytes: 65536
-    khHome: !!js process.cwd() + '/.kh'
 
 - id: session-persistence-jsonl
   config:
@@ -32,3 +31,9 @@
 - id: session-log-deepseek
   config:
     enabled: false
+
+- id: sandbox-policy
+  inject: []
+  config:
+    mode: !!js process.env.KH_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()

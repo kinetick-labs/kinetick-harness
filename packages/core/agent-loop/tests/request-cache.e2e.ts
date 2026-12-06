@@ -1,15 +1,21 @@
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@kinetick-labs/kh-tools'
+import ToolRuntime from '@kinetick-labs/kh-tools'
+import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
 
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 /**
  * With-key proof that log-derived requests translate into real provider cache hits: a
@@ -42,11 +48,14 @@ async function loopHarness(): Promise<Context> {
   const created = new Context()
   await created.plugin(LlmRuntime)
   await created.plugin(SessionStore)
+  await created.plugin(PersistedSessionDataService)
   await created.plugin(SessionProjectionRegistry)
   await created.plugin(SystemPrompt, { personaPrefix: SYSTEM })
   await created.plugin(ToolRuntime)
+  await created.plugin(NativeToolRegistry)
   await created.plugin(AgentRegistry)
   await created.plugin(AgentLoop, { agents: [] })
+  await created.plugin(KinetickAuth)
   await created.plugin(LlmKinetick)
   created.tools.register(defineContentToolFixture({
     name: 'lookup',
@@ -73,7 +82,7 @@ function waitForIdle(context: Context, agent: Agent): Promise<void> {
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)('log-derived request cache hits (real API)', () => {
   it('every request after the first hits the provider prefix cache', async () => {
     ctx = await loopHarness()
-    const agent = await ctx.agentLoop.create(SessionId('cache-e2e'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' })
+    const agent = await ctx.agentLoop.create(brandString<SessionId>('cache-e2e'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' })
 
     // Turn 1: forces a tool call → at least two steps (two model requests).
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Look up the key "deploy-color" with the lookup tool and tell me the value.' }], source: { kind: 'user' } }))

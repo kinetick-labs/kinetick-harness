@@ -1,0 +1,8 @@
+- insert:
+    - id: translator
+      name: '@kinetick-labs/kh-experimental-translator'
+    - id: cot-translation
+      name: '@kinetick-labs/kh-experimental-client-ui-cot-translation'
+      config:
+        provider: bing
+        targetLanguage: auto

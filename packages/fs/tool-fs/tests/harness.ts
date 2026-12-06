@@ -1,4 +1,5 @@
 import { Context } from '@deepseek-ai/cordis'
+import WorkingDirectory from '@kinetick-labs/kh-working-directory'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
@@ -6,6 +7,7 @@ import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import * as FsPolicy from '@kinetick-labs/kh-fs-observation-policy'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session
@@ -16,8 +18,10 @@ export async function fsHarness(fsCwd: string, persona = ''): Promise<Context> {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx, { systemPrompt: { personaPrefix: persona } })
   await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick)
   await ctx.plugin(LocalFileSystem, { cwd: fsCwd })
+  await ctx.plugin(WorkingDirectory, { defaultDirectory: fsCwd })
   await ctx.plugin(FsPolicy)
   await ctx.plugin(ToolFs)
   return ctx

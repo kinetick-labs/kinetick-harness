@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Authentification des requêtes Kinetick",
+    "description": "Choisit la clé API ou la connexion au compte pour chaque requête envoyée à Kinetick et fournit les en-têtes de la requête."
+  }
+}

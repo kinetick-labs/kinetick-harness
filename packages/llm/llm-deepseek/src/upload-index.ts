@@ -5,9 +5,8 @@ import { readFile, mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { withFileLock, writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
 import { resolveKhHome } from '@kinetick-labs/kh-home-paths'
-import { ImageVariantId } from '@kinetick-labs/kh-attachment'
-import type { AttachmentId, ImageVariantId as ImageVariantIdType } from '@kinetick-labs/kh-attachment'
-import { KinetickFileId, KinetickFileScope } from './file-id.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { AttachmentId, ImageVariantId as ImageVariantIdType } from '@kinetick-labs/kh-attachment/types'
 import type { KinetickFileId as KinetickFileIdType, KinetickFileScope as KinetickFileScopeType } from './file-id.ts'
 
 /** One durable remote upload mapping. Unix times are milliseconds. */
@@ -48,7 +47,7 @@ export function deepSeekFileScope(baseURL: string, credentials: string): Kinetic
     .update('\0')
     .update(credentials)
     .digest('hex')
-  return KinetickFileScope(digest)
+  return brandString<KinetickFileScopeType>(digest)
 }
 
 function absent(error: unknown): boolean {
@@ -70,10 +69,10 @@ function parseRecord(value: unknown): KinetickUploadRecord {
     throw new InvalidUploadIndexError('llm-deepseek: upload index contains an invalid record')
   }
   return {
-    scope: KinetickFileScope(record.scope),
+    scope: brandString<KinetickFileScopeType>(record.scope),
     attachmentId: record.attachmentId as AttachmentId,
-    variantId: ImageVariantId(record.variantId),
-    fileId: KinetickFileId(record.fileId),
+    variantId: brandString<ImageVariantIdType>(record.variantId),
+    fileId: brandString<KinetickFileIdType>(record.fileId),
     bytes: record.bytes as number,
     createdAt: record.createdAt as number,
     expiresAt: record.expiresAt as number,
@@ -120,9 +119,9 @@ export class KinetickUploadIndex {
     this.path = path
   }
 
-  private async load(): Promise<StoredIndex> {
+  private async load(signal?: AbortSignal): Promise<StoredIndex> {
     try {
-      return parseIndex(await readFile(this.path, 'utf8'))
+      return parseIndex(await readFile(this.path, { encoding: 'utf8', signal }))
     } catch (error: unknown) {
       if (absent(error) || error instanceof InvalidUploadIndexError) {
         return { formatVersion: 3, records: [] }
@@ -144,6 +143,7 @@ export class KinetickUploadIndex {
    * @param variantId - complete request-image transformation identity.
    * @param now - current Unix time in milliseconds.
    * @param refreshMarginMs - remaining lifetime below which a mapping is not reused.
+   * @param signal - cancellation of the index read.
    * @returns the mapping when it has enough lifetime remaining.
    */
   async get(
@@ -151,8 +151,9 @@ export class KinetickUploadIndex {
     variantId: ImageVariantIdType,
     now: number,
     refreshMarginMs: number,
+    signal?: AbortSignal,
   ): Promise<KinetickUploadRecord | undefined> {
-    const record = (await this.load()).records.find(candidate => (
+    const record = (await this.load(signal)).records.find(candidate => (
       candidate.scope === scope && candidate.variantId === variantId
     ))
     return record !== undefined && reusable(record, now, refreshMarginMs) ? record : undefined

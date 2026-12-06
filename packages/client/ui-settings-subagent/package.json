@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-subagent",
-  "description": "Settings page of Subagent delegation on the kh web client's Plugins page: recursion depth, parallel capacity, and the models agents may choose for subagents",
-  "version": "0.2.1-alpha.1",
+  "description": "Settings page of Subagent delegation on the kh web client's Plugins page: recursion depth, parallel capacity, the default Subagent model, and the models agents may choose for subagents",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -47,6 +48,7 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
+    "@kinetick-labs/kh-api-settings-controller": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
@@ -55,12 +57,15 @@
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0"
+    "react": "^19.3.1"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

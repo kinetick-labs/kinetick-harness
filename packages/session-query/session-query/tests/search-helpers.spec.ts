@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, ToolCallId , createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage, type ToolCallId, createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import SessionStore, {
+import {
   SESSION_FORMAT_VERSION,
-  SessionId,
+  type SessionId,
   SessionSeq,
 } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import {
   buildSessionEventRecords,
@@ -28,10 +32,10 @@ declare module '@kinetick-labs/kh-llm' {
   }
 }
 
-const id = SessionId('session')
+const id = brandString<SessionId>('session')
 
 function header(value: string, extra: Partial<SessionHeader> = {}): SessionHeader {
-  return { version: SESSION_FORMAT_VERSION, id: SessionId(value), createdAt: 10, isSeeded: false, ...extra }
+  return { version: SESSION_FORMAT_VERSION, id: brandString<SessionId>(value), createdAt: 10, isSeeded: false, ...extra }
 }
 
 function expectCode(code: SessionQueryErrorCode): Error {
@@ -40,7 +44,7 @@ function expectCode(code: SessionQueryErrorCode): Error {
 
 describe('session-query semantic extraction', () => {
   it('extracts first-party message, tool, todo, and failure detail', () => {
-    const callId = ToolCallId('call')
+    const callId = brandString<ToolCallId>('call')
     const messageContent: SessionEvent<'user/message'>['data']['content'] = [
       { type: 'text', text: ' visible ' },
       { type: 'reasoning', text: 'thought' },
@@ -196,13 +200,13 @@ describe('session-query document and filter helpers', () => {
   })
 
   it('applies every session clause with OR values and validates closed values', () => {
-    const parent = SessionId('parent')
+    const parent = brandString<SessionId>('parent')
     const records = [
       { header: header('a', { cwd: '/a', parentSession: parent }), live: true, persisted: false, marker: 1 },
       { header: header('b', { createdAt: 20 }), live: false, persisted: true, marker: 2 },
     ]
     expect(filterSessionResults(records, [
-      { kind: 'id', values: [SessionId('a'), SessionId('x')] },
+      { kind: 'id', values: [brandString<SessionId>('a'), brandString<SessionId>('x')] },
       { kind: 'cwd', values: ['/a', null] },
       { kind: 'created-at', from: 5, to: 15 },
       { kind: 'parent', values: [parent, null] },
@@ -288,9 +292,10 @@ describe('session-query document and filter helpers', () => {
   it('exposes the scan path on the combined query service', async () => {
     const ctx = new Context()
     await ctx.plugin(SessionStore)
+    await ctx.plugin(PersistedSessionDataService)
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(TestSessionQueryEngine)
-    const session = ctx.sessions.create(id)
+    const session = await createLiveSession(ctx, { id: id })
     session.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'Alpha\n beta' }], source: { kind: 'user' },
     }), { surfaceOp: 'append' })
@@ -305,9 +310,10 @@ describe('session-query document and filter helpers', () => {
 it('registers exact and abstract search behavior under one ctx key', async () => {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   const fiber = await ctx.plugin(TestSessionQueryEngine)
-  const session = ctx.sessions.create(id)
+  const session = await createLiveSession(ctx, { id: id })
   await expect(ctx.sessionQuery.searchSessions({ query: 'AI' })).resolves.toEqual({ items: [] })
   await expect(ctx.sessionQuery.searchEvents({ sessionId: id, query: 'AI' }))
     .resolves.toEqual({ session: session.header, items: [] })

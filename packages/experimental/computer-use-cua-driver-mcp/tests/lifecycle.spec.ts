@@ -1,8 +1,12 @@
 /** The external MCP process is replaced by barriers to pin disposal ordering. */
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import ComputerUse from '@kinetick-labs/kh-computer-use'
-import { ComputerUseProviderName } from '@kinetick-labs/kh-computer-use/brand'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ComputerUseProviderName } from '@kinetick-labs/kh-computer-use/types'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 
@@ -40,8 +44,11 @@ async function context(): Promise<Context> {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(ComputerUse)
+  await ctx.plugin(PersistedSessionDataService)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
   return ctx
 }
 
@@ -56,7 +63,7 @@ describe('installed Cua Driver ownership', () => {
       expect(ctx.computerUse.providerName).toBe('cua-driver-mcp')
       await expect(ctx.plugin(Provider, {})).rejects.toThrow('already registered')
       expect(fake.start).toHaveBeenCalledTimes(1)
-      expect(() => ctx.computerUse.register(ComputerUseProviderName('another-driver'))).toThrow('already registered')
+      expect(() => ctx.computerUse.register(brandString<ComputerUseProviderName>('another-driver'))).toThrow('already registered')
     } finally {
       ready.resolve()
       await first

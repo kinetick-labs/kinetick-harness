@@ -1,12 +1,14 @@
 /** Release family discovery, publish order, tag naming, and the bump judgements. */
 
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { officialClientBuildEnvironment, writeClientBuildRecord } from '../client-build-environment.ts'
+import { ON_DEMAND_BUNDLES } from '../../packages/util/official-bundles/src/bundles.ts'
 import { releaseFamily, type ReleaseMember } from './families.ts'
-import { compareVersions, nextVendorVersion, planShared, reachesPayload } from './bump.ts'
+import { compareVersions, nextVendorVersion, planPerPackage, planShared, reachesPayload } from './bump.ts'
 
 /**
  * A release member standing in for a manifest on disk.
@@ -48,30 +50,93 @@ describe('release families', () => {
     expect(members
       .filter(member => member.directory.startsWith('packages/experimental/'))
       .map(member => member.name)).toEqual([
-      '@kinetick-labs/kh-experimental-agent-team-profile',
-      '@kinetick-labs/kh-experimental-agent-team',
       '@kinetick-labs/kh-experimental-api-speech-to-text',
       '@kinetick-labs/kh-experimental-auto-review',
+      '@kinetick-labs/kh-experimental-badge-skill-bundle',
       '@kinetick-labs/kh-experimental-browser-use-chrome-devtools-mcp',
       '@kinetick-labs/kh-experimental-browser-use-playwright-mcp',
       '@kinetick-labs/kh-experimental-browser-use-runtime',
       '@kinetick-labs/kh-experimental-browser-use-stagehand-native',
       '@kinetick-labs/kh-experimental-claude-code-mods',
-      '@kinetick-labs/kh-experimental-client-ui-agent-team',
       '@kinetick-labs/kh-experimental-client-ui-claude-code-mods',
+      '@kinetick-labs/kh-client-ui-connectors',
+      '@kinetick-labs/kh-experimental-client-ui-cot-translation',
+      '@kinetick-labs/kh-client-ui-environment',
+      '@kinetick-labs/kh-experimental-client-ui-forge',
+      '@kinetick-labs/kh-client-ui-im-connector',
+      '@kinetick-labs/kh-client-ui-office-frame-forwarding',
+      '@kinetick-labs/kh-client-ui-read-aloud',
+      '@kinetick-labs/kh-client-ui-sidechat',
+      '@kinetick-labs/kh-experimental-client-ui-stats',
       '@kinetick-labs/kh-experimental-client-ui-voice-input',
       '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp',
       '@kinetick-labs/kh-experimental-computer-use-cua-driver-native',
+      '@kinetick-labs/kh-experimental-cot-translation-bundle',
+      '@kinetick-labs/kh-cua-bundle',
+      '@kinetick-labs/kh-cua-macos',
+      '@kinetick-labs/kh-cua-mcp',
+      '@kinetick-labs/kh-cua-windows',
+      '@kinetick-labs/kh-cua',
+      '@kinetick-labs/kh-deepseek-chat-import',
+      '@kinetick-labs/kh-environment-local',
+      '@kinetick-labs/kh-environment-ssh-config',
+      '@kinetick-labs/kh-environment-ssh',
+      '@kinetick-labs/kh-environment',
+      '@kinetick-labs/kh-experimental-forge-bundle',
+      '@kinetick-labs/kh-experimental-forge-github',
+      '@kinetick-labs/kh-forge-gitlab',
+      '@kinetick-labs/kh-experimental-forge-session',
+      '@kinetick-labs/kh-experimental-forge',
+      '@kinetick-labs/kh-frame-forwarding',
+      '@kinetick-labs/kh-hook-protocol',
+      '@kinetick-labs/kh-hooks-claude-code',
+      '@kinetick-labs/kh-hooks-codex',
+      '@kinetick-labs/kh-im-bundle',
+      '@kinetick-labs/kh-im-connector-lark',
+      '@kinetick-labs/kh-im-connector-qq',
+      '@kinetick-labs/kh-im-connector',
+      '@kinetick-labs/kh-im-session-commands',
+      '@kinetick-labs/kh-im-telegram-store',
+      '@kinetick-labs/kh-im',
       '@kinetick-labs/kh-experimental-inspector-profile',
       '@kinetick-labs/kh-experimental-inspector',
-      '@kinetick-labs/kh-experimental-ptc-runtime-python',
+      '@kinetick-labs/kh-experimental-liveshare-protocol',
+      '@kinetick-labs/kh-experimental-liveshare',
+      '@kinetick-labs/kh-llm-mock',
+      '@kinetick-labs/kh-office-frame-forwarding-bundle',
+      '@kinetick-labs/kh-experimental-plugin-market-bundle',
+      '@kinetick-labs/kh-experimental-ralph-bundle',
+      '@kinetick-labs/kh-read-aloud-bundle',
+      '@kinetick-labs/kh-read-aloud',
+      '@kinetick-labs/kh-sandbox-policy-git',
+      '@kinetick-labs/kh-session-auto-resume',
       '@kinetick-labs/kh-experimental-session-inspector',
+      '@kinetick-labs/kh-experimental-session-search',
+      '@kinetick-labs/kh-session-title-all-prompts-llm',
+      '@kinetick-labs/kh-experimental-session-titles-bundle',
+      '@kinetick-labs/kh-skill-badge',
+      '@kinetick-labs/kh-speech-to-text-deepseek',
       '@kinetick-labs/kh-experimental-speech-to-text-sensevoice',
       '@kinetick-labs/kh-experimental-speech-to-text',
-      '@kinetick-labs/kh-experimental-tool-agent-team',
+      '@kinetick-labs/kh-experimental-subagent-oar',
+      '@kinetick-labs/kh-experimental-terminal-bundle',
+      '@kinetick-labs/kh-terminal-panel',
+      '@kinetick-labs/kh-text-to-speech-deepseek',
+      '@kinetick-labs/kh-text-to-speech',
+      '@kinetick-labs/kh-timeline',
+      '@kinetick-labs/kh-tool-environment',
+      '@kinetick-labs/kh-tool-ralph',
+      '@kinetick-labs/kh-tool-session-query',
+      '@kinetick-labs/kh-experimental-tool-subagent-oar',
+      '@kinetick-labs/kh-tool-terminal',
+      '@kinetick-labs/kh-experimental-tool-worktree',
+      '@kinetick-labs/kh-experimental-translator',
       '@kinetick-labs/kh-experimental-voice-input-bundle',
+      '@kinetick-labs/kh-webhook-github',
+      '@kinetick-labs/kh-webhook',
       '@kinetick-labs/kh-experimental-webworker-packer',
       '@kinetick-labs/kh-experimental-webworker-runtime',
+      '@kinetick-labs/kh-experimental-worktree',
     ])
   })
 
@@ -218,6 +283,52 @@ describe('release families', () => {
     ])
   })
 
+  it('publishes on-demand catalog members before kh without adding installed dependencies', () => {
+    const kh = member('apps/cli', '@kinetick-labs/kh')
+    const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name))
+    const plan = releaseFamily('kh').publishOrder([kh, ...providers])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), kh.name])
+    expect(kh.manifest).toEqual({})
+    expect(plan.droppedPeerEdges).toEqual([])
+  })
+
+  it('rejects an advertised provider missing from the public release family', () => {
+    expect(() => releaseFamily('kh').publishOrder([member('apps/cli', '@kinetick-labs/kh')]))
+      .toThrow('Official catalog prerequisite')
+  })
+
+  it('keeps catalog prerequisites ahead of a kh peer declaration', () => {
+    const kh = member('apps/cli', '@kinetick-labs/kh')
+    const providers = ON_DEMAND_BUNDLES.map(name => member(`packages/subagent/${name}`, name, {
+      peerDependencies: { '@kinetick-labs/kh': 'workspace:*' },
+    }))
+    const plan = releaseFamily('kh').publishOrder([kh, ...providers])
+    expect(plan.order.map(entry => entry.name)).toEqual([...ON_DEMAND_BUNDLES.toSorted(), kh.name])
+    expect(plan.droppedPeerEdges).toEqual(ON_DEMAND_BUNDLES.toSorted().map(name => ({ consumer: name, peer: kh.name })))
+  })
+
+  it.each(['dependencies', 'optionalDependencies', 'peerDependencies'])(
+    'requires exact packed KH %s while preserving external ranges', (section) => {
+      const pkg = member('packages/example/provider', '@kinetick-labs/kh-provider')
+      const family = releaseFamily('kh')
+      const manifest = { name: pkg.name, version: pkg.version, [section]: { '@kinetick-labs/kh-tools': pkg.version, external: '^4.0.0' } }
+      expect(() => { family.validatePackedManifest(pkg, manifest) }).not.toThrow()
+      for (const range of ['workspace:*', '^0.0.1', '~0.0.1', '0.0.2', '*']) {
+        expect(() => { family.validatePackedManifest(pkg, { ...manifest, [section]: { '@kinetick-labs/kh-tools': range } }) })
+          .toThrow(`packed ${section}.@kinetick-labs/kh-tools must equal`)
+      }
+    },
+  )
+
+  it('checks packed identities and preserves independent vendor versions', () => {
+    const pkg = member('vendor/example', '@deepseek-ai/example')
+    const family = releaseFamily('vendor')
+    expect(() => { family.validatePackedManifest(pkg, { name: pkg.name, version: pkg.version, dependencies: { '@kinetick-labs/kh-tools': '^4.0.0' } }) })
+      .not.toThrow()
+    expect(() => { family.validatePackedManifest(pkg, { name: '@deepseek-ai/other', version: pkg.version }) }).toThrow('packed identity')
+    expect(() => { family.validatePackedManifest(pkg, { name: pkg.name, version: '0.0.2' }) }).toThrow('packed identity')
+  })
+
   it('reports a runtime dependency cycle instead of emitting an arbitrary order', () => {
     const kh = releaseFamily('kh')
     const members = [
@@ -314,16 +425,35 @@ describe('release families', () => {
     ])
   })
 
-  it('applies the harness payload policy to kh and keeps upstream payloads for vendored packages', () => {
+  it('accepts the harness payload and keeps upstream payloads for vendored packages', () => {
     const kh = releaseFamily('kh')
     const vendor = releaseFamily('vendor')
     const harness = member('packages/a/library', '@kinetick-labs/kh-library')
     const vendored = member('vendor/cordis', '@deepseek-ai/cordis')
 
-    expect(() => { kh.validatePayload(harness, ['package/lib/index.js', 'package/src/index.ts']) })
-      .toThrow(/publishes source file/)
+    expect(() => { kh.validatePayload(harness, ['package/lib/index.js', 'package/lib/index.js.map', 'package/src/index.ts']) }).not.toThrow()
     expect(() => { vendor.validatePayload(vendored, ['package/lib/index.js', 'package/src/index.ts']) }).not.toThrow()
     expect(() => { vendor.validatePayload(vendored, []) }).toThrow(/empty tarball/)
+  })
+
+  it('requires the installed package payload the build stages', () => {
+    const kh = releaseFamily('kh')
+    const installed = member('apps/cli', '@kinetick-labs/kh')
+
+    expect(() => { kh.validatePayload(installed, ['package/lib/index.js', 'package/src/bin.ts']) })
+      .toThrow(/@deepseek-ai\/kh packed no documentation/)
+    expect(() => { kh.validatePayload(installed, ['package/lib/index.js', 'package/docs/guide.md', 'package/src/bin.ts']) })
+      .toThrow(/@deepseek-ai\/kh packed no upgrade guide index/)
+    const docs = ['package/docs/guide.md', 'package/docs/upgrade-guide/README.md']
+    expect(() => { kh.validatePayload(installed, ['package/lib/index.js', ...docs]) })
+      .toThrow(/@deepseek-ai\/kh packed no source/)
+    expect(() => { kh.validatePayload(installed, ['package/lib/index.js', ...docs, 'package/src/bin.ts']) })
+      .not.toThrow()
+  })
+
+  it('requires a staged documentation tree only for the family that publishes it', () => {
+    expect(releaseFamily('kh').requiresStagedKhDocs).toBe(true)
+    expect(releaseFamily('vendor').requiresStagedKhDocs).toBe(false)
   })
 
   it('drives the installed entry only for the family that publishes one', () => {
@@ -357,6 +487,35 @@ describe('vendored version baseline', () => {
     expect(nextVendorVersion('4.0.0-rc.7', '4.0.1-rc.1', 'rc.2')).toBe('4.0.1-rc.2')
     expect(nextVendorVersion('4.0.0-rc.7', '4.0.1-rc.1')).toBe('4.0.1')
     expect(nextVendorVersion('4.0.0-rc.7', '4.0.1')).toBe('4.0.2')
+  })
+
+  it('reads every member at the last Cordis release tag, not at its own tags', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kh-release-vendor-'))
+    roots.push(root)
+    const git = (...args: string[]) => execFileSync('git', ['-C', root, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', ...args])
+    const manifest = (directory: string, name: string, version: string) => {
+      write(join(root, directory, 'package.json'), `${JSON.stringify({ name, version })}\n`)
+    }
+    git('init', '-q')
+    manifest('vendor/cordis', '@deepseek-ai/cordis', '4.2.0-alpha.1')
+    manifest('vendor/cosmokit', '@deepseek-ai/cosmokit', '1.10.0-alpha.1')
+    git('add', '-A')
+    git('commit', '-q', '-m', 'release')
+    // Only the Cordis tag marks the release; cosmokit's own newest tag is older.
+    git('tag', 'vendor-cordis-v4.2.0-alpha.1')
+    git('tag', 'vendor-cosmokit-v1.8.6-alpha.2')
+    manifest('vendor/im/core', '@deepseek-ai/cordis-plugin-im-core', '5.0.0-alpha.0')
+    git('add', '-A')
+    git('commit', '-q', '-m', 'add im')
+
+    const members = releaseFamily('vendor').members(root)
+    const planned = planPerPackage(releaseFamily('vendor'), root, members, 'alpha.2')
+
+    expect(planned.map(entry => [entry.label, entry.to])).toEqual([
+      ['vendor/cordis', '4.2.0-alpha.2'],
+      ['vendor/cosmokit', '1.10.0-alpha.2'],
+      ['vendor/im/core', '5.0.1-alpha.2'],
+    ])
   })
 })
 

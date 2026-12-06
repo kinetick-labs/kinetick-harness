@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-subagent",
   "description": "Subagent conversation catalog, continuation routing UI, and '@' reference source",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -33,9 +34,11 @@
         "@kinetick-labs/kh-client-resources",
         "@kinetick-labs/kh-client-ui-chat",
         "@kinetick-labs/kh-client-ui-conversation",
-        "@kinetick-labs/kh-client-ui-primitives",
-        "@kinetick-labs/kh-client-ui-sidebar-right",
         "@kinetick-labs/kh-client-ui-input-trigger",
+        "@kinetick-labs/kh-client-ui-primitives",
+        "@kinetick-labs/kh-client-ui-session-panel",
+        "@kinetick-labs/kh-client-ui-session-status",
+        "@kinetick-labs/kh-client-ui-sidebar-right",
         "@kinetick-labs/kh-client-ui-workspace"
       ],
       "platform": "web"
@@ -50,32 +53,37 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-api-session-controller": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-resources": "workspace:*",
+    "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-input-trigger": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session-panel": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session-status": "workspace:*",
+    "@kinetick-labs/kh-client-ui-sidebar-right": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-subagent": "workspace:*",
     "@kinetick-labs/kh-token-meter": "workspace:*",
-    "@types/react": "~18.3.1",
-    "@types/react-dom": "~18.3.0",
-    "@deepseek-ai/cordis": "workspace:~",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "@kinetick-labs/kh-api-session-controller": "workspace:*",
-    "@kinetick-labs/kh-client-connection": "workspace:*",
-    "@kinetick-labs/kh-session": "workspace:*",
-    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
-    "@kinetick-labs/kh-client-ui-sidebar-right": "workspace:*",
-    "@kinetick-labs/kh-client-ui-session": "workspace:*",
-    "@kinetick-labs/kh-client-ui-workspace": "workspace:*"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

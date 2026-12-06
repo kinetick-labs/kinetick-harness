@@ -1,6 +1,6 @@
 /** Decorative occupant for the task-manager sidebar entry. */
-import { IconClockOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
+import { IconClockOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar/client'
 
 /**

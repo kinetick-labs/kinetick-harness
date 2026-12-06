@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-inspector",
   "description": "Experimental cross-realm CDP hub for Host debugging and Client Runtime inspection",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -42,39 +42,36 @@
     "lib/client.*.js",
     "lib/worker.js",
     "lib/devtools/**",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
     "@kinetick-labs/kh-app-boot": "workspace:*",
-    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-util-crypto": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "open": "^11.0.0",
+    "open": "^11.0.2",
     "serve-static": "^2.2.1",
-    "ws": "^8.21.0"
+    "ws": "^8.21.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@kinetick-labs/kh-client-modules": "workspace:*",
-    "@kinetick-labs/kh-client-connection": "workspace:*",
-    "@kinetick-labs/kh-host-webserver": "workspace:*"
+    "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
     "chrome-devtools-frontend": "1.0.1638082",
     "@types/serve-static": "^2.2.0",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
-    "@testing-library/react": "^16.1.0",
+    "@testing-library/react": "^16.3.3",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
-    "@types/react": "~18.3.1",
     "@kinetick-labs/kh-client-ui-layout": "workspace:*",
     "@kinetick-labs/kh-client-shortcuts": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
@@ -83,6 +80,8 @@
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@types/ws": "^8.18.1",
     "playwright": "^1.49.0",
-    "tsx": "^4.19.2"
+    "tsx": "^4.23.13",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-client-modules": "workspace:*"
   }
 }

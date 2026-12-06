@@ -4,7 +4,8 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { CommandDefinitionId } from '@kinetick-labs/kh-commands/brand'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { CommandDefinitionId } from '@kinetick-labs/kh-commands/types'
 import { ManualCompactionError } from '@kinetick-labs/kh-compaction'
 import type { CommandInvocation, CommandResult } from '@kinetick-labs/kh-commands'
 
@@ -99,7 +100,7 @@ export function apply(ctx: Context): void {
     // invocation can enter while already-started handler promises quiesce.
     yield async () => { await Promise.allSettled(active) }
     yield ctx.commands.register({
-      definitionId: CommandDefinitionId('@kinetick-labs/kh-command-compact'),
+      definitionId: brandString<CommandDefinitionId>('@kinetick-labs/kh-command-compact'),
       name: 'compact',
       description: 'Compact older conversation history',
       handler,

@@ -8,23 +8,24 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import type { ToolExecution } from '@kinetick-labs/kh-tools'
 import { ShellEnvRegistry } from '@kinetick-labs/kh-shell-env'
 import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const testToolSignal = new AbortController().signal
 
-afterEach(() => vi.unstubAllEnvs())
+afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks() })
 
 function execution(sessionId?: string): ToolExecution {
   return {
     signal: testToolSignal,
     token: Symbol('bash-env-test') as ToolExecution['token'],
-    callId: ToolCallId('bash-env-call'),
-    rootCallId: ToolCallId('bash-env-call'),
+    callId: brandString<ToolCallId>('bash-env-call'),
+    rootCallId: brandString<ToolCallId>('bash-env-call'),
     name: 'bash',
     arguments: { command: 'true' },
     ...(sessionId === undefined
@@ -46,28 +47,44 @@ describe('ShellEnvRegistry', () => {
 
     expect(registry.collect(execution())).toEqual({
       KH_HOME: resolve('./test-kh-home'),
+      KH_NODE_EXECUTABLE: process.execPath,
       KH_SHELL: '1',
     })
     expect(registry.collect(execution('session-a'))).toEqual({
       KH_HOME: resolve('./test-kh-home'),
+      KH_NODE_EXECUTABLE: process.execPath,
       KH_SESSION_ID: 'session-a',
       KH_SHELL: '1',
     })
   })
 
-  it('collects the launcher-provided profile name and directory when a profile context exists', () => {
+  it('omits the Node executable inside a single-executable application', () => {
+    vi.spyOn(process, 'getBuiltinModule').mockReturnValue({ isSea: () => true })
+    expect(new ShellEnvRegistry(new Context()).collect(execution())).not.toHaveProperty('KH_NODE_EXECUTABLE')
+  })
+
+  it('keeps the Node executable where the runtime answers no single-executable module', () => {
+    vi.spyOn(process, 'getBuiltinModule').mockReturnValue(undefined)
+    expect(new ShellEnvRegistry(new Context()).collect(execution()).KH_NODE_EXECUTABLE).toBe(process.execPath)
+  })
+
+  it('collects the launcher-provided profile name, directory, and installation directory when a profile context exists', () => {
     const ctx = new Context()
     ctx.provide('profileContext', {
       name: 'web', dir: '/profiles/web', patchPath: '/profiles/web/cordis.patch.yml', installAnchor: '/kh/package.json',
-      cwd: '/work', home: '/home', startedBundles: [], overlays: [], telemetryDisabledEnv: undefined,
+      cwd: '/work', home: '/home', startedBundles: [], overlayPaths: [], telemetryDisabledEnv: undefined,
     })
     const registry = new ShellEnvRegistry(ctx, { khHome: './test-kh-home' })
-    expect(registry.collect(execution())).toMatchObject({ KH_PROFILE: 'web', KH_PROFILE_DIR: '/profiles/web' })
-    expect(() => registry.register({
-      name: 'profile-claimer',
-      variables: { KH_PROFILE: { description: 'Reserved key.' } },
-      resolve: () => ({}),
-    })).toThrow(/reserved key "KH_PROFILE"/)
+    expect(registry.collect(execution())).toMatchObject({
+      KH_INSTALL_DIR: '/kh', KH_PROFILE: 'web', KH_PROFILE_DIR: '/profiles/web',
+    })
+    for (const key of ['KH_PROFILE', 'KH_INSTALL_DIR', 'KH_NODE_EXECUTABLE']) {
+      expect(() => registry.register({
+        name: `${key}-claimer`,
+        variables: { [key]: { description: 'Reserved key.' } },
+        resolve: () => ({}),
+      })).toThrow(new RegExp(`reserved key "${key}"`))
+    }
   })
 
   it('resolves KH_HOME from the ambient override or the user-home default', () => {
@@ -176,6 +193,7 @@ describe('ShellEnvRegistry', () => {
     })
 
     expect(() => registry.collect(execution())).toThrow(/drifted-provider.*KH_UNDECLARED/)
+    expect(() => registry.collect(execution())).toThrow(expect.objectContaining({ name: 'ShellEnvError', code: 'SHELL_ENV_CONTRIBUTION_INVALID' }))
   })
 
   it('rejects non-string values returned by a contributor', () => {
@@ -187,6 +205,7 @@ describe('ShellEnvRegistry', () => {
     })
 
     expect(() => registry.collect(execution())).toThrow(/wrong-value-type.*non-string.*KH_STRING/)
+    expect(() => registry.collect(execution())).toThrow(expect.objectContaining({ name: 'ShellEnvError', code: 'SHELL_ENV_CONTRIBUTION_INVALID' }))
   })
 
   it('removes an effect-scoped contributor when its plugin is disposed', async () => {

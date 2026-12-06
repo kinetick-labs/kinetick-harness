@@ -1,0 +1,87 @@
+{
+  "name": "@kinetick-labs/kh-plugin-recommendations",
+  "description": "Official plugin suggestions with explicit user activation and persistent conversation decisions",
+  "version": "0.2.3-alpha.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/extensions/plugin-recommendations"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./skills/*.md": "./skills/*.md"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-app-boot": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-skill": "workspace:*"
+  },
+  "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-app-boot": "workspace:*",
+    "@kinetick-labs/kh-package-manifest": "workspace:*",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
+    "@kinetick-labs/kh-skill": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
+  },
+  "dependencies": {
+    "zod": "4.6.6",
+    "@kinetick-labs/kh-client-ui-plugin-recommendations": "workspace:*",
+    "@kinetick-labs/kh-action-cards": "workspace:*",
+    "@kinetick-labs/kh-client-ui-action-cards": "workspace:*",
+    "@kinetick-labs/kh-official-bundles": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "skills/*.md",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "icon": "./icon.svg"
+}

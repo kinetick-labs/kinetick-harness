@@ -2,14 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { TokenUsage } from '@kinetick-labs/kh-llm'
-import SessionStore from '@kinetick-labs/kh-session'
-import type { Session, SessionSeq } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import type { Session, SessionId, SessionSeq } from '@kinetick-labs/kh-session'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import type { ContextPressureProjection, TokenUsageProjection } from '@kinetick-labs/kh-token-meter/client'
-import { RetryId } from '@kinetick-labs/kh-llm-retry'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { RetryId } from '@kinetick-labs/kh-llm-retry/types'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import { CompactionId } from '@kinetick-labs/kh-compaction'
+import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {
@@ -31,9 +34,10 @@ async function harness(): Promise<{
 }> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   const meterFiber = await ctx.plugin(TokenMeter)
-  return { ctx, session: ctx.sessions.create(), meterFiber }
+  return { ctx, session: await createLiveSession(ctx, { id: brandString<SessionId>('token-usage-harness') }), meterFiber }
 }
 
 function startStep(session: Session, turn: number, step: number): void {
@@ -90,7 +94,7 @@ function appendSummaryMeter(ctx: Context, session: Session, start: SessionSeq, e
   const endIdx = nodes.findIndex(node => node.seq === end)
   const shadowed = nodes.slice(startIdx, endIdx + 1)
   session.append('compaction/summary', {
-    compactionId: CompactionId('token-usage-summary'),
+    compactionId: brandString<CompactionId>('token-usage-summary'),
     summary: [{ type: 'text', text: 'summary' }],
     shadowedRange: { start, end },
     shadowedSeqs: shadowed.map(node => node.seq),
@@ -105,7 +109,7 @@ describe('tokenUsage session projection', () => {
     const { ctx, session } = await harness()
     expect(projected(ctx, session)).toEqual(ZERO)
     session.append('llm/retry-started', {
-      retryId: RetryId('token-meter-no-usage-retry'),
+      retryId: brandString<RetryId>('token-meter-no-usage-retry'),
       turn: 1,
       step: 1,
       retry: 1,
@@ -164,7 +168,7 @@ describe('tokenUsage session projection', () => {
 
   it('accumulates retried attempts while replacing samples within each attempt', async () => {
     const { ctx, session } = await harness()
-    const retryId = RetryId('token-meter-retry')
+    const retryId = brandString<RetryId>('token-meter-retry')
     session.append('turn/start', { turn: 1 })
     startStep(session, 1, 1)
     usageChunk(session, {
@@ -361,14 +365,14 @@ function appendAssistant(
 describe('contextPressure session projection', () => {
   it('serves no pressure or capacity for an empty log', async () => {
     const { ctx, session } = await harness()
-    expect(pressure(ctx, session)).toEqual({})
+    expect(ctx.tokenMeter.contextPressure(session)).toEqual({})
   })
 
   it('does not synthesize zero pressure before a provider usage sample', async () => {
     const { ctx, session } = await harness()
     startStep(session, 1, 1)
     recordContext(session, 'small', 64_000)
-    expect(pressure(ctx, session)).toEqual({ contextWindow: 64_000 })
+    expect(ctx.tokenMeter.contextPressure(session)).toEqual({ contextWindow: 64_000 })
   })
 
   it('sums prompt-side buckets and excludes response output', async () => {
@@ -382,7 +386,8 @@ describe('contextPressure session projection', () => {
     }, 1, 1)
     // Output is deliberately absent: occupancy describes the prompt that was
     // sent, so it holds still while the response streams.
-    expect(pressure(ctx, session).pressureTokens).toBe(125)
+    expect(ctx.tokenMeter.contextPressure(session)).toEqual({ pressureTokens: 125 })
+    expect(pressure(ctx, session)).toEqual({ pressureTokens: 125, projectedTokens: 125 })
   })
 
   it('replaces pressure with the newest request rather than accumulating', async () => {
@@ -446,7 +451,7 @@ describe('contextPressure session projection', () => {
     const checkpoint = JSON.parse(JSON.stringify(
       ctx.sessionProjections.checkpoint(session),
     )) as ReturnType<typeof ctx.sessionProjections.checkpoint>
-    expect(checkpoint.contextPressure?.ver).toBe(5)
+    expect(checkpoint.contextPressure?.ver).toBe(6)
 
     await meterFiber.dispose()
     expect(ctx.sessionProjections.snapshot(session).values).not.toHaveProperty('contextPressure')

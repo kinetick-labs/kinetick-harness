@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-fs-sandbox",
   "description": "Sandbox-enforcing implementation of the Kinetick Harness filesystem seam: fences write/edit by the per-call sandbox mode (read-only denies mutation, workspace-write contains it to the workspace + temp roots) while reads pass through",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,11 +19,16 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -34,11 +39,16 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@kinetick-labs/kh-session-projection": "workspace:*"
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

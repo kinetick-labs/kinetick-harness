@@ -1,7 +1,7 @@
 /** Static Browser tab type and guide declaration. */
 import type { ShortcutCommandId } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-locale/client'
-import { GuideArtworkBrowser } from '@kinetick-labs/kh-client-ui-primitives'
+import { GuideArtworkBrowser } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SidebarRightTabDefinition } from '@kinetick-labs/kh-client-ui-sidebar-right/client'
 import type {} from './locales.ts'
 

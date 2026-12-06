@@ -14,11 +14,26 @@ import type {
   SessionSeq,
   OptionalSessionSeq,
   SurfaceEvent,
-} from '@kinetick-labs/kh-session'
-import type { SessionTitleSnapshot } from '@kinetick-labs/kh-session-title'
+} from '@kinetick-labs/kh-session/types'
+import type { SessionTitleSnapshot } from '@kinetick-labs/kh-session-title/types'
 import type { SessionSearchCursor } from './cursor.ts'
 
 export type { SessionSearchCursor } from './cursor.ts'
+
+declare module '@kinetick-labs/kh-session-projection/types' {
+  interface SessionProjectionMap {
+    /** Persisted facts used to summarize a Session without activating it. */
+    sessionListMetadata: SessionListMetadata
+  }
+}
+
+/** Persisted hints used to summarize a cold Session. */
+export interface SessionListMetadata {
+  /** Whether the folded prefix contains no turn. */
+  readonly blank: boolean
+  /** Latest human-authored prompt time in the folded prefix. */
+  readonly lastPromptAt: number | null
+}
 
 /** Whether an event is current model context, replaced context, or raw-log-only. */
 export type SessionEventSurface = 'current' | 'shadowed' | 'log-only'
@@ -31,6 +46,8 @@ export interface SessionRecord {
   live: boolean
   /** Whether the active persistence backend currently lists the id, including a created-but-unmaterialized session it already observes. */
   persisted: boolean
+  /** Current for live Sessions; otherwise the persistence format status when reported. */
+  formatStatus?: 'current' | 'migration-required'
 }
 
 /** One atomic live-preferred observation of a session's current model surface. */

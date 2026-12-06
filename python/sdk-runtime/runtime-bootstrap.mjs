@@ -1,17 +1,70 @@
 #!/usr/bin/env node
 /** Private entry owned by the Python single-file runtime packaging. */
+import { existsSync } from 'node:fs'
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { homedir } from 'node:os'
 import { registerHooks } from 'node:module'
-import { dirname, join } from 'node:path'
+import { delimiter, dirname, isAbsolute, join } from 'node:path'
 import { isSea } from 'node:sea'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-if (isSea()) {
-  // Office spawns executable helpers and URL workers; its complete package tree must be real files.
-  const parentURL = pathToFileURL(`${process.execPath.replace(/\.exe$/i, '')}-office/package.json`).href
+const platform = process.platform === 'darwin' ? 'macos' : process.platform === 'win32' ? 'win' : process.platform
+const resourceDirectory = join(isSea() ? dirname(process.execPath) : dirname(dirname(fileURLToPath(import.meta.url))), `${platform}-${process.arch}`)
+let downloads
+let cache
+if (existsSync(join(resourceDirectory, 'downloads.json'))) {
+  downloads = JSON.parse(await readFile(join(resourceDirectory, 'downloads.json'), 'utf8'))
+  const root = process.env.KH_RESOURCE_CACHE ?? join(homedir(), '.cache', 'kinetick-harness', 'resources')
+  if (!isAbsolute(root)) throw new Error('KH_RESOURCE_CACHE must be an absolute directory')
+  if (!/^[a-f0-9]{64}$/u.test(downloads.identity)) throw new Error('runtime download manifest has an invalid cache identity')
+  cache = join(root, downloads.identity)
+}
+
+/** Publish a complete immutable resource directory; overlapping downloads may share the winner. */
+async function downloadResource(kind) {
+  if (downloads === undefined) throw new Error('runtime download manifest is missing; rebuild or reinstall the runtime wheel')
+  const destination = join(cache, kind)
+  if (!existsSync(join(destination, 'complete'))) {
+    await mkdir(cache, { recursive: true })
+    const staging = await mkdtemp(join(cache, `.${kind}-`))
+    let disposeProxy
+    try {
+      const { installProxyFromEnvironment } = await import('@kinetick-labs/kh-http-proxy')
+      disposeProxy = await installProxyFromEnvironment({ get(name) {
+        const value = process.env[name]
+        return value === undefined ? undefined : { value }
+      } }, message => console.error(message))
+      const { downloadNodeRuntime, preparePrimaryRuntime } = await import('./primary-runtime.mjs')
+      const archives = join(cache, 'archives')
+      if (kind === 'office') {
+        const { downloadOfficeSidecar } = await import('./office-sidecar.mjs')
+        await downloadNodeRuntime(downloads.target, join(staging, 'node'), archives)
+        await downloadOfficeSidecar(downloads.office, staging, archives)
+      } else {
+        await preparePrimaryRuntime({ target: downloads.target, output: staging, cache: archives,
+          version: downloads.version, pnpmArchive: downloads.pnpm })
+      }
+      await writeFile(join(staging, 'complete'), downloads.identity)
+      try { await rename(staging, destination) } catch (error) {
+        if (!['EEXIST', 'ENOTEMPTY', 'EPERM'].includes(error.code)
+          || await readFile(join(destination, 'complete'), 'utf8') !== downloads.identity) throw error
+      }
+    } finally {
+      try { await disposeProxy?.() } finally { await rm(staging, { recursive: true, force: true }) }
+    }
+  }
+  if (await readFile(join(destination, 'complete'), 'utf8') !== downloads.identity) throw new Error(`runtime cache identity mismatch: ${destination}`)
+  return kind === 'primary' ? join(destination, 'primary-runtime') : destination
+}
+
+const office = process.env.KH_OFFICE_SIDECAR ?? (cache !== undefined && existsSync(join(cache, 'office', 'complete')) ? join(cache, 'office') : undefined)
+if (office !== undefined) {
+  if (!isAbsolute(office)) throw new Error('KH_OFFICE_SIDECAR must be an absolute directory')
+  const parentURL = pathToFileURL(join(office, 'package.json')).href
   registerHooks({
     resolve(specifier, context, nextResolve) {
-      const office = specifier === '@deepseek-ai/libreoffice-kit' || specifier === '@deepseek-ai/libreoffice-kit/package.json'
-      return nextResolve(specifier, office ? { ...context, parentURL } : context)
+      const kit = specifier === '@deepseek-ai/libreoffice-kit' || specifier === '@deepseek-ai/libreoffice-kit/package.json'
+      return nextResolve(specifier, kit ? { ...context, parentURL } : context)
     },
   })
 }
@@ -22,20 +75,36 @@ const aclRunner = process.platform === 'win32'
   ? fileURLToPath(import.meta.resolve('@kinetick-labs/kh-sandbox-windows-acl/runner'))
   : undefined
 
-if (aclRunner !== undefined && process.argv[2] === aclRunner) {
+const resource = process.env.KH_RUNTIME_DOWNLOAD
+if (resource !== undefined) {
+  Reflect.deleteProperty(process.env, 'KH_RUNTIME_DOWNLOAD')
+  if (resource !== 'office' && resource !== 'primary') throw new Error('KH_RUNTIME_DOWNLOAD must select office or primary')
+  const path = await downloadResource(resource)
+  console.log(JSON.stringify(path))
+} else if (aclRunner !== undefined && process.argv[2] === aclRunner) {
   process.argv.splice(1, 1)
   await import('@kinetick-labs/kh-sandbox-windows-acl/runner')
 } else if (process.env.KH_PTC_RUNTIME_NODE === '1') {
   Reflect.deleteProperty(process.env, 'KH_PTC_RUNTIME_NODE')
   await import('@kinetick-labs/kh-ptc-runtime-node/process')
 } else if (selection === undefined) {
-  if (isSea()) {
-    // Carrier default stays separate so process/home environment and profile patches can override it.
-    const platform = process.platform === 'darwin' ? 'macos' : process.platform === 'win32' ? 'win' : process.platform
-    process.env.KH_BUNDLED_PRIMARY_RUNTIME = join(dirname(process.execPath), `${platform}-${process.arch}`, 'primary-runtime')
+  // A KH_PRIMARY_RUNTIME set or inherited from the environment, including the empty opt-out, takes precedence over the
+  // downloaded cache.
+  if (cache !== undefined && existsSync(join(cache, 'primary', 'complete'))) {
+    process.env.KH_PRIMARY_RUNTIME ??= join(cache, 'primary', 'primary-runtime')
+  }
+  let packageManager
+  const primary = process.env.KH_PRIMARY_RUNTIME
+  if (primary !== undefined && primary !== '') {
+    const { resolvePrimaryRuntime } = await import('@kinetick-labs/kh-tool-workspace-dependencies')
+    const { node, pnpm } = await resolvePrimaryRuntime(primary)
+    if (node !== undefined && pnpm !== undefined) {
+      packageManager = { command: node, args: [pnpm],
+        env: { PATH: `${dirname(node)}${delimiter}${process.env.PATH ?? ''}` } }
+    }
   }
   const { runCli } = await import('@kinetick-labs/kh/lib/bin.js')
-  await runCli()
+  await runCli({ packageManager })
 } else {
   Reflect.deleteProperty(process.env, selectorName)
   const { runSelectedSubprocessRunner } = await import('@kinetick-labs/kh-subprocess-local/runner')

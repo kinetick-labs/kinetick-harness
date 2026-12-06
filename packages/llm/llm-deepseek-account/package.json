@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm-deepseek-account",
   "description": "Kinetick account provider authentication and discovery",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,35 +19,53 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/cosmokit": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~"
+  },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*"
+    "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",
+    "@kinetick-labs/kh-timeout": "workspace:*",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@kinetick-labs/kh-deepseek-account": {
       "optional": true
     },
     "@deepseek-ai/cordis-plugin-loader": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-agent": {
       "optional": true
     }
   }

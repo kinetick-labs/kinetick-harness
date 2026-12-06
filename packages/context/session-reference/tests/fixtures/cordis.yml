@@ -1,7 +1,11 @@
-- name: '@kinetick-labs/kh-session'
+- name: '@kinetick-labs/kh-session-store'
 - name: '@kinetick-labs/kh-system-prompt'
 - name: '@kinetick-labs/kh-tools'
+- name: '@kinetick-labs/kh-tool-registry-native'
 - name: '@kinetick-labs/kh-fs-local'
+- name: '@kinetick-labs/kh-session-data-persisted'
+- name: '@kinetick-labs/kh-session-projection'
+- name: '@kinetick-labs/kh-working-directory'
 - name: '@kinetick-labs/kh-tool-fs'
 - name: '@kinetick-labs/kh-session-query-sqlite'
   config:

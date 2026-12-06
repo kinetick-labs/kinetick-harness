@@ -6,13 +6,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent, AgentStatus } from '@kinetick-labs/kh-agent'
 import CommandRuntime from '@kinetick-labs/kh-commands'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import * as CommandFeedback from '@kinetick-labs/kh-command-feedback'
 import { getOrCreateAnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
-import { unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 let root: string | undefined
 let context: Context | undefined
@@ -28,13 +32,14 @@ afterEach(async () => {
 /** Register one idle agent over a store-owned session, as an app's spine does. */
 async function agent(ctx: Context): Promise<Agent> {
   const scope = ctx.plugin(() => {})
-  const id = SessionId('feedback-loader-agent')
-  const session = ctx.sessions.create(id)
+  const id = brandString<SessionId>('feedback-loader-agent')
+  const session = await createLiveSession(ctx, { id })
   let status: AgentStatus = 'idle'
   const value: Agent = {
     id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     ctx: scope.ctx,
     get status() { return status },
@@ -56,8 +61,11 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     vi.stubEnv('KH_HOME', root)
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
+      "- name: '@kinetick-labs/kh-session-data-persisted'",
+      "- name: '@kinetick-labs/kh-session-projection'",
       "- name: '@kinetick-labs/kh-agent'",
-      "- name: '@kinetick-labs/kh-session'",
+      "- name: '@kinetick-labs/kh-session-projection'",
+      "- name: '@kinetick-labs/kh-session-store'",
       "- name: '@kinetick-labs/kh-commands'",
       "- name: '@kinetick-labs/kh-command-feedback'",
       '',
@@ -68,8 +76,11 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
+      ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
+      ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
       ['@kinetick-labs/kh-agent', AgentRegistry],
-      ['@kinetick-labs/kh-session', SessionStore],
+      ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
+      ['@kinetick-labs/kh-session-store', SessionStore],
       ['@kinetick-labs/kh-commands', CommandRuntime],
       ['@kinetick-labs/kh-command-feedback', CommandFeedback],
     ])

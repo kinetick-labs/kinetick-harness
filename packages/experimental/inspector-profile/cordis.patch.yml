@@ -6,3 +6,5 @@
         captureFetch: true
     - id: session-inspector
       name: '@kinetick-labs/kh-experimental-session-inspector'
+    - id: client-ui-stats
+      name: '@kinetick-labs/kh-experimental-client-ui-stats'

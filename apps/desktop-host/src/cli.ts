@@ -1,22 +1,29 @@
 /** Public kh commands using the immutable runtime carried by the Desktop installation. */
 
-import { delimiter, dirname, join, resolve } from 'node:path'
+import { basename, delimiter, dirname, join, resolve } from 'node:path'
 import { runCli } from '@kinetick-labs/kh/lib/bin.js'
-import { installOfficeEngineResolution, runtimeArchivePath } from './office-engine.ts'
+
+/**
+ * Locate the archive containing a packaged runtime.
+ * @param runtimeDir - Prepared or ASAR-contained runtime directory.
+ * @returns Parent archive path, or undefined for a prepared directory.
+ */
+export function runtimeArchivePath(runtimeDir: string): string | undefined {
+  const parent = dirname(runtimeDir)
+  return basename(parent) === 'app.asar' ? parent : undefined
+}
 
 /**
  * Run the ordinary CLI with Desktop's bundled package manager and reserved-profile plugin access.
- * @param runtimeDir - Prepared or ASAR-contained production KH package tree.
- * @param supportDir - Physical Desktop runtime directory containing pnpm.
+ * @param supportDir - Physical Desktop runtime directory containing the primary-runtime payload and Node launchers.
  * @returns Completion of the selected CLI command; profile plugins own their process lifetime.
  */
-export async function runDesktopCli(runtimeDir: string, supportDir: string): Promise<void> {
-  installOfficeEngineResolution(runtimeDir)
+export async function runDesktopCli(supportDir: string): Promise<void> {
   await runCli({
     manageDesktopProfile: true,
     packageManager: {
       command: process.execPath,
-      args: ['--expose-internals', join(supportDir, 'pnpm', 'bin', 'pnpm.mjs')],
+      args: ['--expose-internals', join(supportDir, 'primary-runtime', 'dependencies', 'pnpm', 'bin', 'pnpm.mjs')],
       env: {
         ELECTRON_RUN_AS_NODE: '1',
         KH_DESKTOP_NODE_EXECUTABLE: process.execPath,
@@ -32,5 +39,5 @@ if (import.meta.main) {
     await installWindowsCliSignals()
   }
   const runtimeDir = resolve(import.meta.dirname, '../../../..')
-  await runDesktopCli(runtimeDir, join(dirname(runtimeArchivePath(runtimeDir) ?? runtimeDir), 'runtime'))
+  await runDesktopCli(join(dirname(runtimeArchivePath(runtimeDir) ?? runtimeDir), 'runtime'))
 }

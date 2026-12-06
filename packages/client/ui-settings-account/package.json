@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-account",
   "description": "Manage Kinetick login and open Platform billing pages",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -22,8 +22,10 @@
       "types": "./lib/types/client/index.d.ts",
       "default": "./lib/client.js"
     },
+    "./assets/*": "./lib/assets/*",
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -33,7 +35,8 @@
         "@kinetick-labs/kh-client-ui-chat",
         "@kinetick-labs/kh-client-ui-layout",
         "@kinetick-labs/kh-client-ui-settings",
-        "@kinetick-labs/kh-client-ui-theme"
+        "@kinetick-labs/kh-client-ui-theme",
+        "@kinetick-labs/kh-client-ui-responsive"
       ],
       "platform": "web"
     }
@@ -48,6 +51,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
@@ -61,21 +65,25 @@
     "@kinetick-labs/kh-client-ui-theme": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
-    "@testing-library/react": "^16.1.0",
+    "@testing-library/react": "^16.3.3",
     "@types/big.js": "^6.2.2",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
-    "@types/react-dom": "~18.3.0",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
     "big.js": "^7.0.1",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
+    "@kinetick-labs/kh-client-ui-responsive": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/assets",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "dependencies": {
     "@deepseek-ai/schemastery": "workspace:~"

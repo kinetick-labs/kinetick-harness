@@ -8,7 +8,7 @@
 import type { Branded } from '@kinetick-labs/kh-brand'
 import type { Scoped } from '@kinetick-labs/kh-scope'
 import type { Agent } from '@kinetick-labs/kh-agent/types'
-import type { ToolCallId } from '@kinetick-labs/kh-llm/brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 
 /**
  * Pairs one `approval/asked` audit event with its `approval/decided`.

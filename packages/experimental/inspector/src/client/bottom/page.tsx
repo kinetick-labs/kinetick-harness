@@ -3,8 +3,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import { useCallback, useId, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
-import { Button, IconCloseOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
+import { Button, IconCloseOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ShortcutCommandId } from '@kinetick-labs/kh-client-shortcuts/client'
 import type {} from '@kinetick-labs/kh-client-ui-layout/client'
 import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
@@ -12,7 +12,7 @@ import type {} from '@kinetick-labs/kh-client-locale/client'
 import type { InspectorSourceId } from '../../shared/bridge/ids.ts'
 import { bindInspectorKeyboard } from './keyboard.ts'
 import { InspectorResizeHandle } from './resize.tsx'
-import { zh, en } from './locales.ts'
+import { zh, en, ja, es, fr, de, ru, pt } from './locales.ts'
 import css from './page.module.css'
 
 const ID = 'inspector.toggle' as ShortcutCommandId
@@ -30,7 +30,7 @@ function InspectorPage({ t, frontendUrl, close, bindFrame, usePanel }:
   const state = usePanel(value => value)
   const [height, setHeight] = useState(45)
   const panelId = useId()
-  const release = useRef<() => void>()
+  const release = useRef<() => void>(undefined)
   const frameRef = useCallback((frame: HTMLIFrameElement | null) => {
     release.current?.()
     release.current = frame === null ? undefined : bindFrame(frame)
@@ -58,7 +58,7 @@ function InspectorPage({ t, frontendUrl, close, bindFrame, usePanel }:
 export function registerInspectorPage(ctx: Context, sourceId: InspectorSourceId): void {
   const query = new URLSearchParams({ disableLocaleInfoBar: 'true', clientSourceId: sourceId })
   const frontendUrl = `inspector/devtools/devtools_app.html?${query}`
-  ctx.effect(() => ctx.locale.register('inspectorPanel', { zh, en }))
+  ctx.effect(() => ctx.locale.register('inspectorPanel', { zh, en, ja, es, fr, de, ru, pt }))
   const t = ctx.locale.bind('inspectorPanel')
   ctx.slots.inject('shell.bottom', function* () {
     const panel = createSnapshotStore<PanelState>('unopened')

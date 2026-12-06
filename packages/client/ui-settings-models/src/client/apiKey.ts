@@ -4,7 +4,7 @@
  */
 
 /**
- * Twin of `normalizeApiKey` in `@kinetick-labs/kh-llm`: printable ASCII, space
+ * Twin of `normalizeApiKey` in `@kinetick-labs/kh-credentials`: printable ASCII, space
  * excluded. Client packages reference only client packages, so the charset
  * rule is mirrored here rather than imported; keep the two in step, as
  * `validateKinetickModels` is kept in step with the host's `catalogModel`.

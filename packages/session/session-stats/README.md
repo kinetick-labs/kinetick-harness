@@ -30,7 +30,7 @@ Mount the plugin beside the session store and the projection registry when clien
 ### Composition
 
 ```yaml
-- name: '@kinetick-labs/kh-session'
+- name: '@kinetick-labs/kh-session-store'
 - name: '@kinetick-labs/kh-session-projection'
 - name: '@kinetick-labs/kh-session-stats'
 ```

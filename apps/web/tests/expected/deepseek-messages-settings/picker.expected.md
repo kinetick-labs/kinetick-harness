@@ -1,6 +1,6 @@
 - group "模型与推理等级":
   - menu "模型":
-    - group "Kinetick":
-      - text: Kinetick
+    - group "Kinetick API":
+      - text: Kinetick API
       - menuitemradio "Messages Flash" [checked]
       - menuitemradio "Kinetick-V4-Pro"

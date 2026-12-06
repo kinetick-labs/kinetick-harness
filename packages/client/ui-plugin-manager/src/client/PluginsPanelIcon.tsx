@@ -1,8 +1,8 @@
 /** The sidebar's Plugins entry icon; the sidebar owns the button, label, and selected state around it. */
 
 import type { ReactNode } from 'react'
-import { IconPluginPinwheelOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
+import { IconPluginPinwheelOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar/client'
 
 /**

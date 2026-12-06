@@ -15,7 +15,7 @@ import type {} from '@kinetick-labs/kh-client-ui-chat/client'
 import type {} from '@kinetick-labs/kh-client-ui-user-questions/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar-right/client'
 import type {} from '@kinetick-labs/kh-client-resources/client'
-import { extractMarkdownPlainText } from '@kinetick-labs/kh-client-ui-primitives'
+import { extractMarkdownPlainText } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 import { PlanCards, PlanReviewOpen, type PlanCardsInjected, type PlanOpenInjected, type PlanReviewOpenInjected } from './PlanCard.tsx'
 import { PlanPreview, PlanTitle } from './PlanPreview.tsx'
@@ -25,11 +25,11 @@ import { planAddress, parsePlanAddress } from './plan.ts'
 import { isReviewPreviewAddress, reviewPreviewAddress } from './review-preview.ts'
 import { createPlanReviewStore } from './review-store.ts'
 import { PlanChip } from './PlanModeControl.tsx'
-import { en, zh, type PlanKey } from './locales.ts'
+import { en, ja, es, fr, de, ru, pt, zh, type PlanKey } from './locales.ts'
 
 export type { PlanKey } from './locales.ts'
 
-declare module '@kinetick-labs/kh-client-ui-slots' {
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The composer plan chip's copy. */
     plan: PlanKey
@@ -56,7 +56,7 @@ export const inject = ['slots', 'remote', 'remote.commands', 'remote.session', '
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-plan: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-plan: dictionaries')
 
   const previewId = '@kinetick-labs/kh-client-ui-plan'
   const t = ctx.locale.bind(NS)

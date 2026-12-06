@@ -34,7 +34,7 @@ Choose it when you want full-text recall over prior sessions with ranking and pa
 ### Minimal configuration
 
 ```yaml
-- name: '@kinetick-labs/kh-session'
+- name: '@kinetick-labs/kh-session-store'
 - name: '@kinetick-labs/kh-session-query-sqlite'
   config:
     path: /absolute/path/to/session-search.db
@@ -118,7 +118,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Session Query subsystem reference](../../../docs/subsystems/session-query.md) — the full type-level contract this backend implements.
 - [kh-session-query](../session-query/README.md) — the service definition: exact reads, filters, and traces this backend inherits.
-- [kh-tool-session-query](../tool-session-query/README.md) — the model-facing consumer that calls these search methods.
+- [kh-tool-session-query](../../experimental/tool-session-query/README.md) — the model-facing consumer that calls these search methods.
 - [SQLite FTS5 session search](../../../.agents/notes/archived/feature/2026-07-10-sqlite-session-query-provider.md) — search semantics, reconciliation, and the tokenizer decision.
 - [JSONL session persistence](../../session/session-persistence-jsonl/README.md) — the authoritative Session store this disposable index observes; keep its root separate from this package's database path.
 

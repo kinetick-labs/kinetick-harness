@@ -1,5 +1,6 @@
-# Workspace-context snapshot patch: keep project-root and user-global
-# discovery inside the scenario's temporary cwd.
+# Workspace-context snapshot patch: the harness exports KH_HOME=<cwd>/.kh and
+# KH_AGENTS_HOME=<cwd>/.agents, so project-root and both user-global root
+# discoveries stay inside the scenario's temporary cwd.
 - id: agent-default-model
   name: '@kinetick-labs/kh-agent-default-model'
   config:
@@ -16,7 +17,6 @@
   name: '@kinetick-labs/kh-agent-instructions'
   config:
     maxBytes: 65536
-    khHome: !!js process.cwd() + '/.kh'
     projectRootMarkers:
       - .kh-project
 
@@ -24,6 +24,6 @@
   name: '@kinetick-labs/kh-system-prompt'
   config:
     personaPrefix: |
-      You are a coding assistant powered by the {{model}} model. Your working directory is {{cwd}}.
+      You are a coding assistant powered by the {{model}} model.
 
       Verify your work by running the code or tests. Keep answers brief and factual.

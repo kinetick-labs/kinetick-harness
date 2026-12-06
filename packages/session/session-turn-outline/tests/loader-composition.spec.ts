@@ -14,9 +14,13 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import { createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import * as SessionTurnOutlinePlugin from '@kinetick-labs/kh-session-turn-outline'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -38,7 +42,8 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   await context.plugin(Loader)
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
-    ['@kinetick-labs/kh-session', SessionStore],
+    ['@kinetick-labs/kh-session-store', SessionStore],
+    ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
     ['@kinetick-labs/kh-session-turn-outline', SessionTurnOutlinePlugin],
   ])
@@ -60,7 +65,8 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
 describe('real Loader composition', () => {
   it('loads the shipped session-turn-outline YAML shape and serves the outline', async () => {
     const loaded = await loadYaml([
-      "- name: '@kinetick-labs/kh-session'",
+      "- name: '@kinetick-labs/kh-session-store'",
+      "- name: '@kinetick-labs/kh-session-data-persisted'",
       "- name: '@kinetick-labs/kh-session-projection'",
       "- name: '@kinetick-labs/kh-session-turn-outline'",
     ])
@@ -70,7 +76,7 @@ describe('real Loader composition', () => {
       .map(entry => entry.options.name)
     expect(unloaded).toEqual([])
 
-    const session = loaded.sessions.create(SessionId('composed'))
+    const session = await createLiveSession(loaded, { id: brandString<SessionId>('composed') })
     const boundary = session.append('turn/start', { turn: 1 }).seq
     session.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'composed prompt' }],

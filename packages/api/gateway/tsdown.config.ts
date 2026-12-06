@@ -1,3 +1,3 @@
 import { clientBundle } from '../../client/tsdown.client.ts'
 
-export default clientBundle('@kinetick-labs/kh-api-gateway', ['lib/types/index.js'])
+export default clientBundle(import.meta.dirname, ['lib/types/index.js'], { dualClient: true })

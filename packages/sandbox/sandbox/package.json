@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sandbox",
   "description": "Abstract process-sandbox seam (ctx.sandbox) for the Kinetick Harness: same-world confinement vocabulary and the SandboxProvider contract",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,18 +23,23 @@
   },
   "files": [
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-session": "workspace:*"
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-session": "workspace:*"
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-util-values": "workspace:*"

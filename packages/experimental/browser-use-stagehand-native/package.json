@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-browser-use-stagehand-native",
   "description": "Experimental Stagehand browser tools with separately configured native models",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,6 +19,7 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json",
     "./worker": {
       "types": "./lib/types/worker.d.ts",
@@ -26,9 +27,13 @@
     }
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/worker.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -36,15 +41,17 @@
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-browser-use": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
-    "@kinetick-labs/kh-tools": "workspace:*"
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*"
   },
   "dependencies": {
-    "@browserbasehq/stagehand": "4.1.0",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@browserbasehq/stagehand": "4.4.0",
     "@kinetick-labs/kh-experimental-browser-use-runtime": "workspace:*",
     "@kinetick-labs/kh-mcp-client": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3",
+    "zod": "4.6.6",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@puppeteer/browsers": "3.2.2"
   },
@@ -60,9 +67,14 @@
     "@kinetick-labs/kh-browser-use": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
-    "tsx": "^4.19.2"
+    "tsx": "^4.23.13",
+    "@kinetick-labs/kh-error": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

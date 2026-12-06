@@ -1,5 +1,6 @@
 /** Plan text and resource identities derived from logged native or PTC calls. */
-import type { ToolCallId } from '@kinetick-labs/kh-llm/brand'
+import type {} from '@kinetick-labs/kh-tool-registry-ptc/client'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SessionAddress } from '@kinetick-labs/kh-api-session-controller/types'
 

@@ -1,0 +1,4 @@
+- insert:
+    - id: remote-config
+      name: '@kinetick-labs/kh-remote-config'
+      disabled: false

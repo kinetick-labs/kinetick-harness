@@ -16,9 +16,9 @@
  */
 import type { RemoteFailure, RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
-import type { ResourceProtocolMap } from '@kinetick-labs/kh-client-ui-slots'
+import type { ResourceProtocolMap } from '@kinetick-labs/kh-client-ui-slots/client'
 
-declare module '@kinetick-labs/kh-client-ui-slots' {
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface GlobalStandardProps {
     /** Live value of one address, resolved through the provider registered for its protocol. */
     useResource: UseResource

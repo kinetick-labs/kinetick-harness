@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-tool",
   "description": "Client Tool call-tree renderer and keyed per-tool presentation slot",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -31,7 +32,8 @@
         "@kinetick-labs/kh-api-workspace-controller",
         "@kinetick-labs/kh-client-connection",
         "@kinetick-labs/kh-client-locale",
-        "@kinetick-labs/kh-client-ui-conversation"
+        "@kinetick-labs/kh-client-ui-conversation",
+        "@kinetick-labs/kh-api-session-controller"
       ],
       "platform": "web"
     }
@@ -45,12 +47,18 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-spill-policy": "workspace:*",
+    "@kinetick-labs/kh-fs-patch": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
     "@kinetick-labs/kh-tool-jobs": "workspace:*",
     "@kinetick-labs/kh-tool-session-query": "workspace:*",
     "@kinetick-labs/kh-tool-terminal": "workspace:*",
@@ -63,10 +71,9 @@
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
-    "@testing-library/react": "^16.1.0",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "@testing-library/react": "^16.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "@kinetick-labs/kh-api-workspace-controller": "workspace:*",
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
@@ -77,11 +84,19 @@
     "clsx": "^2.0.0",
     "@kinetick-labs/kh-ptc-runtime": "workspace:*",
     "@kinetick-labs/kh-token-meter": "workspace:*",
-    "@kinetick-labs/kh-user-questions": "workspace:*"
+    "@kinetick-labs/kh-user-questions": "workspace:*",
+    "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
+    "@kinetick-labs/kh-api-session-controller": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

@@ -1,7 +1,7 @@
 /** Shared event metadata and semantic-document projection. */
 
 import { currentSessionMessageProjections } from '@kinetick-labs/kh-session-format-catalog/message-projections'
-import { foldSurface } from '@kinetick-labs/kh-session'
+import { foldSurface } from '@kinetick-labs/kh-session-store'
 import type { SessionEvent, SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionEventRecord, SessionEventSearchDocument, SessionEventSurface } from './types.ts'
 import { SessionQueryError } from './config.ts'

@@ -1,5 +1,5 @@
 /** Durable file deliveries produced by the present tool. */
-import type { ToolCallId } from '@kinetick-labs/kh-llm/brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 
 /** A declared filesystem file whose current contents remain at its source path. */
 export interface PresentedFile {

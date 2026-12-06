@@ -1,5 +1,6 @@
 /** A real Loader and AgentLoop exercise independently configured browser inference and durable screenshots. */
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -12,9 +13,12 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import BrowserUseRegistry from '@kinetick-labs/kh-browser-use'
 import LocalAttachmentStore from '@kinetick-labs/kh-attachment-local'
-import LlmRuntime, { LlmAdapter, ToolCallId, createUserMessage } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import LlmRuntime, { LlmAdapter, type ToolCallId, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
@@ -50,7 +54,7 @@ class BrowserModel extends LlmAdapter {
     if (this.mainRequests.length <= 2) {
       const first = this.mainRequests.length === 1
       yield { type: 'block-end', index: 0, block: {
-        type: 'tool-call', id: ToolCallId(first ? 'extract-heading' : 'screenshot'),
+        type: 'tool-call', id: brandString<ToolCallId>(first ? 'extract-heading' : 'screenshot'),
         name: first ? 'stagehand_extract' : 'stagehand_screenshot',
         arguments: first ? '{"instruction":"Extract the heading"}' : '{}',
       } }
@@ -76,10 +80,13 @@ it('loads browser tools from cordis.yml, logs browser results, and admits the sc
   root = await mkdtemp(join(tmpdir(), 'kh-stagehand-composition-'))
   const modules = new Map<string, unknown>([
     ['@kinetick-labs/kh-llm', LlmRuntime],
-    ['@kinetick-labs/kh-session', SessionStore],
+    ['@kinetick-labs/kh-session-store', SessionStore],
+    ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
+
     ['@kinetick-labs/kh-system-prompt', SystemPrompt],
     ['@kinetick-labs/kh-tools', ToolRuntime],
+    ['@kinetick-labs/kh-tool-registry-native', NativeToolRegistry],
     ['@kinetick-labs/kh-agent', AgentRegistry],
     ['@kinetick-labs/kh-agent-loop', AgentLoop],
     ['@kinetick-labs/kh-attachment-local', LocalAttachmentStore],
@@ -108,7 +115,7 @@ it('loads browser tools from cordis.yml, logs browser results, and admits the sc
   for (const entry of context.loader.entries()) await entry.fiber?.await()
   const model = new BrowserModel()
   context.llm.registerAdapter(['fixture'], model)
-  const agent = await context.agentLoop.create(SessionId('stagehand-loader'), { provider: 'fixture', model: 'vision' })
+  const agent = await context.agentLoop.create(brandString<SessionId>('stagehand-loader'), { provider: 'fixture', model: 'vision' })
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Extract the heading and take a screenshot.' }], source: { kind: 'user' } }))
   await agent.whenIdle()
   expect(model.mainRequests).toHaveLength(3)

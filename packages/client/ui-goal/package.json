@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-goal",
   "description": "Session goal surface: GoalBar docked above the composer, read from the goal session projection",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -48,6 +49,7 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
@@ -60,17 +62,20 @@
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "@kinetick-labs/kh-commands": "workspace:*",
     "@kinetick-labs/kh-goal": "workspace:*",
-    "@testing-library/react": "^16.1.0",
-    "@types/react": "~18.3.1",
+    "@testing-library/react": "^16.3.3",
     "@deepseek-ai/cordis": "workspace:~",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

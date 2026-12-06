@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session'
 
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
@@ -8,7 +8,9 @@ import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import * as Spawn from '@kinetick-labs/kh-subagent-spawn-in-process'
 import PtcWorkflowEngine from '../src/index.ts'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { mountPtcRuntime } from './setup.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 let ctx: Context | undefined
 
@@ -19,9 +21,10 @@ afterEach(async () => {
 
 async function harness(): Promise<Context> {
   const built = new Context()
-  await mountAgentLoopTestDependencies(built)
+  await mountAgentLoopTestDependencies(built, { workingDirectory: true })
   await mountPtcRuntime(built)
   await built.plugin(AgentLoop, { agents: [] })
+  await built.plugin(KinetickAuth)
   await built.plugin(LlmKinetick)
   await built.plugin(SubagentRuntime)
   await built.plugin(Spawn, { providerName: 'spawn' })
@@ -81,7 +84,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC workflow engine with-key e2e
     expect(childIds.length).toBe(2)
     // The children were disposed to quiescence after collection.
     for (const childId of childIds) {
-      expect(ctx.agents.get(SessionId(childId))).toBeUndefined()
+      expect(ctx.agents.get(brandString<SessionId>(childId))).toBeUndefined()
     }
     await parentHandle.dispose()
   }, 240_000)

@@ -1,39 +1,36 @@
-/**
- * Platform-singleton module-table. These are the ONLY entities the shell
- * shares into the frozen module table — fetch bundles resolve their externals
- * against exactly this set through the loader's require. Keys come from the
- * platform constant module ({@link ./platform.ts}, the single source
- * of truth with the tsdown client externals); values stay shell-static
- * imports so every bundle sees the same instance.
- */
-import * as React from 'react'
-import * as ReactJsxRuntime from 'react/jsx-runtime'
-import * as ReactDom from 'react-dom'
-import * as ReactDomClient from 'react-dom/client'
+/** Initial module manifests; owned Client libraries are compiled before shell assembly. */
 import * as Cordis from '@deepseek-ai/cordis'
+import * as Zod from 'zod'
 import * as ClientStore from '@kinetick-labs/kh-client-store'
-import * as UiSlots from '@kinetick-labs/kh-client-ui-slots'
-import * as UiPrimitives from '@kinetick-labs/kh-client-ui-primitives'
-import * as UiDockkit from '@kinetick-labs/kh-client-ui-dockkit'
-import type { PlatformModule } from './platform.ts'
+import type { KhClientModuleManifest } from '@kinetick-labs/kh-package-manifest'
+import { STATIC_MODULE_MANIFEST_EXPORT, type PlatformModule } from './platform.ts'
+
+/** Read the manifest a `staticLinked` library exports beside its ordinary exports. */
+function compiledModule(id: string, namespace: object): KhClientModuleManifest {
+  const manifest: unknown = Reflect.get(namespace, STATIC_MODULE_MANIFEST_EXPORT)
+  if (typeof manifest !== 'object' || manifest === null
+    || !('id' in manifest) || manifest.id !== id
+    || !('factory' in manifest) || typeof manifest.factory !== 'function'
+    || ('meta' in manifest && manifest.meta !== undefined && typeof manifest.meta !== 'function')) {
+    throw new Error(`web boot: ${id} must be built with staticLinked before shell assembly`)
+  }
+  return manifest as KhClientModuleManifest
+}
+
+function platform(id: string, exports: Record<string, unknown>): KhClientModuleManifest {
+  return { id, factory: () => exports }
+}
 
 /**
- * Build the static table handed to the module loader at boot.
- * @returns module specifier → exported entity (one entry per platform word).
+ * Supply the shell-linked identities and package-generated manifests through one protocol: Cordis, Zod, and the
+ * `staticLinked` client-store. Every other `PLATFORM_MODULES` entry is answered by a Client row of the composition,
+ * and the shell imports no React.
+ * @returns Initial module registrations; JavaScript and metadata factories are not evaluated here.
  */
-export function getStaticModules(): Record<string, unknown> {
-  // The satisfies pin is the projection contract: a word added to
-  // PLATFORM_MODULES without a static import here (or vice versa) fails to
-  // compile instead of drifting into a runtime require miss.
-  return {
-    'react': React,
-    'react/jsx-runtime': ReactJsxRuntime,
-    'react-dom': ReactDom,
-    'react-dom/client': ReactDomClient,
-    '@deepseek-ai/cordis': Cordis,
-    '@kinetick-labs/kh-client-store': ClientStore,
-    '@kinetick-labs/kh-client-ui-slots': UiSlots,
-    '@kinetick-labs/kh-client-ui-primitives': UiPrimitives,
-    '@kinetick-labs/kh-client-ui-dockkit': UiDockkit,
-  } satisfies Record<PlatformModule, unknown>
+export function getStaticModules(): readonly KhClientModuleManifest[] {
+  return Object.values({
+    '@deepseek-ai/cordis': platform('@deepseek-ai/cordis', Cordis),
+    'zod': platform('zod', Zod),
+    '@kinetick-labs/kh-client-store': compiledModule('@kinetick-labs/kh-client-store', ClientStore),
+  } satisfies Partial<Record<PlatformModule, KhClientModuleManifest>>)
 }

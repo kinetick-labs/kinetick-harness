@@ -12,21 +12,26 @@
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createMessage, ToolCallId } from '@kinetick-labs/kh-llm'
+import { createMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
 import type { StreamChunk, TokenUsage } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import type { Session, SessionEvent } from '@kinetick-labs/kh-session'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import * as SessionStatsPlugin from '@kinetick-labs/kh-session-stats'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import { sessionStatsProjectionDefinition } from '@kinetick-labs/kh-session-stats/src/projection.ts'
 import type { SessionStatsProjection } from '@kinetick-labs/kh-session-stats/types'
 
 async function harness(withStatsPlugin: boolean): Promise<{ ctx: Context; session: Session }> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   if (withStatsPlugin) await ctx.plugin(SessionStatsPlugin)
-  return { ctx, session: ctx.sessions.create(SessionId('counted')) }
+  return { ctx, session: await createLiveSession(ctx, { id: brandString<SessionId>('counted') }) }
 }
 
 /** Close one step; returns the counted `step/end` seq. */
@@ -252,10 +257,10 @@ describe('sessionStats wall-time fold (controlled timestamps)', () => {
     expect(fold([
       at(1_000, 'step/start', { turn: 1, step: 1 }),
       messageAt(2_000, [
-        { time: 1_100, chunk: { type: 'tool-call-delta', index: 0, id: ToolCallId('call-1'), argumentsDelta: '' } },
+        { time: 1_100, chunk: { type: 'tool-call-delta', index: 0, id: brandString<ToolCallId>('call-1'), argumentsDelta: '' } },
         {
           time: 1_200,
-          chunk: { type: 'tool-call-delta', index: 0, id: ToolCallId('call-1'), name: 'read', argumentsDelta: '' },
+          chunk: { type: 'tool-call-delta', index: 0, id: brandString<ToolCallId>('call-1'), name: 'read', argumentsDelta: '' },
         },
       ]),
       at(2_100, 'step/end', { turn: 1, step: 1 }),
@@ -265,7 +270,7 @@ describe('sessionStats wall-time fold (controlled timestamps)', () => {
       at(1_000, 'step/start', { turn: 1, step: 1 }),
       messageAt(2_000, [{
         time: 1_300,
-        chunk: { type: 'tool-call-delta', index: 0, id: ToolCallId('call-1'), argumentsDelta: '{' },
+        chunk: { type: 'tool-call-delta', index: 0, id: brandString<ToolCallId>('call-1'), argumentsDelta: '{' },
       }]),
       at(2_100, 'step/end', { turn: 1, step: 1 }),
     ])).toEqual(totals({ turns: 1, steps: 1, llmMs: 1_000, ttftMs: 300, ttftSteps: 1 }))

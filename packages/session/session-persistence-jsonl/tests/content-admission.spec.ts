@@ -1,18 +1,19 @@
 /** V2 content admission refuses entire generations without publishing a valid prefix. */
 
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import type { SessionFormatJsonObject } from '@kinetick-labs/kh-session-format'
 import { SessionFormatUnsupportedError } from '@kinetick-labs/kh-session-persistence'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { generationLogPath, scanLog, type JsonlCompression } from '../src/format.ts'
 import { compressZstdFrame, decompressZstdFrame, scanZstdFrames } from '../src/zstd.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
 
-const id = SessionId('content-admission')
+const id = brandString<SessionId>('content-admission')
 const text = { type: 'text', text: 'Keep tool/code-dispatch and tools-code-mode literal. 图片' }
 const unknown = { type: 'future-block', seq: 2, text: 'Do not discard this content.' }
 const prefix: readonly (SessionFormatJsonObject & { readonly type: string })[] = [

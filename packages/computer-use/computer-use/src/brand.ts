@@ -1,4 +1,4 @@
-/** Computer-use provider identities. @module @kinetick-labs/kh-computer-use/brand */
+/** Computer-use provider identities. @module @kinetick-labs/kh-computer-use/src/brand.ts */
 
 import type { Branded } from '@kinetick-labs/kh-brand'
 

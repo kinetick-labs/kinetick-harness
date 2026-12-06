@@ -2,7 +2,7 @@
 import type { TranscriptViewMode } from '@kinetick-labs/kh-client-ui-chat/client'
 import { createSnapshotStore, shallowEqual } from '@kinetick-labs/kh-client-store'
 import { hasOnboardingCredit } from './onboarding-balance.ts'
-import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots'
+import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SettingsDescribeFace, ConfigForm } from '@kinetick-labs/kh-client-ui-settings/client'
 import type { OnboardingProgress, OnboardingSettings } from '../onboarding-settings.ts'
 import type { AccountSnapshot } from './AccountSection.tsx'

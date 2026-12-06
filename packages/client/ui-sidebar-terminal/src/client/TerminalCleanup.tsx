@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react'
 import type { TerminalCloseFailure } from '@kinetick-labs/kh-api-terminal-controller/client'
 import type { WebTerminalId } from '@kinetick-labs/kh-api-terminal-controller/types'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
+import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-layout/client'
 import type {} from './locales.ts'
 import css from './TerminalCleanup.module.css'

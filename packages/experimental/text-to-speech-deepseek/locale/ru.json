@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Облачный синтез Kinetick",
+    "description": "Синтезирует речь облачным сервисом Kinetick после входа в аккаунт Kinetick или с Kinetick API Key."
+  }
+}

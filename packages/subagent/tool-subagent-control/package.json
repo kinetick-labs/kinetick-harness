@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-subagent-control",
-  "description": "Globally named send_message, interrupt_agent, and list_agents tools over ctx.subagents continuations",
-  "version": "0.2.1-alpha.1",
+  "description": "Shared messaging, interruption, and child discovery tools for subagents",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -18,17 +18,17 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
-    "./list-agents": {
-      "types": "./lib/types/list-agents.d.ts",
-      "default": "./lib/types/list-agents.js"
-    },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -36,9 +36,19 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-subagent": "workspace:*",
-    "@kinetick-labs/kh-tools": "workspace:*"
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-agent-team": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@kinetick-labs/kh-agent-team": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@kinetick-labs/kh-agent-team": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-loop": "workspace:*",
@@ -52,10 +62,12 @@
     "@kinetick-labs/kh-subagent": "workspace:*",
     "@kinetick-labs/kh-subagent-fork-in-process": "workspace:*",
     "@kinetick-labs/kh-subagent-spawn-in-process": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*"
   },
   "dependencies": {
-    "@kinetick-labs/kh-brand": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
     "@kinetick-labs/kh-util-values": "workspace:*"
   }
 }

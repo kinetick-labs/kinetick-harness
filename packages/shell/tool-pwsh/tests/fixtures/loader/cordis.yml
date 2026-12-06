@@ -3,8 +3,23 @@
 - id: system-prompt
   name: '@kinetick-labs/kh-system-prompt'
 
+- id: fs
+  name: '@kinetick-labs/kh-fs-local'
+
+- id: session-data-persisted
+  name: '@kinetick-labs/kh-session-data-persisted'
+
+- id: session-projections
+  name: '@kinetick-labs/kh-session-projection'
+
+- id: working-directory
+  name: '@kinetick-labs/kh-working-directory'
+
 - id: tools
   name: '@kinetick-labs/kh-tools'
+
+- id: tool-registry-native
+  name: '@kinetick-labs/kh-tool-registry-native'
 
 - id: subprocess
   name: '@kinetick-labs/kh-subprocess-local'

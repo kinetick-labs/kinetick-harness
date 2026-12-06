@@ -1,0 +1,3 @@
+- insert:
+    - id: client-ui-connectors
+      name: '@kinetick-labs/kh-client-ui-connectors'

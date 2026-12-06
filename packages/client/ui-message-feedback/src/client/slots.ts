@@ -10,7 +10,7 @@
 
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRuntime,
-} from '@kinetick-labs/kh-client-ui-slots'
+} from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { MessageId } from '@kinetick-labs/kh-api-remotes/client'
 import type { MessageFeedbackItem, MessageFeedbackRating } from '@kinetick-labs/kh-message-feedback/types'

@@ -68,6 +68,10 @@
   name: '@kinetick-labs/kh-tool-skill'
   disabled: true
 
+- id: upstream-skills
+  name: '@kinetick-labs/kh-upstream-skills'
+  disabled: true
+
 - id: tool-jobs
   name: '@kinetick-labs/kh-tool-jobs'
   disabled: true
@@ -82,10 +86,6 @@
 
 - id: tool-subagent-control
   name: '@kinetick-labs/kh-tool-subagent-control'
-  disabled: true
-
-- id: tool-subagent-list-agents
-  name: '@kinetick-labs/kh-tool-subagent-control/list-agents'
   disabled: true
 
 - id: tool-subagent
@@ -106,10 +106,6 @@
 
 - id: tool-goal
   name: '@kinetick-labs/kh-tool-goal'
-  disabled: true
-
-- id: tool-ralph
-  name: '@kinetick-labs/kh-tool-ralph'
   disabled: true
 
 - id: tool-web

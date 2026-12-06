@@ -7,7 +7,7 @@
  */
 import type { CommandDescriptor } from '@kinetick-labs/kh-commands/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { resolveCommand } from './resolution.ts'
+import { resolveCommand } from '@kinetick-labs/kh-commands/builtin'
 
 export type { CommandDescriptor } from '@kinetick-labs/kh-commands/types'
 

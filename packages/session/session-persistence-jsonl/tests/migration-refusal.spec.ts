@@ -1,12 +1,12 @@
 /** Durable EOF refusals preserve historical generations and never fall back from the selected generation. */
 
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionId } from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import { createSessionFormatCatalogWithChildren } from '@kinetick-labs/kh-session-format-catalog'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type { SessionFormatJsonObject } from '@kinetick-labs/kh-session-format'
 import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError } from '@kinetick-labs/kh-session-persistence'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -14,8 +14,9 @@ import { basename, dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { generationLogPath, type JsonlCompression } from '../src/format.ts'
 import { compressZstdFrame } from '../src/zstd.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
 
-const id = SessionId('migration-refusal')
+const id = brandString<SessionId>('migration-refusal')
 const config = { provider: 'historical', model: 'historical-model' }
 const question = {
   id: 'question', role: 'user', source: { kind: 'user' },

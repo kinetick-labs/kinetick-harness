@@ -8,7 +8,7 @@
  */
 
 import type { RemoteResult } from '@kinetick-labs/kh-api-remotes/client'
-import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots'
+import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { GoalActivation, GoalId } from '@kinetick-labs/kh-goal/client'
 
 /**

@@ -6,7 +6,8 @@ import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@kinetick-labs/kh-agent'
 import type {} from '@kinetick-labs/kh-cmdline'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import { SessionId, type SessionEvent } from '@kinetick-labs/kh-session'
+import type { SessionId, SessionEvent } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 /** Observations from one isolated Agent's run through the shipped headless profile. */
 export interface SourceToolEvidence {
@@ -37,7 +38,7 @@ export function apply(ctx: Context, config: { cwd: string }): void {
 
   const run = async (): Promise<void> => {
     const handle = await ctx.agents.create({
-      sessionId: SessionId(randomUUID()),
+      sessionId: brandString<SessionId>(randomUUID()),
       meta: { cwd: config.cwd },
       agentOptions: { provider: 'cli-mock', model: 'cli-mock' },
     })

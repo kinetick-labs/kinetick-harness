@@ -1,0 +1,101 @@
+{
+  "name": "@kinetick-labs/kh-experimental-forge-session",
+  "description": "Binds change requests to the Session that created, pushed, or tracked them",
+  "version": "0.2.3-alpha.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/experimental/forge-session"
+  },
+  "dependencies": {
+    "@kinetick-labs/kh-timeout": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "shell-quote": "^1.12.0",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-experimental-forge": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-shell": "workspace:*",
+    "@kinetick-labs/kh-shell-env": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*"
+  },
+  "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-loop": "workspace:*",
+    "@kinetick-labs/kh-bash-local": "workspace:*",
+    "@kinetick-labs/kh-experimental-forge": "workspace:*",
+    "@kinetick-labs/kh-experimental-forge-github": "workspace:*",
+    "@kinetick-labs/kh-forge-gitlab": "workspace:*",
+    "@kinetick-labs/kh-fs-local": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-shell-env": "workspace:*",
+    "@kinetick-labs/kh-subprocess-local": "workspace:*",
+    "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-bash": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-shell": "workspace:*",
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
+    "@kinetick-labs/kh-ptc-runtime-node": "workspace:*",
+    "@kinetick-labs/kh-sandbox-local": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@kinetick-labs/kh-shell": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-shell-env": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-tools": {
+      "optional": true
+    },
+    "@kinetick-labs/kh-sandbox-policy": {
+      "optional": true
+    }
+  }
+}

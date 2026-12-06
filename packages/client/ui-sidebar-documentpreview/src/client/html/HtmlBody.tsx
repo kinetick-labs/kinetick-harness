@@ -1,7 +1,7 @@
 /** Static or interactive HTML in an opaque iframe, without parent application access. */
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { DocumentPreviewProps } from '../document/contract.ts'
 import { LoadingIndicator } from '../LoadingIndicator.tsx'

@@ -1,0 +1,7 @@
+- insert:
+    - id: timeline-experimental
+      name: '@kinetick-labs/kh-timeline'
+      config:
+        reportsEnabled: false
+        reminderIterations: 2
+        language: chat

@@ -15,8 +15,9 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, st
 import { realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, isAbsolute, join, normalize } from 'node:path'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
-import { SessionId } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
+import type { SessionId } from '@kinetick-labs/kh-session'
 import type { SaveTextSpill } from '@kinetick-labs/kh-spill'
 import LocalSpillStore, {
   DEFAULT_ROOT_PREFIX,
@@ -51,8 +52,8 @@ function writeAged(path: string, content: string, ageDays: number): void {
 
 function request(overrides: Partial<SaveTextSpill> = {}): SaveTextSpill {
   return {
-    owner: { sessionId: SessionId('sess-1') },
-    source: { kind: 'tool', toolName: 'web_fetch', callId: ToolCallId('call-1'), label: 'result' },
+    owner: { sessionId: brandString<SessionId>('sess-1') },
+    source: { kind: 'tool', toolName: 'web_fetch', callId: brandString<ToolCallId>('call-1'), label: 'result' },
     suggestedName: 'web_fetch.txt',
     content: 'the full body',
     ...overrides,

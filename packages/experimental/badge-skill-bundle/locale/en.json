@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "KH badge skill",
+    "description": "Let agents add a “powered by kh” badge to documents, pull requests, and other outputs.",
+    "detail": "docs/DETAIL.md"
+  }
+}

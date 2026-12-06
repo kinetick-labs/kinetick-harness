@@ -8,7 +8,7 @@
  */
 
 import type { ContentBlock, TokenUsage } from '@kinetick-labs/kh-llm'
-import type { CommandId } from '@kinetick-labs/kh-commands/brand'
+import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import type { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { CompactionId } from './brand.ts'
 

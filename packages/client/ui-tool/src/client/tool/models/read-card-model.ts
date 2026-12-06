@@ -1,5 +1,5 @@
 /** Pure read-card derivation from raw result content and metadata. @module */
-import type { ReadBlockLine, ReadBlockProps } from '@kinetick-labs/kh-client-ui-primitives'
+import type { ReadBlockLine, ReadBlockProps } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { abbreviateHomePath, relativizeToCwd } from '@kinetick-labs/kh-util-workspace-path'
 import type { ToolCallBlock } from './tool-call-model.ts'
 import { parsedToolCall, singleResultText } from './raw-tool-call.ts'

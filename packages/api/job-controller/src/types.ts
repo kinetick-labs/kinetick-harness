@@ -5,7 +5,7 @@
  * @module @kinetick-labs/kh-api-job-controller/types
  */
 
-import type { JobId } from '@kinetick-labs/kh-jobs/brand'
+import type { JobId } from '@kinetick-labs/kh-jobs/types'
 import type { JobChunk, JobView } from '@kinetick-labs/kh-jobs/view'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-gateway",
   "description": "Typert Remote Host dispatcher and Client API endpoint",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -20,7 +20,9 @@
     },
     "./client": {
       "types": "./lib/types/client/index.d.ts",
-      "default": "./lib/client.js"
+      "node": "./lib/client.node.js",
+      "browser": "./lib/client.browser.js",
+      "default": "./lib/client.browser.js"
     },
     "./types": {
       "types": "./lib/types/types.d.ts",
@@ -31,7 +33,8 @@
     "./stream-protocol": {
       "types": "./lib/types/stream-protocol.d.ts",
       "default": "./lib/types/stream-protocol.js"
-    }
+    },
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -48,24 +51,30 @@
     "watch": "tsdown --watch"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/client.js",
+    "lib/client.browser.js",
+    "lib/client.node.js",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
     "@kinetick-labs/kh-deque": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "ws": "^8.21.0",
-    "@kinetick-labs/kh-typert-protocol": "workspace:*"
+    "ws": "^8.21.3",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@kinetick-labs/kh-client-connection": "workspace:*"
+    "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
     "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-cmdline": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
@@ -75,6 +84,6 @@
     "@kinetick-labs/kh-util-crypto": "workspace:*",
     "@types/ws": "^8.18.1",
     "@deepseek-ai/cordis": "workspace:~",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   }
 }

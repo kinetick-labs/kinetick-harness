@@ -1,4 +1,4 @@
-/** Plugin peer checks retain exact mismatches and never inherit exemption entries. */
+/** Plugin kh requirement checks prefer engines.kh, retain exact mismatches, and never inherit exemption entries. */
 
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -71,14 +71,14 @@ describe('plugin compatibility', () => {
     })).toEqual({
       ...identity,
       runtimeVersion: runtime,
-      peers: { '@kinetick-labs/kh-session': '>=0.2.0', '@kinetick-labs/kh-tools': '<0.1.0' },
+      requirements: { '@kinetick-labs/kh-session': '>=0.2.0', '@kinetick-labs/kh-tools': '<0.1.0' },
       exempted: false,
     })
   })
 
   it.each(['^0.2.0', '>=0.1.7', 'broken', '', ' ', 'workspace:>=0.2.0', 'file:../kh', 'npm:kh@*'])(
     'fails closed for an incompatible or malformed range %j', (range) => {
-      expect(check({ '@kinetick-labs/kh': range })?.peers).toEqual({ '@kinetick-labs/kh': range })
+      expect(check({ '@kinetick-labs/kh': range })?.requirements).toEqual({ '@kinetick-labs/kh': range })
     },
   )
 
@@ -128,6 +128,53 @@ describe('plugin compatibility', () => {
   })
 })
 
+describe('engines.kh', () => {
+  const failingPeers = { '@kinetick-labs/kh': '^0.2.0' }
+  const passingPeers = { '@kinetick-labs/kh': '*' }
+  function engines(kh: unknown, peerDependencies: object = {}) {
+    return evaluatePluginCompatibility({ ...identity, engines: { kh }, peerDependencies }, {}, runtime)
+  }
+
+  it.each(['^0.1.0', '>=0.1.7-alpha.0', '0.1.x', runtime])('decides alone when satisfied by %s, ignoring failing peers', (range) => {
+    expect(engines(range, failingPeers)).toBeUndefined()
+  })
+
+  it('decides alone when unsatisfied, ignoring passing peers', () => {
+    expect(engines('^0.2.0', passingPeers)).toEqual({
+      ...identity, runtimeVersion: runtime, requirements: { 'engines.kh': '^0.2.0' }, exempted: false,
+    })
+  })
+
+  it.each(['', ' ', 'broken', 'workspace:^', 'workspace:*', 'workspace:~'])('treats %j as an unmet range', (range) => {
+    expect(engines(range, passingPeers)?.requirements).toEqual({ 'engines.kh': range })
+  })
+
+  it.each([null, [], 'bad', 1, false, undefined])('rejects malformed engines: %j', (value) => {
+    expect(() => evaluatePluginCompatibility({ ...identity, engines: value }, {}, runtime)).toThrow('Plugin manifest engines must be an object')
+  })
+
+  it.each([null, [], {}, 1, false, undefined])('rejects a non-string engines.kh: %j', (value) => {
+    expect(() => engines(value, passingPeers)).toThrow('Plugin manifest engines.kh must be a string')
+  })
+
+  it('falls back to peers when engines has no own kh member', () => {
+    const inherited = Object.create({ kh: '*' }) as object
+    for (const value of [{}, { node: '>=99' }, inherited]) {
+      expect(evaluatePluginCompatibility({ ...identity, engines: value, peerDependencies: failingPeers }, {}, runtime)?.requirements)
+        .toEqual(failingPeers)
+      expect(evaluatePluginCompatibility({ ...identity, engines: value, peerDependencies: passingPeers }, {}, runtime)).toBeUndefined()
+    }
+    expect(evaluatePluginCompatibility(Object.create({ engines: { kh: '^0.2.0' } }) as object, {}, runtime)).toBeUndefined()
+  })
+
+  it('applies exact-version exemptions to an engines mismatch', () => {
+    const manifest = { ...identity, engines: { kh: '^0.2.0' } }
+    expect(evaluatePluginCompatibility(manifest, { '@example/plugin@2.0.0': [runtime] }, runtime)).toMatchObject({
+      requirements: { 'engines.kh': '^0.2.0' }, exempted: true,
+    })
+  })
+})
+
 describe('exact-version exemptions', () => {
   const exemptions = { '@example/plugin@2.0.0': [runtime] }
 
@@ -164,10 +211,10 @@ describe('compatibility warning', () => {
   it.each([false, true])('retains mismatch details and risk when exemption status is %s', (exempted) => {
     expect(pluginCompatibilityWarning({
       ...identity, runtimeVersion: runtime,
-      peers: { '@kinetick-labs/kh': '^0.2.0', '@kinetick-labs/kh-session': 'broken' }, exempted,
+      requirements: { '@kinetick-labs/kh': '^0.2.0', '@kinetick-labs/kh-session': 'broken' }, exempted,
     })).toBe(
       'Plugin @example/plugin@2.0.0 is incompatible with kh 0.1.7-alpha.1: '
-      + 'peerDependencies {"@kinetick-labs/kh":"^0.2.0","@kinetick-labs/kh-session":"broken"}. '
+      + 'requirements {"@kinetick-labs/kh":"^0.2.0","@kinetick-labs/kh-session":"broken"}. '
       + 'Running it may cause crashes or data loss. '
       + 'Update the plugin or install a plugin version compatible with this kh runtime. '
       + 'To accept this risk explicitly, grant the exact-version exemption for @example/plugin@2.0.0 on kh 0.1.7-alpha.1 '

@@ -13,7 +13,7 @@ export const KH_HOME = `${KH_ROOT}/home`
 /** Flat, symlink-free package tree resolved by the worker module loader. */
 export const KH_NODE_MODULES = `${KH_ROOT}/node_modules`
 
-/** Directory holding the composed cordis.yml. */
+/** Image configuration directory: the VFS manifest and the shipped agent presets. */
 export const KH_CONFIG = `${KH_ROOT}/config`
 
 /** Default (empty) workspace directory. */

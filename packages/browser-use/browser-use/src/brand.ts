@@ -1,4 +1,4 @@
-/** Browser-use provider identities. @module @kinetick-labs/kh-browser-use/brand */
+/** Browser-use provider identities. @module @kinetick-labs/kh-browser-use/src/brand.ts */
 
 import type { Branded } from '@kinetick-labs/kh-brand'
 

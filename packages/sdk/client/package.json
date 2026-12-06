@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-client",
   "description": "TypeScript client SDK for driving a Kinetick Harness runtime subprocess over stdio JSON-RPC: the KinetickHarness high-level turns API and the lower-level HarnessClient",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -22,22 +22,31 @@
   },
   "files": [
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh": "workspace:*"
   },
   "peerDependencies": {
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-sdk-protocol": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-sdk-protocol": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-experimental-translator": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
   }
 }

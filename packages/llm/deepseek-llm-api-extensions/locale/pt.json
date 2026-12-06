@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kinetick API extensão",
+    "description": "Permitir que outros plug-ins adicionem campos de extensão a Kinetick solicitações de modelo."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Spracheingabe",
+    "description": "Diktieren Sie mit der Kinetick-Cloud-Erkennung über ein Kinetick-Konto oder einen API-Schlüssel oder laden Sie das lokale SenseVoice-Modell herunter.",
+    "detail": "docs/DETAIL.md"
+  }
+}

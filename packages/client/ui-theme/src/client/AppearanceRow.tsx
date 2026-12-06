@@ -8,8 +8,8 @@
 import clsx from 'clsx'
 import {
   IconDarkOutlineMedium, IconFollowsystemOutlineMedium, IconLightOutlineMedium,
-} from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsLocale, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsLocale, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ThemePreference } from '../theme-settings.ts'
 import type { ThemeKey } from './locales.ts'
 import type {} from '@kinetick-labs/kh-client-ui-settings/client'

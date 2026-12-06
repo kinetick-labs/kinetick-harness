@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-workspace-controller",
   "description": "Workspace Remote commands and reconnect-safe state transport",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -39,7 +39,8 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -58,26 +59,33 @@
     "watch": "tsdown --watch"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-deque": "workspace:*",
     "@kinetick-labs/kh-native-command": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-host-directory-picker": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*",
@@ -87,14 +95,18 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-host-directory-picker": "workspace:*",
     "@kinetick-labs/kh-remote-mock": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
-    "@kinetick-labs/kh-workspace": "workspace:*"
+    "@kinetick-labs/kh-workspace": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
   }
 }

@@ -1,23 +1,33 @@
 /** Real Loader composition: the bridge mounted from a cordis.yml row beside the shipped core plugins. */
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import CommandRuntime from '@kinetick-labs/kh-commands'
+import LocalFileSystem from '@kinetick-labs/kh-fs-local'
+import WorkingDirectory from '@kinetick-labs/kh-working-directory'
 import LlmRuntime, { createUserMessage } from '@kinetick-labs/kh-llm'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
-import ToolRuntime, { defineContentToolFixture } from '@kinetick-labs/kh-tools'
+import ToolRuntime from '@kinetick-labs/kh-tools'
+import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import * as ClaudeCodeMods from '../src/index.ts'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
+
+// Keep workspace imports in Vitest's source graph even when the config has a package scope.
+vi.mock('@deepseek-ai/cordis-plugin-loader/src/resolve.ts', () => ({ createResolve: () => undefined }))
 
 const FIXTURES = resolve(import.meta.dirname, 'fixtures')
 
@@ -33,13 +43,19 @@ afterEach(async () => {
 
 it('loads from cordis.yml, counts the model\'s tool calls, and answers /tally through the composed command registry', async () => {
   root = await mkdtemp(join(tmpdir(), 'kh-cc-mods-composition-'))
+  await writeFile(join(root, 'package.json'), JSON.stringify({ type: 'module' }))
   const configPath = join(root, 'cordis.yml')
   const modules = new Map<string, unknown>([
     ['@kinetick-labs/kh-llm', LlmRuntime],
-    ['@kinetick-labs/kh-session', SessionStore],
+    ['@kinetick-labs/kh-session-store', SessionStore],
+    ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
+
     ['@kinetick-labs/kh-system-prompt', SystemPrompt],
+    ['@kinetick-labs/kh-fs-local', LocalFileSystem],
+    ['@kinetick-labs/kh-working-directory', WorkingDirectory],
     ['@kinetick-labs/kh-tools', ToolRuntime],
+    ['@kinetick-labs/kh-tool-registry-native', NativeToolRegistry],
     ['@kinetick-labs/kh-agent', AgentRegistry],
     ['@kinetick-labs/kh-agent-loop', AgentLoop],
     ['@kinetick-labs/kh-commands', CommandRuntime],
@@ -58,8 +74,6 @@ it('loads from cordis.yml, counts the model\'s tool calls, and answers /tally th
   context.baseUrl = pathToFileURL(root).href + '/'
   await context.plugin(Loader)
   context.loader.builtins.include = Include
-  // Without a Node internal loader the Loader imports bare names through this
-  // test runner's module graph, which resolves workspace packages to `src`.
   context.loader.internal = undefined
   await context.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
   await context.loader.await()
@@ -71,7 +85,7 @@ it('loads from cordis.yml, counts the model\'s tool calls, and answers /tally th
     name: 'echo', description: 'echo', parameters: { command: { type: 'string' } },
     async execute(args) { return [{ type: 'text', text: `ran ${args.command}` }] },
   }))
-  const agent = await context.agentLoop.create(SessionId('composed'), { provider: 'mock', model: 'mock' })
+  const agent = await context.agentLoop.create(brandString<SessionId>('composed'), { provider: 'mock', model: 'mock' })
   expect(context.commands.list(agent).map(command => command.name)).toEqual(['tally'])
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'list the files here' }], source: { kind: 'user' } }))
   await agent.whenIdle()

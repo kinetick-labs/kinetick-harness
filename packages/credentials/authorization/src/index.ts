@@ -28,7 +28,7 @@
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import type { CredentialKey, CredentialRecord } from '@kinetick-labs/kh-credentials'
-import { HarnessError } from '@kinetick-labs/kh-llm'
+import { HarnessError } from '@kinetick-labs/kh-error'
 
 import type {
   AuthorizationEntry, AuthorizationMethod, AuthorizationNotice, AuthorizationOutcome, AuthorizationPrompt,

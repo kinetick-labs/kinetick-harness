@@ -4,7 +4,7 @@ import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import {
   SettingsFormModel, settingsNumberField,
   type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell,
-} from '@kinetick-labs/kh-client-ui-primitives'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 
 /** Profile entry id of the POSIX shell executor; the base bundle composes it off Windows. */
 export const BASH_NS = 'bash-sandbox'

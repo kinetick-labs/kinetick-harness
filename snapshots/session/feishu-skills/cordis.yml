@@ -1,0 +1,5 @@
+- insert:
+    - id: feishu
+      name: '@kinetick-labs/kh-feishu'
+      config:
+        binDir: !!js process.cwd() + '/feishu-bin'

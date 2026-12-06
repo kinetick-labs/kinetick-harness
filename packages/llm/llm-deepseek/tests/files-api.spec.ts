@@ -2,7 +2,8 @@ import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { describe, expect, it, vi } from 'vitest'
 import { LlmError, userAgent } from '@kinetick-labs/kh-llm'
-import { KinetickFileId } from '../src/file-id.ts'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { KinetickFileId } from '../src/file-id.ts'
 import {
   KinetickFilesClient,
   KinetickFilesError,
@@ -33,8 +34,8 @@ describe('KinetickFilesClient', () => {
       const operations = {
         upload: () => client.upload({ data: Uint8Array.of(1), mediaType: 'image/png', filename: 'image.png', expiresAfterSeconds: 3_600 }),
         list: () => client.list(),
-        retrieve: () => client.retrieve(KinetickFileId('file-api-one')),
-        delete: () => client.delete(KinetickFileId('file-api-one')),
+        retrieve: () => client.retrieve(brandString<KinetickFileId>('file-api-one')),
+        delete: () => client.delete(brandString<KinetickFileId>('file-api-one')),
       }
       const error = await operations[operation]().catch((caught: unknown) => caught)
       expect(error).toBeInstanceOf(LlmError)
@@ -53,7 +54,7 @@ describe('KinetickFilesClient', () => {
         const client = new KinetickFilesClient({ baseURL: 'https://files.example', headers: { 'x-api-key': 'test-key' },
           fetch: async () => new Response(new ReadableStream({ start(controller) { controller.error(failure) } })),
         })
-        await expect(client.retrieve(KinetickFileId('file-api-one'))).rejects.toBe(failure)
+        await expect(client.retrieve(brandString<KinetickFileId>('file-api-one'))).rejects.toBe(failure)
       },
     )
   })
@@ -104,9 +105,9 @@ describe('KinetickFilesClient', () => {
       return new Response(JSON.stringify(init?.method === 'DELETE' ? { id: 'file-api-one', type: 'file_deleted' } : file()))
     }) as typeof fetch
     const client = new KinetickFilesClient({ baseURL: 'https://api.deepseek.com/anthropic', headers: { 'x-api-key': 'key' }, fetch: fetchImpl })
-    await expect(client.list({ after: KinetickFileId('file-before'), limit: 1_000 })).resolves.toMatchObject({ data: [{ bytes: 3 }], hasMore: false })
-    await expect(client.retrieve(KinetickFileId('file-api-one'))).resolves.toMatchObject({ id: 'file-api-one', bytes: 3 })
-    await expect(client.delete(KinetickFileId('file-api-one'))).resolves.toBeUndefined()
+    await expect(client.list({ after: brandString<KinetickFileId>('file-before'), limit: 1_000 })).resolves.toMatchObject({ data: [{ bytes: 3 }], hasMore: false })
+    await expect(client.retrieve(brandString<KinetickFileId>('file-api-one'))).resolves.toMatchObject({ id: 'file-api-one', bytes: 3 })
+    await expect(client.delete(brandString<KinetickFileId>('file-api-one'))).resolves.toBeUndefined()
   })
 
   it('accepts an empty Messages list with null cursors', async () => {
@@ -151,7 +152,7 @@ describe('KinetickFilesClient', () => {
       origins.push(`http://127.0.0.1:${address.port}`)
     }
     const client = new KinetickFilesClient({ baseURL: origins[1]!, headers: { 'x-api-key': 'redirect-test-key' } })
-    const error = await client.retrieve(KinetickFileId('file-api-one')).catch((cause: unknown) => cause)
+    const error = await client.retrieve(brandString<KinetickFileId>('file-api-one')).catch((cause: unknown) => cause)
     expect(forwarded).toEqual([])
     expect(error).toMatchObject({ code: 'TRANSPORT' })
   })
@@ -160,14 +161,14 @@ describe('KinetickFilesClient', () => {
     const client = new KinetickFilesClient({ baseURL: 'https://gateway.example', headers: { 'x-api-key': 'key' },
       fetch: async () => new Response(JSON.stringify(value === null || Array.isArray(value) ? value : file(value))),
     })
-    await expect(client.retrieve(KinetickFileId('file-api-one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+    await expect(client.retrieve(brandString<KinetickFileId>('file-api-one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
   })
 
   it('rejects a Messages deletion that returns a different file identity', async () => {
     const client = new KinetickFilesClient({ baseURL: 'https://gateway.example', headers: { 'x-api-key': 'key' },
       fetch: async () => new Response(JSON.stringify({ id: 'wrong', type: 'file_deleted' })),
     })
-    await expect(client.delete(KinetickFileId('file-api-one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+    await expect(client.delete(brandString<KinetickFileId>('file-api-one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
   })
 
   it('uploads multipart bytes with attribution and explicit expiry', async () => {
@@ -197,7 +198,7 @@ describe('KinetickFilesClient', () => {
       filename: 'image.png',
       expiresAfterSeconds: 604_800,
     })).resolves.toEqual({
-      id: KinetickFileId('file-api-one'),
+      id: brandString<KinetickFileId>('file-api-one'),
       bytes: 3,
       createdAt: 1_700_000_000,
       filename: 'image.png',
@@ -220,11 +221,11 @@ describe('KinetickFilesClient', () => {
     }) as typeof fetch
     const client = new KinetickFilesClient({ baseURL: 'https://api.deepseek.com', headers: { 'x-api-key': 'key' }, fetch: fetchImpl })
 
-    await expect(client.list({ after: KinetickFileId('file-api-before'), limit: 20 })).resolves.toMatchObject({
+    await expect(client.list({ after: brandString<KinetickFileId>('file-api-before'), limit: 20 })).resolves.toMatchObject({
       data: [{ id: 'file-api-one' }], firstId: 'file-api-one', lastId: 'file-api-one', hasMore: false,
     })
-    await expect(client.retrieve(KinetickFileId('file-api-one'))).resolves.toMatchObject({ id: 'file-api-one' })
-    await expect(client.delete(KinetickFileId('file-api-one'))).resolves.toBeUndefined()
+    await expect(client.retrieve(brandString<KinetickFileId>('file-api-one'))).resolves.toMatchObject({ id: 'file-api-one' })
+    await expect(client.delete(brandString<KinetickFileId>('file-api-one'))).resolves.toBeUndefined()
   })
 
   it('retains quota error detail for the one cleanup retry policy', async () => {
@@ -252,7 +253,7 @@ describe('KinetickFilesClient', () => {
       headers: { 'x-api-key': 'key' },
       fetch: vi.fn(() => Promise.resolve(new Response('not-json', { status }))),
     })
-    await expect(client.retrieve(KinetickFileId('missing'))).rejects.toMatchObject({
+    await expect(client.retrieve(brandString<KinetickFileId>('missing'))).rejects.toMatchObject({
       name: 'KinetickFilesError',
       code,
       detail: '',
@@ -272,7 +273,7 @@ describe('KinetickFilesClient', () => {
       headers: { 'x-api-key': 'key' },
       fetch: vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status: 400 }))),
     })
-    const error = await client.retrieve(KinetickFileId('missing')).catch((caught: unknown) => caught)
+    const error = await client.retrieve(brandString<KinetickFileId>('missing')).catch((caught: unknown) => caught)
     expect(error).toBeInstanceOf(KinetickFilesError)
     expect(error).toMatchObject({ message: 'Kinetick Files API error (HTTP 400)', detail: '' })
   })
@@ -284,7 +285,7 @@ describe('KinetickFilesClient', () => {
       headers: { 'x-api-key': 'key' },
       fetch: vi.fn(() => Promise.reject(transport)),
     })
-    await expect(client.retrieve(KinetickFileId('one'))).rejects.toMatchObject({
+    await expect(client.retrieve(brandString<KinetickFileId>('one'))).rejects.toMatchObject({
       code: 'TRANSPORT',
       cause: transport,
     })
@@ -292,7 +293,7 @@ describe('KinetickFilesClient', () => {
     const controller = new AbortController()
     const reason = new Error('cancelled')
     controller.abort(reason)
-    await expect(client.retrieve(KinetickFileId('one'), controller.signal)).rejects.toBe(transport)
+    await expect(client.retrieve(brandString<KinetickFileId>('one'), controller.signal)).rejects.toBe(transport)
   })
 
   it.each([
@@ -313,7 +314,7 @@ describe('KinetickFilesClient', () => {
       headers: { 'x-api-key': 'key' },
       fetch: vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status: 200 }))),
     })
-    await expect(client.retrieve(KinetickFileId('one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+    await expect(client.retrieve(brandString<KinetickFileId>('one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
   })
 
   it.each([
@@ -381,7 +382,7 @@ describe('KinetickFilesClient', () => {
       headers: { 'x-api-key': 'key' },
       fetch: vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status: 200 }))),
     })
-    await expect(client.delete(KinetickFileId('file-api-one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
+    await expect(client.delete(brandString<KinetickFileId>('file-api-one'))).rejects.toMatchObject({ code: 'INVALID_RESPONSE' })
   })
 })
 

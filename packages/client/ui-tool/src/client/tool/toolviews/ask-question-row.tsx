@@ -1,8 +1,8 @@
 import { useCallback } from 'react'
-import { IconQuestionOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives'
+import { IconQuestionOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-agent/types'
-import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 // Also merges the userQuestions key into SessionProjectionMap for useProjection.
 import type {
   AskUserQuestionAnswerItem, AskUserQuestionItem, AskUserQuestionOption,

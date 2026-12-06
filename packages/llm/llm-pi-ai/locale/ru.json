@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "адаптация модели пи-ай",
+    "description": "Обеспечение адаптации модели Kinetick через pi-ai для Kinetick Harness в качестве проверенной реализации kh-llm-deepseek."
+  }
+}

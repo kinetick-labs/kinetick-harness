@@ -5,6 +5,7 @@
  * content and reports the reason through the logger.
  * @module @kinetick-labs/kh-spill-policy
  */
+import type {} from '@kinetick-labs/kh-tool-registry-ptc'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { createUserMessage, resolveImageAttachmentAccess } from '@kinetick-labs/kh-llm'

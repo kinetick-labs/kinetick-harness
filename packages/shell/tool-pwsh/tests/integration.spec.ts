@@ -1,6 +1,6 @@
 /**
  * Integration tests: the REAL `@kinetick-labs/kh-pwsh-local` executor plus the
- * `pwsh` tool, exercised through `ctx.tools.execute()` with a real PowerShell
+ * `pwsh` tool, exercised through `executeToolFixture()` with a real PowerShell
  * process. These verify the world — actual commands run, stdout/stderr come
  * back, exit codes render, timeouts abort, background jobs settle through the
  * generic job runtime, and per-session cwd resolution works. The suite
@@ -8,14 +8,20 @@
  * PowerShell); the fake-executor suite (tools.spec.ts) carries the coverage
  * gate.
  */
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
+import { provideWorkingDirectoryFixture } from '@kinetick-labs/kh-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { Context } from '@deepseek-ai/cordis'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime, { TOOL_ABORTED } from '@kinetick-labs/kh-tools'
 import LocalJobRegistry from '@kinetick-labs/kh-jobs-local'
@@ -39,9 +45,9 @@ let ctx: Context
 
 let callCounter = 0
 function call(name: string, args: unknown, agentObj?: object, signal?: AbortSignal) {
-  return ctx.tools.execute({
+  return executeToolFixture(ctx, {
     signal: signal ?? testToolSignal,
-    callId: ToolCallId(`it-${++callCounter}`),
+    callId: brandString<ToolCallId>(`it-${++callCounter}`),
     name,
     arguments: args,
     ...agentObj ? { agent: agentObj as never } : {},
@@ -58,8 +64,13 @@ describe.skipIf(!hasPwsh)('pwsh tool over the real pwsh executor', () => {
     await writeFile(join(dir, 'greeting.txt'), 'hello pwsh\n')
 
     ctx = new Context()
+
+    provideWorkingDirectoryFixture(ctx)
+    await ctx.plugin(PersistedSessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     await ctx.plugin(ToolRuntime)
+    await ctx.plugin(NativeToolRegistry)
     await ctx.plugin(LocalJobRegistry)
     await ctx.plugin(ToolJobs)
     await ctx.plugin(LocalSubprocessRuntime)

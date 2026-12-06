@@ -12,22 +12,24 @@ import {
   fixtureContext,
   normalizeSessionSnapshot,
   normalizeSessionSnapshots,
+  REPLAY_CREDENTIAL_ENV,
   type NormalizeContext,
 } from '@kinetick-labs/kh-session-snapshot'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
 import { createMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import {
   SESSION_FORMAT_VERSION,
-  SessionId,
+  type SessionId,
   SessionSeq,
   type SessionEvent,
   type SessionHeader,
 } from '@kinetick-labs/kh-session'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { logPath } from '../../../../../../packages/session/session-persistence-jsonl/src/format.ts'
 import { renderAgentInstructions } from '@kinetick-labs/kh-agent-instructions'
 import { resolveConfig, workspaceBaselineIdentity } from '@kinetick-labs/kh-agent-instructions/src/config.ts'
 import { describe, expect, it } from 'vitest'
+import { brandString } from '@kinetick-labs/kh-brand'
 
 const fixtureDir = join(dirname(fileURLToPath(import.meta.url)), 'expected/workspace-context-resume/offline-edit')
 const replayFixture = join(fixtureDir, 'replay.jsonl')
@@ -37,7 +39,7 @@ const precedenceExpected = join(dirname(fixtureDir), 'precedence-change/session.
 const configPath = fileURLToPath(new URL('../workspace-context-resume-snapshot.patch.yml', import.meta.url))
 const binScript = fileURLToPath(new URL('../../../../../../packages/test-support/loader-smoke/tests/fixtures/headless-driver.ts', import.meta.url))
 const tsconfigPath = fileURLToPath(new URL('../../../../../../tsconfig.json', import.meta.url))
-const sessionId = SessionId('workspace-context-resume')
+const sessionId = brandString<SessionId>('workspace-context-resume')
 const refreshing = process.env.KH_SNAPSHOT === 'refresh'
 const oldInstruction = 'Old workspace instruction.'
 const newInstruction = 'New workspace instruction after offline edit.'
@@ -79,7 +81,6 @@ async function seedVisibleBaseline(
     content: file.content,
   })), { maxBytes: 65536 })
   const config = resolveConfig({
-    khHome: join(cwd, '.kh'),
     maxBytes: 65536,
     ...options.instructionFileCandidates === undefined
       ? {}
@@ -147,6 +148,7 @@ describe('agent-instructions resume snapshot', () => {
       binArgs: [configPath, 'Acknowledge the current workspace instruction.'],
       tsconfigPath,
       env: {
+        ...REPLAY_CREDENTIAL_ENV,
         KH_SNAPSHOT_FILE: replayFixture,
         KH_SNAPSHOT_OVERRIDE: replayOverride,
       },
@@ -204,6 +206,7 @@ describe('agent-instructions resume snapshot', () => {
       binArgs: [configPath, 'Acknowledge the current workspace instruction.'],
       tsconfigPath,
       env: {
+        ...REPLAY_CREDENTIAL_ENV,
         KH_SNAPSHOT_FILE: replayFixture,
         KH_SNAPSHOT_OVERRIDE: replayOverride,
       },

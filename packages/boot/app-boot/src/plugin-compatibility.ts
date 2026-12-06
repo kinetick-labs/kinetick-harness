@@ -1,16 +1,16 @@
-/** Evaluate plugin kh peer requirements without importing plugin code. */
+/** Evaluate plugin kh requirements (`engines.kh`, else kh peers) without importing plugin code. */
 
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import semver from 'semver'
 
-/** Incompatible kh peers and the exact plugin/runtime exemption decision. */
+/** Unmet kh requirements and the exact plugin/runtime exemption decision. */
 export interface PluginCompatibility {
   name: string
   version: string
   runtimeVersion: string
-  /** Only peer requirements not satisfied by the running kh version. */
-  peers: Record<string, string>
+  /** Only requirements the running kh version does not satisfy: `engines.kh`, or kh peer package names. */
+  requirements: Record<string, string>
   exempted: boolean
 }
 
@@ -31,7 +31,7 @@ function runtimeVersionOf(value: unknown): string {
 function identityField(manifest: Record<string, unknown>, field: 'name' | 'version'): string {
   const value = Object.hasOwn(manifest, field) ? manifest[field] : undefined
   if (typeof value !== 'string' || value.trim() === '') {
-    throw new Error(`Plugin manifest ${field} must be a non-empty string when kh peers are incompatible`)
+    throw new Error(`Plugin manifest ${field} must be a non-empty string when kh requirements are unmet`)
   }
   return value
 }
@@ -48,15 +48,41 @@ export function getKhRuntimeVersion(): string {
   return runtimeVersionOf(Object.hasOwn(manifest, 'version') ? manifest.version : undefined)
 }
 
+function satisfies(runtimeVersion: string, range: string): boolean {
+  return range.trim() !== '' && semver.satisfies(runtimeVersion, range, { includePrerelease: true })
+}
+
+function unmetRequirements(fields: Record<string, unknown>, runtimeVersion: string): Record<string, string> {
+  const engines = Object.hasOwn(fields, 'engines') ? objectOf(fields.engines, 'Plugin manifest engines') : {}
+  if (Object.hasOwn(engines, 'kh')) {
+    const range = engines.kh
+    if (typeof range !== 'string') throw new Error('Plugin manifest engines.kh must be a string')
+    return satisfies(runtimeVersion, range) ? {} : { 'engines.kh': range }
+  }
+  if (!Object.hasOwn(fields, 'peerDependencies')) return {}
+  const dependencies = objectOf(fields.peerDependencies, 'Plugin manifest peerDependencies')
+  const unmet: Record<string, string> = {}
+  for (const [name, range] of Object.entries(dependencies)) {
+    if (typeof range !== 'string') {
+      throw new Error(`Plugin manifest peerDependencies[${JSON.stringify(name)}] must be a string`)
+    }
+    if (name !== '@kinetick-labs/kh' && !name.startsWith('@kinetick-labs/kh-')) continue
+    const requirement = ['workspace:^', 'workspace:~', 'workspace:*'].includes(range) ? runtimeVersion : range
+    if (!satisfies(runtimeVersion, requirement)) unmet[name] = range
+  }
+  return unmet
+}
+
 /**
- * Check every @kinetick-labs/kh or @kinetick-labs/kh-* peer against the runtime.
- * Prereleases participate in ranges. workspace:^, workspace:~, and workspace:*
- * refer to the current runtime; other invalid ranges are incompatible.
+ * Check the plugin's kh requirements against the runtime. An own `engines.kh` range decides alone and
+ * peerDependencies are ignored; otherwise every @kinetick-labs/kh or @kinetick-labs/kh-* peer must match.
+ * Prereleases participate in ranges. For peers only, workspace:^, workspace:~, and workspace:* refer to
+ * the current runtime; other empty or invalid ranges, including any workspace: `engines.kh`, are unmet.
  * @param manifest - parsed plugin package.json; inherited fields are ignored.
  * @param exemptions - exact plugin name@version keys mapped to exact runtime versions.
  * @param runtimeVersion - running kh version, defaulting to this app-boot package.
- * @returns incompatible peers and exemption status, or undefined when none are incompatible.
- * @throws for malformed manifest peer fields, invalid runtime versions, or missing identity on a mismatch.
+ * @returns unmet requirements and exemption status, or undefined when every requirement is met.
+ * @throws for malformed manifest engines or peer fields, invalid runtime versions, or missing identity on a mismatch.
  */
 export function evaluatePluginCompatibility(
   manifest: object,
@@ -65,37 +91,25 @@ export function evaluatePluginCompatibility(
 ): PluginCompatibility | undefined {
   runtimeVersionOf(runtimeVersion)
   const fields = objectOf(manifest, 'Plugin manifest')
-  if (!Object.hasOwn(fields, 'peerDependencies')) return undefined
-  const dependencies = objectOf(fields.peerDependencies, 'Plugin manifest peerDependencies')
-  const peers: Record<string, string> = {}
-  for (const [name, range] of Object.entries(dependencies)) {
-    if (typeof range !== 'string') {
-      throw new Error(`Plugin manifest peerDependencies[${JSON.stringify(name)}] must be a string`)
-    }
-    if (name !== '@kinetick-labs/kh' && !name.startsWith('@kinetick-labs/kh-')) continue
-    const requirement = ['workspace:^', 'workspace:~', 'workspace:*'].includes(range) ? runtimeVersion : range
-    if (requirement.trim() === '' || !semver.satisfies(runtimeVersion, requirement, { includePrerelease: true })) {
-      peers[name] = range
-    }
-  }
-  if (Object.keys(peers).length === 0) return undefined
+  const requirements = unmetRequirements(fields, runtimeVersion)
+  if (Object.keys(requirements).length === 0) return undefined
   const name = identityField(fields, 'name')
   const version = identityField(fields, 'version')
   const key = `${name}@${version}`
   const exemptedVersions = Object.hasOwn(exemptions, key) ? exemptions[key] : undefined
   const exempted = exemptedVersions?.includes(runtimeVersion) === true
-  return { name, version, runtimeVersion, peers, exempted }
+  return { name, version, runtimeVersion, requirements, exempted }
 }
 
 /**
- * Describe incompatible peers, their risk, and the exact-version remedy.
+ * Describe unmet requirements, their risk, and the exact-version remedy.
  * Surfaces with their own grant mechanism or locale render the structured result themselves.
  * @param issue - incompatible plugin/runtime result, including exempted mismatches.
  * @returns an English diagnostic for logs and stderr.
  */
 export function pluginCompatibilityWarning(issue: PluginCompatibility): string {
   const key = `${issue.name}@${issue.version}`
-  return `Plugin ${key} is incompatible with kh ${issue.runtimeVersion}: peerDependencies ${JSON.stringify(issue.peers)}. `
+  return `Plugin ${key} is incompatible with kh ${issue.runtimeVersion}: requirements ${JSON.stringify(issue.requirements)}. `
     + 'Running it may cause crashes or data loss. '
     + 'Update the plugin or install a plugin version compatible with this kh runtime. '
     + `To accept this risk explicitly, grant the exact-version exemption for ${key} on kh ${issue.runtimeVersion} with \`kh plugin allow-version\` or the plugin manager, then retry the installation or restart kh. `

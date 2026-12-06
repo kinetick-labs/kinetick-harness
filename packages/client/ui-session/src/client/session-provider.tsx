@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react'
 import type {
   SessionAreaProps, StandardSourceBinding,
-} from '@kinetick-labs/kh-client-ui-slots'
+} from '@kinetick-labs/kh-client-ui-slots/client'
 
 /**
  * Render the selected Session body or its empty branch.

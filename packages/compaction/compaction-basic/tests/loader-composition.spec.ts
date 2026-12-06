@@ -7,7 +7,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import SessionStore from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import BasicCompactionEngine from '@kinetick-labs/kh-compaction-basic'
@@ -34,7 +35,8 @@ async function loadYaml(lines: readonly string[]): Promise<Context> {
   context.loader.builtins.include = Include
   const modules = new Map<string, unknown>([
     ['@kinetick-labs/kh-llm', LlmRuntime],
-    ['@kinetick-labs/kh-session', SessionStore],
+    ['@kinetick-labs/kh-session-store', SessionStore],
+    ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
     ['@kinetick-labs/kh-token-meter', TokenMeter],
     ['@kinetick-labs/kh-compaction-tool-result-pruner', ToolResultPruner],
@@ -59,7 +61,8 @@ describe('real Loader composition', () => {
   it('loads the shipped token-meter, pruning, and compaction-basic YAML order', async () => {
     const loaded = await loadYaml([
       "- name: '@kinetick-labs/kh-llm'",
-      "- name: '@kinetick-labs/kh-session'",
+      "- name: '@kinetick-labs/kh-session-store'",
+      "- name: '@kinetick-labs/kh-session-data-persisted'",
       "- name: '@kinetick-labs/kh-session-projection'",
       "- name: '@kinetick-labs/kh-token-meter'",
       "- name: '@kinetick-labs/kh-compaction-tool-result-pruner'",
@@ -97,6 +100,7 @@ describe('real Loader composition', () => {
 
   it('rejects stale token-meter config after Schemastery normalization', async () => {
     context = new Context()
+    await context.plugin(PersistedSessionDataService)
     await context.plugin(SessionProjectionRegistry)
     await expect(context.plugin(TokenMeter, {
       contextWindow: 4096,
@@ -107,6 +111,7 @@ describe('real Loader composition', () => {
     context = new Context()
     await context.plugin(LlmRuntime)
     await context.plugin(SessionStore)
+    await context.plugin(PersistedSessionDataService)
     await context.plugin(SessionProjectionRegistry)
     await context.plugin(TokenMeter)
     await expect(context.plugin(BasicCompactionEngine, {
@@ -118,6 +123,7 @@ describe('real Loader composition', () => {
     context = new Context()
     await context.plugin(LlmRuntime)
     await context.plugin(SessionStore)
+    await context.plugin(PersistedSessionDataService)
     await context.plugin(SessionProjectionRegistry)
     await context.plugin(TokenMeter)
     await expect(context.plugin(BasicCompactionEngine, {
@@ -134,6 +140,7 @@ describe('real Loader composition', () => {
     context = new Context()
     await context.plugin(LlmRuntime)
     await context.plugin(SessionStore)
+    await context.plugin(PersistedSessionDataService)
     await context.plugin(SessionProjectionRegistry)
     await context.plugin(TokenMeter)
     await expect(context.plugin(BasicCompactionEngine, {

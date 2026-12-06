@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-permission-presets",
   "description": "User-facing permission presets (ctx.permissionPresets) for the Kinetick Harness: one product-level Permissions select bundling the sandbox-mode and approval-policy knobs, written through to their own session events",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -35,19 +35,26 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
+    "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-shell": "workspace:*",
     "@kinetick-labs/kh-commands": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
@@ -59,19 +66,23 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-shell": "workspace:*",
     "@kinetick-labs/kh-commands": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@kinetick-labs/kh-settings": "workspace:*"
+    "@kinetick-labs/kh-settings": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
   }
 }

@@ -61,7 +61,7 @@ Feedback does not have to come from the slash command or the dialog: any UI, hoo
 
 ```yaml
 - id: session
-  name: '@kinetick-labs/kh-session'
+  name: '@kinetick-labs/kh-session-store'
 - id: commands
   name: '@kinetick-labs/kh-commands'
 - id: command-feedback

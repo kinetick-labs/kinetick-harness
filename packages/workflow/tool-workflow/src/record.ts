@@ -10,7 +10,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { JobHandle } from '@kinetick-labs/kh-jobs'
-import type { WorkflowRunId } from '@kinetick-labs/kh-workflow'
+import type { WorkflowRunId } from '@kinetick-labs/kh-workflow/types'
 
 /** Job-ring taps for the background runs the tool tracks. */
 export interface WorkflowRecordMirror {

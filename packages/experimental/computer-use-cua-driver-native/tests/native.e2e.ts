@@ -1,9 +1,14 @@
 /** Opt-in native SDK compatibility check without screenshots, input, or permission prompts. */
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import ComputerUseRegistry from '@kinetick-labs/kh-computer-use'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import * as NativeProvider from '../src/index.ts'
@@ -15,19 +20,22 @@ it.skipIf(process.env.KH_COMPUTER_USE_NATIVE_E2E !== '1')(
     const ctx = new Context()
     try {
       await ctx.plugin(ComputerUseRegistry)
+      await ctx.plugin(PersistedSessionDataService)
+      await ctx.plugin(SessionProjectionRegistry)
       await ctx.plugin(SystemPrompt)
       await ctx.plugin(ToolRuntime)
+      await ctx.plugin(NativeToolRegistry)
       const provider = ctx.plugin(NativeProvider)
       await provider
       expect(ctx.computerUse.providerName).toBe('cua-driver-native')
-      const names = ctx.tools.schemas().map(tool => tool.name)
+      const names = ctx.tools.getAll().map(tool => tool.name)
       expect(names).toContain('cua_driver_native__check_permissions')
       expect(names).toContain('cua_driver_native__get_window_state')
       expect(names.every(name => name.startsWith('cua_driver_native__'))).toBe(true)
 
-      const result = await ctx.tools.execute({
+      const result = await executeToolFixture(ctx, {
         name: 'cua_driver_native__check_permissions',
-        callId: ToolCallId('native-live-permissions'),
+        callId: brandString<ToolCallId>('native-live-permissions'),
         arguments: { prompt: false },
         signal,
       })
@@ -41,7 +49,7 @@ it.skipIf(process.env.KH_COMPUTER_USE_NATIVE_E2E !== '1')(
       expect(result.content.some(block => block.type === 'image')).toBe(false)
 
       await provider.dispose()
-      expect(ctx.tools.schemas()).toEqual([])
+      expect(ctx.tools.getAll()).toEqual([])
       expect(ctx.computerUse.providerName).toBeUndefined()
     } finally {
       await ctx.fiber.dispose()

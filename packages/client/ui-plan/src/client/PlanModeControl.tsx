@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots'
-import { IconCloseCircleFillRegular, IconPlanOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
+import { IconCloseCircleFillRegular, IconPlanOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 // Type-only: pulls the ui-conversation SlotMap merge (the input.plan seat and
 // its {locked} owner share).
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'

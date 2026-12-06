@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-settings-controller",
   "description": "Remote owner for the configuration surfaces over the settings-domain seams",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -31,26 +31,35 @@
       "default": "./lib/typert.remote-client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/types/**/*.js",
     "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
     "lib/typert.host.js",
     "lib/typert.host.d.ts",
     "lib/typert.remote-client.js",
-    "lib/typert.remote-client.d.ts"
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "^4.4.3"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent-default-model": "workspace:*",
     "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
     "@kinetick-labs/kh-credentials": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-native-command": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
@@ -58,8 +67,10 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent-default-model": "workspace:*",
     "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
     "@kinetick-labs/kh-credentials": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-native-command": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",

@@ -5,7 +5,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { SidebarRightTabRegistry } from '@kinetick-labs/kh-client-ui-sidebar-right/src/client/tab-registry.ts'
-import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots'
+import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { MutableSessionEventSource } from '@kinetick-labs/kh-api-session-controller/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
@@ -27,6 +27,7 @@ async function fixture(services?: { sessions: object; uiConversation: object; ui
   ctx.provide('sessions', services?.sessions ?? {})
   ctx.provide('uiConversation', services?.uiConversation ?? {})
   ctx.provide('uiSession', services?.uiSession ?? {})
+  ctx.provide('uiResponsive', {})
   const tabs = new SidebarRightTabRegistry(ctx)
   ctx.provide('sidebarRightTabs', tabs)
   ctx.locale.setLocale('en')

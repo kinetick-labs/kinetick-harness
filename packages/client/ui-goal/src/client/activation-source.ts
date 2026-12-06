@@ -1,7 +1,7 @@
 /** Goal activation observable that orders Remote reads and live activation events. */
 
 import type { RemoteResult } from '@kinetick-labs/kh-api-remotes/client'
-import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots'
+import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
   GoalActivationChanged, GoalProjection, GoalRef, GoalView,
 } from '@kinetick-labs/kh-goal/client'

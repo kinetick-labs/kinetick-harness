@@ -1,8 +1,8 @@
-import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots'
+import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { AttachmentRailLabels } from '../AttachmentRail.tsx'
 import type { DropOverlayLabels } from '../DropOverlay.tsx'
 import type { FileCardLabels } from '../FileCard.tsx'
-import type { ImageLightboxLabels } from '@kinetick-labs/kh-client-ui-primitives'
+import type { ImageLightboxLabels } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { MessageImageLabels } from '../MessageImage.tsx'
 
 /**

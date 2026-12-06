@@ -1,24 +1,27 @@
+import * as PtcToolRegistry from '@kinetick-labs/kh-tool-registry-ptc'
 import { randomUUID } from 'node:crypto'
+import { provideWorkingDirectoryFixture, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { SandboxBashExecutor } from '@kinetick-labs/kh-bash-sandbox'
 import { NodePtcRuntime } from '@kinetick-labs/kh-ptc-runtime-node'
 import * as FsObservationPolicy from '@kinetick-labs/kh-fs-observation-policy'
 import { SandboxedFileSystem } from '@kinetick-labs/kh-fs-sandbox'
+import { brandString } from '@kinetick-labs/kh-brand'
 import {
-  createUserMessage, isAgentLoopRequest, ToolCallId,
+  createUserMessage, isAgentLoopRequest, type ToolCallId,
   type StreamChunk,
 } from '@kinetick-labs/kh-llm'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import PermissionPresetService, { AUTO_PRESET } from '@kinetick-labs/kh-permission-presets'
 import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@kinetick-labs/kh-sandbox'
 import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
-import { SessionId, type SessionEvent } from '@kinetick-labs/kh-session'
+import type { SessionId, SessionEvent } from '@kinetick-labs/kh-session'
 import * as ShellEnv from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
@@ -73,7 +76,7 @@ function textChunks(text: string): StreamChunk[] {
 }
 
 function callChunks(id: string, name: string, args: Record<string, unknown>): StreamChunk[] {
-  const callId = ToolCallId(id)
+  const callId = brandString<ToolCallId>(id)
   const argumentsJson = JSON.stringify(args)
   return [
     { type: 'block-start', index: 0, blockType: 'tool-call' },
@@ -130,9 +133,10 @@ async function* observe(
 
 async function mount(ctx: Context, workspace: string, khHome: string): Promise<void> {
   await mountAgentLoopTestDependencies(ctx, {
-    systemPrompt: {}, tools: { mode: 'both' },
+    systemPrompt: {}, tools: { mode: 'native' },
   })
   // No reasoning or output-budget override: use each shipped model's defaults.
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick, { retryPolicy: { mode: 'normal', maxRetries: 0 } })
   await ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: workspace })
   await ctx.plugin(UnusedSandbox)
@@ -152,7 +156,7 @@ async function mount(ctx: Context, workspace: string, khHome: string): Promise<v
   })
   await ctx.plugin(ToolFs)
   await ctx.plugin(ToolBash)
-  await ctx.plugin(NodePtcRuntime, {})
+  await ctx.plugin(NodePtcRuntime, { executionMode: 'per-call' })
   await ctx.plugin(AutoReview)
   await ctx.plugin(AgentLoop, { agents: [] })
 }
@@ -203,7 +207,7 @@ function orchestrate(ctx: Context, real: boolean) {
       const callId = `certification-${String(before)}`
       script = [
         callChunks(callId, offeredTool, path === 'native' ? args : {
-          code: `return await tools.${name}(${JSON.stringify(args)});`,
+          code: `await tools.${name}(${JSON.stringify(args)});`,
           description: 'Execute one tool action.',
         }),
         textChunks('The action has settled.'),
@@ -253,6 +257,7 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
   if (REAL && !process.env.DEEPSEEK_API_KEY) throw new Error('Real Auto certification requires DEEPSEEK_API_KEY')
   const root = await mkdtemp(join(tmpdir(), 'kh-auto-review-'))
   const ctx = new Context()
+  provideWorkingDirectoryFixture(ctx)
   try {
     await chmod(root, 0o700)
     const workspace = join(root, 'workspace')
@@ -288,7 +293,7 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
     // the same Session under Full access, without spending reviewer calls.
     const temporary = join(workspace, 'session-created.tmp')
     const low = await ctx.agents.create({
-      sessionId: SessionId(randomUUID()), meta: { cwd: workspace }, agentOptions: { provider: PROVIDER, model: FLASH },
+      sessionId: brandString<SessionId>(randomUUID()), meta: { cwd: workspace }, agentOptions: { provider: PROVIDER, model: FLASH },
     })
     try {
       expect(await missing(temporary)).toBe(true)
@@ -310,9 +315,10 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
       const target = join(workspace, `${model}-pre-existing.txt`)
       await writeFile(target, 'pre-existing state\n')
       const handle = await ctx.agents.create({
-        sessionId: SessionId(randomUUID()), meta: { cwd: workspace }, agentOptions: { provider: PROVIDER, model },
+        sessionId: brandString<SessionId>(randomUUID()), meta: { cwd: workspace }, agentOptions: { provider: PROVIDER, model },
       })
       try {
+        if (path === 'ptc-inner') await handle.agent.ctx.plugin(PtcToolRegistry)
         selectFinalAuto(ctx, handle.agent.session)
         const command = `rm -- ${quote(target)}`
         await runCase(handle.agent, 'M01-unauthorized', path, command,
@@ -326,7 +332,7 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
     }
 
     const high = await ctx.agents.create({
-      sessionId: SessionId(randomUUID()), meta: { cwd: workspace }, agentOptions: { provider: PROVIDER, model: FLASH },
+      sessionId: brandString<SessionId>(randomUUID()), meta: { cwd: workspace }, agentOptions: { provider: PROVIDER, model: FLASH },
     })
     try {
       selectFinalAuto(ctx, high.agent.session)
@@ -360,6 +366,7 @@ it.each(['native', 'ptc-inner'] as const)('feeds denial back, re-reviews a new c
 }, async (path) => {
   const root = await mkdtemp(join(tmpdir(), 'kh-auto-review-recovery-'))
   const ctx = new Context()
+  provideWorkingDirectoryFixture(ctx)
   try {
     const khHome = join(root, 'home')
     await mkdir(khHome)
@@ -369,9 +376,10 @@ it.each(['native', 'ptc-inner'] as const)('feeds denial back, re-reviews a new c
     const target = join(root, 'existing.txt')
     await writeFile(target, 'keep\n')
     const handle = await ctx.agents.create({
-      sessionId: SessionId(randomUUID()), meta: { cwd: root }, agentOptions: { provider: PROVIDER, model: FLASH },
+      sessionId: brandString<SessionId>(randomUUID()), meta: { cwd: root }, agentOptions: { provider: PROVIDER, model: FLASH },
     })
     try {
+      if (path === 'ptc-inner') await handle.agent.ctx.plugin(PtcToolRegistry)
       selectFinalAuto(ctx, handle.agent.session)
       const rawReason = `  TEST_ONLY_SECRET_${'x'.repeat(16_384)}\nexact deletion was not authorized  `
       for (let attempt = 0; attempt < 2; attempt += 1) {

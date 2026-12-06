@@ -3,10 +3,11 @@
 import { FiberState } from '@deepseek-ai/cordis'
 import type { WebBootGraph } from '@kinetick-labs/kh-client-modules/client'
 import { expect, it } from 'vitest'
-import { experimentalRuntimeReferences, modulePackage } from './runtime-roster.ts'
+import { modulePackage } from './runtime-roster.ts'
+import { experimentalRuntimeReferences } from './runtime-roster-isolation.ts'
 import { withDefaultWeb, webGet } from './default-web-process.ts'
 
-const experimentalName = '@kinetick-labs/kh-experimental-client-ui-agent-team'
+const experimentalName = '@kinetick-labs/kh-experimental-client-ui-voice-input'
 
 it('boots default Web with the shipped Schedule rows, without experimental modules, time context, or an active built-in Browser', async (test) => {
   await withDefaultWeb(test, async ({ url, request }) => {
@@ -21,6 +22,7 @@ it('boots default Web with the shipped Schedule rows, without experimental modul
     const delivered = JSON.parse(rawBoot!) as WebBootGraph
     const roster = await request('roster')
     expect(roster.client).toEqual(delivered)
+    expect(roster.hostRemoteEndpoints).toContain('fileReferences/list')
     expect(roster.entries).toEqual(expect.arrayContaining([
       expect.objectContaining({ name: '@kinetick-labs/kh-host-webserver', state: FiberState.ACTIVE }),
       expect.objectContaining({ name: '@kinetick-labs/kh-client-modules', state: FiberState.ACTIVE }),
@@ -36,6 +38,9 @@ it('boots default Web with the shipped Schedule rows, without experimental modul
     // The shipped composition mounts the Host Schedule service and its task
     // page; the clock stays preset-level, so neither plane carries a row for it.
     expect(roster.entries).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: '@kinetick-labs/kh-agent-team', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@kinetick-labs/kh-tool-agent-team', state: FiberState.ACTIVE }),
+      expect.objectContaining({ name: '@kinetick-labs/kh-client-ui-agent-team', state: FiberState.ACTIVE }),
       expect.objectContaining({ name: '@kinetick-labs/kh-schedule', state: FiberState.ACTIVE }),
       expect.objectContaining({ name: '@kinetick-labs/kh-client-ui-schedule', state: FiberState.ACTIVE }),
     ]))
@@ -49,7 +54,7 @@ it('boots default Web with the shipped Schedule rows, without experimental modul
     const mounted = contaminated.plugins.filter(plugin => plugin.modules.some(url => modulePackage(url) === experimentalName))
     expect(mounted).toEqual([expect.objectContaining({ state: FiberState.ACTIVE })])
     expect(experimentalRuntimeReferences(contaminated)).toEqual(expect.arrayContaining([
-      expect.stringContaining('/packages/experimental/client-ui-agent-team/'),
+      expect.stringContaining('/packages/experimental/client-ui-voice-input/'),
     ]))
   })
 })

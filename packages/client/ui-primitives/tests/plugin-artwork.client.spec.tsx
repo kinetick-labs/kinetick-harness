@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   GuideArtworkBrowser, GuideArtworkFiles,
   PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
-} from '@kinetick-labs/kh-client-ui-primitives'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 
 afterEach(cleanup)
 

@@ -1,12 +1,16 @@
 /**
  * Showcase integration: the real `web_fetch` tool + the real spill stack
  * (`kh-spill-local` backend + `kh-spill-policy`), exercised through
- * `ctx.tools.execute()`. Proves the Agent Note's default local-backend path — a large
+ * `executeToolFixture()`. Proves the Agent Note's default local-backend path — a large
  * formatted fetch result is automatically retained and spilled with NO
  * tool-specific spill code, and the model-facing text changes ONLY by the
  * deliberate spill notice (the full formatted result lands in the spill file).
  */
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { AddressInfo } from 'node:net'
@@ -15,11 +19,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { estimateContent } from '@kinetick-labs/kh-token-meter/estimate'
-import { ToolCallId } from '@kinetick-labs/kh-llm'
-import { SessionId } from '@kinetick-labs/kh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
+import type { SessionId } from '@kinetick-labs/kh-session'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
+import { ToolStep } from '@kinetick-labs/kh-tools/pipeline'
 import type { ToolExecution } from '@kinetick-labs/kh-tools'
+import AgentRegistry, { agentEvents, type Agent, type ModelSelection } from '@kinetick-labs/kh-agent'
 
 const testToolSignal = new AbortController().signal
 import WebRuntime from '@kinetick-labs/kh-web'
@@ -27,7 +34,6 @@ import * as WebFetchLocal from '@kinetick-labs/kh-web-fetch-http'
 import LocalSpillStore from '@kinetick-labs/kh-spill-local'
 import * as SpillPolicy from '@kinetick-labs/kh-spill-policy'
 import * as ToolWeb from '@kinetick-labs/kh-tool-web'
-import { publicHttpNetwork } from '../../web-fetch-http/src/network.ts'
 
 type Handler = (req: IncomingMessage, res: ServerResponse) => void
 
@@ -41,7 +47,6 @@ const BODY = 'X'.repeat(4000) // formatted result is well over the policy cap
 const MAX_INLINE_TOKENS = 250 // leaves room for a head/tail preview beside the notice
 
 beforeEach(async () => {
-  vi.spyOn(publicHttpNetwork, 'resolve').mockResolvedValue([{ address: '127.0.0.1', family: 4 }])
   handler = (_req, res) => { res.writeHead(200, { 'content-type': 'text/plain' }); res.end(BODY) }
   server = createServer((req, res) => { handler(req, res) })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
@@ -49,8 +54,12 @@ beforeEach(async () => {
   spillRoot = mkdtempSync(join(tmpdir(), 'kh-spill-web-'))
 
   ctx = new Context()
+  await ctx.plugin(PersistedSessionDataService)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
+  await ctx.plugin(AgentRegistry)
   await ctx.plugin(WebRuntime, { fetchProvider: WebFetchLocal.LOCAL_FETCH_PROVIDER_ID })
   // Provider cap generous so the tool returns a large formatted result; the
   // policy cap is what triggers the spill (the Agent Note's separation of concerns).
@@ -67,11 +76,16 @@ afterEach(async () => {
   rmSync(spillRoot, { recursive: true, force: true })
 })
 
-/** A web_fetch call carrying a session owner (so the policy can scope the spill). */
-function fetchCall(): Promise<{ isError: boolean; content: { type: string; text?: string }[] }> {
-  const agent = { session: { header: { id: SessionId('web-sess') } } }
-  const exec = { callId: ToolCallId('call-1'), name: 'web_fetch', arguments: { url: base }, agent, signal: testToolSignal } as unknown as ToolExecution
-  return ctx.tools.execute(exec)
+/**
+ * A web_fetch call carrying a session owner (so the policy can scope the spill), run in a step of
+ * that owner after its creation is announced, because tool-web adds web_fetch for an Agent then.
+ */
+async function fetchCall(): Promise<{ isError: boolean; content: { type: string; text?: string }[] }> {
+  const current = (): Readonly<ModelSelection> | undefined => ({ provider: 'test', model: 'test' })
+  const agent = { session: { header: { id: brandString<SessionId>('web-sess') } }, model: { current } } as Agent
+  await agentEvents(ctx, agent).serial('agent/created', { source: 'startup' })
+  const exec = { callId: brandString<ToolCallId>('call-1'), name: 'web_fetch', arguments: { url: base }, agent, signal: testToolSignal } as ToolExecution
+  return await executeToolFixture(ctx, { ...exec, toolStep: ToolStep.capture(ctx.tools, agent) })
 }
 
 describe('web_fetch spill showcase', () => {

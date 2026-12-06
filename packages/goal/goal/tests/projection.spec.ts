@@ -14,12 +14,15 @@ import AgentRegistry, { agentEvents } from '@kinetick-labs/kh-agent'
 import type { Agent, AgentStatus } from '@kinetick-labs/kh-agent'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import SessionStore from '@kinetick-labs/kh-session'
-import type { Session } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import type { Session, SessionId } from '@kinetick-labs/kh-session'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import GoalService, { GoalId, applyGoalProjection, foldGoal, goalProjectionDefinition } from '@kinetick-labs/kh-goal'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { GoalId } from '@kinetick-labs/kh-goal/types'
+import GoalService, { applyGoalProjection, foldGoal, goalProjectionDefinition } from '@kinetick-labs/kh-goal'
 import type { GoalProjection, GoalProjectionState, GoalRef } from '@kinetick-labs/kh-goal'
-import { unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {
@@ -42,6 +45,7 @@ async function liveAgent(ctx: Context, session: Session): Promise<Agent> {
     id: session.id,
     options: {},
     session,
+    model: unsupportedModel(),
     inbox: unsupportedInbox(),
     ctx,
     get status() { return status },
@@ -60,10 +64,11 @@ async function liveAgent(ctx: Context, session: Session): Promise<Agent> {
 async function harness(withGoal: boolean): Promise<Bench> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  await ctx.plugin(AgentRegistry)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
+  await ctx.plugin(AgentRegistry)
   if (withGoal) await ctx.plugin(GoalService)
-  const session = ctx.sessions.create()
+  const session = await createLiveSession(ctx, { id: brandString<SessionId>('goal-projection-harness') })
   const agent = await liveAgent(ctx, session)
   return {
     ctx,
@@ -155,7 +160,7 @@ describe('goal projection unit', () => {
     })
     const user = { type: 'user/message', seq: 0, time: 1, data: plainUser } as never
     const current: GoalProjection = {
-      goal: { id: GoalId('g1'), revision: 1, objective: 'x', phase: 'active', maxGoalRounds: 4 },
+      goal: { id: brandString<GoalId>('g1'), revision: 1, objective: 'x', phase: 'active', maxGoalRounds: 4 },
       roundsStarted: 0,
       createdAt: 1,
       updatedAt: 1,
@@ -235,13 +240,15 @@ describe('goal projection unit', () => {
     const bench = await harness(true)
     bench.ctx.goals.create(bench.agent, { objective: 'poisoned replay' })
     const failure = 'goal replay failed at session event 0: invalid restored goal stream'
-    const state = bench.ctx.sessionProjections.stateOf(bench.session, 'goal')
+    const handle = await bench.ctx.sessionProjections.register(goalProjectionDefinition)
+    const state = handle.stateOf(bench.session)
     expect(state).toBeDefined()
-    Object.assign(state!, { failure })
+    Object.assign(state, { failure })
 
     await expect(agentEvents(bench.ctx, bench.agent).serial('agent/created', { source: 'resume' }))
       .resolves.toBeUndefined()
-    expect(() => bench.ctx.goals.get(bench.agent)).toThrow(failure)
+    expect(() => bench.ctx.goals.get(bench.agent))
+      .toThrow(expect.objectContaining({ name: 'GoalError', code: 'GOAL_STATE_CORRUPT', message: failure }))
     expect(bench.tailValues().goal).toMatchObject({ goal: { objective: 'poisoned replay' } })
   })
 

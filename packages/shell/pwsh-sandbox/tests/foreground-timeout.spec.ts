@@ -3,6 +3,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { SandboxProvider } from '@kinetick-labs/kh-sandbox'
 import type { ConfinedArgv, SandboxPolicy } from '@kinetick-labs/kh-sandbox'
 import { SandboxPolicyService } from '@kinetick-labs/kh-sandbox-policy'
+import { PersistedSessionDataService } from '@kinetick-labs/kh-session-data-persisted'
 import { SessionProjectionRegistry } from '@kinetick-labs/kh-session-projection'
 import { LocalSubprocessRuntime } from '@kinetick-labs/kh-subprocess-local'
 import type { SubprocessHandle, SubprocessOutcome, SubprocessSpawnSpec } from '@kinetick-labs/kh-subprocess'
@@ -44,6 +45,7 @@ async function setup() {
     try { await ctx.fiber.dispose() }
     finally { vi.restoreAllMocks(); vi.useRealTimers() }
   })
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SandboxPolicyService, { mode: 'read-only', workspaceRoot: process.cwd() })
   await ctx.plugin(ControlledSandbox)

@@ -117,3 +117,5 @@ declare module '@kinetick-labs/kh-session/types' {
     }
   }
 }
+
+export type { CommandDefinitionId, CommandId } from './brand.ts'

@@ -1,0 +1,9 @@
+- insert:
+    - id: cua-provider-registry
+      name: '../../../computer-use/computer-use/src/index.ts'
+    - id: cua-macos
+      name: '../src/index.ts'
+      config:
+        agentPreset: false
+        # KH_CUA_HELPER must name KH Computer Use.app/Contents/MacOS/kh-cua-native.
+        helperPath: !!js process.env.KH_CUA_HELPER

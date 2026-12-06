@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -27,7 +27,8 @@
       "default": "./lib/types/types.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -44,10 +45,14 @@
   },
   "license": "MIT",
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
     "lib/types/**/*.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "dependencies": {
     "@kinetick-labs/kh-deque": "workspace:*",
@@ -79,6 +84,8 @@
     "@kinetick-labs/kh-permission-presets": "workspace:*",
     "@kinetick-labs/kh-schedule": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-reference": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-subagent": "workspace:*",
@@ -86,14 +93,22 @@
     "@kinetick-labs/kh-user-approval": "workspace:*",
     "@kinetick-labs/kh-user-questions": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "zod": "^4.4.3",
+    "zod": "4.6.6",
     "@kinetick-labs/kh-command-feedback": "workspace:*",
     "@kinetick-labs/kh-api-terminal-controller": "workspace:*",
     "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-mcp-manager": "workspace:*",
+    "@kinetick-labs/kh-plugin-market": "workspace:*",
+    "@kinetick-labs/kh-client-ui-connector-account": "workspace:*",
     "@kinetick-labs/kh-client-ui-plugin-manager": "workspace:*",
-    "@kinetick-labs/kh-office-to-pdf": "workspace:*",
-    "@kinetick-labs/kh-api-account-controller": "workspace:*",
+    "@kinetick-labs/kh-office-kit": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session-status": "workspace:*",
+    "@kinetick-labs/kh-agent-team": "workspace:*",
+    "@kinetick-labs/kh-client-ui-trajectory": "workspace:*",
+    "@kinetick-labs/kh-web": "workspace:*",
+    "@kinetick-labs/kh-action-cards": "workspace:*",
+    "@kinetick-labs/kh-plugin-recommendations": "workspace:*"
   }
 }

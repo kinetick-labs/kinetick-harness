@@ -1,7 +1,7 @@
 /** Pure first-party message interpreters for detached current-format replay, including browser readers. */
 
 import { imageOffloadProjection } from '@kinetick-labs/kh-compaction-image-offload/projection'
-import type { SessionMessageProjection } from '@kinetick-labs/kh-session/surface'
+import type { SessionMessageProjection } from '@kinetick-labs/kh-session/types'
 
 /** Installed interpretation definitions; recovery listeners are mounted separately by their owning plugins. */
 export const currentSessionMessageProjections: readonly SessionMessageProjection[] = [imageOffloadProjection]

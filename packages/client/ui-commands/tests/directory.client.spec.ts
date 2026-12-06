@@ -7,7 +7,8 @@
  */
 import { describe, expect, it } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-api-remotes/client'
-import { CommandDefinitionId } from '@kinetick-labs/kh-commands/brand'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { CommandDefinitionId } from '@kinetick-labs/kh-commands/types'
 import type { CommandDescriptor } from '../src/client/directory.ts'
 import { CommandDirectory } from '../src/client/directory.ts'
 
@@ -55,7 +56,7 @@ function bench() {
 describe('status and resolve (per key)', () => {
   it('resolves bilingual aliases by definition identity and retains exact-name priority', async () => {
     const goal = {
-      definitionId: CommandDefinitionId('@kinetick-labs/kh-command-goal'),
+      definitionId: brandString<CommandDefinitionId>('@kinetick-labs/kh-command-goal'),
       name: 'objective',
       description: 'Reworded description.',
     }

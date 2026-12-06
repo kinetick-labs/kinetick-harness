@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Read aloud",
+    "description": "Read assistant replies aloud with Kinetick cloud speech synthesis through a Kinetick account or API key. Synthesis is billed per character.",
+    "detail": "docs/DETAIL.md"
+  }
+}

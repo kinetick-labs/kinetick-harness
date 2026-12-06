@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-fs",
   "description": "Model-facing filesystem tools (read, write, edit) over the Kinetick Harness filesystem seam (ctx.fs)",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,37 +19,49 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "diff": "^9.0.0",
     "@deepseek-ai/schemastery": "workspace:~",
-    "@kinetick-labs/kh-util-code-language": "workspace:*"
+    "@kinetick-labs/kh-util-code-language": "workspace:*",
+    "@kinetick-labs/kh-fs-patch": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@kinetick-labs/kh-fs-env": "workspace:*"
   },
   "peerDependencies": {
     "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   },
   "devDependencies": {
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-loop": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
-    "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-fs-observation-policy": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek": "workspace:*",
@@ -57,12 +69,22 @@
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
-    "@kinetick-labs/kh-ptc-runtime": "workspace:*"
+    "@kinetick-labs/kh-ptc-runtime": "workspace:*",
+    "@kinetick-labs/kh-fs-sandbox": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-environment": "workspace:*",
+    "@kinetick-labs/kh-fs-local": "workspace:*"
   }
 }

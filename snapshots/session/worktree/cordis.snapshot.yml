@@ -1,0 +1,22 @@
+- id: llm-deepseek
+  disabled: true
+
+- insert:
+    - id: llm-replay
+      name: '@kinetick-labs/kh-llm-replay'
+      config:
+        providers:
+          - id: deepseek-official
+            name: Kinetick
+            models:
+              - id: deepseek-v4-flash
+                contextWindow: 1000000
+                defaultMaxTokens: 256000
+                reasoningEfforts: [off, low, high, max]
+                defaultReasoningEffort: max
+
+- insert:
+    - id: worktree
+      name: '@kinetick-labs/kh-experimental-worktree'
+    - id: tool-worktree
+      name: '@kinetick-labs/kh-experimental-tool-worktree'

@@ -22,8 +22,11 @@ describe('Python runtime executable assets', () => {
 
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('node_modules/@kinetick-labs/kh-web-frontend/dist/**/*')
-    expect(result.stdout).toContain('node_modules/@kinetick-labs/kh-skill-badge/assets/**/*')
+    expect(result.stdout).toContain('node_modules/@kinetick-labs/kh-*/**/*.{svg,png,jpg,jpeg,webp}')
+    expect(result.stdout).not.toContain('skill-badge/assets/**/*')
     expect(result.stdout).toContain('node_modules/@kinetick-labs/kh-sandbox-windows-acl/assets/**/*')
     expect(result.stdout).not.toContain('node_modules/**/*.py')
+    // skill-office reads its SKILL.md files from the package's assets directory.
+    expect(result.stdout).toContain('"node_modules/**/*.md"')
   })
 })

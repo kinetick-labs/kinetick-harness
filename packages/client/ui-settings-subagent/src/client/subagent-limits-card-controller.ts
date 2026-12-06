@@ -4,7 +4,7 @@ import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import {
   SettingsFormModel, settingsNumberField,
   type SettingsFieldSpec, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell,
-} from '@kinetick-labs/kh-client-ui-primitives'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 
 /** Host-owned delegation defaults and live capacity. */
 export interface SubagentLimitsSettings {

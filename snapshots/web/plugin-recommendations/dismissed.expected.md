@@ -1,0 +1,6 @@
+- region "Voice input":
+  - text: Recommended plugin Official
+  - 'button "View details: Voice input"':
+    - strong: Voice input
+    - text: Dictate with Kinetick cloud recognition through a Kinetick account or API key, or download the local SenseVoice model.
+  - status: Dismissed

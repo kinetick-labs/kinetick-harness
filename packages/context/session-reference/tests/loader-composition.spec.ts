@@ -1,5 +1,7 @@
 /** Real Loader composition preserves retrievable source text outside the bounded preview. */
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 
+import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,13 +11,18 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import { agentEvents, type Agent } from '@kinetick-labs/kh-agent'
-import { createUserMessage, ToolCallId } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createUserMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
 import * as systemPromptPlugin from '@kinetick-labs/kh-system-prompt'
 import * as toolsPlugin from '@kinetick-labs/kh-tools'
 import * as fsPlugin from '@kinetick-labs/kh-fs-local'
 import * as toolFsPlugin from '@kinetick-labs/kh-tool-fs'
-import * as sessionPlugin from '@kinetick-labs/kh-session'
-import { Session, SessionId } from '@kinetick-labs/kh-session'
+import * as sessionPlugin from '@kinetick-labs/kh-session-store'
+import * as sessionDataPlugin from '@kinetick-labs/kh-session-data-persisted'
+import * as sessionProjectionPlugin from '@kinetick-labs/kh-session-projection'
+import * as workingDirectoryPlugin from '@kinetick-labs/kh-working-directory'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as queryPlugin from '@kinetick-labs/kh-session-query-sqlite'
 import * as referencePlugin from '@kinetick-labs/kh-session-reference'
 import * as spillPlugin from '@kinetick-labs/kh-spill-local'
@@ -44,9 +51,13 @@ describe('session-reference real Loader composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@kinetick-labs/kh-session', sessionPlugin],
+      ['@kinetick-labs/kh-session-store', sessionPlugin],
+      ['@kinetick-labs/kh-session-data-persisted', sessionDataPlugin],
+      ['@kinetick-labs/kh-session-projection', sessionProjectionPlugin],
+      ['@kinetick-labs/kh-working-directory', workingDirectoryPlugin],
       ['@kinetick-labs/kh-system-prompt', systemPromptPlugin],
       ['@kinetick-labs/kh-tools', toolsPlugin],
+      ['@kinetick-labs/kh-tool-registry-native', NativeToolRegistry],
       ['@kinetick-labs/kh-fs-local', fsPlugin],
       ['@kinetick-labs/kh-tool-fs', toolFsPlugin],
       ['@kinetick-labs/kh-session-query-sqlite', queryPlugin],
@@ -64,15 +75,16 @@ describe('session-reference real Loader composition', () => {
     await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
     await ctx.loader.await()
 
-    const target = ctx.sessions.create(SessionId('reference-target'))
+    const target = await createLiveSession(ctx, { id: brandString<SessionId>('reference-target') })
     const agent = { id: target.id, ctx, session: target } as Agent
     const direct = createUserMessage({
       content: [{ type: 'text', text: 'Use ' + referencePlugin.formatSessionReferenceMention({
-        sessionId: SessionId('reference-source'), label: 'Research',
+        sessionId: brandString<SessionId>('reference-source'), label: 'Research',
       }) }],
       source: { kind: 'user' },
     })
     const decision = await agentEvents(ctx, agent).waterfall('agent/pre-step', {
+      modelSelection: { provider: 'mock', model: 'mock' },
       messages: [direct], turn: 1, step: 1, signal: new AbortController().signal,
     }, () => Promise.resolve({ kind: 'enter' as const, messages: [direct] }))
     expect(decision.kind).toBe('enter')
@@ -106,8 +118,8 @@ describe('session-reference real Loader composition', () => {
     const readLines: string[] = []
     let totalLines = Infinity
     for (let offset = 1; offset <= totalLines; offset += 7) {
-      const read = await ctx.tools.execute({
-        name: 'read', callId: ToolCallId(`read-${offset}`),
+      const read = await executeToolFixture(ctx, {
+        name: 'read', callId: brandString<ToolCallId>(`read-${offset}`),
         arguments: { file_path: notice.fullSnapshot.locator, offset, limit: 7 },
         signal: new AbortController().signal,
       })
@@ -131,10 +143,12 @@ describe('session-reference real Loader composition', () => {
     expect(await readdir(spillRoot)).toEqual([dirname(notice.fullSnapshot.locator).split(/[\\/]/).at(-1)])
 
     const captured = target.deriveMessages()
-    ctx.sessions.get(SessionId('reference-source'))!.append('user/message', createUserMessage({
+    ctx.sessions.get(brandString<SessionId>('reference-source'))!.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'LATER_SOURCE_MUTATION' }], source: { kind: 'user' },
     }), { surfaceOp: 'append' })
-    expect(Session.create(SessionId('replayed-target'), target.snapshotEvents()).deriveMessages()).toEqual(captured)
+    const replayCtx = ctx.isolate('sessionData')
+    await replayCtx.plugin(MemorySessionDataService)
+    expect((await createUnpublishedSession(replayCtx, { id: brandString<SessionId>('replayed-target'), seed: target.snapshotEvents() })).deriveMessages()).toEqual(captured)
     expect(await readFile(notice.fullSnapshot.locator, 'utf8')).toBe(transcript)
   })
 })

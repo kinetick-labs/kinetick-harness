@@ -1,0 +1,18 @@
+# Web-fetch composition for the web-fetch-transport-failure snapshot scenario. The base bundle
+# supplies the web seam and public HTTP provider; this overlay inserts a
+# deterministic failing provider and exposes only fetch.
+- insert:
+    - id: web-fetch-transport-failure-fixture
+      name: './web-fetch-transport-failure-fixture.mjs'
+
+- id: web
+  name: '@kinetick-labs/kh-web'
+
+- id: web-fetch-http
+  name: '@kinetick-labs/kh-web-fetch-http'
+  disabled: true
+
+- id: tool-web
+  name: '@kinetick-labs/kh-tool-web'
+  config:
+    search: false

@@ -1,7 +1,7 @@
 /** Localized failures shared by direct removal and inline shortcut editing. */
 import type { ShortcutConfigSnapshot, ShortcutRuntime, ShortcutSaveResult } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import type { ShortcutCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
-import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 
 /**
  * Identify the unreadable preferences, their recovery path, and the bindings still in use.

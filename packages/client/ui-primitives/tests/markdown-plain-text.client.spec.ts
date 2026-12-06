@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractMarkdownPlainText } from '@kinetick-labs/kh-client-ui-primitives'
+import { extractMarkdownPlainText } from '@kinetick-labs/kh-client-ui-primitives/client'
 
 const MARKDOWN = [
   '# Release notes',

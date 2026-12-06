@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "pi-ai モデルアダプター",
+    "description": "pi-ai を通じて Kinetick Harness に Kinetick モデルを接続する、kh-llm-deepseek の設計検証用実装です。"
+  }
+}

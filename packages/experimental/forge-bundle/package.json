@@ -1,0 +1,59 @@
+{
+  "name": "@kinetick-labs/kh-experimental-forge-bundle",
+  "description": "Experimental change request panel and worktree option for Sessions in Git repositories",
+  "version": "0.2.3-alpha.4",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/experimental/forge-bundle"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@kinetick-labs/kh-experimental-client-ui-forge": "workspace:*",
+    "@kinetick-labs/kh-experimental-forge": "workspace:*",
+    "@kinetick-labs/kh-experimental-forge-github": "workspace:*",
+    "@kinetick-labs/kh-experimental-forge-session": "workspace:*",
+    "@kinetick-labs/kh-experimental-tool-worktree": "workspace:*",
+    "@kinetick-labs/kh-experimental-worktree": "workspace:*",
+    "@kinetick-labs/kh-forge-gitlab": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "kh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

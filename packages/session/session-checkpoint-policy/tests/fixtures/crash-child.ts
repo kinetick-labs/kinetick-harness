@@ -2,9 +2,10 @@ import { writeFile } from 'node:fs/promises'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import { createUserMessage, ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk  } from '@kinetick-labs/kh-llm'
-import { SessionId } from '@kinetick-labs/kh-session'
-import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import { createUserMessage, type ToolCallId, type GenerateOptions, LlmAdapter, type StreamChunk  } from '@kinetick-labs/kh-llm'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { SessionId } from '@kinetick-labs/kh-session'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import * as checkpointPolicy from '../../src/index.ts'
 
 function waitForCrash(): Promise<never> {
@@ -29,7 +30,7 @@ class CrashAdapter extends LlmAdapter {
     yield {
       type: 'block-end',
       index: 0,
-      block: { type: 'tool-call', id: ToolCallId('crash-call'), name: 'crash_tool', arguments: '{}' },
+      block: { type: 'tool-call', id: brandString<ToolCallId>('crash-call'), name: 'crash_tool', arguments: '{}' },
     }
     yield { type: 'finish', reason: { kind: 'tool-calls' } }
   }
@@ -53,7 +54,7 @@ ctx.tools.register({
 })
 
 const handle = await ctx.agents.create({
-  sessionId: SessionId('semantic-checkpoint-crash'),
+  sessionId: brandString<SessionId>('semantic-checkpoint-crash'),
   agentOptions: { provider: 'crash', model: 'crash' },
 })
 handle.agent.followup(createUserMessage({ content: [{ type: 'text', text: 'exercise the crash boundary' }], source: { kind: 'user' } }))

@@ -1,0 +1,3 @@
+- insert:
+    - id: wecom
+      name: '@kinetick-labs/kh-wecom'

@@ -1,13 +1,14 @@
 /** One-shot session-lineage and event-relationship tracing helpers. */
 
 import { currentSessionMessageProjections } from '@kinetick-labs/kh-session-format-catalog/message-projections'
-import { foldSurface, isSurfaceEvent, snapshotSessionEvent } from '@kinetick-labs/kh-session'
+import { isSurfaceEvent, snapshotSessionEvent } from '@kinetick-labs/kh-session'
 import type {
   SessionEvent,
   SessionId,
   SessionSeq,
   SurfaceEvent,
 } from '@kinetick-labs/kh-session'
+import { foldSurface } from '@kinetick-labs/kh-session-store'
 import { SessionQueryError } from './config.ts'
 import type {
   SessionEventRecord,

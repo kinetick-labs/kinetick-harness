@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-sidebar-files",
-  "description": "Workspace file tree tab type for the right Sidebar: lazy directory listing over the workspaceFiles Remote namespace, opening files into the Sidebar",
-  "version": "0.2.1-alpha.1",
+  "description": "The workspace files page and one workspace directory tree per pane beside docked and floating file previews, listed lazily over the workspaceFiles Remote namespace",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -32,7 +33,8 @@
         "@kinetick-labs/kh-client-ui-sidebar-right",
         "@kinetick-labs/kh-client-ui-session",
         "@kinetick-labs/kh-api-remotes",
-        "@kinetick-labs/kh-client-shortcuts"
+        "@kinetick-labs/kh-client-shortcuts",
+        "@kinetick-labs/kh-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -48,10 +50,13 @@
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
+    "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-api-workspace-files": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-shortcuts": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
+    "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
     "@kinetick-labs/kh-client-ui-dockkit": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
@@ -61,17 +66,18 @@
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
-    "@testing-library/react": "^16.1.0",
-    "@types/react": "~18.3.1",
-    "@types/react-dom": "~18.3.0",
-    "react": "^18.2.0",
+    "@testing-library/react": "^16.3.3",
     "clsx": "^2.0.0",
-    "react-dom": "^18.2.0",
-    "@kinetick-labs/kh-client-shortcuts": "workspace:*"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

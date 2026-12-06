@@ -6,53 +6,80 @@ export type {} from '@kinetick-labs/kh-client-product-analytics/remote'
 import agentPresetsRemote from '@kinetick-labs/kh-agent-preset-registry/remote'
 import userQuestionsRemote from '@kinetick-labs/kh-user-questions/remote'
 import commandsRemote from '@kinetick-labs/kh-commands/remote'
-import accountRemote from '@kinetick-labs/kh-api-account-controller/remote'
+import agentTeamsRemote from '@kinetick-labs/kh-agent-team/remote'
+export type {} from '@kinetick-labs/kh-agent-team/remote'
+import accountRemote from '@kinetick-labs/kh-deepseek-account/remote'
 import settingsControllerRemote from '@kinetick-labs/kh-api-settings-controller/remote'
-import officeToPdfRemote from '@kinetick-labs/kh-office-to-pdf/remote'
+import officeKitRemote from '@kinetick-labs/kh-office-kit/remote'
 import goalsRemote from '@kinetick-labs/kh-goal/remote'
 import scheduleRemote from '@kinetick-labs/kh-schedule/remote'
 import llmRemote from '@kinetick-labs/kh-llm/remote'
 import dynamicRemote from '@kinetick-labs/kh-cordis-host-runner/remote'
 import pluginManagerRemote from '@kinetick-labs/kh-plugin-manager/remote'
+import mcpManagerRemote from '@kinetick-labs/kh-mcp-manager/remote'
+import toolResultsRemote from '@kinetick-labs/kh-client-ui-trajectory/remote'
 import pluginRegistryProbeRemote from '@kinetick-labs/kh-client-ui-plugin-manager/remote'
+import connectorAccountsRemote from '@kinetick-labs/kh-client-ui-connector-account/remote'
+import pluginMarketRemote from '@kinetick-labs/kh-plugin-market/remote'
+import actionCardsRemote from '@kinetick-labs/kh-action-cards/remote'
+import pluginRecommendationsRemote from '@kinetick-labs/kh-plugin-recommendations/remote'
 import pluginInventoryRemote from '@kinetick-labs/kh-host-plugin-inventory/remote'
 import messageFeedbackRemote from '@kinetick-labs/kh-message-feedback/remote'
 import permissionPresetsRemote from '@kinetick-labs/kh-permission-presets/remote'
 import sessionFeedbackRemote from '@kinetick-labs/kh-command-feedback/remote'
 import fileUploadsRemote from '@kinetick-labs/kh-client-file-upload/remote'
+import fileReferencesRemote from '@kinetick-labs/kh-file-reference/remote'
 import sessionReferencesRemote from '@kinetick-labs/kh-session-reference/remote'
 import subagentsRemote from '@kinetick-labs/kh-subagent/remote'
+import sessionStatusRemote from '@kinetick-labs/kh-client-ui-session-status/remote'
+export type {} from '@kinetick-labs/kh-client-ui-session-status/remote'
 import sessionRemote from '@kinetick-labs/kh-api-session-controller/remote'
 import jobRemote from '@kinetick-labs/kh-api-job-controller/remote'
 import workspaceRemote from '@kinetick-labs/kh-api-workspace-controller/remote'
 import terminalRemote from '@kinetick-labs/kh-api-terminal-controller/remote'
 import workspaceFilesRemote from '@kinetick-labs/kh-api-workspace-files/remote'
+import webRemote from '@kinetick-labs/kh-web/remote'
 import type { ClientRemote } from '@kinetick-labs/kh-api-gateway/client'
 
 export type { ClientRemote } from '@kinetick-labs/kh-api-gateway/client'
 export type {
-  BundleInfo, BundleRowInfo, ChangeResult, IncompatiblePlugin, InspectOptions, InstallBundleOptions, InstallSpecKind, ManagementError,
-  PackageResult,
+  BundleDetail, BundleInfo, BundleRowInfo, ChangeResult, IncompatiblePlugin, InspectOptions, InstallBundleOptions, InstallSpecKind,
+  ManagementError, PackageResult,
   PluginChange, PluginEntryId, PluginInfo, PluginInspectProblem, PluginInstallCancellation, PluginInstallFailureKind,
-  PluginInstallLogChunk, PluginInstallProgress, PluginInstallRequestId, PluginRegistries, PluginSpecInspection, ReadOnlyReason, Registry,
+  PluginInstallLogChunk, PluginInstallProgress, PluginInstallRequestId, PluginRegistries, PluginSpecInspection,
+  PluginUpdateProgress, PluginUpdateResult, PluginUpdateStep, PluginVersion, PluginVersionList, RegistryAttempt,
+  ReadOnlyReason, Registry, RestartReason,
 } from '@kinetick-labs/kh-plugin-manager/types'
+export type { McpManagedServerStatus, McpManagedServerView } from '@kinetick-labs/kh-mcp-manager/types'
 export type {} from '@kinetick-labs/kh-plugin-manager/remote'
+export type {} from '@kinetick-labs/kh-mcp-manager/remote'
 export type {} from '@kinetick-labs/kh-client-ui-plugin-manager/remote'
+export type {} from '@kinetick-labs/kh-client-ui-connector-account/remote'
+export type {} from '@kinetick-labs/kh-client-ui-trajectory/remote'
+export type {} from '@kinetick-labs/kh-plugin-market/remote'
+export type {} from '@kinetick-labs/kh-action-cards/remote'
+export type {} from '@kinetick-labs/kh-plugin-recommendations/remote'
+export type {
+  MarketCompatibility, MarketIndexSummary, MarketInstallation, MarketInstallationStatus, MarketListingEntry, MarketListingVersion,
+  MarketQuery, MarketSearchResult, MarketSort, PluginDetail, PluginDetailDocumentId, PluginDetailOrigin,
+} from '@kinetick-labs/kh-plugin-market/types'
 export type { PluginInventorySnapshot } from '@kinetick-labs/kh-host-plugin-inventory/types'
 export type {} from '@kinetick-labs/kh-agent-preset-registry/remote'
 export type {} from '@kinetick-labs/kh-user-questions/remote'
 export type {} from '@kinetick-labs/kh-commands/remote'
+export type {} from '@kinetick-labs/kh-web/remote'
 export type {} from '@kinetick-labs/kh-api-settings-controller/remote'
-export type {} from '@kinetick-labs/kh-api-account-controller/remote'
+export type {} from '@kinetick-labs/kh-deepseek-account/remote'
 export type {} from '@kinetick-labs/kh-goal/remote'
 export type {} from '@kinetick-labs/kh-schedule/remote'
-export type {} from '@kinetick-labs/kh-office-to-pdf/remote'
+export type {} from '@kinetick-labs/kh-office-kit/remote'
 export type {} from '@kinetick-labs/kh-llm/remote'
 export type {} from '@kinetick-labs/kh-host-plugin-inventory/remote'
 export type {} from '@kinetick-labs/kh-message-feedback/remote'
 export type {} from '@kinetick-labs/kh-permission-presets/remote'
 export type {} from '@kinetick-labs/kh-command-feedback/remote'
 export type {} from '@kinetick-labs/kh-client-file-upload/remote'
+export type {} from '@kinetick-labs/kh-file-reference/remote'
 export type {} from '@kinetick-labs/kh-session-reference/remote'
 export type {} from '@kinetick-labs/kh-subagent/remote'
 export type * from '@kinetick-labs/kh-subagent/client'
@@ -73,6 +100,7 @@ export type { ApiRemoteForwardedEvent } from '../types.ts'
 // signatures `$on` hands to a listener, so a consumer reads the very
 // declaration the Host emits rather than a flattened restatement of it.
 export type {} from '@kinetick-labs/kh-commands/types'
+export type {} from '@kinetick-labs/kh-web/types'
 export type {} from '@kinetick-labs/kh-cordis-host-runner/types'
 export type {} from '@kinetick-labs/kh-credentials/types'
 export type {} from '@kinetick-labs/kh-llm/types'
@@ -144,7 +172,7 @@ export type {
 // Provider registry and discovery vocabulary for the llm namespace.
 export type {
   LlmConfigurableProvider, LlmDiscoveredModel,
-  LlmModelDiscoveryRequest, LlmProviderInfo,
+  LlmModelDiscoveryRequest, LlmNativeAuth, LlmProviderInfo,
 } from '@kinetick-labs/kh-llm/types'
 // Reference-discovery result vocabulary for the fileReferences and
 // sessionReferenceResolver namespaces.
@@ -179,12 +207,16 @@ export async function apply(ctx: Context): Promise<() => Promise<void>> {
   const disposers: Array<() => Promise<void>> = []
   try {
     for (const contribution of [
-      productAnalyticsRemote, agentPresetsRemote, commandsRemote, settingsControllerRemote, accountRemote,
+      productAnalyticsRemote, agentPresetsRemote, commandsRemote, agentTeamsRemote, settingsControllerRemote, accountRemote,
       goalsRemote, llmRemote, dynamicRemote, scheduleRemote,
-      pluginInventoryRemote, pluginManagerRemote, pluginRegistryProbeRemote, messageFeedbackRemote, sessionFeedbackRemote,
-      fileUploadsRemote, sessionReferencesRemote,
-      permissionPresetsRemote, subagentsRemote, sessionRemote, jobRemote, workspaceRemote, workspaceFilesRemote, terminalRemote,
-      officeToPdfRemote, userQuestionsRemote,
+      pluginInventoryRemote, pluginManagerRemote, mcpManagerRemote, pluginMarketRemote, pluginRegistryProbeRemote,
+      connectorAccountsRemote,
+      toolResultsRemote,
+      messageFeedbackRemote, sessionFeedbackRemote,
+      fileUploadsRemote, fileReferencesRemote, sessionReferencesRemote,
+      permissionPresetsRemote, subagentsRemote, sessionRemote, sessionStatusRemote, jobRemote,
+      workspaceRemote, workspaceFilesRemote, terminalRemote,
+      officeKitRemote, userQuestionsRemote, webRemote, actionCardsRemote, pluginRecommendationsRemote,
     ]) {
       disposers.push(await ctx.remote.$mount(contribution))
     }

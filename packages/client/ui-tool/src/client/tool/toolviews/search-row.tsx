@@ -1,6 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { IconSearchOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives'
-import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
+import { IconSearchOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { searchCardModel } from '../models/search-card-model.ts'
 import { toolRowModel } from '../models/tool-call-model.ts'

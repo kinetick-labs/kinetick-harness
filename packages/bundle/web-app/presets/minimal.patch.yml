@@ -14,6 +14,23 @@
               prefix: You are a helpful software engineer assistant.
               complete: true
               includeRuntimeContext: false
+          - id: tool-fs
+            name: '@kinetick-labs/kh-tool-fs'
+            config:
+              read: false
+              readImage: true
+              write: false
+              edit: false
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@kinetick-labs/kh-compaction-basic'
+              - id: command-compact
+                name: '@kinetick-labs/kh-command-compact'
           - id: persistent-shell
             name: cordis:group
             group: true

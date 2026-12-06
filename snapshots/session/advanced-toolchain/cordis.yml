@@ -1,0 +1,44 @@
+# Native inspection, scoped PTC, then native subagents and workflow.
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-pro
+
+- id: session-persistence-jsonl
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: !!js khHomePath('sessions')
+    compression: !!js 'process.env.KH_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@kinetick-labs/kh-agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: tool-registry-native
+  disabled: false
+
+- id: tool-registry-ptc
+  disabled: true
+
+- id: system-prompt
+  name: '@kinetick-labs/kh-system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- insert:
+    - id: cordis-host-runner
+      name: '@kinetick-labs/kh-cordis-host-runner'
+    - id: tool-cordis
+      name: '@kinetick-labs/kh-tool-cordis'
+    - id: advanced-toolchain-presentation
+      name: './presentation.mjs'
+
+# Recorded programs are async function bodies, so replay keeps the per-call runtime.
+- id: ptc-runtime
+  config:
+    executionMode: per-call

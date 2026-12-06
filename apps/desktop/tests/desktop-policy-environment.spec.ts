@@ -47,8 +47,13 @@ it('rejects login origins in production', () => {
     .toThrow('must not configure allowedAuthOrigins')
 })
 
-it.each([{ unsigned: true }, { prepareOnly: true }, {}])('fails before signing/preparation when policy is absent in %j', (options) => {
+it.each([{ unsigned: true }, { prepareOnly: true }, {}])('requires policy outside local macOS builds in %j', (options) => {
   for (const platform of ['win32', 'darwin'] as const) {
+    if (platform === 'darwin' && options.unsigned) {
+      expect(() => { validateDesktopPackageEnvironment({ KH_DESKTOP_APP_ID: 'com.example.test' }, { platform, arch: 'x64' }, options) })
+        .not.toThrow()
+      continue
+    }
     expect(() => { validateDesktopPackageEnvironment({ KH_DESKTOP_APP_ID: 'com.example.test' }, { platform, arch: 'x64' }, options) })
       .toThrow('KH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN')
   }

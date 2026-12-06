@@ -4,6 +4,12 @@
  * @module @kinetick-labs/kh-compaction-basic/types
  */
 
+declare module '@kinetick-labs/kh-llm/types' {
+  interface LlmRequestPurposeMap {
+    'compaction': true
+  }
+}
+
 import type { LlmCallConfig } from '@kinetick-labs/kh-llm'
 
 /** Policy fields shared by the default policy and exact model overrides. */

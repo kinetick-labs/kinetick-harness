@@ -8,8 +8,11 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import CommandRuntime from '@kinetick-labs/kh-commands'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import { type SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
 import * as SessionLogDownload from '@kinetick-labs/kh-session-log-export'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createLiveSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 
 let root: string | undefined
 let context: Context | undefined
@@ -26,7 +29,7 @@ describe('session-log-download real Loader composition', () => {
     root = await mkdtemp(join(tmpdir(), 'kh-session-export-loader-'))
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, [
-      "- name: '@kinetick-labs/kh-session'",
+      "- name: '@kinetick-labs/kh-session-store'",
       "- name: '@kinetick-labs/kh-commands'",
       "- name: '@kinetick-labs/kh-session-log-export'",
       '',
@@ -40,7 +43,7 @@ describe('session-log-download real Loader composition', () => {
     await context.plugin(Loader)
     context.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@kinetick-labs/kh-session', SessionStore],
+      ['@kinetick-labs/kh-session-store', SessionStore],
       ['@kinetick-labs/kh-commands', CommandRuntime],
       ['@kinetick-labs/kh-session-log-export', SessionLogDownload],
     ])
@@ -56,9 +59,12 @@ describe('session-log-download real Loader composition', () => {
       config: { path: pathToFileURL(configPath).href },
     })
     await context.loader.await()
+    await context.plugin(MemorySessionDataService)
 
-    const session = (context.get('sessions') as SessionStore)
-      .create(SessionId('loader-session-export'), { meta: { createdAt: 1 } })
+    const session = await createLiveSession(context, {
+      id: brandString<SessionId>('loader-session-export'),
+      meta: { createdAt: 1 },
+    })
     const agent = { session, status: 'idle', options: {} } as unknown as Agent
     expect(context.commands.list(agent)).toContainEqual({
       definitionId: '@kinetick-labs/kh-session-log-export',

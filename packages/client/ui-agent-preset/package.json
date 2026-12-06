@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-agent-preset",
   "description": "Agent-preset surfaces: the default for later sessions, this session's seat, and the composition editor",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,7 +23,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
@@ -35,7 +36,8 @@
         "@kinetick-labs/kh-client-ui-session",
         "@kinetick-labs/kh-client-ui-settings",
         "@kinetick-labs/kh-client-ui-workspace",
-        "@kinetick-labs/kh-api-remotes"
+        "@kinetick-labs/kh-api-remotes",
+        "@kinetick-labs/kh-client-ui-responsive"
       ],
       "platform": "web"
     }
@@ -49,12 +51,14 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
@@ -67,13 +71,17 @@
     "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0"
+    "react": "^19.3.1",
+    "@kinetick-labs/kh-client-ui-responsive": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "dependencies": {}
 }

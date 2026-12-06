@@ -9,7 +9,7 @@
  * belongs to ui-tool's generic keyed tool view, so this package contributes
  * only the Turn-level card.
  */
-import { isAppendSurfaceEvent } from '@kinetick-labs/kh-session/surface'
+import { isAppendSurfaceEvent } from '@kinetick-labs/kh-session/types'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import type {
   ConversationMatch, ConversationNodeDefinition, ToolResultNode, TurnLocation,

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kinetick セッションログ送信",
+    "description": "有効にすると、公式モデル API のリクエストと共にセッションログを Kinetick に送信します。"
+  }
+}

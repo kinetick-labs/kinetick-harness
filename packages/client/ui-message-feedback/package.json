@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-message-feedback",
   "description": "The Web feedback surface: per-message Like/Dislike in the assistant-message action strip and the feedback dialog behind both ratings and /feedback, backed by the messageFeedback and sessionFeedback Host Remotes",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,12 +23,14 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "kh": {
     "client": {
       "inject": [
         "@kinetick-labs/kh-api-remotes",
+        "@kinetick-labs/kh-api-session-controller",
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-renderer",
@@ -47,6 +49,7 @@
   },
   "devDependencies": {
     "@kinetick-labs/kh-api-remotes": "workspace:*",
+    "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
@@ -59,11 +62,9 @@
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@testing-library/react": "^16.1.0",
-    "@types/react": "~18.3.1",
-    "@types/react-dom": "~18.3.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "@testing-library/react": "^16.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "@kinetick-labs/kh-client-ui-commands": "workspace:*",
@@ -71,8 +72,12 @@
     "@kinetick-labs/kh-client-store": "workspace:*"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
     "lib/client.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ]
 }

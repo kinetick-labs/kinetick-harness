@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm-pi-ai",
   "description": "pi-ai-backed Kinetick adapter for the Kinetick Harness LLM seam (design-verification twin of kh-llm-deepseek)",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -18,45 +18,64 @@
       "types": "./lib/types/index.d.ts",
       "default": "./lib/index.js"
     },
+    "./provider": {
+      "types": "./lib/types/provider-row.d.ts",
+      "default": "./lib/provider-row.js"
+    },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./provider/locale/*.json": "./locale/provider/*.json"
   },
   "files": [
+    "locale/*.json",
+    "locale/provider/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/provider-row.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-authorization": "workspace:*",
     "@kinetick-labs/kh-credentials": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-timeout": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+    "@kinetick-labs/kh-timeout": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "@earendil-works/pi-ai": "^0.87.1"
+    "@earendil-works/pi-ai": "^1.8.0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-app-boot": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-authorization": "workspace:*",
     "@kinetick-labs/kh-credentials": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
+    "@kinetick-labs/kh-http-proxy": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
-    "@kinetick-labs/kh-http-proxy": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@kinetick-labs/kh-settings": "workspace:*"
+    "@kinetick-labs/kh-tool-testkit": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*",
+    "@kinetick-labs/kh-llm-retry": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis-plugin-loader": {

@@ -6,6 +6,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { SandboxedFileSystem } from '@kinetick-labs/kh-fs-sandbox'
 import { canonicalPath } from '@kinetick-labs/kh-sandbox'
 import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { describe, expect, it } from 'vitest'
 import { assertWorkspaceOutsideTemp, outsideTempWorkspaceParent } from './snapshot-workspace-parent.ts'
@@ -57,6 +58,7 @@ describe('snapshot workspace parent', () => {
       assertWorkspaceOutsideTemp(workspace)
       expect(dirname(workspace)).toBe(canonicalPath(base))
       expect((await stat(workspace)).dev).toBe((await stat(temporary)).dev)
+      fibers.push(await ctx.plugin(PersistedSessionDataService))
       fibers.push(await ctx.plugin(SessionProjectionRegistry))
       fibers.push(await ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: workspace }))
       fibers.push(await ctx.plugin(SandboxedFileSystem, { cwd: workspace }))

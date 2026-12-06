@@ -1,7 +1,11 @@
 import { createRequire } from 'node:module'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { APP_IDENTITY, attributionHeaders, userAgent } from '@kinetick-labs/kh-llm'
 import type { AppIdentity } from '@kinetick-labs/kh-llm'
+
+// The default identity must not depend on the developer's exported suffix.
+beforeEach(() => { vi.stubEnv('KH_USER_AGENT_SUFFIX', undefined) })
+afterEach(() => { vi.unstubAllEnvs() })
 
 const manifest = createRequire(import.meta.url)('../package.json') as { version: string }
 
@@ -35,6 +39,29 @@ describe('userAgent', () => {
 
   it('renders a custom identity', () => {
     expect(userAgent(forkIdentity)).toBe('fork-agent/9.9.9 (+https://example.com/fork-agent)')
+  })
+
+  it('appends the identity suffix after the comment', () => {
+    expect(userAgent({ ...forkIdentity, suffix: 'kh-profile/web' })).toBe('fork-agent/9.9.9 (+https://example.com/fork-agent) kh-profile/web')
+  })
+})
+
+describe('KH_USER_AGENT_SUFFIX', () => {
+  it('appends the launch suffix to the default User-Agent when read', () => {
+    vi.stubEnv('KH_USER_AGENT_SUFFIX', 'kh-profile/my%20web')
+    expect(APP_IDENTITY.suffix).toBe('kh-profile/my%20web')
+    expect(userAgent()).toBe(`kinetick-harness/${manifest.version} (+https://github.com/kinetick-labs/KinetickHarness) kh-profile/my%20web`)
+  })
+
+  it.each(['', undefined])('omits the suffix when it is %j', (value) => {
+    vi.stubEnv('KH_USER_AGENT_SUFFIX', value)
+    expect(APP_IDENTITY.suffix).toBeUndefined()
+    expect(userAgent()).toBe(`kinetick-harness/${manifest.version} (+https://github.com/kinetick-labs/KinetickHarness)`)
+  })
+
+  it.each(['kh-profile/my web', 'kh-profile/web\r\nx-injected: 1', 'kh-profile/(web)', 'kh-profile/a/b'])('rejects %j', (value) => {
+    vi.stubEnv('KH_USER_AGENT_SUFFIX', value)
+    expect(() => userAgent()).toThrow('KH_USER_AGENT_SUFFIX must be an RFC 9110 product token')
   })
 })
 

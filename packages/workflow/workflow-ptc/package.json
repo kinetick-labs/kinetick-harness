@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-workflow-ptc",
   "description": "Workflow orchestration in the shared sandboxed Node PTC runtime",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -19,11 +19,16 @@
       "default": "./lib/index.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
+    "locale/*.json",
     "lib/index.js",
-    "lib/types/**/*.d.ts"
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
   ],
   "license": "MIT",
   "peerDependencies": {
@@ -36,7 +41,8 @@
     "@kinetick-labs/kh-workflow": "workspace:*",
     "@kinetick-labs/kh-ptc-runtime": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
-    "@kinetick-labs/kh-sandbox-policy": "workspace:*"
+    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",
@@ -51,6 +57,7 @@
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-subagent": "workspace:*",
     "@kinetick-labs/kh-subagent-spawn-in-process": "workspace:*",
@@ -66,6 +73,10 @@
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-subprocess-local": "workspace:*",
-    "@kinetick-labs/kh-sandbox-local": "workspace:*"
+    "@kinetick-labs/kh-sandbox-local": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-deepseek-auth": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }
 }

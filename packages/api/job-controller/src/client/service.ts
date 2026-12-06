@@ -10,7 +10,7 @@
 import { Service, type Context } from '@deepseek-ai/cordis'
 import { RemoteStreamCarrierError, type ClientRemote } from '@kinetick-labs/kh-api-gateway/client'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
-import type { JobId } from '@kinetick-labs/kh-jobs/brand'
+import type { JobId } from '@kinetick-labs/kh-jobs/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { JobKillRequest, JobKillValue, JobFollowFrame, JobFollowRequest, JobListFrame, JobListRequest } from '../types.ts'
 import type { ClientJobsModel, JobsSource } from './model.ts'

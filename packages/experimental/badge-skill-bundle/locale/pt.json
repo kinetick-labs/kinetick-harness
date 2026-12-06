@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "KH habilidade de distintivo",
+    "description": "Permita que os agentes adicionem um selo “powered by kh” a documentos, pull requests e outros resultados.",
+    "detail": "docs/DETAIL.md"
+  }
+}

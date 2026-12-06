@@ -5,8 +5,8 @@
  */
 import clsx from 'clsx'
 import type { ReactNode } from 'react'
-import { ReferenceIconRegular } from '@kinetick-labs/kh-client-ui-primitives'
-import type { ReferenceIconKind } from '@kinetick-labs/kh-client-ui-primitives'
+import { ReferenceIconRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { ReferenceIconKind } from '@kinetick-labs/kh-client-ui-primitives/client'
 import css from './ReferenceChip.module.css'
 import referenceCss from './composer-editor.module.css'
 

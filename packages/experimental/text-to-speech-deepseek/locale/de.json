@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kinetick-Cloud-Synthese",
+    "description": "Erzeugt Sprache mit dem Kinetick-Cloud-Dienst über eine Kinetick-Kontoanmeldung oder einen Kinetick API Key."
+  }
+}

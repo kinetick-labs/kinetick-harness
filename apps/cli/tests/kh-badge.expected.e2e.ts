@@ -5,7 +5,7 @@ const binScript = fileURLToPath(new URL('./fixtures/kh-badge/snapshot.ts', impor
 const configPath = fileURLToPath(new URL('./fixtures/kh-badge/cordis.yml', import.meta.url))
 const defaultConfigPath = fileURLToPath(new URL('./fixtures/kh-badge/default.cordis.yml', import.meta.url))
 const tsconfigPath = fileURLToPath(new URL('../../../tsconfig.json', import.meta.url))
-const badgeAssetsPath = fileURLToPath(new URL('../../../packages/skill/skill-badge/assets/', import.meta.url))
+const badgeAssetsPath = fileURLToPath(new URL('../../../packages/experimental/skill-badge/assets/', import.meta.url))
 
 describe('kh badge assembled snapshot', () => {
   it('advertises and loads the opt-in bundled skill through the shipped app', async () => {
@@ -43,6 +43,10 @@ describe('kh badge assembled snapshot', () => {
             },
           ],
           "error": {
+            "info": {
+              "code": "SKILL_NOT_FOUND",
+              "name": "SkillError",
+            },
             "message": "skill "kh-badge" is unknown or no longer available",
           },
           "isError": true,

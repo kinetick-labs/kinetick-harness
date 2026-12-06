@@ -27,7 +27,7 @@
 import type { ShortcutCommandId } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { ComponentType } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
-import type { IconProps } from '@kinetick-labs/kh-client-ui-primitives'
+import type { IconProps } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { notifySubscribers } from '@kinetick-labs/kh-client-store'
 // The POSIX build: the browser bundle must not reach for node's `path`, and
 // addresses are `/`-separated regardless of the host platform.

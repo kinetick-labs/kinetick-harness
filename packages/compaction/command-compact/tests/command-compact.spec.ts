@@ -3,8 +3,9 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import CommandRuntime, { type CommandResult } from '@kinetick-labs/kh-commands'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
 import {
-  CompactionId,
   CompactionEngine,
   ManualCompactionError,
   type CompactionAgentContext,
@@ -12,10 +13,11 @@ import {
   type CompactionTrigger,
   type ManualCompactAgentContext,
 } from '@kinetick-labs/kh-compaction'
-import { Session, SessionId, SessionSeq } from '@kinetick-labs/kh-session'
+import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as commandCompact from '@kinetick-labs/kh-command-compact'
 
-const COMPACTION_ID = CompactionId('command-compact-test')
+const COMPACTION_ID = brandString<CompactionId>('command-compact-test')
 
 const RESULT: CompactionResult = {
   compactionId: COMPACTION_ID,
@@ -92,10 +94,11 @@ interface Harness {
 
 async function harness(): Promise<Harness> {
   const ctx = new Context()
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(CommandRuntime)
   const compact = new StubCompactionEngine(ctx)
   const plugin = await ctx.plugin(commandCompact)
-  const session = Session.create(SessionId('command-compact'))
+  const session = await createUnpublishedSession(ctx, { id: brandString<SessionId>('command-compact') })
   const agent = {
     session,
     status: 'idle',

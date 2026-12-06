@@ -9,7 +9,8 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { CommandDefinitionId } from '@kinetick-labs/kh-commands/brand'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { CommandDefinitionId } from '@kinetick-labs/kh-commands/types'
 import type { CommandInvocation, CommandResult } from '@kinetick-labs/kh-commands'
 import type { Session } from '@kinetick-labs/kh-session'
 import { getOrCreateAnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
@@ -117,7 +118,7 @@ export class SessionFeedbackService extends TypertRemoteService {
 export function apply(ctx: Context): void {
   ctx.plugin(SessionFeedbackService)
   ctx.commands.register({
-    definitionId: CommandDefinitionId('@kinetick-labs/kh-command-feedback'),
+    definitionId: brandString<CommandDefinitionId>('@kinetick-labs/kh-command-feedback'),
     name: 'feedback',
     description: 'Record feedback about this session',
     input: { hint: '<text>' },

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Kinetick リクエスト認証",
+    "description": "Kinetick へのリクエストごとに API キーまたはアカウントログインを選び、リクエストヘッダーを提供します。"
+  }
+}

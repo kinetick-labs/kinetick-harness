@@ -25,3 +25,9 @@
 
     - id: time-context
       name: '@kinetick-labs/kh-time-context'
+
+- id: sandbox-policy
+  inject: []
+  config:
+    mode: !!js process.env.KH_PERMISSION_MODE ?? 'workspace-write'
+    workspaceRoot: !!js process.cwd()

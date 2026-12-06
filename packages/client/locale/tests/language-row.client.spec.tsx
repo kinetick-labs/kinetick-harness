@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
-import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots'
+import { contextMenuHook, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
+import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/client'
 import type { WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
-import { bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
+import { allowAllAccess, bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
 import { LanguageRow } from '../src/client/LanguageRow.tsx'
 import type { LanguageRowComponentProps } from '../src/client/LanguageRow.tsx'
 import { createLanguageRowStore } from '../src/client/settings-store.ts'
@@ -44,6 +45,9 @@ function mount(active = 'en') {
     useSessionStatus,
     usePanelInfo, useSessionRetainInfo: () => undefined, useResource,
     useWorkspaces: emptyWorkspaces(),
+    ...allowAllAccess,
+    useContextMenu: contextMenuHook(),
+    ...responsiveHooks(), ...themeHooks(),
     useStore: bindSnapshotSelector(store),
     actions: store.actions,
     t: (key: string) => key === 'language.title' ? 'Language' : key,
