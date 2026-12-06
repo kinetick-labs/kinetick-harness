@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-todo",
-  "description": "Model-facing todo_write tool over the Kinetick Harness event-sourced session log",
-  "version": "0.2.1-alpha.1",
+  "description": "Model-facing todo_write tool over the KinetickHarness event-sourced session log",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

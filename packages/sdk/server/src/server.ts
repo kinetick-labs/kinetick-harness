@@ -15,7 +15,7 @@ import { carrierKeyOf, type Scoped } from '@kinetick-labs/kh-scope'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import type SubagentRuntime from '@kinetick-labs/kh-subagent'
 import type { SubagentRunEndInfo } from '@kinetick-labs/kh-subagent'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type {
   InitializeParams,
   InitializeResult,
@@ -130,9 +130,9 @@ export class HarnessSdkJsonRpcServer {
   }
 
   /**
-   * Validate and configure the SDK route, mounting the Kinetick fallback only when unowned.
-   * @param params - SDK hankhake parameters.
-   * @returns server identity for the hankhake.
+   * Validate and configure the SDK route, mounting the DeepSeek fallback only when unowned.
+   * @param params - SDK handshake parameters.
+   * @returns server identity for the handshake.
    */
   async initialize(params: InitializeParams): Promise<InitializeResult> {
     if (params.reasoningEffort !== undefined
@@ -151,7 +151,7 @@ export class HarnessSdkJsonRpcServer {
       : ReasoningEffortId(params.reasoningEffort)
     if (!this.hasAdapterFor(provider)) {
       if (provider !== 'deepseek-official') throw new Error(`no adapter registered for provider "${provider}"`)
-      this.llmFiber = await this.ctx.plugin(LlmKinetick)
+      this.llmFiber = await this.ctx.plugin(LlmDeepSeek)
     }
     // Adapter presence was read from this service above; a successful fallback mount also requires it.
     const llm = this.ctx.get('llm') as LlmRuntime
@@ -254,7 +254,7 @@ export class HarnessSdkJsonRpcServer {
       case 'shutdown':
         return this.shutdown()
       default:
-        throw new Error(`unknown Kinetick Harness SDK runtime method: ${method}`)
+        throw new Error(`unknown KinetickHarness SDK runtime method: ${method}`)
     }
   }
 

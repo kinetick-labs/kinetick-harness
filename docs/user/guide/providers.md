@@ -1,14 +1,45 @@
 # Configure models
 
-English | [中文](providers.zh.md)
-
 This guide assumes you started the Web UI through the [root README](../../../README.md#run). Model changes take effect on the next request without restarting the server.
 
-## Configure Kinetick
+## Choose a provider
 
-Open **Settings → Models**. The Kinetick card exposes one API-key field; enter the key and save it.
+No provider is selected until you save one. Open **Settings → Models** and use **Add model provider** for a built-in route, or **Custom model API** for a server the catalog does not list. DeepSeek remains available on its own card; a DeepSeek API key is optional.
 
-![The Models page: the Kinetick card, with Add model provider below it](providers-models-page.png)
+Headless and other non-GUI profiles need the same choice in a patch. The examples under `apps/cli/config/examples/providers/` set `llm-pi-ai` and `agent-default-model` together:
+
+```sh
+kh --profile headless --patch apps/cli/config/examples/providers/openai.cordis.yml "run the tests"
+kh web --patch apps/cli/config/examples/providers/openrouter.cordis.yml
+kh --profile headless --patch apps/cli/config/examples/providers/local-openai.cordis.yml "summarize this repo"
+```
+
+`openai.cordis.yml` uses `OPENAI_API_KEY` and model `gpt-4o`. `openrouter.cordis.yml` uses `OPENROUTER_API_KEY` and model `openai/gpt-4o-mini`. `opencode-go.cordis.yml` uses `OPENCODE_API_KEY` and model `glm-5.3-flash` from the OpenCode Go catalog. `local-openai.cordis.yml` points at `http://127.0.0.1:11434/v1` with provider id `local` and model id `local-model`; change the URL and model id to match the server, and add `apiKeyEnv` when that server requires a key. `github-copilot.cordis.yml` uses your GitHub Copilot subscription instead of an API key — see [GitHub Copilot](#github-copilot). Replace a model id the installed catalog does not list before the first request.
+
+`deepseek.cordis.yml` restores `deepseek-official` / `deepseek-flash` and enables DeepSeek web search. Without that patch, `web-search-deepseek` stays disabled and `web_search` has no backend. Public HTTP(S) fetch stays available.
+
+The ACP profile still creates sessions with `deepseek-official` and `deepseek-v4-flash` on its `acp` row. Replace that row's config in a later patch when an ACP client should use another route.
+
+## Delegate to Claude Code or Codex
+
+Claude Code and Codex are not mounted in the base profile. Install the bundle you want, then restart the profile:
+
+```sh
+kh plugin --profile web add @kinetick-labs/kh-subagent-claude-code
+kh plugin --profile web add @kinetick-labs/kh-subagent-codex
+```
+
+The model can call the provider only after a delegation tool row names it. The [Claude Code](../../../packages/subagent/subagent-claude-code/README.md) and [Codex](../../../packages/subagent/subagent-codex/README.md) package READMEs own that tool config.
+
+## GitHub Copilot
+
+GitHub Copilot runs as a `llm-pi-ai` route on your Copilot subscription rather than an API key. Apply `apps/cli/config/examples/providers/github-copilot.cordis.yml`, or add the `github-copilot` provider in `llm-pi-ai` settings. Authenticate one of two ways: sign in with the GitHub device flow through the authorization seam (the Web onboarding and `kh` login offer it once a route names the provider), or export `COPILOT_GITHUB_TOKEN` — `GH_TOKEN` and `GITHUB_TOKEN` are read as well. The model catalog comes from pi-ai's installed Copilot models, so only ids that catalog lists are selectable; an account's plan may answer some of them with `model_not_supported`. The Models page does not run the Copilot device-flow sign-in, so configure this provider through a patch or by editing the settings document.
+
+## Configure DeepSeek
+
+Open **Settings → Models**. The DeepSeek card exposes one API-key field; enter the key and save it.
+
+![The Models page: the DeepSeek card, with Add model provider below it](providers-models-page.png)
 
 Keys are write-only. The page receives a redacted descriptor after saving, never the literal secret. The key is stored in `$KH_HOME/.credentials.yaml`, while settings retain only its credential reference.
 
@@ -16,7 +47,7 @@ Keys are write-only. The page receives a redacted descriptor after saving, never
 
 Choose **Add model provider**. The card opens on **Third-party model provider**: pick a provider kh ships with — the list shows provider ids such as `anthropic`, `openai`, `moonshotai` for Kimi, or `zai` for GLM — enter its API key, and save. The installed catalog supplies the endpoint, protocol, and model list.
 
-Providers that sign in with OAuth, such as Codex, are not supported here yet.
+Providers that sign in with OAuth, such as Codex and GitHub Copilot, are not configured on this page. Both still serve chat through an `llm-pi-ai` patch — GitHub Copilot as described above — and Codex can additionally run as a delegated session after you install its bundle, as described above.
 
 ## Add a custom model API
 
@@ -40,7 +71,7 @@ If a saved default names a provider that was deleted, the composer displays **Se
 
 ## Advanced configuration
 
-The generated [plugin configuration catalog](../../config-catalog.md) lists every supported field and default for every plugin; [`kh-llm-pi-ai`](../../config-catalog.md#deepseek-aikh-llm-pi-ai) is the provider section this page configures. The [`kh-llm-pi-ai`](../../../packages/llm/llm-pi-ai/README.md) and [`kh-llm-deepseek`](../../../packages/llm/llm-deepseek/README.md) references own direct `cordis.patch.yml` configuration, catalog resolution, reasoning controls, credentials, and adapter errors.
+The generated [plugin configuration catalog](../../config-catalog.md) lists every supported field and default for every plugin; [`kh-llm-pi-ai`](../../config-catalog.md#kinetick-labskh-llm-pi-ai) is the provider section this page configures. The [`kh-llm-pi-ai`](../../../packages/llm/llm-pi-ai/README.md) and [`kh-llm-deepseek`](../../../packages/llm/llm-deepseek/README.md) references own direct `cordis.patch.yml` configuration, catalog resolution, reasoning controls, credentials, and adapter errors.
 
 ::: tip Additional settings
 The Models page exposes the API key, display name, base URL, API protocol, and each model's id, display name, context window, max output tokens, and input types. Configure reasoning effort levels, request-compatibility switches, headers, timeouts, and retry policy in `$KH_HOME/profiles/<profile>/cordis.patch.yml`, the same document the page writes. Edit it directly, or, when the browser runs on the same machine as the server, open it with **Open configuration file** in the Settings header; the adapters re-read it on the next request, so nothing needs a restart. The subsections below cover the fields most gateways need.
@@ -52,7 +83,7 @@ For the standard Web UI launch with `kh web`, `<profile>` is `web`, so the path 
 
 In **Settings → Models**, edit the provider, open **Customized settings**, and expand the model's **Model options**. **Input types** occupies its own row below the capacity fields. Select **Image** for a model that accepts images, and save. **Text** starts selected for a new custom model with no inherited image capability. At least one type must remain selected; select Image before clearing Text for an image-only model.
 
-The checkboxes save `input` for pi-ai models and `inputModalities` for the direct Kinetick adapter. You can also edit the model in `$KH_HOME/profiles/<profile>/cordis.patch.yml`; for example, this custom pi-ai provider declares one text-only model and one vision model:
+The checkboxes save `input` for pi-ai models and `inputModalities` for the direct DeepSeek adapter. You can also edit the model in `$KH_HOME/profiles/<profile>/cordis.patch.yml`; for example, this custom pi-ai provider declares one text-only model and one vision model:
 
 These examples show config fields inside a profile patch. A Cordis config override replaces the complete entry config; preserve other providers and fields when editing an existing override.
 
@@ -72,7 +103,7 @@ These examples show config fields inside a profile patch. A Cordis config overri
 
 Pi-ai's `input` accepts `text` and `image` and applies to that model alone. An explicit nonempty selection takes priority. An omitted or empty `input` inherits the installed catalog's input types, then the route's `defaultInput`, which defaults to `[text]`. The checkboxes display these inherited values without saving an override when you merely open the row.
 
-Kinetick treats an omitted `inputModalities` as text-only and rejects an empty list. Clearing Image also removes that model's `imagePixelBudget` and `imageMaxBytes`, because Kinetick rejects image limits on a text-only model. Set those limits again if you later enable images and need custom limits.
+DeepSeek treats an omitted `inputModalities` as text-only and rejects an empty list. Clearing Image also removes that model's `imagePixelBudget` and `imageMaxBytes`, because DeepSeek rejects image limits on a text-only model. Set those limits again if you later enable images and need custom limits.
 
 To restore inheritance after editing the checkboxes, remove the model's `input` or `inputModalities` field from `cordis.patch.yml`. **Restore defaults** removes the entire model-catalog override, including other model edits, so use it only when you want to restore the whole catalog.
 
@@ -131,7 +162,7 @@ The model picker offers an **Effort** menu for a model that declares reasoning l
 
 Each key is a level the menu offers, and its value is the spelling sent on the wire as `reasoning_effort`, so `max: xhigh` renames a level for a gateway with its own vocabulary. Only `off` may stay empty, because for most endpoints not thinking is the parameter's absence. The route's `reasoning` is the level used while a session has picked none; choosing an effort in the picker saves it, with the model, as the default for new sessions.
 
-An `off` left empty sends nothing, which only stops a model that thinks on request; an `off` given a value sends that value as `reasoning_effort` instead. A model that thinks unless told not to — Kinetick V4 behind an OpenAI-compatible gateway, for example — needs `compat.thinkingFormat: deepseek`, which makes `off` send `thinking: {type: disabled}` and every other level send `thinking: {type: enabled}` beside the effort:
+An `off` left empty sends nothing, which only stops a model that thinks on request; an `off` given a value sends that value as `reasoning_effort` instead. A model that thinks unless told not to — DeepSeek V4 behind an OpenAI-compatible gateway, for example — needs `compat.thinkingFormat: deepseek`, which makes `off` send `thinking: {type: disabled}` and every other level send `thinking: {type: enabled}` beside the effort:
 
 ```yaml
         models:
@@ -144,7 +175,7 @@ An `off` left empty sends nothing, which only stops a model that thinks on reque
               max: max
 ```
 
-A built-in provider's model whose gateway does not reason loses its levels with `reasoningEfforts: false` under `modelOverrides`; selecting an effort for it is then refused as `UNSUPPORTED_REASONING_EFFORT`. Kinetick's own route needs none of this: its models already offer `off`, `low`, `high`, and `max`, and `llm-deepseek.reasoningEffort` sets the default the picker starts from:
+A built-in provider's model whose gateway does not reason loses its levels with `reasoningEfforts: false` under `modelOverrides`; selecting an effort for it is then refused as `UNSUPPORTED_REASONING_EFFORT`. DeepSeek's own route needs none of this: its models already offer `off`, `low`, `high`, and `max`, and `llm-deepseek.reasoningEffort` sets the default the picker starts from:
 
 ```yaml
 - id: llm-deepseek
@@ -187,7 +218,7 @@ What neither sets keeps the installed catalog's value for that model, and what t
 
 Each switch belongs to the protocols that declare it, so a switch valid on one `api` may be refused on another — the message names what that protocol does offer. Like `input` above, a switch states a claim about your endpoint rather than checking it: setting one your gateway does not actually need simply sends a different request.
 
-Every switch, its accepted values, and the protocols that take it are listed under `PiAiCompatProfile` in the [generated `kh-llm-pi-ai` configuration reference](../../config-catalog.md#deepseek-aikh-llm-pi-ai) — which is derived from the source, so it cannot fall behind what the adapter accepts.
+Every switch, its accepted values, and the protocols that take it are listed under `PiAiCompatProfile` in the [generated `kh-llm-pi-ai` configuration reference](../../config-catalog.md#kinetick-labskh-llm-pi-ai) — which is derived from the source, so it cannot fall behind what the adapter accepts.
 
 ## Troubleshooting
 
@@ -198,7 +229,7 @@ Every switch, its accepted values, and the protocols that take it are listed und
 - **The gateway refuses every request although the key and URL are right** — Its request shape differs from OpenAI's. Start with `compat.supportsDeveloperRole: false` and `compat.maxTokensField: max_tokens` on the route.
 - **Only reasoning models fail** — pi-ai sends their system prompt as the `developer` role, which the gateway rejects. Set `compat.supportsDeveloperRole: false`.
 - **The Effort menu does not appear for a model you entered by hand** — It declares no levels. Add `reasoningEfforts` to the model in `cordis.patch.yml`.
-- **`off` does not stop a Kinetick model from thinking** — An empty `off` sends no reasoning field at all, and an endpoint that thinks by default keeps thinking. Set `compat.thinkingFormat: deepseek` on the model or the route.
+- **`off` does not stop a DeepSeek model from thinking** — An empty `off` sends no reasoning field at all, and an endpoint that thinks by default keeps thinking. Set `compat.thinkingFormat: deepseek` on the model or the route.
 - **A compat switch is refused as having no value** — A key written with nothing after the colon. Give it a value, or remove the key to keep the installed catalog's.
-- **An image is refused before sending** — The model declares no image modality. Give a custom provider's model `input: [text, image]`; on Kinetick's own route, select an image-capable entry from the configured catalog (`deepseek-flash` by default) and confirm that your gateway serves that model with image input.
+- **An image is refused before sending** — The model declares no image modality. Give a custom provider's model `input: [text, image]`; on DeepSeek's own route, select an image-capable entry from the configured catalog (`deepseek-flash` by default) and confirm that your gateway serves that model with image input.
 - **The provider rejects a request carrying an image** — The model declares images its endpoint does not actually serve. Remove `image` from whichever list granted it — the model's `input`, or the route's `defaultInput` — then start a new session: the attached image stays in the session log, so the same request repeats until the session moves off it.

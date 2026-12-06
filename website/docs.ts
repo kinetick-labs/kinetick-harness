@@ -12,9 +12,6 @@ export type DocsLocale = 'root' | 'en'
 
 /** Sidebar collection rendered for one locale and top-level module. */
 export type DocsSidebar =
-  | 'zh-guide'
-  | 'zh-develop'
-  | 'zh-reference'
   | 'en-guide'
   | 'en-develop'
   | 'en-reference'
@@ -56,7 +53,7 @@ interface MirroredPage {
 }
 
 type PairedPage = Omit<MirroredPage, 'source' | 'contentLocale' | 'sourceAliases'> & {
-  /** English side of a sibling `foo.md` / `foo.zh.md` pair. */
+  /** English Markdown source projected on the root and `/en/` routes. */
   source: string
   /** Language-neutral repository aliases, such as the directory of an index page. */
   sourceAliases?: string[]
@@ -90,16 +87,15 @@ function mirroredPages(pages: MirroredPage[]): DocsPage[] {
 
 function pairedPages(pages: PairedPage[]): DocsPage[] {
   return mirroredPages(pages.map((page) => {
-    const chineseSource = page.source.replace(/\.md$/, '.zh.md')
     const sharedAliases = page.sourceAliases ?? []
     return {
       ...page,
-      source: { root: chineseSource, en: page.source },
-      contentLocale: { root: 'zh-CN', en: 'en-US' },
-      sourceAliases: {
-        root: [...sharedAliases, page.source],
-        en: [...sharedAliases, chineseSource],
-      },
+      label: { root: page.label.en, en: page.label.en },
+      section: { root: page.section.en, en: page.section.en },
+      sidebar: { root: page.sidebar.en, en: page.sidebar.en },
+      source: { root: page.source, en: page.source },
+      contentLocale: { root: 'en-US', en: 'en-US' },
+      sourceAliases: { root: sharedAliases, en: sharedAliases },
     }
   }))
 }
@@ -108,17 +104,17 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/index.md',
     route: 'index.md',
-    label: { root: 'Kinetick Harness', en: 'Kinetick Harness' },
+    label: { root: 'KinetickHarness', en: 'KinetickHarness' },
     sidebar: { root: null, en: null },
-    section: { root: '首页', en: 'Home' },
+    section: { root: 'Home', en: 'Home' },
     order: 0,
   },
   {
     source: 'docs/user/guide/index.md',
     route: 'guide/quickstart.md',
     label: { root: '使用 Web UI', en: 'Use the Web UI' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '入门', en: 'Guide' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Guide', en: 'Guide' },
     order: 1,
     sourceAliases: ['docs/user/guide'],
   },
@@ -126,31 +122,39 @@ const homeAndGuide = pairedPages([
     source: 'docs/user/guide/providers.md',
     route: 'guide/providers.md',
     label: { root: '配置模型', en: 'Configure models' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '入门', en: 'Guide' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Guide', en: 'Guide' },
     order: 2,
   },
   {
     source: 'docs/user/guide/network-proxy.md',
     route: 'guide/network-proxy.md',
     label: { root: '网络代理', en: 'Network proxy' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '入门', en: 'Guide' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Guide', en: 'Guide' },
     order: 3,
   },
   {
     source: 'docs/user/guide/public-deployments.md',
     route: 'guide/public-deployments.md',
     label: { root: '公开部署', en: 'Public deployments' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '入门', en: 'Guide' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Guide', en: 'Guide' },
     order: 4,
+  },
+  {
+    source: 'docs/user/guide/privacy.md',
+    route: 'guide/privacy.md',
+    label: { root: '数据与网络', en: 'Data and network' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Guide', en: 'Guide' },
+    order: 5,
   },
   {
     source: 'docs/user/guide/python-sdk.md',
     route: 'guide/python-sdk.md',
     label: { root: 'Python', en: 'Python' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'SDK', en: 'SDK' },
     order: 1,
   },
@@ -158,24 +162,24 @@ const homeAndGuide = pairedPages([
     source: 'docs/user/guide/github-review.md',
     route: 'guide/github-review.md',
     label: { root: 'GitHub 评审会话', en: 'GitHub review sessions' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '自动化', en: 'Automation' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Automation', en: 'Automation' },
     order: 1,
   },
   {
     source: 'docs/user/guide/schedule.md',
     route: 'guide/schedule.md',
     label: { root: '会话内提醒', en: 'Session reminders' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '自动化', en: 'Automation' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Automation', en: 'Automation' },
     order: 2,
   },
   {
     source: 'docs/user/guide/mcp-memory.md',
     route: 'guide/mcp-memory.md',
     label: { root: '记忆 MCP', en: 'Memory MCP' },
-    sidebar: { root: 'zh-guide', en: 'en-guide' },
-    section: { root: '集成', en: 'Integrations' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Integrations', en: 'Integrations' },
     order: 1,
   },
 ])
@@ -185,8 +189,8 @@ const develop = pairedPages([
     source: 'docs/user/develop/basic/index.md',
     route: 'develop/basic/index.md',
     label: { root: '第一个 Harness 插件', en: 'Your first Harness plugin' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '基础', en: 'Basics' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Basics', en: 'Basics' },
     order: 1,
     sourceAliases: ['docs/user/develop/basic'],
   },
@@ -194,32 +198,32 @@ const develop = pairedPages([
     source: 'docs/user/develop/basic/tool.md',
     route: 'develop/basic/tool.md',
     label: { root: '开发一个 Tool', en: 'Build a tool' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '基础', en: 'Basics' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Basics', en: 'Basics' },
     order: 2,
   },
   {
     source: 'docs/user/develop/basic/config.md',
     route: 'develop/basic/config.md',
     label: { root: '插件配置', en: 'Plugin configuration' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '基础', en: 'Basics' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Basics', en: 'Basics' },
     order: 3,
   },
   {
     source: 'docs/user/develop/basic/publish.md',
     route: 'develop/basic/publish.md',
     label: { root: '打包与安装插件', en: 'Package and install' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '基础', en: 'Basics' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Basics', en: 'Basics' },
     order: 4,
   },
   {
     source: 'docs/user/develop/framework/index.md',
     route: 'develop/framework/index.md',
     label: { root: '插件与生命周期', en: 'Plugin lifecycle' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '框架能力', en: 'Framework' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Framework', en: 'Framework' },
     order: 1,
     sourceAliases: ['docs/user/develop/framework'],
   },
@@ -227,24 +231,24 @@ const develop = pairedPages([
     source: 'docs/user/develop/framework/service.md',
     route: 'develop/framework/service.md',
     label: { root: '服务与依赖', en: 'Services and dependencies' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '框架能力', en: 'Framework' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Framework', en: 'Framework' },
     order: 2,
   },
   {
     source: 'docs/user/develop/framework/events.md',
     route: 'develop/framework/events.md',
     label: { root: '事件系统', en: 'Event system' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '框架能力', en: 'Framework' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Framework', en: 'Framework' },
     order: 3,
   },
   {
     source: 'docs/user/develop/practice/index.md',
     route: 'develop/practice/index.md',
     label: { root: '能力的三层拆分', en: 'Capability layering' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '实战', en: 'Practice' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Practice', en: 'Practice' },
     order: 1,
     sourceAliases: ['docs/user/develop/practice'],
   },
@@ -252,16 +256,16 @@ const develop = pairedPages([
     source: 'docs/user/develop/practice/llm-adapter.md',
     route: 'develop/practice/llm-adapter.md',
     label: { root: 'LLM 适配器', en: 'LLM adapter' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '实战', en: 'Practice' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Practice', en: 'Practice' },
     order: 2,
   },
   {
     source: 'docs/user/develop/practice/dynamic-cordis.md',
     route: 'develop/practice/dynamic-cordis.md',
     label: { root: '持久化 Harness 插件', en: 'Persistent Harness plugins' },
-    sidebar: { root: 'zh-develop', en: 'en-develop' },
-    section: { root: '实战', en: 'Practice' },
+    sidebar: { root: 'en-develop', en: 'en-develop' },
+    section: { root: 'Practice', en: 'Practice' },
     order: 3,
   },
 ])
@@ -279,8 +283,8 @@ const cordisTutorial = pairedPages(([
   source: `docs/cordis-tutorial/${file}`,
   route: `develop/cordis-tutorial/${file}`,
   label: { root: rootLabel, en: enLabel },
-  sidebar: { root: 'zh-develop', en: 'en-develop' },
-  section: { root: 'Cordis 框架教程', en: 'Cordis framework tutorial' },
+  sidebar: { root: 'en-develop', en: 'en-develop' },
+  section: { root: 'Cordis framework tutorial', en: 'Cordis framework tutorial' },
   order,
   ...(file === 'index.md' ? { sourceAliases: ['docs/cordis-tutorial'] } : {}),
 })))
@@ -290,8 +294,8 @@ const cordisPrimerReference = pairedPages([
     source: 'docs/cordis-primer.md',
     route: 'reference/cordis-primer.md',
     label: { root: 'Cordis 入门', en: 'Cordis primer' },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: '概念', en: 'Concepts' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Concepts', en: 'Concepts' },
     order: 1,
   },
 ])
@@ -317,7 +321,6 @@ const subsystemGroups = [
     ['session-projection.md', '会话投影', 'Session projections'],
     ['persistence.md', '会话持久化', 'Session persistence'],
     ['spill.md', 'Spill 存储', 'Spill storage'],
-    ['session-telemetry.md', '遥测', 'SessionTelemetryBackend'],
   ]],
   ['模型与上下文', 'Model and context', [
     ['llm-streaming.md', 'LLM 流式响应', 'LLM streaming'],
@@ -370,7 +373,7 @@ const subsystemsReference = subsystemGroups.flatMap(([rootSection, enSection, fi
     source: `docs/subsystems/${file}`,
     route: file === 'README.md' ? 'reference/subsystems/index.md' : `reference/subsystems/${file}`,
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
     section: { root: rootSection, en: enSection },
     order,
     // Subsystem pages carry long third-level sections a two-level outline reaches.
@@ -388,8 +391,8 @@ const reference = [
     source,
     route,
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: '概念', en: 'Concepts' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Concepts', en: 'Concepts' },
     order,
   }))),
   ...pairedPages(([
@@ -401,8 +404,8 @@ const reference = [
     source,
     route,
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: '概念', en: 'Concepts' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Concepts', en: 'Concepts' },
     order,
   }))),
   ...pairedPages(([
@@ -413,8 +416,8 @@ const reference = [
     source,
     route,
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: '生成参考', en: 'Generated reference' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Generated reference', en: 'Generated reference' },
     order,
     ...(outline === undefined ? {} : { outline }),
   }))),
@@ -428,8 +431,8 @@ const reference = [
     source: `docs/cordis-api/${file}`,
     route: `reference/cordis-api/${file}`,
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: 'Cordis API', en: 'Cordis Core API' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Cordis Core API', en: 'Cordis Core API' },
     order,
   }))),
   ...mirroredPages(([
@@ -439,8 +442,8 @@ const reference = [
     route: `reference/cordis-api/${file}`,
     contentLocale: 'en-US',
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: 'Cordis API', en: 'Cordis Core API' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Cordis Core API', en: 'Cordis Core API' },
     order: order + 5,
   }))),
   ...pairedPages(([
@@ -453,8 +456,8 @@ const reference = [
     source: `docs/cookbook/${file}`,
     route: `reference/cookbook/${file}`,
     label: { root: rootLabel, en: enLabel },
-    sidebar: { root: 'zh-reference', en: 'en-reference' },
-    section: { root: '开发手册', en: 'Cookbook' },
+    sidebar: { root: 'en-reference', en: 'en-reference' },
+    section: { root: 'Cookbook', en: 'Cookbook' },
     order,
   }))),
 ]
@@ -465,7 +468,7 @@ const reference = [
  * sequence, so a new collection lands in both surfaces together.
  */
 export const localeCollections = {
-  root: ['zh-guide', 'zh-develop', 'zh-reference'],
+  root: ['en-guide', 'en-develop', 'en-reference'],
   en: ['en-guide', 'en-develop', 'en-reference'],
 } as const satisfies Record<DocsLocale, readonly DocsSidebar[]>
 
@@ -483,31 +486,23 @@ export interface DocsSection {
  * The subsystem groups collapse because together they outnumber the rest of the
  * reference sidebar; expanded, they push every other group below the fold.
  */
+const englishSections: readonly DocsSection[] = [
+  { label: 'Guide' }, { label: 'SDK' }, { label: 'Automation' }, { label: 'Integrations' },
+  { label: 'Basics' }, { label: 'Framework' }, { label: 'Practice' }, { label: 'Cordis framework tutorial' },
+  { label: 'Concepts' }, { label: 'Generated reference' }, { label: 'Cordis Core API' }, { label: 'Cookbook' },
+  { label: 'Overview' },
+  { label: 'Core and scopes', collapsed: true },
+  { label: 'Sessions and persistence', collapsed: true },
+  { label: 'Model and context', collapsed: true },
+  { label: 'Execution and tools', collapsed: true },
+  { label: 'Policy and interaction', collapsed: true },
+  { label: 'Platform and access', collapsed: true },
+]
+
+/** Sidebar groups for both route trees. The site publishes English at each tree. */
 const sections: Record<DocsLocale, readonly DocsSection[]> = {
-  root: [
-    { label: '入门' }, { label: 'SDK' }, { label: '自动化' }, { label: '集成' },
-    { label: '基础' }, { label: '框架能力' }, { label: '实战' }, { label: 'Cordis 框架教程' },
-    { label: '概念' }, { label: '生成参考' }, { label: 'Cordis API' }, { label: '开发手册' },
-    { label: '总览' },
-    { label: '内核与作用域', collapsed: true },
-    { label: '会话与持久化', collapsed: true },
-    { label: '模型与上下文', collapsed: true },
-    { label: '执行与工具', collapsed: true },
-    { label: '策略与交互', collapsed: true },
-    { label: '平台与接入', collapsed: true },
-  ],
-  en: [
-    { label: 'Guide' }, { label: 'SDK' }, { label: 'Automation' }, { label: 'Integrations' },
-    { label: 'Basics' }, { label: 'Framework' }, { label: 'Practice' }, { label: 'Cordis framework tutorial' },
-    { label: 'Concepts' }, { label: 'Generated reference' }, { label: 'Cordis Core API' }, { label: 'Cookbook' },
-    { label: 'Overview' },
-    { label: 'Core and scopes', collapsed: true },
-    { label: 'Sessions and persistence', collapsed: true },
-    { label: 'Model and context', collapsed: true },
-    { label: 'Execution and tools', collapsed: true },
-    { label: 'Policy and interaction', collapsed: true },
-    { label: 'Platform and access', collapsed: true },
-  ],
+  root: englishSections,
+  en: englishSections,
 }
 
 /**

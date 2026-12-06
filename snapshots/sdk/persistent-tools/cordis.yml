@@ -163,6 +163,8 @@
           * Please avoid commands that may produce a very large amount of output.
           * Please run long lived commands in the background, e.g. 'sleep 10 &' or start a server in the background.
 
-- id: session-log-deepseek
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
   config:
-    enabled: false
+    provider: deepseek-official
+    model: deepseek-flash

@@ -35,7 +35,7 @@ function bonus(orderId: string, message = 'Awarded 5.00'): AccountBonusBatch {
   return {
     accountId: 'account-user' as AccountUserId,
     bonuses: [{
-      orderId: orderId as AccountBonusOrderId, campaign: 'kh_login_bonus', amount: '5.00', currency: 'CNY',
+      orderId: orderId as AccountBonusOrderId, campaign: 'dsh_login_bonus', amount: '5.00', currency: 'CNY',
       grantedAt: '2026-09-21T12:00:00Z', expiresAt: '2099-01-01T00:00:00Z', message,
     }],
   }
@@ -298,7 +298,6 @@ it('uses the Desktop stream origin and exposes the native platform bridge', asyn
   expect(mock.remote.account.startSignIn).toHaveBeenCalledWith(expect.objectContaining({ locale: 'en' }), 'http://localhost:9876', 'desktop')
 }, 60_000)
 
-
 it('re-reads the account when the shared host returns from top-up, and not from usage or an absent page', async ({ start, mock }) => {
   vi.stubGlobal('khDesktop', {})
   const c = await start()
@@ -343,13 +342,8 @@ it('re-reads profile and balance but no bonus for the onboarding recharge return
   vi.stubGlobal('khPlatform', { open: vi.fn(), setBounds: vi.fn(), close: vi.fn() })
   await c.reload(SELF)
   const actions = operations(c)
-  const track = vi.fn()
-  c.ctx.provide('productAnalytics', { track } as never)
-  expect(actions).not.toHaveProperty('track')
   const onboarding = injectedOf(c.ctx.slots.entries('shell.overlay')
     .find(entry => entry.options.id === 'desktop-onboarding')!) as DesktopOnboardingInjected
-  onboarding.track?.('onboarding_page_view', { page_name: 'onboarding_recharge' })
-  expect(track).toHaveBeenCalledWith('onboarding_page_view', { page_name: 'onboarding_recharge' })
   const host = injectedOf(platformHostEntry(c)!) as AccountPlatformHostInjected
   c.mock.remote.account.getProfile.mockResolvedValue(ok(profile))
   c.mock.remote.account.getBalance.mockResolvedValue(ok(null))
@@ -602,7 +596,6 @@ it('reads the account task impact and reports a refused query', async ({ start, 
   mock.remote.account.hasRunningAccountTasks.mockResolvedValueOnce({ ok: false, error: new RemoteError('gateway/internal', 'offline', {}) })
   await expect(actions.hasRunningAccountTasks()).rejects.toThrow('account task query failed')
 }, 60_000)
-
 
 it('forwards live account notices and removes their subscriptions', async ({ start }) => {
   vi.stubGlobal('khDesktop', {})

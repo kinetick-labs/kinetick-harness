@@ -57,7 +57,7 @@ async function expectQuiescent(handles: readonly SubprocessHandle[]): Promise<vo
 }
 
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)(
-  'Claude Code provider with real Kinetick API',
+  'Claude Code provider with real DeepSeek API',
   () => {
     it('returns one unique nonce through the production provider and real SDK/CLI', async () => {
       const apiKey = process.env.DEEPSEEK_API_KEY

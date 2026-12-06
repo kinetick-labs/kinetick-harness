@@ -41,7 +41,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: Kinetick
+            name: DeepSeek
             models:
               # Capability parity with the live adapter so replay
               # reconstructs the freshly recorded request header.

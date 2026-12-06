@@ -1,35 +1,35 @@
 /**
- * Kinetick LLM API extension registry: plugins own independent top-level request
+ * DeepSeek LLM API extension registry: plugins own independent top-level request
  * fields while the official adapter performs one preparation and acceptance transaction.
  * @module @kinetick-labs/kh-deepseek-llm-api-extensions
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import type {
-  KinetickLlmApiExtensionMap,
-  KinetickLlmApiExtensionProvider,
-  KinetickLlmApiExtensionRequest,
-  KinetickLlmApiJson,
-  PreparedKinetickLlmApiExtensions,
+  DeepSeekLlmApiExtensionMap,
+  DeepSeekLlmApiExtensionProvider,
+  DeepSeekLlmApiExtensionRequest,
+  DeepSeekLlmApiJson,
+  PreparedDeepSeekLlmApiExtensions,
 } from './types.ts'
 
 export type * from './types.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
-    deepseekLlmApiExtensions: KinetickLlmApiExtensionRegistry
+    deepseekLlmApiExtensions: DeepSeekLlmApiExtensionRegistry
   }
 }
 
 interface ErasedProvider {
-  prepare(request: KinetickLlmApiExtensionRequest):
-    | { readonly value: KinetickLlmApiJson; accept?(): void | Promise<void> }
+  prepare(request: DeepSeekLlmApiExtensionRequest):
+    | { readonly value: DeepSeekLlmApiJson; accept?(): void | Promise<void> }
     | undefined
-    | Promise<{ readonly value: KinetickLlmApiJson; accept?(): void | Promise<void> } | undefined>
+    | Promise<{ readonly value: DeepSeekLlmApiJson; accept?(): void | Promise<void> } | undefined>
 }
 
 /** Recursively freeze a fresh structured clone. */
-function freezeJson<T extends KinetickLlmApiJson>(value: T): T {
+function freezeJson<T extends DeepSeekLlmApiJson>(value: T): T {
   if (value !== null && typeof value === 'object') {
     for (const child of Array.isArray(value) ? value : Object.values(value)) freezeJson(child)
     Object.freeze(value)
@@ -44,7 +44,7 @@ async function acceptAll(callbacks: readonly (() => void | Promise<void>)[]): Pr
     .filter((outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected')
     .map(outcome => outcome.reason as unknown)
   if (failures.length === 1) throw failures[0]
-  if (failures.length > 1) throw new AggregateError(failures, 'Kinetick LLM API extension acceptance failed')
+  if (failures.length > 1) throw new AggregateError(failures, 'DeepSeek LLM API extension acceptance failed')
 }
 
 /** Stop awaiting provider work when the containing model request is cancelled. */
@@ -62,8 +62,8 @@ async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   }
 }
 
-/** Registry of independently owned top-level fields for official Kinetick requests. */
-export class KinetickLlmApiExtensionRegistry extends Service {
+/** Registry of independently owned top-level fields for official DeepSeek requests. */
+export class DeepSeekLlmApiExtensionRegistry extends Service {
   private readonly providers = new Map<string, ErasedProvider>()
 
   constructor(ctx: Context) {
@@ -76,9 +76,9 @@ export class KinetickLlmApiExtensionRegistry extends Service {
    * @param provider - request-time field preparation and optional acceptance behavior.
    * @returns disposer that releases the field.
    */
-  register<K extends keyof KinetickLlmApiExtensionMap>(
+  register<K extends keyof DeepSeekLlmApiExtensionMap>(
     field: K,
-    provider: KinetickLlmApiExtensionProvider<KinetickLlmApiExtensionMap[K]>,
+    provider: DeepSeekLlmApiExtensionProvider<DeepSeekLlmApiExtensionMap[K]>,
   ): () => Promise<void> {
     const fieldName = field as string
     if (fieldName.length === 0 || fieldName.trim() !== fieldName) {
@@ -105,14 +105,14 @@ export class KinetickLlmApiExtensionRegistry extends Service {
    * @param request - exact serialized request facts before extension fields.
    * @returns detached fields and their idempotent joint acceptance transaction.
    */
-  async prepare(request: KinetickLlmApiExtensionRequest): Promise<PreparedKinetickLlmApiExtensions> {
+  async prepare(request: DeepSeekLlmApiExtensionRequest): Promise<PreparedDeepSeekLlmApiExtensions> {
     request.signal.throwIfAborted()
     const entries = [...this.providers.entries()]
     const prepared = await abortable(Promise.all(entries.map(async ([field, provider]) => ({
       field,
       result: await provider.prepare(request),
     }))), request.signal)
-    const fields: Record<string, KinetickLlmApiJson> = Object.create(null) as Record<string, KinetickLlmApiJson>
+    const fields: Record<string, DeepSeekLlmApiJson> = Object.create(null) as Record<string, DeepSeekLlmApiJson>
     const callbacks: Array<() => void | Promise<void>> = []
     for (const { field, result } of prepared) {
       if (result === undefined) continue
@@ -129,4 +129,4 @@ export class KinetickLlmApiExtensionRegistry extends Service {
   }
 }
 
-export default KinetickLlmApiExtensionRegistry
+export default DeepSeekLlmApiExtensionRegistry

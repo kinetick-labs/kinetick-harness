@@ -684,7 +684,7 @@ class ProtocolChannel:
         """Read one JSON-line frame (iteratively decoded). ``None`` on EOF.
 
         Blocking. Used for the two frames read BEFORE the model program starts
-        (``boot`` and ``run``), where blocking is what the hankhake wants. Reply
+        (``boot`` and ``run``), where blocking is what the handshake wants. Reply
         frames arriving during the program go through :meth:`read_frame_async`,
         which must not occupy a thread.
 
@@ -1015,7 +1015,7 @@ async def _run(channel: ProtocolChannel) -> None:
     # through send_sync, whose body resolves the same names at call time).
     _write_encoded_cls = channel.write_encoded
     _encode_plain_cls = _encode_json_plain
-    # 1. Boot hankhake.
+    # 1. Boot handshake.
     boot = channel.read_frame()
     if boot is None or boot.get("type") != "boot":
         raise RuntimeError("bootstrap: expected boot frame on fd 3")
@@ -1214,7 +1214,7 @@ async def _run(channel: ProtocolChannel) -> None:
     # interleaved with the run's own binding traffic.
     # The pump's frame reader is bound here, before the program runs: the
     # pump itself starts AFTER the program's top-level statements (no suspension
-    # point between create_task and `await __kh_main__`), so a body-local
+    # point between create_task and `await __dsh_main__`), so a body-local
     # `channel.read_frame_async` lookup would resolve a rebound class method.
     pump_read = channel.read_frame_async
     reply_task = asyncio.get_event_loop().create_task(
@@ -1366,7 +1366,7 @@ async def _run(channel: ProtocolChannel) -> None:
         # syntax diagnostics.
         module = ast.parse(program, filename="<model>")
         wrapper = ast.AsyncFunctionDef(
-            name="__kh_main__",
+            name="__dsh_main__",
             args=ast.arguments(
                 posonlyargs=[], args=[], vararg=None,
                 kwonlyargs=[], kw_defaults=[], kwarg=None, defaults=[],
@@ -1386,8 +1386,8 @@ async def _run(channel: ProtocolChannel) -> None:
         # would otherwise stringify the program's type annotations, changing the
         # semantics of a legal program that reads `f.__annotations__` at runtime.
         code = compile(wrapped, "<model>", "exec", dont_inherit=True)
-        exec(code, ns)  # noqa: S102 -- defines __kh_main__; executing model code is the point
-        value = await ns["__kh_main__"]()
+        exec(code, ns)  # noqa: S102 -- defines __dsh_main__; executing model code is the point
+        value = await ns["__dsh_main__"]()
         die_if_cpu_exhausted(cpu_seconds)
         # Flush the log buffers BEFORE metering and framing the completion value.
         # `_done_with_value` materializes the value's escaped JSON form to meter
@@ -1458,7 +1458,7 @@ async def _pump_replies(
     # = ...` (or `__main__._BindingRejection`, `__main__.str`, `__main__.bool`)
     # as a program top-level statement would otherwise rebind the module globals
     # these clauses resolve at runtime. A body-local `X = X` binding is too late:
-    # `_run` reaches `await __kh_main__` (whose top-level statements run first)
+    # `_run` reaches `await __dsh_main__` (whose top-level statements run first)
     # with no suspension point after `create_task`, so the model's rebind executes
     # before the pump body. Defaults are evaluated in the enclosing scope at def
     # time, truly before the program.

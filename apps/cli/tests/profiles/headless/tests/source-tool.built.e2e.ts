@@ -56,7 +56,6 @@ describe.skipIf(!existsSync(join(repoRoot, 'apps/cli/lib/bin.js')))('kh SOURCE t
           ...clearedProxyEnv(),
           KH_HOME: join(root, 'home'),
           KH_AGENTS_HOME: join(root, 'agents'),
-          KH_TELEMETRY_DISABLED: '1',
           KH_TOOLS_MODE: 'native',
           KH_CLI_MOCK_FAILURE: '0',
         },

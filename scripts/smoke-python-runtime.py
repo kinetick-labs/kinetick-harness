@@ -236,7 +236,6 @@ def write_profile_patch(
             "id": "session-persistence-jsonl",
             "config": {"root": str(sessions), "compression": "none"},
         },
-        {"id": "session-telemetry-otel", "disabled": True},
         *patches,
     ], indent=2))
     return path
@@ -252,7 +251,6 @@ def write_advanced_profile_patch(root: Path, name: str, sessions: Path) -> Path:
                 "persona": "You are a coding agent powered by the {{model}} model. Your working directory is {{cwd}}.",
             },
         },
-        {"id": "session-log-deepseek", "config": {"enabled": True}},
         *({"id": row_id, "disabled": True} for row_id in LEGACY_CUSTOM_DISABLED_ROWS),
         {"id": "tool-bash", "disabled": True},
         {"id": "tool-pwsh", "disabled": True},
@@ -870,7 +868,7 @@ def main() -> None:
 
 def smoke_sdk_authoring(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Query the bundled Python and switch skills without replacing that environment."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     resources = executable.with_name(executable.name.removeprefix("kinetick-harness-sdk-runtime-").removesuffix(".exe"))
     manifest = json.loads((resources / "primary-runtime/runtime.json").read_text())
@@ -885,11 +883,11 @@ def smoke_sdk_authoring(base_url: str, executable: Path, update_snapshots: bool)
             patch = root / "skills.patch.yml"
             patch.write_text(json.dumps([{"id": "skill-office", "disabled": True}] if mode == "disabled" else []))
             first = len(MockModelHandler.requests)
-            with KinetickHarness(
+            with DeepSeekHarness(
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
-                kh_bin=str(executable), kh_home=str(home), patches=(str(patch),),
+                dsh_bin=str(executable), dsh_home=str(home), patches=(str(patch),),
                 api_key="sk-keyless-smoke", base_url=base_url,
-                env={"KH_PERMISSION_MODE": "danger-full-access", "KH_TELEMETRY_DISABLED": "1"},
+                env={"KH_PERMISSION_MODE": "danger-full-access"},
                 request_timeout_seconds=60,
             ) as harness:
                 result = harness.run(AUTHORING_PROMPT, session_id="authoring")
@@ -931,7 +929,7 @@ def smoke_sdk_authoring(base_url: str, executable: Path, update_snapshots: bool)
 
 def smoke_sdk_office(executable: Path) -> None:
     """Relocate the wheel payload and convert a real DOCX with the target platform engine."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-office-") as temporary:
         root = Path(temporary).resolve()
@@ -974,16 +972,16 @@ def smoke_sdk_office(executable: Path) -> None:
             "name": plugin.as_uri(),
             "config": {"input": str(document), "output": str(output), "result": str(result_path)},
         }]}]))
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=str(relocated),
-            kh_home=str(root / f"home-{mode}"),
+            dsh_bin=str(relocated),
+            dsh_home=str(root / f"home-{mode}"),
             patches=(str(patch),),
             api_key="sk-keyless-smoke",
             base_url="http://127.0.0.1:9",
-            env={"KH_PERMISSION_MODE": "danger-full-access", "KH_TELEMETRY_DISABLED": "1"},
+            env={"KH_PERMISSION_MODE": "danger-full-access"},
             # The startup plugin awaits a converter with a 120-second deadline before JSON-RPC is ready.
             initialize_timeout_seconds=180,
             request_timeout_seconds=180,
@@ -1054,7 +1052,7 @@ def assert_installed_wheel_environment() -> Path:
 
 def smoke_sdk_live() -> None:
     """Run a real-model, tool-using two-turn task through installed wheels."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     api_key = os.environ.get("DEEPSEEK_API_KEY")
     base_url = os.environ.get("DEEPSEEK_BASE_URL")
@@ -1065,8 +1063,8 @@ def smoke_sdk_live() -> None:
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-live-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         marker = root / "live-api-marker.txt"
         session_id = "installed-wheel-live-api"
         shell_tool = "pwsh" if IS_WINDOWS else "bash"
@@ -1075,14 +1073,13 @@ def smoke_sdk_live() -> None:
             f"content {LIVE_API_SENTINEL}, with no newline or byte-order mark. "
             f"Then reply with exactly {LIVE_API_SENTINEL}.\n{marker}"
         )
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="deepseek-v4-flash",
             cwd=str(root),
-            kh_home=str(kh_home),
+            dsh_home=str(dsh_home),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key=api_key,
             base_url=base_url,
@@ -1167,20 +1164,19 @@ def safe_turn_end(value: object) -> object:
 
 
 def smoke_sdk_default(base_url: str) -> None:
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-default-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
-        with KinetickHarness(
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_home=str(kh_home),
+            dsh_home=str(dsh_home),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1196,23 +1192,22 @@ def smoke_sdk_default(base_url: str) -> None:
 
 
 def smoke_sdk_custom(base_url: str, executable: Path) -> None:
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-custom-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patch = write_advanced_profile_patch(root, "custom.patch.yml", sessions)
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=str(executable),
-            kh_home=str(kh_home),
+            dsh_bin=str(executable),
+            dsh_home=str(dsh_home),
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1231,14 +1226,14 @@ def smoke_sdk_minimal(
     base_url: str, executable: Path, update_snapshots: bool, *, in_history: bool = False,
 ) -> None:
     """Exercise the shipped standalone minimal profile through the packaged executable."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     # One mock model serves every scenario of a run, so the snapshot takes this turn's slice.
     first_request = len(MockModelHandler.requests)
     with tempfile.TemporaryDirectory(prefix="kh-sdk-minimal-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patches = ()
         if in_history:
             patch = root / "in-history.patch.yml"
@@ -1252,12 +1247,12 @@ def smoke_sdk_minimal(
                 }]},
             ]))
             patches = (str(patch),)
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=str(executable),
-            kh_home=str(kh_home),
+            dsh_bin=str(executable),
+            dsh_home=str(dsh_home),
             profile="sdk-minimal",
             patches=patches,
             api_key="sk-keyless-smoke",
@@ -1287,13 +1282,13 @@ def smoke_sdk_minimal(
 
 def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Observe native tool changes through the shipped SDK profile and its durable log."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     first_request = len(MockModelHandler.requests)
     with tempfile.TemporaryDirectory(prefix="kh-sdk-dynamic-tools-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         task = root / "dynamic-tool-task.txt"
         task.write_text("Call snapshot_ping once.\n", encoding="utf-8")
         patch = write_profile_patch(root, "dynamic-tools.patch.yml", sessions, [
@@ -1308,10 +1303,10 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
                 "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-dynamic-tools.mjs").as_uri(),
             }]},
         ])
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official", model="smoke-model", cwd=str(root),
-            kh_bin=str(executable), kh_home=str(kh_home), patches=(str(patch),),
-            env={"KH_PERMISSION_MODE": "danger-full-access", "KH_TELEMETRY_DISABLED": "1"},
+            dsh_bin=str(executable), dsh_home=str(dsh_home), patches=(str(patch),),
+            env={"KH_PERMISSION_MODE": "danger-full-access"},
             api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
         ) as harness:
             result = harness.run(DYNAMIC_TOOLS_PROMPT, session_id="dynamic-tools-smoke")
@@ -1329,27 +1324,26 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
 
 def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
     """Exercise real grep and glob spawns through the packaged executable."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-fs-search-") as temporary:
         root = Path(temporary).resolve()
         (root / "needle.txt").write_text(f"{FS_SEARCH_MARKER}\n")
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patch = write_profile_patch(root, "fs-search.patch.yml", sessions, [
             {"id": "skill-filesystem", "disabled": True},
             {"id": "tool-fs-search", "config": {"sampleOverCapGlobResults": False}},
         ])
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=str(executable),
-            kh_home=str(kh_home),
+            dsh_bin=str(executable),
+            dsh_home=str(dsh_home),
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1363,23 +1357,22 @@ def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
     """A shell command starting with `node` must reach the machine's Node, not the executable."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-spawn-node-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patch = write_profile_patch(root, "spawn-node.patch.yml", sessions, [])
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=str(executable),
-            kh_home=str(kh_home),
+            dsh_bin=str(executable),
+            dsh_home=str(dsh_home),
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1393,26 +1386,25 @@ def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
 
 def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
     """Discover and call an external stdio MCP tool through the packaged client."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-mcp-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         server_script = root / "mcp_server.py"
         server_script.write_text(MCP_SERVER_SCRIPT)
         patch = write_mcp_patch(root, sessions, server_script)
         discovery_log = server_script.with_suffix(".log")
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=None if executable is None else str(executable),
-            kh_home=str(kh_home),
+            dsh_bin=None if executable is None else str(executable),
+            dsh_home=str(dsh_home),
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1433,11 +1425,11 @@ def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
 
 def smoke_sdk_profile_plugin(base_url: str) -> None:
     """Install an external bundle through Python's kh command and load it in the SDK."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-profile-plugin-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
+        dsh_home = root / "home"
         plugin = root / "plugin"
         plugin.mkdir()
         (plugin / "package.json").write_text(json.dumps({
@@ -1467,7 +1459,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
         }], indent=2))
 
         kh = Path(sysconfig.get_path("scripts")) / ("kh.exe" if IS_WINDOWS else "kh")
-        environment = {**os.environ, "KH_HOME": str(kh_home)}
+        environment = {**os.environ, "KH_HOME": str(dsh_home)}
         installed = subprocess.run(
             [str(kh), "plugin", "--profile", "sdk", "add", f"file:{plugin}"],
             cwd=root,
@@ -1482,20 +1474,19 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
                 f"returncode={installed.returncode} (0x{installed.returncode & 0xffffffff:08x}) "
                 f"stdout={installed.stdout!r} stderr={installed.stderr!r}"
             )
-        manifest = json.loads((kh_home / "profiles" / "sdk" / "package.json").read_text())
+        manifest = json.loads((dsh_home / "profiles" / "sdk" / "package.json").read_text())
         if "kh-python-blackbox-plugin" not in manifest.get("dependencies", {}):
             raise AssertionError(f"kh plugin did not record the external dependency: {manifest}")
         if "kh-python-blackbox-plugin" not in manifest["kh"]["profile"]["bundles"]:
             raise AssertionError(f"kh plugin did not activate the external bundle: {manifest}")
 
-        harness = KinetickHarness(
+        harness = DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_home=str(kh_home),
+            dsh_home=str(dsh_home),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1510,17 +1501,17 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             ) from error
 
         assert result.final_response == PROFILE_PLUGIN_TEXT, result.final_response
-        assert_zstd_session_log(kh_home / "sessions")
+        assert_zstd_session_log(dsh_home / "sessions")
 
 
 def smoke_sdk_snapshot(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Drive and compare the advanced SDK/executable behavioral snapshot."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-snapshot-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patch = write_advanced_profile_patch(root, "snapshot.patch.yml", sessions)
         feedback_patch = write_profile_patch(root, "feedback.patch.yml", sessions, [{"insert": [
             {"id": "snapshot-tool", "name": (
@@ -1546,16 +1537,15 @@ def smoke_sdk_snapshot(base_url: str, executable: Path, update_snapshots: bool) 
                 "name": str(Path(__file__).resolve().parents[1] / "packages/core/agent-loop/tests/fixtures/serial-created.mjs"),
             }]},
         ])
-        with KinetickHarness(
+        with DeepSeekHarness(
             provider="deepseek-official",
             model="smoke-model",
             cwd=str(root),
-            kh_bin=str(executable),
-            kh_home=str(kh_home),
+            dsh_bin=str(executable),
+            dsh_home=str(dsh_home),
             patches=(str(patch), str(feedback_patch), str(creation_patch)),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "KH_TELEMETRY_DISABLED": "1",
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1614,26 +1604,25 @@ def smoke_sdk_snapshot(base_url: str, executable: Path, update_snapshots: bool) 
 
 def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Snapshot two isolated sessions across complete SDK runtime restarts."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     with tempfile.TemporaryDirectory(prefix="kh-sdk-restart-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patch = write_advanced_profile_patch(root, "restart.patch.yml", sessions)
         first_request = len(MockModelHandler.requests)
 
         def run(prompt: str, session_id: str) -> "RunResult":
-            with KinetickHarness(
+            with DeepSeekHarness(
                 provider="deepseek-official",
                 model="smoke-model",
                 cwd=str(root),
-                kh_bin=str(executable),
-                kh_home=str(kh_home),
+                dsh_bin=str(executable),
+                dsh_home=str(dsh_home),
                 patches=(str(patch),),
                 env={
                     "KH_PERMISSION_MODE": "danger-full-access",
-                    "KH_TELEMETRY_DISABLED": "1",
                 },
                 api_key="sk-keyless-smoke",
                 base_url=base_url,
@@ -1681,18 +1670,17 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
 
 def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapshots: bool) -> None:
     """Keep a failed tool turn usable through the real Messages serializer and SDK."""
-    from deepseek_harness import KinetickHarness
+    from deepseek_harness import DeepSeekHarness
 
     first_request = len(MockModelHandler.requests)
     with tempfile.TemporaryDirectory(prefix="kh-sdk-scheduler-recovery-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         base_patch = write_advanced_profile_patch(root, "base.patch.yml", sessions)
         patch = write_profile_patch(root, "recovery.patch.yml", sessions, [
             {"id": "tool-todo", "disabled": False},
             {"id": "session-title-llm", "disabled": True},
-            {"id": "session-log-deepseek", "config": {"enabled": False}},
             {"insert": [{
                 "id": "scheduler-failure-fixture",
                 "name": (
@@ -1702,12 +1690,12 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
             }]},
         ])
 
-        def connect() -> KinetickHarness:
-            return KinetickHarness(
+        def connect() -> DeepSeekHarness:
+            return DeepSeekHarness(
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
-                kh_bin=str(executable), kh_home=str(kh_home),
+                dsh_bin=str(executable), dsh_home=str(dsh_home),
                 patches=(str(base_patch), str(patch)),
-                env={"KH_PERMISSION_MODE": "danger-full-access", "KH_TELEMETRY_DISABLED": "1"},
+                env={"KH_PERMISSION_MODE": "danger-full-access"},
                 api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
             )
 
@@ -1770,14 +1758,13 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
 def smoke_direct(base_url: str, executable: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="kh-direct-") as temporary:
         root = Path(temporary).resolve()
-        kh_home = root / "home"
-        sessions = kh_home / "sessions"
+        dsh_home = root / "home"
+        sessions = dsh_home / "sessions"
         patch = write_profile_patch(root, "direct.patch.yml", sessions, [])
         environment = {
             **os.environ,
-            "KH_HOME": str(kh_home),
+            "KH_HOME": str(dsh_home),
             "KH_PERMISSION_MODE": "danger-full-access",
-            "KH_TELEMETRY_DISABLED": "1",
             "DEEPSEEK_API_KEY": "sk-keyless-smoke",
             "DEEPSEEK_BASE_URL": base_url,
         }

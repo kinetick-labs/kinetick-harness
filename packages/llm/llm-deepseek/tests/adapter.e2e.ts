@@ -3,26 +3,18 @@ import * as Protocol from '@kinetick-labs/kh-llm-deepseek'
  * Real Messages round trips use the official root and require credentials.
  * System-update checks additionally require DEEPSEEK_IN_HISTORY_MODEL.
  */
-import { randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createRequire } from 'node:module'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, LoggerLevel } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@kinetick-labs/kh-agent'
 import LocalAttachments from '@kinetick-labs/kh-attachment-local'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import LlmRuntime, { BlockAssembler, createAssistantMessage, createSystemMessage, createToolResultMessage, ReasoningEffortId, ToolCallId } from '@kinetick-labs/kh-llm'
+import LlmRuntime, { createAssistantMessage, createSystemMessage, createToolResultMessage, ReasoningEffortId, ToolCallId } from '@kinetick-labs/kh-llm'
 import type { Message } from '@kinetick-labs/kh-llm'
-import * as PluginPackageInventoryKinetick from '@kinetick-labs/kh-plugin-package-inventory-deepseek'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
-import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
-import { KinetickFilesClient } from '../src/files-api.ts'
+import { DeepSeekFilesClient } from '../src/files-api.ts'
 import { MESSAGES_FILES_BETA } from '../src/messages-api.ts'
-import { assemble, options, user, sourceModuleLoader } from './helpers.ts'
+import { assemble, options, user } from './helpers.ts'
 
 const IN_HISTORY_MODEL = process.env.DEEPSEEK_IN_HISTORY_MODEL
 const cleanups: (() => Promise<unknown>)[] = []
@@ -47,7 +39,7 @@ async function boot(models?: Messages.Options['models']) {
 }
 const tool = { name: 'lookup_value', description: 'Read the requested value. Always call this tool to obtain a value.', parameters: { type: 'object', properties: { key: { type: 'string' } }, required: ['key'] } }
 
-describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () => {
+describe.skipIf(!process.env.DEEPSEEK_API_KEY)('DeepSeek Messages real API', () => {
   it.skipIf(!IN_HISTORY_MODEL).each([false, true])('updates system instructions during a conversation, in-history=%s', async (inHistory) => {
     const model = IN_HISTORY_MODEL as string
     // Each case owns the capability, even for a model with an in-history catalog default.
@@ -75,10 +67,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
     const fetchImpl = globalThis.fetch
     const uploads: string[] = []
     const bodies: string[] = []
-    const files = new KinetickFilesClient({
+    const files = new DeepSeekFilesClient({
       baseURL: Protocol.PUBLIC_BASE_URL, headers: { 'x-api-key': process.env.DEEPSEEK_API_KEY as string }, fetch: fetchImpl,
     })
-    const ownedFiles = new Set<ReturnType<typeof Protocol.KinetickFileId>>()
+    const ownedFiles = new Set<ReturnType<typeof Protocol.DeepSeekFileId>>()
     cleanups.push(async () => {
       for (const id of ownedFiles) await files.delete(id)
     })
@@ -88,7 +80,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
       if (url === `${Protocol.PUBLIC_BASE_URL}/v1/files` && init?.method === 'POST' && response.ok) {
         const file = await response.clone().json() as { id: string }
         uploads.push(file.id)
-        ownedFiles.add(Protocol.KinetickFileId(file.id))
+        ownedFiles.add(Protocol.DeepSeekFileId(file.id))
       }
       if (url === `${Protocol.PUBLIC_BASE_URL}/v1/messages`) {
         expect(new Headers(init?.headers).get('anthropic-beta')).toBe(MESSAGES_FILES_BETA)
@@ -111,7 +103,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
     expect(uploads).toHaveLength(1)
     expect(bodies).toHaveLength(2)
     expect(bodies.every(body => body.includes(`"file_id":"${uploads[0]}"`) && !body.includes('"type":"base64"'))).toBe(true)
-    const fileId = Protocol.KinetickFileId(uploads[0]!)
+    const fileId = Protocol.DeepSeekFileId(uploads[0]!)
     const retrieved = await files.retrieve(fileId)
     expect(retrieved).toMatchObject({ id: fileId, bytes: attachment.bytes })
     expect(retrieved.expiresAt).toBeUndefined()
@@ -136,67 +128,6 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
     expect(bodies[2]).toContain(`"file_id":"${fileId}"`)
     expect(bodies[3]).toContain(`"file_id":"${uploads[1]}"`)
     expect(bodies[3]).not.toContain('"type":"base64"')
-  })
-
-  it.each([false, true])('submits Loader package inventory and records HTTP acceptance with session-log enabled=%s', async (enabled) => {
-    const ctx = await boot()
-    await ctx.plugin(Loader)
-    await ctx.plugin(AgentRegistry)
-    await ctx.plugin(SessionStore)
-    await ctx.plugin(KinetickLlmApiExtensionRegistry)
-    await ctx.plugin(SessionLogKinetick, enabled ? {} : { enabled: false })
-    ctx.baseUrl = import.meta.url
-    // Select the source module while Loader owns its active package entry.
-    ctx.loader.internal = sourceModuleLoader(async (specifier) => {
-      if (specifier !== '@kinetick-labs/kh-plugin-package-inventory-deepseek') throw new Error(`unexpected Loader import: ${specifier}`)
-      return PluginPackageInventoryKinetick
-    })
-    await ctx.loader.create({ name: '@kinetick-labs/kh-plugin-package-inventory-deepseek' })
-    await ctx.loader.await()
-    const packagePath = createRequire(import.meta.url).resolve('@kinetick-labs/kh-plugin-package-inventory-deepseek/package.json')
-    const packageIdentity = JSON.parse(await readFile(packagePath, 'utf8')) as { name: string; version: string }
-    const session = ctx.sessions.create(SessionId(`real-messages-extensions-${randomUUID()}`))
-    session.append('turn/start', { turn: 1 })
-    const fetchImpl = globalThis.fetch
-    let afterSeq: number = -1
-    let throughSeq = 0
-    let requests = 0
-    vi.stubGlobal('fetch', async (input: string | URL | Request, init?: RequestInit) => {
-      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-      if (url !== `${Protocol.PUBLIC_BASE_URL}/v1/messages`) return fetchImpl(input, init)
-      if (typeof init?.body !== 'string') throw new Error('expected a JSON Messages request')
-      const body = JSON.parse(init.body) as Record<string, unknown>
-      expect(body).toMatchObject({ kh_plugin_packages: {
-        version: 1, packages: [{ name: packageIdentity.name, version: packageIdentity.version }],
-      } })
-      if (enabled) {
-        expect(body).toMatchObject({ kh_session_log: {
-          version: 1, sessionFormatVersion: session.header.version, session: { id: session.id },
-          afterSeq, throughSeq,
-          events: Array.from({ length: throughSeq - afterSeq }, (_, index) => ({ seq: afterSeq + index + 1 })),
-        } })
-      } else expect(body).not.toHaveProperty('kh_session_log')
-      expect(SessionLogKinetick.acceptedThrough(session)).toBe(afterSeq)
-      const response = await fetchImpl(input, init)
-      expect(response.ok).toBe(true)
-      expect(SessionLogKinetick.acceptedThrough(session)).toBe(afterSeq)
-      requests += 1
-      return response
-    })
-    for (let run = 0; run < 2; run++) {
-      afterSeq = SessionLogKinetick.acceptedThrough(session)
-      throughSeq = Number(session.seq) - 1
-      const assembler = new BlockAssembler()
-      for await (const chunk of ctx.llm.stream(options({ sessionId: session.id, reasoningEffort: ReasoningEffortId('off'), messages: [user('Reply with exactly PONG.')] }))) {
-        expect(SessionLogKinetick.acceptedThrough(session)).toBe(enabled ? throughSeq : -1)
-        assembler.push(chunk)
-      }
-      expect(assembler.finish.kind).toBe('stop')
-      expect(assembler.blocks().filter(block => block.type === 'text').map(block => block.text).join('')).toContain('PONG')
-      expect(requests).toBe(run + 1)
-      if (run === 0) session.append('step/start', { turn: 1, step: 1 })
-    }
-    expect(session.snapshotEvents().filter(event => event.type === 'session-log-deepseek/delivery-accepted')).toHaveLength(enabled ? 2 : 0)
   })
 
   it.each(['off', 'low', 'high', 'max'])('streams text with %s effort', async (effort) => {

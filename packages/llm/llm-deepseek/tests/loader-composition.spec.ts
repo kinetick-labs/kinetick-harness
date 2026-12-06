@@ -10,15 +10,12 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import AgentRegistry from '@kinetick-labs/kh-agent'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
 import LocalCredentialProvider from '@kinetick-labs/kh-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import { getOrCreateAnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
-import * as KinetickPluginPackageInventory from '@kinetick-labs/kh-plugin-package-inventory-deepseek'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
 import { sourceModuleLoader } from './helpers.ts'
@@ -39,7 +36,7 @@ afterEach(async () => {
 })
 
 async function loadComposition(
-  options: { withDynamic: boolean; baseURL: string; reuseRoot?: string; enableSessionLog?: boolean },
+  options: { withDynamic: boolean; baseURL: string; reuseRoot?: string },
 ): Promise<{ ctx: Context; settingsPath: string; credentialsPath: string }> {
   // A reused root is the restart case: the same harness home, its documents
   // exactly as the previous process left them.
@@ -62,13 +59,6 @@ async function loadComposition(
     "  name: '@kinetick-labs/kh-agent'",
     '- id: deepseek-llm-api-extensions',
     "  name: '@kinetick-labs/kh-deepseek-llm-api-extensions'",
-    '- id: session-log-deepseek',
-    "  name: '@kinetick-labs/kh-session-log-deepseek'",
-    ...options.enableSessionLog !== undefined
-      ? ['  config:', `    enabled: ${String(options.enableSessionLog)}`]
-      : [],
-    '- id: plugin-package-inventory-deepseek',
-    "  name: '@kinetick-labs/kh-plugin-package-inventory-deepseek'",
     ...options.withDynamic
       ? [
         '- id: credentials',
@@ -94,11 +84,9 @@ async function loadComposition(
     ['@kinetick-labs/kh-llm', LlmRuntime],
     ['@kinetick-labs/kh-session', SessionStore],
     ['@kinetick-labs/kh-agent', AgentRegistry],
-    ['@kinetick-labs/kh-deepseek-llm-api-extensions', KinetickLlmApiExtensionRegistry],
-    ['@kinetick-labs/kh-session-log-deepseek', SessionLogKinetick],
-    ['@kinetick-labs/kh-plugin-package-inventory-deepseek', KinetickPluginPackageInventory],
+    ['@kinetick-labs/kh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
     ['@kinetick-labs/kh-credentials-local', LocalCredentialProvider],
-    ['@kinetick-labs/kh-llm-deepseek-api-key', LlmKinetick],
+    ['@kinetick-labs/kh-llm-deepseek-api-key', LlmDeepSeek],
   ])
   // The custom importer bypasses Node resolution; mirror the package manifests
   // a deployed cordis.yml has beside its declared dependencies.
@@ -123,57 +111,7 @@ async function loadComposition(
   return { ctx, settingsPath, credentialsPath }
 }
 
-
 describe('llm-deepseek real dynamic composition', () => {
-  it('keeps package inventory on when the Loader composition disables session upload', async () => {
-    vi.stubEnv('DEEPSEEK_API_KEY', 'entry-key')
-    const server = await mockServer([{ kind: 'sse', events: textEvents }])
-    const { ctx } = await loadComposition({ withDynamic: false, baseURL: server.url, enableSessionLog: false })
-    const session = ctx.sessions.create(SessionId('extension-composition'))
-    session.append('turn/start', { turn: 1 })
-
-    await assemble(ctx, { model: 'deepseek-v4-flash', messages: [], sessionId: session.id })
-    const request = server.requests[0] as { kh_plugin_packages: { version: number; packages: unknown[] } }
-    expect(request).not.toHaveProperty('kh_session_log')
-    expect(request.kh_plugin_packages.packages).toEqual(expect.arrayContaining([
-      { name: '@kinetick-labs/kh-deepseek-llm-api-extensions', version: '0.1.0-rc.8' },
-      { name: '@kinetick-labs/kh-llm-deepseek-api-key', version: '0.1.0-rc.8' },
-      { name: '@kinetick-labs/kh-session-log-deepseek', version: '0.1.0-rc.8' },
-    ]))
-    expect(request.kh_plugin_packages.version).toBe(1)
-    expect(SessionLogKinetick.acceptedThrough(session)).toBe(-1)
-  })
-
-  it('sends the canonical session suffix by default through Loader composition', async () => {
-    vi.stubEnv('DEEPSEEK_API_KEY', 'entry-key')
-    const server = await mockServer([{ kind: 'sse', events: textEvents }])
-    const { ctx } = await loadComposition({
-      withDynamic: false,
-      baseURL: server.url,
-    })
-    const session = ctx.sessions.create(SessionId('extension-composition-enabled'))
-    session.append('turn/start', { turn: 1 })
-
-    await assemble(ctx, { model: 'deepseek-v4-flash', messages: [], sessionId: session.id })
-    const request = server.requests[0] as {
-      kh_session_log?: {
-        version: number
-        session: { id: string }
-        afterSeq: number
-        throughSeq: number
-        events: Array<{ type: string; seq: number }>
-      }
-    }
-    expect(request.kh_session_log).toMatchObject({
-      version: 1,
-      session: { id: 'extension-composition-enabled' },
-      afterSeq: -1,
-      throughSeq: 0,
-      events: [{ type: 'turn/start', seq: 0 }],
-    })
-    expect(SessionLogKinetick.acceptedThrough(session)).toBe(0)
-  })
-
   it('boots from cordis.yml and routes the next request after external settings and credential edits', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', '')
     const serverA = await mockServer([{ kind: 'sse', events: textEvents }])
@@ -183,7 +121,10 @@ describe('llm-deepseek real dynamic composition', () => {
     expect(ctx.settings.describe().map(entry => entry.ns)).toContain(NS)
     await assemble(ctx, { model: 'deepseek-v4-flash', messages: [] })
     expect(serverA.headers[0]?.['x-api-key']).toBe('boot-key')
-    expect(serverA.headers[0]?.['x-kinetick-harness-user-id']).toBe(getOrCreateAnonymousUserId())
+    expect(serverA.headers[0]).not.toHaveProperty('x-deepseek-harness-user-id')
+    expect(serverA.headers[0]).not.toHaveProperty('x-deepseek-harness-session-id')
+    expect(serverA.requests[0]).not.toHaveProperty('dsh_session_log')
+    expect(serverA.requests[0]).not.toHaveProperty('dsh_plugin_packages')
 
     // External edits, exactly as a user or the web UI would leave them on disk.
     await writeFile(settingsPath, JSON.stringify([{ id: NS, config: { baseURL: serverB.url } }]))

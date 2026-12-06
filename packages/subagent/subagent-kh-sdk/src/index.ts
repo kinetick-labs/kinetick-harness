@@ -1,5 +1,5 @@
 /**
- * Out-of-process SDK subagent backend. Each child is a complete Kinetick
+ * Out-of-process SDK subagent backend. Each child is a complete DeepSeek
  * Harness runtime in its own process — own named profile and patch composition,
  * session, model route, and tools — driven over stdio JSON-RPC through the
  * TypeScript SDK client, so it shares no Cordis context. It accepts the
@@ -128,7 +128,7 @@ function resolveSdkRoute(config: ResolvedConfig, requested: AgentOptions | undef
 
 /**
  * The SDK provider. It resolves Agent route options into the child runtime's
- * process-wide hankhake; output schema, depth, tool filter, and persona stay
+ * process-wide handshake; output schema, depth, tool filter, and persona stay
  * unsupported because their ownership does not cross this process boundary.
  */
 class SdkSubagentProvider implements SubagentProvider {

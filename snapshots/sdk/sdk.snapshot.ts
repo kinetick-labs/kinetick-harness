@@ -55,7 +55,7 @@ import {
   type WorkspaceSnapshotEntry,
 } from '@kinetick-labs/kh-session-snapshot'
 import {
-  KinetickHarness,
+  DeepSeekHarness,
   type HarnessNotification,
   type NotificationSubscription,
   type RunResult,
@@ -588,7 +588,6 @@ async function runScenario(scenario: CorpusScenario): Promise<{
     KH_SNAPSHOT: mode,
     KH_SNAPSHOT_PROVIDER: route.provider,
     KH_SNAPSHOT_MODEL: route.model,
-    KH_TELEMETRY_DISABLED: '1',
     KH_AGENTS_HOME: join(cwd, '.agents'),
     NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
     ...parentFixture === undefined ? {} : {
@@ -603,7 +602,7 @@ async function runScenario(scenario: CorpusScenario): Promise<{
     ...childEnvironment,
   }
 
-  const harness = new KinetickHarness({
+  const harness = new DeepSeekHarness({
     profile: 'sdk',
     patches,
     khHome,

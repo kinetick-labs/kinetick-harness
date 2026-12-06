@@ -99,14 +99,14 @@ export function createElectronBuilderConfig(
   const packaged = resolveDesktopBuildCommit(env)
   return {
     appId,
-    protocols: [{ name: 'Kinetick Harness', schemes: ['kh'] }],
+    protocols: [{ name: 'KinetickHarness', schemes: ['kh'] }],
     extraMetadata: {
       khDesktopAppId: appId,
       khMandatoryUpdatePolicy: policy,
       ...buildVersion === productVersion ? {} : { version: buildVersion },
       ...packaged === undefined ? {} : { khBuildCommit: packaged.commit, khBuildDirty: packaged.dirty },
     },
-    productName: 'Kinetick Harness',
+    productName: 'KinetickHarness',
     // Unsigned builds carry their own suffix so a shared file can never pass for a release artifact.
     artifactName: `kinetick-harness-\${version}-\${os}-\${arch}${unsigned ? '-unsigned' : ''}.\${ext}`,
     directories: { output: unsigned ? buildPaths.unsignedArtifacts : buildPaths.artifacts },
@@ -134,6 +134,7 @@ export function createElectronBuilderConfig(
       'lib/preload-platform-account.cjs',
       'lib/preload-update-dialog.cjs',
       'lib/preload-welcome.cjs',
+      'lib/preload-host-form.cjs',
       'renderer/**/*',
       'package.json',
       { from: buildPaths.kh, to: 'kh', filter: ['**/*'] },
@@ -155,7 +156,7 @@ export function createElectronBuilderConfig(
       identity: macOSSigning?.signingIdentity,
       forceCodeSigning: true,
       hardenedRuntime: true,
-      extendInfo: { NSMicrophoneUsageDescription: 'Kinetick Harness uses your microphone to transcribe speech into message drafts.' },
+      extendInfo: { NSMicrophoneUsageDescription: 'KinetickHarness uses your microphone to transcribe speech into message drafts.' },
       entitlements: fileURLToPath(new URL('./macos-entitlements.plist', import.meta.url)),
       entitlementsInherit: fileURLToPath(new URL('./macos-entitlements.plist', import.meta.url)),
       // ASAR-unpacked native runtime files are pre-signed; PAK resources are sealed by their enclosing bundle.

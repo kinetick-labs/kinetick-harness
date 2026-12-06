@@ -153,7 +153,7 @@ export function parseKhArgs(argv: readonly string[], version: string, manageDesk
     .name('kh')
     .version(version, '-V, --version', 'output the version number')
     .usage('[--profile] <name> [options] [app-args...]\n       kh plugin --profile <name> <pnpm-args...>')
-    .description('kh: boot a Kinetick Harness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
+    .description('kh: boot a KinetickHarness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
     .addHelpText('after', HELP_EXAMPLES)
     .exitOverride()
     // The launcher's flags come first and end at the first token it does not

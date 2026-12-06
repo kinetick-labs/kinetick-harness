@@ -1,13 +1,12 @@
-/** Shared Host wiring for the Kinetick protocol adapter. */
+/** Shared Host wiring for the DeepSeek protocol adapter. */
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-settings'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@kinetick-labs/kh-fs'
 import { resolveImageAttachmentAccess } from '@kinetick-labs/kh-llm'
-import { getOrCreateAnonymousUserId, type AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { deepEqualJson } from '@kinetick-labs/kh-util-values'
-import { KinetickAdapter } from './adapter.ts'
-import type { KinetickAdapterOptions, KinetickConnectionOptions } from './types.ts'
+import { DeepSeekAdapter } from './adapter.ts'
+import type { DeepSeekAdapterOptions, DeepSeekConnectionOptions } from './types.ts'
 
 /**
  * Register one provider with request-local transport services and live retry policy.
@@ -15,14 +14,12 @@ import type { KinetickAdapterOptions, KinetickConnectionOptions } from './types.
  * @param provider - exact route owned by this plugin.
  * @param dependencies - provider-owned discovery, credential, and configuration callbacks.
  */
-export function registerKinetickProvider<C extends KinetickConnectionOptions>(
-  ctx: Context, provider: string, dependencies: Pick<KinetickAdapterOptions<C>,
+export function registerDeepSeekProvider<C extends DeepSeekConnectionOptions>(
+  ctx: Context, provider: string, dependencies: Pick<DeepSeekAdapterOptions<C>,
   'options' | 'resolveAuth' | 'providerName' | 'discoverModels'>): void {
   ctx.inject(['settings'], (child) => { child.effect(() => child.settings.configure({ auto: false }, ctx.fiber)) })
-  let userId: AnonymousUserId | undefined
-  const adapter = new KinetickAdapter({
+  const adapter = new DeepSeekAdapter({
     ...dependencies,
-    resolveUserId: () => userId ??= getOrCreateAnonymousUserId(),
     onReplayDegrade: ({ provider, model, reason }) => {
       ctx.logger.warn(`llm-deepseek: unusable Messages replay state on assistant history for route "${provider}/${model}"; sending provider-neutral content (${reason})`)
     },

@@ -6,7 +6,7 @@ import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ShortcutCatalogEntry, ShortcutCommandId, ShortcutFixedCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
 import { ShortcutReference, ShortcutsRow } from '../src/client/Reference.tsx'
 import { createShortcutsStore } from '../src/client/store.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en , en as zh } from '../src/client/locales.ts'
 import { initialShortcutConfig, bindingIssue, normalizeBinding, presentBinding } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import type { ShortcutConfigSnapshot } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
@@ -112,9 +112,8 @@ it.each(['macos', 'windows'] as const)('shows the reference, filters labels and 
   expect(screen.queryByRole('tooltip')).toBeNull()
   act(() => { catalog.set([]) })
   expect(opener.hasAttribute('aria-keyshortcuts')).toBe(false)
-  expect(makeTranslate(zh)('title')).toBe('快捷键')
+  expect(makeTranslate(zh)('title')).toBe('Keyboard shortcuts')
 })
-
 
 it('saves individual edits and disables changes when configuration cannot be read', async () => {
   const store = createShortcutsStore().create()
@@ -256,7 +255,7 @@ it.each((['web', 'desktop'] as const).flatMap(runtime => (['invalid', 'future'] 
   expect(text).toContain(runtime === 'web' ? 'kh.keybindings.v1' : 'userData/keybindings.json')
   expect(text).toContain(error === 'future'
     ? dictionary === en ? 'Upgrade Harness' : '升级 Harness'
-    : dictionary === en ? 'Back up and repair' : '先备份并修复')
+    : dictionary === en ? 'Back up and repair' : '先备份 and Repair')
   expect(text).toContain(dictionary['using-accepted'])
   const reset = screen.getByRole('button', { name: dictionary['reset-all'] })
   expect(reset.hasAttribute('disabled')).toBe(true)

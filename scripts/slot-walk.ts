@@ -15,7 +15,7 @@ import ts from 'typescript'
 const SLOTS_MODULE = '@kinetick-labs/kh-client-ui-slots'
 
 /** Cheap textual prefilter for a slot-contract merge, quote-style agnostic. */
-const MERGE_HEAD = /declare module ['"]@deepseek-ai\/kh-client-ui-slots['"]/
+const MERGE_HEAD = /declare module ['"]@kinetick-labs\/kh-client-ui-slots['"]/
 
 /** Cheap textual prefilter for a Slot or Factory registration call site. */
 const REGISTER_HEAD = /\.(?:register|registerFactory)\(/

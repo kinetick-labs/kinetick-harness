@@ -14,7 +14,7 @@ import {
   createUserMessage, isAgentLoopRequest, ToolCallId,
   type StreamChunk,
 } from '@kinetick-labs/kh-llm'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import PermissionPresetService, { AUTO_PRESET } from '@kinetick-labs/kh-permission-presets'
 import SandboxProvider, { type ConfinedArgv, type SandboxPolicy } from '@kinetick-labs/kh-sandbox'
 import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
@@ -133,7 +133,7 @@ async function mount(ctx: Context, workspace: string, khHome: string): Promise<v
     systemPrompt: {}, tools: { mode: 'both' },
   })
   // No reasoning or output-budget override: use each shipped model's defaults.
-  await ctx.plugin(LlmKinetick, { retryPolicy: { mode: 'normal', maxRetries: 0 } })
+  await ctx.plugin(LlmDeepSeek, { retryPolicy: { mode: 'normal', maxRetries: 0 } })
   await ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: workspace })
   await ctx.plugin(UnusedSandbox)
   await ctx.plugin(SandboxedFileSystem, { cwd: workspace })

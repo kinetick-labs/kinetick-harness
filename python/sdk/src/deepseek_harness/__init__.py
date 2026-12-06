@@ -1,11 +1,11 @@
-from .api import KinetickHarness, KinetickHarnessConfig, RunResult, Session
+from .api import DeepSeekHarness, DeepSeekHarnessConfig, RunResult, Session
 from .client import HarnessClient, HarnessConfig
 from .errors import SdkProtocolError
 from .models import IncomingRequest, InitializeResponse, JsonObject, Notification, ServerInfo
 
 __all__ = [
-    "KinetickHarness",
-    "KinetickHarnessConfig",
+    "DeepSeekHarness",
+    "DeepSeekHarnessConfig",
     "Session",
     "RunResult",
     "HarnessClient",

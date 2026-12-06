@@ -61,7 +61,7 @@ function styleInjectionModule(
  * Everything else under @deepseek-ai/* is either a module-table entry
  * (external) or a leak the purity gate rejects.
  */
-export const INLINE_SAFE = /^(?:@deepseek-ai\/kh-(?:file-reference|session|llm|tools|brand|deque|output-retention|typert-protocol|util-crypto|util-values|util-workspace-path)(?:\/|$)|@deepseek-ai\/kh-token-meter\/client$|@deepseek-ai\/kh-native-command\/types$|@deepseek-ai\/kh-host-open-in-app\/shared$|@deepseek-ai\/kh-plugin-manager\/registry$|@deepseek-ai\/kh-agent-preset-registry\/display$|@deepseek-ai\/kh-api-workspace-controller\/default-workspace$|@deepseek-ai\/kh-spill-policy\/notice$)/
+export const INLINE_SAFE = /^(?:@kinetick-labs\/kh-(?:file-reference|session|llm|tools|brand|deque|output-retention|typert-protocol|util-crypto|util-values|util-workspace-path)(?:\/|$)|@kinetick-labs\/kh-token-meter\/client$|@kinetick-labs\/kh-native-command\/types$|@kinetick-labs\/kh-host-open-in-app\/shared$|@kinetick-labs\/kh-plugin-manager\/registry$|@kinetick-labs\/kh-agent-preset-registry\/display$|@kinetick-labs\/kh-api-workspace-controller\/default-workspace$|@kinetick-labs\/kh-spill-policy\/notice$)/
 
 /**
  * Vendored framework libraries: rescoped into @deepseek-ai, so the gate below
@@ -72,7 +72,7 @@ export const INLINE_SAFE = /^(?:@deepseek-ai\/kh-(?:file-reference|session|llm|t
 const VENDORED_LIBRARY = /^@deepseek-ai\/(cosmokit|schemastery)(\/|$)/
 
 /** Generated descriptor/codec contribution with no shared runtime identity. */
-const GENERATED_REMOTE = /^@deepseek-ai\/kh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
+const GENERATED_REMOTE = /^@kinetick-labs\/kh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
 
 /**
  * Workspace mode replaces an empty config array with the root defaults. A
@@ -532,7 +532,7 @@ function clientConfig(id: string, entry: string, clientBanner?: (fileName: strin
       // Cross-plugin collaboration goes through cordis services instead.
       name: 'kh-client-bundle-purity',
       resolveId(source: string) {
-        if (!source.startsWith('@deepseek-ai/')) return null
+        if (!source.startsWith('@kinetick-labs/') && !source.startsWith('@deepseek-ai/')) return null
         if (isRequested(source)) return null // requested module-table row: external wins
         if (VENDORED_LIBRARY.test(source)) return null // vendored library: inline, no shared identity
         if (INLINE_SAFE.test(source) || GENERATED_REMOTE.test(source)) return null // wire contribution: inline is the point

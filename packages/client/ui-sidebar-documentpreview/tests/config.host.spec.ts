@@ -5,7 +5,7 @@ import { expect, it, onTestFinished } from 'vitest'
 import { Config } from '../src/config.ts'
 import * as host from '../src/index.ts'
 
-it('exposes Client cache and spreakheet limits on the Host entry', () => {
+it('exposes Client cache and spreadsheet limits on the Host entry', () => {
   expect(host.Config).toBe(Config)
   expect(Config({})).toEqual({ office: {
     maxCachedEntries: 8, maxCachedBytes: 64 * 1024 * 1024, maxPending: 8, maxReaders: 32,

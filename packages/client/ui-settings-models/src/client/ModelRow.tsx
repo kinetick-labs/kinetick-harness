@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import {
   IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconTrashOutlineRegular,
 } from '@kinetick-labs/kh-client-ui-primitives'
-import type { KinetickModelDraft } from './KinetickModelsEditor.tsx'
+import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import { ModelInputTypes } from './ModelInputTypes.tsx'
 import styles from './ModelsSection.module.css'
@@ -19,7 +19,7 @@ interface CapacityInput {
 
 /** Adapter-owned data and actions for one model row. */
 interface ModelRowProps {
-  model: KinetickModelDraft
+  model: DeepSeekModelDraft
   position: number
   inputField: 'inputModalities' | 'input'
   inputFallback?: readonly string[] | undefined
@@ -31,7 +31,7 @@ interface ModelRowProps {
   maxTokens: CapacityInput
   onFieldChange: (field: 'id' | 'name', value: string | undefined) => void
   onIdBlur?: (value: string) => void
-  onChange: (model: KinetickModelDraft) => void
+  onChange: (model: DeepSeekModelDraft) => void
   onToggle: () => void
   onRemove: () => void
 }

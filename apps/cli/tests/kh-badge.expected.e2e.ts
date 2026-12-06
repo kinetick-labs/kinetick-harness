@@ -58,7 +58,7 @@ describe('kh badge assembled snapshot', () => {
       A skill is a reusable set of task-specific instructions. The following skills are available in this session:
 
       <available_skills>
-      - \`kh-badge\`: Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with Kinetick Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.
+      - \`kh-badge\`: Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with KinetickHarness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.
       </available_skills>
 
       If the user names a skill, or the task clearly matches a skill's description, call the \`skill\` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
@@ -84,7 +84,7 @@ describe('kh badge assembled snapshot', () => {
       ## Assets
 
       - Local PNG: [\`kh-badge.png\`](kh-badge.png), 726×120 source image; render at 121×20
-      - Shields.io image URL: \`https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white\`
+      - Shields.io image URL: \`https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square\`
       - Project URL: \`https://github.com/kinetick-labs/KinetickHarness\`
 
       ## Markdown
@@ -92,13 +92,13 @@ describe('kh badge assembled snapshot', () => {
       Use this linked badge in Markdown:
 
       \`\`\`markdown
-      [![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/kinetick-labs/KinetickHarness)
+      [![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)
       \`\`\`
 
       If attribution should not be linked, use:
 
       \`\`\`markdown
-      ![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)
+      ![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)
       \`\`\`
 
       ## Usage rules
@@ -123,7 +123,7 @@ describe('kh badge assembled snapshot', () => {
       ## Assets
 
       - Local PNG: [\`kh-badge.png\`](kh-badge.png), 726×120 source image; render at 121×20
-      - Shields.io image URL: \`https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white\`
+      - Shields.io image URL: \`https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square\`
       - Project URL: \`https://github.com/kinetick-labs/KinetickHarness\`
 
       ## Markdown
@@ -131,13 +131,13 @@ describe('kh badge assembled snapshot', () => {
       Use this linked badge in Markdown:
 
       \`\`\`markdown
-      [![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/kinetick-labs/KinetickHarness)
+      [![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)
       \`\`\`
 
       If attribution should not be linked, use:
 
       \`\`\`markdown
-      ![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)
+      ![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)
       \`\`\`
 
       ## Usage rules
@@ -157,7 +157,7 @@ describe('kh badge assembled snapshot', () => {
           },
         },
         "summary": {
-          "description": "Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with Kinetick Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.",
+          "description": "Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with KinetickHarness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.",
           "invocation": {
             "modelInvocable": true,
             "userInvocable": true,

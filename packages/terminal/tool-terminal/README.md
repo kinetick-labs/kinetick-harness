@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-terminal
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Use `kh-tool-terminal` when an agent needs persistent terminal state or interactive input across calls. It can open, send to, read, signal, close, and list terminal sessions while preventing one agent from operating another agent's sessions. Sends may wait for bounded foreground output or return a background job id for later collection or interruption. `maxResultBytes` caps each result, which remains in session history until compaction. The model is guided to prefer one-shot tools for bounded work.
@@ -55,7 +53,7 @@ The tools need `ctx.terminals` — a backend must be mounted — and the system-
 | `enableRunInBackground` | `true` | Expose and accept `run_in_background`; `false` removes the schema field and rejects the argument |
 | `maxResultBytes` | `262144` | UTF-8 cap (minimum `64`) for each complete terminal result after wait, session, pagination, truncation, and job-status metadata |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-tool-terminal) and [tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-tool-terminal) are the exhaustive sources for config fields and schemas.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-tool-terminal) and [tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-terminal) are the exhaustive sources for config fields and schemas.
 
 ### Background sends
 
@@ -103,7 +101,7 @@ Foreground sends use terminal call and result cards; background sends and the ot
 
 Read these pages when the package-level contract is not enough. They move from the generated schemas to the service contract, the backend, and the background-job surface.
 
-- [Tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-tool-terminal) — the six generated schemas and result shapes.
+- [Tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-terminal) — the six generated schemas and result shapes.
 - [Terminal subsystem reference](../../../docs/subsystems/terminal.md) — the service contract and shared types behind the tools.
 - [terminal service](../terminal/README.md) — session operations, owner fencing, and cleanup semantics.
 - [terminal-bash backend](../terminal-bash/README.md) — the shipped shell backend that provides sessions.
@@ -139,7 +137,7 @@ Prefix-stable while the registration scope and guidance text are unchanged.
 
 #### What the model sees
 
-The six generated schemas are listed in the [`kh-tool-terminal` catalog section](../../../docs/tool-catalog.md#deepseek-aikh-tool-terminal). Their fixed schema tokens are present whenever this plugin is active; agent-scoped tool filtering may hide them.
+The six generated schemas are listed in the [`kh-tool-terminal` catalog section](../../../docs/tool-catalog.md#kinetick-labskh-tool-terminal). Their fixed schema tokens are present whenever this plugin is active; agent-scoped tool filtering may hide them.
 
 #### Token effect
 
@@ -166,7 +164,6 @@ Append-only; new results follow the reusable request prefix.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define the model-facing surface that is absent. They are current package constraints, not a task backlog.
 

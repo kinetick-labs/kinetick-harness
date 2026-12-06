@@ -126,7 +126,7 @@ describe('FileTypeIcon', () => {
     },
   )
 
-  it('uses the supplied unscaled 1.2px table grid for spreakheet files', () => {
+  it('uses the supplied unscaled 1.2px table grid for spreadsheet files', () => {
     const { container } = render(<FileTypeIcon kind="excel" />)
     const mark = container.querySelector('[data-file-type-mark]')
     expect(mark?.getAttribute('transform')).toBeNull()

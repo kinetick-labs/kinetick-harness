@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { AttachmentId, ImageVariantId } from '@kinetick-labs/kh-attachment'
-import { KinetickFileId } from '../src/file-id.ts'
-import { deepSeekFileScope, KinetickUploadIndex } from '../src/upload-index.ts'
+import { DeepSeekFileId } from '../src/file-id.ts'
+import { deepSeekFileScope, DeepSeekUploadIndex } from '../src/upload-index.ts'
 
 const ATTACHMENT = AttachmentId(`sha256:${'a'.repeat(64)}`)
 const VARIANT = ImageVariantId(`sha256:${'b'.repeat(64)}`)
@@ -15,7 +15,7 @@ afterEach(async () => {
   for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true })
 })
 
-describe('KinetickUploadIndex', () => {
+describe('DeepSeekUploadIndex', () => {
   it('normalizes trailing endpoint slashes in the credential scope', () => {
     expect(deepSeekFileScope('https://api.deepseek.com///', 'key'))
       .toBe(deepSeekFileScope('https://api.deepseek.com', 'key'))
@@ -24,14 +24,14 @@ describe('KinetickUploadIndex', () => {
   it('isolates API-key namespaces and reuses only records above the refresh margin', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-upload-index-'))
     roots.push(dir)
-    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
     const first = deepSeekFileScope('https://api.deepseek.com', 'first-key')
     const second = deepSeekFileScope('https://api.deepseek.com', 'second-key')
     const record = {
       scope: first,
       attachmentId: ATTACHMENT,
       variantId: VARIANT,
-      fileId: KinetickFileId('file-api-one'),
+      fileId: DeepSeekFileId('file-api-one'),
       bytes: 3,
       createdAt: 1_000,
       expiresAt: 10_000,
@@ -46,13 +46,13 @@ describe('KinetickUploadIndex', () => {
   it('keeps a reusable cross-process winner and removes only an exact generation', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-upload-index-'))
     roots.push(dir)
-    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
     const first = {
       scope, attachmentId: ATTACHMENT, variantId: VARIANT,
-      fileId: KinetickFileId('file-api-first'), bytes: 3, createdAt: 1, expiresAt: 10_000,
+      fileId: DeepSeekFileId('file-api-first'), bytes: 3, createdAt: 1, expiresAt: 10_000,
     }
-    const duplicate = { ...first, fileId: KinetickFileId('file-api-duplicate') }
+    const duplicate = { ...first, fileId: DeepSeekFileId('file-api-duplicate') }
     await index.commit(first, 1, 1)
 
     await expect(index.commit(duplicate, 2, 1)).resolves.toEqual({ record: first, accepted: false })
@@ -65,11 +65,11 @@ describe('KinetickUploadIndex', () => {
   it('removes several exact generations in one update and keeps unlisted mappings', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-upload-index-'))
     roots.push(dir)
-    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
     const record = (digest: string) => ({
       scope, attachmentId: ATTACHMENT, variantId: ImageVariantId(`sha256:${digest.repeat(64)}`),
-      fileId: KinetickFileId(`file-api-${digest}`), bytes: 3, createdAt: 1, expiresAt: 10_000,
+      fileId: DeepSeekFileId(`file-api-${digest}`), bytes: 3, createdAt: 1, expiresAt: 10_000,
     })
     const first = record('b')
     const second = record('c')
@@ -79,7 +79,7 @@ describe('KinetickUploadIndex', () => {
     await index.remove(scope, [
       { variantId: first.variantId, fileId: first.fileId },
       { variantId: second.variantId, fileId: second.fileId },
-      { variantId: third.variantId, fileId: KinetickFileId('file-api-superseded') },
+      { variantId: third.variantId, fileId: DeepSeekFileId('file-api-superseded') },
     ])
     await expect(index.get(scope, first.variantId, 2, 1)).resolves.toBeUndefined()
     await expect(index.get(scope, second.variantId, 2, 1)).resolves.toBeUndefined()
@@ -91,13 +91,13 @@ describe('KinetickUploadIndex', () => {
     roots.push(dir)
     const path = join(dir, 'index.json')
     await writeFile(path, '{bad', 'utf8')
-    const index = new KinetickUploadIndex(path)
+    const index = new DeepSeekUploadIndex(path)
     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
     const record = {
       scope,
       attachmentId: ATTACHMENT,
       variantId: VARIANT,
-      fileId: KinetickFileId('file-api-repaired'),
+      fileId: DeepSeekFileId('file-api-repaired'),
       bytes: 3,
       createdAt: 1,
       expiresAt: 10_000,
@@ -164,7 +164,7 @@ describe('KinetickUploadIndex', () => {
     roots.push(dir)
     const path = join(dir, 'index.json')
     await writeFile(path, text, 'utf8')
-    const index = new KinetickUploadIndex(path)
+    const index = new DeepSeekUploadIndex(path)
     await expect(index.get(
       deepSeekFileScope('https://api.deepseek.com', 'key'), VARIANT, 1, 1,
     )).resolves.toBeUndefined()
@@ -177,25 +177,25 @@ describe('KinetickUploadIndex', () => {
     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
     const record = {
       scope, attachmentId: ATTACHMENT, variantId: VARIANT,
-      fileId: KinetickFileId('file-api-one'), bytes: 3, createdAt: 1, expiresAt: 10_000,
+      fileId: DeepSeekFileId('file-api-one'), bytes: 3, createdAt: 1, expiresAt: 10_000,
     }
     await writeFile(path, JSON.stringify({ formatVersion: 3, records: [record, record] }), 'utf8')
-    const index = new KinetickUploadIndex(path)
+    const index = new DeepSeekUploadIndex(path)
     await expect(index.get(scope, VARIANT, 1, 1)).resolves.toBeUndefined()
   })
 
   it('drops expired records on commit and clears only the selected namespace', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kh-upload-index-'))
     roots.push(dir)
-    const index = new KinetickUploadIndex(join(dir, 'index.json'))
+    const index = new DeepSeekUploadIndex(join(dir, 'index.json'))
     const first = deepSeekFileScope('https://api.deepseek.com', 'first')
     const second = deepSeekFileScope('https://api.deepseek.com', 'second')
     const expired = {
       scope: first, attachmentId: ATTACHMENT, variantId: VARIANT,
-      fileId: KinetickFileId('file-api-expired'), bytes: 3, createdAt: 1, expiresAt: 2,
+      fileId: DeepSeekFileId('file-api-expired'), bytes: 3, createdAt: 1, expiresAt: 2,
     }
     const live = {
-      ...expired, scope: second, fileId: KinetickFileId('file-api-live'), expiresAt: 10_000,
+      ...expired, scope: second, fileId: DeepSeekFileId('file-api-live'), expiresAt: 10_000,
     }
     await index.commit(expired, 0, 0)
     await index.commit(live, 3, 1)
@@ -210,7 +210,7 @@ describe('KinetickUploadIndex', () => {
     roots.push(dir)
     const path = join(dir, 'directory')
     await mkdir(path)
-    const index = new KinetickUploadIndex(path)
+    const index = new DeepSeekUploadIndex(path)
     await expect(index.get(
       deepSeekFileScope('https://api.deepseek.com', 'key'), VARIANT, 1, 1,
     )).rejects.toBeInstanceOf(Error)

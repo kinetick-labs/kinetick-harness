@@ -2,11 +2,11 @@
 
 import { attributionHeaders, LlmAdapter, LlmError } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, ImageAttachmentAccessResolver, PreparedAdapterCall, StreamChunk } from '@kinetick-labs/kh-llm'
-import type { KinetickLlmApiJson } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { DeepSeekLlmApiJson } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import { idleWatchdog, timeoutOf } from '@kinetick-labs/kh-timeout'
 import { modelInfo } from './model-info.ts'
-import type { KinetickAdapterOptions, KinetickConnectionOptions as Connection } from './types.ts'
-import { KinetickFileStore } from './file-store.ts'
+import type { DeepSeekAdapterOptions, DeepSeekConnectionOptions as Connection } from './types.ts'
+import { DeepSeekFileStore } from './file-store.ts'
 import { MESSAGES_FILES_BETA, MESSAGES_TOOL_CHANGES_BETA, messagesApiRoot } from './messages-api.ts'
 import { FileResolutionFailure, RequestFiles } from './request-files.ts'
 import { prepareRequestExtensions } from './request-extensions.ts'
@@ -16,20 +16,20 @@ import { parseSse } from './sse.ts'
 import { translate } from './translate.ts'
 import { providerError, providerErrorDetail } from './transport.ts'
 
-/** Kinetick provider using Messages content and native thinking replay. */
-export class KinetickAdapter<C extends Connection = Connection> extends LlmAdapter {
-  private readonly files: KinetickFileStore
+/** DeepSeek provider using Messages content and native thinking replay. */
+export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapter {
+  private readonly files: DeepSeekFileStore
   private readonly imageAccess: ImageAttachmentAccessResolver = (ref) => {
     const attachments = this.dependencies.resolveAttachments?.()
     return attachments === undefined ? undefined : this.dependencies.resolveImageAccess?.(attachments, ref)
   }
 
-  constructor(private readonly dependencies: KinetickAdapterOptions<C>) {
+  constructor(private readonly dependencies: DeepSeekAdapterOptions<C>) {
     super()
-    this.files = dependencies.resolveFiles?.() ?? new KinetickFileStore()
+    this.files = dependencies.resolveFiles?.() ?? new DeepSeekFileStore()
   }
 
-  override providerInfo(provider: string) { return { id: provider, name: this.dependencies.providerName ?? 'Kinetick' } }
+  override providerInfo(provider: string) { return { id: provider, name: this.dependencies.providerName ?? 'DeepSeek' } }
   override providerRetryPolicy(_provider: string) { return this.dependencies.options().retryPolicy }
   override async listModels(provider: string) {
     return this.dependencies.discoverModels?.(provider) ?? []
@@ -60,10 +60,10 @@ export class KinetickAdapter<C extends Connection = Connection> extends LlmAdapt
         yield next.value
       }
     } catch (error) {
-      if (timeoutOf(watchdog.signal, 'MESSAGES_IDLE') !== undefined) throw new LlmError('Kinetick Messages stream idle timeout', 'TIMEOUT', { cause: error })
-      if (options.signal?.aborted) throw new LlmError('Kinetick Messages request aborted', 'ABORTED', { cause: error })
+      if (timeoutOf(watchdog.signal, 'MESSAGES_IDLE') !== undefined) throw new LlmError('DeepSeek Messages stream idle timeout', 'TIMEOUT', { cause: error })
+      if (options.signal?.aborted) throw new LlmError('DeepSeek Messages request aborted', 'ABORTED', { cause: error })
       if (error instanceof LlmError) throw error
-      throw new LlmError('Kinetick Messages transport failed', 'TRANSPORT', { cause: error })
+      throw new LlmError('DeepSeek Messages transport failed', 'TRANSPORT', { cause: error })
     } finally {
       consumer.abort()
       try { await iterator.return(undefined) } catch (_abortedRequestCleanup) {
@@ -103,7 +103,7 @@ export class KinetickAdapter<C extends Connection = Connection> extends LlmAdapt
         const body = serialize(options, connection, history, versions, this.imageAccess, (reason) => {
           this.dependencies.onReplayDegrade?.({ provider: options.provider, model: options.model, reason })
         }, fileIds)
-        const extensions = await prepareRequestExtensions(body as Readonly<Record<string, KinetickLlmApiJson>>, {
+        const extensions = await prepareRequestExtensions(body as Readonly<Record<string, DeepSeekLlmApiJson>>, {
           signal,
           ...options.sessionId === undefined ? {} : { sessionId: String(options.sessionId) },
           ...options.purpose === undefined ? {} : { purpose: options.purpose },
@@ -125,9 +125,7 @@ export class KinetickAdapter<C extends Connection = Connection> extends LlmAdapt
             ...auth.headers,
             'anthropic-version': '2023-06-01',
             ...betas.length === 0 ? {} : { 'anthropic-beta': betas.join(',') },
-            'x-kinetick-harness-user-id': this.dependencies.resolveUserId(),
-            ...options.sessionId === undefined ? {} : { 'x-kinetick-harness-session-id': String(options.sessionId) },
-            ...options.purpose === 'compaction' ? { 'x-kinetick-harness-compact': '1' } : {},
+            ...options.purpose === 'compaction' ? { 'x-deepseek-harness-compact': '1' } : {},
           },
         })
         if (!response.ok) {
@@ -143,7 +141,7 @@ export class KinetickAdapter<C extends Connection = Connection> extends LlmAdapt
           throw new LlmError(message, failure.code, { ...failure.failure, cause: new Error(text) })
         }
         await extensions.accept()
-        if (response.body === null) throw new LlmError('Kinetick Messages returned no response body', 'EMPTY_RESPONSE')
+        if (response.body === null) throw new LlmError('DeepSeek Messages returned no response body', 'EMPTY_RESPONSE')
         yield* translate(parseSse(response.body, activity), options.model)
         return
       }

@@ -3,9 +3,9 @@
 import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from '@kinetick-labs/kh-attachment'
 import { contentHasImage, IMAGE_OFFLOAD_REQUIRED_CODE, LlmError, offloadedImageText, projectOffloadedImages, requiredImageOffload } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@kinetick-labs/kh-llm'
-import type { KinetickConnectionOptions as Connection } from './types.ts'
+import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import { resolveRequestImageTarget } from './request-pricing.ts'
-import type { KinetickFileId } from './file-id.ts'
+import type { DeepSeekFileId } from './file-id.ts'
 import type { RequestFiles } from './request-files.ts'
 
 export { deepSeekImageRequestPricing as imagePricing } from './request-pricing.ts'
@@ -44,10 +44,10 @@ export async function prepareImages(
   if (!messages.some(message => contentHasImage(message.content))) return { messages, versions }
   const model = connection.models.find(entry => entry.id === modelId)
   if (model?.inputModalities?.includes('image') !== true || attachments === undefined) {
-    throw new LlmError('Kinetick Messages image input requires a vision model and attachment service', 'UNSUPPORTED_CONTENT')
+    throw new LlmError('DeepSeek Messages image input requires a vision model and attachment service', 'UNSUPPORTED_CONTENT')
   }
   if (messages.some(message => message.role !== 'user' && message.role !== 'tool' && contentHasImage(message.content))) {
-    throw new LlmError('Kinetick Messages supports images only in user messages and tool results', 'UNSUPPORTED_CONTENT')
+    throw new LlmError('DeepSeek Messages supports images only in user messages and tool results', 'UNSUPPORTED_CONTENT')
   }
   for (const message of messages) {
     for (const ref of imageRefs(message.content)) {
@@ -83,7 +83,7 @@ function assertImagesFit(
     block => (versions.get(block.attachment.attachmentId) as RequestImageAttachment).bytes)
   if (offloadImages > 0) {
     throw new LlmError(
-      `Kinetick Messages ${representation} request images exceed the route budget; ${offloadImages} more oldest occurrence(s) must be offloaded.`,
+      `DeepSeek Messages ${representation} request images exceed the route budget; ${offloadImages} more oldest occurrence(s) must be offloaded.`,
       IMAGE_OFFLOAD_REQUIRED_CODE,
       { offloadImages },
     )
@@ -98,8 +98,8 @@ function assertImagesFit(
  */
 export async function prepareFileIds(
   messages: readonly RequestMessage[], versions: ReadonlyMap<ImageAttachmentRef['attachmentId'], RequestImageAttachment>, files: RequestFiles,
-): Promise<Map<ImageAttachmentRef['attachmentId'], KinetickFileId>> {
-  const ids = new Map<ImageAttachmentRef['attachmentId'], KinetickFileId>()
+): Promise<Map<ImageAttachmentRef['attachmentId'], DeepSeekFileId>> {
+  const ids = new Map<ImageAttachmentRef['attachmentId'], DeepSeekFileId>()
   for (const [index, message] of messages.entries()) {
     let image = 0
     for (const ref of imageRefs(message.content)) {

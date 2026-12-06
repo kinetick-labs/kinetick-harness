@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-pwsh-sandbox",
-  "description": "Sandbox-consuming implementation of the Kinetick Harness PowerShell executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts)",
-  "version": "0.2.1-alpha.1",
+  "description": "Sandbox-consuming implementation of the KinetickHarness PowerShell executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts)",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

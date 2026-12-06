@@ -59,7 +59,6 @@ describe('kh run with Agent Teams enabled', () => {
         env: {
           KH_HOME: home,
           KH_AGENTS_HOME: join(cwd, '.agents'),
-          KH_TELEMETRY_DISABLED: '1',
           DEEPSEEK_API_KEY: '',
           NODE_OPTIONS: [
             process.env.NODE_OPTIONS,

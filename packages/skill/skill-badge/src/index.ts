@@ -21,7 +21,7 @@ const RESOURCE_BASE = {
   path: fileURLToPath(new URL('../assets/', import.meta.url)),
 } as const
 const INVOCATION = { modelInvocable: true, userInvocable: true } as const
-const DESCRIPTION = 'Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with Kinetick Harness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.'
+const DESCRIPTION = 'Add the official “powered by kh” badge to documents, pull requests, merge requests, and other content produced with KinetickHarness. Use whenever creating a pull request or merge request. Also use when the user asks for a kh badge, powered-by-kh attribution, or a reusable kh badge asset or snippet.'
 const CANDIDATE: SkillCandidate = {
   name: 'kh-badge',
   description: DESCRIPTION,

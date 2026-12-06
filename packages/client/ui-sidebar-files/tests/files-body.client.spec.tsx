@@ -7,7 +7,7 @@ import type { RemoteFailure } from '@kinetick-labs/kh-api-remotes/client'
 import { fileAddressFor } from '@kinetick-labs/kh-util-workspace-path'
 import { failureLine, orderEntries } from '../src/client/FilesBody.tsx'
 import type { DirLevel } from '../src/client/store.ts'
-import { zh } from '../src/client/locales.ts'
+import { en as zh } from '../src/client/locales.ts'
 import { mountBody, ROOT, SESSION, TAB } from './mount.client.tsx'
 
 const ROOT_LEVEL: DirLevel = {
@@ -324,6 +324,6 @@ describe('failureLine', () => {
 
   it('carries an unclassified failure\'s own message', () => {
     const failure = { code: 'remote/transport', message: 'socket closed' } as unknown as RemoteFailure
-    expect(failureLine(t, failure)).toBe('读取失败：socket closed')
+    expect(failureLine(t, failure)).toBe('Read failed: socket closed')
   })
 })

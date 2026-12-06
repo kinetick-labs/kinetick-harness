@@ -14,9 +14,9 @@ const windows = target === 'win-x64'
 if (values.unsigned && !windows) throw new Error('desktop smoke: unsigned artifacts require Windows')
 const artifacts = values.unsigned ? paths.unsignedArtifacts : paths.artifacts
 const application = windows ? join(artifacts, 'win-unpacked')
-  : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'Kinetick Harness.app', 'Contents')
+  : join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'KinetickHarness.app', 'Contents')
 const resources = join(application, windows ? 'resources' : 'Resources')
-const executable = windows ? join(application, 'Kinetick Harness.exe') : join(application, 'MacOS', 'Kinetick Harness')
+const executable = windows ? join(application, 'KinetickHarness.exe') : join(application, 'MacOS', 'KinetickHarness')
 const descriptor = await verifyDesktopRuntime(paths.kh, readDesktopRuntime(paths.kh).release.version,
   resolveDesktopPackageTarget(target))
 if (windows && !values.unsigned) await verifyWindowsCode(application)

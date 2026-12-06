@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-attachment-local",
   "description": "Private content-addressed KH_HOME attachment storage",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

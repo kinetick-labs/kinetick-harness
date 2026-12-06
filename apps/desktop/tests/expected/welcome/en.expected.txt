@@ -1,6 +1,6 @@
-Kinetick Harness
-Kinetick Harness
-Welcome to Kinetick Harness
+KinetickHarness
+KinetickHarness
+Welcome to KinetickHarness
 Build potential. Explore intelligence.
 Sign in
 Add API Key

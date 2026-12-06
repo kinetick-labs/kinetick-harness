@@ -31,7 +31,7 @@ function connection(config: Omit<Config, 'models'> = {}): ReturnType<typeof reso
   return resolveAdapterOptions(Object.assign({ models: [VISION_MODEL] }, config))
 }
 
-describe('Kinetick request-image pricing', () => {
+describe('DeepSeek request-image pricing', () => {
   it('prices an uncatalogued model as its text-only substitution', () => {
     const image = ref('photo', 1920, 1080)
     const prices = deepSeekImageRequestPricing(connection(), 'unlisted').priceImages([block(image)])

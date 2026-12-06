@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-minimal",
-  "description": "The standalone minimal SDK profile bundle: JSON-RPC, one Kinetick adapter, persistent shell, and JSONL sessions",
-  "version": "0.2.1-alpha.1",
+  "description": "The standalone minimal SDK profile bundle: JSON-RPC, one DeepSeek adapter, persistent shell, and JSONL sessions",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -43,13 +43,11 @@
     "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",
     "@kinetick-labs/kh-llm-retry": "workspace:*",
     "@kinetick-labs/kh-mcp-resources": "workspace:*",
-    "@kinetick-labs/kh-plugin-package-inventory-deepseek": "workspace:*",
     "@kinetick-labs/kh-sandbox-local": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-sdk-app": "workspace:*",
     "@kinetick-labs/kh-sdk-jsonrpc-server": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@kinetick-labs/kh-session-log-deepseek": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",

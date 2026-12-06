@@ -14,7 +14,7 @@ export interface Config {
     /** Maximum readers including source and renderer metadata lookups. */
     maxReaders: number
   }
-  /** Browser spreakheet parser and dense cell allocation limits. */
+  /** Browser spreadsheet parser and dense cell allocation limits. */
   excel: {
     /** Maximum source file bytes. */
     maxBytes: number

@@ -1,5 +1,5 @@
 /**
- * High-level run API over {@link HarnessClient}: `KinetickHarness` owns one
+ * High-level run API over {@link HarnessClient}: `DeepSeekHarness` owns one
  * runtime subprocess across many sessions; `HarnessSession.run` sends a
  * prompt and settles when the whole agent next becomes idle.
  *
@@ -11,31 +11,31 @@ import { resolve } from 'node:path'
 import type { SessionEvent, TurnEndReason } from '@kinetick-labs/kh-session'
 import { createProcessHarnessClient, HarnessClient, isRecord, SdkProtocolError } from './client.ts'
 import type { RuntimeProcessOptions } from './launch.ts'
-import type { ContentBlock, KinetickHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
+import type { ContentBlock, DeepSeekHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
 
 /**
- * Reusable SDK for running Kinetick Harness agent turns in a runtime
+ * Reusable SDK for running KinetickHarness agent turns in a runtime
  * subprocess. The subprocess starts lazily on first use and stays owned by
  * this instance until {@link close}; always close (or `await using`) so the
  * child is reaped.
  */
-export class KinetickHarness implements AsyncDisposable {
+export class DeepSeekHarness implements AsyncDisposable {
   private clientInstance: HarnessClient
   private readonly createClient: () => HarnessClient
   private readonly cwd: string
   private readonly provider: string
   private readonly model: string
-  private readonly reasoningEffort: KinetickHarnessOptions['reasoningEffort']
+  private readonly reasoningEffort: DeepSeekHarnessOptions['reasoningEffort']
   private readonly maxTokens: number | undefined
   private initialized: Promise<void> | undefined
   private closed = false
 
   /** @param options - kh launch configuration plus the session route, effort, and output cap. */
-  constructor(options?: KinetickHarnessOptions)
-  constructor(options: KinetickHarnessOptions = {}, clientFactory?: () => HarnessClient) {
+  constructor(options?: DeepSeekHarnessOptions)
+  constructor(options: DeepSeekHarnessOptions = {}, clientFactory?: () => HarnessClient) {
     this.createClient = clientFactory ?? (() => new HarnessClient(options))
     this.clientInstance = this.createClient()
-    // Absolute before the hankhake: the child spawns relative to THIS
+    // Absolute before the handshake: the child spawns relative to THIS
     // process's cwd, but the wire cwd is resolved again inside the child — a
     // relative value would double-resolve (e.g. `worker` → `worker/worker`).
     this.cwd = resolve(options.cwd ?? options.processCwd ?? process.cwd())
@@ -47,7 +47,7 @@ export class KinetickHarness implements AsyncDisposable {
 
   /**
    * The underlying JSON-RPC client (exposed for low-level access). A failed
-   * hankhake swaps in a fresh instance only after cleanup proves the runtime
+   * handshake swaps in a fresh instance only after cleanup proves the runtime
    * exited; cleanup failure retains this client, so do not cache it across a
    * failed {@link start}.
    * @returns the client currently owning the runtime subprocess.
@@ -57,14 +57,14 @@ export class KinetickHarness implements AsyncDisposable {
   }
 
   /**
-   * Start the subprocess and perform the `initialize` hankhake once. On
+   * Start the subprocess and perform the `initialize` handshake once. On
    * failure, successful SDK-owned cleanup reaps the runtime and installs a
    * fresh client (`HarnessClient.close` is permanent), so a later call retries
    * with a new subprocess unless {@link close} already ended this harness. If
    * cleanup also fails, rejects with an `AggregateError` whose ordered errors
    * preserve both causes and retains the failed client rather than spawning
    * alongside a process whose exit was not proved.
-   * @returns settlement of the (memoized) hankhake.
+   * @returns settlement of the (memoized) handshake.
    */
   start(): Promise<void> {
     this.initialized ??= (async () => {
@@ -84,7 +84,7 @@ export class KinetickHarness implements AsyncDisposable {
         } catch (cleanupError: unknown) {
           throw new AggregateError(
             [error, cleanupError],
-            'Kinetick Harness initialization and cleanup failed',
+            'KinetickHarness initialization and cleanup failed',
           )
         }
         if (!this.closed) this.clientInstance = this.createClient()
@@ -116,7 +116,7 @@ export class KinetickHarness implements AsyncDisposable {
 
   /**
    * Shut down and reap the runtime subprocess. Idempotent and terminal —
-   * a closed harness no longer retries a failed hankhake.
+   * a closed harness no longer retries a failed handshake.
    * @returns settlement of the complete teardown.
    */
   close(): Promise<void> {
@@ -134,14 +134,14 @@ export class KinetickHarness implements AsyncDisposable {
 }
 
 /** Construct the high-level API against a generic process for package-local fake-runtime tests. */
-export function createProcessKinetickHarness(
+export function createProcessDeepSeekHarness(
   runtime: RuntimeProcessOptions,
-  options: KinetickHarnessOptions = {},
-): KinetickHarness {
-  const Constructor = KinetickHarness as new (
-    publicOptions: KinetickHarnessOptions,
+  options: DeepSeekHarnessOptions = {},
+): DeepSeekHarness {
+  const Constructor = DeepSeekHarness as new (
+    publicOptions: DeepSeekHarnessOptions,
     clientFactory: () => HarnessClient,
-  ) => KinetickHarness
+  ) => DeepSeekHarness
   return new Constructor({
     ...runtime.cwd === undefined ? {} : { processCwd: runtime.cwd },
     ...options,
@@ -161,10 +161,10 @@ export interface RunOptions {
  */
 export class HarnessSession {
   /**
-   * @param harness - the owning harness (supplies the client and hankhake).
+   * @param harness - the owning harness (supplies the client and handshake).
    * @param id - the wire session id this handle runs on.
    */
-  constructor(readonly harness: KinetickHarness, readonly id: string) {}
+  constructor(readonly harness: DeepSeekHarness, readonly id: string) {}
 
   /**
    * Queue one prompt, then observe the whole session through its next idle.

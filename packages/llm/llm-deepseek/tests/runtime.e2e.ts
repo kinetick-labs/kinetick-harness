@@ -6,8 +6,6 @@ import { join } from 'node:path'
 import { randomBytes } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@kinetick-labs/kh-agent'
 import LlmRuntime, { createToolResultMessage, createUserMessage, ToolCallId, ReasoningEffortId, createMessage, createSystemMessage } from '@kinetick-labs/kh-llm'
 import type { Message, ToolSchema } from '@kinetick-labs/kh-llm'
 import AttachmentStore, { AttachmentId, ImageVariantId } from '@kinetick-labs/kh-attachment'
@@ -21,11 +19,7 @@ import type {
   StoredImageAttachment,
 } from '@kinetick-labs/kh-attachment'
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
-import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as PluginPackageInventoryKinetick from '@kinetick-labs/kh-plugin-package-inventory-deepseek'
-import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type { Options as Config } from '@kinetick-labs/kh-llm-deepseek'
 import type { WireRequest } from '../src/wire-types.ts'
 import { assemble, type AssembledResult } from './assemble.ts'
@@ -110,7 +104,7 @@ async function harness(model: string, config: Partial<Config> = {}) {
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(E2eAttachmentStore)
-  await ctx.plugin(LlmKinetick, {
+  await ctx.plugin(LlmDeepSeek, {
     baseURL: Protocol.PUBLIC_BASE_URL,
     ...model === VISION ? { models: [{ id: VISION, inputModalities: ['text', 'image'] }] } : {},
     ...config,
@@ -155,7 +149,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     contexts.push(ctx)
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(LocalAttachments)
-    await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL, maxTokens: 4096 })
+    await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL, maxTokens: 4096 })
     const model = 'deepseek-flash'
     await expect(ctx.llm.resolveModelInfo('deepseek-official', model)).resolves.toMatchObject({
       inputModalities: ['text', 'image'], systemPromptUpdate: 'in-history',
@@ -186,7 +180,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     const ctx = await harness(VISION, { baseURL })
     await ctx.plugin(E2eAttachmentStore)
     const attachments = ctx.attachments as E2eAttachmentStore
-    let uploadedFile: Protocol.KinetickFileIdType | undefined
+    let uploadedFile: Protocol.DeepSeekFileIdType | undefined
     const nativeFetch = globalThis.fetch
     const observedFetch: typeof fetch = async (input, init) => {
       const response = await nativeFetch(input, init)
@@ -194,12 +188,12 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       const method = init?.method ?? (input instanceof Request ? input.method : 'GET')
       if (method === 'POST' && url.pathname.endsWith('/files') && response.ok) {
         const value = await response.clone().json() as { id?: unknown }
-        if (typeof value.id === 'string') uploadedFile = Protocol.KinetickFileId(value.id)
+        if (typeof value.id === 'string') uploadedFile = Protocol.DeepSeekFileId(value.id)
       }
       return response
     }
     vi.stubGlobal('fetch', observedFetch)
-    const files = new Protocol.KinetickFilesClient({ baseURL, headers: { 'x-api-key': key } })
+    const files = new Protocol.DeepSeekFilesClient({ baseURL, headers: { 'x-api-key': key } })
 
     try {
       const result = await assemble(ctx, {
@@ -215,38 +209,13 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       })
       expect(
         result.finish.kind,
-        `Kinetick vision result: ${JSON.stringify(result.finish)}`,
+        `DeepSeek vision result: ${JSON.stringify(result.finish)}`,
       ).toBe('stop')
       expect(textOf(result).trim().length).toBeGreaterThan(0)
       expect(uploadedFile).toMatch(/^file-api-/u)
     } finally {
       if (uploadedFile !== undefined) await files.delete(uploadedFile)
     }
-  })
-
-  it('accepts the session-log and plugin-package request extension fields', async () => {
-    const ctx = new Context()
-    contexts.push(ctx)
-    await ctx.plugin(Loader)
-    await ctx.plugin(AgentRegistry)
-    await ctx.plugin(LlmRuntime)
-    await ctx.plugin(SessionStore)
-    await ctx.plugin(KinetickLlmApiExtensionRegistry)
-    await ctx.plugin(SessionLogKinetick, { enabled: true })
-    await ctx.plugin(PluginPackageInventoryKinetick)
-    await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL, thinking: 'disabled' })
-    const session = ctx.sessions.create(SessionId('real-extension-fields'))
-    session.append('turn/start', { turn: 1 })
-
-    const result = await assemble(ctx, {
-      model: FLASH,
-      messages: ask('Reply with exactly the word: pong'),
-      maxTokens: 50,
-      sessionId: session.id,
-    })
-    expect(result.finish.kind).toBe('stop')
-    expect(textOf(result).toLowerCase()).toContain('pong')
-    expect(SessionLogKinetick.acceptedThrough(session)).toBe(0)
   })
 
   it('serves a real request with the key held only by a credentials-local document', async () => {
@@ -264,7 +233,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       contexts.push(ctx)
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(LocalCredentialProvider, { path: join(dir, '.credentials.yaml'), watch: false })
-      await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL })
+      await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL })
 
       const result = await assemble(ctx, {
         model: FLASH,
@@ -319,7 +288,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       })
       expect(
         first.finish.kind,
-        `Kinetick Flash tool-call turn finished as ${JSON.stringify(first.finish)}`,
+        `DeepSeek Flash tool-call turn finished as ${JSON.stringify(first.finish)}`,
       ).toBe('tool-calls')
       const call = first.message.content.find(block => block.type === 'tool-call')
       expect(call).toBeDefined()
@@ -348,7 +317,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       })
       expect(
         second.finish.kind,
-        `Kinetick Flash tool-result turn finished as ${JSON.stringify(second.finish)}`,
+        `DeepSeek Flash tool-result turn finished as ${JSON.stringify(second.finish)}`,
       ).toBe('stop')
       expect(textOf(second).toLowerCase()).toMatch(/sunny|22/)
     },

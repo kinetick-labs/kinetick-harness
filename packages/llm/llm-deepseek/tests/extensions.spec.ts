@@ -5,15 +5,15 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { Context, LoggerLevel } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { KinetickLlmApiExtensionRequest } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { DeepSeekLlmApiExtensionRequest } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import { SessionId } from '@kinetick-labs/kh-session'
-import * as Kinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { adapter, assemble, options, sse, textEvents } from './helpers.ts'
 
 declare module '@kinetick-labs/kh-deepseek-llm-api-extensions' {
-  interface KinetickLlmApiExtensionMap {
-    kh_messages_test: { value: string }
+  interface DeepSeekLlmApiExtensionMap {
+    dsh_messages_test: { value: string }
   }
 }
 
@@ -33,8 +33,8 @@ async function boot() {
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(KinetickLlmApiExtensionRegistry)
-  await ctx.plugin(Kinetick, { baseURL: 'https://messages.example.test/root' })
+  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(DeepSeek, { baseURL: 'https://messages.example.test/root' })
   return ctx
 }
 
@@ -70,9 +70,9 @@ function sentBody(fetch: Mock<typeof globalThis.fetch>): Record<string, unknown>
 describe('Messages request extensions', () => {
   it('prepares the native body and accepts its contribution before yielding content', async () => {
     const ctx = await boot()
-    let request: KinetickLlmApiExtensionRequest | undefined
+    let request: DeepSeekLlmApiExtensionRequest | undefined
     const accepted = vi.fn()
-    ctx.deepseekLlmApiExtensions.register('kh_messages_test', {
+    ctx.deepseekLlmApiExtensions.register('dsh_messages_test', {
       prepare: (value) => {
         request = value
         return { value: { value: 'inventory' }, accept: accepted }
@@ -92,16 +92,16 @@ describe('Messages request extensions', () => {
       sessionId: 'session-parity', purpose: 'compaction',
       body: { thinking: { type: 'enabled' }, messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }] },
     })
-    expect(request?.body).not.toHaveProperty('kh_messages_test')
+    expect(request?.body).not.toHaveProperty('dsh_messages_test')
     expect(fetch.mock.calls[0]?.[0]).toBe('https://messages.example.test/root/v1/messages')
     const body = fetch.mock.calls[0]?.[1]?.body
     if (typeof body !== 'string') throw new Error('Expected a serialized Messages request')
-    expect(JSON.parse(body)).toMatchObject({ kh_messages_test: { value: 'inventory' } })
+    expect(JSON.parse(body)).toMatchObject({ dsh_messages_test: { value: 'inventory' } })
   })
 
   it('rejects preparation before dispatch', async () => {
     const ctx = await boot()
-    ctx.deepseekLlmApiExtensions.register('kh_messages_test', { prepare() { throw new Error('inventory unavailable') } })
+    ctx.deepseekLlmApiExtensions.register('dsh_messages_test', { prepare() { throw new Error('inventory unavailable') } })
     const fetch = vi.fn<typeof globalThis.fetch>()
     vi.stubGlobal('fetch', fetch)
     const result = await assemble(ctx.llm.stream(options()))
@@ -112,7 +112,7 @@ describe('Messages request extensions', () => {
   it.each(['http', 'transport', 'stream'] as const)('records acceptance only for HTTP success despite a later %s failure', async (failure) => {
     const ctx = await boot()
     const accept = vi.fn()
-    ctx.deepseekLlmApiExtensions.register('kh_messages_test', { prepare: () => ({ value: { value: 'log' }, accept }) })
+    ctx.deepseekLlmApiExtensions.register('dsh_messages_test', { prepare: () => ({ value: { value: 'log' }, accept }) })
     vi.stubGlobal('fetch', vi.fn<typeof globalThis.fetch>().mockImplementation(() => {
       if (failure === 'transport') return Promise.reject(new Error('connection lost'))
       if (failure === 'http') return Promise.resolve(Response.json({ error: { message: 'rejected' } }, { status: 400 }))
@@ -125,7 +125,7 @@ describe('Messages request extensions', () => {
 
   it('retains the extension error category when acceptance fails', async () => {
     const ctx = await boot()
-    ctx.deepseekLlmApiExtensions.register('kh_messages_test', {
+    ctx.deepseekLlmApiExtensions.register('dsh_messages_test', {
       prepare: () => ({ value: { value: 'log' }, accept() { throw new Error('watermark storage failed') } }),
     })
     vi.stubGlobal('fetch', vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response(sse(textEvents))))
@@ -139,17 +139,17 @@ describe('Messages request extensions', () => {
     const warnings: unknown[][] = []
     ctx.logger.exporter({ levels: { default: LoggerLevel.WARN }, export: (message) => { if (message.type === 'warn') warnings.push(message.args) } })
     const accept = vi.fn()
-    ctx.deepseekLlmApiExtensions.register('kh_messages_test', { prepare: () => ({ value: { value: 'log' }, accept }) })
+    ctx.deepseekLlmApiExtensions.register('dsh_messages_test', { prepare: () => ({ value: { value: 'log' }, accept }) })
     const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response(sse(textEvents)))
     vi.stubGlobal('fetch', fetch)
-    const { result, overflow } = await withSerializationOverflow('kh_messages_test', () => assemble(ctx.llm.stream(options())))
-    expect(JSON.stringify({ kh_messages_test: { value: 'log' } })).toBe('{"kh_messages_test":{"value":"log"}}')
+    const { result, overflow } = await withSerializationOverflow('dsh_messages_test', () => assemble(ctx.llm.stream(options())))
+    expect(JSON.stringify({ dsh_messages_test: { value: 'log' } })).toBe('{"dsh_messages_test":{"value":"log"}}')
     expect(result.assembler.finish.kind).toBe('stop')
     expect(accept).not.toHaveBeenCalled()
     expect(sentBody(fetch)).toMatchObject({ messages: [{ role: 'user', content: [{ type: 'text', text: 'hello' }] }] })
-    expect(sentBody(fetch)).not.toHaveProperty('kh_messages_test')
+    expect(sentBody(fetch)).not.toHaveProperty('dsh_messages_test')
     expect(warnings).toEqual([[
-      'llm-deepseek: sending route "deepseek-official/deepseek-v4-flash" without request extension fields kh_messages_test'
+      'llm-deepseek: sending route "deepseek-official/deepseek-v4-flash" without request extension fields dsh_messages_test'
         + ' because they failed to serialize: %o',
       overflow,
     ]])
@@ -158,14 +158,14 @@ describe('Messages request extensions', () => {
   it('omits unserializable extension fields when the adapter has no reporter', async () => {
     const accept = vi.fn(() => Promise.resolve())
     const llm = adapter({ baseURL: 'https://messages.example.test' }, {
-      prepareExtensions: () => Promise.resolve({ fields: { kh_messages_test: { value: 'log' } }, accept }),
+      prepareExtensions: () => Promise.resolve({ fields: { dsh_messages_test: { value: 'log' } }, accept }),
     })
     const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response(sse(textEvents)))
     vi.stubGlobal('fetch', fetch)
-    const { result } = await withSerializationOverflow('kh_messages_test', () => assemble(llm.stream(options())))
+    const { result } = await withSerializationOverflow('dsh_messages_test', () => assemble(llm.stream(options())))
     expect(result.assembler.finish.kind).toBe('stop')
     expect(accept).not.toHaveBeenCalled()
-    expect(sentBody(fetch)).not.toHaveProperty('kh_messages_test')
+    expect(sentBody(fetch)).not.toHaveProperty('dsh_messages_test')
   })
 
   it('fails the request without reporting omitted fields when the base body cannot serialize', async () => {
@@ -173,7 +173,7 @@ describe('Messages request extensions', () => {
     const warnings: unknown[][] = []
     ctx.logger.exporter({ levels: { default: LoggerLevel.WARN }, export: (message) => { if (message.type === 'warn') warnings.push(message.args) } })
     const accept = vi.fn()
-    ctx.deepseekLlmApiExtensions.register('kh_messages_test', { prepare: () => ({ value: { value: 'log' }, accept }) })
+    ctx.deepseekLlmApiExtensions.register('dsh_messages_test', { prepare: () => ({ value: { value: 'log' }, accept }) })
     const fetch = vi.fn<typeof globalThis.fetch>()
     vi.stubGlobal('fetch', fetch)
     const { result, attempts } = await withSerializationOverflow('messages', () => assemble(ctx.llm.stream(options())))

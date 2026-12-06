@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-spill-local",
-  "description": "Local-filesystem implementation of the Kinetick Harness spill storage seam (private session-scoped files)",
-  "version": "0.2.1-alpha.1",
+  "description": "Local-filesystem implementation of the KinetickHarness spill storage seam (private session-scoped files)",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

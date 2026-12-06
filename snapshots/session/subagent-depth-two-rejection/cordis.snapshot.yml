@@ -54,7 +54,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: Kinetick
+            name: DeepSeek
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro

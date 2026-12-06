@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-deepseek-llm-api-extensions",
-  "description": "Additive request-field registry for the official Kinetick LLM API adapter",
-  "version": "0.2.1-alpha.1",
+  "description": "Additive request-field registry for the official DeepSeek LLM API adapter",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

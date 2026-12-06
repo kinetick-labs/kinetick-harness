@@ -8,11 +8,11 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
 import LocalCredentialProvider from '@kinetick-labs/kh-credentials-local'
-import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
 import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
 import WebRuntime, { WebError } from '@kinetick-labs/kh-web'
 import {
-  KinetickSearchProvider,
+  DeepSeekSearchProvider,
   DEEPSEEK_PROVIDER_ID,
 } from '@kinetick-labs/kh-web-search-deepseek'
 import * as deepseekPlugin from '@kinetick-labs/kh-web-search-deepseek'
@@ -20,10 +20,10 @@ import { citationSnippets, mapAnthropicResponse } from '../src/provider.ts'
 import type { AnthropicResponse } from '@kinetick-labs/kh-web-search-deepseek/src/types.ts'
 
 /** Construct the provider over a fixed options value; production passes a live thunk. */
-import type { KinetickSearchProviderOptions } from '@kinetick-labs/kh-web-search-deepseek'
+import type { DeepSeekSearchProviderOptions } from '@kinetick-labs/kh-web-search-deepseek'
 
-const searchProvider = (options: KinetickSearchProviderOptions): KinetickSearchProvider =>
-  new KinetickSearchProvider(() => options)
+const searchProvider = (options: DeepSeekSearchProviderOptions): DeepSeekSearchProvider =>
+  new DeepSeekSearchProvider(() => options)
 
 /** Return the provider's rejected WebError, or propagate an unexpected outcome. */
 async function rejectedWebError(operation: Promise<unknown>): Promise<WebError> {
@@ -161,7 +161,7 @@ describe('mapAnthropicResponse', () => {
   })
 })
 
-describe('KinetickSearchProvider availability', () => {
+describe('DeepSeekSearchProvider availability', () => {
   it('is unavailable without a key', () => {
     expect(searchProvider({ ...options, apiKey: '' }).available()).toBe(false)
   })
@@ -185,7 +185,7 @@ describe('KinetickSearchProvider availability', () => {
   })
 })
 
-describe('KinetickSearchProvider request mapping', () => {
+describe('DeepSeekSearchProvider request mapping', () => {
   it('records and posts the same Anthropic Messages request with the web_search server tool', async () => {
     const fetchMock = vi.fn(async () => jsonResponse(searchResponse()))
     const recordRequest = vi.fn()
@@ -224,7 +224,7 @@ describe('KinetickSearchProvider request mapping', () => {
   })
 })
 
-describe('KinetickSearchProvider account authentication', () => {
+describe('DeepSeekSearchProvider account authentication', () => {
   /** Stub fetch and read back the endpoint and headers of its first call. */
   function captureFetch() {
     // The provider always passes the endpoint as a string.
@@ -268,12 +268,12 @@ describe('KinetickSearchProvider account authentication', () => {
     }).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'Kinetick search credential resolution failed: Error: account storage failed',
+        message: 'DeepSeek search credential resolution failed: Error: account storage failed',
       }))
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('replaces endpoint guidance with sign-in guidance when Kinetick rejects the account token', async () => {
+  it('replaces endpoint guidance with sign-in guidance when DeepSeek rejects the account token', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: { message: 'invalid token' } }, { status: 401 })))
     const error = await rejectedWebError(searchProvider({
       ...options,
@@ -281,9 +281,9 @@ describe('KinetickSearchProvider account authentication', () => {
     }).search({ query: 'q' }))
     expect(error).toMatchObject({
       code: 'WEB_PROVIDER_ERROR',
-      message: 'Kinetick API error (HTTP 401): invalid token\n\n'
-        + 'Kinetick rejected the account sign-in used for this web search. '
-        + 'Guide the user to sign in to Kinetick again; the search endpoint does not need changing.',
+      message: 'DeepSeek API error (HTTP 401): invalid token\n\n'
+        + 'DeepSeek rejected the account sign-in used for this web search. '
+        + 'Guide the user to sign in to DeepSeek again; the search endpoint does not need changing.',
     })
   })
 
@@ -304,7 +304,7 @@ describe('KinetickSearchProvider account authentication', () => {
     }).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'Kinetick search credential resolution failed: Error: account service threw',
+        message: 'DeepSeek search credential resolution failed: Error: account service threw',
       }))
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -350,7 +350,7 @@ describe('KinetickSearchProvider account authentication', () => {
   })
 })
 
-describe('KinetickSearchProvider settings changes mid-search', () => {
+describe('DeepSeekSearchProvider settings changes mid-search', () => {
   it('serves one search from one section even when settings land during credential resolution', async () => {
     // The section the search starts on, and the one a user commits while the
     // credential is still resolving.
@@ -364,7 +364,7 @@ describe('KinetickSearchProvider settings changes mid-search', () => {
     const fetchMock = vi.fn(async () => jsonResponse(searchResponse()))
     vi.stubGlobal('fetch', fetchMock)
 
-    const provider = new KinetickSearchProvider(() => ({ ...current, resolveApiKey }))
+    const provider = new DeepSeekSearchProvider(() => ({ ...current, resolveApiKey }))
     const search = provider.search({ query: 'q' })
     await vi.waitFor(() => { expect(typeof commitSettings).toBe('function') })
     commitSettings()
@@ -378,7 +378,7 @@ describe('KinetickSearchProvider settings changes mid-search', () => {
   })
 })
 
-describe('KinetickSearchProvider error handling', () => {
+describe('DeepSeekSearchProvider error handling', () => {
   it('does not start credential resolution or dispatch for a pre-aborted call', async () => {
     const resolveApiKey = vi.fn(async () => 'late-key')
     const recordRequest = vi.fn()
@@ -439,13 +439,13 @@ describe('KinetickSearchProvider error handling', () => {
     }).search({ query: 'q' }, controller.signal))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'Kinetick search credential resolution failed: Error: credential backend failed',
+        message: 'DeepSeek search credential resolution failed: Error: credential backend failed',
       }))
   })
 
   it('uses the default credential reference when no resolver is configured', async () => {
     await expect(searchProvider({ ...options, apiKey: '' }).search({ query: 'q' }))
-      .rejects.toThrow('Kinetick search has no API key for "DEEPSEEK_API_KEY"')
+      .rejects.toThrow('DeepSeek search has no API key for "DEEPSEEK_API_KEY"')
   })
 
   it('observes cancellation triggered synchronously by credential resolution', async () => {
@@ -469,7 +469,7 @@ describe('KinetickSearchProvider error handling', () => {
     await expect(searchProvider(options).search({ query: 'q' }))
       .rejects.toThrow(expect.objectContaining({
         code: 'WEB_PROVIDER_ERROR',
-        message: 'Kinetick API error (HTTP 429): rate limited\n\n'
+        message: 'DeepSeek API error (HTTP 429): rate limited\n\n'
           + 'The web search request used endpoint "https://api.deepseek.test/anthropic/v1/messages". '
           + 'Search endpoint configuration is separate from chat. If that endpoint is not intended, '
           + 'guide the user to Settings > Plugins > Plugin configuration > Web search, where they can '
@@ -482,19 +482,19 @@ describe('KinetickSearchProvider error handling', () => {
   it('handles a string-form error body', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'bad request' }, { status: 400 })))
     const error = await rejectedWebError(searchProvider(options).search({ query: 'q' }))
-    expect(error.message).toContain('Kinetick API error (HTTP 400): bad request')
+    expect(error.message).toContain('DeepSeek API error (HTTP 400): bad request')
   })
 
   it('keeps a status-line message when the error body is not JSON', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('upstream error', { status: 503 })))
     const error = await rejectedWebError(searchProvider(options).search({ query: 'q' }))
-    expect(error.message).toContain('Kinetick API error (HTTP 503)')
+    expect(error.message).toContain('DeepSeek API error (HTTP 503)')
   })
 
   it('keeps the status-line message when the JSON error body carries no detail', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({}, { status: 500 })))
     const error = await rejectedWebError(searchProvider(options).search({ query: 'q' }))
-    expect(error.message).toContain('Kinetick API error (HTTP 500)')
+    expect(error.message).toContain('DeepSeek API error (HTTP 500)')
   })
 
   it('maps an abort to WEB_ABORTED', async () => {
@@ -708,7 +708,7 @@ describe('web-search-deepseek account route selection', () => {
       await ctx.plugin(WebRuntime, { searchProvider: DEEPSEEK_PROVIDER_ID })
       ctx.provide('deepseekAccount', {
         resolveToken: async (url: string) => { asked.push(url); return 'account-token' },
-      } as KinetickAccount)
+      } as DeepSeekAccount)
       await ctx.plugin(deepseekPlugin, { apiKey: 'ds-key' })
       const session = ctx.sessions.create(SessionId(`web-search-account-${provider ?? 'none'}`))
       session.append('turn/start', { turn: 1 })

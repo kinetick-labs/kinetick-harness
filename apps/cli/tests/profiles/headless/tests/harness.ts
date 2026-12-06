@@ -8,7 +8,7 @@ import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import * as ToolTodo from '@kinetick-labs/kh-tool-todo'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import ToolResultPruner from '@kinetick-labs/kh-compaction-tool-result-pruner'
 import JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
@@ -18,7 +18,7 @@ import type { BasicCompactionConfig } from '@kinetick-labs/kh-compaction-basic'
 
 /**
  * Shared harness for the headless-agent e2e suites: the full plugin stack
- * with the real Kinetick adapter and the real bash + todo_write tools. Lives
+ * with the real DeepSeek adapter and the real bash + todo_write tools. Lives
  * outside the *.e2e.ts pattern so importing it never re-registers another
  * file's tests.
  */
@@ -69,7 +69,7 @@ export async function codingHarness(workdir: string, options: CodingHarnessOptio
     systemPrompt: { personaPrefix: options.personaPrefix ?? '' },
   })
   await ctx.plugin(AgentLoop, { agents: [] })
-  await ctx.plugin(LlmKinetick, {
+  await ctx.plugin(LlmDeepSeek, {
     ...options.modelContextWindow === undefined && options.modelMaxTokens === undefined ? {} : {
       models: [{
         id: 'deepseek-v4-flash',

@@ -3,17 +3,13 @@
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
-
-- id: plugin-package-inventory-deepseek
-  disabled: true
-
 - insert:
     - id: llm-replay
       name: '@kinetick-labs/kh-llm-replay'
       config:
         providers:
           - id: deepseek-official
-            name: Kinetick
+            name: DeepSeek
             models:
               - id: deepseek-v4-flash
                 contextWindow: 1000000
@@ -28,3 +24,9 @@
 
     - id: model-switch-driver
       name: './model-switch-driver.mjs'
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

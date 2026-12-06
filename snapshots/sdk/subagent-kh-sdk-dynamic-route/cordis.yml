@@ -33,7 +33,6 @@
         provider: mock
         model: mock-routed
         env:
-          KH_TELEMETRY_DISABLED: '1'
 
     - id: subagent-model-selection-settings
       name: '@kinetick-labs/kh-tool-subagent/model-selection-settings'
@@ -59,7 +58,3 @@
       disabled: !!js process.env.KH_SNAPSHOT !== 'record'
       config:
         maxTokensAsSuccess: true
-
-- id: session-log-deepseek
-  config:
-    enabled: false

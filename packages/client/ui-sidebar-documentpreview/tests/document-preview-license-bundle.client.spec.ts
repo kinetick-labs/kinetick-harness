@@ -1,4 +1,4 @@
-/** Published PDF and spreakheet chunks retain their bundled license notices. */
+/** Published PDF and spreadsheet chunks retain their bundled license notices. */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -69,7 +69,7 @@ describe('published document preview licenses', () => {
       const excel = run('tar', ['-xOf', resolve(packageRoot, packed.filename), 'package/lib/client.excel.js'], packageRoot, task.timeout)
       expect(excel).not.toMatch(/\brequire\("\.\/client[^"/]*\.js"\)/u)
       expect(client).not.toContain('FortuneSheet')
-      expect(excel).toContain('//! Bundled spreakheet license notices')
+      expect(excel).toContain('//! Bundled spreadsheet license notices')
       expect(excel).toContain('Copyright (c) 2022 Suzhou Ruilisi Technology Co., Ltd')
       expect(excel).toContain('Permission is hereby granted, free of charge')
       for (const dependency of ['xlsx', 'papaparse']) {

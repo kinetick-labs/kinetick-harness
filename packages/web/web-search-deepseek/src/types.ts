@@ -1,5 +1,5 @@
 /**
- * Provider-private wire types for Kinetick's Anthropic-compatible Messages API. Citeable
+ * Provider-private wire types for DeepSeek's Anthropic-compatible Messages API. Citeable
  * result items and citation excerpts arrive in separate blocks; the provider joins them by
  * URL. These types do not create a dependency on `ctx.llm`.
  * @module @kinetick-labs/kh-web-search-deepseek/types
@@ -37,12 +37,12 @@ export interface TextBlock {
 /** Any content block; only `web_search_tool_result` and `text` are consumed. */
 export type ContentBlock = WebSearchToolResultBlock | TextBlock | { type: string }
 
-/** Kinetick's Anthropic Messages response envelope. */
+/** DeepSeek's Anthropic Messages response envelope. */
 export interface AnthropicResponse {
   content?: ContentBlock[]
 }
 
-/** Kinetick's error response envelope (best-effort; fields vary). */
+/** DeepSeek's error response envelope (best-effort; fields vary). */
 export interface AnthropicError {
   error?: { message?: string } | string
   message?: string

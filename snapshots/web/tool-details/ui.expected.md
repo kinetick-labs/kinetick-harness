@@ -389,10 +389,10 @@
 - list:
   - listitem:
     - text: deepseek/deepseek-chat
-    - paragraph: Kinetick Chat
+    - paragraph: DeepSeek Chat
   - listitem:
     - text: deepseek/deepseek-reasoner
-    - paragraph: Kinetick Reasoner
+    - paragraph: DeepSeek Reasoner
 - button "Inspect"
 - button "Create subagent 检查工具卡片布局，并列出三个最值得改进的地方。" [expanded]
 - text: Recorded result

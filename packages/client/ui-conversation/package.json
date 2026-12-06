@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-conversation",
   "description": "Target-neutral Conversation assembly, shell, composer, queue, and view navigation",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -96,8 +96,7 @@
     "@lexical/history": "^0.49.0",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
-    "@kinetick-labs/kh-client-shortcuts": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
+    "@kinetick-labs/kh-client-shortcuts": "workspace:*"
   },
   "files": [
     "lib/index.js",

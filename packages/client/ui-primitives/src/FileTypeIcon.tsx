@@ -181,7 +181,7 @@ function FolderGlyph({ size, className }: IconProps): ReactNode {
   )
 }
 
-function SpreakheetGlyph({ size, className }: IconProps): ReactNode {
+function SpreadsheetGlyph({ size, className }: IconProps): ReactNode {
   return (
     <FileGlyph size={size} className={className}>
       <path
@@ -203,7 +203,7 @@ function glyph(type: TraditionalFileType, size: number, className: string | unde
           <path d="M15.2652 12.957L12.7344 20.0433" stroke="currentColor" strokeWidth="1.35" />
         </FileGlyph>
       )
-    case 'excel': return <SpreakheetGlyph size={size} className={className} />
+    case 'excel': return <SpreadsheetGlyph size={size} className={className} />
     case 'folder': return <FolderGlyph size={size} className={className} />
     case 'html':
       return (

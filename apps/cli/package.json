@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh",
   "description": "kh CLI: profile launch, plugin management, and configuration inspection",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -129,13 +129,11 @@
     "@kinetick-labs/kh-llm-pi-ai": "workspace:*",
     "@kinetick-labs/kh-llm-replay": "workspace:*",
     "@kinetick-labs/kh-loader-smoke": "workspace:*",
-    "@kinetick-labs/kh-plugin-package-inventory-deepseek": "workspace:*",
     "@kinetick-labs/kh-sandbox-local": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-sdk-client": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-checkpoint-policy": "workspace:*",
-    "@kinetick-labs/kh-session-log-deepseek": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-shell-env": "workspace:*",

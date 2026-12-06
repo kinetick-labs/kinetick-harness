@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-hmr
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-client-hmr` keeps open Web pages in sync with the Host plugin graph and reloads rebuilt browser bundles. Ordinary plugin enable/disable changes take effect without reloading the page or restarting the Host. Code rebuilds replace the affected plugin with fresh component state. The model sees no new input or output.
@@ -41,7 +39,7 @@ Each successful reload re-executes the plugin bundle and remounts the plugin wit
 |---|---|---|
 | `pollIntervalMs` | `500` | Bundle stat-poll interval in milliseconds |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-client-hmr) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-client-hmr) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Observing success
 
@@ -93,7 +91,7 @@ Read these when the reload contract is not enough: the module system that serves
 - [Client module system](../modules/README.md) — the lazy-CJS module table and `invalidate`/`prefetch` hooks this driver drives.
 - [Web boot kernel](../web/README.md) — the shell that boots the plugin tree and shows entry status.
 - [Client group map](../README.md) — the browser half this package reloads.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-client-hmr) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-client-hmr) — every accepted config field and its source declaration.
 
 -----
 
@@ -109,7 +107,6 @@ None; this package neither assembles nor sends a provider request.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define what the reload driver does not preserve or restore. They are current package constraints, not a task backlog.
 

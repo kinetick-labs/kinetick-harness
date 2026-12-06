@@ -32,11 +32,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  # CI runs must never report to the production telemetry endpoint baked
-  # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
-  KH_TELEMETRY_DISABLED: '1'
-
 defaults:
   run:
     working-directory: native/system
@@ -51,7 +46,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - id: matrix
-        run: echo "ci=$(node ./scripts/github-matrix.mjs ci)" >> "$GITHUB_OUTPUT"
+        # Linux-only CI: macOS platform packages exist for release, but CI
+        # builds and tests Linux addons only (see the Linux-only CI note).
+        run: echo "ci=$(node ./scripts/github-matrix.mjs ci | jq -c '.include |= map(select(.platform | startswith("linux")))')" >> "$GITHUB_OUTPUT"
 
   native:
     name: ${{ matrix.platform }}

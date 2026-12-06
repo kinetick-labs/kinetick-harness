@@ -5,8 +5,6 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-base
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Every base-backed `kh --profile` surface runs on `kh-base`, so those surfaces share a model connection, the full tool set, durable session history, and workspace safety defaults. The shipped `sdk-minimal` profile deliberately uses a complete standalone tree instead. You rarely touch this bundle directly — shipped base-backed profiles already include it, and a custom base-backed profile names it first. When you need different defaults, change your profile patch or add a later bundle; this package is not a library you import.
@@ -47,7 +45,7 @@ Run `kh --profile my-profile "your task"` and you get a working agent with model
 
 ### What you get
 
-Out of the box, every profile built on this core provides: a Kinetick model connection (the provider and model are configurable, and you can enable extra providers from your settings), the full tool set — file editing, shell commands, web search, public HTTP(S) fetch, subagents, task and goal tracking — durable sessions that survive restarts, and the default permission policy that confines file writes to your workspace and asks before risky actions. Web fetch runs without per-call approval; its provider rejects non-public destinations. Feedback stays in the Session log. [OTel session upload](../../session/session-telemetry-otel/README.md) defaults to `FEEDBACK_ONLY` for all users, including `deepseek-official`: new text feedback, message ratings, edits, and withdrawals release the complete canonical prefix through that event, including context. Later records wait for the next explicit feedback; sending an authorized batch needs no further interaction or model call. `DISABLED` prevents OTel capture. The default-on [Kinetick session-log contributor](../../session/session-log-deepseek/README.md) remains a separate request path.
+Out of the box, every profile built on this core provides: model access after you choose a provider (OpenAI, OpenRouter, a local OpenAI-compatible endpoint, or an optional DeepSeek key; see the [provider guide](../../../docs/user/guide/providers.md)), the full tool set — file editing, shell commands, public HTTP(S) fetch, web search after a patch enables a search provider, subagents, task and goal tracking — durable sessions that survive restarts, and the default permission policy that confines file writes to your workspace and asks before risky actions. Web fetch runs without per-call approval; its provider rejects non-public destinations. Feedback stays in the local Session log. Official model requests do not attach the session log, the active package inventory, or an anonymous installation id.
 
 Default file editing uses `read`, `write`, and `edit`. The `str_replace_editor` tool remains available as an explicit opt-in. To add it to a base-backed profile, put this entry in the profile, home, or invocation patch:
 
@@ -124,7 +122,6 @@ The bundle itself adds no request prefix; each inserted row's package owns any c
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits tell you when the core needs extra care or where an override must go. They are current package constraints, not a general comparison or a task backlog.
 

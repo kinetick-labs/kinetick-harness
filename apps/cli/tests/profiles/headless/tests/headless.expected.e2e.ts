@@ -57,7 +57,7 @@ interface PersistedLog {
   readonly header: JsonObject
 }
 
-interface KinetickDefaultsServer {
+interface DeepSeekDefaultsServer {
   readonly url: string
   readonly requests: JsonObject[]
   readonly paths: string[]
@@ -82,10 +82,10 @@ async function expectHeadlessStream(normalized: string, expectedPath: string): P
   expect(parseJsonl(normalized)).toEqual(parseJsonl(expected))
 }
 
-/** Serve one deterministic Kinetick-compatible response while retaining its request body. */
+/** Serve one deterministic DeepSeek-compatible response while retaining its request body. */
 async function deepseekDefaultsServer(
   options: { waitForTitleRequest?: boolean; piAiCompatibility?: true } = {},
-): Promise<KinetickDefaultsServer> {
+): Promise<DeepSeekDefaultsServer> {
   const requests: JsonObject[] = []
   const paths: string[] = []
   const server = createServer((request: IncomingMessage, response: ServerResponse) => {
@@ -129,7 +129,7 @@ async function deepseekDefaultsServer(
   })
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   const address = server.address()
-  if (address === null || typeof address === 'string') throw new Error('Kinetick defaults snapshot server has no port')
+  if (address === null || typeof address === 'string') throw new Error('DeepSeek defaults snapshot server has no port')
   return {
     url: `http://127.0.0.1:${address.port}`,
     requests,
@@ -249,7 +249,6 @@ describe('headless stream-json snapshots', () => {
       tsconfigPath,
       env: {
         KH_PERMISSION_MODE: 'danger-full-access',
-        KH_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
       },
       inspect: async (cwd) => {
@@ -285,7 +284,6 @@ describe('headless stream-json snapshots', () => {
       tsconfigPath,
       env: {
         KH_PERMISSION_MODE: 'danger-full-access',
-        KH_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
       },
     })
@@ -315,7 +313,6 @@ describe('headless stream-json snapshots', () => {
       tsconfigPath,
       expectedExitCode: 1,
       env: {
-        KH_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
       },
     })
@@ -333,7 +330,6 @@ describe('headless stream-json snapshots', () => {
     const secondTask = 'Continue from the first wake of the resume proof.'
     const env = {
       KH_PERMISSION_MODE: 'danger-full-access',
-      KH_TELEMETRY_DISABLED: '1',
       NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
     }
     const cwd = await mkdtemp(join(tmpdir(), 'headless-session-resume-'))
@@ -393,7 +389,6 @@ describe('headless stream-json snapshots', () => {
       expectedExitCode: 1,
       env: {
         KH_CLI_MOCK_FAILURE: '1',
-        KH_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
       },
     })
@@ -417,7 +412,6 @@ describe('headless stream-json snapshots', () => {
       tsconfigPath,
       env: {
         KH_PERMISSION_MODE: 'danger-full-access',
-        KH_TELEMETRY_DISABLED: '1',
         NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
       },
     })
@@ -583,11 +577,11 @@ describe('headless stream-json snapshots', () => {
     `)
   }, LOADER_SMOKE_TEST_TIMEOUT_MS)
 
-  it('keeps provider comments alive and sends Kinetick defaults through the one-shot app', async () => {
+  it('keeps provider comments alive and sends DeepSeek defaults through the one-shot app', async () => {
     const server = await deepseekDefaultsServer()
     try {
       const result = await runLoaderSmoke({
-        label: 'Kinetick adapter defaults headless stream-json snapshot',
+        label: 'DeepSeek adapter defaults headless stream-json snapshot',
         tempDirPrefix: 'headless-snapshot-deepseek-defaults-',
         binScript,
         libBinScript: binScript,
@@ -676,11 +670,11 @@ describe('headless stream-json snapshots', () => {
     }
   })
 
-  it('sends pi-ai Kinetick compatibility through the one-shot app', async () => {
+  it('sends pi-ai DeepSeek compatibility through the one-shot app', async () => {
     const server = await deepseekDefaultsServer({ waitForTitleRequest: true, piAiCompatibility: true })
     try {
       const result = await runLoaderSmoke({
-        label: 'pi-ai Kinetick compatibility headless stream-json snapshot',
+        label: 'pi-ai DeepSeek compatibility headless stream-json snapshot',
         tempDirPrefix: 'headless-snapshot-pi-ai-defaults-',
         binScript,
         libBinScript: binScript,

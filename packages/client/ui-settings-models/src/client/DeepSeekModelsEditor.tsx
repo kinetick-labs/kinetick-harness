@@ -1,5 +1,5 @@
 /**
- * Curated editor for the direct Kinetick adapter's advisory model catalog.
+ * Curated editor for the direct DeepSeek adapter's advisory model catalog.
  * The settings layer replaces `models` as one array, so the parent supplies
  * the effective inherited rows until the first edit materializes a user
  * override; reset removes that override instead of copying defaults into it.
@@ -13,7 +13,7 @@ import { ModelRow } from './ModelRow.tsx'
 import styles from './ModelsSection.module.css'
 
 /** One catalog entry kept structurally open so hidden or future fields survive an edit. */
-export type KinetickModelDraft = Record<string, unknown>
+export type DeepSeekModelDraft = Record<string, unknown>
 
 /** The catalog fields this editor writes. */
 type CatalogField = 'id' | 'name' | 'contextWindow' | 'maxTokens'
@@ -37,7 +37,7 @@ const CAPACITY_SCALE = { k: 1_000, m: 1_000_000 } as const
  * zeroes. The stored value stays a plain token count.
  * @param text - raw field text.
  * @returns the count; `undefined` when blank (inherit), `NaN` when unreadable
- * (rejected by {@link validateKinetickModels} before any write).
+ * (rejected by {@link validateDeepSeekModels} before any write).
  */
 export function parseCapacity(text: string): number | undefined {
   const trimmed = text.trim()
@@ -68,7 +68,7 @@ export function formatCapacity(value: number): string {
 }
 
 /** A localized validation failure for one user-owned model array. */
-export interface KinetickModelsValidationFailure {
+export interface DeepSeekModelsValidationFailure {
   /** Zero-based model position. */
   index: number
   /** Message key owned by the Models settings section. */
@@ -77,11 +77,11 @@ export interface KinetickModelsValidationFailure {
 }
 
 /** Convert a schema-validated catalog value into records without dropping hidden fields. */
-export function modelDrafts(value: unknown): KinetickModelDraft[] {
+export function modelDrafts(value: unknown): DeepSeekModelDraft[] {
   if (!Array.isArray(value)) return []
   return value.map(entry =>
     typeof entry === 'object' && entry !== null && !Array.isArray(entry)
-      ? entry as KinetickModelDraft
+      ? entry as DeepSeekModelDraft
       : {})
 }
 
@@ -90,7 +90,7 @@ export function modelDrafts(value: unknown): KinetickModelDraft[] {
  * @param value - user-owned `models` value, or undefined while inherited.
  * @returns the first invalid row, or undefined when the adapter will accept it.
  */
-export function validateKinetickModels(value: unknown): KinetickModelsValidationFailure | undefined {
+export function validateDeepSeekModels(value: unknown): DeepSeekModelsValidationFailure | undefined {
   if (value === undefined) return undefined
   const models = modelDrafts(value)
   const seen = new Set<string>()
@@ -121,10 +121,10 @@ export function validateKinetickModels(value: unknown): KinetickModelsValidation
   return undefined
 }
 
-/** Props of {@link KinetickModelsEditor}. */
-export interface KinetickModelsEditorProps {
+/** Props of {@link DeepSeekModelsEditor}. */
+export interface DeepSeekModelsEditorProps {
   /** Effective rows: inherited until the parent materializes an override. */
-  models: readonly KinetickModelDraft[]
+  models: readonly DeepSeekModelDraft[]
   /** Whether the user layer currently owns the whole array. */
   overridden: boolean
   /** Fallback context capacity used when a row omits its exact value. */
@@ -136,18 +136,18 @@ export interface KinetickModelsEditorProps {
   /** Disable every mutation. */
   disabled: boolean
   /** Replace the user-owned array after one visible edit. */
-  onChange: (models: KinetickModelDraft[]) => void
+  onChange: (models: DeepSeekModelDraft[]) => void
   /** Remove the user-owned array and return to inheritance. */
   onReset: () => void
 }
 
 /**
- * Render the direct Kinetick adapter's model catalog: id and display name on
+ * Render the direct DeepSeek adapter's model catalog: id and display name on
  * each row, capacities and input types behind the row's own disclosure.
  * @param props - effective rows plus the array-level override actions.
  * @returns the catalog editor.
  */
-export function KinetickModelsEditor(props: KinetickModelsEditorProps): ReactNode {
+export function DeepSeekModelsEditor(props: DeepSeekModelsEditorProps): ReactNode {
   // Capacities are edited as text, so a field's keystrokes are held here
   // rather than re-derived from the parsed count on every change, which would
   // rewrite `1000` to `1K` mid-word. Unreadable text is kept past blur so the
@@ -210,7 +210,7 @@ export function KinetickModelsEditor(props: KinetickModelsEditorProps): ReactNod
   }
 
   /** The field's text: its live keystrokes, else the stored count spelled short. */
-  const capacityText = (model: KinetickModelDraft, index: number, field: CapacityField): string => {
+  const capacityText = (model: DeepSeekModelDraft, index: number, field: CapacityField): string => {
     const typed = editing.get(`${String(index)}:${field}`)
     if (typed !== undefined) return typed
     const value = model[field]
@@ -232,7 +232,7 @@ export function KinetickModelsEditor(props: KinetickModelsEditorProps): ReactNod
     })
   }
 
-  const capacityInput = (model: KinetickModelDraft, index: number, field: CapacityField, fallback: number | undefined) => ({
+  const capacityInput = (model: DeepSeekModelDraft, index: number, field: CapacityField, fallback: number | undefined) => ({
     value: capacityText(model, index, field),
     placeholder: fallback === undefined
       ? props.t(field === 'contextWindow' ? 'contextWindowPlaceholder' : 'maxTokensPlaceholder')

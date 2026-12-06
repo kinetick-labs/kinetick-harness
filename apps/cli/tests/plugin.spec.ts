@@ -130,7 +130,7 @@ it.each([
   const args = arguments_.map(value => value === 'CURRENT' ? getKhRuntimeVersion() : value)
   expect(await runPlugin('desktop', args)).toBe(1)
   expect(stderr.mock.calls.map(call => call[0]).join('')).toMatchInlineSnapshot(`
-    "kh: Error: Open Kinetick Harness Desktop once to initialize its profile, then fully quit it before running kh plugin --profile desktop.
+    "kh: Error: Open KinetickHarness Desktop once to initialize its profile, then fully quit it before running kh plugin --profile desktop.
     "
   `)
   expect(existsSync(join(home, 'profiles', 'desktop'))).toBe(false)

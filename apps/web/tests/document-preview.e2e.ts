@@ -171,7 +171,7 @@ async function expectExcelLayout(excel: Locator): Promise<void> {
   }))).toBe(true)
 }
 
-it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreakheet pane with read-only controls in %s', async (locale) => {
+it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pane with read-only controls in %s', async (locale) => {
   const scaffold = await launchWebScaffold({ replayFixture: FIXTURE, paceMs: 5, compareReplaySession: false })
   let browser: Browser | undefined
   try {
@@ -220,7 +220,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreakheet pane
     const canvas = excel.locator('canvas').first()
     const originalCanvas = await canvas.elementHandle()
     const original = await canvas.boundingBox()
-    if (original === null || originalCanvas === null) throw new Error('spreakheet canvas is unavailable')
+    if (original === null || originalCanvas === null) throw new Error('spreadsheet canvas is unavailable')
     const panel = page.locator('[data-sidebar-right-panel]')
     const panelBounds = await panel.boundingBox()
     if (panelBounds === null) throw new Error('sidebar panel is unavailable')
@@ -269,7 +269,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreakheet pane
     const activeSheet = excel.locator('.luckysheet-sheets-item-active .luckysheet-sheets-item-name')
     await expect.poll(() => activeSheet.innerText()).toBe('会议信息')
     const meetingCanvas = await canvas.elementHandle()
-    if (meetingCanvas === null) throw new Error('meeting spreakheet canvas is unavailable')
+    if (meetingCanvas === null) throw new Error('meeting spreadsheet canvas is unavailable')
     await expectExcelLayout(excel)
     // Arrow keys pick the cell from committed state, so a later render cannot re-resolve it
     // against the reflowed grid the way it re-resolves a pointer press.
@@ -696,8 +696,8 @@ else process.exit(1);
       writeFile(join(cwd, 'meeting.xlsx'), await meetingMinutesFixture()),
       writeFile(join(cwd, 'literal-html.xlsx'), await excelHtmlFixture()),
       writeFile(join(cwd, 'budget.xls'), xlsFixture()),
-      writeFile(join(cwd, 'table.csv'), '00123,"中文,字段","=SUM(1,2)"\n2024-03-01,,TRUE'),
-      writeFile(join(cwd, 'table.tsv'), '00123\t"中文\t字段"\t=SUM(1,2)\n2024-03-01\t\tTRUE'),
+      writeFile(join(cwd, 'table.csv'), '00123,"Chinese,字段","=SUM(1,2)"\n2024-03-01,,TRUE'),
+      writeFile(join(cwd, 'table.tsv'), '00123\t"Chinese\t字段"\t=SUM(1,2)\n2024-03-01\t\tTRUE'),
       ...['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'].map(extension => writeFile(join(cwd, `unavailable.${extension}`), Buffer.from('PK\u0003\u0004OFFICE_BINARY_PREVIEW'))),
       writeFile(join(cwd, 'clip.mp4'), Buffer.from([0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70])),
     ])
@@ -1257,7 +1257,7 @@ else process.exit(1);
     ].join('\n'))
 
     const officeMenus: number[] = []
-    const configurationGuide = 'Read failed: Office previews are unavailable. Enable the document preview service on the computer running Kinetick Harness.'
+    const configurationGuide = 'Read failed: Office previews are unavailable. Enable the document preview service on the computer running KinetickHarness.'
     for (const extension of ['doc', 'docx', 'ppt', 'pptx']) {
       await openFile(`unavailable.${extension}`)
       expect(await preview.locator('[data-document-viewer-menu]').count()).toBe(0)
@@ -1350,9 +1350,9 @@ else process.exit(1);
       const clipboardTable = excel.locator('#fortune-copy-content table')
       expect(await clipboardTable.locator('td').textContent()).toBe(copied)
       expect(await clipboardTable.locator('img').count()).toBe(0)
-      expect(await page.evaluate(() => document.documentElement.dataset.spreakheetHtml)).toBeUndefined()
+      expect(await page.evaluate(() => document.documentElement.dataset.spreadsheetHtml)).toBeUndefined()
     }
-    const invalidExcel = 'This spreakheet could not be opened. Check its format, contents, or password protection.'
+    const invalidExcel = 'This spreadsheet could not be opened. Check its format, contents, or password protection.'
     for (const extension of ['xls', 'xlsx']) {
       await openFile(`unavailable.${extension}`)
       await preview.getByText(invalidExcel, { exact: true }).waitFor()
@@ -1374,7 +1374,7 @@ else process.exit(1);
 
     for (const extension of ['csv', 'tsv']) {
       await openFile(`table.${extension}`)
-      await expect.poll(() => viewer.innerText()).toBe('Spreakheet')
+      await expect.poll(() => viewer.innerText()).toBe('Spreadsheet')
       await excel.getByText(extension.toUpperCase(), { exact: true }).waitFor()
       await excel.locator('.fortune-sheet-overlay').click({ position: { x: 70, y: 30 } })
       await expect.poll(() => excel.locator('.fortune-fx-input').innerText()).toBe('00123')
@@ -1389,7 +1389,7 @@ else process.exit(1);
       await expect.poll(() => preview.locator('[data-textpreview-line]').count()).toBe(2)
       expect((await preview.locator('[data-textpreview-line]').allTextContents()).join('\n')).toContain('00123')
       await viewer.click()
-      await page.getByRole('menuitem', { name: 'Spreakheet', exact: true }).click()
+      await page.getByRole('menuitem', { name: 'Spreadsheet', exact: true }).click()
       await excel.getByText(extension.toUpperCase(), { exact: true }).waitFor()
       await writeFile(join(cwd, `table.${extension}`), extension === 'csv' ? '00999,更新' : '00999\t更新')
       await preview.locator('[data-textpreview-tool="reload"]').click()
@@ -1399,8 +1399,8 @@ else process.exit(1);
       await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('00999\n')
       await successShot(page, `excel-${extension}`)
     }
-    sections.push(['## Delimited spreakheets', '',
-      '- CSV and TSV default to Spreakheet; Plain text remains selectable',
+    sections.push(['## Delimited spreadsheets', '',
+      '- CSV and TSV default to Spreadsheet; Plain text remains selectable',
       '- Copied ID: 00123; copied literal formula: =SUM(1,2)',
       '- Plain-text round trip retains complete source lines',
       '- Reload replaces parsed cells: 00123 -> 00999',

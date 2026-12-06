@@ -317,10 +317,10 @@ describe('collectPythonDependencies', () => {
   it('excludes normalized local project names without exempting a third-party prefix', () => {
     const pyprojects = [
       '[project]\nname = "kinetick-harness-runtime-bin"\ndependencies = ["pydantic"]\n',
-      '[project]\nname = "kinetick-harness-sdk"\ndependencies = ["Kinetick.Harness_Runtime-Bin", "deepseek-unrelated"]\n',
+      '[project]\nname = "kinetick-harness-sdk"\ndependencies = ["Kinetick.Harness_Runtime-Bin", "kinetick-unrelated"]\n',
     ]
     expect(() => collectPythonDependencies(pyprojects)).toThrow(
-      'python dependency deepseek-unrelated is missing from PYTHON_METADATA',
+      'python dependency kinetick-unrelated is missing from PYTHON_METADATA',
     )
   })
 })

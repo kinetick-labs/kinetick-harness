@@ -177,14 +177,13 @@ describe('mandatory V4 dependent event restoration', () => {
 
   it('requires titles and durable title requests to cite earlier human messages', () => {
     const title = row('session/title', { title: 'Example', source: { kind: 'generated' }, messageSeqs: [0] })
-    const requestTitle = row('session/title-llm-request', { messageSeqs: [0], messages: [{ ...user('kh-session-title-llm'), content: [{ type: 'text', text: 'historical frame with original coordinates' }] }] })
+    const requestTitle = row('session/title-llm-request', { messageSeqs: [0], messages: [{ ...user('dsh-session-title-llm'), content: [{ type: 'text', text: 'historical frame with original coordinates' }] }] })
     expect(() => reopen([input(), title, requestTitle, row('session/title', { title: 'Manual', source: { kind: 'user' }, messageSeqs: [] })])).not.toThrow()
     for (const rows of [[input('external'), title], [input(), { ...title, data: { ...title.data, source: { kind: 'user' } } }], [input(), { ...title, data: { ...title.data, messageSeqs: [0, 0] } }], [input(), { ...title, data: { ...title.data, messageSeqs: [1] } }], [input(), { ...requestTitle, data: { ...requestTitle.data, messages: [user()] } }], [input(), { ...requestTitle, data: { ...requestTitle.data, messageSeqs: [] } }]]) {
       expect(() => reopen(rows)).toThrow()
     }
   })
 })
-
 
 describe('V4 protected system surface and malformed relationship inputs', () => {
   const system = (): Row => ({ ...row('system/message', { ...step, message: { id: 'system', role: 'system', source: { kind: 'system-prompt' }, content: [{ type: 'text', text: 'system' }] } }), surfaceOp: 'append' })

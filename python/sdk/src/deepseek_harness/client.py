@@ -23,12 +23,12 @@ NotificationFilter: TypeAlias = Callable[[Notification], bool]
 
 @dataclass(slots=True)
 class HarnessConfig:
-    """Configuration for launching the local Kinetick Harness SDK runtime."""
+    """Configuration for launching the local KinetickHarness SDK runtime."""
 
-    kh_bin: str | None = None
+    dsh_bin: str | None = None
     profile: str = "sdk"
     patches: tuple[str, ...] = ()
-    kh_home: str | None = None
+    dsh_home: str | None = None
     cwd: str | None = None
     env: dict[str, str] | None = None
     initialize_timeout_seconds: float = 30.0
@@ -37,7 +37,7 @@ class HarnessConfig:
 
 
 class HarnessClient:
-    """Synchronous JSON-RPC client for the Kinetick Harness SDK runtime over stdio."""
+    """Synchronous JSON-RPC client for the KinetickHarness SDK runtime over stdio."""
 
     def __init__(
         self,
@@ -124,7 +124,7 @@ class HarnessClient:
                 proc.kill()
                 proc.wait()
         self._proc = None
-        self._fail_waiters(self._runtime_closed_error("Kinetick Harness runtime closed"))
+        self._fail_waiters(self._runtime_closed_error("KinetickHarness runtime closed"))
         if self._reader_thread and self._reader_thread.is_alive():
             self._reader_thread.join(timeout=0.5)
         if self._stderr_thread and self._stderr_thread.is_alive():
@@ -306,7 +306,7 @@ class HarnessClient:
                         diagnostics = self._runtime_diagnostics()
                         suffix = f"\n{diagnostics}" if diagnostics else ""
                         raise TimeoutError(
-                            f"{method} timed out waiting for Kinetick Harness runtime{suffix}"
+                            f"{method} timed out waiting for KinetickHarness runtime{suffix}"
                         )
                     wait_timeout = remaining if wait_timeout is None else min(wait_timeout, remaining)
                 try:
@@ -332,14 +332,14 @@ class HarnessClient:
     def _write_message(self, message: JsonObject) -> None:
         proc = self._proc
         if proc is None or proc.stdin is None:
-            raise TransportClosedError("Kinetick Harness runtime is not running")
+            raise TransportClosedError("KinetickHarness runtime is not running")
         try:
             payload = json.dumps(message, separators=(",", ":")) + "\n"
             with self._write_lock:
                 proc.stdin.write(payload)
                 proc.stdin.flush()
         except Exception as exc:
-            raise self._runtime_closed_error("Failed to write to Kinetick Harness runtime") from exc
+            raise self._runtime_closed_error("Failed to write to KinetickHarness runtime") from exc
 
     def _start_reader_thread(self) -> None:
         self._reader_thread = threading.Thread(target=self._reader_loop, name="kh-runtime-reader", daemon=True)
@@ -365,7 +365,7 @@ class HarnessClient:
         except BaseException as exc:
             self._fail_waiters(exc)
         finally:
-            self._fail_waiters(self._runtime_closed_error("Kinetick Harness runtime stdout closed"))
+            self._fail_waiters(self._runtime_closed_error("KinetickHarness runtime stdout closed"))
 
     def _stderr_loop(self) -> None:
         proc = self._proc
@@ -456,25 +456,25 @@ class HarnessClient:
         return "\n".join(parts)
 
     def _default_launch_args(self, env: dict[str, str]) -> tuple[str, ...]:
-        if self.config.kh_bin is None:
+        if self.config.dsh_bin is None:
             try:
                 from deepseek_harness_runtime import resolve_bundled_launch_args
             except ImportError as exc:
                 raise FileNotFoundError(
-                    "Unable to locate the bundled Kinetick Harness kh runtime. "
+                    "Unable to locate the bundled KinetickHarness kh runtime. "
                     "Install kinetick-harness-runtime-bin."
                 ) from exc
             base = resolve_bundled_launch_args()
         else:
-            base = (str(Path(self.config.kh_bin).expanduser().resolve()),)
+            base = (str(Path(self.config.dsh_bin).expanduser().resolve()),)
 
-        if self.config.kh_home is not None:
-            if not self.config.kh_home.strip():
-                raise ValueError("HarnessConfig requires a non-empty kh_home")
-            env["KH_HOME"] = str(Path(self.config.kh_home).expanduser().resolve())
+        if self.config.dsh_home is not None:
+            if not self.config.dsh_home.strip():
+                raise ValueError("HarnessConfig requires a non-empty dsh_home")
+            env["KH_HOME"] = str(Path(self.config.dsh_home).expanduser().resolve())
         elif not env.get("KH_HOME", "").strip():
             raise ValueError(
-                "HarnessConfig requires an explicit kh_home or non-empty KH_HOME; "
+                "HarnessConfig requires an explicit dsh_home or non-empty KH_HOME; "
                 "the Python SDK never uses ~/.kh implicitly"
             )
 

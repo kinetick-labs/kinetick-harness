@@ -2,8 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-08-23-client-derived-tool-presentation.zh.md)
-
 ## Problem
 
 Session history is a durable journal interface, while tool cards are Client presentation. Computing card views during `page` or `follow` would couple history reads to the Tools registry, Agent presets, restored scopes, presenter execution, and transient UI types.
@@ -560,7 +558,7 @@ This change does not promise to preserve differences expressed only through a Ho
 
 ## Verification Commands
 
-Changes to this decision use `dsh-pre-push-checks` to select commands for the final diff. Required evidence includes:
+Changes to this decision use `kh-pre-push-checks` to select commands for the final diff. Required evidence includes:
 
 - focused Session Controller history/transport tests;
 - ui-chat and ui-trajectory Tool Definition tests;

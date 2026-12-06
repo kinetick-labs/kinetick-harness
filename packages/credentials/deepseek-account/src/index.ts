@@ -12,7 +12,7 @@ declare module '@deepseek-ai/cordis' {
     'deepseek-account/signed-out'(): void
   }
   interface Context {
-    deepseekAccount: KinetickAccount
+    deepseekAccount: DeepSeekAccount
   }
 }
 
@@ -29,7 +29,7 @@ export interface PlatformSession {
 }
 
 /** Account operations; only Host consumers can obtain a request credential. */
-export abstract class KinetickAccount extends Service {
+export abstract class DeepSeekAccount extends Service {
   /** @param ctx - context owning this account implementation. */
   constructor(ctx: Context) { super(ctx, 'deepseekAccount') }
   /**
@@ -115,8 +115,7 @@ export abstract class KinetickAccount extends Service {
    */
   abstract getDeviceIdentity(): Promise<{ deviceId?: string; userId?: AccountUserId; osVersion: string }>
 }
-export default KinetickAccount
-
+export default DeepSeekAccount
 
 /** Merge Cookie header pairs by case-sensitive name, retaining unrelated cookies.
  * @param base - existing request cookies.

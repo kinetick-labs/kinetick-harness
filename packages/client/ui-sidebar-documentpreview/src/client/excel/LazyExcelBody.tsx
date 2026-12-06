@@ -1,4 +1,4 @@
-/** Load the spreakheet renderer only when a supported workbook is opened. */
+/** Load the spreadsheet renderer only when a supported workbook is opened. */
 import { lazy, Suspense, type ReactNode } from 'react'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots'
 import type { DocumentPreviewProps } from '../document/contract.ts'
@@ -16,7 +16,7 @@ export type LoadedExcelBodyProps = ExcelBodyProps & { readonly format: ExcelForm
 const LoadedExcelBody = lazy(async () => ({ default: (await import('./excel.tsx')).ExcelBody }))
 
 /**
- * Load the browser spreakheet renderer for every registered format.
+ * Load the browser spreadsheet renderer for every registered format.
  * @param props - Complete file bytes and standard document seats.
  * @returns Localized loading state or Excel preview.
  */

@@ -4,7 +4,6 @@
  * catalog subscription. Saved drafts enter the model before the first lookup
  * returns; Session-scope disposal releases the shell and its resources.
  */
-import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type { ModelSelectionProjection } from '@kinetick-labs/kh-api-session-controller/types'
 import type { PlanProjection } from '@kinetick-labs/kh-plan-mode/types'
 import type { GoalProjection } from '@kinetick-labs/kh-goal/types'
@@ -24,7 +23,6 @@ import type { ComposerKeyboard } from '../contract/draft-editor.ts'
 import type { InputSubmitMode } from '../contract/composer-submission.ts'
 import type { PopupDismissFace } from './facade.ts'
 import { SessionInputShell } from './facade.ts'
-import { reportMessageSubmission } from './submission-analytics.ts'
 import { readConversationDraft } from '../stores.ts'
 
 /** Structural command face for per-session popup resolution. */
@@ -115,7 +113,6 @@ export class InputHub implements SessionInputResolver {
           running: state.running,
         })
       },
-      messageSubmitted: (submission) => { reportMessageSubmission(this.rootCtx, submission) },
       inputTriggers: () => this.controller(actx),
       popup: () => this.popup(actx),
       inbox: session.projections.faceOf('inbox') as ObservableSnapshot<InboxState | undefined>,

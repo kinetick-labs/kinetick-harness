@@ -1,15 +1,13 @@
 ---
-description: "Official Kinetick request-extension registry for provider plugins contributing lifecycle-owned top-level API fields."
+description: "Official DeepSeek request-extension registry for provider plugins contributing lifecycle-owned top-level API fields."
 kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-deepseek-llm-api-extensions
 
-English | [中文](README.zh.md)
-
 ## Summary
 
-Provider-specific registry for additive top-level fields on official Kinetick LLM API requests. `KinetickLlmApiExtensionRegistry` registers `ctx.deepseekLlmApiExtensions`; contributor plugins claim one declaration-merged field, and `kh-llm-deepseek` prepares the current contributions after serializing its base request. Use it when a plugin must add a validated provider-specific field without changing the base adapter.
+Provider-specific registry for additive top-level fields on official DeepSeek LLM API requests. `DeepSeekLlmApiExtensionRegistry` registers `ctx.deepseekLlmApiExtensions`; contributor plugins claim one declaration-merged field, and `kh-llm-deepseek` prepares the current contributions after serializing its base request. Use it when a plugin must add a validated provider-specific field without changing the base adapter.
 
 ## Table of Contents
 
@@ -29,7 +27,7 @@ Provider-specific registry for additive top-level fields on official Kinetick LL
 
 Each provider sees the exact serialized Messages body, the request `AbortSignal`, plus optional `sessionId` and auxiliary-call `purpose`. It must stop its own work promptly after cancellation and returns `undefined` when its field does not apply to that request. A prepared operation retains the providers it captured even if HMR removes their registrations before HTTP acceptance.
 
-The registry owns addition and lifecycle, not field semantics. `@kinetick-labs/kh-session-log-deepseek` owns `kh_session_log`; `@kinetick-labs/kh-plugin-package-inventory-deepseek` owns `kh_plugin_packages`. The provider-neutral LLM seam and `llm-pi-ai` do not consume this registry.
+The registry owns addition and lifecycle, not field semantics. Shipped profiles register no contributors, so official requests send the base body only. The provider-neutral LLM seam and `llm-pi-ai` do not consume this registry.
 
 <a id="model-experience"></a>
 ## Model Experience
@@ -44,9 +42,8 @@ None; registry fields are model-hidden provider metadata and do not alter the se
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- **Official Kinetick requests only** — the registry intentionally has no provider-neutral routing or pi-ai adapter integration.
+- **Official DeepSeek requests only** — the registry intentionally has no provider-neutral routing or pi-ai adapter integration.
 - **No field ordering contract** — JSON object member order follows registration preparation but receivers address fields by name.
-
 
 <a id="dev-note"></a>
 ### Dev Note

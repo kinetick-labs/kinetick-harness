@@ -363,7 +363,7 @@
       }
     },
     {
-      "name": "subagent_kh_sdk",
+      "name": "subagent_dsh_sdk",
       "description": "Delegate a self-contained task to a subagent (a separate agent that works in its own context) to offload focused, independent work — research, a scoped implementation, an analysis — so it does not consume this conversation's context. The subagent returns its result, not its intermediate steps. This call waits for the result by default.",
       "parameters": {
         "type": "object",
@@ -388,7 +388,7 @@
       }
     },
     {
-      "name": "subagent_kh_sdk_background",
+      "name": "subagent_dsh_sdk_background",
       "description": "Delegate a self-contained task to a subagent (a separate agent that works in its own context) to offload focused, independent work — research, a scoped implementation, an analysis — so it does not consume this conversation's context. The subagent returns its result, not its intermediate steps. This call waits for the result by default.",
       "parameters": {
         "type": "object",

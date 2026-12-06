@@ -1,6 +1,6 @@
 /** Account Remote delegation preserves provider results, failures, and stream lifetime. */
 import { Context } from '@deepseek-ai/cordis'
-import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
 import type { AccountBonusBatch, AccountBonusOrderId, AccountClientMetadata, AccountUserId } from '@kinetick-labs/kh-deepseek-account/types'
 import type { AccountView, SignInAttemptId } from '../src/types.ts'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -15,15 +15,15 @@ function fixture() {
   const ctx = new Context()
   roots.push(ctx)
   const provider = {
-    getState: vi.fn<KinetickAccount['getState']>().mockResolvedValue(state),
-    getProfile: vi.fn<KinetickAccount['getProfile']>().mockResolvedValue({ status: 'failed' }),
-    getBalance: vi.fn<KinetickAccount['getBalance']>().mockResolvedValue(null),
-    getUnnotifiedBonuses: vi.fn<KinetickAccount['getUnnotifiedBonuses']>().mockResolvedValue(null),
-    ackBonusNotified: vi.fn<KinetickAccount['ackBonusNotified']>().mockResolvedValue(false),
-    startSignIn: vi.fn<KinetickAccount['startSignIn']>().mockResolvedValue(state),
-    cancelSignIn: vi.fn<KinetickAccount['cancelSignIn']>().mockResolvedValue(state),
-    signOut: vi.fn<KinetickAccount['signOut']>().mockResolvedValue(state),
-    watch: vi.fn<KinetickAccount['watch']>(),
+    getState: vi.fn<DeepSeekAccount['getState']>().mockResolvedValue(state),
+    getProfile: vi.fn<DeepSeekAccount['getProfile']>().mockResolvedValue({ status: 'failed' }),
+    getBalance: vi.fn<DeepSeekAccount['getBalance']>().mockResolvedValue(null),
+    getUnnotifiedBonuses: vi.fn<DeepSeekAccount['getUnnotifiedBonuses']>().mockResolvedValue(null),
+    ackBonusNotified: vi.fn<DeepSeekAccount['ackBonusNotified']>().mockResolvedValue(false),
+    startSignIn: vi.fn<DeepSeekAccount['startSignIn']>().mockResolvedValue(state),
+    cancelSignIn: vi.fn<DeepSeekAccount['cancelSignIn']>().mockResolvedValue(state),
+    signOut: vi.fn<DeepSeekAccount['signOut']>().mockResolvedValue(state),
+    watch: vi.fn<DeepSeekAccount['watch']>(),
   }
   ctx.provide('deepseekAccount', provider as never)
   return { ctx, provider, controller: new AccountController(ctx) }
@@ -51,7 +51,7 @@ it('delegates bonus reads and acknowledgements without altering their values', a
   const { provider, controller } = fixture()
   const accountId = 'account' as AccountUserId
   const orderId = 'order' as AccountBonusOrderId
-  const batch: AccountBonusBatch = { accountId, bonuses: [{ orderId, campaign: 'kh_login_bonus', amount: '5.00',
+  const batch: AccountBonusBatch = { accountId, bonuses: [{ orderId, campaign: 'dsh_login_bonus', amount: '5.00',
     currency: 'CNY', grantedAt: '2026-09-21T12:00:00Z', expiresAt: '2026-10-21T12:00:00Z', message: '已赠送您 5.00 元 KH 体验赠金。' }] }
   provider.getUnnotifiedBonuses.mockResolvedValueOnce(batch)
   expect(await controller.getUnnotifiedBonuses(client)).toBe(batch)

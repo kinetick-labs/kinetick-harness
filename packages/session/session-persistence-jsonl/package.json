@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-persistence-jsonl",
-  "description": "JSONL durable session persistence backend for the Kinetick Harness",
-  "version": "0.2.1-alpha.1",
+  "description": "JSONL durable session persistence backend for the KinetickHarness",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },

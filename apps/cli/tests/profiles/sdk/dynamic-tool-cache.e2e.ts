@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { TokenUsage } from '@kinetick-labs/kh-llm'
-import { KinetickHarness } from '@kinetick-labs/kh-sdk-client'
+import { DeepSeekHarness } from '@kinetick-labs/kh-sdk-client'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { describe, expect, it, onTestFinished } from 'vitest'
 
@@ -40,7 +40,7 @@ function totalInput(usage: TokenUsage): number {
   return usage.inputTokens + (usage.cacheReadTokens ?? 0) + (usage.cacheWriteTokens ?? 0)
 }
 
-describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with real Kinetick', () => {
+describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with real DeepSeek', () => {
   it.each([false, true])('keeps the preceding conversation cached after a tool addition (prompt update: %s)', { retry: 0 }, async (updatePrompt) => {
     const root = await mkdtemp(join(tmpdir(), 'kh-sdk-tool-cache-'))
     onTestFinished(async () => { await rm(root, { recursive: true, force: true }) })
@@ -55,14 +55,12 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('SDK native tool updates with rea
         models: [{ id: 'deepseek-flash', systemPromptUpdate: 'in-history', toolUpdate: 'addition-only' }],
       } },
       { id: 'tools', config: { mode: 'native' } },
-      { id: 'session-log-deepseek', disabled: true },
-      { id: 'plugin-package-inventory-deepseek', disabled: true },
       { insert: [{ id: 'sdk-dynamic-tool-cache-fixture', name: fixturePath, config: { evidencePath, callsPath, sampleLabel, updatePrompt } }] },
     ]))
-    const harness = new KinetickHarness({
+    const harness = new DeepSeekHarness({
       khBin, profile: 'sdk', patches: [patch], khHome: join(root, 'home'),
       cwd: root, processCwd: root, provider: 'deepseek-official', model: 'deepseek-flash',
-      env: { ...process.env, KH_TELEMETRY_DISABLED: '1', KH_PERMISSION_MODE: 'danger-full-access' },
+      env: { ...process.env, KH_PERMISSION_MODE: 'danger-full-access' },
       initializeTimeoutMs: 30_000,
     })
     onTestFinished(async () => { await harness.close() })

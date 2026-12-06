@@ -32,7 +32,7 @@ class RestartableServer {
       env: {
         ...process.env, NODE_OPTIONS: '',
         KH_HOME: join(this.world, 'home'), KH_AGENTS_HOME: join(this.world, 'agents'),
-        KH_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'keyless-server-restart-fixture',
+        DEEPSEEK_API_KEY: 'keyless-server-restart-fixture',
         DEEPSEEK_BASE_URL: this.modelUrl,
         KH_WEB_RESTART_HOLD_STARTUP: holdStartup ? '1' : '0',
       },

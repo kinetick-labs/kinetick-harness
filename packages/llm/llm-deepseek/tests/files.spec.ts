@@ -1,14 +1,13 @@
 /** Messages file-reference admission, bounded recovery and request-wide inline fallback. */
-import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AttachmentId, ImageVariantId } from '@kinetick-labs/kh-attachment'
 import type { ImageAttachmentRef, RequestImageAttachment } from '@kinetick-labs/kh-attachment'
 import { createAssistantMessage, createToolResultMessage, LlmError, ToolCallId } from '@kinetick-labs/kh-llm'
-import { KinetickFileId } from '../src/file-id.ts'
-import { KinetickFileStore } from '../src/file-store.ts'
+import { DeepSeekFileId } from '../src/file-id.ts'
+import { DeepSeekFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'
 import type { Options as Config } from '../src/config.ts'
-import { KinetickAdapter } from '../src/adapter.ts'
+import { DeepSeekAdapter } from '../src/adapter.ts'
 import { prepareImages } from '../src/images.ts'
 import { providerErrorDetail } from '../src/transport.ts'
 import { chunks, options, prepareExtensions, sse, textEvents, user, requestImageStore } from './helpers.ts'
@@ -28,18 +27,18 @@ function body(init: RequestInit | undefined): string {
 }
 const rejected = (message: string, status = 400) => new Response(JSON.stringify({ error: { type: 'invalid_request_error', message } }), { status })
 function harness(config: Config = {}) {
-  const ensureUploaded = vi.fn<KinetickFileStore['ensureUploaded']>(async image => ({
-    record: { fileId: KinetickFileId(image.attachment.attachmentId === ref.attachmentId ? 'file-a' : 'file-b') }, uploaded: false,
-  } as Awaited<ReturnType<KinetickFileStore['ensureUploaded']>>))
-  const invalidate = vi.fn<KinetickFileStore['invalidate']>(async () => {})
-  const files = Object.assign(new KinetickFileStore(), { ensureUploaded, invalidate })
+  const ensureUploaded = vi.fn<DeepSeekFileStore['ensureUploaded']>(async image => ({
+    record: { fileId: DeepSeekFileId(image.attachment.attachmentId === ref.attachmentId ? 'file-a' : 'file-b') }, uploaded: false,
+  } as Awaited<ReturnType<DeepSeekFileStore['ensureUploaded']>>))
+  const invalidate = vi.fn<DeepSeekFileStore['invalidate']>(async () => {})
+  const files = Object.assign(new DeepSeekFileStore(), { ensureUploaded, invalidate })
   const readImageRequest = vi.fn(async (attachment: ImageAttachmentRef) => version(attachment))
   // The codec and remote upload are the expensive boundaries; request projection and recovery stay real.
   const attachments = requestImageStore(readImageRequest)
   const prepare = vi.fn(prepareExtensions)
-  const adapter = new KinetickAdapter({
+  const adapter = new DeepSeekAdapter({
     options: () => resolveAdapterOptions(Object.assign({ baseURL: 'https://gateway.example/custom' }, config)),
-    resolveAuth: async () => ({ headers: { 'x-api-key': 'test-key' } }), resolveUserId: () => 'test-user' as AnonymousUserId, resolveAttachments: () => attachments,
+    resolveAuth: async () => ({ headers: { 'x-api-key': 'test-key' } }), resolveAttachments: () => attachments,
     resolveImageAccess: () => ({ readonlyPath: '/workspace/image.png' }), resolveFiles: () => files, prepareExtensions: prepare,
   })
   return { adapter, ensureUploaded, invalidate, readImageRequest, prepare }
@@ -103,7 +102,7 @@ describe('Messages Files requests', () => {
     vi.stubGlobal('fetch', fetchImpl)
     const h = harness()
     h.ensureUploaded
-      .mockResolvedValueOnce({ record: { fileId: KinetickFileId('file-a') }, uploaded: true } as Awaited<ReturnType<KinetickFileStore['ensureUploaded']>>)
+      .mockResolvedValueOnce({ record: { fileId: DeepSeekFileId('file-a') }, uploaded: true } as Awaited<ReturnType<DeepSeekFileStore['ensureUploaded']>>)
       .mockRejectedValueOnce(new LlmError('quota exhausted', 'FILES_API'))
     await chunks(h.adapter.stream(request([ref, second])))
     const init = fetchImpl.mock.calls[0]?.[1]

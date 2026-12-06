@@ -11,7 +11,6 @@ import type { Agent, AgentStatus } from '@kinetick-labs/kh-agent'
 import CommandRuntime from '@kinetick-labs/kh-commands'
 import SessionStore, { SessionId } from '@kinetick-labs/kh-session'
 import * as CommandFeedback from '@kinetick-labs/kh-command-feedback'
-import { getOrCreateAnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 
 let root: string | undefined
@@ -90,10 +89,9 @@ describe('/feedback real Loader composition through cordis.yml', () => {
     expect(context.commands.list(owner).map(command => command.name)).toContain('feedback')
 
     const accepted = await context.commands.execute(owner, '/feedback the diff view is unreadable', [], signal)
-    const userId = getOrCreateAnonymousUserId({ env: { KH_HOME: root } })
     expect(accepted?.result).toEqual({
       kind: 'success',
-      text: `Feedback recorded for session feedback-loader-agent\nAnonymous user: ${userId}.`,
+      text: 'Feedback recorded for session feedback-loader-agent.',
     })
     const rejected = await context.commands.execute(owner, '/feedback', [], signal)
     expect(rejected?.result).toEqual({

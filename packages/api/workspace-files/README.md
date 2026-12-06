@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-api-workspace-files
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Use this package to preview files readable through a Session's filesystem from the web client. It reads UTF-8 text by page, reads bounded byte windows or complete files, resolves related files from a base file's directory, and reports file metadata. Follow changes to a file or a directory's direct entries. File reads and watches may target paths outside the workspace; directory listing and watches remain workspace-scoped. The service exposes no mutation operation.
@@ -66,7 +64,7 @@ Every operation first uses `lstat` to reject a missing path or the wrong file ki
 | `maxLines` | `5000` | Default and largest page size in lines; a larger `limit` is refused |
 | `maxEntries` | `2000` | Cap on returned directory entries; the rest is dropped and reported cut |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-api-workspace-files) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-api-workspace-files) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Failures
 

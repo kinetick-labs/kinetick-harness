@@ -3,17 +3,13 @@
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
-
-- id: plugin-package-inventory-deepseek
-  disabled: true
-
 - insert:
     - id: llm-replay
       name: '@kinetick-labs/kh-llm-replay'
       config:
         providers:
           - id: deepseek-official
-            name: Kinetick
+            name: DeepSeek
             models:
               - id: deepseek-v4-flash
                 contextWindow: 1000000
@@ -26,8 +22,15 @@
       name: './web-search-error-fixture.mjs'
 
 - id: web-search-deepseek
+  disabled: false
   name: '@kinetick-labs/kh-web-search-deepseek'
   config:
     apiKey: snapshot-key
     # The fixture maps this recorded authority to its OS-assigned listener.
     baseURL: http://127.0.0.1:43118/anthropic/v1
+
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-flash

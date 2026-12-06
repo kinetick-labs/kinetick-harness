@@ -1,4 +1,4 @@
-/** Recorded read metadata and the file preview share syntax highlighting while CSV defaults to Spreakheet. */
+/** Recorded read metadata and the file preview share syntax highlighting while CSV defaults to Spreadsheet. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -70,7 +70,7 @@ it('replays highlighted Python stubs, PowerShell and CSV reads with their docume
       await page.locator('[data-files-entry="file"]').getByRole('button', { name: file.name, exact: true }).click()
       const viewer = preview.locator('[data-document-viewer-menu]')
       if (file.name === 'table.csv') {
-        await expect.poll(() => viewer.innerText()).toBe('Spreakheet')
+        await expect.poll(() => viewer.innerText()).toBe('Spreadsheet')
         await preview.locator('[data-excel-preview] canvas').first().waitFor()
         await viewer.click()
         await page.getByRole('menuitem', { name: 'Code', exact: true }).click()

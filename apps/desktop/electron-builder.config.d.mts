@@ -4,7 +4,7 @@ import type { AfterPackContext, BeforePackContext } from 'app-builder-lib'
 export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly artifactName: string
-  readonly protocols: readonly [{ readonly name: 'Kinetick Harness'; readonly schemes: readonly ['kh'] }]
+  readonly protocols: readonly [{ readonly name: 'KinetickHarness'; readonly schemes: readonly ['kh'] }]
   readonly directories: {
     readonly output: string
   }

@@ -1,7 +1,5 @@
 # Python SDK example
 
-English | [中文](README.zh.md)
-
 Runnable Python SDK example over the sole application launcher, `kh --profile sdk-minimal`. The Python client owns JSON-RPC stdio; the profile owns the agent composition, persistence, execution policy, and plugins.
 
 ## Run the minimal agent
@@ -23,7 +21,7 @@ The shipped [`@kinetick-labs/kh-sdk-minimal` bundle](../../../packages/bundle/sd
 
 - owner-scoped persistent `bash` on Linux/macOS or `pwsh` on Windows
 
-The bundle does not include `kh-base`, so every additional row is an explicit profile change. Runtime context, filesystem tools, local instruction discovery, compaction, settings, managed credentials, telemetry, Web tools, subagents, and the full default tool roster are absent. The tree retains SDK startup and JSON-RPC serving, one environment-configured Kinetick adapter, local execution, and JSONL persistence.
+The bundle does not include `kh-base`, so every additional row is an explicit profile change. Runtime context, filesystem tools, local instruction discovery, compaction, settings, managed credentials, telemetry, Web tools, subagents, and the full default tool roster are absent. The tree retains SDK startup and JSON-RPC serving, one environment-configured DeepSeek adapter, local execution, and JSONL persistence.
 
 The persistent PTY can modify any path available to the runtime process, so use a disposable checkout or container.
 

@@ -1,4 +1,4 @@
-/** Real CLI and Kinetick evidence for a GitHub webhook-created Session. */
+/** Real CLI and DeepSeek evidence for a GitHub webhook-created Session. */
 
 import type { ChildProcess } from 'node:child_process'
 import { spawn } from 'node:child_process'
@@ -375,7 +375,6 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('GitHub webhook through the real 
         KH_GITHUB_WEBHOOK_PORT: String(webhookPort),
         KH_GITHUB_WEBHOOK_SECRET: SECRET,
         KH_HOME: join(root, '.kh'),
-        KH_TELEMETRY_DISABLED: '1',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     })
@@ -453,7 +452,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('GitHub webhook through the real 
       const completed = await eventually(
         child,
         observation.text,
-        'a real Kinetick assistant response',
+        'a real DeepSeek assistant response',
         async () => await history(baseUrl, sessionId),
         page => assistantText(page).includes(MARKER),
         150_000,

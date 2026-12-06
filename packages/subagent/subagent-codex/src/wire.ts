@@ -261,14 +261,14 @@ export class CodexAppServerWire {
   }
 
   /**
-   * Perform the required app-server initialize/initialized hankhake.
+   * Perform the required app-server initialize/initialized handshake.
    * @param signal - unpublished-start cancellation.
    */
   async initialize(signal: AbortSignal): Promise<void> {
     object(await this.guarded(this.transport.request('initialize', {
       clientInfo: {
         name: 'kinetick-harness',
-        title: 'Kinetick Harness',
+        title: 'KinetickHarness',
         version: '0.0.1',
       },
       capabilities: {

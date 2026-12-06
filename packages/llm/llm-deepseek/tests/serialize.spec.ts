@@ -148,7 +148,7 @@ describe('Messages request conversion', () => {
       for (const messages of [history, [...history, assistant([{ type: 'text', text: 'next answer' }])]]) {
         expect(() => nativeBody(messages)).toThrow(expect.objectContaining({
           code: 'UNSUPPORTED_CONTENT',
-          message: 'Kinetick Messages cannot represent system update without a preceding user or tool-result turn',
+          message: 'DeepSeek Messages cannot represent system update without a preceding user or tool-result turn',
         }))
       }
       expect(JSON.stringify(history)).toBe(saved)
@@ -362,7 +362,7 @@ describe('Messages request conversion', () => {
     const messages = [user(), restored, result()]
     const onDegrade = vi.fn()
     const request = serialize(options({ model }), connection, messages, new Map(), () => undefined, onDegrade)
-    expect(onDegrade).toHaveBeenCalledExactlyOnceWith('Kinetick Messages replay: invalid signature')
+    expect(onDegrade).toHaveBeenCalledExactlyOnceWith('DeepSeek Messages replay: invalid signature')
     await expect(JSON.stringify(request.messages, null, 2) + '\n').toMatchFileSnapshot('expected/degraded-replay.json')
     expect(JSON.stringify(restored)).toBe(saved)
   })

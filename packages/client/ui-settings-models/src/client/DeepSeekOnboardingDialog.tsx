@@ -1,11 +1,10 @@
 /**
- * Official-Kinetick first-run step. Readiness comes from the same
+ * Official-DeepSeek first-run step. Readiness comes from the same
  * provider/settings/credential join as the Models page: any provider the user
  * can already talk to ends the step, and only a user with none is offered the
- * official Kinetick route. The step reuses that page's credential editor in
+ * official DeepSeek route. The step reuses that page's credential editor in
  * the onboarding plugin's shared modal, so the key is entered once.
  */
-import type { TrackProductEvent } from '@kinetick-labs/kh-client-product-analytics/client'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
@@ -18,12 +17,10 @@ import { ProviderEditor } from './ProviderEditor.tsx'
 import type {} from './slot-contract.ts'
 import type { en } from './locales.ts'
 import { OnboardingModal } from './OnboardingModal.tsx'
-import styles from './KinetickOnboardingDialog.module.css'
+import styles from './DeepSeekOnboardingDialog.module.css'
 
-/** Registration-side dependencies of {@link KinetickOnboardingDialog}. */
-export interface KinetickOnboardingInjected {
-  /** Desktop-only event collection. */
-  track?: TrackProductEvent
+/** Registration-side dependencies of {@link DeepSeekOnboardingDialog}. */
+export interface DeepSeekOnboardingInjected {
   /** Whether first-run setup should show automatically. Explicit requests remain available. */
   automatic: boolean
   hooks: {
@@ -41,21 +38,21 @@ export interface KinetickOnboardingInjected {
 }
 
 /** Slot owner props plus the feature's injected dependencies. */
-export type KinetickOnboardingDialogProps =
-  PropsRuntime<'settings.onboarding'> & PropsRenderSlots<'settings.models.sign-in'> & InjectFace<KinetickOnboardingInjected>
+export type DeepSeekOnboardingDialogProps =
+  PropsRuntime<'settings.onboarding'> & PropsRenderSlots<'settings.models.sign-in'> & InjectFace<DeepSeekOnboardingInjected>
 
 /* v8 ignore next 3 -- closed-union defaults only defend future source widening */
 function assertNever(_value: never): never {
-  throw new Error('unexpected Kinetick onboarding state')
+  throw new Error('unexpected DeepSeek onboarding state')
 }
 
 /**
- * Prompt a first-run user for the official Kinetick credential while no
+ * Prompt a first-run user for the official DeepSeek credential while no
  * provider can serve requests and that credential is writable.
  * @param props - settings-shell owner state and Models feature dependencies.
  * @returns the onboarding modal or null when onboarding needs no intervention.
  */
-export function KinetickOnboardingDialog(props: KinetickOnboardingDialogProps): ReactNode {
+export function DeepSeekOnboardingDialog(props: DeepSeekOnboardingDialogProps): ReactNode {
   const { complete, controller, useModels, operations, schema, t, renderSlot, automatic, explicit = false } = props
   const [apiKey, setApiKey] = useState(explicit)
   const state = useModels(snapshot => snapshot)
@@ -122,7 +119,6 @@ export function KinetickOnboardingDialog(props: KinetickOnboardingDialogProps): 
           readOnly={false}
           hideTitle
           credentialOnly
-          onSubmitCredential={() => { props.track?.('api_key_save_click', {}) }}
           credentialRequired
           autoFocusCredential
           cancelLabelKey="onboardingLater"

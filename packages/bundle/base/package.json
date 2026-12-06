@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-base",
   "description": "The shared kh core as a profile bundle: the first patch layer of base-backed profiles, inserting core rows over the empty profile root",
-  "version": "0.2.1-alpha.1",
+  "version": "0.2.1-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -51,7 +51,6 @@
     "@kinetick-labs/kh-compaction-tool-result-pruner": "workspace:*",
     "@kinetick-labs/kh-credentials-local": "workspace:*",
     "@kinetick-labs/kh-deepseek-llm-api-extensions": "workspace:*",
-    "@kinetick-labs/kh-plugin-package-inventory-deepseek": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-fs-observation-policy": "workspace:*",
     "@kinetick-labs/kh-fs-sandbox": "workspace:*",
@@ -72,12 +71,10 @@
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-checkpoint-policy": "workspace:*",
-    "@kinetick-labs/kh-session-log-deepseek": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@kinetick-labs/kh-session-query-sqlite": "workspace:*",
-    "@kinetick-labs/kh-session-telemetry-otel": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",
     "@kinetick-labs/kh-session-title-first-prompt-llm": "workspace:*",
     "@kinetick-labs/kh-skill": "workspace:*",
@@ -125,8 +122,7 @@
     "@kinetick-labs/kh-authorization": "workspace:*",
     "@kinetick-labs/kh-deepseek-account-platform": "workspace:*",
     "@kinetick-labs/kh-config-editor": "workspace:*",
-    "@kinetick-labs/kh-settings": "workspace:*",
-    "@kinetick-labs/kh-otel": "workspace:*"
+    "@kinetick-labs/kh-settings": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

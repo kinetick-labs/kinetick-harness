@@ -38,7 +38,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.tools.register(defineTool({
     name: 'present',
     description: 'Declare existing files as final deliverables for the user. '
-      + 'Use it when the user needs a separate file, especially Office documents, spreakheets, and slide decks; '
+      + 'Use it when the user needs a separate file, especially Office documents, spreadsheets, and slide decks; '
       + 'prefer your final response when that suffices. The user opens the current files; their contents are not copied.',
     parameters: {
       files: {

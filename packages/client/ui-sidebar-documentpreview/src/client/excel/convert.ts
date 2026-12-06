@@ -7,7 +7,7 @@ import { convertXls } from './xls.ts'
 import { convertDelimited } from './delimited.ts'
 
 /**
- * Decode spreakheet bytes without recalculating saved formulas.
+ * Decode spreadsheet bytes without recalculating saved formulas.
  * @param bytes - Borrowed complete file bytes.
  * @param format - Format selected by the registered filename suffix.
  * @param limits - File and matrix allocation limits.

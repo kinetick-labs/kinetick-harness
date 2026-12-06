@@ -1,9 +1,8 @@
 /** Prepared calls retain their endpoint and credential generation. */
 import { afterEach, expect, it } from 'vitest'
-import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
-import { KinetickAdapter } from '../src/index.ts'
+import { DeepSeekAdapter } from '../src/index.ts'
 import { Config, plainOptions, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek-api-key'
-import type { ResolvedKinetickOptions as KinetickConnectionOptions } from '@kinetick-labs/kh-llm-deepseek-api-key'
+import type { ResolvedDeepSeekOptions as DeepSeekConnectionOptions } from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { assemble, chunks, MODEL, options, server } from './helpers.ts'
 
 const close: (() => Promise<void>)[] = []
@@ -15,11 +14,10 @@ async function endpoint(...args: Parameters<typeof server>) {
   close.push(() => instance.close())
   return instance
 }
-function adapter(connection: () => KinetickConnectionOptions) {
-  return new KinetickAdapter({
+function adapter(connection: () => DeepSeekConnectionOptions) {
+  return new DeepSeekAdapter({
     options: connection,
     resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': `key-for-${snapshot.apiKeyEnv}` } }),
-    resolveUserId: () => '00000000-0000-4000-8000-000000000001' as AnonymousUserId,
     prepareExtensions: () => Promise.resolve({ fields: {}, accept: () => Promise.resolve() }),
   })
 }

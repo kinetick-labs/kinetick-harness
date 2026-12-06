@@ -1,7 +1,7 @@
 /** Account-route quota classification stays separate from API-key and third-party quota. */
 import { Context } from '@deepseek-ai/cordis'
 import { BlockAssembler, LlmRuntime } from '@kinetick-labs/kh-llm'
-import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
 import * as ApiKey from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { afterEach, expect, it, vi } from 'vitest'
 import * as Account from '../src/index.ts'
@@ -28,7 +28,7 @@ async function routeFor(token: string | undefined, provider: 'deepseek-account' 
   ctx.provide('deepseekAccount', {
     resolveToken: async (_baseURL: string): Promise<string | undefined> => token,
     rejectToken: async (_token: string): Promise<void> => {},
-  } as KinetickAccount)
+  } as DeepSeekAccount)
   await ctx.plugin(provider === 'deepseek-account' ? Account : ApiKey)
   return ctx
 }
@@ -66,7 +66,7 @@ it('still expires the stored credential on an account-route 401', async () => {
   ctx.provide('deepseekAccount', {
     resolveToken: async (_baseURL: string): Promise<string | undefined> => 'account-token',
     rejectToken: (token: string): Promise<void> => rejectToken(token),
-  } as KinetickAccount)
+  } as DeepSeekAccount)
   await ctx.plugin(Account)
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('Unauthorized', { status: 401 }))
   await expect(finishOf(ctx, 'deepseek-account')).resolves.toMatchObject({

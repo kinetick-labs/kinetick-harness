@@ -15070,7 +15070,7 @@
         ]
       },
       "names": [
-        "packages/web/web-search-deepseek/src/provider.ts#KinetickSearchLlmRequest"
+        "packages/web/web-search-deepseek/src/provider.ts#DeepSeekSearchLlmRequest"
       ],
       "sources": [
         "packages/web/web-search-deepseek/src/provider.ts"

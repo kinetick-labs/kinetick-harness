@@ -28,7 +28,7 @@ export const inject: string[] = []
 
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** Kinetick Harness home directory exposed as `KH_HOME`; defaults to `$KH_HOME` or `~/.kh`. */
+  /** KinetickHarness home directory exposed as `KH_HOME`; defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
 }
 

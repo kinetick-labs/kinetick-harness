@@ -4,7 +4,7 @@ import z from '@deepseek-ai/schemastery'
 import { credentialRef, type CredentialRef } from '@kinetick-labs/kh-credentials'
 import type { LaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { deepSeekConfigFields, type Config as ProtocolConfig, plainOptions as protocolOptions, resolveAdapterOptions as resolveProtocolOptions } from '@kinetick-labs/kh-llm-deepseek'
-import type { Options as ProtocolOptions, KinetickConnectionOptions } from '@kinetick-labs/kh-llm-deepseek'
+import type { Options as ProtocolOptions, DeepSeekConnectionOptions } from '@kinetick-labs/kh-llm-deepseek'
 
 /** Messages configuration with a per-request API-key reference. */
 export interface Config extends ProtocolConfig {
@@ -18,7 +18,7 @@ export const Config = z.object({
 /** Plain deployment inputs for the API-key provider. */
 export type Options = ProtocolOptions & { apiKeyEnv?: string }
 /** Endpoint and credential reference captured from the same configuration generation. */
-export interface ResolvedKinetickOptions extends KinetickConnectionOptions {
+export interface ResolvedDeepSeekOptions extends DeepSeekConnectionOptions {
   /** Credential reference used only for this connection snapshot. */
   apiKeyEnv: CredentialRef
 }
@@ -34,6 +34,6 @@ export function plainOptions(config: Config): Options {
  * @param environment - application launch environment.
  * @returns validated endpoint facts and the matching credential reference.
  */
-export function resolveAdapterOptions(config: Options, environment?: LaunchEnvironmentSnapshot): ResolvedKinetickOptions {
+export function resolveAdapterOptions(config: Options, environment?: LaunchEnvironmentSnapshot): ResolvedDeepSeekOptions {
   return { ...resolveProtocolOptions(config, environment), apiKeyEnv: credentialRef(config.apiKeyEnv ?? 'DEEPSEEK_API_KEY') }
 }

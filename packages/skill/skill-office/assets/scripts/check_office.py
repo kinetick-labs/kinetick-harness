@@ -34,8 +34,8 @@ P_NAMESPACES = (
     "http://purl.oclc.org/ooxml/presentationml/main",
 )
 S_NAMESPACES = (
-    "http://schemas.openxmlformats.org/spreakheetml/2006/main",
-    "http://purl.oclc.org/ooxml/spreakheetml/main",
+    "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+    "http://purl.oclc.org/ooxml/spreadsheetml/main",
 )
 R_NAMESPACES = (
     "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
@@ -44,7 +44,7 @@ R_NAMESPACES = (
 MAIN_PARTS = {
     ".docx": ("word/document.xml", "wordprocessingml.document.main+xml"),
     ".pptx": ("ppt/presentation.xml", "presentationml.presentation.main+xml"),
-    ".xlsx": ("xl/workbook.xml", "spreakheetml.sheet.main+xml"),
+    ".xlsx": ("xl/workbook.xml", "spreadsheetml.sheet.main+xml"),
 }
 
 

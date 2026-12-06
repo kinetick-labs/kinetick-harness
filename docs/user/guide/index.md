@@ -1,14 +1,12 @@
 # Use the Web UI
 
-English | [中文](index.zh.md)
-
 Start the Web UI through the [root README](../../../README.md#run); the command prints its URL. This guide begins after that server is running. The `kh` process uses its invoking directory as the default filesystem location, but a fresh Web UI has no selected workspace until you add one.
 
 ## Configure a model
 
-Open **Settings → Models**, enter a [Kinetick API key](https://platform.deepseek.com/), and save it. The model route becomes usable immediately without restarting the server.
+Open **Settings → Models** and save a provider. OpenAI, OpenRouter, a local OpenAI-compatible server, and a DeepSeek API key are separate routes; none is selected until you save one. The model route becomes usable on the next request without restarting the server.
 
-The [model configuration guide](./providers.md) covers other providers and custom OpenAI-compatible endpoints.
+The [model configuration guide](./providers.md) covers those providers, Claude Code and Codex delegation, and GitHub Copilot on the pi-ai route.
 
 ## Choose a workspace
 
@@ -27,5 +25,6 @@ The agent can read and edit workspace files, run commands, delegate work, and ma
 - [Configure models](./providers.md)
 - [Use the Python SDK](./python-sdk.md)
 - [Publish the Web UI behind a reverse proxy](./public-deployments.md)
+- [Data and network](./privacy.md)
 - [Use other CLI modes](../../../apps/cli/README.md)
 - [Develop a plugin](../develop/basic/index.md)

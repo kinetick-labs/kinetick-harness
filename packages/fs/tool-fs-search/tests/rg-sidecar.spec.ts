@@ -80,11 +80,11 @@ describe('ripgrep resolution', () => {
 
   it('uses the unpacked executable path for an Electron ASAR dependency', async () => {
     Reflect.defineProperty(process.versions, 'electron', { configurable: true, value: '44.0.0' })
-    dependency.rgPath = '/Applications/Kinetick Harness.app/Contents/Resources/app.asar/kh/node_modules/@vscode/ripgrep/bin/rg'
+    dependency.rgPath = '/Applications/KinetickHarness.app/Contents/Resources/app.asar/kh/node_modules/@vscode/ripgrep/bin/rg'
     const { resolveRgPath } = await import('@kinetick-labs/kh-tool-fs-search')
 
     await expect(resolveRgPath()).resolves.toBe(
-      '/Applications/Kinetick Harness.app/Contents/Resources/app.asar.unpacked/kh/node_modules/@vscode/ripgrep/bin/rg',
+      '/Applications/KinetickHarness.app/Contents/Resources/app.asar.unpacked/kh/node_modules/@vscode/ripgrep/bin/rg',
     )
   })
 })

@@ -16,13 +16,6 @@
 
     - id: deepseek-llm-api-extensions
       name: '@kinetick-labs/kh-deepseek-llm-api-extensions'
-
-    - id: session-log-deepseek
-      name: '@kinetick-labs/kh-session-log-deepseek'
-
-    - id: plugin-package-inventory-deepseek
-      name: '@kinetick-labs/kh-plugin-package-inventory-deepseek'
-
     - id: llm-deepseek
       name: '@kinetick-labs/kh-llm-deepseek-api-key'
       config:
