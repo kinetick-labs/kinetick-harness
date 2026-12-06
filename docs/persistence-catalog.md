@@ -1321,7 +1321,7 @@ Source: [`packages/core/session/src/types.ts:302`](../packages/core/session/src/
 
 ```ts persistence-catalog
 /** Secret-free auxiliary Kinetick search request recorded before dispatch. */
-'web/deepseek-search-llm-request': KinetickSearchLlmRequest
+'web/deepseek-search-llm-request': DeepSeekSearchLlmRequest
 ```
 
 Source: [`packages/web/web-search-deepseek/src/provider.ts:90`](../packages/web/web-search-deepseek/src/provider.ts)
@@ -3592,7 +3592,7 @@ Sources: [`packages/subagent/subagent/src/descriptor.ts:76`](../packages/subagen
 
 <a id="persistence-type-packageswebweb-search-deepseeksrcprovidertsdeepseeksearchllmrequest"></a>
 
-### `KinetickSearchLlmRequest`
+### `DeepSeekSearchLlmRequest`
 
 SHA-256: `abd6ca62a5ab166553848324a23fef90eed7f59c8021bd63e7ea5bc6fd666b0c`
 
@@ -9932,7 +9932,7 @@ SHA-256: `0c556c9b9f2a96238a6b9bbb99e748206cbff2ed6203041c9571f04ae5802f52`
 
 | Property | Presence | Type |
 |---|---|---|
-| `data` | required | [`KinetickSearchLlmRequest`](#persistence-type-sha256-abd6ca62a5ab166553848324a23fef90eed7f59c8021bd63e7ea5bc6fd666b0c) |
+| `data` | required | [`DeepSeekSearchLlmRequest`](#persistence-type-sha256-abd6ca62a5ab166553848324a23fef90eed7f59c8021bd63e7ea5bc6fd666b0c) |
 | `ignorable` | optional | `true` |
 | `seq` | required | `number` |
 | `time` | required | `number` |

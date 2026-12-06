@@ -6,7 +6,7 @@ import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-tes
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import * as FsPolicy from '@kinetick-labs/kh-fs-observation-policy'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 
 /**
@@ -19,7 +19,7 @@ export async function fsHarness(fsCwd: string, persona = ''): Promise<Context> {
   await mountAgentLoopTestDependencies(ctx, { systemPrompt: { personaPrefix: persona } })
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(LlmKinetick)
+  await ctx.plugin(LlmDeepSeek)
   await ctx.plugin(LocalFileSystem, { cwd: fsCwd })
   await ctx.plugin(WorkingDirectory, { defaultDirectory: fsCwd })
   await ctx.plugin(FsPolicy)

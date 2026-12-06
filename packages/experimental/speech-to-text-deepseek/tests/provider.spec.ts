@@ -2,7 +2,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import { credentialKey, credentialRef } from '@kinetick-labs/kh-credentials'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
-import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
 import SpeechToText, { SpeechTranscriptionError } from '@kinetick-labs/kh-experimental-speech-to-text'
 import type { SpeechPreparationState, SpeechProviderId } from '@kinetick-labs/kh-experimental-speech-to-text/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
@@ -24,7 +24,7 @@ function account(signedIn: boolean) {
     },
   }
   return {
-    service: service as Partial<KinetickAccount> as KinetickAccount, rejected,
+    service: service as Partial<DeepSeekAccount> as DeepSeekAccount, rejected,
     signIn: () => { current = true },
     signOut: () => { current = false; revoked.abort(); revoked = new AbortController() },
   }
@@ -42,7 +42,7 @@ async function rejection(pending: Promise<unknown>): Promise<SpeechTranscription
 interface Setup {
   /** Deployment both kinds are connected to. */
   readonly baseURL: string
-  readonly account?: KinetickAccount
+  readonly account?: DeepSeekAccount
   /** Stored API keys by reference. */
   readonly stored?: Record<string, string>
   /** Settings of the connected account route; a throw marks the kind unresolved. */

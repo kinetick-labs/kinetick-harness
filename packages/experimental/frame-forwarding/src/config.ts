@@ -22,7 +22,7 @@ export interface Config {
   maxBytes: 'auto' | number
   /**
    * Deadline for adapter detection, native frame delivery including each Desktop shared-texture exchange, producer
-   * hankhakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
+   * handshakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
    * 30000 of them, Desktop's limit.
    */
   requestTimeoutMs: number

@@ -7,7 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import { KinetickAdapter, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek'
+import { DeepSeekAdapter, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import * as SubagentSpawn from '@kinetick-labs/kh-subagent-spawn-in-process'
@@ -36,7 +36,7 @@ it('continues the parent through default Messages after a reasoning-bearing cont
     })
     const { requests } = http
     const connection = resolveAdapterOptions({ baseURL: http.url })
-    const adapter = new KinetickAdapter({
+    const adapter = new DeepSeekAdapter({
       options: () => connection,
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }),
       prepareExtensions: () => Promise.resolve({ fields: {}, accept: () => Promise.resolve() }),

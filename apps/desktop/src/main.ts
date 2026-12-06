@@ -559,7 +559,7 @@ async function main(): Promise<void> {
     return next.promise
   }
   const platformView = new DesktopPlatformView(join(app.getAppPath(), 'lib', 'preload-platform-account.cjs'),
-    () => locale.id === 'zh-CN' ? 'zh_CN' : 'en_US', process.platform === 'win32' ? 'win32' : 'darwin',
+    () => 'en_US', process.platform === 'win32' ? 'win32' : 'darwin',
     owner => isMandatory() || updateOverlays.input(owner).blocked)
   const backend = new DesktopBackendController((onFailure) => {
     const host = new DesktopHostProcess(resources.node, resources.kh, activeProject, {
@@ -1376,6 +1376,8 @@ async function main(): Promise<void> {
     // Windows draws its menu bar in the window, so the native application menu is dev-only there
     // and the Hosts section has to ride in the Application popup instead.
     ...process.platform === 'win32' ? [hostsSection()] : [],
+    ...development ? [
+      { type: 'separator' as const },
       { label: currentDesktopLocale().messages.reloadPageMenu, role: 'reload' as const },
       { label: currentDesktopLocale().messages.restartAppHostMenu, click: () => {
         if (quitting) return

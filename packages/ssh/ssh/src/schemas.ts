@@ -87,7 +87,7 @@ export const spawnSchema = z.object({
     shellActivity: z.boolean().optional(),
   }).strict().optional(),
 }).strict().refine(value => (value.stdio === undefined) !== (value.terminal === undefined), 'select ordinary or terminal execution')
-/** Connection hankhake binds sockets and workspace to one helper process. */
+/** Connection handshake binds sockets and workspace to one helper process. */
 export const helloSchema = z.object({
   protocol: z.literal(SSH_PROTOCOL_VERSION), hash: z.string().regex(/^[0-9a-f]{64}$/),
   kind: z.enum(['node-script', 'executable']), platform: z.enum(['linux', 'darwin']),

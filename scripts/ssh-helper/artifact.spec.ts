@@ -86,7 +86,7 @@ it('publishes only a complete clean-source matrix with native and no-Node eviden
   const test = await fixture()
   const archives = join(test.root, 'release')
   await mkdir(archives)
-  const checks = ['executable-hankhake', 'guarded-files-and-streams', 'managed-process-output', 'process-cancellation', 'native-pty', 'native-flock', 'embedded-ptc-and-deadline', 'sandbox-enforcement']
+  const checks = ['executable-handshake', 'guarded-files-and-streams', 'managed-process-output', 'process-cancellation', 'native-pty', 'native-flock', 'embedded-ptc-and-deadline', 'sandbox-enforcement']
   for (const target of SSH_HELPER_TARGETS) {
     const parent = join(test.root, target)
     await mkdir(parent)

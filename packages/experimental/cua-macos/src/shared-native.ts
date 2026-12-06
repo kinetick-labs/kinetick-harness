@@ -17,7 +17,7 @@ const Ready = z.object({
   pid: z.number().int().positive(), instanceId: z.string().min(1),
 }).strict()
 const Refusal = z.object({ type: z.literal('error'), code: z.string().min(1), message: z.string() }).strict()
-const hankhakeByteLimit = 8192
+const handshakeByteLimit = 8192
 type LauncherExit = [PromiseSettledResult<SubprocessOutcome>, PromiseSettledResult<boolean>]
 interface RuntimeLocation { helperPath: string; runtimeKey: string; directory: string }
 
@@ -195,7 +195,7 @@ class SharedNativeChannel implements NativeChannel {
     this.startup.signal.throwIfAborted()
     const socket = new Socket()
     this.socket = socket
-    const hankhake: PromiseWithResolvers<void> = Promise.withResolvers()
+    const handshake: PromiseWithResolvers<void> = Promise.withResolvers()
     const ended: PromiseWithResolvers<void> = Promise.withResolvers()
     this.socketClosed = ended.promise
     void ended.promise.catch(() => {})
@@ -205,12 +205,12 @@ class SharedNativeChannel implements NativeChannel {
     const admission: { status: 'pending' | 'accepted' | 'refused' } = { status: 'pending' }
     const abort = (): void => { socket.destroy(asError(this.startup.signal.reason)) }
     this.startup.signal.addEventListener('abort', abort, { once: true })
-    socket.on('error', (error: Error) => { socketError = error; hankhake.reject(error) })
+    socket.on('error', (error: Error) => { socketError = error; handshake.reject(error) })
     socket.on('end', () => { peerEnded = true })
     socket.on('close', () => {
       this.startup.signal.removeEventListener('abort', abort)
       const error = socketError ?? (peerEnded ? undefined : transportError('NATIVE_EOF', 'Native socket closed without cleanup acknowledgement'))
-      hankhake.reject(error ?? transportError('NATIVE_EOF', 'Native socket ended before its hankhake'))
+      handshake.reject(error ?? transportError('NATIVE_EOF', 'Native socket ended before its handshake'))
       if (error) ended.reject(error)
       else ended.resolve()
     })
@@ -225,9 +225,9 @@ class SharedNativeChannel implements NativeChannel {
     const receive = (chunk: Buffer): void => {
       const newline = chunk.indexOf(10)
       const length = newline < 0 ? chunk.length : newline + 1
-      if (bytes.length + length > hankhakeByteLimit) {
+      if (bytes.length + length > handshakeByteLimit) {
         admission.status = 'refused'
-        socket.destroy(transportError('NATIVE_PROTOCOL', 'Native hankhake exceeded its byte limit'))
+        socket.destroy(transportError('NATIVE_PROTOCOL', 'Native handshake exceeded its byte limit'))
         return
       }
       bytes = Buffer.concat([bytes, chunk.subarray(0, length)])
@@ -241,22 +241,22 @@ class SharedNativeChannel implements NativeChannel {
           return
         }
         const ready = Ready.parse(value)
-        if (ready.runtimeKey !== runtimeKey) throw transportError('NATIVE_PROTOCOL', 'Native hankhake returned a different runtime identity')
+        if (ready.runtimeKey !== runtimeKey) throw transportError('NATIVE_PROTOCOL', 'Native handshake returned a different runtime identity')
         admission.status = 'accepted'
         socket.removeListener('data', receive)
         this.startup.signal.removeEventListener('abort', abort)
         if (chunk.length > length) this.stdout.write(chunk.subarray(length))
         socket.pipe(this.stdout, { end: false })
-        hankhake.resolve()
+        handshake.resolve()
       } catch (error) {
         admission.status = 'refused'
-        socket.destroy(transportError('NATIVE_PROTOCOL', 'Native helper refused or returned an invalid hankhake', error))
+        socket.destroy(transportError('NATIVE_PROTOCOL', 'Native helper refused or returned an invalid handshake', error))
       }
     }
     socket.on('data', receive)
     socket.connect(path)
     try {
-      await untilAbort(hankhake.promise, this.startup.signal)
+      await untilAbort(handshake.promise, this.startup.signal)
       return socket
     } catch (error) {
       socket.destroy()

@@ -135,7 +135,7 @@
     {"digest":"237c004c73b6b288246816e0d7fde16e09c63a47aa3b1227383d7afe58666163","names":[],"sources":[]},
     {"digest":"23c7cce57d20589897f4e2bd5898affc6fc611b87cd0cc8b95be1cfdd8b3a7eb","names":["packages/llm/llm/src/message.ts#Message"],"sources":["packages/llm/llm/src/message.ts"]},
     {"digest":"23cf7e0cf3fec1283b60fa15713506169bc9c079a08e124d1cb9733baca80b40","names":["event:system/message.data.message.source"],"sources":[]},
-    {"digest":"2517ba143a271508d3ca35126d5aca8f7f1facf5aaddce4adf011832042fa2b9","names":["packages/web/web-search-deepseek/src/provider.ts#KinetickSearchLlmRequest"],"sources":["packages/web/web-search-deepseek/src/provider.ts"]},
+    {"digest":"2517ba143a271508d3ca35126d5aca8f7f1facf5aaddce4adf011832042fa2b9","names":["packages/web/web-search-deepseek/src/provider.ts#DeepSeekSearchLlmRequest"],"sources":["packages/web/web-search-deepseek/src/provider.ts"]},
     {"digest":"254dce209e735f9cb6f6b7aec0354712b1611759ec02af4d35a96f2081e666f6","names":[],"sources":[]},
     {"digest":"26718e15e7e395bce9642dba5bbe09b3b1a4ce2213d20d566cd9207d7fc5fb78","names":["event:approval/policy"],"sources":[]},
     {"digest":"26c879bdd130e8b8683a6ce588414fad2244783d6573ca399fa0de184a2b0bb1","names":[],"sources":[]},

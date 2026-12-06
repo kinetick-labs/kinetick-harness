@@ -35,9 +35,7 @@ export class RemoteConfig extends Service {
     super(ctx, 'remoteConfig')
     ctx.effect(() => {
       this.controller = new ConfigController(config, new DomainCache(ctx.storageDomain), logger,
-        (settings, signal) => requestConfiguration(settings, signal, {
-          userId: async () => (await ctx.get('deepseekAccount')?.getDeviceIdentity())?.userId,
-        }))
+        (settings, signal) => requestConfiguration(settings, signal))
       return () => this.controller.stop()
     })
   }

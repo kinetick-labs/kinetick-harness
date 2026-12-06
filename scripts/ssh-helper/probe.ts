@@ -1,4 +1,4 @@
-/** Short hankhake against an actual executable, with bounded process ownership. */
+/** Short handshake against an actual executable, with bounded process ownership. */
 import { spawn } from 'node:child_process'
 import { z } from 'zod'
 import { SshRpcPeer, SSH_PROTOCOL_VERSION } from '../../packages/ssh/ssh/src/protocol.ts'
@@ -7,8 +7,8 @@ import { helloSchema } from '../../packages/ssh/ssh/src/schemas.ts'
 /**
  * Run a packaged helper and read its runtime version through the private wire protocol.
  * @param executable - physical executable under test.
- * @param workspace - existing directory supplied for the hankhake.
- * @returns the validated hankhake after the helper has exited.
+ * @param workspace - existing directory supplied for the handshake.
+ * @returns the validated handshake after the helper has exited.
  */
 export async function probeHelper(executable: string, workspace: string): Promise<z.infer<typeof helloSchema>> {
   const child = spawn(executable, [], { cwd: workspace, env: { ...process.env, NODE_OPTIONS: '--disable-sigusr1' }, stdio: ['pipe', 'pipe', 'pipe'] })
@@ -34,7 +34,7 @@ export async function probeHelper(executable: string, workspace: string): Promis
   } catch (error) {
     child.kill('SIGTERM')
     await closed.catch(() => {})
-    throw new Error(`SSH helper hankhake failed: ${diagnostic}`, { cause: error })
+    throw new Error(`SSH helper handshake failed: ${diagnostic}`, { cause: error })
   } finally {
     clearTimeout(force)
     rpc.close()

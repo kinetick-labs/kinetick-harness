@@ -5,7 +5,7 @@
  * invalidated settlement that stops the channel before releasing the frame, a rejected presentation that keeps the
  * sink, a disconnected sink that is detached, answers inside `present`, ABI checks that refuse a sink of another magic
  * or of version 1 or 3, argument checks, the sink references of attaching and presenting, and settlements that arrive
- * after the receiver was closed and collected. On Windows, a receiver closes without waiting out the hankhake of a
+ * after the receiver was closed and collected. On Windows, a receiver closes without waiting out the handshake of a
  * connected client that has not sent its hello. With Desktop's addons built, frames cross Desktop's real hop sink into
  * Desktop's ingress.
  */
@@ -332,7 +332,7 @@ describe.skipIf(!supported)('Desktop sink bridge of the built frame-forwarding r
     }, { timeout: 10_000 })
   }, 30_000)
 
-  it.runIf(process.platform === 'win32')('closes without waiting out the hankhake of a client that has not sent its hello', async () => {
+  it.runIf(process.platform === 'win32')('closes without waiting out the handshake of a client that has not sent its hello', async () => {
     const { receiver } = channel('rx-silent')
     // A connected pipe client that never says hello, like a producer still creating its D3D11 device.
     const client = connect(receiver.tx.split('|').at(-1)!)
@@ -341,7 +341,7 @@ describe.skipIf(!supported)('Desktop sink bridge of the built frame-forwarding r
     await new Promise(resolve => setTimeout(resolve, 300))
     const started = performance.now()
     await receiver.close()
-    // The hankhake deadline is the 10 s readback timeout.
+    // The handshake deadline is the 10 s readback timeout.
     expect(performance.now() - started).toBeLessThan(5_000)
     client.destroy()
   }, 30_000)

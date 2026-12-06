@@ -344,7 +344,7 @@ function createGzipMiddleware(config: ResolvedConfig): NodeMiddleware {
  * Read one TLS material file for activation. The error names the config field
  * and the resolved path; empty content is rejected here because node:tls
  * silently accepts it, which would bind a listener that can never complete a
- * hankhake.
+ * handshake.
  * @param field - the config field being read, for the diagnostic.
  * @param path - absolute path to read.
  * @returns the file's text.
@@ -456,9 +456,9 @@ export class WebServer extends Service {
   private readonly upgradedSockets = new Set<Duplex>()
   /**
    * Raw connections of a TLS listener, held until they close. A TLS connection
-   * joins closeAllConnections()'s table only once its hankhake completes, so a
-   * socket still hankhaking — or one whose peer never sends a ClientHello —
-   * would otherwise keep `close()` waiting on the TLS hankhake timeout. Empty
+   * joins closeAllConnections()'s table only once its handshake completes, so a
+   * socket still handshaking — or one whose peer never sends a ClientHello —
+   * would otherwise keep `close()` waiting on the TLS handshake timeout. Empty
    * for the plain listener, whose connections closeAllConnections() reaches.
    */
   private readonly tlsConnections = new Set<Duplex>()
@@ -753,7 +753,7 @@ export class WebServer extends Service {
       })
 
       // Node does not include upgraded sockets in closeAllConnections(), and a TLS
-      // connection joins that table only after its hankhake. The service owns both
+      // connection joins that table only after its handshake. The service owns both
       // kinds with the other connections, so it tracks and destroys them explicitly.
       return async () => {
         const serverClosed = new Promise<void>((resolve) => {

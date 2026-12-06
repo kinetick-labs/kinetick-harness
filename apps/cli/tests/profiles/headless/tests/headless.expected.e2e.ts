@@ -154,7 +154,7 @@ async function deepseekDefaultsServer(
 }
 
 /** Script Chat Completions responses in request order: `read`, then `snapshot_ping`, then text. */
-async function piAiConversationServer(): Promise<KinetickDefaultsServer> {
+async function piAiConversationServer(): Promise<DeepSeekDefaultsServer> {
   const requests: JsonObject[] = []
   const agentReplies = [
     { tool_calls: [{ index: 0, id: 'call_read', type: 'function', function: { name: 'read', arguments: '{"file_path":"task.txt"}' } }] },

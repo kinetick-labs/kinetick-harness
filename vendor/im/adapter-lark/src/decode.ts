@@ -876,7 +876,7 @@ function escapeRegExp(value: string): string {
  * The mention flags (`self`, `all`, `users`).
  *
  * @param mentions - the message's mentions.
- * @param bot - receiving bot (`selfId` is the open id the hankhake learned).
+ * @param bot - receiving bot (`selfId` is the open id the handshake learned).
  * @returns the flags.
  */
 function mentionFlags(mentions: WireMention[], bot: LarkBot): InboundMessage['mentions'] {

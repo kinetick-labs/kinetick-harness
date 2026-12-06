@@ -161,7 +161,7 @@ void write_extras(const std::string& directory) {
   append(directory, "goodbye.padded.bin", odd_goodbye, true);
   append(directory, "hello.padded.bin", make_hello(), true);
 
-  // Credentials the endpoint parser accepts, one it must refuse, and connection identifiers the hankhake parses.
+  // Credentials the endpoint parser accepts, one it must refuse, and connection identifiers the handshake parses.
   const std::string secret(64, 'k');
   write_bytes(directory, "credential-valid.bin", "1|4321|" + secret + "|frame-forwarding");
   write_bytes(directory, "credential-short-token.bin", "1|4321|" + secret.substr(1) + "|frame-forwarding");

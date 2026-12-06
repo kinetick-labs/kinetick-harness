@@ -48,7 +48,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
       inject: { hooks: { tabInfo: SlotHookFactory<'sidebar.right.tab.document', UseSidebarRightTabInfo> } }
     }
     /** Browser workbook presentation used after native rendering fails. */
-    'sidebar.right.tab.document.office.spreakheet': {
+    'sidebar.right.tab.document.office.spreadsheet': {
       kind: 'keyed'
       scope: 'session'
       owner: DocumentBodyOwner
@@ -75,7 +75,7 @@ export interface OfficeBodyInjected extends OfficeLoadInjected {
 /** Office body inputs and its private fallback views. */
 export type OfficeBodyProps = DocumentPreviewProps & PropsStore<OfficeStore> & OfficeBodyInjected
   & PropsLocale<'sidebarOffice'> & PropsRenderSlots<'sidebar.right.tab.document.office.pdf' | 'sidebar.right.tab.document.office.native'
-    | 'sidebar.right.tab.document.office.spreakheet'>
+    | 'sidebar.right.tab.document.office.spreadsheet'>
 
 /**
  * Load one Office revision and preserve its result while its tab remains open.
@@ -110,15 +110,15 @@ function OfficeFallbackBody(props: OfficeBodyProps): ReactNode {
   }
   if (file === undefined) return <LoadingIndicator label={t('loading')} />
   return <div className={css.body}>
-    {props.renderSlot(officeFallback(hostFileOf(resourceAddress).path) === 'spreakheet'
-      ? 'sidebar.right.tab.document.office.spreakheet' : 'sidebar.right.tab.document.office.pdf', {
+    {props.renderSlot(officeFallback(hostFileOf(resourceAddress).path) === 'spreadsheet'
+      ? 'sidebar.right.tab.document.office.spreadsheet' : 'sidebar.right.tab.document.office.pdf', {
       resourceAddress, content: { kind: 'bytes', data: file.data }, wrap: props.wrap, scrollportRef: props.scrollportRef,
       addResource: props.addResource, setResources: props.setResources,
     }, { entryKey: '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office', hookContext: props.useTabInfo })}
   </div>
 }
 
-/** Offer Desktop native rendering while retaining the existing PDF and spreakheet implementations.
+/** Offer Desktop native rendering while retaining the existing PDF and spreadsheet implementations.
  * @param props - Versioned document request and renderer-owned fallback state.
  * @returns Native body when registered and available for this revision, otherwise the format-specific fallback.
  */

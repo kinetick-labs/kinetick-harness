@@ -23,7 +23,7 @@ export interface AuthRequestOverrides {
 }
 
 /**
- * Build the hankhake request a host sends.
+ * Build the handshake request a host sends.
  * @param limits - the limits this host negotiates for the connection.
  * @param overrides - the protocol, capability lists, host identity or mechanisms a spec pins.
  * @returns the `auth` request body.
@@ -46,7 +46,7 @@ export interface AuthReplyOverrides {
 }
 
 /**
- * Build the hankhake reply of a daemon that confines nothing by default.
+ * Build the handshake reply of a daemon that confines nothing by default.
  * @param capabilities - the platform, working directory and sandbox capability this daemon reports.
  * @param overrides - the protocol, capability list or identity a spec pins.
  * @returns the reply fields a spec answers `auth` with.

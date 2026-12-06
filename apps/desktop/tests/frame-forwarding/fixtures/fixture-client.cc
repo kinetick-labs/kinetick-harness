@@ -91,7 +91,7 @@ std::string refusal(const Packet& packet) {
   if (reason == reject_credential) return "Frame-forwarding TX credential was rejected";
   if (reason == reject_closed) return "Frame-forwarding channel is closed";
   if (reason.rfind(reject_protocol, 0) == 0) return "Frame-forwarding " + reason;
-  return "Frame-forwarding receiver rejected hankhake";
+  return "Frame-forwarding receiver rejected handshake";
 }
 #if defined(__APPLE__)
 void set_number(CFMutableDictionaryRef dictionary, CFStringRef key, int64_t value) {
@@ -126,7 +126,7 @@ static kh_frame_forwarding_client* connect_impl(const char* endpoint_text, void*
     if (device) throw std::runtime_error("IOSurface producer does not accept a graphics device");
     packet.max_frames = hello_transferable | hello_producer_local_handles;
 #endif
-    if (!client->channel->send(packet)) throw std::runtime_error("Cannot send frame-forwarding hankhake");
+    if (!client->channel->send(packet)) throw std::runtime_error("Cannot send frame-forwarding handshake");
     Received received;
     int result;
     do {
@@ -135,10 +135,10 @@ static kh_frame_forwarding_client* connect_impl(const char* endpoint_text, void*
     } while (result == 0);
     const auto& reply = received.packet;
     if (result < 0 || reply.marker != magic || reply.version != KH_FRAME_FORWARDING_PROTOCOL_VERSION)
-      throw std::runtime_error("Frame-forwarding receiver rejected hankhake");
+      throw std::runtime_error("Frame-forwarding receiver rejected handshake");
     if (reply.kind == goodbye) throw std::runtime_error(refusal(reply));
     const auto connection = parse_connection(reply.token);
-    if (reply.kind != ready || !reply.max_frames || !reply.max_bytes) throw std::runtime_error("Frame-forwarding receiver rejected hankhake");
+    if (reply.kind != ready || !reply.max_frames || !reply.max_bytes) throw std::runtime_error("Frame-forwarding receiver rejected handshake");
     // A receiver that predates transferable channels answers without a connection identifier.
     if (!connection) throw std::runtime_error("Frame-forwarding receiver does not support transferable TX credentials");
     // A receiver that does not echo the capability would read this producer's handle values as handles of its own.

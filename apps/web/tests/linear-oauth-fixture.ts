@@ -6,7 +6,7 @@
  * that requires a bearer token this fixture issued and answers JSON-RPC with
  * plain JSON. The `initialize`, `tools/list`, and `ping` answers are written
  * by hand because `apps/web` carries no MCP SDK dependency; the scenario only
- * needs the hankhake and the tool listing to succeed.
+ * needs the handshake and the tool listing to succeed.
  */
 import { once } from 'node:events'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'

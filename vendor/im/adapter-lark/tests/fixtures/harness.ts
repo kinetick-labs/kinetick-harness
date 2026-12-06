@@ -1,7 +1,7 @@
 /**
  * The offline mounting harness the decoder and event suites share.
  *
- * One `{ ctx, bot }` pair: the adapter on a fresh context, `http/fetch` answering the long-connection hankhake routes
+ * One `{ ctx, bot }` pair: the adapter on a fresh context, `http/fetch` answering the long-connection handshake routes
  * and the test's own routes, and a stand-in socket through `http/websocket`, so no test touches the network. Fixtures
  * under `tests/fixtures/*.json` are real event envelopes, loaded by name.
  */
@@ -12,7 +12,7 @@ import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
 import LarkBot, { Config, type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
 
-/** The bot's own open id; the hankhake route answers with it. */
+/** The bot's own open id; the handshake route answers with it. */
 export const SELF_ID = 'ou_bot'
 /** Application id of the mounted bot (also the resource scope). */
 export const APP_ID = 'cli_lark'
@@ -45,7 +45,7 @@ export function fixture<T = unknown>(name: string): T {
   return JSON.parse(readFileSync(new URL(`./${name}.json`, import.meta.url), 'utf8')) as T
 }
 
-/** Stand-in socket, so a mounted bot can complete its long-connection hankhake. */
+/** Stand-in socket, so a mounted bot can complete its long-connection handshake. */
 class Socket extends EventTarget {
   readyState = 1
   binaryType: 'blob' | 'arraybuffer' = 'arraybuffer'
@@ -125,7 +125,7 @@ export async function mount(input: Record<string, unknown> = {}, overrides: Reco
   const config: LarkConfig = Config({ appId: APP_ID, appSecret: 'secret', ...input } as LarkConfig)
   await ctx.plugin(LarkBot, config)
   const bot = ctx.bots[0] as LarkBot
-  // The hankhake answers with the same id, so this is only what a synchronous assertion sees first.
+  // The handshake answers with the same id, so this is only what a synchronous assertion sees first.
   bot.selfId = SELF_ID
   return { ctx, bot, config, calls: routes.calls }
 }

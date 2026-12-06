@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, Service } from '@deepseek-ai/cordis'
-import { access, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import LlmRuntime, { createUserMessage, INVALID_CREDENTIAL_CODE } from '@kinetick-labs/kh-llm'
@@ -18,7 +18,7 @@ import type {
 import { credentialRef } from '@kinetick-labs/kh-credentials'
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 import { assemble } from './assemble.ts'
@@ -132,7 +132,7 @@ async function boot(dir: string, config: object): Promise<Harness> {
   await ctx.plugin(StaticAttachmentStore)
   await ctx.plugin(LocalCredentialProvider, { path: join(dir, '.credentials.yaml'), watch: false })
   await ctx.plugin(KinetickAuth)
-  configurations.set(ctx, await liveConfig(ctx, LlmKinetick, config))
+  configurations.set(ctx, await liveConfig(ctx, LlmDeepSeek, config))
   return { ctx }
 }
 

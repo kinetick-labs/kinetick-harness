@@ -8,7 +8,7 @@ import { resolveRetryPolicy, RetryPolicySchema } from '@kinetick-labs/kh-llm'
 import type { ModelModality, RetryPolicyConfig } from '@kinetick-labs/kh-llm'
 import type { LaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
-import type { KinetickCatalogModel, KinetickConnectionOptions } from './types.ts'
+import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 import { DEFAULT_MODELS } from './models.ts'
 import { MAX_IMAGE_BYTES, MAX_FILE_UPLOAD_CONCURRENCY, MAX_FILE_UPLOAD_RETRIES, DEFAULT_FILE_UPLOAD_RETRY_DELAY_MS, DEFAULT_STREAM_IDLE_TIMEOUT_MS, DEFAULT_CONTEXT_WINDOW, DEFAULT_MAX_TOKENS, DEFAULT_MAX_INLINE_REQUEST_IMAGE_BYTES, DEFAULT_IMAGE_OFFLOAD_BYTE_QUANTUM, DEFAULT_INLINE_IMAGE_OFFLOAD_BYTE_QUANTUM, DEFAULT_IMAGE_OFFLOAD_COUNT_QUANTUM, DEFAULT_FILE_EXPIRY_SECONDS, DEFAULT_FILE_REFRESH_MARGIN_SECONDS, DEFAULT_FILE_QUOTA_CLEANUP_BATCH, DEFAULT_FILES_API_TIMEOUT_MS } from './defaults.ts'
 import { DEFAULT_MAX_IMAGES_PER_REQUEST, DEFAULT_MAX_REQUEST_FILES_BYTES, DEFAULT_REQUEST_IMAGE_TARGET_BYTES } from './request-pricing.ts'
@@ -28,7 +28,7 @@ export interface Config {
   /** Positive context capacity used when the selected model has no exact value (default 1,000,000). */
   defaultContextWindow: Volatile<number>
   /** Advisory models shown by discovery consumers; defaults to V4.1 Flash and V4 Pro. */
-  models: Volatile<KinetickCatalogModel[]>
+  models: Volatile<DeepSeekCatalogModel[]>
   /** Maximum provider idle time while one stream read is outstanding (default five minutes). */
   streamIdleTimeoutMs: Volatile<number>
   /** Maximum accumulated file-referenced image bytes per chat request (default 128 MiB). */
@@ -88,7 +88,7 @@ export const catalogModelFields = {
   toolUpdate: z.union(['in-history', 'addition-only'] as const),
 }
 
-const catalogModel: z<KinetickCatalogModel> = z.object({
+const catalogModel: z<DeepSeekCatalogModel> = z.object({
   id: z.string().required(),
   ...catalogModelFields,
   inputModalities: z.array(z.union(MODEL_MODALITIES)).min(1).default(['text']),
@@ -128,7 +128,7 @@ export const PUBLIC_BASE_URL = 'https://api.deepseek.com/anthropic'
 const BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
 
 /** Complete protocol settings captured for one request operation. */
-export type ResolvedKinetickOptions = KinetickConnectionOptions
+export type ResolvedDeepSeekOptions = DeepSeekConnectionOptions
 
 /**
  * Whether a resolved catalog is the built-in one, which is what a `models`
@@ -136,12 +136,12 @@ export type ResolvedKinetickOptions = KinetickConnectionOptions
  * @param models - catalog resolved by {@link resolveAdapterOptions}.
  * @returns whether `models` equals the resolved built-in catalog, entry by entry and in order.
  */
-export function isBuiltInCatalog(models: readonly KinetickCatalogModel[]): boolean {
+export function isBuiltInCatalog(models: readonly DeepSeekCatalogModel[]): boolean {
   return deepEqualJson(models, resolveModels(DEFAULT_MODELS))
 }
 
 /** Resolve, validate, and detach the advisory model catalog. */
-function resolveModels(models: readonly KinetickCatalogModel[] | undefined): KinetickCatalogModel[] {
+function resolveModels(models: readonly DeepSeekCatalogModel[] | undefined): DeepSeekCatalogModel[] {
   const seen = new Set<string>()
   return (models ?? DEFAULT_MODELS).map((model) => {
     if (Object.hasOwn(model, 'imageDetail')) {
@@ -234,7 +234,7 @@ function resolveModels(models: readonly KinetickCatalogModel[] | undefined): Kin
  * @returns validated protocol settings; `models` holds one resolved entry per
  * input model in input order, or the built-in catalog when `models` is absent.
  */
-export function resolveAdapterOptions(config: Options, environment?: LaunchEnvironmentSnapshot): ResolvedKinetickOptions {
+export function resolveAdapterOptions(config: Options, environment?: LaunchEnvironmentSnapshot): ResolvedDeepSeekOptions {
   // Settings updates can reach this resolver without schema validation.
   if (Object.hasOwn(config, 'protocol')) {
     throw new Error('llm-deepseek: protocol is not configurable; remove it and use a Messages-compatible baseURL')

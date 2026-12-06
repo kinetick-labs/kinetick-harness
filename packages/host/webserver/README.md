@@ -94,7 +94,7 @@ A listen failure (for example EADDRINUSE) rejects plugin initialization with the
 
 ### Matching and lifecycle
 
-`match(pathname)` consults the exact table first, then walks the prefix table for the longest match, then the fallback. Activation registers one effect that owns the whole acquisition — the TLS reads, the plain or secure server, and the bind — so a disposal that lands mid-initialization waits for the listener and then closes it rather than leaving it unowned. Disposal starts `close()` and `closeAllConnections()`, destroys every tracked upgraded socket and every raw TLS connection, and returns only after the server and those sockets have closed. Node's `closeAllConnections()` includes neither upgraded sockets nor a TLS socket whose hankhake has not finished, so the service tracks both explicitly.
+`match(pathname)` consults the exact table first, then walks the prefix table for the longest match, then the fallback. Activation registers one effect that owns the whole acquisition — the TLS reads, the plain or secure server, and the bind — so a disposal that lands mid-initialization waits for the listener and then closes it rather than leaving it unowned. Disposal starts `close()` and `closeAllConnections()`, destroys every tracked upgraded socket and every raw TLS connection, and returns only after the server and those sockets have closed. Node's `closeAllConnections()` includes neither upgraded sockets nor a TLS socket whose handshake has not finished, so the service tracks both explicitly.
 
 ### Source map
 

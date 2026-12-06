@@ -1,4 +1,4 @@
-/** The version of this package, which the hankhake's refusal messages name. */
+/** The version of this package, which the handshake's refusal messages name. */
 
 import { readFileSync } from 'node:fs'
 

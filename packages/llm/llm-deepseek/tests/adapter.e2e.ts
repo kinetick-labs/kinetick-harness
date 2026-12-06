@@ -10,12 +10,11 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, LoggerLevel } from '@deepseek-ai/cordis'
 import LocalAttachments from '@kinetick-labs/kh-attachment-local'
-import LlmRuntime, { BlockAssembler, createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, type ReasoningEffortId, type ToolCallId } from '@kinetick-labs/kh-llm'
+import LlmRuntime, { createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, type ReasoningEffortId, type ToolCallId } from '@kinetick-labs/kh-llm'
 import type { Message } from '@kinetick-labs/kh-llm'
-import { type SessionId } from '@kinetick-labs/kh-session'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
-import { KinetickFilesClient } from '../src/files-api.ts'
+import { DeepSeekFilesClient } from '../src/files-api.ts'
 import { MESSAGES_FILES_BETA } from '../src/messages-api.ts'
 import { assemble, options, user } from './helpers.ts'
 
@@ -93,10 +92,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
     const fetchImpl = globalThis.fetch
     const uploads: string[] = []
     const bodies: string[] = []
-    const files = new KinetickFilesClient({
+    const files = new DeepSeekFilesClient({
       baseURL: Protocol.PUBLIC_BASE_URL, headers: { 'x-api-key': process.env.DEEPSEEK_API_KEY as string }, fetch: fetchImpl,
     })
-    const ownedFiles = new Set<Protocol.KinetickFileId>()
+    const ownedFiles = new Set<Protocol.DeepSeekFileId>()
     cleanups.push(async () => {
       for (const id of ownedFiles) await files.delete(id)
     })
@@ -106,7 +105,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
       if (url === `${Protocol.PUBLIC_BASE_URL}/v1/files` && init?.method === 'POST' && response.ok) {
         const file = await response.clone().json() as { id: string }
         uploads.push(file.id)
-        ownedFiles.add(brandString<Protocol.KinetickFileId>(file.id))
+        ownedFiles.add(brandString<Protocol.DeepSeekFileId>(file.id))
       }
       if (url === `${Protocol.PUBLIC_BASE_URL}/v1/messages`) {
         expect(new Headers(init?.headers).get('anthropic-beta')).toBe(MESSAGES_FILES_BETA)
@@ -129,7 +128,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('Kinetick Messages real API', () 
     expect(uploads).toHaveLength(1)
     expect(bodies).toHaveLength(2)
     expect(bodies.every(body => body.includes(`"file_id":"${uploads[0]}"`) && !body.includes('"type":"base64"'))).toBe(true)
-    const fileId = brandString<Protocol.KinetickFileId>(uploads[0]!)
+    const fileId = brandString<Protocol.DeepSeekFileId>(uploads[0]!)
     const retrieved = await files.retrieve(fileId)
     expect(retrieved).toMatchObject({ id: fileId, bytes: attachment.bytes })
     expect(retrieved.expiresAt).toBeUndefined()

@@ -12,7 +12,7 @@ import SqliteSessionQuery from '@kinetick-labs/kh-session-query-sqlite'
 import * as Official from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import * as Account from '@kinetick-labs/kh-llm-deepseek-account'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { once } from 'node:events'
 import { createServer, type ServerResponse } from 'node:http'
@@ -160,7 +160,7 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
     ['@kinetick-labs/kh-session-data-persisted', PersistedSessionDataService],
     [options.officialName ?? '@kinetick-labs/kh-llm-deepseek-api-key', Official],
     ['@kinetick-labs/kh-llm-deepseek-account', Account], ['@kinetick-labs/kh-experimental-translator', Translator],
-    ['@kinetick-labs/kh-deepseek-llm-api-extensions', KinetickLlmApiExtensionRegistry],
+    ['@kinetick-labs/kh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
   ])
   const start = () => boot('paid-translator-composition', configPath, [], (host) => {
     const sourceModules: ModuleLoaderV2 = {

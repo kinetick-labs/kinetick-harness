@@ -24,7 +24,6 @@ import type { ComposerBlocks } from '../contract/composer-blocks.ts'
 import type { InputSubmitMode } from '../contract/composer-submission.ts'
 import type { PopupDismissFace } from './facade.ts'
 import { SessionInputShell } from './facade.ts'
-import { reportMessageSubmission } from './submission-analytics.ts'
 import { readConversationDraft } from '../stores.ts'
 
 /** Structural command face for per-session popup resolution. */
@@ -173,8 +172,7 @@ export class InputHub implements SessionInputResolver {
           ...typeof agentPreset === 'string' ? { agentPreset } : {},
         })
       },
-      messageSubmitted: (submission) => { reportMessageSubmission(this.rootCtx, submission) },
-      inputTriggers: () => this.controller(actx),
+        inputTriggers: () => this.controller(actx),
       popup: () => this.popup(actx),
       inbox: session.projections.faceOf('inbox') as ObservableSnapshot<InboxState | undefined>,
       events: binding.eventSource,

@@ -67,8 +67,8 @@ test.each([
   expect(f.remote.open).toHaveBeenCalledOnce()
 })
 
-test('spreakheet resize preserves manual zoom and the selected sheet', async () => {
-  await using f = officeViewFixture('spreakheet', true)
+test('spreadsheet resize preserves manual zoom and the selected sheet', async () => {
+  await using f = officeViewFixture('spreadsheet', true)
   await f.flush()
   fireEvent.click(screen.getByRole('button', { name: en.zoomIn }))
   fireEvent.click(screen.getByRole('tab', { name: 'Second' })); await f.flush()

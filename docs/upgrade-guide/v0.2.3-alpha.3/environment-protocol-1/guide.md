@@ -11,7 +11,7 @@ English | [中文](guide.zh.md)
 
 In 0.2.3-alpha.3, `@kinetick-labs/kh-environment` identified its wire protocol with the single integer `3`, which both ends had to match, and [`@kinetick-labs/kh-environment-ssh`](../../../../packages/experimental/environment-ssh/README.md) installed its daemon at remote `~/.cache/kh/environment/daemon.js`.
 
-After upgrading, the protocol is `{ major: 1, minor: 0 }` beside a capability list that protocol 1.0 leaves empty. The daemon artifact's first line carries both beside the package version and Node range, and the `auth` hankhake exchanges them. The default remote path names the major, `~/.cache/kh/environment/daemon-1.js`, so it never names the 0.2.3-alpha.3 file. An explicit `daemonPath` still overrides it.
+After upgrading, the protocol is `{ major: 1, minor: 0 }` beside a capability list that protocol 1.0 leaves empty. The daemon artifact's first line carries both beside the package version and Node range, and the `auth` handshake exchanges them. The default remote path names the major, `~/.cache/kh/environment/daemon-1.js`, so it never names the 0.2.3-alpha.3 file. An explicit `daemonPath` still overrides it.
 
 The SSH provider reuses an installed daemon of the same major, replaces a same-release file with different bytes, and never replaces or downgrades a daemon of another protocol. A protocol 3 daemon at a `daemonPath` that a 0.2.3-alpha.3 Harness also uses is refused: the provider reports `ENVIRONMENT_DAEMON_UPGRADE_REQUIRED` naming the file, its version and protocol 3, leaves the file unchanged, and stops connecting to that environment until it is reloaded. At such a shared path, the 0.2.3-alpha.3 provider refuses the new daemon in turn with `ENVIRONMENT_SSH_DAEMON_INCOMPATIBLE`.
 

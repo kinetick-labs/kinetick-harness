@@ -42,19 +42,19 @@ Check(observed.Attributes["windows.executablePath"].Length == 2, "Permission pat
 Check(observed.Id == ApplicationAuthorization.Create(originalPath, "Editor", originalPath).Id,
     "Additional permission attributes do not replace the native application identifier");
 
-var hankhakeConfig = new JsonObject
+var handshakeConfig = new JsonObject
 {
     ["maxRequestBytes"] = 8192, ["maxResponseBytes"] = 8192, ["axTimeoutMs"] = 10, ["textEventIntervalMs"] = 0,
     ["screenshotTimeoutMs"] = 10, ["timeoutMs"] = 50, ["graceMs"] = 10, ["pollIntervalMs"] = 1,
     ["launchWaitMs"] = 10, ["maxClickHoldMs"] = 25,
 };
-NativeConfig ReadConfig() => NativeConfig.Parse(JsonSerializer.SerializeToElement(hankhakeConfig));
-Check(ReadConfig().MaxDiffNotifications == 50, "An existing hankhake defaults to 50 distinct notifications");
-hankhakeConfig["maxDiffNotifications"] = 2;
-Check(ReadConfig().MaxDiffNotifications == 2, "The hankhake overrides the diff limit independently of tree traversal");
+NativeConfig ReadConfig() => NativeConfig.Parse(JsonSerializer.SerializeToElement(handshakeConfig));
+Check(ReadConfig().MaxDiffNotifications == 50, "An existing handshake defaults to 50 distinct notifications");
+handshakeConfig["maxDiffNotifications"] = 2;
+Check(ReadConfig().MaxDiffNotifications == 2, "The handshake overrides the diff limit independently of tree traversal");
 foreach (var invalid in new[] { "0", "-1", "1.5", "2147483648", "null", "\"2\"" })
 {
-    hankhakeConfig["maxDiffNotifications"] = JsonNode.Parse(invalid);
+    handshakeConfig["maxDiffNotifications"] = JsonNode.Parse(invalid);
     Refuses(() => ReadConfig(), "INVALID_CONFIG");
 }
 

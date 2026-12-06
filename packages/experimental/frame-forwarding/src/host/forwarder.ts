@@ -31,7 +31,7 @@ export interface FrameForwardingLimits {
    */
   maxBytes: () => number
   /**
-   * Deadline for adapter detection, Desktop's sink, frame delivery, producer hankhakes, and producer acknowledgements
+   * Deadline for adapter detection, Desktop's sink, frame delivery, producer handshakes, and producer acknowledgements
    * in milliseconds; each frame's presentation through Desktop's sink waits at most 30000 of them.
    */
   requestTimeoutMs: number

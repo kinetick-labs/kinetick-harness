@@ -1,4 +1,4 @@
-/** Parent-process ownership of the private Desktop authentication hankhake. */
+/** Parent-process ownership of the private Desktop authentication handshake. */
 import { randomBytes } from 'node:crypto'
 import type { ChildProcess } from 'node:child_process'
 

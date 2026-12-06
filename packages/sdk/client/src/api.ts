@@ -11,7 +11,7 @@ import type { SessionResumeParams } from '@kinetick-labs/kh-sdk-protocol'
 import type { SessionEvent, TurnEndReason } from '@kinetick-labs/kh-session'
 import { createProcessHarnessClient, HarnessClient, isRecord, queryInput, SdkProtocolError } from './client.ts'
 import type { RuntimeProcessOptions } from './launch.ts'
-import type { ContentBlock, KinetickHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
+import type { ContentBlock, DeepSeekHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
 
 /**
  * Reusable SDK for running Kinetick Harness agent turns in a runtime
@@ -25,18 +25,18 @@ export class KinetickHarness implements AsyncDisposable {
   private readonly cwd: string
   private readonly provider: string
   private readonly model: string
-  private readonly reasoningEffort: KinetickHarnessOptions['reasoningEffort']
+  private readonly reasoningEffort: DeepSeekHarnessOptions['reasoningEffort']
   private readonly maxTokens: number | undefined
   private readonly approvalRequests: boolean | undefined
   private initialized: Promise<void> | undefined
   private closed = false
 
   /** @param options - kh launch configuration plus the session route, effort, and output cap. */
-  constructor(options?: KinetickHarnessOptions)
-  constructor(options: KinetickHarnessOptions = {}, clientFactory?: () => HarnessClient) {
+  constructor(options?: DeepSeekHarnessOptions)
+  constructor(options: DeepSeekHarnessOptions = {}, clientFactory?: () => HarnessClient) {
     this.createClient = clientFactory ?? (() => new HarnessClient(options))
     this.clientInstance = this.createClient()
-    // Absolute before the hankhake: the child spawns relative to THIS
+    // Absolute before the handshake: the child spawns relative to THIS
     // process's cwd, but the wire cwd is resolved again inside the child — a
     // relative value would double-resolve (e.g. `worker` → `worker/worker`).
     this.cwd = resolve(options.cwd ?? options.processCwd ?? process.cwd())
@@ -49,7 +49,7 @@ export class KinetickHarness implements AsyncDisposable {
 
   /**
    * The underlying JSON-RPC client (exposed for low-level access). A failed
-   * hankhake swaps in a fresh instance only after cleanup proves the runtime
+   * handshake swaps in a fresh instance only after cleanup proves the runtime
    * exited; cleanup failure retains this client, so do not cache it across a
    * failed {@link start}.
    * @returns the client currently owning the runtime subprocess.
@@ -59,14 +59,14 @@ export class KinetickHarness implements AsyncDisposable {
   }
 
   /**
-   * Start the subprocess and perform the `initialize` hankhake once. On
+   * Start the subprocess and perform the `initialize` handshake once. On
    * failure, successful SDK-owned cleanup reaps the runtime and installs a
    * fresh client (`HarnessClient.close` is permanent), so a later call retries
    * with a new subprocess unless {@link close} already ended this harness. If
    * cleanup also fails, rejects with an `AggregateError` whose ordered errors
    * preserve both causes and retains the failed client rather than spawning
    * alongside a process whose exit was not proved.
-   * @returns settlement of the (memoized) hankhake.
+   * @returns settlement of the (memoized) handshake.
    */
   start(): Promise<void> {
     this.initialized ??= (async () => {
@@ -132,7 +132,7 @@ export class KinetickHarness implements AsyncDisposable {
 
   /**
    * Shut down and reap the runtime subprocess. Idempotent and terminal —
-   * a closed harness no longer retries a failed hankhake.
+   * a closed harness no longer retries a failed handshake.
    * @returns settlement of the complete teardown.
    */
   close(): Promise<void> {
@@ -150,12 +150,12 @@ export class KinetickHarness implements AsyncDisposable {
 }
 
 /** Construct the high-level API against a generic process for package-local fake-runtime tests. */
-export function createProcessKinetickHarness(
+export function createProcessDeepSeekHarness(
   runtime: RuntimeProcessOptions,
-  options: KinetickHarnessOptions = {},
+  options: DeepSeekHarnessOptions = {},
 ): KinetickHarness {
   const Constructor = KinetickHarness as new (
-    publicOptions: KinetickHarnessOptions,
+    publicOptions: DeepSeekHarnessOptions,
     clientFactory: () => HarnessClient,
   ) => KinetickHarness
   return new Constructor({
@@ -228,7 +228,7 @@ class RunActivity {
  */
 export class HarnessSession {
   /**
-   * @param harness - the owning harness (supplies the client and hankhake).
+   * @param harness - the owning harness (supplies the client and handshake).
    * @param id - the wire session id this handle runs on.
    */
   constructor(readonly harness: KinetickHarness, readonly id: string) {}

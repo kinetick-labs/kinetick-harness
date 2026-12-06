@@ -14,7 +14,7 @@ import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session'
 import type { SubagentStopReason } from '@kinetick-labs/kh-subagent'
 import type { AskUserQuestionAnswer, AskUserQuestionItem } from '@kinetick-labs/kh-user-questions/types'
 
-/** Parameters for the process-wide SDK hankhake. */
+/** Parameters for the process-wide SDK handshake. */
 export interface InitializeParams {
   /** Working directory recorded on every SDK-created session's header. */
   cwd: string

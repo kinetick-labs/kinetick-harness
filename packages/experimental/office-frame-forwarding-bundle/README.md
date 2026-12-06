@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Office read-only preview is preinstalled and disabled by default. Enabling or disabling it in Plugins applies live, like other optional bundles. Its plugins render only when the Host runs inside Desktop, which owns the native frame transport; in Web the existing PDF and spreakheet preview remains.
+Office read-only preview is preinstalled and disabled by default. Enabling or disabling it in Plugins applies live, like other optional bundles. Its plugins render only when the Host runs inside Desktop, which owns the native frame transport; in Web the existing PDF and spreadsheet preview remains.
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@ Office read-only preview is preinstalled and disabled by default. Enabling or di
 <a id="use-this-package"></a>
 ## Use this package
 
-Open **Plugins** in Desktop, select **More** beside **Experimental plugins**, and switch on **Office read-only preview**; once on, it also appears on the main list. Native DOCX, XLSX, and PPTX viewing supports selection, zoom, scrolling, and presentation playback. Unsupported formats and unavailable native rendering retain the existing PDF or spreakheet fallback. File access remains subject to workspace authorization.
+Open **Plugins** in Desktop, select **More** beside **Experimental plugins**, and switch on **Office read-only preview**; once on, it also appears on the main list. Native DOCX, XLSX, and PPTX viewing supports selection, zoom, scrolling, and presentation playback. Unsupported formats and unavailable native rendering retain the existing PDF or spreadsheet fallback. File access remains subject to workspace authorization.
 
 <a id="understand-the-implementation"></a>
 ## Understand the implementation
@@ -42,7 +42,7 @@ None.
 <a id="known-limitations-and-deferred-work"></a>
 
 - Native preview supports the existing macOS and Windows targets. Office editing, saving, and recovery are outside this bundle’s preview capability.
-- The producer the Office Host plugin starts must speak the frame-forwarding protocol version and hankhake capabilities of the receiver this bundle's frame-forwarding package ships.
+- The producer the Office Host plugin starts must speak the frame-forwarding protocol version and handshake capabilities of the receiver this bundle's frame-forwarding package ships.
 
 <a id="dev-note"></a>
 ### Dev Note

@@ -120,7 +120,7 @@ export async function contents(path: string): Promise<string> {
 /**
  * Create a filter whose file marker and transformed output reveal its execution.
  * @param root - the owning test's private repository directory.
- * @param processFilter - fail the process-filter hankhake instead of transforming stdin.
+ * @param processFilter - fail the process-filter handshake instead of transforming stdin.
  * @returns a Git shell command and the marker it writes.
  */
 export async function filterCommand(root: string, processFilter = false): Promise<{ command: string; marker: string }> {

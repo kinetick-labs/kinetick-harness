@@ -551,7 +551,7 @@ interface ToolArgsMap {
     /** Exact worksheet name for CSV only; required when the workbook has several sheets. */
     sheet?: string;
   } & Record<string, JsonValue>;
-  /** Recalculate spreakheet formulas. Return a temporary workbook to copy to its destination with the shell. */
+  /** Recalculate spreadsheet formulas. Return a temporary workbook to copy to its destination with the shell. */
   document_recalculate: {
     /** Path to an xls, xlsx, or ods workbook; not modified. */
     input: string;
@@ -562,7 +562,7 @@ interface ToolArgsMap {
   document_render: {
     /** Path to doc, docx, odt, xls, xlsx, ods, ppt, pptx, odp, or pdf; not modified. */
     input: string;
-    /** Distinct one-based pages or slides; omit for all. Spreakheets use sheet and range instead. */
+    /** Distinct one-based pages or slides; omit for all. Spreadsheets use sheet and range instead. */
     pages?: number[];
     /** Exact worksheet name; omit to render every visible sheet. */
     sheet?: string;

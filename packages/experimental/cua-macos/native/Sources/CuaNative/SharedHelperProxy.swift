@@ -23,8 +23,8 @@ import Darwin
         ])])
         try channel.write(JSONEncoder().encode(hello) + Data([10]), timeout: configuration.timeoutSeconds)
         let frames = Frames(channel: channel, limit: configuration.maxResponseBytes)
-        guard let hankhake = try frames.next(timeout: configuration.timeoutSeconds),
-              try JSONDecoder().decode(JSONValue.self, from: hankhake)["type"] == .string("ready") else {
+        guard let handshake = try frames.next(timeout: configuration.timeoutSeconds),
+              try JSONDecoder().decode(JSONValue.self, from: handshake)["type"] == .string("ready") else {
             throw NativeFailure(code: "NATIVE_PROTOCOL", message: "Shared helper rejected stdio client hello")
         }
         var buffer = Data()

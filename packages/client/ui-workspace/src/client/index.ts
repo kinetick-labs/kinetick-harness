@@ -290,8 +290,7 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
   })
   const forkInjected = (): ForkSessionInjected => ({
     forkSession: (sessionId) => {
-      uiWorkspace.forkSession(sessionId, (childId) => {
-      }, { allowMigration: false }).catch((error: unknown) => {
+      uiWorkspace.forkSession(sessionId, () => {}, { allowMigration: false }).catch((error: unknown) => {
         if (error instanceof Error && error.name === 'SessionForkError'
           && (error as SessionForkError).rpcError.code === 'session/migration-required') {
           notify({ kind: 'forkRequiresOpen', sessionId })

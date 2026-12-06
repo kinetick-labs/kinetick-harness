@@ -124,7 +124,7 @@ export async function buildSshHelper(argv: string[]): Promise<void> {
   if (closure.failures.length > 0) throw new Error(`SSH helper runtime dependencies are incomplete:\n${closure.failures.join('\n')}`)
   const output = resolve(root, values.output ?? 'dist-exe/ssh-helper')
   if (values['dry-run']) {
-    console.log(`SSH helper ${target}: ${values['skip-build'] ? 'reuse built modules' : 'compile runtime'} -> deploy ${closureName} -> pkg --sea -> hankhake -> ${output}`)
+    console.log(`SSH helper ${target}: ${values['skip-build'] ? 'reuse built modules' : 'compile runtime'} -> deploy ${closureName} -> pkg --sea -> handshake -> ${output}`)
     return
   }
   if (!values['skip-build']) await compileRuntime(definition.dependencies ?? {})

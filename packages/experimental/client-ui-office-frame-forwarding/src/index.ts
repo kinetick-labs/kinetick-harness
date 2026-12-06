@@ -313,7 +313,7 @@ export default class OfficePreview extends TypertRemoteService {
 
   /**
    * Query Calc row and column boundaries.
-   * @param documentId - Open spreakheet.
+   * @param documentId - Open spreadsheet.
    * @param query - Visible twip area.
    * @returns LibreOfficeKit's header JSON.
    */

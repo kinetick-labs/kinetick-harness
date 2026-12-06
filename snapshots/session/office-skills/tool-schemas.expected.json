@@ -669,7 +669,7 @@
       },
       {
         "name": "document_recalculate",
-        "description": "Recalculate spreakheet formulas. Return a temporary workbook to copy to its destination with the shell.",
+        "description": "Recalculate spreadsheet formulas. Return a temporary workbook to copy to its destination with the shell.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -704,7 +704,7 @@
             },
             "pages": {
               "type": "array",
-              "description": "Distinct one-based pages or slides; omit for all. Spreakheets use sheet and range instead.",
+              "description": "Distinct one-based pages or slides; omit for all. Spreadsheets use sheet and range instead.",
               "items": {
                 "type": "integer"
               }

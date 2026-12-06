@@ -8,7 +8,7 @@ import {
 } from '@kinetick-labs/kh-llm-deepseek'
 import type {
   Config as ProtocolConfig, ListingSettings, ModelListingConfig, ModelListingOptions, ModelOverride, Options as ProtocolOptions,
-  ResolvedKinetickOptions,
+  ResolvedDeepSeekOptions,
 } from '@kinetick-labs/kh-llm-deepseek'
 
 /** Account route configuration; authentication comes exclusively from the account service. */
@@ -39,7 +39,7 @@ export type AccountOptions = Omit<ProtocolOptions, 'models'> & ModelListingOptio
 /** One validated configuration generation of the account route. */
 export interface ResolvedAccountOptions {
   /** Messages settings; request resolution replaces `models` with the resolved account catalog. */
-  readonly protocol: ResolvedKinetickOptions
+  readonly protocol: ResolvedDeepSeekOptions
   /** Listing endpoint and cache timing. */
   readonly catalog: ListingSettings
   /** Overrides by model id, holding only the fields each one declares. */

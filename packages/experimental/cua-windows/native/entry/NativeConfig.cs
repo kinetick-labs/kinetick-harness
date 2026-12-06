@@ -1,4 +1,4 @@
-// Per-connection limits from the Windows helper hankhake.
+// Per-connection limits from the Windows helper handshake.
 using System.Text.Json;
 using Kinetick.Cua.Protocol;
 

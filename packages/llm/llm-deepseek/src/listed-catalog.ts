@@ -5,10 +5,10 @@ import type { LlmModelBadge } from '@kinetick-labs/kh-llm'
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import { resolveAdapterOptions } from './config.ts'
 import type { ListedFacts, ListingEntry } from './listing.ts'
-import type { KinetickCatalogModel } from './types.ts'
+import type { DeepSeekCatalogModel } from './types.ts'
 
 /** Field overrides for one model; unset fields and empty lists inherit the underlying entry. */
-export type ModelOverride = Omit<KinetickCatalogModel, 'id'>
+export type ModelOverride = Omit<DeepSeekCatalogModel, 'id'>
 
 /** Why this build refuses one listed model before network I/O. */
 export type CatalogRefusal =
@@ -20,7 +20,7 @@ export interface ListedCatalogInput {
   /** Entries of the last successful listing, or `undefined` before one succeeds. */
   readonly listing: readonly ListingEntry[] | undefined
   /** Validated models this build supports, carrying its client-side knowledge. */
-  readonly supported: readonly KinetickCatalogModel[]
+  readonly supported: readonly DeepSeekCatalogModel[]
   /** Overrides by model id, holding only the fields each one declares. */
   readonly overrides: Readonly<Record<string, ModelOverride>>
   /** Route output cap that a listed output capability bounds. */
@@ -32,9 +32,9 @@ export interface ListedCatalogInput {
 /** One resolved listed catalog. */
 export interface ListedCatalog {
   /** Selectable models in listing order, or this build's models when no listing succeeded. */
-  readonly offered: readonly KinetickCatalogModel[]
+  readonly offered: readonly DeepSeekCatalogModel[]
   /** Entries request resolution consults: offered models, then supported models the listing does not offer. */
-  readonly resolution: readonly KinetickCatalogModel[]
+  readonly resolution: readonly DeepSeekCatalogModel[]
   /** Listed models refused before network I/O, by id. */
   readonly refusals: ReadonlyMap<string, CatalogRefusal>
   /** Listed badges of offered models, by id. */
@@ -46,8 +46,8 @@ export interface ListedCatalog {
 }
 
 /** Replace fields of an entry; a text-only result drops the image limits it inherited. */
-function layered(model: KinetickCatalogModel, layer: ModelOverride): KinetickCatalogModel {
-  const merged: KinetickCatalogModel = { ...model, ...layer }
+function layered(model: DeepSeekCatalogModel, layer: ModelOverride): DeepSeekCatalogModel {
+  const merged: DeepSeekCatalogModel = { ...model, ...layer }
   if (merged.inputModalities?.includes('image') !== true) {
     if (layer.imagePixelBudget === undefined) delete merged.imagePixelBudget
     if (layer.imageTargetBytes === undefined) delete merged.imageTargetBytes
@@ -56,9 +56,9 @@ function layered(model: KinetickCatalogModel, layer: ModelOverride): KinetickCat
 }
 
 /** Layer one usable listing entry over this build's entry for the same id; a declared `leading-only` mode removes the inherited one. */
-function listed(base: KinetickCatalogModel, entry: ListingEntry, facts: ListedFacts, routeMaxTokens: number): KinetickCatalogModel {
+function listed(base: DeepSeekCatalogModel, entry: ListingEntry, facts: ListedFacts, routeMaxTokens: number): DeepSeekCatalogModel {
   const { systemPromptUpdate, toolUpdate, ...rest } = base
-  const inherited: KinetickCatalogModel = {
+  const inherited: DeepSeekCatalogModel = {
     ...rest,
     ...systemPromptUpdate === undefined || facts.systemPromptUpdate === 'leading-only' ? {} : { systemPromptUpdate },
     ...toolUpdate === undefined || facts.toolUpdate === 'leading-only' ? {} : { toolUpdate },
@@ -104,7 +104,7 @@ export function resolveListedCatalog(input: ListedCatalogInput): ListedCatalog {
   const supported = new Map(input.supported.map(model => [model.id, model]))
   const problems: string[] = []
   const overrideErrors: string[] = []
-  const withOverride = (model: KinetickCatalogModel): KinetickCatalogModel => {
+  const withOverride = (model: DeepSeekCatalogModel): DeepSeekCatalogModel => {
     const override = input.overrides[model.id]
     if (override === undefined) return model
     const candidate = layered(model, override)
@@ -120,7 +120,7 @@ export function resolveListedCatalog(input: ListedCatalogInput): ListedCatalog {
     const resolution = resolveAdapterOptions({ models: input.supported.map(withOverride) }).models
     return { offered: resolution, resolution, refusals: new Map(), badges: new Map(), problems, overrideErrors }
   }
-  const offered: KinetickCatalogModel[] = []
+  const offered: DeepSeekCatalogModel[] = []
   const refusals = new Map<string, CatalogRefusal>()
   const badges = new Map<string, LlmModelBadge>()
   for (const entry of input.listing) {

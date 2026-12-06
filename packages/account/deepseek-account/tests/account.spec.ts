@@ -14,7 +14,7 @@ import AuthorizationService from '@kinetick-labs/kh-authorization'
 import type { AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { credentialKey, credentialRef } from '@kinetick-labs/kh-credentials'
-import { KinetickAccount } from '../src/index.ts'
+import { DeepSeekAccount } from '../src/index.ts'
 import { browserUrl, platformHeaders, platformOrigin, loginOrigin } from '../src/protocol.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
@@ -165,7 +165,7 @@ async function fixture(
     allowLoopbackHttp: true, requestHeaders, accountRequestHeaders,
     rewriteBrowserOrigin, logoutRetryDelayMs: 1, balanceTimeoutMs,
   }
-  let provider = ctx.plugin(KinetickAccount, accountConfig)
+  let provider = ctx.plugin(DeepSeekAccount, accountConfig)
   await provider
   cleanups.push(async () => { await provider.dispose(); await authorization.dispose(); await credentials.dispose(); await web.dispose() })
   const account = ctx.deepseekAccount
@@ -191,7 +191,7 @@ async function fixture(
     /** Replace the account service as a settings reload does; the stored grant and the other services stay. */
     remount: async () => {
       await provider.dispose()
-      provider = ctx.plugin(KinetickAccount, accountConfig)
+      provider = ctx.plugin(DeepSeekAccount, accountConfig)
       await provider
       return ctx.deepseekAccount
     },
@@ -916,7 +916,7 @@ it('never exports an embedded Platform token to a different configured issuer', 
   await expect(f.account.getPlatformSession()).rejects.toThrow()
 })
 
-async function readDetails(account: Pick<KinetickAccount, 'getProfile' | 'getBalance'>) {
+async function readDetails(account: Pick<DeepSeekAccount, 'getProfile' | 'getBalance'>) {
   const [profile, balance] = await Promise.all([account.getProfile(clientMetadata()), account.getBalance(clientMetadata())])
   return profile === null || balance === null ? null : { profile, balance }
 }
@@ -1151,7 +1151,7 @@ it('derives the client headers independently for profile, balance, and logout ca
 
 it('rejects unsupported native desktop platforms in configuration', () => {
   // @ts-expect-error Configuration files can name unsupported operating systems.
-  expect(() => KinetickAccount.Config({ desktopPlatform: 'linux' })).toThrow()
+  expect(() => DeepSeekAccount.Config({ desktopPlatform: 'linux' })).toThrow()
 })
 
 it('retains successful profile data on current failure only for the same credential', async () => {
@@ -1346,7 +1346,7 @@ it.each([{ kind: 'api-key' as const, key: 'wrong-kind' }, { kind: 'grant' as con
 
 it.each(['ftp://api.example', 'https://user:password@api.example', 'https://api.example/path',
   'https://api.example/?query=1', 'https://api.example/#fragment'])('rejects invalid inference origin %s', async (inferenceOrigin) => {
-  expect(() => new KinetickAccount(new Context(), { inferenceOrigin })).toThrow('account: inferenceOrigin')
+  expect(() => new DeepSeekAccount(new Context(), { inferenceOrigin })).toThrow('account: inferenceOrigin')
 })
 
 it('rejects authorization begun without a local account attempt', async () => {
@@ -1651,7 +1651,7 @@ it.each([false, true])('notifies only identity-enabled watchers on profile ident
   await storeAccount(f)
   expect(await f.account.getProfile(clientMetadata())).toEqual({ status: 'failed' })
   const lifetime = new AbortController()
-  const states: Awaited<ReturnType<KinetickAccount['getState']>>[] = []
+  const states: Awaited<ReturnType<DeepSeekAccount['getState']>>[] = []
   const watching = (async () => {
     for await (const { state } of f.account.watch(lifetime.signal, includeIdentityChanges)) states.push(state)
   })()

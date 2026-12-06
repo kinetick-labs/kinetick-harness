@@ -1,9 +1,9 @@
 /**
- * The registration hankhake one share is published with.
+ * The registration handshake one share is published with.
  *
  * This URL is the one surface an older owner meets a newer Relay on, so what it states about the
  * owner — the protocol version it reads frames with, and the capabilities it offers beyond them — is
- * the only thing a Relay can compare instead of assuming. Keeping the whole hankhake in one function
+ * the only thing a Relay can compare instead of assuming. Keeping the whole handshake in one function
  * is what lets a check pin it: every parameter here is read by a peer this repository does not build.
  */
 

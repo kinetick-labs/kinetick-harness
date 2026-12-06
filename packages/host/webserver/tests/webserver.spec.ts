@@ -1180,7 +1180,7 @@ describe('real Loader composition', () => {
       },
     })
 
-    // The fixture CA is the only reason the hankhake succeeds, so this is a
+    // The fixture CA is the only reason the handshake succeeds, so this is a
     // verifying client rather than one that disabled its checks.
     expect(await tlsRequest(server.port, '/tls', fixture.ca)).toEqual({ status: 200, body: 'SECURE' })
     await expect(tlsRequest(server.port, '/tls')).rejects.toMatchObject({ code: 'DEPTH_ZERO_SELF_SIGNED_CERT' })
@@ -1263,7 +1263,7 @@ describe('real Loader composition', () => {
     }
   })
 
-  it('reaches teardown quiescence for upgraded, idle, and hankhaking TLS sockets', { timeout: 60_000 }, async () => {
+  it('reaches teardown quiescence for upgraded, idle, and handshaking TLS sockets', { timeout: 60_000 }, async () => {
     const fixture = await tlsFixture()
     const loaded = await loadComposition(0, false, '127.0.0.1', { certFile: fixture.certFile, keyFile: fixture.keyFile })
     const server = loaded.webServer
@@ -1304,9 +1304,9 @@ describe('real Loader composition', () => {
       expect(await tlsRequest(server.port, '/probe', fixture.ca, agent)).toEqual({ status: 200, body: 'EXACT' })
       await idleReady
       // A TCP connection without a ClientHello is absent from closeAllConnections().
-      const hankhaking = connect(boundPort(server.port), '127.0.0.1')
-      observeClient(hankhaking)
-      await once(hankhaking, 'connect')
+      const handshaking = connect(boundPort(server.port), '127.0.0.1')
+      observeClient(handshaking)
+      await once(handshaking, 'connect')
 
       expect(clientErrors).toEqual([])
       for (const socket of clients.keys()) expect(socket.destroyed).toBe(false)

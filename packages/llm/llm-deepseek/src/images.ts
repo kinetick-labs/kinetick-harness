@@ -4,9 +4,9 @@ import type { AttachmentStore, ImageAttachmentRef, RequestImageAttachment } from
 import { contentHasImage, LlmError, offloadedImageText, projectOffloadedImages } from '@kinetick-labs/kh-llm'
 import { requestImageBudgetFailure, uniqueRequestImageRefs } from '@kinetick-labs/kh-llm/message'
 import type { ContentBlock, ImageAttachmentAccessResolver, RequestMessage } from '@kinetick-labs/kh-llm'
-import type { KinetickConnectionOptions as Connection } from './types.ts'
+import type { DeepSeekConnectionOptions as Connection } from './types.ts'
 import { resolveRequestImageTarget } from './request-pricing.ts'
-import type { KinetickFileId } from './file-id.ts'
+import type { DeepSeekFileId } from './file-id.ts'
 import type { RequestFiles } from './request-files.ts'
 
 export { deepSeekImageRequestPricing as imagePricing } from './request-pricing.ts'
@@ -85,13 +85,13 @@ export function inlineImages(
  */
 export async function prepareFileIds(
   messages: readonly RequestMessage[], versions: ReadonlyMap<ImageAttachmentRef['attachmentId'], RequestImageAttachment>, files: RequestFiles,
-): Promise<Map<ImageAttachmentRef['attachmentId'], KinetickFileId>> {
+): Promise<Map<ImageAttachmentRef['attachmentId'], DeepSeekFileId>> {
   const ids = await files.resolveAll(versions)
   for (const [index, message] of messages.entries()) {
     let image = 0
     for (const ref of imageRefs(message.content)) {
       const version = versions.get(ref.attachmentId) as RequestImageAttachment
-      files.record(version, ids.get(ref.attachmentId) as KinetickFileId, { message: index + 1, image: ++image })
+      files.record(version, ids.get(ref.attachmentId) as DeepSeekFileId, { message: index + 1, image: ++image })
     }
   }
   return ids

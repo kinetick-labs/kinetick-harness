@@ -1314,13 +1314,13 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     description: 'Registry of independently owned top-level fields and request headers for official Kinetick requests.',
     methods: [
       {
-        signature: 'register<K extends keyof KinetickLlmApiExtensionMap>( field: K, provider: KinetickLlmApiExtensionProvider<KinetickLlmApiExtensionMap[K]>, ): () => Promise<void>',
+        signature: 'register<K extends keyof DeepSeekLlmApiExtensionMap>( field: K, provider: DeepSeekLlmApiExtensionProvider<DeepSeekLlmApiExtensionMap[K]>, ): () => Promise<void>',
         description: 'Register the sole provider of one top-level request field. Registration is effect-scoped.',
         parameters: [{ name: 'field', description: 'declaration-merged field owned by the provider.' }, { name: 'provider', description: 'request-time field preparation and optional acceptance behavior.' }],
         returns: 'disposer that releases the field.',
       },
       {
-        signature: 'async prepare(request: KinetickLlmApiExtensionRequest): Promise<PreparedKinetickLlmApiExtensions>',
+        signature: 'async prepare(request: DeepSeekLlmApiExtensionRequest): Promise<PreparedDeepSeekLlmApiExtensions>',
         description: 'Prepare every currently registered field from one immutable base request. A provider whose preparation throws, or whose value cannot be cloned, is omitted from this request; the first such failure per field is logged. Only cancellation rejects. Field values are cloned and frozen; providers retain no mutable alias to the outgoing request.',
         parameters: [{ name: 'request', description: 'exact serialized request facts before extension fields.' }],
         returns: 'detached fields and their idempotent joint acceptance transaction.',
@@ -9629,16 +9629,16 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface KinetickAuthUnresolved {\n    readonly kind: KinetickAuthKind;\n    readonly unresolved: \'connection\' | \'deployment\';\n    readonly error: unknown;\n}',
   },
   {
-    name: 'KinetickLlmApiExtensionMap',
-    declaration: 'export interface KinetickLlmApiExtensionMap {\n}',
+    name: 'DeepSeekLlmApiExtensionMap',
+    declaration: 'export interface DeepSeekLlmApiExtensionMap {\n}',
   },
   {
-    name: 'KinetickLlmApiExtensionProvider',
-    declaration: 'export interface KinetickLlmApiExtensionProvider<T extends KinetickLlmApiJson> {\n    prepare(request: KinetickLlmApiExtensionRequest): PreparedKinetickLlmApiExtension<T> | undefined | Promise<PreparedKinetickLlmApiExtension<T> | undefined>;\n}',
+    name: 'DeepSeekLlmApiExtensionProvider',
+    declaration: 'export interface DeepSeekLlmApiExtensionProvider<T extends DeepSeekLlmApiJson> {\n    prepare(request: DeepSeekLlmApiExtensionRequest): PreparedDeepSeekLlmApiExtension<T> | undefined | Promise<PreparedDeepSeekLlmApiExtension<T> | undefined>;\n}',
   },
   {
-    name: 'KinetickLlmApiExtensionRequest',
-    declaration: 'export interface KinetickLlmApiExtensionRequest extends KinetickLlmApiHeaderRequest {\n    readonly hostname: string;\n    readonly body: Readonly<Record<string, KinetickLlmApiJson>>;\n    readonly signal: AbortSignal;\n}',
+    name: 'DeepSeekLlmApiExtensionRequest',
+    declaration: 'export interface DeepSeekLlmApiExtensionRequest extends KinetickLlmApiHeaderRequest {\n    readonly hostname: string;\n    readonly body: Readonly<Record<string, DeepSeekLlmApiJson>>;\n    readonly signal: AbortSignal;\n}',
   },
   {
     name: 'KinetickLlmApiHeaderMap',
@@ -9653,8 +9653,8 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface KinetickLlmApiHeaderRequest {\n    readonly sessionId?: string;\n    readonly purpose?: string;\n}',
   },
   {
-    name: 'KinetickLlmApiJson',
-    declaration: 'export type KinetickLlmApiJson = null | boolean | number | string | KinetickLlmApiJson[] | {\n    [key: string]: KinetickLlmApiJson;\n};',
+    name: 'DeepSeekLlmApiJson',
+    declaration: 'export type DeepSeekLlmApiJson = null | boolean | number | string | DeepSeekLlmApiJson[] | {\n    [key: string]: DeepSeekLlmApiJson;\n};',
   },
   {
     name: 'KnownSubagentCatalogFields',
@@ -10545,12 +10545,12 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface PreparedAdapterCall {\n    readonly model: LlmResolvedModelInfo;\n    stream(options: GenerateOptions): AsyncIterable<StreamChunk>;\n}',
   },
   {
-    name: 'PreparedKinetickLlmApiExtension',
-    declaration: 'export interface PreparedKinetickLlmApiExtension<T extends KinetickLlmApiJson> {\n    readonly value: T;\n    accept?(): void | Promise<void>;\n}',
+    name: 'PreparedDeepSeekLlmApiExtension',
+    declaration: 'export interface PreparedDeepSeekLlmApiExtension<T extends DeepSeekLlmApiJson> {\n    readonly value: T;\n    accept?(): void | Promise<void>;\n}',
   },
   {
-    name: 'PreparedKinetickLlmApiExtensions',
-    declaration: 'export interface PreparedKinetickLlmApiExtensions {\n    readonly fields: Readonly<Partial<KinetickLlmApiExtensionMap>>;\n    accept(): Promise<void>;\n}',
+    name: 'PreparedDeepSeekLlmApiExtensions',
+    declaration: 'export interface PreparedDeepSeekLlmApiExtensions {\n    readonly fields: Readonly<Partial<DeepSeekLlmApiExtensionMap>>;\n    accept(): Promise<void>;\n}',
   },
   {
     name: 'PreparedLlmCall',

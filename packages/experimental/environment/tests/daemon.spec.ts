@@ -141,7 +141,7 @@ describe('execution environment daemon', () => {
     })
   })
 
-  it('bounds frames before auth by the hankhake limits and messages after it by the host limits', async () => {
+  it('bounds frames before auth by the handshake limits and messages after it by the host limits', async () => {
     const { peer, closed } = connection(undefined, { maxFrameBytes: 1024 * 1024, maxMessageBytes: 1024 * 1024 })
     await expect(peer.request('auth', {
       ...authRequest({ maxFrameBytes: 1024 * 1024, maxMessageBytes: 1024 * 1024, maxPending: 4, cancelGraceMs: 10_000, killGraceMs: 100 }),
@@ -698,7 +698,7 @@ describe('execution environment sandbox', () => {
   /** A daemon that reports it can confine a run, whether or not this host's bubblewrap works. */
   const confining: EnvironmentSandboxCapability = { runners: ['bwrap'], enforcement: 'full' }
 
-  it('reports the confinement it can enforce in its hankhake reply', async () => {
+  it('reports the confinement it can enforce in its handshake reply', async () => {
     const { peer, limits } = connection(undefined, bounds, { sandbox: confining })
     await expect(peer.request('auth', authRequest(limits))).resolves.toEqual(
       authReply({ cwd: process.cwd(), sandbox: confining }),

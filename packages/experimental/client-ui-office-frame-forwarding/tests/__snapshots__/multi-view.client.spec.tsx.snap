@@ -12,8 +12,8 @@ exports[`pptx render after first paint reports once and displays its format fall
 
 exports[`pptx unavailable after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="pdf">PDF preview</p>"`;
 
-exports[`xlsx crash after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="spreakheet">Browser spreakheet</p>"`;
+exports[`xlsx crash after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="spreadsheet">Browser spreadsheet</p>"`;
 
-exports[`xlsx render after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="spreakheet">Browser spreakheet</p>"`;
+exports[`xlsx render after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="spreadsheet">Browser spreadsheet</p>"`;
 
-exports[`xlsx unavailable after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="spreakheet">Browser spreakheet</p>"`;
+exports[`xlsx unavailable after first paint reports once and displays its format fallback > format fallback 1`] = `"<p data-office-fallback="spreadsheet">Browser spreadsheet</p>"`;

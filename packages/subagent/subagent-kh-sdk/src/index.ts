@@ -118,7 +118,7 @@ function resolveSdkRoute(config: ResolvedConfig, requested: AgentOptions | undef
 
 /**
  * The SDK provider. It resolves Agent route options into the child runtime's
- * process-wide hankhake; output schema, depth, and independent preset selection stay
+ * process-wide handshake; output schema, depth, and independent preset selection stay
  * unsupported because their ownership does not cross this process boundary.
  */
 class SdkSubagentProvider implements SubagentProvider {

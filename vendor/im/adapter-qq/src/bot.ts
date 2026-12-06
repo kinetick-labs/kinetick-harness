@@ -43,7 +43,7 @@ export interface GatewayDispatch {
   op: 0
   /** Event name, e.g. `GROUP_AT_MESSAGE_CREATE` / `C2C_MESSAGE_CREATE` / `INTERACTION_CREATE`. */
   t: string
-  /** Gateway sequence number; the resume hankhake echoes it. */
+  /** Gateway sequence number; the resume handshake echoes it. */
   s?: number
   /** Outer event id of the dispatch (the QQ `event_id`). */
   id?: string

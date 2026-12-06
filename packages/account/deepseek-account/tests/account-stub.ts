@@ -1,5 +1,5 @@
 /** `deepseekAccount` stand-ins for consumers of the account's request credential. */
-import type { KinetickAccount } from '../src/index.ts'
+import type { DeepSeekAccount } from '../src/index.ts'
 import { ACCOUNT_TOKEN_HEADER } from '../src/protocol.ts'
 
 /** Token policy and rejection observer of one stand-in. */
@@ -18,9 +18,9 @@ export interface AccountStubOptions {
  * @param options - token policy, rejection observer, and sign-out signal.
  * @returns the stand-in, typed as the service for `ctx.provide`.
  */
-export function accountStub(options: AccountStubOptions): KinetickAccount {
+export function accountStub(options: AccountStubOptions): DeepSeekAccount {
   const signedOut = options.signedOut ?? new AbortController().signal
-  const stub: Pick<KinetickAccount, 'resolveRequestCredential'> = {
+  const stub: Pick<DeepSeekAccount, 'resolveRequestCredential'> = {
     async resolveRequestCredential(url) {
       const token = await options.token(url)
       if (token === undefined || token.length === 0) return undefined
@@ -34,5 +34,5 @@ export function accountStub(options: AccountStubOptions): KinetickAccount {
       }
     },
   }
-  return stub as KinetickAccount
+  return stub as DeepSeekAccount
 }

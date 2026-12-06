@@ -282,7 +282,7 @@ describe('reconnecting an existing share', () => {
     expect(h.ownerShares.has(request.shareId)).toBe(false)
   })
 
-  it('reports a failed hankhake and allows an independent later attempt on the same link', async () => {
+  it('reports a failed handshake and allows an independent later attempt on the same link', async () => {
     const h = harness()
     const original = storedShare({ online: false, reconnectStopped: true })
     h.ownerShares.set(request.shareId, original)

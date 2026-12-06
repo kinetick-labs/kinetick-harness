@@ -72,7 +72,6 @@ export async function authenticateWebHost(url: string, secret?: string): Promise
   const end = cookie.indexOf(';')
   return end < 0 ? cookie : cookie.slice(0, end)
 }
-}
 
 /**
  * Response headers not relayed to the renderer. `set-cookie` would hand the

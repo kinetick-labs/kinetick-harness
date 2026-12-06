@@ -1,9 +1,9 @@
 /** Prepared calls retain their endpoint and credential generation. */
 import { afterEach, expect, it } from 'vitest'
-import { KinetickAdapter } from '../src/index.ts'
+import { DeepSeekAdapter } from '../src/index.ts'
 import { Config } from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { plainOptions, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek-api-key/src/config.ts'
-import type { ResolvedKinetickOptions as KinetickConnectionOptions } from '@kinetick-labs/kh-llm-deepseek-api-key'
+import type { ResolvedDeepSeekOptions as DeepSeekConnectionOptions } from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { assemble, chunks, MODEL, options, server } from './helpers.ts'
 
 const close: (() => Promise<void>)[] = []
@@ -15,8 +15,8 @@ async function endpoint(...args: Parameters<typeof server>) {
   close.push(() => instance.close())
   return instance
 }
-function adapter(connection: () => KinetickConnectionOptions) {
-  return new KinetickAdapter({
+function adapter(connection: () => DeepSeekConnectionOptions) {
+  return new DeepSeekAdapter({
     options: connection,
     resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': `key-for-${snapshot.apiKeyEnv}` }, value: `key-for-${snapshot.apiKeyEnv}` }),
     prepareExtensions: () => Promise.resolve({ fields: {}, accept: () => Promise.resolve() }),

@@ -240,7 +240,7 @@ function credentialWithdrawnError(kind: KinetickAuthKind, cause: unknown): WebEr
 /** Replace endpoint guidance with sign-in guidance when Kinetick rejects the account token. */
 function accountRejectedError(message: string): WebError {
   return new WebError(
-    `${message}\n\nKinetick rejected the account sign-in used for this web request. `
+    `${message}\n\nDeepSeek rejected the account sign-in used for this web request. `
     + 'Guide the user to sign in to Kinetick again; the endpoint does not need changing.',
     'WEB_PROVIDER_ERROR',
   )

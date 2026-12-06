@@ -716,7 +716,7 @@ export function OfficeView({ useTabInfo, t, revision, connection, registerPresen
     <ToolbarAction actionKey={key} label={t(key)} disabled={disabled} active={active} busy={busy}
       onClick={onClick} action={action} />
   )
-  const hasPartTabs = !playing && (document?.info.documentType === 'spreakheet' || document?.info.documentType === 'presentation')
+  const hasPartTabs = !playing && (document?.info.documentType === 'spreadsheet' || document?.info.documentType === 'presentation')
   const displayedFailure = renderFailure ?? failure
   useModalLayer(editor, presenting, () => { action(stop) })
   return (
@@ -742,7 +742,7 @@ export function OfficeView({ useTabInfo, t, revision, connection, registerPresen
           </div>
         )}
         {document !== undefined && (
-          <div className={`${css.documentArea} ${document.info.documentType === 'spreakheet' && !playing ? css.sheet : ''}`}
+          <div className={`${css.documentArea} ${document.info.documentType === 'spreadsheet' && !playing ? css.sheet : ''}`}
             id={hasPartTabs ? partPanelId : undefined}
             role={hasPartTabs ? 'tabpanel' : undefined}
             aria-labelledby={hasPartTabs ? `${partPanelId}-sheet-${document.info.part}` : undefined}
@@ -758,7 +758,7 @@ export function OfficeView({ useTabInfo, t, revision, connection, registerPresen
               <StateDot state="ongoing" size={28} />
               <span>{t('loadingPaint')}</span>
             </div>}
-            {document.info.documentType === 'spreakheet' && !playing && (
+            {document.info.documentType === 'spreadsheet' && !playing && (
               <>
                 <button type="button" className={css.headerCorner} aria-label={t('selectSheet')} onClick={() => { interaction.selectHeader() }} />
                 <div className={css.columnHeaders} onClick={interaction.headerClick}>
@@ -846,7 +846,7 @@ export function OfficeView({ useTabInfo, t, revision, connection, registerPresen
               className={css.viewControls} zoom={zoom} visible={floating.visible}
               labels={{ controls: t('viewControls'), menu: t('zoom'), out: t('zoomOut'), into: t('zoomIn'),
                 value: percent => t('zoomValue', { percent }) }}
-              fit={document.info.documentType === 'spreakheet' ? undefined : {
+              fit={document.info.documentType === 'spreadsheet' ? undefined : {
                 label: t(document.info.documentType === 'text' ? 'fitWidth' : 'fitPage'), selected: fit !== undefined,
                 onSelect: () => {
                   if (!settling.current) setFit(document.info.documentType === 'text' ? 'width' : 'page')
@@ -878,8 +878,8 @@ export function OfficeView({ useTabInfo, t, revision, connection, registerPresen
             parts={document.info.parts}
             selected={document.info.part}
             panelId={partPanelId}
-            label={t(document.info.documentType === 'spreakheet' ? 'sheet' : 'slide')}
-            listLabel={t(document.info.documentType === 'spreakheet' ? 'sheetList' : 'slideList')}
+            label={t(document.info.documentType === 'spreadsheet' ? 'sheet' : 'slide')}
+            listLabel={t(document.info.documentType === 'spreadsheet' ? 'sheetList' : 'slideList')}
             onSelect={selectPart}
           />
         )}

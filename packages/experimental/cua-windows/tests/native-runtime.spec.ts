@@ -17,7 +17,7 @@ interface FixtureOptions {
   bridgeExitJoined?: boolean
   startupDiagnostic?: string
   startup?: 'wrong-runtime' | 'wrong-instance' | 'extra' | 'malformed' | 'oversized' | 'invalid-utf8' | 'exit' | 'silent' | 'stdout-error' | 'stdout-close'
-  hankhake?: 'wrong-instance' | 'wrong-pid' | 'extra' | 'malformed' | 'oversized' | 'silent' | 'initial-result'
+  handshake?: 'wrong-instance' | 'wrong-pid' | 'extra' | 'malformed' | 'oversized' | 'silent' | 'initial-result'
   ignoreClose?: boolean
   eofOnClose?: boolean
   connectionCleanup?: Promise<void>
@@ -88,12 +88,12 @@ async function fixture(options: FixtureOptions = {}) {
           buffered = buffered.slice(newline + 1)
           received.push(frame)
           if (frame.type === 'hello') {
-            if (options.hankhake === 'silent') return
-            const response = { type: 'ready', protocol: 1, runtimeKey, instanceId: options.hankhake === 'wrong-instance' ? 'other' : instanceId,
-              pid: options.hankhake === 'wrong-pid' ? pid + 1 : pid, ...options.hankhake === 'extra' ? { extra: true } : {} }
-            const text = options.hankhake === 'malformed' ? '{bad}\n' : options.hankhake === 'oversized' ? 'x'.repeat(8193) : JSON.stringify(response) + '\n'
+            if (options.handshake === 'silent') return
+            const response = { type: 'ready', protocol: 1, runtimeKey, instanceId: options.handshake === 'wrong-instance' ? 'other' : instanceId,
+              pid: options.handshake === 'wrong-pid' ? pid + 1 : pid, ...options.handshake === 'extra' ? { extra: true } : {} }
+            const text = options.handshake === 'malformed' ? '{bad}\n' : options.handshake === 'oversized' ? 'x'.repeat(8193) : JSON.stringify(response) + '\n'
             if (options.split) { socket.write(text.slice(0, 4)); socket.write(text.slice(4)) }
-            else socket.write(text + (options.hankhake === 'initial-result' ? '{"id":"early","result":true}\n' : ''))
+            else socket.write(text + (options.handshake === 'initial-result' ? '{"id":"early","result":true}\n' : ''))
           } else if (frame.type === 'close') {
             if (!options.ignoreClose) void (async () => {
               await options.connectionCleanup
@@ -212,14 +212,14 @@ it.each(['wrong-runtime', 'wrong-instance', 'extra', 'malformed', 'oversized', '
   },
 )
 
-it.each(['wrong-pid', 'extra'] as const)('ignores unused %s hankhake metadata', async (hankhake) => {
-  const f = await fixture({ hankhake })
+it.each(['wrong-pid', 'extra'] as const)('ignores unused %s handshake metadata', async (handshake) => {
+  const f = await fixture({ handshake })
   await expect(f.client().request('input', {}, new AbortController().signal)).resolves.toMatchObject({ connection: 1 })
 })
 
 it.each(['wrong-instance', 'malformed', 'oversized'] as const)(
-  'rejects a %s Agent hankhake before dispatch', async (hankhake) => {
-    const f = await fixture({ hankhake })
+  'rejects a %s Agent handshake before dispatch', async (handshake) => {
+    const f = await fixture({ handshake })
     await expect(f.client().request('input', {}, new AbortController().signal)).rejects.toThrow()
     expect(f.generations[0]!.received.filter(frame => frame.method)).toEqual([])
   },
@@ -284,15 +284,15 @@ it.each(['silent', 'stdout-error', 'stdout-close'] as const)('settles %s process
   expect(f.generations[0]!.received).toEqual([])
 })
 
-it('bounds a silent Agent hankhake without sending desktop input', async () => {
-  const f = await fixture({ hankhake: 'silent' })
+it('bounds a silent Agent handshake without sending desktop input', async () => {
+  const f = await fixture({ handshake: 'silent' })
   f.config.connectTimeoutMs = 100
   await expect(f.client().request('input', {}, new AbortController().signal)).rejects.toThrow()
   expect(f.generations[0]!.received.map(frame => frame.type)).toEqual(['hello'])
 })
 
 it('preserves bytes after pipe readiness for the request parser', async () => {
-  const f = await fixture({ hankhake: 'initial-result' })
+  const f = await fixture({ handshake: 'initial-result' })
   const channel = f.runtime.connect(f.config)
   const data = new Promise<string>(resolve => channel.stdout.once('data', (chunk) =>{  resolve(String(chunk)) }))
   expect(await data).toContain('"id":"early"')

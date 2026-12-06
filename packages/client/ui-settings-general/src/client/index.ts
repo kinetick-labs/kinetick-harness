@@ -90,7 +90,6 @@ export function apply(ctx: ClientContext): void {
     inject: (): DeveloperToolsRowInjected => ({
       hooks: { developerTools: ctx.configForms.developerTools.enabled },
       setEnabled: async (enabled) => {
-        const settings = ctx.configForms.get<{ enabled: boolean }>('ui-settings')
         await ctx.configForms.developerTools.setEnabled(enabled)
       },
     }),

@@ -12,7 +12,7 @@ import {
   IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconDragDotsFillRegular, IconTrashOutlineRegular,
   useRowDragPreview,
 } from '@kinetick-labs/kh-client-ui-primitives/client'
-import type { KinetickModelDraft, ModelFailureField } from './KinetickModelsEditor.tsx'
+import type { DeepSeekModelDraft, ModelFailureField } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import { ModelInputTypes } from './ModelInputTypes.tsx'
 import { ModelReasoningEfforts } from './ModelReasoningEfforts.tsx'
@@ -29,7 +29,7 @@ interface CapacityInput {
 
 /** Adapter-owned data and actions for one model row. */
 interface ModelRowProps {
-  model: KinetickModelDraft
+  model: DeepSeekModelDraft
   rowKey: number
   position: number
   order: ModelRowOrder
@@ -49,7 +49,7 @@ interface ModelRowProps {
   maxTokens: CapacityInput
   onFieldChange: (field: 'id' | 'name', value: string | undefined) => void
   onIdBlur?: (value: string) => void
-  onChange: (model: KinetickModelDraft) => void
+  onChange: (model: DeepSeekModelDraft) => void
   onToggle: () => void
   onRemove: () => void
 }
@@ -60,7 +60,7 @@ function rowHalf(event: DragEvent<HTMLElement>): 'before' | 'after' {
 }
 
 /** A row's text field, or the empty string while unset or not a string. */
-function textOf(model: KinetickModelDraft, field: 'id' | 'name'): string {
+function textOf(model: DeepSeekModelDraft, field: 'id' | 'name'): string {
   const value = model[field]
   return typeof value === 'string' ? value : ''
 }

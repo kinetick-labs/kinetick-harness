@@ -16,7 +16,7 @@ import type { CapacityField, ModelRowOrder } from './useModelRows.ts'
 import styles from './ModelsSection.module.css'
 
 /** One catalog entry kept structurally open so hidden or future fields survive an edit. */
-export type KinetickModelDraft = Record<string, unknown>
+export type DeepSeekModelDraft = Record<string, unknown>
 
 /** The catalog fields this editor writes. */
 type CatalogField = 'id' | 'name' | 'contextWindow' | 'maxTokens'
@@ -32,7 +32,7 @@ const CAPACITY_SCALE = { k: 1_000, m: 1_000_000 } as const
  * zeroes. The stored value stays a plain token count.
  * @param text - raw field text.
  * @returns the count; `undefined` when blank (inherit), `NaN` when unreadable
- * (rejected by {@link validateKinetickModels} before any write).
+ * (rejected by {@link validateDeepSeekModels} before any write).
  */
 export function parseCapacity(text: string): number | undefined {
   const trimmed = text.trim()
@@ -74,7 +74,7 @@ function capacityPlaceholder(
 }
 
 /** A localized validation failure for one user-owned model array. */
-export interface KinetickModelsValidationFailure {
+export interface DeepSeekModelsValidationFailure {
   /** Zero-based model position. */
   index: number
   /** Message key owned by the Models settings section. */
@@ -86,14 +86,14 @@ export interface KinetickModelsValidationFailure {
 export type ModelFailureField = 'id' | 'name' | 'contextWindow' | 'maxTokens'
 
 /** One row's failures: each refused field with its message key, in the row's reading order. */
-export type ModelRowFailures = ReadonlyMap<ModelFailureField, KinetickModelsValidationFailure['key']>
+export type ModelRowFailures = ReadonlyMap<ModelFailureField, DeepSeekModelsValidationFailure['key']>
 
 /** Convert a schema-validated catalog value into records without dropping hidden fields. */
-export function modelDrafts(value: unknown): KinetickModelDraft[] {
+export function modelDrafts(value: unknown): DeepSeekModelDraft[] {
   if (!Array.isArray(value)) return []
   return value.map(entry =>
     typeof entry === 'object' && entry !== null && !Array.isArray(entry)
-      ? entry as KinetickModelDraft
+      ? entry as DeepSeekModelDraft
       : {})
 }
 
@@ -106,7 +106,7 @@ export function modelDrafts(value: unknown): KinetickModelDraft[] {
 export function modelRowFailures(value: unknown): ModelRowFailures[] {
   const seen = new Set<string>()
   return modelDrafts(value).map((model) => {
-    const failures = new Map<ModelFailureField, KinetickModelsValidationFailure['key']>()
+    const failures = new Map<ModelFailureField, DeepSeekModelsValidationFailure['key']>()
     // Compared trimmed: surrounding whitespace is a paste artifact the adapter
     // would never match, and an untrimmed compare lets `model ` slip past the
     // duplicate check against its own twin.
@@ -136,7 +136,7 @@ export function modelRowFailures(value: unknown): ModelRowFailures[] {
  * @param value - user-owned `models` value, or undefined while inherited.
  * @returns the first invalid row, or undefined when the adapter will accept it.
  */
-export function validateKinetickModels(value: unknown): KinetickModelsValidationFailure | undefined {
+export function validateDeepSeekModels(value: unknown): DeepSeekModelsValidationFailure | undefined {
   if (value === undefined) return undefined
   for (const [index, failures] of modelRowFailures(value).entries()) {
     for (const key of failures.values()) return { index, key }
@@ -144,10 +144,10 @@ export function validateKinetickModels(value: unknown): KinetickModelsValidation
   return undefined
 }
 
-/** Props of {@link KinetickModelsEditor}. */
-export interface KinetickModelsEditorProps {
+/** Props of {@link DeepSeekModelsEditor}. */
+export interface DeepSeekModelsEditorProps {
   /** Effective rows: inherited until the parent materializes an override. */
-  models: readonly KinetickModelDraft[]
+  models: readonly DeepSeekModelDraft[]
   /** Whether the user layer currently owns the whole array. */
   overridden: boolean
   /** Fallback context capacity used when a row omits its exact value. */
@@ -161,7 +161,7 @@ export interface KinetickModelsEditorProps {
   /** Count of the card's refused saves; each one marks the fields that fail on their rows. */
   attempt: number
   /** Replace the user-owned array after one visible edit. */
-  onChange: (models: KinetickModelDraft[]) => void
+  onChange: (models: DeepSeekModelDraft[]) => void
   /** Remove the user-owned array and return to inheritance. */
   onReset: () => void
 }
@@ -172,7 +172,7 @@ function CatalogRow({
   models, update, onChange, rowState,
 }: {
   readonly index: number
-  readonly model: KinetickModelDraft
+  readonly model: DeepSeekModelDraft
   readonly rowKey: number
   readonly order: ModelRowOrder
   readonly expanded: boolean
@@ -183,11 +183,11 @@ function CatalogRow({
   readonly defaultContextWindow: number | undefined
   readonly defaultMaxTokens: number | undefined
   /** The drafted rows this row writes into. */
-  readonly models: readonly KinetickModelDraft[]
+  readonly models: readonly DeepSeekModelDraft[]
   /** Write one field of this row. */
   readonly update: (index: number, key: CatalogField, value: unknown) => void
   /** Replace the drafted rows. */
-  readonly onChange: (models: KinetickModelDraft[]) => void
+  readonly onChange: (models: DeepSeekModelDraft[]) => void
   /** Row identities, disclosures, and capacity text. */
   readonly rowState: ReturnType<typeof useModelRows>
 }) {
@@ -223,7 +223,7 @@ function CatalogRow({
     const trimmed = value.trim()
     if (trimmed !== value) update(index, 'id', trimmed)
   }, [index, update])
-  const changeModel = useCallback((next: KinetickModelDraft): void => {
+  const changeModel = useCallback((next: DeepSeekModelDraft): void => {
     onChange(models.map((row, at) => at === index ? next : row))
   }, [index, models, onChange])
   const toggleRow = useCallback((): void => { rowState.toggle(index) }, [index, rowState])
@@ -259,7 +259,7 @@ function CatalogRow({
  * @param props - effective rows plus the array-level override actions.
  * @returns the catalog editor.
  */
-export function KinetickModelsEditor(props: KinetickModelsEditorProps): ReactNode {
+export function DeepSeekModelsEditor(props: DeepSeekModelsEditorProps): ReactNode {
   const failures = modelRowFailures(props.models)
   const rowState = useModelRows(props.models, props.onChange, props.disabled, {
     attempt: props.attempt, failing: failures.map(row => new Set(row.keys())),

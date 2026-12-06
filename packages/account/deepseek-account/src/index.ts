@@ -20,7 +20,7 @@ import { ACCOUNT_TOKEN_HEADER, AccountUnauthorizedError, PlatformAuthError, plat
 export type * from './types.ts'
 
 declare module '@deepseek-ai/cordis' {
-  interface Context { deepseekAccount: KinetickAccount }
+  interface Context { deepseekAccount: DeepSeekAccount }
   interface Events {
     /** Local grant removal has completed. After the listeners return, the `revoked` signal of that grant's request credentials aborts.
      * @mode emit
@@ -102,7 +102,7 @@ interface Attempt {
 }
 
 /** Account login, credentials, and client-safe Remote operations. */
-export class KinetickAccount extends TypertRemoteService {
+export class DeepSeekAccount extends TypertRemoteService {
   static inject = ['credentials', 'authorization']
   static Config = Config
   private readonly origin: string
@@ -868,7 +868,7 @@ export class KinetickAccount extends TypertRemoteService {
     }
   }
 }
-export default KinetickAccount
+export default DeepSeekAccount
 
 /** OS identification shared by login and credential-free identity reads. */
 function deviceOsVersion(): string {

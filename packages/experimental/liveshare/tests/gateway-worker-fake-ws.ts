@@ -5,7 +5,7 @@ import { EventEmitter } from 'node:events'
 /**
  * One gateway socket whose lifecycle the spec drives synchronously.
  *
- * The worker owns the real hankhake and heartbeat schedule; a socket double keeps their timing
+ * The worker owns the real handshake and heartbeat schedule; a socket double keeps their timing
  * deterministic while still delivering the same `open`/`message`/`close`/`error` events.
  */
 export class FakeWebSocket extends EventEmitter {
@@ -25,7 +25,7 @@ export class FakeWebSocket extends EventEmitter {
    * Deliver a terminated socket's close on the next microtask.
    *
    * Real transports report `close` after the error that terminated them, so a spec that emits that
-   * error from inside the hankhake failure needs one turn before the close handler runs.
+   * error from inside the handshake failure needs one turn before the close handler runs.
    */
   static deferClose = false
 
@@ -44,14 +44,14 @@ export class FakeWebSocket extends EventEmitter {
   /**
    * Record one construction by the worker.
    * @param url Registration URL the worker built.
-   * @param options Socket options carrying the hankhake headers.
+   * @param options Socket options carrying the handshake headers.
    */
   constructor(readonly url: URL, readonly options: { readonly headers?: Readonly<Record<string, string>> }) {
     super()
     FakeWebSocket.instances.push(this)
   }
 
-  /** Complete the hankhake. */
+  /** Complete the handshake. */
   open(): void {
     this.readyState = FakeWebSocket.OPEN
     this.emit('open')
@@ -130,10 +130,10 @@ export class FakeWebSocket extends EventEmitter {
   }
 
   /**
-   * Report a refused hankhake.
+   * Report a refused handshake.
    * @param statusCode HTTP status the Relay answered with.
    */
-  refuseHankhake(statusCode: number): void {
+  refuseHandshake(statusCode: number): void {
     this.emit('unexpected-response', {}, { statusCode })
   }
 }

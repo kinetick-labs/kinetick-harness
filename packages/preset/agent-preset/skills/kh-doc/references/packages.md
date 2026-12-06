@@ -130,7 +130,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-client-ui-shortcuts` | no | Keyboard shortcut reference, recording, and local preference editing |
 | `@kinetick-labs/kh-client-ui-sidebar` | no | Sidebar plugin: session multi-level tree, search, grouping, state dots |
 | `@kinetick-labs/kh-client-ui-sidebar-browser` | no | Sandboxed Web browser tabs for the right Sidebar |
-| `@kinetick-labs/kh-client-ui-sidebar-documentpreview` | yes | Extensible Sidebar previews for Office documents, spreakheets, Markdown, code, images, PDF, HTML, and plain text |
+| `@kinetick-labs/kh-client-ui-sidebar-documentpreview` | yes | Extensible Sidebar previews for Office documents, spreadsheets, Markdown, code, images, PDF, HTML, and plain text |
 | `@kinetick-labs/kh-client-ui-sidebar-files` | no | The workspace files page and one workspace directory tree per pane beside docked and floating file previews, listed lazily over the workspaceFiles Remote namespace |
 | `@kinetick-labs/kh-client-ui-sidebar-right` | no | Right Sidebar: the docking surface's session-bound state, its panel and header expand control, and the navigation service over it |
 | `@kinetick-labs/kh-client-ui-sidebar-terminal` | no | Interactive shell tabs for the right Sidebar |

@@ -1007,7 +1007,7 @@ Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnp
 
 <a id="ctxdeepseekllmapiextensions--kinetickllmapiextensionregistry"></a>
 
-### `ctx.deepseekLlmApiExtensions` — `KinetickLlmApiExtensionRegistry`
+### `ctx.deepseekLlmApiExtensions` — `DeepSeekLlmApiExtensionRegistry`
 
 Registry of independently owned top-level fields and request headers for official Kinetick requests.
 
@@ -1018,7 +1018,7 @@ Registry of independently owned top-level fields and request headers for officia
  * @param provider - request-time field preparation and optional acceptance behavior.
  * @returns disposer that releases the field.
  */
-register<K extends keyof KinetickLlmApiExtensionMap>( field: K, provider: KinetickLlmApiExtensionProvider<KinetickLlmApiExtensionMap[K]>, ): () => Promise<void>
+register<K extends keyof DeepSeekLlmApiExtensionMap>( field: K, provider: DeepSeekLlmApiExtensionProvider<DeepSeekLlmApiExtensionMap[K]>, ): () => Promise<void>
 
 /**
  * Prepare every currently registered field from one immutable base request.
@@ -1028,7 +1028,7 @@ register<K extends keyof KinetickLlmApiExtensionMap>( field: K, provider: Kineti
  * @param request - exact serialized request facts before extension fields.
  * @returns detached fields and their idempotent joint acceptance transaction.
  */
-async prepare(request: KinetickLlmApiExtensionRequest): Promise<PreparedKinetickLlmApiExtensions>
+async prepare(request: DeepSeekLlmApiExtensionRequest): Promise<PreparedDeepSeekLlmApiExtensions>
 
 /**
  * Register the sole provider of one request header for the calling fiber.

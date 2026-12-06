@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "Direct KinetickFileStore callers must supply a resolved file upload policy."
+description: "Direct DeepSeekFileStore callers must supply a resolved file upload policy."
 ---
 
-# Resolve the file policy for KinetickFileStore
+# Resolve the file policy for DeepSeekFileStore
 
 English | [中文](guide.zh.md)
 
 ## Change
 
-The published `KinetickFilePolicy` type now requires `uploadConcurrency`, `uploadMaxRetries`, `uploadRetryDelayMs`, and `uploadTimeoutMs`. This affects TypeScript callers that construct their own policy for `KinetickFileStore`.
+The published `DeepSeekFilePolicy` type now requires `uploadConcurrency`, `uploadMaxRetries`, `uploadRetryDelayMs`, and `uploadTimeoutMs`. This affects TypeScript callers that construct their own policy for `DeepSeekFileStore`.
 
 ## Migration
 

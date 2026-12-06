@@ -2,7 +2,7 @@
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm/types'
 import type { LlmModelBadge, LlmModelInfo, LlmResolvedModelInfo } from '@kinetick-labs/kh-llm'
-import type { KinetickCatalogModel, KinetickConnectionOptions } from './types.ts'
+import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 
 const OFF_REASONING_EFFORT = brandString<ReasoningEffortId>('off')
 const LOW_REASONING_EFFORT = brandString<ReasoningEffortId>('low')
@@ -44,7 +44,7 @@ const OFF_ONLY_REASONING_EFFORTS = [
  * @param badge - selector badge a model listing declares for the entry.
  * @returns selector metadata.
  */
-export function catalogModelInfo(provider: string, model: KinetickCatalogModel, badge?: LlmModelBadge): LlmModelInfo {
+export function catalogModelInfo(provider: string, model: DeepSeekCatalogModel, badge?: LlmModelBadge): LlmModelInfo {
   return {
     provider,
     id: model.id,
@@ -62,7 +62,7 @@ export function catalogModelInfo(provider: string, model: KinetickCatalogModel, 
  * @returns effective model metadata for this operation.
  */
 export function modelInfo(
-  connection: KinetickConnectionOptions,
+  connection: DeepSeekConnectionOptions,
   provider: string,
   model: string,
 ): LlmResolvedModelInfo {

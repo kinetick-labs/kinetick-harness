@@ -133,7 +133,7 @@ function setup(fileName?: string, native?: (owner: NativeOwner) => ReactNode) {
       useStore: useOffice, actions: office.actions, ...injected, retainTab,
       t: makeTranslate(en), renderSlot: (name: string, child: { content: DocumentContent }, options?: { fallback?: ReactNode }) => (
         name === 'sidebar.right.tab.document.office.native' ? native?.(child as NativeOwner) ?? options?.fallback
-          : <p data-test-pdf data-fallback={name.endsWith('.spreakheet') ? 'spreakheet' : 'pdf'}>{child.content.kind === 'bytes' ? new TextDecoder().decode(child.content.data) : ''}</p>
+          : <p data-test-pdf data-fallback={name.endsWith('.spreadsheet') ? 'spreadsheet' : 'pdf'}>{child.content.kind === 'bytes' ? new TextDecoder().decode(child.content.data) : ''}</p>
       ),
     } as OfficeBodyProps
     return <OfficeBody {...props} />
@@ -444,7 +444,7 @@ it.each(['docx', 'xlsx'])('keeps the %s fallback in a mounted hidden tab and reu
   expect(h.read).toHaveBeenCalledOnce()
   await act(async () => { h.pending[0]!.deferred.resolve(result()) })
   const fallback = view.container.querySelector('[data-fallback]')
-  expect(fallback?.getAttribute('data-fallback')).toBe(extension === 'xlsx' ? 'spreakheet' : 'pdf')
+  expect(fallback?.getAttribute('data-fallback')).toBe(extension === 'xlsx' ? 'spreadsheet' : 'pdf')
   h.tab.visible = true
   view.rerender(<h.View />)
   expect(view.container.querySelector('[data-fallback]')).toBe(fallback)
@@ -505,6 +505,6 @@ it.each(['docx', 'pptx', 'xlsx'])('replaces a displayed native %s document after
   expect(h.read).toHaveBeenCalledOnce()
   await act(async () => { h.pending[0]!.deferred.resolve(result()) })
   expect(view.container.querySelector('[data-fallback]')?.getAttribute('data-fallback'))
-    .toBe(extension === 'xlsx' ? 'spreakheet' : 'pdf')
+    .toBe(extension === 'xlsx' ? 'spreadsheet' : 'pdf')
   expect(screen.getByText('PDF v1')).toBeTruthy()
 })

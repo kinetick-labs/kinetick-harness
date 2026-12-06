@@ -23,7 +23,7 @@ import {
   type HarnessNotification,
   type SdkPromptContentBlock,
 } from '../src/index.ts'
-import { createProcessKinetickHarness, finalResponse } from '../src/api.ts'
+import { createProcessDeepSeekHarness, finalResponse } from '../src/api.ts'
 import { createProcessHarnessClient, normalizeInput } from '../src/client.ts'
 import type { RuntimeProcessOptions } from '../src/launch.ts'
 
@@ -53,7 +53,7 @@ function processClient(options: RuntimeProcessOptions): HarnessClient {
 }
 
 function harnessWith(env: Record<string, string> = {}, extra: LaunchOverrides = {}): KinetickHarness {
-  const harness = createProcessKinetickHarness(fakeLaunch(env, extra))
+  const harness = createProcessDeepSeekHarness(fakeLaunch(env, extra))
   cleanups.push(() => harness.close())
   return harness
 }
@@ -325,10 +325,10 @@ describe('KinetickHarness', () => {
     await harness.close()
   })
 
-  it('sends the configured cwd/provider/model/reasoningEffort/maxTokens in the hankhake exactly once', async () => {
+  it('sends the configured cwd/provider/model/reasoningEffort/maxTokens in the handshake exactly once', async () => {
     const dir = await tempDir('sdk-client-init-')
     const recordFile = join(dir, 'init.jsonl')
-    const harness = createProcessKinetickHarness(fakeLaunch({ FAKE_RECORD_INIT: recordFile }), {
+    const harness = createProcessDeepSeekHarness(fakeLaunch({ FAKE_RECORD_INIT: recordFile }), {
       cwd: dir,
       provider: 'custom-provider',
       model: 'custom-model',
@@ -351,7 +351,7 @@ describe('KinetickHarness', () => {
     }])
   })
 
-  it('resolves a relative launch cwd to an absolute workspace before the hankhake', async () => {
+  it('resolves a relative launch cwd to an absolute workspace before the handshake', async () => {
     // vitest workers forbid chdir, so derive a RELATIVE path from the real
     // process cwd to a temp worker dir; resolution is lexical either way.
     const dir = await mkdtemp(join(process.cwd(), '.kh-sdk-client-relcwd-'))
@@ -361,7 +361,7 @@ describe('KinetickHarness', () => {
     await mkdir(inner)
     const relativeCwd = relative(process.cwd(), inner)
     expect(isAbsolute(relativeCwd)).toBe(false)
-    const harness = createProcessKinetickHarness(
+    const harness = createProcessDeepSeekHarness(
       fakeLaunch({ FAKE_RECORD_INIT: recordFile, FAKE_ECHO_CWD_IN_INIT: '1' }, { cwd: relativeCwd }),
     )
     cleanups.push(() => harness.close())
@@ -370,7 +370,7 @@ describe('KinetickHarness', () => {
     await harness.close()
     // The child spawned under the temp worker dir (its physical cwd)...
     expect(identity.serverInfo.version).toBe(await realpath(inner))
-    // ...and the hankhake wire cwd went out ABSOLUTE, so the child cannot
+    // ...and the handshake wire cwd went out ABSOLUTE, so the child cannot
     // re-resolve a relative string into dir/worker/worker.
     const records = (await readFile(recordFile, 'utf8')).trim().split('\n')
       .map(line => (JSON.parse(line) as { cwd: string }).cwd)
@@ -385,7 +385,7 @@ describe('KinetickHarness', () => {
     )
     expect(failure).toBeInstanceOf(JsonRpcResponseError)
     expect(failure).toMatchObject({ code: 7, message: 'scripted init failure', data: { hint: 'fake' } })
-    // The failed hankhake reset lets a later start retry instead of wedging.
+    // The failed handshake reset lets a later start retry instead of wedging.
     await expect(harness.run([{ type: 'text', text: 'later' }])).rejects.toThrow()
   })
 
@@ -396,7 +396,7 @@ describe('KinetickHarness', () => {
     const initialize = vi.spyOn(HarnessClient.prototype, 'initialize').mockRejectedValue(initializeError)
     const close = vi.spyOn(HarnessClient.prototype, 'close').mockRejectedValue(cleanupError)
     try {
-      const harness = createProcessKinetickHarness(fakeLaunch())
+      const harness = createProcessDeepSeekHarness(fakeLaunch())
       const failedClient = harness.client
       const failure = await harness.start().catch((error: unknown) => error)
       expect(failure).toBeInstanceOf(AggregateError)
@@ -410,14 +410,14 @@ describe('KinetickHarness', () => {
     }
   })
 
-  it('does not replace the client after terminal close wins a failed hankhake', async () => {
+  it('does not replace the client after terminal close wins a failed handshake', async () => {
     let rejectInitialize!: (error: Error) => void
     const initializeResult = new Promise<never>((_resolve, reject) => { rejectInitialize = reject })
     const start = vi.spyOn(HarnessClient.prototype, 'start').mockImplementation(() => {})
     const initialize = vi.spyOn(HarnessClient.prototype, 'initialize').mockReturnValue(initializeResult)
     const close = vi.spyOn(HarnessClient.prototype, 'close').mockResolvedValue()
     try {
-      const harness = createProcessKinetickHarness(fakeLaunch())
+      const harness = createProcessDeepSeekHarness(fakeLaunch())
       const original = harness.client
       const pending = harness.start()
       await harness.close()
@@ -431,19 +431,19 @@ describe('KinetickHarness', () => {
     }
   })
 
-  it('retries a failed hankhake with a fresh runtime process', async () => {
+  it('retries a failed handshake with a fresh runtime process', async () => {
     const dir = await tempDir('sdk-client-retry-')
     const marker = join(dir, 'first-boot-failed')
     const harness = harnessWith({ FAKE_INIT_ERROR_ONCE_FILE: marker, FAKE_TEXT: 'second boot answer' })
     const firstClient = harness.client
-    // First start: the scripted runtime fails the hankhake and is reaped.
+    // First start: the scripted runtime fails the handshake and is reaped.
     await expect(harness.start()).rejects.toThrow('scripted first-boot failure')
     // Retry spawns a NEW subprocess through a fresh client (close is permanent).
     const result = await harness.run([{ type: 'text', text: 'again' }])
     expect(harness.client).not.toBe(firstClient)
     expect(result.finalResponse).toBe('second boot answer')
     await harness.close()
-    // close() is terminal: a hankhake failure after it must not respawn.
+    // close() is terminal: a handshake failure after it must not respawn.
     await expect(harness.run([{ type: 'text', text: 'after-close' }])).rejects.toThrow(TransportClosedError)
   })
 
@@ -455,7 +455,7 @@ describe('KinetickHarness', () => {
   it('supports await using disposal', async () => {
     let captured: KinetickHarness
     {
-      await using harness = createProcessKinetickHarness(fakeLaunch())
+      await using harness = createProcessDeepSeekHarness(fakeLaunch())
       captured = harness
       const result = await harness.run([{ type: 'text', text: 'scoped' }])
       expect(result.finalResponse).toBe('hello from fake runtime')

@@ -135,7 +135,7 @@ export function sandboxCapability(
 
 /**
  * What this daemon process can enforce, probing its platform's candidates once per call.
- * @returns the capability the hankhake reports to the host.
+ * @returns the capability the handshake reports to the host.
  */
 export function daemonCapability(): EnvironmentSandboxCapability {
   return sandboxCapability(process.platform, probeRunner)

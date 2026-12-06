@@ -57,7 +57,7 @@ export type EnvironmentSandboxRunner = 'bwrap' | 'landlock'
  */
 export type EnvironmentSandboxEnforcement = 'full' | 'none'
 
-/** What one daemon can enforce for a confined run, negotiated by the hankhake that opens its connection. */
+/** What one daemon can enforce for a confined run, negotiated by the handshake that opens its connection. */
 export interface EnvironmentSandboxCapability {
   /** Runners usable on the daemon machine, in preference order; empty when none is usable there. */
   readonly runners: readonly EnvironmentSandboxRunner[]

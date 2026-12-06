@@ -29,7 +29,7 @@ Import the builders when you construct a Bubblewrap invocation yourself. Mount [
 
 ### When to use it
 
-`kh-sandbox-local` uses this library at three call sites: the `bwrap` rung of its Linux runner chain, the probe that decides whether that rung is usable, and the profile arguments it appends to an operator-configured `runnerCommand`. The `kh-environment` daemon uses it at two: the wrap of each command of a confined run, which carries both diagnostic constants, and the probe behind the runners its hankhake reports. The Bubblewrap end-to-end suites run the same read-only profile to decide whether the host can run `bwrap`.
+`kh-sandbox-local` uses this library at three call sites: the `bwrap` rung of its Linux runner chain, the probe that decides whether that rung is usable, and the profile arguments it appends to an operator-configured `runnerCommand`. The `kh-environment` daemon uses it at two: the wrap of each command of a confined run, which carries both diagnostic constants, and the probe behind the runners its handshake reports. The Bubblewrap end-to-end suites run the same read-only profile to decide whether the host can run `bwrap`.
 
 ### Entry point
 

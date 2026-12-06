@@ -2,8 +2,8 @@
 import { afterEach, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime, { LlmError } from '@kinetick-labs/kh-llm'
-import { KinetickAdapter, registerKinetickProvider, resolveAdapterOptions } from '../src/index.ts'
-import type { KinetickAdapterOptions, KinetickCatalogModel } from '../src/index.ts'
+import { DeepSeekAdapter, registerDeepSeekProvider, resolveAdapterOptions } from '../src/index.ts'
+import type { DeepSeekAdapterOptions, DeepSeekCatalogModel } from '../src/index.ts'
 import { options as request, prepareExtensions } from './helpers.ts'
 
 const contexts: Context[] = []
@@ -11,9 +11,9 @@ afterEach(async () => {
   for (const ctx of contexts.splice(0)) await ctx.fiber.dispose()
 })
 
-const endpoint = (models: KinetickCatalogModel[] = []) => resolveAdapterOptions({ baseURL: 'http://127.0.0.1:1', models })
+const endpoint = (models: DeepSeekCatalogModel[] = []) => resolveAdapterOptions({ baseURL: 'http://127.0.0.1:1', models })
 
-async function route(hooks: Pick<KinetickAdapterOptions, 'connect' | 'admit'>) {
+async function route(hooks: Pick<DeepSeekAdapterOptions, 'connect' | 'admit'>) {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
@@ -21,7 +21,7 @@ async function route(hooks: Pick<KinetickAdapterOptions, 'connect' | 'admit'>) {
     name: 'fixture-route',
     inject: ['llm'],
     apply: (child: Context) => {
-      registerKinetickProvider(child, 'fixture-route', {
+      registerDeepSeekProvider(child, 'fixture-route', {
         options: () => endpoint(), resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' } }), ...hooks,
       })
     },
@@ -56,7 +56,7 @@ it('refuses a model before a prepared call exists', async () => {
 })
 
 it('refuses a model on a direct adapter stream', () => {
-  const adapter = new KinetickAdapter({
+  const adapter = new DeepSeekAdapter({
     options: () => endpoint(),
     resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' } }),
     prepareExtensions,

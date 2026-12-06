@@ -99,7 +99,7 @@
     {"digest":"23237b7688984aad318d6ed187c37897a104eef9875b652a130bab563177cb18","names":["SessionEventEnvelope[34]","SessionEventEnvelope[37]","SessionEventEnvelope[6]"],"sources":[]},
     {"digest":"234142ee4f996f38cc9fa3b8b3e3de29b03c9aefe5ebf6c224eddd564505aa85","names":[],"sources":[]},
     {"digest":"237c004c73b6b288246816e0d7fde16e09c63a47aa3b1227383d7afe58666163","names":[],"sources":[]},
-    {"digest":"2517ba143a271508d3ca35126d5aca8f7f1facf5aaddce4adf011832042fa2b9","names":["packages/web/web-search-deepseek/src/provider.ts#KinetickSearchLlmRequest"],"sources":["packages/web/web-search-deepseek/src/provider.ts"]},
+    {"digest":"2517ba143a271508d3ca35126d5aca8f7f1facf5aaddce4adf011832042fa2b9","names":["packages/web/web-search-deepseek/src/provider.ts#DeepSeekSearchLlmRequest"],"sources":["packages/web/web-search-deepseek/src/provider.ts"]},
     {"digest":"254dce209e735f9cb6f6b7aec0354712b1611759ec02af4d35a96f2081e666f6","names":[],"sources":[]},
     {"digest":"264e11c61f93de1be14d4c515b517ca4d201eb539d5148c7e2973f26a50c7e23","names":["event:agent/inbox/spliced","event:agent/inbox/spliced[0]"],"sources":["packages/core/session/src/types.ts"]},
     {"digest":"2765e9119edf5816ac1ab4c95c5ee32c90403f3742962eff11544f7752d59d2e","names":[],"sources":[]},

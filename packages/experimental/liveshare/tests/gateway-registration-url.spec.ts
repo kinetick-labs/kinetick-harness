@@ -19,7 +19,7 @@ const minimal: TunnelShareSpec = {
   allowedSubjectIds: [],
 }
 
-describe('Liveshare registration hankhake', () => {
+describe('Liveshare registration handshake', () => {
   it('states the protocol version and capabilities this build reads frames with', () => {
     const url = registrationUrl(minimal)
 
@@ -37,7 +37,7 @@ describe('Liveshare registration hankhake', () => {
   })
 
   it('registers over the plain-socket scheme when the Relay itself is served over http', () => {
-    // A Relay deployed without TLS is reached over `ws:`; the hankhake scheme follows the address
+    // A Relay deployed without TLS is reached over `ws:`; the handshake scheme follows the address
     // the owner configured rather than being pinned to `wss:`.
     const url = registrationUrl({ ...minimal, relay: 'http://relay.example' })
 

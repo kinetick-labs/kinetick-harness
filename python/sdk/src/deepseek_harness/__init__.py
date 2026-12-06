@@ -1,4 +1,4 @@
-from .api import KinetickHarness, KinetickHarnessConfig, RunResult, Session
+from .api import KinetickHarness, DeepSeekHarnessConfig, RunResult, Session
 from .client import HarnessClient, HarnessConfig, UserQuestionHandler
 from .errors import SdkProtocolError
 from .models import (
@@ -8,7 +8,7 @@ from .models import (
 
 __all__ = [
     "KinetickHarness",
-    "KinetickHarnessConfig",
+    "DeepSeekHarnessConfig",
     "Session",
     "RunResult",
     "ResumeSessionOptions",

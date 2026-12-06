@@ -14,9 +14,9 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { AttachmentId, ImageVariantId } from '@kinetick-labs/kh-attachment/types'
 import type { RequestImageAttachment } from '@kinetick-labs/kh-attachment'
-import { KinetickFileStore } from '../src/file-store.ts'
+import { DeepSeekFileStore } from '../src/file-store.ts'
 import { RequestFiles } from '../src/request-files.ts'
-import { KinetickUploadIndex } from '../src/upload-index.ts'
+import { DeepSeekUploadIndex } from '../src/upload-index.ts'
 
 const IMAGE_BYTES = 2 * 1024 * 1024
 const POLICY = {
@@ -85,8 +85,8 @@ describe('a turn cancelled while its Files upload starts', () => {
     const turn = new AbortController()
     const cancelled = new Error('turn cancelled')
     const transport = Promise.withResolvers<undefined>()
-    const store = new KinetickFileStore({
-      index: new KinetickUploadIndex(join(root, 'index.json')),
+    const store = new DeepSeekFileStore({
+      index: new DeepSeekUploadIndex(join(root, 'index.json')),
       fetch: (input, init) => {
         const response = fetch(input, init)
         const settled = () => { transport.resolve(undefined) }

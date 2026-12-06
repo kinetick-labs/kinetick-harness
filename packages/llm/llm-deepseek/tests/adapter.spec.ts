@@ -25,11 +25,11 @@ import LocalCredentials from '@kinetick-labs/kh-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
-import { KinetickAdapter } from '../src/adapter.ts'
+import { DeepSeekAdapter } from '../src/adapter.ts'
 import { object } from '../src/replay.ts'
-import { KinetickFileStore } from '../src/file-store.ts'
+import { DeepSeekFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
@@ -206,8 +206,8 @@ describe('direct Messages HTTP', () => {
     })
     const accept = vi.fn(async () => {})
     const prepare = vi.fn(async () => ({ fields: {}, accept }))
-    const files = new KinetickFileStore()
-    const llm = new KinetickAdapter({
+    const files = new DeepSeekFileStore()
+    const llm = new DeepSeekAdapter({
       options: () => resolveAdapterOptions({ baseURL: source.url }),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }),
       resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files,
@@ -225,8 +225,8 @@ describe('direct Messages HTTP', () => {
   it('freezes endpoint and defaults for a prepared call while the next call sees new settings', async () => {
     const first = await endpoint(), second = await endpoint()
     let config = resolveAdapterOptions({ baseURL: first.url, maxTokens: 10, models: [{ id: MODEL, systemPromptUpdate: 'in-history' }] })
-    const files = new KinetickFileStore()
-    const llm = new KinetickAdapter({ options: () => config, resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': snapshot.maxTokens === 10 ? 'first' : 'second' } }), resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions })
+    const files = new DeepSeekFileStore()
+    const llm = new DeepSeekAdapter({ options: () => config, resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': snapshot.maxTokens === 10 ? 'first' : 'second' } }), resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions })
     const prepared = await llm.prepareCall('deepseek-official', MODEL)
     config = resolveAdapterOptions({ baseURL: second.url, maxTokens: 20 })
     expect(prepared.model.systemPromptUpdate).toBe('in-history')
@@ -314,7 +314,7 @@ describe('direct Messages HTTP', () => {
 
   it('preserves the transport failure when a provider error callback rejects', async () => {
     vi.stubGlobal('fetch', async () => new Response('Unauthorized', { status: 401 }))
-    const llm = new KinetickAdapter({
+    const llm = new DeepSeekAdapter({
       options: () => resolveAdapterOptions({}),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' },
         onRequestError: async () => { throw new Error('credential storage unavailable') },
@@ -692,7 +692,7 @@ it.each([
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
   await ctx.plugin(MemorySessionDataService)
-  await ctx.plugin(KinetickLlmApiExtensionRegistry)
+  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(expected === 'account-token' ? AccountProvider : Messages, { baseURL })
   const parent = await createLiveSession(ctx, { id: brandString<SessionId>('credential-endpoint-parent') })
@@ -715,7 +715,7 @@ it.each([
 
 it('keeps the route credential when a registered header reuses its name', async () => {
   const { ctx } = await context()
-  await ctx.plugin(KinetickLlmApiExtensionRegistry)
+  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
   const name = 'x-kinetick-harness-test-credential'
   ctx.deepseekLlmApiExtensions.registerHeader(name, { value: () => 'plugin-value' })
 

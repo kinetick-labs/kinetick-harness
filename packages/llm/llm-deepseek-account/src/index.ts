@@ -5,9 +5,9 @@ import { ACCOUNT_QUOTA_EXCEEDED_CODE, APP_IDENTITY, LlmError, QUOTA_EXCEEDED_COD
 import type { KinetickAuthorization } from '@kinetick-labs/kh-deepseek-auth'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import {
-  catalogModelInfo, createModelListingCache, refuseListedModel, registerKinetickProvider, resolveAdapterOptions, resolveListedCatalog,
+  catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveAdapterOptions, resolveListedCatalog,
 } from '@kinetick-labs/kh-llm-deepseek'
-import type { KinetickRequestAuth, ListedCatalog, ListingView, ModelListing, ResolvedKinetickOptions } from '@kinetick-labs/kh-llm-deepseek'
+import type { DeepSeekRequestAuth, ListedCatalog, ListingView, ModelListing, ResolvedDeepSeekOptions } from '@kinetick-labs/kh-llm-deepseek'
 import { cancelAccountTasks, installAccountTaskCancellation } from './account-tasks.ts'
 import { Config, plainAccountOptions, resolveAccountOptions } from './config.ts'
 
@@ -20,7 +20,7 @@ const PROVIDER = 'deepseek-account'
 const LOG_TAG = '[llm-deepseek-account]'
 
 /** Connection facts of one account operation: protocol settings plus the catalog resolved with them. */
-interface AccountConnection extends ResolvedKinetickOptions {
+interface AccountConnection extends ResolvedDeepSeekOptions {
   readonly catalog: ListedCatalog
 }
 
@@ -45,7 +45,7 @@ export function apply(ctx: Context, config: Config): void {
     'ACCOUNT_SIGN_IN_REQUIRED',
     { cause },
   )
-  const resolveAuth = async (connection: ResolvedKinetickOptions, endpoint: string): Promise<KinetickRequestAuth | undefined> => {
+  const resolveAuth = async (connection: ResolvedDeepSeekOptions, endpoint: string): Promise<DeepSeekRequestAuth | undefined> => {
     const credential = await requestCredential(connection.baseURL, endpoint)
     if (credential === undefined) return undefined
     return {
@@ -108,7 +108,7 @@ export function apply(ctx: Context, config: Config): void {
     }
     return connection
   }
-  registerKinetickProvider<AccountConnection>(ctx, PROVIDER, {
+  registerDeepSeekProvider<AccountConnection>(ctx, PROVIDER, {
     providerName: 'Kinetick Account',
     options: () => connectionOf(catalog.current()),
     connect: async signal => connectionOf(await catalog.view(settings().catalog, signal)),

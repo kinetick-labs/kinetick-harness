@@ -48,7 +48,7 @@ it('buffers idle-time Script async failures and surfaces them on the next call w
   expect(next.output.map(block => block.type === 'text' ? block.text : '').join('')).toContain('idle late')
 })
 
-it('cancels a temporary Script after a binding hankhake and starts the next call fresh', async () => {
+it('cancels a temporary Script after a binding handshake and starts the next call fresh', async () => {
   const { runtime } = await mountRuntime(new Context(), { executionMode: 'vm-script' })
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   const controller = new AbortController()

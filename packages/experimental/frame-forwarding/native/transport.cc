@@ -605,18 +605,18 @@ std::string user_pipe_sddl() {
 }
 /**
  * Pipe instances of one channel name. One instance waits for a client at a time; an instance whose client connected
- * becomes a candidate after its hello arrives within the hankhake deadline. The active connection, a waiting
+ * becomes a candidate after its hello arrives within the handshake deadline. The active connection, a waiting
  * successor and a candidate being refused each hold an instance.
  */
 class PipeListener final : public Listener {
   std::string name_, sddl_;
-  uint32_t hankhake_ms_;
+  uint32_t handshake_ms_;
   HANDLE stop_ = nullptr, deadline_ = nullptr, instance_ = INVALID_HANDLE_VALUE;
   OVERLAPPED connect_{};
   bool first_ = true, connecting_ = false;
   static constexpr DWORD instances = 4;
   /** Longest hello wait between checks for a stop request. */
-  static constexpr long long hankhake_slice_ms = 50;
+  static constexpr long long handshake_slice_ms = 50;
   void open_instance() {
     PSECURITY_DESCRIPTOR descriptor = nullptr;
     if (!ConvertStringSecurityDescriptorToSecurityDescriptorA(sddl_.c_str(), SDDL_REVISION_1, &descriptor, nullptr)) throw std::runtime_error("Cannot restrict frame-forwarding pipe");
@@ -641,7 +641,7 @@ class PipeListener final : public Listener {
     if (deadline_) { CloseHandle(deadline_); deadline_ = nullptr; }
   }
  public:
-  PipeListener(const Endpoint& endpoint, uint32_t hankhake_ms) : name_(endpoint.name), hankhake_ms_(hankhake_ms) {
+  PipeListener(const Endpoint& endpoint, uint32_t handshake_ms) : name_(endpoint.name), handshake_ms_(handshake_ms) {
     try {
       sddl_ = user_pipe_sddl();
       stop_ = CreateEventW(nullptr, TRUE, FALSE, nullptr);
@@ -681,19 +681,19 @@ class PipeListener final : public Listener {
     auto channel = std::make_unique<PipeChannel>(pipe, static_cast<uint32_t>(pid), producer);
     Received hello;
     // interrupt() no longer reaches the instance this channel now owns, so the hello wait checks for a stop between slices.
-    const auto hankhake_end = std::chrono::steady_clock::now() + std::chrono::milliseconds(hankhake_ms_);
+    const auto handshake_end = std::chrono::steady_clock::now() + std::chrono::milliseconds(handshake_ms_);
     int received = 0;
     do {
       if (WaitForSingleObject(stop_, 0) == WAIT_OBJECT_0) return -1;
-      const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(hankhake_end - std::chrono::steady_clock::now()).count();
-      received = channel->receive(hello, static_cast<uint32_t>(std::clamp<long long>(left, 0, hankhake_slice_ms)));
-    } while (received == 0 && std::chrono::steady_clock::now() < hankhake_end);
+      const auto left = std::chrono::duration_cast<std::chrono::milliseconds>(handshake_end - std::chrono::steady_clock::now()).count();
+      received = channel->receive(hello, static_cast<uint32_t>(std::clamp<long long>(left, 0, handshake_slice_ms)));
+    } while (received == 0 && std::chrono::steady_clock::now() < handshake_end);
     if (received != 1 || hello.resource) { release_resource(hello.resource); return 0; }
     candidate.hello = hello; candidate.channel = std::move(channel);
     return 1;
   }
 };
-std::unique_ptr<Listener> listen(Endpoint& endpoint, uint32_t hankhake_ms) { return std::make_unique<PipeListener>(endpoint, hankhake_ms); }
+std::unique_ptr<Listener> listen(Endpoint& endpoint, uint32_t handshake_ms) { return std::make_unique<PipeListener>(endpoint, handshake_ms); }
 std::unique_ptr<Channel> connect_channel(const Endpoint& endpoint, const std::function<bool()>& cancelled) { return std::make_unique<PipeChannel>(endpoint, cancelled); }
 uint32_t process_id() { return GetCurrentProcessId(); }
 void release_resource(uintptr_t resource) { if (resource) CloseHandle(reinterpret_cast<HANDLE>(resource)); }

@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-client-ui-sidebar-documentpreview",
-  "description": "Extensible Sidebar previews for Office documents, spreakheets, Markdown, code, images, PDF, HTML, and plain text",
+  "description": "Extensible Sidebar previews for Office documents, spreadsheets, Markdown, code, images, PDF, HTML, and plain text",
   "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"

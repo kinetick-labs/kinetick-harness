@@ -945,7 +945,7 @@ export function createTunnelSupervision(deps: TunnelSupervisionDeps): TunnelSupe
    *
    * The check carries this host's owner credential, the share's Session, its access mode, and the
    * digest of its gateway token, so the Relay decides the same owner credential and gateway token as
-   * its gateway hankhake would. The digest is standard base64, the form the Relay stores.
+   * its gateway handshake would. The digest is standard base64, the form the Relay stores.
    */
   const registrationCheck = async (
     relay: string,
@@ -970,7 +970,7 @@ export function createTunnelSupervision(deps: TunnelSupervisionDeps): TunnelSupe
     })
     if (response.status !== 200) {
       // The Relay could not judge this registration, which is an availability problem: the failure
-      // names the status the way the worker names a hankhake the Relay answered without deciding.
+      // names the status the way the worker names a handshake the Relay answered without deciding.
       await response.body?.cancel()
       return { kind: 'failed', detail: `relay answered registration-check status=${String(response.status)}` }
     }

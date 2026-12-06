@@ -9,7 +9,7 @@ English | [中文](guide.zh.md)
 
 ## Change
 
-The native `getApp` reply omits `authorization.persistable` on macOS and Windows. The hankhake stays at protocol 1. The updated Host still treats an older helper’s explicit `false` as session-only, even if the profile has a saved grant for the application.
+The native `getApp` reply omits `authorization.persistable` on macOS and Windows. The handshake stays at protocol 1. The updated Host still treats an older helper’s explicit `false` as session-only, even if the profile has a saved grant for the application.
 
 ## Migration
 

@@ -255,7 +255,7 @@ describe.skipIf(process.platform === 'win32')('shared native Unix connection', (
   })
 
   const pidField = `"pid":${process.pid},`
-  const invalidHankhakes: [string, (frame: string) => string | Buffer, string?][] = [
+  const invalidHandshakes: [string, (frame: string) => string | Buffer, string?][] = [
     ['protocol', frame => frame.replace('"protocol":1', '"protocol":2')],
     ['identity', frame => frame.replace(/"runtimeKey":"[^"]*"/, '"runtimeKey":"other"')],
     ['missing PID', frame => frame.replace(pidField, '')],
@@ -269,7 +269,7 @@ describe.skipIf(process.platform === 'win32')('shared native Unix connection', (
     ['refusal', () => '{"type":"error","code":"CONFIG_REFUSED","message":"invalid limits"}\n', 'CONFIG_REFUSED'],
     ['refusal-retry-code', () => '{"type":"error","code":"NATIVE_EOF","message":"explicit refusal"}\n', 'NATIVE_EOF'],
   ]
-  it.each(invalidHankhakes)('rejects %s hankhakes before writing operations', async (_kind, reply, code = 'NATIVE_PROTOCOL') => {
+  it.each(invalidHandshakes)('rejects %s handshakes before writing operations', async (_kind, reply, code = 'NATIVE_PROTOCOL') => {
     const f = await fixture({ ready: (socket, ready) => { socket.write(reply(ready.toString())) } })
     const channel = f.open()
     const failedWrite = expect(write(channel, 'never\n')).rejects.toBeInstanceOf(Error)
@@ -381,7 +381,7 @@ describe.skipIf(process.platform === 'win32')('shared native Unix connection', (
     expect(f.hellos).toHaveLength(0)
   })
 
-  it('bounds a peer that accepts the socket but never completes its hankhake', async () => {
+  it('bounds a peer that accepts the socket but never completes its handshake', async () => {
     const f = await fixture({ ready: () => {} })
     vi.useFakeTimers()
     try {

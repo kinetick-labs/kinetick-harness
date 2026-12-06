@@ -17,7 +17,7 @@ import { en } from '../src/client/locales.ts'
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 const documentId = brandString<import('../src/types.ts').OfficeDocumentId>('doc')
 type Props = ComponentProps<typeof DocumentSurface>
-function fixture(kind: 'text' | 'spreakheet' | 'presentation' = 'text', configure?: (props: Props) => void) {
+function fixture(kind: 'text' | 'spreadsheet' | 'presentation' = 'text', configure?: (props: Props) => void) {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const env = mountEnvironment(), wire = fakeFrameForwarding()
   const rx = wire.client.connect(brandString<FrameRxId>('surface')), session = new FrameForwardingOfficeSession(rx, 1000)
@@ -40,8 +40,8 @@ function fixture(kind: 'text' | 'spreakheet' | 'presentation' = 'text', configur
       creditRetryLimit: 1, maxPagePreviewBytes: 4 } },
     connection, channelEpoch: 0, playing: false, suspended: false, failed: false, visible: true, zoom: 1,
     viewport: { current: scroll }, documentElement: { current: content }, previewLayer: { current: layer },
-    rows: { current: kind === 'spreakheet' ? document.createElement('div') : null },
-    columns: { current: kind === 'spreakheet' ? document.createElement('div') : null },
+    rows: { current: kind === 'spreadsheet' ? document.createElement('div') : null },
+    columns: { current: kind === 'spreadsheet' ? document.createElement('div') : null },
     contentView: { current: undefined }, controls: { current: undefined }, send, paint, failure, waiting, initial: vi.fn(),
     pageReady: ready, size, t: (key, parameters) => en[key as keyof typeof en].replace('{label}', String(parameters?.label)),
   }
@@ -61,7 +61,7 @@ function fixture(kind: 'text' | 'spreakheet' | 'presentation' = 'text', configur
 }
 
 test('headers refresh at the same viewport and stale values are replaced before display', async () => {
-  const f = fixture('spreakheet'), pending = Promise.withResolvers<{ value: string }>()
+  const f = fixture('spreadsheet'), pending = Promise.withResolvers<{ value: string }>()
   try {
     await f.flush()
     f.send.values.mockImplementationOnce(async () => pending.promise)
@@ -74,7 +74,7 @@ test('headers refresh at the same viewport and stale values are replaced before 
 
 test.each(['viewport', 'values'] as const)('stopping during %s does not publish late geometry or paint', async (operation) => {
   const pending = Promise.withResolvers<{ value: string }>()
-  const f = fixture('spreakheet', (props) => {
+  const f = fixture('spreadsheet', (props) => {
     if (operation === 'values') props.send.values = () => pending.promise
     else props.send.viewport = async () => { await pending.promise; return { documentId } }
   })
@@ -149,7 +149,7 @@ test.each(['width', 'height', 'rgba'] as const)('an invalid page %s is reported 
 })
 
 test.each(['stale', 'credit-timeout'] as const)('%s retries the latest paint without failing the document', async (reason) => {
-  await using f = fixture('spreakheet')
+  await using f = fixture('spreadsheet')
   const trim = vi.spyOn(f.session, 'trim').mockResolvedValue()
   f.paint.mockRejectedValueOnce(new RemoteError('office/frame-retry', 'retry', { reason }))
   await f.flush()
@@ -171,7 +171,7 @@ test('a slide can show its static preview while waiting for the first native fra
 })
 
 test('cleanup failure is logged while the following mount can still start', async () => {
-  await using f = fixture('spreakheet')
+  await using f = fixture('spreadsheet')
   const error = new Error('stop failed')
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   await f.flush()
@@ -183,7 +183,7 @@ test('cleanup failure is logged while the following mount can still start', asyn
 })
 
 test('zero client dimensions use the browser rectangle and adapter disposal reports terminal failure', async () => {
-  await using f = fixture('spreakheet', (props) => {
+  await using f = fixture('spreadsheet', (props) => {
     props.document = { ...props.document, rendering: { ...props.document.rendering, overscanViewports: 0 } }
   })
   vi.stubGlobal('devicePixelRatio', 1)
@@ -199,7 +199,7 @@ test('zero client dimensions use the browser rectangle and adapter disposal repo
 
 test('a browser resize already admitted at shutdown cannot report another size', async () => {
   let admitted: ResizeObserverCallback | undefined
-  await using f = fixture('spreakheet', () => {
+  await using f = fixture('spreadsheet', () => {
     const Observer = ResizeObserver
     vi.stubGlobal('ResizeObserver', class extends Observer {
       constructor(callback: ResizeObserverCallback) { super(callback); admitted ??= callback }
@@ -232,7 +232,7 @@ test('slideshow shutdown rejection is logged and does not block the next mount',
 test('late viewport rejection after stopping does not report a rendering failure', async () => {
   const pending = Promise.withResolvers<Record<string, unknown>>(), error = new Error('viewport failed')
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-  const f = fixture('spreakheet', (props) => { props.send.viewport = async () => { await pending.promise; return { documentId } } })
+  const f = fixture('spreadsheet', (props) => { props.send.viewport = async () => { await pending.promise; return { documentId } } })
   try {
     await f.flush()
     const stopped = f.props.controls.current!.stop(), rejected = expect(stopped).rejects.toBe(error)

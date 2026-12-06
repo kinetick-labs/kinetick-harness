@@ -24,9 +24,9 @@ import type { ReactNode } from 'react'
 import type { LlmDiscoveredModel } from '@kinetick-labs/kh-api-remotes/client'
 import { AnimatedRows, Button, IconPlusOutlineRegular, Modal } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { TextSearchIndex } from '@kinetick-labs/kh-util-text-search'
-import { formatCapacity, modelRowFailures, parseCapacity } from './KinetickModelsEditor.tsx'
+import { formatCapacity, modelRowFailures, parseCapacity } from './DeepSeekModelsEditor.tsx'
 import type { ModelsOperations } from './operations.ts'
-import type { KinetickModelDraft, ModelRowFailures } from './KinetickModelsEditor.tsx'
+import type { DeepSeekModelDraft, ModelRowFailures } from './DeepSeekModelsEditor.tsx'
 import { FoldSection } from './FoldSection.tsx'
 import type { en } from './locales.ts'
 import { ModelRow } from './ModelRow.tsx'
@@ -39,7 +39,7 @@ import styles from './ModelsSection.module.css'
  * One configured model row. Fields this card does not edit must survive an
  * edit rather than being dropped by a rebuild.
  */
-export type ModelDraft = KinetickModelDraft
+export type ModelDraft = DeepSeekModelDraft
 
 /** A row's text field, or the empty string when unset or not a string. */
 function textOf(model: ModelDraft, key: string): string {

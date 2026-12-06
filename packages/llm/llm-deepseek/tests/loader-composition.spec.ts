@@ -18,8 +18,8 @@ import SessionStore from '@kinetick-labs/kh-session-store'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
 import LocalCredentialProvider from '@kinetick-labs/kh-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { assemble } from './assemble.ts'
 import { closeMockServers, mockServer, textEvents } from './mock-server.ts'
@@ -107,10 +107,10 @@ async function loadComposition(
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
     ['@kinetick-labs/kh-agent', AgentRegistry],
     ['@kinetick-labs/kh-session-projection', SessionProjectionRegistry],
-    ['@kinetick-labs/kh-deepseek-llm-api-extensions', KinetickLlmApiExtensionRegistry],
+    ['@kinetick-labs/kh-deepseek-llm-api-extensions', DeepSeekLlmApiExtensionRegistry],
     ['@kinetick-labs/kh-credentials-local', LocalCredentialProvider],
     ['@kinetick-labs/kh-deepseek-auth', KinetickAuth],
-    ['@kinetick-labs/kh-llm-deepseek-api-key', LlmKinetick],
+    ['@kinetick-labs/kh-llm-deepseek-api-key', LlmDeepSeek],
   ])
   // The custom importer bypasses Node resolution; mirror the package manifests
   // a deployed cordis.yml has beside its declared dependencies.

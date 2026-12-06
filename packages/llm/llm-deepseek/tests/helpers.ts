@@ -9,10 +9,10 @@ import { object } from '../src/replay.ts'
 import { BlockAssembler, createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, StreamChunk } from '@kinetick-labs/kh-llm'
 import { resolveAdapterOptions } from '../src/index.ts'
-import { KinetickAdapter } from '../src/adapter.ts'
+import { DeepSeekAdapter } from '../src/adapter.ts'
 import type { Options as Config } from '../src/config.ts'
-import type { KinetickAdapterOptions } from '../src/types.ts'
-import { KinetickFileStore } from '../src/file-store.ts'
+import type { DeepSeekAdapterOptions } from '../src/types.ts'
+import { DeepSeekFileStore } from '../src/file-store.ts'
 
 export const prepareExtensions = async () => ({ fields: {}, accept: async () => {} })
 
@@ -42,9 +42,9 @@ export async function assemble(stream: AsyncIterable<StreamChunk>, model = MODEL
   const message = createAssistantMessage({ content: assembler.blocks(), source: { provider: 'deepseek-official', model, ...assembler.replayState === undefined ? {} : { replayState: assembler.replayState } } })
   return { output, message, assembler }
 }
-export function adapter(config: Config = {}, dependencies: Partial<KinetickAdapterOptions> = {}) {
-  const files = new KinetickFileStore()
-  return new KinetickAdapter({ options: () => resolveAdapterOptions(config), resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }), resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions, ...dependencies })
+export function adapter(config: Config = {}, dependencies: Partial<DeepSeekAdapterOptions> = {}) {
+  const files = new DeepSeekFileStore()
+  return new DeepSeekAdapter({ options: () => resolveAdapterOptions(config), resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }), resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions, ...dependencies })
 }
 /**
  * Loopback Messages endpoint recording each model request.

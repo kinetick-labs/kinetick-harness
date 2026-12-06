@@ -58,7 +58,7 @@ export interface Config {
   cancelGraceMs: number
   /** Time between SIGTERM and SIGKILL for the process groups of a run's remaining `exec` calls. */
   killGraceMs: number
-  /** Time to open a channel and complete the hankhake, excluding time a person spends confirming trust. */
+  /** Time to open a channel and complete the handshake, excluding time a person spends confirming trust. */
   connectTimeoutMs: number
 }
 
@@ -325,7 +325,7 @@ export class EnvironmentRegistry extends Service {
     options.signal.throwIfAborted()
     if (this.disposal !== undefined) throw this.disposal
     // Opening the connection resolves the registration, which refuses a handle nobody registered; one reconnect covers a
-    // daemon that hung up before it answered the hankhake.
+    // daemon that hung up before it answered the handshake.
     for (let attempt = 0; ; attempt++) {
       const connection = await this.connected(handle, { signal: options.signal }, attempt === 0)
       if (connection !== undefined) return connection.capabilities
@@ -379,7 +379,7 @@ export class EnvironmentRegistry extends Service {
         return await this.send(connection, handle, definition, args, options)
       } catch (error) {
         // The connection closed between opening and sending; nothing ran, so reconnect once.
-        /* v8 ignore start -- needs the channel to end between the hankhake reply and the run request. */
+        /* v8 ignore start -- needs the channel to end between the handshake reply and the run request. */
         if (attempt === 0 && error instanceof ConnectionLostError) continue
         if (error instanceof ConnectionLostError) throw unreachable(error)
         /* v8 ignore stop */
@@ -431,7 +431,7 @@ export class EnvironmentRegistry extends Service {
         ...policy === undefined ? {} : { sandbox: policy },
       }, options.signal, { awaitStop })
     } catch (error) {
-      /* v8 ignore next -- needs the channel to end between the hankhake reply and the run request. */
+      /* v8 ignore next -- needs the channel to end between the handshake reply and the run request. */
       if (error instanceof RpcNotSentError) throw new ConnectionLostError(error.message, { cause: error })
       if (awaitStop && options.signal.aborted) throw await this.stopFailure(connection, handle, error)
       if (options.signal.aborted || error === this.disposal) throw error
@@ -543,21 +543,21 @@ export class EnvironmentRegistry extends Service {
           mechanisms: MECHANISMS[channel.security.kind],
           limits: { maxFrameBytes, maxMessageBytes, maxPending, cancelGraceMs, killGraceMs },
         }, aborted))
-        // The daemon refuses an incompatible hankhake itself; a reply is checked here too, so a daemon that does not
+        // The daemon refuses an incompatible handshake itself; a reply is checked here too, so a daemon that does not
         // enforce the verdict cannot serve this host.
-        const refusal = hankhakeRefusal(reply)
+        const refusal = handshakeRefusal(reply)
         if (refusal !== undefined) throw refusal
         const capabilities: EnvironmentCapabilities = { platform: reply.platform, cwd: reply.cwd, sandbox: reply.sandbox }
         connection = { peer, channel, capabilities, definitions: new Set() }
       } catch (error) {
         if (peer.failed) {
-          // The channel ended during the hankhake; this is retryable because nothing was sent.
+          // The channel ended during the handshake; this is retryable because nothing was sent.
           /* v8 ignore next -- an abort while waiting for the channel's end reports the original error instead. */
           const reason = await withEnd(channel, error, aborted).catch(() => asError(error))
           throw new ConnectionLostError(reason.message, { cause: error })
         }
         peer.close(asError(error))
-        throw unsupportedHankhake(error) ?? error
+        throw unsupportedHandshake(error) ?? error
       }
       return connection
     } finally {
@@ -614,7 +614,7 @@ function runPolicy(policy: SandboxExecutionPolicy | undefined): SandboxExecution
  * @param reply - the reply, whose protocol, capabilities and identity decide.
  * @returns the refusal, or undefined when this host can use the connection.
  */
-function hankhakeRefusal({ protocol, capabilities, daemon }: AuthResponse): EnvironmentError | undefined {
+function handshakeRefusal({ protocol, capabilities, daemon }: AuthResponse): EnvironmentError | undefined {
   const missing = missingCapabilities(ENVIRONMENT_REQUIRED_CAPABILITIES, capabilities)
   if (protocol.major === ENVIRONMENT_PROTOCOL_VERSION.major && missing.length === 0) return undefined
   return new EnvironmentError(protocolUnsupportedMessage({
@@ -623,8 +623,8 @@ function hankhakeRefusal({ protocol, capabilities, daemon }: AuthResponse): Envi
   }), ENVIRONMENT_PROTOCOL_UNSUPPORTED)
 }
 
-/** A daemon's own protocol refusal during the hankhake, as this host reports it. */
-function unsupportedHankhake(error: unknown): EnvironmentError | undefined {
+/** A daemon's own protocol refusal during the handshake, as this host reports it. */
+function unsupportedHandshake(error: unknown): EnvironmentError | undefined {
   if (!(error instanceof RemoteRequestError) || error.code !== ENVIRONMENT_PROTOCOL_UNSUPPORTED) return undefined
   const remote = { name: error.name, message: error.message, code: error.code }
   return new EnvironmentError(error.message, ENVIRONMENT_PROTOCOL_UNSUPPORTED, { cause: error, remote })

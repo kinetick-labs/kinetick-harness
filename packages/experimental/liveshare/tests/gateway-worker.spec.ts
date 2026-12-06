@@ -137,7 +137,7 @@ afterEach(() => {
 })
 
 describe('Liveshare gateway worker IPC', () => {
-  it('reports ready, registers a share with its hankhake headers, and announces the connection', () => {
+  it('reports ready, registers a share with its handshake headers, and announces the connection', () => {
     worker = startWorker()
     expect(worker.events).toEqual([{ type: 'ready' }])
 
@@ -307,7 +307,7 @@ describe('Liveshare gateway worker request correlation', () => {
     worker.command({ type: 'share-rpc-response', registrationToken: registrationToken(), token: request.token, id: 8, shareId: 'share', status: 200 })
     expect(socket.sent).toEqual([])
 
-    // A socket still in its closing hankhake is not OPEN, so the owner's answer has nowhere to go.
+    // A socket still in its closing handshake is not OPEN, so the owner's answer has nowhere to go.
     socket.readyState = FakeWebSocket.CLOSING
     worker.command({ type: 'share-rpc-response', registrationToken: token, token: request.token, id: 8, shareId: 'share', status: 200 })
     expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('worker cannot deliver read response'))
@@ -356,7 +356,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     worker.command({ type: 'add-share', registrationToken: registrationToken(), share: shareSpec() })
     const socket = latest()
     socket.open()
-    socket.refuseHankhake(401)
+    socket.refuseHandshake(401)
 
     expect(socket.terminated).toBe(true)
     expect(console.warn).toHaveBeenCalledWith('[liveshare] worker stopped share=share relay refused registration status=401')
@@ -371,7 +371,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     // Every failure before the limit keeps the reconnect schedule: a Relay that is down may come back.
     for (let attempt = 1; attempt < RELAY_TRANSIENT_ATTEMPT_LIMIT; attempt += 1) {
       const socket = latest()
-      socket.refuseHankhake(503)
+      socket.refuseHandshake(503)
       expect(socket.terminated).toBe(true)
       vi.advanceTimersByTime(RETRY_BACKOFF_MAX_MS)
       expect(sockets()).toHaveLength(attempt + 1)
@@ -381,7 +381,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     // The twentieth consecutive failure stops the share with the status the Relay kept answering, so
     // an owner republish is the way back in instead of a retry every three minutes until the window.
     const last = latest()
-    last.refuseHankhake(503)
+    last.refuseHandshake(503)
     expect(console.warn).toHaveBeenCalledWith('[liveshare] worker stopped share=share automatic reconnect attempts exhausted: relay answered registration status=503')
     // The Host hears the worker's verdict, not only the raw answer of the last attempt.
     expect(eventsOf(worker, 'share-error').at(-1)).toMatchObject({ message: 'automatic reconnect attempts exhausted: relay answered registration status=503', reconnectStopped: true })
@@ -392,7 +392,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     expect(sockets()).toHaveLength(RELAY_TRANSIENT_ATTEMPT_LIMIT + 1)
   })
 
-  it('ends a stalled hankhake at the deadline without touching its replacement', () => {
+  it('ends a stalled handshake at the deadline without touching its replacement', () => {
     worker = startWorker()
     const token = registrationToken()
     worker.command({ type: 'add-share', registrationToken: token, share: shareSpec() })
@@ -427,7 +427,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     const firstCappedRetry = Math.ceil(Math.log2(RETRY_BACKOFF_MAX_MS / INITIAL_RETRY_BACKOFF.delayMs))
     for (let retry = 0; retry <= firstCappedRetry + 1; retry++) {
       const delay = Math.min(INITIAL_RETRY_BACKOFF.delayMs * 2 ** retry, RETRY_BACKOFF_MAX_MS)
-      latest().refuseHankhake(503)
+      latest().refuseHandshake(503)
       vi.advanceTimersByTime(delay - 1)
       expect(sockets()).toHaveLength(retry + 1)
       vi.advanceTimersByTime(1)
@@ -439,7 +439,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     worker = startWorker()
     worker.command({ type: 'add-share', registrationToken: registrationToken(), share: shareSpec() })
     for (let attempt = 1; attempt < RELAY_TRANSIENT_ATTEMPT_LIMIT; attempt += 1) {
-      latest().refuseHankhake(503)
+      latest().refuseHandshake(503)
       vi.advanceTimersByTime(RETRY_BACKOFF_MAX_MS)
     }
     // A Relay that admits the share ends the failure sequence, so the next outage starts over.
@@ -451,7 +451,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
 
     const socketsBefore = sockets().length
     const next = latest()
-    next.refuseHankhake(503)
+    next.refuseHandshake(503)
     expect(console.warn).not.toHaveBeenCalledWith(expect.stringContaining('worker stopped share=share'))
     // The admitted connection ended before it was old enough to reset the delay, so the schedule
     // continues from where the failures left it rather than restarting at the first delay.
@@ -459,13 +459,13 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     expect(sockets()).toHaveLength(socketsBefore + 1)
   })
 
-  it('retries a transient hankhake failure and reports the socket error that carries the status', async () => {
+  it('retries a transient handshake failure and reports the socket error that carries the status', async () => {
     worker = startWorker()
     worker.command({ type: 'add-share', registrationToken: registrationToken(), share: shareSpec() })
     const socket = latest()
     socket.open()
     FakeWebSocket.deferClose = true
-    socket.refuseHankhake(500)
+    socket.refuseHandshake(500)
     socket.fail(new Error('socket hang up'))
     expect(eventsOf(worker, 'share-error')[0]).toMatchObject({ shareId: 'share', message: 'relay answered registration status=500' })
 
@@ -479,7 +479,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
   it('stops reconnecting a share whose socket never opened at the attempt limit', () => {
     worker = startWorker()
     worker.command({ type: 'add-share', registrationToken: registrationToken(), share: shareSpec() })
-    // A Relay that is unreachable or whose TLS hankhake fails never answers with a status, so the
+    // A Relay that is unreachable or whose TLS handshake fails never answers with a status, so the
     // socket closes before it opens. Without counting that, this share would retry for as long as the
     // worker lives.
     for (let attempt = 1; attempt < RELAY_TRANSIENT_ATTEMPT_LIMIT; attempt += 1) {
@@ -518,7 +518,7 @@ describe('Liveshare gateway worker Relay refusal and transport failures', () => 
     expect(sockets()).toHaveLength(connections + 1)
   })
 
-  it('reports a socket failure without a hankhake status and reconnects with backoff', () => {
+  it('reports a socket failure without a handshake status and reconnects with backoff', () => {
     worker = startWorker()
     worker.command({ type: 'add-share', registrationToken: registrationToken(), share: shareSpec() })
     const socket = latest()

@@ -206,7 +206,7 @@ AsyncFunction and Node REPL share synchronous `registerHooks` and a symbol-keyed
 | [`src/evaluators/scoped-repl.ts`](src/evaluators/scoped-repl.ts) | Scoped REPL scope chain: bindings copied between programs, declaration scanning, source generation and Script compilation |
 | [`src/output-stream.ts`](src/output-stream.ts) | Bounded stream capture and process-output draining |
 | [`src/launch.ts`](src/launch.ts) | Executable/bootstrap arguments and execution-world asset mapping |
-| [`src/process.ts`](src/process.ts) | Common child hankhake, evaluator lifetime and binding RPC |
+| [`src/process.ts`](src/process.ts) | Common child handshake, evaluator lifetime and binding RPC |
 | [`src/bootstrap.ts`](src/bootstrap.ts) | Binding proxies, JSON validation, cross-realm exception formatting and output capture |
 | [`src/rpc.ts`](src/rpc.ts) | Typed birpc transport, message limits and connection lifetime |
 | [`src/protocol.ts`](src/protocol.ts) | Host and program methods, and validation of untrusted program results |

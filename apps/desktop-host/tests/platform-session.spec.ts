@@ -1,5 +1,5 @@
 import { Context, Service } from '@deepseek-ai/cordis'
-import type { KinetickAccount, AccountView, AccountUpdate, PlatformSession } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount, AccountView, AccountUpdate, PlatformSession } from '@kinetick-labs/kh-deepseek-account'
 import { expect, it } from 'vitest'
 import { installPlatformSessionPublisher } from '../src/platform-session.ts'
 
@@ -8,7 +8,7 @@ const state: AccountView = {
   links: { usageUrl: 'https://platform.example/usage', topUpUrl: 'https://platform.example/top_up' },
 }
 
-class Account extends Service implements Pick<KinetickAccount, 'getPlatformSession' | 'watch'> {
+class Account extends Service implements Pick<DeepSeekAccount, 'getPlatformSession' | 'watch'> {
   constructor(ctx: Context) { super(ctx, 'deepseekAccount') }
   fail = false
   identityChangesRequested = false

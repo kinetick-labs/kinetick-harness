@@ -236,7 +236,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-web-fetch-http': ['DEFAULT_USER_AGENT', 'HttpFetchProvider', 'LOCAL_FETCH_PROVIDER_ID'],
   '@kinetick-labs/kh-web-search-deepseek': [
     'DEEPSEEK_DEFAULT_API_VERSION', 'DEEPSEEK_DEFAULT_BASE_URL', 'DEEPSEEK_DEFAULT_MAX_TOKENS',
-    'DEEPSEEK_DEFAULT_MAX_USES', 'DEEPSEEK_DEFAULT_MODEL', 'DEEPSEEK_PROVIDER_ID', 'KinetickSearchProvider',
+    'DEEPSEEK_DEFAULT_MAX_USES', 'DEEPSEEK_DEFAULT_MODEL', 'DEEPSEEK_PROVIDER_ID', 'DeepSeekSearchProvider',
     'WEB_SEARCH_DEEPSEEK_SETTINGS_NAMESPACE',
   ],
   '@kinetick-labs/kh-webhook': ['WebhookDeliveryId', 'WebhookRuleId', 'WebhookSourceId'],

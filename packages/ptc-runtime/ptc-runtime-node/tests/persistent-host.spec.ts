@@ -243,7 +243,7 @@ describe.each(repls)('retained REPL with scoped REPL $replScoped', (repl) => {
       expect((await h.start()).error?.kind).toBe('protocol')
     })
 
-    it('requires the readiness hankhake and all requested pipes', async () => {
+    it('requires the readiness handshake and all requested pipes', async () => {
       const h = await setup()
       expect((await h.start(request, null)).error?.kind).toBe('protocol')
       const missing = await setup()

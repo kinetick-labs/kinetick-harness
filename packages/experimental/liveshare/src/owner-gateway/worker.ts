@@ -43,7 +43,7 @@ interface GatewayConnection {
 
 interface GatewayState {
   readonly registrationToken: TunnelRegistrationToken
-  /** Latest owner intent or committed Relay snapshot, used by the next hankhake. */
+  /** Latest owner intent or committed Relay snapshot, used by the next handshake. */
   spec: TunnelShareSpec
   accessVersion: number | undefined
   gateway: GatewayConnection | undefined
@@ -51,7 +51,7 @@ interface GatewayState {
   retryTimer: ReturnType<typeof setTimeout> | undefined
   retry: RetryBackoff
   transientAttempts: number
-  /** Runs across all unadmitted dials and their backoffs, including a hankhake that never answers. */
+  /** Runs across all unadmitted dials and their backoffs, including a handshake that never answers. */
   deadline: ReturnType<typeof setTimeout> | undefined
   openedAt: number | undefined
   stopped: boolean
@@ -190,7 +190,7 @@ function connectShare(shares: Map<string, GatewayState>, state: GatewayState): v
   // connection is gone. Terminating there drops the share's route, aborts every in-flight viewer
   // stream, and re-registers the gateway — which is what a periodic `share.reconnect` audit line is.
   let closeReason = 'unknown'
-  let hankhakeStatus: number | undefined
+  let handshakeStatus: number | undefined
   state.heartbeat = setInterval(() => {
     if (gateway.readyState !== WebSocket.OPEN) return
     if (awaitingPong) {
@@ -250,14 +250,14 @@ function connectShare(shares: Map<string, GatewayState>, state: GatewayState): v
       `[liveshare] worker gateway closed share=${state.spec.shareId} code=${String(code)}`
       + ` reason=${closeReason} socketReason=${socketReason.toString()} retryMs=${String(state.retry.delayMs)}`,
     )
-    const refusal = relayRefusal(hankhakeStatus)
+    const refusal = relayRefusal(handshakeStatus)
     if (refusal !== undefined) {
       stopReconnect(shares, state, refusal)
       return
     }
-    if (hankhakeStatus !== undefined || state.openedAt === undefined) {
+    if (handshakeStatus !== undefined || state.openedAt === undefined) {
       if (++state.transientAttempts >= RELAY_TRANSIENT_ATTEMPT_LIMIT) {
-        const lastFailure = hankhakeStatus === undefined ? closeReason : `relay answered registration status=${String(hankhakeStatus)}`
+        const lastFailure = handshakeStatus === undefined ? closeReason : `relay answered registration status=${String(handshakeStatus)}`
         stopReconnect(shares, state, `automatic reconnect attempts exhausted: ${lastFailure}`)
         return
       }
@@ -273,18 +273,18 @@ function connectShare(shares: Map<string, GatewayState>, state: GatewayState): v
   })
   gateway.on('error', (error) => {
     if (state.stopped || state.gateway !== connection) return
-    // A refused hankhake arrives here as the socket error ws raises in place of the response, so the
+    // A refused handshake arrives here as the socket error ws raises in place of the response, so the
     // status captured from `unexpected-response` is the diagnostic worth reporting.
-    const answered = hankhakeStatus === undefined
+    const answered = handshakeStatus === undefined
       ? undefined
-      : relayRefusal(hankhakeStatus) ?? `relay answered registration status=${String(hankhakeStatus)}`
+      : relayRefusal(handshakeStatus) ?? `relay answered registration status=${String(handshakeStatus)}`
     const detail = answered ?? (error instanceof Error ? error.message : String(error))
     closeReason = `gateway-error ${detail}`
     notifyWorker({ type: 'share-error', registrationToken: state.registrationToken, shareId: state.spec.shareId, message: detail })
     gateway.terminate()
   })
   gateway.on('unexpected-response', (_request, response) => {
-    hankhakeStatus = response.statusCode
+    handshakeStatus = response.statusCode
     gateway.terminate()
   })
 }

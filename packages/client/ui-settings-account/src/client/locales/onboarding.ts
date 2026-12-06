@@ -46,7 +46,7 @@ export const onboardingEn: Record<keyof typeof onboardingZh, string> = {
   onboardingArtworkLocale: 'en',
   onboardingWelcome: 'Welcome to',
   onboardingBrand: 'Kinetick Harness',
-  onboardingIntroduction: 'Kinetick Harness works in a local folder and uses tools to read and write files on your computer. It can help you research and organize information, create documents and spreakheets, write code, troubleshoot issues, and more.',
+  onboardingIntroduction: 'Kinetick Harness works in a local folder and uses tools to read and write files on your computer. It can help you research and organize information, create documents and spreadsheets, write code, troubleshoot issues, and more.',
   onboardingStart: 'Get started',
   onboardingCredit: 'Add credits',
   onboardingCreditDescription: 'Kinetick Harness charges credits based on the tokens used by models and tools. Add credits in advance to keep your tasks running without interruption. Your balance is only used while the agent is working on a task.',

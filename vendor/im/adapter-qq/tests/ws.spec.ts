@@ -136,7 +136,7 @@ function ready(sessionId = 'session-1', seq = 7) {
   } satisfies GatewayPayload
 }
 
-describe('QQ gateway hankhake', () => {
+describe('QQ gateway handshake', () => {
   it('identifies with the application token, the configured intents and one shard', async () => {
     const mounted = await mount()
     const socket = await dial(mounted)

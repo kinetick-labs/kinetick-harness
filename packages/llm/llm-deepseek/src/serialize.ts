@@ -4,8 +4,8 @@ import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 import { LlmError, requestImageHandleText } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, GenerateOptions, ImageAttachmentAccessResolver, Message, RequestMessage } from '@kinetick-labs/kh-llm'
 import type { ImageAttachmentRef, RequestImageAttachment } from '@kinetick-labs/kh-attachment'
-import type { KinetickConnectionOptions as Connection } from './types.ts'
-import type { KinetickFileId } from './file-id.ts'
+import type { DeepSeekConnectionOptions as Connection } from './types.ts'
+import type { DeepSeekFileId } from './file-id.ts'
 import { readReplay } from './replay.ts'
 import type { WireBlock, WireInput, WireMessage, WireRequest } from './wire-types.ts'
 
@@ -59,7 +59,7 @@ export function serialize(
   options: GenerateOptions<string>, connection: Connection, history: readonly RequestMessage[],
   images: ReadonlyMap<ImageAttachmentRef['attachmentId'], RequestImageAttachment>, access: ImageAttachmentAccessResolver,
   onReplayDegrade?: (reason: string) => void,
-  fileIds?: ReadonlyMap<ImageAttachmentRef['attachmentId'], KinetickFileId>,
+  fileIds?: ReadonlyMap<ImageAttachmentRef['attachmentId'], DeepSeekFileId>,
 ): WireRequest {
   const model = connection.models.find(entry => entry.id === options.model)
   const inHistory = model?.systemPromptUpdate === 'in-history'

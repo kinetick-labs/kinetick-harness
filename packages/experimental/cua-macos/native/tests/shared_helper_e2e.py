@@ -153,7 +153,7 @@ def main():
                 with invalid.makefile("rb") as reader:
                     failure = json.loads(reader.readline())
                     assert failure["type"] == "error" and failure["code"] == "NATIVE_PROTOCOL", failure
-                    assert reader.readline() == b"", "Rejected hankhake retained its connection"
+                    assert reader.readline() == b"", "Rejected handshake retained its connection"
             b.call("protocol-after-invalid-hello", {}, error="UNSUPPORTED")
             # Coalesced frames retain socket order, including cancellation before execution starts.
             a.socket.sendall(b'{"id":"coalesced","method":"listApps","params":{}}\n'
@@ -357,7 +357,7 @@ def main():
                             pending.settimeout(15)
                             pending.connect(str(socket_path))
                             pending.sendall(b'{"type":"hello"')
-                            # A later completed hankhake observes the accept loop progressing past this socket.
+                            # A later completed handshake observes the accept loop progressing past this socket.
                             active = Connection(socket_path, key)
                             connections.callback(active.socket.close)
                             connections.callback(active.reader.close)
@@ -371,12 +371,12 @@ def main():
                         assert not socket_path.exists(), "Shutdown left its listening socket"
                         assert not (runtime / (key + ".ready")).exists(), "Shutdown left its ready record"
                         if shutdown == "incomplete-hello":
-                            assert pending.recv(1) == b"", "Signal shutdown retained an incomplete hankhake"
+                            assert pending.recv(1) == b"", "Signal shutdown retained an incomplete handshake"
                 finally:
                     stop(daemon)
                     daemon.stdout.close()
                     daemon.stderr.close()
-            print("PASS: concurrent launch, shared PID, client isolation, rejected/incomplete hankhakes, cleanup/lock release, SIGTERM and idle exit")
+            print("PASS: concurrent launch, shared PID, client isolation, rejected/incomplete handshakes, cleanup/lock release, SIGTERM and idle exit")
         finally:
             errors = []
             for client in reversed(clients):
