@@ -22,7 +22,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 const ALPHA = 'sidebar-test-alpha' as MainPanelId
 const BETA = 'sidebar-test-beta' as MainPanelId
 const PLUGINS = 'plugins' as MainPanelId
-const SCHEDULES = 'schedules' as MainPanelId
 const runtimes = new Set<SlotTestRuntime>()
 
 afterEach(async () => {
@@ -105,16 +104,6 @@ function ProbeActions({ entries, onOpen, onPinnedChange, onDismiss }: PropsRunti
 /** Requests a panel id that the test unregisters while the menu is open. */
 function StaleOpen({ onOpen }: PropsRuntime<'sidebar.panellist.actions'>) {
   return <button type="button" role="menuitem" onClick={() => { onOpen(ALPHA) }}>Open removed panel</button>
-}
-
-/** Requests the official panels by id, including Plugins, which the menu entries omit. */
-function OfficialOpen({ onOpen }: PropsRuntime<'sidebar.panellist.actions'>) {
-  return (
-    <>
-      <button type="button" role="menuitem" onClick={() => { onOpen(PLUGINS) }}>Open Plugins by id</button>
-      <button type="button" role="menuitem" onClick={() => { onOpen(SCHEDULES) }}>Open Automation by id</button>
-    </>
-  )
 }
 
 async function mountProbeActions(runtime: SlotTestRuntime, id = 'probe', component = ProbeActions) {
@@ -442,6 +431,25 @@ describe('sidebar launcher pins', () => {
     expect(layout.selectPanel).not.toHaveBeenCalled()
   })
 })
+
+/** Trailing content that names the row state it receives; its visible count is decorative and its text describes the row. */
+function Count({ wide, active }: PropsRuntime<'sidebar.panellist.trailing'>) {
+  return (
+    <span data-testid="count" data-wide={wide} data-active={active}>
+      <span aria-hidden="true">{wide ? '6' : '•'}</span>
+      <span>6 waiting</span>
+    </span>
+  )
+}
+
+async function mountCount(runtime: SlotTestRuntime, id: MainPanelId) {
+  return runtime.mount({
+    inject: ['slots'],
+    apply(ctx: Context) {
+      ctx.slots.inject('sidebar.panellist.trailing', () => ctx.slots.register({ name: 'sidebar.panellist.trailing', id }, Count))
+    },
+  })
+}
 
 describe('sidebar panel trailing content', () => {
   it('shows a panel registration in its own row only, describing the row button, and follows the selection', async () => {
