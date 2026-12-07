@@ -30,7 +30,7 @@ Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnp
 
 <a id="ctxdeepseekaccount--deepseekaccount"></a>
 
-### `ctx.deepseekAccount` — `KinetickAccount`
+### `ctx.deepseekAccount` — `DeepSeekAccount`
 
 Account login, credentials, and client-safe Remote operations.
 

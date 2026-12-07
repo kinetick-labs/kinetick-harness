@@ -1,6 +1,6 @@
 ---
 kind: upgrade-guide
-description: "KinetickAccount.watch 默认不再通知 Platform 身份变化，订阅者必须显式启用。"
+description: "DeepSeekAccount.watch 默认不再通知 Platform 身份变化，订阅者必须显式启用。"
 ---
 
 # 显式订阅账号身份变化
@@ -9,7 +9,7 @@ description: "KinetickAccount.watch 默认不再通知 Platform 身份变化，�
 
 ## 变更
 
-公开方法 `KinetickAccount.watch(signal)` 原先会在资料查询首次补齐或改变缓存的 Platform 用户 ID 时发出快照。现在默认仅通知账号状态变化。通过该流刷新 `getPlatformSession()` 的插件必须显式订阅身份变化。凭证替换和登录状态变化仍会通知所有订阅者。
+公开方法 `DeepSeekAccount.watch(signal)` 原先会在资料查询首次补齐或改变缓存的 Platform 用户 ID 时发出快照。现在默认仅通知账号状态变化。通过该流刷新 `getPlatformSession()` 的插件必须显式订阅身份变化。凭证替换和登录状态变化仍会通知所有订阅者。
 
 ## 迁移
 

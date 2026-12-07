@@ -1,15 +1,15 @@
 ---
 kind: upgrade-guide
-description: "直接调用 KinetickFileStore 的代码需要传入解析后的文件上传策略。"
+description: "直接调用 DeepSeekFileStore 的代码需要传入解析后的文件上传策略。"
 ---
 
-# 为 KinetickFileStore 解析文件上传策略
+# 为 DeepSeekFileStore 解析文件上传策略
 
 [English](guide.md) | 中文
 
 ## 变更
 
-已发布的 `KinetickFilePolicy` 类型新增四个必填字段，分别为 `uploadConcurrency`、`uploadMaxRetries`、`uploadRetryDelayMs` 和 `uploadTimeoutMs`。自行构造策略并调用 `KinetickFileStore` 的 TypeScript 代码需要更新。
+已发布的 `DeepSeekFilePolicy` 类型新增四个必填字段，分别为 `uploadConcurrency`、`uploadMaxRetries`、`uploadRetryDelayMs` 和 `uploadTimeoutMs`。自行构造策略并调用 `DeepSeekFileStore` 的 TypeScript 代码需要更新。
 
 ## 迁移
 

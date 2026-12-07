@@ -21,8 +21,8 @@ export function apply(ctx: Context, limits: ExcelLimits): void {
   ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register({
     name: 'sidebar.right.tab.document', key: id, locale: 'sidebarExcel', inject: () => ({ limits }),
   }, LazyExcelBody)))
-  ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.office.spreakheet', () => ctx.slots.register({
-    name: 'sidebar.right.tab.document.office.spreakheet', key: '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office',
+  ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.office.spreadsheet', () => ctx.slots.register({
+    name: 'sidebar.right.tab.document.office.spreadsheet', key: '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office',
     locale: 'sidebarExcel', inject: () => ({ limits }),
   }, LazyExcelBody)))
 }

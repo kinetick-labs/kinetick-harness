@@ -125,7 +125,7 @@ it('rejects non-byte content without allocating a parser', () => {
   expect(mocked.parse).not.toHaveBeenCalled()
 })
 
-it.each(['xlsx', 'xls', 'csv', 'tsv'])('loads the spreakheet chunk for %s', async (format) => {
+it.each(['xlsx', 'xls', 'csv', 'tsv'])('loads the spreadsheet chunk for %s', async (format) => {
   mocked.parse.mockResolvedValue(value)
   render(<LazyExcelBody {...props} resourceAddress={`kh-resource://file/session/s1/book.${format}`} />)
   await waitFor(() => { expect(mocked.workbook).toHaveBeenCalledOnce() })
