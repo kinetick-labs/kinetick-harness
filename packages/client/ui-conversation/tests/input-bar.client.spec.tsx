@@ -24,7 +24,7 @@ import {
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { SessionListState, SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
 import type { ContextPressureProjection } from '@kinetick-labs/kh-token-meter/client'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { Context } from '@deepseek-ai/cordis'
 import type { SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { SubmitOutcome } from '../src/client/contract/input.ts'

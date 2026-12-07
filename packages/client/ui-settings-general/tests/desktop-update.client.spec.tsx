@@ -6,13 +6,13 @@ import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import { DesktopUpdateIndicator } from '../src/client/DesktopUpdateIndicator.tsx'
 import type { DesktopUpdateBridge, DesktopUpdatePresentation } from '../src/types.ts'
 import { DesktopUpdateSource } from '../src/client/desktop-update-source.ts'
-import { en , en as zh } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 type SettingsTranslate = PropsLocale<'settings'>['t']
 
-function translate(dictionary: typeof en): SettingsTranslate {
+function translate(dictionary: typeof zh | typeof en): SettingsTranslate {
   const messages: Readonly<Record<string, string>> = dictionary
   return (key, params) => Object.entries(params ?? {})
     .reduce((message, [name, value]) => message.replaceAll(`{${name}}`, String(value)),
@@ -35,7 +35,7 @@ function fixture() {
   function Indicator({ wide = true, hidden = false, dictionary = zh }: {
     wide?: boolean
     hidden?: boolean
-    dictionary?: typeof en
+    dictionary?: typeof zh | typeof en
   }) {
     const state = useSyncExternalStore(subscribe, snapshot)
     return <DesktopUpdateIndicator wide={wide} hidden={hidden} t={translate(dictionary)} view={state} onOpen={() => { source.open() }} />
@@ -64,7 +64,7 @@ it('keeps the newest event, hides for connection priority, and invokes only the 
   try {
     await f.emit(available)
     await act(async () => { f.status.resolve({ phase: 'idle' }) })
-    fireEvent.click(screen.getByRole('button', { name: 'Update' }))
+    fireEvent.click(screen.getByRole('button', { name: '新版本' }))
     await act(async () => {})
     expect(f.open).toHaveBeenCalledOnce()
     f.view.rerender(<f.Indicator hidden />)
@@ -76,9 +76,9 @@ it('keeps the newest event, hides for connection priority, and invokes only the 
     await act(async () => {})
     expect(f.open).toHaveBeenCalledTimes(2)
     await f.emit({ phase: 'error', version: available.version, failure: 'download' })
-    const retry = screen.getByRole('button', { name: 'Retry update' })
+    const retry = screen.getByRole('button', { name: '重试更新' })
     fireEvent.focus(retry)
-    expect((await screen.findByRole('tooltip')).textContent).toBe('Could not download the update. Please try again.')
+    expect((await screen.findByRole('tooltip')).textContent).toBe('下载更新失败，请重试。')
     f.view.rerender(<f.Indicator wide={false} />)
     expect(screen.queryByRole('button')).toBeNull()
   } finally { f.view.unmount(); f.status.resolve(available) }
@@ -89,7 +89,7 @@ it('keeps bridge failures actionable and ignores status completion after unmount
   const f = fixture()
   await act(async () => { f.status.reject(new Error('IPC unavailable')) })
   f.open.mockRejectedValueOnce(new Error('IPC unavailable'))
-  fireEvent.click(screen.getByRole('button', { name: 'Retry update' }))
+  fireEvent.click(screen.getByRole('button', { name: '重试更新' }))
   await act(async () => {})
   f.view.unmount()
   const late = fixture()
@@ -103,7 +103,7 @@ it('accepts initial status, coalesces actions, and ignores late events and actio
   const pending = Promise.withResolvers<undefined>()
   try {
     await act(async () => { f.status.resolve(available) })
-    expect(screen.getByRole('button', { name: 'Update' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '新版本' })).toBeTruthy()
     await f.emit({ phase: 'verifying', version: available.version })
     f.source.open()
     expect(f.open).not.toHaveBeenCalled()
@@ -133,7 +133,7 @@ it('renders the same semantic update in the active Web locale', async () => {
   const f = fixture()
   try {
     await f.emit(available)
-    expect(screen.getByRole('button', { name: 'Update' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '新版本' })).toBeTruthy()
     f.view.rerender(<f.Indicator dictionary={en} />)
     expect(screen.getByRole('button', { name: 'Update' })).toBeTruthy()
   } finally { f.view.unmount(); f.status.resolve(available) }
@@ -150,8 +150,8 @@ it('shows fallback progress and error details when the shell omits optional fiel
     fireEvent.focus(screen.getByRole('button', { name: '0%' }))
     expect((await screen.findByRole('tooltip')).textContent).toContain('1.0.1')
     await f.emit({ phase: 'error' })
-    fireEvent.focus(screen.getByRole('button', { name: 'Retry update' }))
-    expect((await screen.findByRole('tooltip')).textContent).toBe('Could not install the update. Please try again later.')
+    fireEvent.focus(screen.getByRole('button', { name: '重试更新' }))
+    expect((await screen.findByRole('tooltip')).textContent).toBe('安装更新失败，请稍后重试。')
   } finally { f.view.unmount(); f.status.resolve({ phase: 'idle' }) }
 })
 
@@ -168,9 +168,9 @@ it.each(['checking', 'verifying', 'installing'] as const)('shows only the versio
 })
 
 it.each([
-  ['checking', 'Checking for updates…'],
-  ['verifying', 'Verifying update files…'],
-  ['installing', 'Preparing to restart…'],
+  ['checking', '正在检查更新…'],
+  ['verifying', '正在校验更新文件…'],
+  ['installing', '正在准备重启…'],
 ] as const)('retains the state label when %s has no version', async (phase, label) => {
   const f = fixture()
   try {

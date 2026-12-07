@@ -21,7 +21,7 @@ import {
   allowAllAccess, bindSnapshotSelector, conversationSnapshot, makeTranslate,
 } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { InputState } from '../src/client/contract/input.ts'
 import { zh } from '../src/client/locales.ts'
 import { QueueDock, queueDockEntry, type QueueDockInjected, type QueueDockProps } from '../src/client/queue/QueueDock.tsx'

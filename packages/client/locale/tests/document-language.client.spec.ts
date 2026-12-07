@@ -67,21 +67,21 @@ describe('document language', () => {
   })
 
   it('states the resolved locale at activation, not the value the markup shipped', async () => {
-    // Chinese is not a shipped locale, so a zh-CN browser opens in English.
+    // A Chinese browser resolves zh even though the markup said en.
     const { locale } = await bench()
-    expect(locale.getLocale().active).toBe('en')
-    expect(langOf()).toBe('en')
+    expect(locale.getLocale().active).toBe('zh')
+    expect(langOf()).toBe('zh-CN')
   })
 
   it('follows a locale switch in both directions with BCP 47 tags', async () => {
     const { locale } = await bench()
-    expect(langOf()).toBe('en')
-    locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
-    expect(langOf()).toBe('zh')
+    expect(langOf()).toBe('zh-CN')
     locale.setLocale('en')
+    // `en` needs no region; `zh` names its script variant, which bare `zh`
+    // leaves ambiguous for pronunciation and font selection.
     expect(langOf()).toBe('en')
     locale.setLocale('zh')
-    expect(langOf()).toBe('zh')
+    expect(langOf()).toBe('zh-CN')
   })
 
   it('follows an explicit Host preference that overrides browser detection', async () => {
@@ -107,10 +107,9 @@ describe('document language', () => {
       expect(observer.takeRecords()).toHaveLength(0)
       remove()
       expect(observer.takeRecords()).toHaveLength(0)
-      locale.addLanguage({ id: 'pt-BR', label: 'Português', fallback: 'en' })
-      locale.setLocale('pt-BR')
+      locale.setLocale('en')
       expect(observer.takeRecords()).toHaveLength(1)
-      expect(langOf()).toBe('pt-BR')
+      expect(langOf()).toBe('en')
     } finally {
       observer.disconnect()
     }

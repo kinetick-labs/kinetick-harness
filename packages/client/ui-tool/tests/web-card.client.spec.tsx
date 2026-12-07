@@ -10,7 +10,7 @@ import { webCardModel, webFetchHref } from '../src/client/tool/models/web-card-m
 import { GenericToolCard } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { WebRow, webToolview } from '../src/client/tool/toolviews/web-row.tsx'
 import { contextMenuHook, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import { zh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 

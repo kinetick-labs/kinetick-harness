@@ -7,11 +7,11 @@ import {
   createDeleteToastSource, ScheduleDeleteToast,
   type DeleteToastState, type ScheduleDeleteToastProps,
 } from '../src/client/DeleteToast.tsx'
-import { en , en as zh } from '../src/client/task-manager-locales.ts'
+import { en, zh } from '../src/client/task-manager-locales.ts'
 
 afterEach(() => { cleanup(); vi.useRealTimers() })
 
-function mount(state: DeleteToastState | null, dictionary: typeof en = en) {
+function mount(state: DeleteToastState | null, dictionary: typeof en | typeof zh = en) {
   const dismiss = vi.fn()
   const props = {
     useToast: <T,>(select: (value: DeleteToastState | null) => T): T => select(state),

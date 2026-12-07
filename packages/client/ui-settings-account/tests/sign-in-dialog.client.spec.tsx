@@ -4,11 +4,11 @@ import { cleanup, fireEvent, render, screen, act } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { AccountView, SignInAttemptId } from '@kinetick-labs/kh-deepseek-account/types'
 import { SignInDialog } from '../src/client/SignInDialog.tsx'
-import { en , en as zh } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 const id = 'login-attempt' as SignInAttemptId
-function dialogProps(attempt: AccountView['attempt'], copy: typeof en = en, colorScheme: 'light' | 'dark' = 'dark') {
+function dialogProps(attempt: AccountView['attempt'], copy: typeof en | typeof zh = en, colorScheme: 'light' | 'dark' = 'dark') {
   const start = vi.fn(async () => {})
   const cancel = vi.fn(async () => {})
   const close = vi.fn()
@@ -16,7 +16,7 @@ function dialogProps(attempt: AccountView['attempt'], copy: typeof en = en, colo
   return { start, cancel, close, useApiKey, colorScheme, t: (key: keyof typeof en) => copy[key],
     account: { view: { status: 'signed-out' as const, attempt, links: { usageUrl: 'https://platform.deepseek.com/usage', topUpUrl: 'https://platform.deepseek.com/top_up' } }, details: undefined, avatar: undefined, failed: false } }
 }
-function mount(attempt: AccountView['attempt'], copy: typeof en = en, colorScheme: 'light' | 'dark' = 'dark') {
+function mount(attempt: AccountView['attempt'], copy: typeof en | typeof zh = en, colorScheme: 'light' | 'dark' = 'dark') {
   const props = dialogProps(attempt, copy, colorScheme)
   render(<SignInDialog {...props} />)
   return props
@@ -177,6 +177,19 @@ it('keeps an outstanding start open until the request settles', async () => {
   expect(props.close).not.toHaveBeenCalled()
   await act(async () => { pending.resolve(undefined); await pending.promise })
   expect(screen.getByRole('button', { name: en.signIn }).hasAttribute('disabled')).toBe(false)
+})
+
+// Workspace login remains outside native welcome analytics even if a caller forwards a sender.
+it('does not report workspace login views or login choices', async () => {
+  const track = vi.fn()
+  const props = { ...dialogProps(null), track }
+  const view = render(<SignInDialog {...props} />)
+  view.rerender(<SignInDialog {...props} colorScheme="light" />)
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.signIn })) })
+  expect(props.start).toHaveBeenCalledOnce()
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.addApiKey })) })
+  expect(props.useApiKey).toHaveBeenCalledOnce()
+  expect(track).not.toHaveBeenCalled()
 })
 
 it.each([en, zh])('shows network advice only when the login request received no response', async (copy) => {

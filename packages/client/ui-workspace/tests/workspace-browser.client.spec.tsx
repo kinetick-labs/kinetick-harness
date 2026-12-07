@@ -14,7 +14,7 @@ import type { SessionStatus, SessionStatusSnapshot } from '@kinetick-labs/kh-cli
 import type { SessionPendingInteraction } from '@kinetick-labs/kh-client-ui-session/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { MainPanelId } from '@kinetick-labs/kh-client-ui-layout/client'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { DirectoryFlowOwnerProps, WorkspaceActionRequest, WorkspaceBrowserProps } from '../src/client/contract/slots.ts'
 import { createWorkspaceShortcutControls } from '../src/client/shortcuts.ts'
 import { createWorkspaceViewStore, FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'

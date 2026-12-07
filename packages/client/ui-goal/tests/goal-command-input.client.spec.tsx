@@ -12,7 +12,7 @@ import type {
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import type { PropsRenderFactories } from '@kinetick-labs/kh-client-ui-slots/client'
 import { createUserTextFixture } from '../../ui-conversation/tests/user-text-component-fixture.client.tsx'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import { commandDefinition } from '@kinetick-labs/kh-client-ui-chat/src/client/conversation-nodes/command.ts'
 import { chatViewDefinition } from '@kinetick-labs/kh-client-ui-chat/src/client/conversation-nodes/chat-snapshot-builder.ts'

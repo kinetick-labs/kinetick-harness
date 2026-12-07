@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { stubConfigForm, type StubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import type { LocaleSettings, LocaleSnapshot } from '@kinetick-labs/kh-client-locale/client'
-import { en, en as zh, en as ja } from '../src/locales/settings.ts'
+import { zh, en, ja } from '../src/locales/settings.ts'
 import { FALLBACK_LOCALE, LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 const make = (host?: StubConfigForm<LocaleSettings>): {
   ctx: Context
@@ -14,11 +14,6 @@ const make = (host?: StubConfigForm<LocaleSettings>): {
   const events: LocaleSnapshot[] = []
   ctx.on('locale/change', (snapshot) => { events.push(snapshot) })
   return { ctx, svc: new LocaleRuntime(ctx, host?.scope), events }
-}
-
-/** Register Simplified Chinese. The shipped catalog is English only. */
-function registerZh(svc: LocaleRuntime): void {
-  svc.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
 }
 
 /**
@@ -62,7 +57,6 @@ describe('LocaleRuntime', () => {
 
   it('translates through the active-locale -> en -> key chain', () => {
     const { svc } = make()
-    registerZh(svc)
     svc.register('ns', 'zh', { hello: '你好' })
     svc.register('ns', 'en', { hello: 'Hello', onlyEn: 'English only' })
     const t = svc.bind('ns')
@@ -77,7 +71,6 @@ describe('LocaleRuntime', () => {
 
   it('falls through to the common vocabulary after the namespace misses (production keys)', () => {
     const { svc } = make()
-    registerZh(svc)
     // The shipped common pair is registered by apply; the bench registers it
     // directly to pin the production chain: ns -> common -> en -> key.
     svc.register('common', 'zh', { retry: '重试' })
@@ -98,7 +91,6 @@ describe('LocaleRuntime', () => {
 
   it('interpolates {name} params and leaves unknown placeholders intact', () => {
     const { svc } = make()
-    registerZh(svc)
     svc.register('ns', 'zh', { greet: '你好，{name}！第 {n} 次', partial: '{known} 与 {unknown}' })
     const t = svc.bind('ns')
     expect(t('greet', { name: '世界', n: 2 })).toBe('你好，世界！第 2 次')
@@ -113,7 +105,6 @@ describe('LocaleRuntime', () => {
 
   it('rejects duplicate (ns, locale) and disposer only removes its own dict', () => {
     const { svc } = make()
-    registerZh(svc)
     const dispose = svc.register('ns', 'zh', { k: 'v1' })
     expect(() => svc.register('ns', 'ZH', { k: 'v2' })).toThrow('already has locale')
     dispose()
@@ -133,12 +124,11 @@ describe('LocaleRuntime', () => {
     const r0 = svc.getSnapshot().revision
     svc.register('ns', 'zh', { k: 'v' })
     expect(svc.getSnapshot().revision).toBe(r0 + 1)
-    svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
-    svc.setLocale('ja')
-    expect(seen).toEqual([r0 + 1, r0 + 2, r0 + 3])
-    off()
     svc.setLocale('en')
-    expect(seen).toHaveLength(3)
+    expect(seen).toEqual([r0 + 1, r0 + 2])
+    off()
+    svc.setLocale('zh')
+    expect(seen).toHaveLength(2)
   })
 
   it('isolates a throwing subscriber: the rest still see the new revision', () => {
@@ -148,7 +138,7 @@ describe('LocaleRuntime', () => {
       const seen: number[] = []
       svc.subscribe(() => { throw new Error('boom') })
       svc.subscribe(() => { seen.push(svc.getSnapshot().revision) })
-      svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      svc.setLocale('en')
       expect(seen).toEqual([1])
       expect(spy).toHaveBeenCalledOnce()
     } finally {
@@ -173,14 +163,15 @@ describe('LocaleRuntime', () => {
     svc.setLocale('en')
     expect(svc.getLocale().active).toBe('en')
     expect(host.set).toHaveBeenCalledWith('preference', 'en')
-    // English is already the provisional locale, so the write does not republish.
-    expect(events).toHaveLength(0)
+    expect(events).toHaveLength(1)
+    expect(events[0]).toBe(svc.getLocale())
+    expect(events[0]!.revision).toBe(1)
     // Re-selecting the active locale publishes nothing (no subscriber churn)
     // but still writes: the active value may be a provisional browser-derived
     // resolution nothing has stored, and picking it is an explicit choice that
     // must outlive this browser.
     svc.setLocale('en')
-    expect(events).toHaveLength(0)
+    expect(events).toHaveLength(1)
     expect(host.set).toHaveBeenCalledTimes(2)
     expect(host.set).toHaveBeenLastCalledWith('preference', 'en')
   })
@@ -200,10 +191,9 @@ describe('LocaleRuntime', () => {
 
   it('setLocale without a host scope stays process-local', () => {
     const { svc, events } = make()
-    registerZh(svc)
     svc.setLocale('en')
     expect(svc.getLocale().active).toBe('en')
-    expect(events.map(snapshot => snapshot.active)).toEqual(['zh', 'en'])
+    expect(events).toHaveLength(1)
   })
 
   it('throws on unknown locale ids', () => {
@@ -225,13 +215,13 @@ describe('LocaleRuntime', () => {
     expect(host.set).toHaveBeenCalledWith('preference', 'ja')
 
     dispose()
-    expect(svc.getLocale().active).toBe('en')
-    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['en'])
+    expect(svc.getLocale().active).toBe('zh')
+    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['zh', 'en'])
     expect(svc.bind('ns')('hello')).toBe('Hello')
     const revision = svc.getLocale().revision
     dispose()
     expect(svc.getLocale().revision).toBe(revision)
-    expect(events.map(snapshot => snapshot.active)).toEqual(['ja', 'en'])
+    expect(events.map(snapshot => snapshot.active)).toEqual(['ja', 'zh'])
   })
 
   it('uses fallback copy until a language dictionary registers later', () => {
@@ -302,14 +292,14 @@ describe('LocaleRuntime', () => {
       .toThrow('locale fallback "fr" is not registered')
     expect(() => svc.addLanguage({ id: 'fr', label: 'Français', fallback: 'fr-CA' }))
       .toThrow('fallback cycle')
-    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['en', 'fr-CA'])
+    expect(svc.getLocale().locales.map(locale => locale.id)).toEqual(['zh', 'en', 'fr-CA'])
   })
 
   it('adopts a saved external locale when its definition registers later', () => {
     const host = stubConfigForm<LocaleSettings>()
     const { svc, events } = make(host)
     host.publish({ status: 'ready', value: { preference: 'ja' }, revision: 1, writable: true })
-    expect(svc.getLocale().active).toBe('en')
+    expect(svc.getLocale().active).toBe('zh')
 
     svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
     expect(svc.getLocale().active).toBe('ja')
@@ -320,13 +310,12 @@ describe('LocaleRuntime', () => {
   it('adopts a Host preference over the browser language without writing it back', () => {
     const host = stubConfigForm<LocaleSettings>()
     const { svc, events } = make(host)
-    registerZh(svc)
     host.publish({ status: 'ready', value: { preference: 'en' }, revision: 1, writable: true })
     expect(svc.getLocale().active).toBe('en')
-    expect(events.map(snapshot => snapshot.active)).toEqual(['zh', 'en'])
+    expect(events).toHaveLength(1)
     expect(host.set).not.toHaveBeenCalled()
     host.publish({ value: { preference: 'en' }, revision: 2 })
-    expect(events).toHaveLength(2)
+    expect(events).toHaveLength(1)
   })
 
   it('an absent Host preference returns to the browser-derived locale', () => {
@@ -335,7 +324,7 @@ describe('LocaleRuntime', () => {
     host.publish({ status: 'ready', value: { preference: 'en' }, revision: 1, writable: true })
     expect(svc.getLocale().active).toBe('en')
     host.publish({ value: {}, revision: 2 })
-    expect(svc.getLocale().active).toBe('en')
+    expect(svc.getLocale().active).toBe('zh')
   })
 
   it('adopts a section already standing at construction and releases its subscription on dispose', async () => {
@@ -352,7 +341,7 @@ describe('LocaleRuntime', () => {
     stubLanguages('en-GB', 'zh-CN')
     expect(make().svc.getLocale().active).toBe('en')
     stubLanguages('zh-Hant-TW')
-    expect(make().svc.getLocale().active).toBe('en')
+    expect(make().svc.getLocale().active).toBe('zh')
     // An unshipped language walks the list to the first one this app ships.
     stubLanguages('fr-FR', 'en-US')
     expect(make().svc.getLocale().active).toBe('en')
@@ -371,11 +360,11 @@ describe('LocaleRuntime', () => {
   it('re-evaluates browser languages as external definitions register and unload', () => {
     stubLanguages('pt-BR', 'zh-CN')
     const { svc } = make()
-    expect(svc.getLocale().active).toBe('en')
+    expect(svc.getLocale().active).toBe('zh')
     const dispose = svc.addLanguage({ id: 'pt-BR', label: 'Português (Brasil)', fallback: 'en' })
     expect(svc.getLocale().active).toBe('pt-BR')
     dispose()
-    expect(svc.getLocale().active).toBe('en')
+    expect(svc.getLocale().active).toBe('zh')
   })
 
   it('runs outside a browser (node boots): the default decides and the machine language does not', () => {
@@ -385,7 +374,6 @@ describe('LocaleRuntime', () => {
     stubLanguages('zh-CN')
     const { svc } = make()
     expect(svc.getLocale().active).toBe('en')
-    registerZh(svc)
     svc.setLocale('zh')
     expect(svc.getLocale().active).toBe('zh')
   })
@@ -393,7 +381,6 @@ describe('LocaleRuntime', () => {
   it('lets an explicit in-process preference replace the browser-derived value', () => {
     stubLanguages('en-US')
     const { svc } = make()
-    registerZh(svc)
     svc.setLocale('zh')
     expect(svc.getLocale().active).toBe('zh')
   })
@@ -407,7 +394,6 @@ describe('LocaleRuntime', () => {
     vi.stubGlobal('window', undefined)
     const { svc } = make()
     // A key present only in en resolves for a zh reader through the fallback.
-    registerZh(svc)
     svc.register('ns', 'zh', {})
     svc.register('ns', 'en', { onlyEn: 'English only' })
     svc.setLocale('zh')
@@ -421,9 +407,10 @@ describe('LocaleRuntime', () => {
     expect(svc.bind('ns2')('onlyZh')).toBe('onlyZh')
   })
 
-  it('starts with the shipped English locale', () => {
+  it('starts with exactly the two shipped locales and their fallback relation', () => {
     const { svc } = make()
     expect(svc.getLocale().locales).toEqual([
+      { id: 'zh', label: '中文', fallback: 'en' },
       { id: 'en', label: 'English' },
     ])
   })

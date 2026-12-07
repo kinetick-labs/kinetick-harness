@@ -1,7 +1,7 @@
 /** Locale-owned native command-management states. */
 
 import { expect, it } from 'vitest'
-import { en , en as zh } from '../src/locale.ts'
+import { en, zh } from '../src/locale.ts'
 import { presentCommandManagement } from '../src/command-management.ts'
 
 it.each([en, zh])('shows installation, repair/removal and shadowed command locations', (messages) => {
@@ -24,7 +24,7 @@ it.each([
   ['darwin', 'en-US', en], ['darwin', 'zh-CN', zh],
   ['win32', 'en-US', en], ['win32', 'zh-CN', zh],
 ] as const)('records command status on %s in %s', async (platform, language, messages) => {
-  const destination = platform === 'darwin' ? '/usr/local/bin/kh' : 'C:\\Users\\user\\AppData\\Local\\Programs\\KinetickHarness\\resources\\runtime\\cli\\bin\\kh.cmd'
+  const destination = platform === 'darwin' ? '/usr/local/bin/kh' : 'C:\\Users\\user\\AppData\\Local\\Programs\\Kinetick Harness\\resources\\runtime\\cli\\bin\\kh.cmd'
   const other = platform === 'darwin' ? '/opt/homebrew/bin/kh' : 'C:\\Program Files\\nodejs\\kh.cmd'
   const states = [
     { managed: false, available: false, destination },

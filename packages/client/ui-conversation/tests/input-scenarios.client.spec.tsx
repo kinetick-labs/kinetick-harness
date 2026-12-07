@@ -31,7 +31,7 @@ import {
 } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { DraftAttachmentId } from '../src/client/contract/input.ts'
 import { SessionInputShell } from '../src/client/input/facade.ts'
 import { $replaceDetectSpanWithText } from '../src/client/input/editor/span-map.ts'

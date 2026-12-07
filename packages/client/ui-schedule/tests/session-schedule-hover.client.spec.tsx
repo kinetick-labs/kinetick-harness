@@ -11,7 +11,7 @@ import {
   formatScheduleAbsolute, formatScheduleFrequency, formatScheduleRelative,
 } from '../src/client/schedule-format.ts'
 import { SessionScheduleHover, type SessionScheduleHoverProps } from '../src/client/SessionScheduleHover.tsx'
-import { en , en as zh } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 import css from '../src/client/SessionScheduleMark.module.css'
 import { pinSystemZone } from './zone-fixture.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -72,7 +72,7 @@ function sourceFor(
 function renderHover(
   source: CatalogInjected<ScheduleCatalogEntry>,
   sessionId: SessionId = SESSION,
-  dictionary: typeof en = en,
+  dictionary: typeof en | typeof zh = en,
 ) {
   const props = {
     sessionId,

@@ -19,7 +19,7 @@ import { apply, inject } from '../src/client/index.ts'
 import type { JobsSectionInjected } from '../src/client/JobsSection.tsx'
 import type { SessionActivities } from '@kinetick-labs/kh-client-ui-session-panel/client'
 import { apply as applyNode } from '../src/index.ts'
-import { en, NS , en as zh } from '../src/client/locales.ts'
+import { en, NS, zh } from '../src/client/locales.ts'
 
 /** Slot ledger reader: entry ids currently registered in the Session panel section list. */
 function sectionEntryIds(ctx: Context): (string | undefined)[] {
@@ -75,7 +75,7 @@ async function bench(): Promise<{ ctx: Context; fiber: ReturnType<Context['plugi
   // These specs assert the shipped Chinese copy. There is no jsdom `window` in
   // this lane, so browser-language detection never runs and the locale comes
   // from FALLBACK_LOCALE (en): state the asserted locale explicitly.
-  ctx.locale.setLocale('en')
+  ctx.locale.setLocale('zh')
   const fiber = ctx.plugin({ inject: [...inject], apply })
   await fiber.await()
   return { ctx, fiber, state }

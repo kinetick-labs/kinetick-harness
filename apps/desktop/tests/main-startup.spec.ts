@@ -12,7 +12,7 @@ import { DESKTOP_IPC, type DesktopUpdateState } from '../src/ipc.ts'
 import { WELCOME_IPC } from '../src/welcome-api.ts'
 import { MANDATORY_IPC } from '../src/mandatory-update-ipc.ts'
 import { DesktopHostFatalError, DesktopHostUncleanExitError } from '../src/host-process.ts'
-import { en, en as zh } from '../src/locale.ts'
+import { en, zh } from '../src/locale.ts'
 import { DesktopUpdatePreparationError } from '../src/update-error.ts'
 import { writeCrashReport } from '../src/crash-report.ts'
 import { runOperationReportJob } from '../src/operation-report-job.ts'
@@ -212,6 +212,9 @@ const harness = await vi.hoisted(async () => {
     }),
   })
   let accountListener: ((state: AccountView) => void) | undefined
+  let analyticsEnabled = true
+  let analyticsEnabledListener: ((enabled: boolean) => void) | undefined
+  const analytics = vi.fn(async (_event: unknown) => {})
   const nativeTheme = new class extends EventEmitter {
     themeSource = 'system'
     systemDark = false
@@ -229,18 +232,22 @@ const harness = await vi.hoisted(async () => {
   const shellDialog = { isOpen: false, focus: vi.fn() }
   return {
     failWindow(error: Error) { windowFailure = error },
-    windows, views, hosts, handlers, app, FakeWindow, FakeView, FakeHost, powerMonitor, nativeTheme,
+    windows, views, hosts, handlers, app, FakeWindow, FakeView, FakeHost, powerMonitor, nativeTheme, analytics,
     trays, FakeTray, backgroundNotice, shellDialog,
     menu, popup, socketHeaders: vi.fn(), connectWelcome: vi.fn(), removeLegacyHostCookies: vi.fn(async () => {}), hostCookies: {},
     loginShell, readLoginShell, updateCheck, updateDownload, updateInstall,
     platformDispose,
     platformCloseAndWait,
 
+    get analyticsEnabled() { return analyticsEnabled },
+    set analyticsEnabled(value: boolean) { analyticsEnabled = value; analyticsEnabledListener?.(value) },
     watchAccount: (
       listener: (state: AccountView) => void, _failed: () => void, _expired: () => void,
+      onAnalyticsEnabledChanged?: (enabled: boolean) => void,
     ) => {
+      analyticsEnabledListener = onAnalyticsEnabledChanged
       accountListener = listener
-      return () => { accountListener = undefined }
+      return () => { accountListener = undefined; analyticsEnabledListener = undefined }
     },
     publishAccount(state: AccountView) { accountListener?.(state) },
     ipcOn: vi.fn<(channel: string, listener: (event: { sender: unknown; senderFrame: unknown }, ...args: unknown[]) => void) => void>(),
@@ -330,13 +337,6 @@ vi.mock('electron', () => ({
   dialog: harness.dialog,
   shell: { openExternal: harness.openExternal, showItemInFolder: harness.showItemInFolder },
   nativeTheme: harness.nativeTheme,
-
-  net: { fetch: vi.fn() },
-  safeStorage: {
-    isEncryptionAvailable: () => true,
-    encryptString: (value: string) => Buffer.from(value),
-    decryptString: (value: Buffer) => value.toString(),
-  },
   ipcMain: {
     on: harness.ipcOn,
     handle: (channel: string, handler: InvokeHandler) => {
@@ -453,6 +453,8 @@ vi.mock('../src/welcome-backend.ts', () => ({
   connectDesktopWelcome: (...args: unknown[]) => {
     harness.connectWelcome(...args)
     return {
+      analyticsEnabled: async () => harness.analyticsEnabled,
+      report: harness.analytics,
       readLocalePreference: async () => null,
       read: async (): Promise<unknown> => (await harness.hosts.at(-1)!.fetch()).json() as Promise<unknown>,
       save: async () => ({ ok: true }),
@@ -516,6 +518,7 @@ beforeEach(() => {
   vi.stubEnv('KH_DESKTOP_MANDATORY_UPDATE_CONFIG', undefined)
   vi.stubEnv('KH_DESKTOP_UPDATE_JOURNAL_DIR', undefined)
   vi.stubEnv('KH_CLIENT_VERSION', '1.2.3')
+  harness.analyticsEnabled = true
 })
 
 afterEach(async () => {
@@ -812,6 +815,7 @@ describe('desktop main startup', () => {
     harness.app.isPackaged = false
     vi.stubEnv('KH_DESKTOP_KH_DIR', join(root, 'app.asar', 'kh'))
     const host = await readyForUpdate()
+    await vi.waitFor(() => { expect(harness.analytics.mock.calls.some(([event]) => (event as { eventName: string }).eventName === 'desktop_app_launch')).toBe(true) })
     expect(host.options.primaryRuntime).toBe('test-primary-runtime')
     expect(existsSync(harness.app.getPath('logs'))).toBe(false)
     expect(writeCrashReport).not.toHaveBeenCalled()
@@ -1182,13 +1186,6 @@ describe('desktop main startup', () => {
     try {
       vi.stubEnv('KH_DESKTOP_UPDATE_JOURNAL_DIR', directory)
       await readyForUpdate()
-      // Startup now loads the persisted Host registry before the workspace opens, so wait for
-      // that milestone instead of assuming it shares the navigation microtask.
-      await vi.waitFor(() => {
-        const files = readdirSync(directory)
-        expect(files).toHaveLength(1)
-        expect(readFileSync(join(directory, files[0]!), 'utf8')).toContain('"event":"workspace-ready"')
-      })
       harness.publishUpdate({ phase: 'error', failedOperation: 'download', version: '1.2.3', message: 'ENOSPC secret-url' })
       const checkUpdates = applicationMenuItems().find(item => item.label === en.checkUpdatesMenu)!.click as () => void
       checkUpdates()
@@ -1471,7 +1468,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      'About KinetickHarness', 'separator', 'Check for Updates…', 'Manage kh Command…', en.hostsMenu, 'separator', 'Exit',
+      '关于 Kinetick Harness', 'separator', '设置…', 'separator', '检查更新…', '管理 kh 命令…', 'separator', zh.toggleDevToolsMenu, 'separator', '退出',
     ])
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
     expect(harness.popup.mock.lastCall![0].callback).toBeTypeOf('function')
@@ -1504,8 +1501,8 @@ describe('desktop main startup', () => {
       .find(items => items.some(item => item.role === 'editMenu'))
     if (template === undefined) throw new Error('application menu missing')
     expect(template.map(describeItem)).toEqual(platform === 'darwin'
-      ? ['Desktop test', en.fileMenu, en.hostsMenu, 'editMenu', 'windowMenu']
-      : ['Application', en.hostsMenu, 'editMenu'])
+      ? ['Desktop test', en.fileMenu, 'editMenu', 'windowMenu']
+      : ['Application', 'editMenu'])
     const describeEdit = (items: MenuItemConstructorOptions[]): unknown[] => items.map(item => Array.isArray(item.submenu)
       ? [describeItem(item), describeEdit(item.submenu)]
       : [describeItem(item), item.accelerator, item.visible, item.acceleratorWorksWhenHidden].filter(value => value !== undefined))
@@ -1522,50 +1519,6 @@ describe('desktop main startup', () => {
       ? ['about', 'separator', en.settingsMenu, 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'toggleDevTools', 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
       : ['about', 'separator', en.settingsMenu, 'separator', en.checkUpdatesMenu, 'separator', 'toggleDevTools', 'separator', 'quit'])
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
-  })
-
-  it('renders the Hosts section from the started registry and switches through the Hosts handler', async () => {
-    vi.stubGlobal('process', { ...process, platform: 'linux' })
-    // A remote Host whose attach succeeds gives the section a second, switchable row next to the
-    // spawned Host.
-    const userData = harness.app.getPath('userData')
-    mkdirSync(join(userData, 'desktop'), { recursive: true })
-    writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
-      version: '1',
-      hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'https://spark.lab.ts.net',
-        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: true, certificateFingerprint: null }],
-      activeHostId: null,
-      openHostIds: [],
-    }))
-    writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
-      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
-    }))
-    await readyForUpdate()
-    const hostRows = (): MenuItemConstructorOptions[] => {
-      const items = harness.menu.buildFromTemplate.mock.lastCall?.[0]
-      if (items === undefined) throw new Error('application menu missing')
-      const section = items.find(item => item.id === 'kh-hosts')
-      if (section === undefined || !Array.isArray(section.submenu)) throw new Error('Hosts section missing')
-      return section.submenu.filter(row => row.type === 'radio')
-    }
-    // The boot handler awaits the same startup promise the Host registry is probed under, so this
-    // resolves after the shell has published and rebuilt the menu from the real filesystem state.
-    const window = harness.windows[0]!
-    await harness.handlers.get(DESKTOP_IPC.boot)!({ sender: window.webContents, senderFrame: window.webContents.mainFrame })
-    expect(hostRows().map(row => [row.id, row.label, row.type, row.checked, row.enabled])).toEqual([
-      ['kh-host-local', `This machine — ${en.hostsStateReady}`, 'radio', true, true],
-      ['kh-host-spark', `Spark — ${en.hostsStateReady}`, 'radio', false, true],
-    ])
-    // A menu click switches in-process; the switch rebuilds the menu, which is the only refresh
-    // after the click, so awaiting it keeps the assertion free of timer polls.
-    const republished = Promise.withResolvers<undefined>()
-    harness.menu.setApplicationMenu.mockImplementation(() => { republished.resolve(undefined) })
-    ;(hostRows()[1]!.click as () => void)()
-    await republished.promise
-    harness.menu.setApplicationMenu.mockReset()
-    expect(hostRows().map(row => row.checked)).toEqual([false, true])
-    const saved = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as { activeHostId: string }
-    expect(saved.activeHostId).toBe('spark')
   })
 
   it.each(['en-US', 'zh-CN'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
@@ -2663,6 +2616,23 @@ describe('desktop main startup', () => {
     await expect(preparing).resolves.toBe(true)
   })
 
+  it.each(['accepted', 'failed'] as const)('settles analytics intake before locking API admission and continues after intake failure: %s', async (outcome) => {
+    const host = await readyForUpdate()
+    await vi.waitFor(() => { expect(harness.analytics).toHaveBeenCalledWith(expect.objectContaining({ eventName: 'desktop_app_launch' })) })
+    const intake = Promise.withResolvers<undefined>()
+    harness.analytics.mockImplementationOnce(() => intake.promise)
+    harness.dialog.showMessageBox.mockResolvedValueOnce({ response: 0 })
+    const preparing = harness.prepareUpdate()
+    await vi.waitFor(() => { expect(harness.analytics).toHaveBeenLastCalledWith(expect.objectContaining({ eventName: 'desktop_upgrade_install_restart_click' })) })
+    expect(host.updateTasks.mock.calls).toEqual([['inspect']])
+    expect(host.stop).not.toHaveBeenCalled()
+    if (outcome === 'accepted') intake.resolve(undefined)
+    else intake.reject(new Error('local analytics intake timed out'))
+    await host.stopping.promise
+    host.exited.resolve()
+    await expect(preparing).resolves.toBe(true)
+  })
+
   it('reports a Platform storage cleanup failure as preparation failure without stopping the Host', async () => {
     const host = await readyForUpdate()
     harness.dialog.showMessageBox.mockResolvedValueOnce({ response: 0 })
@@ -3205,6 +3175,7 @@ describe('desktop main startup', () => {
     expect(harness.hosts[0]!.options.environment?.KH_CLIENT_VERSION).toBe('1.2.3')
     expect(harness.hosts[0]!.options.environment?.KH_TEST_LOGIN_SHELL).toBe('login')
     expect(console.warn).toHaveBeenCalledWith('desktop login shell: /account/shell failed (timeout)')
+    expect(harness.analytics).toHaveBeenCalledExactlyOnceWith({ eventName: 'desktop_app_launch', timestamp: Date.now(), attributes: {} })
     expect(harness.hosts[0]!.start).toHaveBeenCalledExactlyOnceWith()
     expect(harness.windows).toHaveLength(1)
     expect(window.urls).toEqual(['kh-app://app/'])
@@ -3334,4 +3305,16 @@ it.each([['light', false], ['dark', true]] as const)('opens Platform authorizati
   harness.publishAccount(state)
   harness.publishAccount(state)
   expect(harness.openExternal).toHaveBeenCalledExactlyOnceWith(`https://platform.deepseek.com/kh/authorize?state=state-1&theme=${theme}`)
+})
+
+it('disables native product events for a disabled Desktop launch', async () => {
+  harness.analyticsEnabled = false
+  await import('../src/main.ts')
+  await harness.preparing.promise
+  harness.prepared.resolve()
+  await harness.hostStarted.promise
+  harness.hosts[0]!.ready.resolve()
+  await harness.navigated.promise
+  expect(harness.analytics).not.toHaveBeenCalled()
+  harness.analyticsEnabled = true
 })

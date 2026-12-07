@@ -9,7 +9,7 @@ import { allowAllAccess, makeTranslate } from '@kinetick-labs/kh-client-test-run
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import { HoverCardGroup, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { RowDragProps } from '../src/client/rows/Rows.tsx'
 import {
   ProjectRowItem as ProjectRowItemComponent, SearchResultItem, SessionNodeItem as SessionNodeItemComponent,

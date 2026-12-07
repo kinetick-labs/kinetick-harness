@@ -9,7 +9,7 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { DeliveryHistory, type DeliveryHistoryInjected } from '../src/client/DeliveryHistory.tsx'
 import { formatScheduleNextRun } from '../src/client/schedule-format.ts'
 import { zoneDifferingFrom, zoneOffsetMinutes } from './zone-fixture.ts'
-import { en , en as zh } from '../src/client/task-manager-locales.ts'
+import { en, zh } from '../src/client/task-manager-locales.ts'
 import css from '../src/client/TaskManagerPage.module.css'
 
 type Result = Awaited<ReturnType<DeliveryHistoryInjected['loadHistory']>>
@@ -37,7 +37,7 @@ const transportFailure: Result = { ok: false, error: new RemoteError('gateway/in
 function unlinked() {
   return { onOpenSession: vi.fn<(session: SessionId) => void>(), sessionTitles: {}, availableSessionIds: [] }
 }
-function mount(dictionary: typeof en = en) {
+function mount(dictionary: typeof en | typeof zh = en) {
   const loadHistory = vi.fn<DeliveryHistoryInjected['loadHistory']>().mockResolvedValue(result())
   const props = { id, ...unlinked(), latestMessageId: records[0]!.messageId, loadHistory, t: makeTranslate(dictionary) }
   const view = render(<DeliveryHistory {...props} />)
@@ -49,7 +49,7 @@ async function resolve(pending: ReturnType<typeof Promise.withResolvers<Result>>
 async function reject(pending: ReturnType<typeof Promise.withResolvers<Result>>): Promise<void> {
   await act(async () => { pending.reject(new Error('Private rejected detail')); await pending.promise.catch(() => {}) })
 }
-function occurrences(dictionary: typeof en = en): string[] {
+function occurrences(dictionary: typeof en | typeof zh = en): string[] {
   return screen.queryAllByRole('region', { name: dictionary['delivery.label'] })
     .map(region => region.querySelector('time')?.dateTime ?? '')
 }

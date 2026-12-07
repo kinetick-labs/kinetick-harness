@@ -7,7 +7,7 @@ import type { TeamProjection, TeamTaskId, TeamTaskView as TeamTask } from '@kine
 import type { SessionListState, SessionSummary } from '@kinetick-labs/kh-api-session-controller/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import { TeamBoard, TeamProgress, type TeamBoardProps, type TeamProgressProps } from '../src/client/TeamBoard.tsx'
 import { createTeamBoardStore } from '../src/client/team-board-store.ts'
 import { en, zh } from '../src/client/locales.ts'

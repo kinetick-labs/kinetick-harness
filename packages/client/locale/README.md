@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-locale
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Use `kh-client-locale` to switch the web GUI between the shipped English, Chinese, Japanese, Spanish, French, German, Russian, and Brazilian Portuguese (`pt`, including `pt-PT` browser requests) locales or languages added by client plugins. User selections take effect immediately; every authenticated browser persists them as `locale.preference` in `$KH_HOME/cordis.patch.yml` through the Host settings service. New browsers use the first supported language requested by the browser until the Host read delivers a stored preference. Plugin authors add typed namespace dictionaries and translate through the public locale API; slot-rendered copy updates without a reload.
@@ -130,6 +132,7 @@ None; this package neither assembles nor sends a provider request.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define where localization is incomplete or frozen at registration time. They are current package constraints, not a task backlog.
 

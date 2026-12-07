@@ -36,7 +36,7 @@ import { createSnapshotStore, type ObservableSnapshot } from '@kinetick-labs/kh-
 import type { ConnectionState } from '@kinetick-labs/kh-client-connection/client'
 import { EMPTY_CONVERSATION_SNAPSHOT } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import { createChatStore } from '../src/client/stores.ts'
 import { derivePresentationPolicy, type CollapseTiming, type FoldedReplies } from '../src/client/presentation-policy.ts'

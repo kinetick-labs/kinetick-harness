@@ -11,8 +11,7 @@ function make() {
 describe('package text resolution', () => {
   it('keeps strings verbatim without common lookup or interpolation', () => {
     const { ctx, locale } = make()
-    ctx.effect(() => locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }), 'test: Chinese language')
-    ctx.effect(() => locale.register('common', 'zh', { retry: 'Retry' }), 'test: common dictionary')
+    ctx.effect(() => locale.register('common', 'zh', { retry: '重试' }), 'test: common dictionary')
     locale.setLocale('zh')
 
     expect(locale.resolveText('retry')).toBe('retry')
@@ -23,7 +22,6 @@ describe('package text resolution', () => {
 
   it('resolves each field in the current locale without registering map languages', () => {
     const { locale } = make()
-    locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
     const title = { en: 'Tools', zh: '工具', ja: 'ツール' }
     locale.setLocale('zh')
     const snapshot = locale.getSnapshot()
@@ -32,7 +30,7 @@ describe('package text resolution', () => {
     expect(locale.resolveText({ en: 'English description' })).toBe('English description')
     expect(locale.resolveText({ en: 'Fallback', zh: '' })).toBe('')
     expect(locale.getSnapshot()).toBe(snapshot)
-    expect(snapshot.locales.map(item => item.id)).toEqual(['en', 'zh'])
+    expect(snapshot.locales.map(item => item.id)).toEqual(['zh', 'en'])
 
     locale.setLocale('en')
     expect(locale.resolveText(title)).toBe('Tools')
@@ -46,7 +44,7 @@ describe('package text resolution', () => {
 
     expect(locale.resolveText({ en: 'Tools', fr: 'Outils', 'fr-ca': 'Outils Québec' })).toBe('Outils Québec')
     expect(locale.resolveText({ en: 'Tools', fr: 'Outils' })).toBe('Outils')
-    expect(locale.resolveText({ en: 'Tools' })).toBe('Tools')
+    expect(locale.resolveText({ en: 'Tools', zh: '工具' })).toBe('Tools')
   })
 
   it('uses English across an unloaded fallback and follows its replacement', () => {

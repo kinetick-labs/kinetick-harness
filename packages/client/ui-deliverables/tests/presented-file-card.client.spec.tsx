@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { contextMenuHook, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { PresentedFileCard } from '../src/client/PresentedFileCard.tsx'
-import { en , en as zh } from '../src/client/locales.ts'
+import { en, zh } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 const props = () => {
@@ -30,6 +30,7 @@ it('localizes reveal failures and restores the description when progress clears'
   expect(view.queryByRole('status')).toBeNull()
 })
 
+
 it('shows the basename while retaining the full location for hover and actions', () => {
   const p = props()
   const path = '/work/reports/result.pdf'
@@ -51,6 +52,7 @@ it.each([
   expect(view.queryByText(description)).toBeNull()
 })
 
+
 it.each([en, zh])('distinguishes directory-only progress and errors in each locale', (dictionary) => {
   const p = { ...props(), t: makeTranslate(dictionary) }
   const view = render(<PresentedFileCard {...p} phase="revealing" />)
@@ -60,6 +62,7 @@ it.each([en, zh])('distinguishes directory-only progress and errors in each loca
   view.rerender(<PresentedFileCard {...p} phase="revealError" host={{ ...p.host, fileManager: 'directory' }} />)
   expect(view.getByText(dictionary['presented.directoryError'])).toBeTruthy()
 })
+
 
 it('renders the supplied action independently from the card preview', () => {
   const p = props()

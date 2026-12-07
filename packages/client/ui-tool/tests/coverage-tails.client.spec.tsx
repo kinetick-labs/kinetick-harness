@@ -8,7 +8,7 @@ import { bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-te
 import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/client'
 import type { StartedToolCall, ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { en as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import { GenericToolCard, type GenericToolCardProps } from '../src/client/tool/toolviews/GenericToolCard.tsx'
 import { ToolRow } from '../src/client/tool/components/ToolRow.tsx'
 import { BashRow } from '../src/client/tool/toolviews/bash-sample.tsx'
