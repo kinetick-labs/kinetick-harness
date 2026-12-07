@@ -443,28 +443,6 @@ describe('sidebar launcher pins', () => {
   })
 })
 
-describe('sidebar entry click analytics', () => {
-  const MORE_CLICK = ['sidebar_menu_click', { menu_name: 'more', position: 'sidebar' }]
-
-/** Trailing content that names the row state it receives; its visible count is decorative and its text describes the row. */
-function Count({ wide, active }: PropsRuntime<'sidebar.panellist.trailing'>) {
-  return (
-    <span data-testid="count" data-wide={wide} data-active={active}>
-      <span aria-hidden="true">{wide ? '6' : '•'}</span>
-      <span>6 waiting</span>
-    </span>
-  )
-}
-
-async function mountCount(runtime: SlotTestRuntime, id: MainPanelId) {
-  return runtime.mount({
-    inject: ['slots'],
-    apply(ctx: Context) {
-      ctx.slots.inject('sidebar.panellist.trailing', () => ctx.slots.register({ name: 'sidebar.panellist.trailing', id }, Count))
-    },
-  })
-}
-
 describe('sidebar panel trailing content', () => {
   it('shows a panel registration in its own row only, describing the row button, and follows the selection', async () => {
     const { runtime, locale, view } = await bench()
