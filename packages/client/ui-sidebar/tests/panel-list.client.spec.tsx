@@ -11,7 +11,6 @@ import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.t
 import { IconGlobeOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ILayout, MainPanelId } from '@kinetick-labs/kh-client-ui-layout/client'
 import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
-import type { TrackProductEvent } from '@kinetick-labs/kh-client-product-analytics/client'
 import { apply, inject } from '../src/client/index.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
@@ -36,7 +35,7 @@ afterEach(async () => {
   }
 })
 
-async function bench(collapsed = false, track?: TrackProductEvent) {
+async function bench(collapsed = false, track?: never) {
   const runtime = await SlotTestRuntime.create()
   runtimes.add(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
@@ -448,7 +447,7 @@ describe('sidebar entry click analytics', () => {
   const MORE_CLICK = ['sidebar_menu_click', { menu_name: 'more', position: 'sidebar' }]
 
   async function analyticsBench() {
-    const track = vi.fn<TrackProductEvent>()
+    const track = vi.fn<never>()
     const b = await bench(false, track)
     await mountPanels(b.runtime, b.locale)
     await mountPanel(b.runtime, { id: PLUGINS, heading: 'Plugins content', label: 'Plugins', order: 0 })
