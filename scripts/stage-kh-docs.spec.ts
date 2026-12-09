@@ -83,6 +83,18 @@ describe('documentation staging', () => {
     ])
   })
 
+  it('indexes a guide without a translation under an empty Chinese column', async () => {
+    const source = join(temporaryRoot(), 'docs')
+    const destination = join(temporaryRoot(), 'cli', 'docs')
+    write(source, 'upgrade-guide/v0.2.0/english-only/guide.md', '---\nkind: upgrade-guide\ndescription: "English only."\n---\n# Only English\n')
+
+    await stageKhDocs(source, destination, new Set())
+    const index = readFileSync(join(destination, 'upgrade-guide/README.md'), 'utf8')
+
+    expect(index).toContain('| Only English | English only. |  | [v0.2.0/english-only/guide.md](v0.2.0/english-only/guide.md) |  |')
+    expect(index).not.toContain('english-only/guide.zh.md')
+  })
+
   it('writes a preamble-only index without guides and rejects a guide the index cannot describe', async () => {
     const source = join(temporaryRoot(), 'docs')
     const destination = join(temporaryRoot(), 'cli', 'docs')
