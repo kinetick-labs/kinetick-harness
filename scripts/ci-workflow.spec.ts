@@ -511,7 +511,12 @@ describe('CI workflow', () => {
       throw new TypeError('node-24-coverage must grant KH_COVERAGE_TEST_TIMEOUT_MS')
     }
     // Only Linux legs remain: the Seatbelt (macOS) leg went with unit-darwin.
-    for (const row of sandboxE2e.strategy.matrix.include as Array<Record<string, unknown>>) {
+    const sandboxE2e = workflowJob(loadWorkflow('.github/workflows/sandbox.yml'), 'sandbox-e2e')
+    if (!isRecord(sandboxE2e.strategy) || !isRecord(sandboxE2e.strategy.matrix) || !Array.isArray(sandboxE2e.strategy.matrix.include)) {
+      throw new TypeError('sandbox-e2e must define an include matrix')
+    }
+    for (const row of sandboxE2e.strategy.matrix.include) {
+      if (!isRecord(row)) throw new TypeError('sandbox-e2e matrix rows must be objects')
       expect(String(row.os), 'sandbox-e2e legs must run on hosted Linux').toMatch(/^ubuntu-/)
     }
     // The coverage budget the darwin lane borrowed still pins the Linux lane.
@@ -986,17 +991,14 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
   it('keeps native release and dispatch builders hosted while routing x64 CI by platform', () => {
     const workflow = loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml')
     const build = workflowJob(workflow, 'build')
-    for (const [target, runner, variable, blacksmith, releaseRunner] of [
-      ['node24-linux-x64', 'ubuntu-latest', 'DSH_CI_FAILOVER_LINUX', 'blacksmith-2vcpu-ubuntu-2404', 'ubuntu-latest'],
-      ['node24-win-x64', 'windows-2025', 'DSH_CI_FAILOVER_WINDOWS', 'blacksmith-2vcpu-windows-2025', 'windows-2025'],
-      ['node24-linux-arm64', 'ubuntu-24.04-arm', 'DSH_CI_FAILOVER_LINUX', 'ubuntu-24.04-arm', 'ubuntu-24.04-arm'],
-      ['node24-macos-arm64', 'macos-latest', 'DSH_CI_FAILOVER_LINUX', 'macos-latest', 'macos-15-xlarge'],
-      ['node24-macos-x64', 'macos-15-intel', 'DSH_CI_FAILOVER_LINUX', 'macos-15-intel', 'macos-15-large'],
+    for (const [target, runner, blacksmith, releaseRunner] of [
+      ['node24-linux-x64', 'ubuntu-latest', 'blacksmith-2vcpu-ubuntu-2404', 'ubuntu-latest'],
+      ['node24-linux-arm64', 'ubuntu-24.04-arm', 'ubuntu-24.04-arm', 'ubuntu-24.04-arm'],
     ] as const) {
       for (const ci of [false, true]) {
         for (const release of [false, true]) {
           for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-            const vars = { DSH_CI_FAILOVER_LINUX: 'blacksmith', DSH_CI_FAILOVER_WINDOWS: 'blacksmith', [variable]: mode }
+            const vars = { DSH_CI_FAILOVER_LINUX: mode, DSH_CI_FAILOVER_WINDOWS: 'blacksmith' }
             expect(evaluateRunsOn(build['runs-on'], { inputs: { ci, release }, vars, matrix: { target, runner } }), `${target} ci=${ci} release=${release} mode=${mode}`)
               .toBe(release ? releaseRunner : ci && mode === 'blacksmith' ? blacksmith : runner)
           }
@@ -1292,27 +1294,24 @@ describe('Python release workflows', () => {
   })
 
   it.each([
-    ['POSIX', 'posix', "runner.os != 'Windows'"],
-    ['Windows', 'windows', "runner.os == 'Windows'"],
-  ])('runs native command regressions through the installed %s wheels', (platform, suffix, condition) => {
+    ['POSIX', 'posix'],
+  ])('runs native command regressions through the installed %s wheels', (_platform, suffix) => {
     const build = workflowJob(loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml'), 'build')
     if (!Array.isArray(build.steps)) throw new TypeError('Python wheel builder must define steps')
     const steps = build.steps.filter(isRecord)
     const installIndex = steps.findIndex(step => step.id === `smoke-venv-${suffix}`)
-    const testIndex = steps.findIndex(step => step.name === `Run installed-wheel native command tests (${platform})`)
+    const testIndex = steps.findIndex(step => step.name === 'Run installed-wheel native command tests')
     expect(installIndex).toBeGreaterThanOrEqual(0)
     expect(testIndex).toBeGreaterThan(installIndex)
     const install = steps[installIndex]
     const test = steps[testIndex]
     expect(install?.run).toContain('pytest>=8.0')
-    expect(test).toMatchObject({ if: condition })
+    // The builder is Linux-only, so no platform guard remains on the step.
+    expect(test).not.toHaveProperty('if')
     expect(test).not.toHaveProperty('continue-on-error')
     expect(test?.run).toContain(`"\${{ steps.smoke-venv-${suffix}.outputs.python }}" -I`)
     expect(test?.run).toContain('run_installed_commands.py')
-    if (platform === 'Windows') {
-      expect(test).toHaveProperty('shell', 'pwsh')
-      expect(test?.run).toContain('if ($LASTEXITCODE -ne 0) { throw')
-    }
+
   })
 
   it('uses the shared macOS deployment-target check in GitLab', () => {
