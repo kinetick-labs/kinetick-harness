@@ -2,6 +2,7 @@
   "name": "@kinetick-labs/kh-cua-macos",
   "description": "macOS native provider for shared Computer Use application and window objects",
   "version": "0.2.3-alpha.4",
+  "private": true,
   "publishConfig": {
     "access": "public"
   },

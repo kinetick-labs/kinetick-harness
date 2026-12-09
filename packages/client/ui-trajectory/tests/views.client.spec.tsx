@@ -52,7 +52,7 @@ import { createTrajectoryDurationStore } from '../src/client/duration-store.ts'
 import { EMPTY_TRAJECTORY_SNAPSHOT } from '../src/client/trajectory-snapshot-builder.ts'
 import type { TrajectorySnapshot } from '../src/client/trajectory-contract.ts'
 import { deriveTrajectoryTimeline } from '../src/client/timeline.ts'
-import { t as tTrajectory, tEn as tZh } from './locale.client.ts'
+import { t as tTrajectory } from './locale.client.ts'
 
 // Every session-scope fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']
@@ -251,7 +251,7 @@ function standaloneProps(
     renderSlot: () => null,
     loadImage: () => Promise.reject(new Error('standalone views load no images')),
     // The locale seat the outlet would inject for the declared namespace.
-    t: tZh,
+    t: tTrajectory,
   }
 }
 
@@ -405,7 +405,7 @@ function mount(fixture: Awaited<ReturnType<typeof bench>>) {
           loadImage: trajectory.loadImage,
           setActualDuration: trajectory.setActualDuration,
           useDuration: bindSnapshotSelector(trajectory.hooks.duration),
-          t: tZh,
+          t: tTrajectory,
         }
       })()
       : injected
@@ -640,15 +640,15 @@ describe('tab switching in ConversationRoot', () => {
     }))
     mount(b)
     fireEvent.click(screen.getByRole('tab', { name: 'Trajectory' }))
-    const detail = () => screen.getByRole('complementary', { name: '事件详情' })
+    const detail = () => screen.getByRole('complementary', { name: 'Event details' })
 
     fireEvent.click(screen.getByRole('row', { name: /still streaming/ }))
-    expect(within(detail()).getByText('等待中')).toBeTruthy()
-    expect(within(detail()).queryByText('已完成')).toBeNull()
+    expect(within(detail()).getByText('Pending')).toBeTruthy()
+    expect(within(detail()).queryByText('Completed')).toBeNull()
 
-    fireEvent.click(screen.getByRole('button', { name: '请求 #2 · 压缩' }))
-    expect(within(detail()).getByText('等待中')).toBeTruthy()
-    expect(within(detail()).queryByText('已压缩')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Request #2 · Compaction' }))
+    expect(within(detail()).getByText('Pending')).toBeTruthy()
+    expect(within(detail()).queryByText('Compacted')).toBeNull()
   })
 
   it('activates only the selected standalone compaction section', async () => {
@@ -1393,29 +1393,29 @@ describe('TrajectoryView state', () => {
       ...standaloneDuration(),
     }
     const view = render(<TrajectoryView {...props} />)
-    const collapse = screen.getByRole('button', { name: '收起所有子调用' })
-    expect(screen.getByRole('button', { name: '收起所有调用' }).nextElementSibling).toBe(collapse)
-    expect(screen.getByRole('row', { name: /子工具.*bash/ })).toBeTruthy()
+    const collapse = screen.getByRole('button', { name: 'Collapse subcalls' })
+    expect(screen.getByRole('button', { name: 'Collapse calls' }).nextElementSibling).toBe(collapse)
+    expect(screen.getByRole('row', { name: /SUBTOOL.*bash/ })).toBeTruthy()
     fireEvent.click(collapse)
-    expect(screen.queryByRole('row', { name: /子工具.*bash/ })).toBeNull()
-    expect(screen.getByRole('row', { name: /工具.*run_code/ })).toBeTruthy()
-    expect(screen.getByRole('row', { name: /工具.*write/ })).toBeTruthy()
-    expect(screen.getByRole('row', { name: /收起的子调用/ }).textContent).toBe('…3 个工具调用 · bash, read, grep')
-    fireEvent.click(screen.getByRole('button', { name: '展开所有子调用' }))
-    expect(screen.getByRole('row', { name: /子工具.*bash/ })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: '收起所有子调用' }))
-    fireEvent.keyDown(screen.getByRole('row', { name: /收起的子调用/ }), { key: 'Enter' })
-    expect(screen.getByRole('row', { name: /子工具.*bash/ })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: '收起所有子调用' }))
-    fireEvent.change(screen.getByRole('searchbox', { name: '搜索轨迹' }), { target: { value: 'bash' } })
-    expect(screen.getByRole('row', { name: /子工具.*bash/ })).toBeTruthy()
-    fireEvent.change(screen.getByRole('searchbox', { name: '搜索轨迹' }), { target: { value: '' } })
-    expect(screen.queryByRole('row', { name: /子工具.*bash/ })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '收起所有调用' }))
-    fireEvent.click(screen.getByRole('button', { name: '收起所有轮次' }))
+    expect(screen.queryByRole('row', { name: /SUBTOOL.*bash/ })).toBeNull()
+    expect(screen.getByRole('row', { name: /TOOL.*run_code/ })).toBeTruthy()
+    expect(screen.getByRole('row', { name: /TOOL.*write/ })).toBeTruthy()
+    expect(screen.getByRole('row', { name: /Collapsed subcalls/ }).textContent).toBe('…3 tool calls · bash, read, grep')
+    fireEvent.click(screen.getByRole('button', { name: 'Expand subcalls' }))
+    expect(screen.getByRole('row', { name: /SUBTOOL.*bash/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse subcalls' }))
+    fireEvent.keyDown(screen.getByRole('row', { name: /Collapsed subcalls/ }), { key: 'Enter' })
+    expect(screen.getByRole('row', { name: /SUBTOOL.*bash/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse subcalls' }))
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search trajectory' }), { target: { value: 'bash' } })
+    expect(screen.getByRole('row', { name: /SUBTOOL.*bash/ })).toBeTruthy()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search trajectory' }), { target: { value: '' } })
+    expect(screen.queryByRole('row', { name: /SUBTOOL.*bash/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse calls' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse turns' }))
     view.rerender(<TrajectoryView {...props} viewRequest={{ view: 'trajectory', focus: { kind: 'tool-call', callId: 'grandchild' } }} />)
-    expect(screen.getByRole('row', { name: /子工具.*grep/ }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.queryByRole('row', { name: /收起的/ })).toBeNull()
+    expect(screen.getByRole('row', { name: /SUBTOOL.*grep/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.queryByRole('row', { name: /Collapsed/ })).toBeNull()
   })
 
   it.each(['click', 'Enter', ' '])('expands a subcall summary with %j', (activation) => {
@@ -1424,42 +1424,42 @@ describe('TrajectoryView state', () => {
       {...standaloneHistory(historySnapshot(nestedCallNodes))}
       {...standaloneDuration()}
     />)
-    fireEvent.click(screen.getByRole('button', { name: '收起所有子调用' }))
-    const summary = screen.getByRole('row', { name: /收起的子调用.*3 个工具调用/ })
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse subcalls' }))
+    const summary = screen.getByRole('row', { name: /Collapsed subcalls.*3 tool calls/ })
     expect(summary.tabIndex).toBe(0)
     if (activation === 'click') fireEvent.click(summary)
     else fireEvent.keyDown(summary, { key: activation })
-    expect(screen.getAllByRole('row', { name: /子工具/ })).toHaveLength(3)
-    expect(screen.queryByRole('row', { name: /收起的子调用/ })).toBeNull()
+    expect(screen.getAllByRole('row', { name: /SUBTOOL/ })).toHaveLength(3)
+    expect(screen.queryByRole('row', { name: /Collapsed subcalls/ })).toBeNull()
   })
 
   it.each([
-    { outer: ['轮次'] },
-    { outer: ['调用'] },
-    { outer: ['调用', '轮次'] },
+    { outer: ['turns'] },
+    { outer: ['calls'] },
+    { outer: ['calls', 'turns'] },
   ])('preserves subcall folding through outer folds $outer', ({ outer }) => {
     render(<TrajectoryView
       {...standaloneProps(nestedCallNodes)}
       {...standaloneHistory(historySnapshot(nestedCallNodes))}
       {...standaloneDuration()}
     />)
-    fireEvent.click(screen.getByRole('button', { name: '收起所有子调用' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse subcalls' }))
     for (const kind of outer) {
-      fireEvent.click(screen.getByRole('button', { name: `收起所有${kind}` }))
+      fireEvent.click(screen.getByRole('button', { name: `Collapse ${kind}` }))
     }
-    expect(screen.getAllByRole('row', { name: /收起的/ })).toHaveLength(1)
-    expect(screen.queryByRole('row', { name: /收起的子调用/ })).toBeNull()
+    expect(screen.getAllByRole('row', { name: /Collapsed/ })).toHaveLength(1)
+    expect(screen.queryByRole('row', { name: /Collapsed subcalls/ })).toBeNull()
     for (const kind of outer.toReversed()) {
-      fireEvent.click(screen.getByRole('button', { name: `展开所有${kind}` }))
+      fireEvent.click(screen.getByRole('button', { name: `Expand ${kind}` }))
     }
-    expect(screen.getByRole('row', { name: /收起的子调用/ })).toBeTruthy()
-    expect(screen.getByRole('row', { name: /工具.*write/ })).toBeTruthy()
-    expect(screen.queryByRole('row', { name: /子工具/ })).toBeNull()
+    expect(screen.getByRole('row', { name: /Collapsed subcalls/ })).toBeTruthy()
+    expect(screen.getByRole('row', { name: /TOOL.*write/ })).toBeTruthy()
+    expect(screen.queryByRole('row', { name: /SUBTOOL/ })).toBeNull()
   })
 
   it.each([
-    { interrupted: true, status: '失败' },
-    { interrupted: false, status: '已完成' },
+    { interrupted: true, status: 'Failed' },
+    { interrupted: false, status: 'Completed' },
   ])('uses the settled response status when the Step start is unloaded: $status', ({ interrupted, status }) => {
     const nodes: LegacyConversationSlice['nodes'] = [{
       kind: 'assistant', seq: 10, time: 10_000, turn: 2, step: 3,
@@ -1473,9 +1473,9 @@ describe('TrajectoryView state', () => {
     />)
     fireEvent.click(screen.getByRole('row', { name: /loaded response/ }))
     expect(within(screen.getByRole('tabpanel')).getByText(status)).toBeTruthy()
-    fireEvent.click(within(screen.getByRole('table')).getByRole('button', { name: '请求 #1' }))
+    fireEvent.click(within(screen.getByRole('table')).getByRole('button', { name: 'Request #1' }))
     expect(within(screen.getByRole('tabpanel')).getByText(status)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: '助手消息' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Assistant Message' }))
     expect(within(screen.getByRole('tabpanel')).getByText(status)).toBeTruthy()
   })
 

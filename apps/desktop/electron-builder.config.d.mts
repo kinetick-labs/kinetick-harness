@@ -14,7 +14,14 @@ export interface DesktopElectronBuilderConfig {
     { readonly from: string, readonly to: 'kh', readonly filter: readonly ['**/*'] },
     { readonly from: string, readonly to: 'kh/node_modules', readonly filter: readonly ['**/*'] },
   ]
-  readonly extraMetadata: { readonly khDesktopAppId: string }
+  readonly extraMetadata: {
+    readonly khDesktopAppId: string
+    readonly khDesktopUpdateChannel: string
+    readonly khMandatoryUpdatePolicy?: unknown
+    readonly version?: string
+    readonly khBuildCommit?: string
+    readonly khBuildDirty?: boolean
+  }
   readonly asarUnpack: readonly string[]
   readonly extraResources: readonly [
     { readonly from: string, readonly to: 'runtime' },
@@ -33,6 +40,12 @@ export interface DesktopElectronBuilderConfig {
     readonly notarize: boolean
     readonly signIgnore: readonly string[]
   }
+  readonly linux: {
+    readonly icon: string
+    readonly category: 'Development'
+    readonly executableName: 'kinetick-harness'
+    readonly target: readonly ['AppImage']
+  }
   readonly dmg: {
     readonly format: 'ULMO'
     readonly sign: boolean
@@ -40,6 +53,7 @@ export interface DesktopElectronBuilderConfig {
   }
   readonly win: {
     readonly forceCodeSigning: boolean
+    readonly target: readonly ['nsis']
     readonly signtoolOptions: {
       readonly publisherName: string | undefined
       readonly sign: ((configuration: { path: string, hash: string, isNest: boolean }) => Promise<void>) | undefined

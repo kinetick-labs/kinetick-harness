@@ -1,0 +1,107 @@
+# Build the Linux Desktop artifact: one unsigned AppImage published as a release
+# asset, not through the update feed the macOS and Windows targets own. The
+# runtime, shell, and Python payload are prepared from the same lock files CI
+# already validates, so a failing preparation fails here rather than at install.
+name: Package (Linux)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['kh-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PRIMARY_NODE_VERSION: '^24.22.3'
+  DSH_TELEMETRY_DISABLED: '1'
+  # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
+  KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+
+jobs:
+  appimage:
+    name: AppImage / x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      # A tagged run attaches its AppImage to the matching kh-v* release.
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The build record names the commit a release was packaged from, which reads tags.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configure runner-private caches
+        run: |
+          echo "NODE_COMPILE_CACHE=${{ runner.temp }}/node-compile-cache" >> "$GITHUB_ENV"
+          echo "npm_config_devdir=${{ runner.temp }}/node-gyp" >> "$GITHUB_ENV"
+          echo "TMPDIR=${{ runner.temp }}" >> "$GITHUB_ENV"
+
+      - uses: pnpm/action-setup@v5.0.0
+        with:
+          dest: ${{ runner.temp }}/setup-pnpm-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: ${{ env.PRIMARY_NODE_VERSION }}
+          package-manager-cache: false
+
+      - name: Configure pnpm store path
+        id: pnpm-store
+        run: |
+          store_root="$HOME/.local/share/pnpm/store"
+          echo "PNPM_CONFIG_STORE_DIR=$store_root" >> "$GITHUB_ENV"
+          store_path=$(PNPM_CONFIG_STORE_DIR="$store_root" pnpm store path --silent)
+          echo "path=$store_path" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/restore@v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-
+
+      - name: Install (immutable)
+        run: pnpm install --frozen-lockfile
+
+      # The AppImage packs the primary runtime and the kh CLI, so the run needs
+      # the same locked interpreters and wheels the Python release validates.
+      - name: Build AppImage
+        run: pnpm --dir apps/desktop run package:linux:x64
+
+      - name: Verify the packaged artifact
+        id: artifact
+        run: |
+          shopt -s nullglob
+          artifacts=(apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts/*.AppImage)
+          if (( ${#artifacts[@]} != 1 )); then
+            echo "expected exactly one AppImage, found ${#artifacts[@]}" >&2
+            exit 1
+          fi
+          artifact="${artifacts[0]}"
+          if ! head -c 4 "$artifact" | grep -q '#!'; then
+            echo "$artifact is not an AppImage" >&2
+            exit 1
+          fi
+          test -x "$artifact"
+          echo "path=$artifact" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$artifact")" >> "$GITHUB_OUTPUT"
+          ls -l "$artifact"
+
+      - uses: actions/upload-artifact@v5.0.0
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: ${{ steps.artifact.outputs.path }}
+          if-no-files-found: error
+
+      - name: Attach the AppImage to the tagged release
+        if: startsWith(github.ref, 'refs/tags/kh-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.artifact.outputs.path }}" --clobber

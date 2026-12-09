@@ -31,16 +31,14 @@ function expectCoverageShardTimingRestore(lanes: Record<string, unknown>[], pref
 describe('CI workflow', () => {
   it('keeps at most twenty-one worker jobs active across PR workflows while Python runtime targets follow the SDK suite', () => {
     const ci = loadWorkflow('.github/workflows/ci.yml')
-    const ciWindows = loadWorkflow('.github/workflows/ci-windows.yml')
     const ciPython = loadWorkflow('.github/workflows/ci-python.yml')
     const compatibility = workflowJob(ci, 'node-compat')
     const runtime = workflowJob(ciPython, 'python-runtime')
     if (!isRecord(ci.jobs)
-      || !isRecord(ciWindows.jobs)
       || !isRecord(ciPython.jobs)
       || !isRecord(compatibility.strategy)
       || !isRecord(runtime.with)) {
-      throw new TypeError('CI, CI Windows, and CI Python must define jobs, compatibility scheduling, and runtime inputs')
+      throw new TypeError('CI and CI Python must define jobs, compatibility scheduling, and runtime inputs')
     }
     const compatibilityLimit = compatibility.strategy['max-parallel']
     const targets = runtime.with.targets
@@ -73,17 +71,6 @@ describe('CI workflow', () => {
     const reportRunner = String(workflowJob(ci, 'node-24-coverage-report')['runs-on'])
     expect(reportRunner).toContain("'blacksmith-8vcpu-ubuntu-2404'")
     expect(reportRunner).toContain("'kh-ubuntu-24-04-8core'")
-    // Windows coverage has the same two-shard fan-out and merged report.
-    const windowsCoverage = workflowJob(ciWindows, 'windows-coverage')
-    expect(windowsCoverage.strategy).toEqual({ 'fail-fast': false, matrix: { shard: [1, 2] } })
-    expect(windowsCoverage.name).toBe('windows node 24 / coverage ${{ matrix.shard }}/2')
-    const windowsCoverageLanes = isRecord(windowsCoverage.strategy) && isRecord(windowsCoverage.strategy.matrix)
-      && Array.isArray(windowsCoverage.strategy.matrix.shard) ? windowsCoverage.strategy.matrix.shard.length : 0
-    expect(windowsCoverageLanes).toBe(2)
-    expect(workflowJob(ciWindows, 'windows-coverage-report').needs).toBe('windows-coverage')
-    const windowsReportRunner = String(workflowJob(ciWindows, 'windows-coverage-report')['runs-on'])
-    expect(windowsReportRunner).toContain("'blacksmith-8vcpu-windows-2025'")
-    expect(windowsReportRunner).toContain("'kh-windows-2025-8core'")
     // The two benchmark phases run as one matrix; their report job renders after them.
     const bench = workflowJob(ci, 'node-24-bench')
     expect(bench.strategy).toEqual({
@@ -100,39 +87,23 @@ describe('CI workflow', () => {
       expect(job).not.toHaveProperty('strategy')
       expect(job).not.toHaveProperty('uses')
     }
-    // Publisher smokes, compatibility legs, and the Windows build start
-    // independently of one another; the verdicts still require all of them.
+    // Publisher smokes and compatibility legs start independently of one
+    // another; the verdicts still require both.
     expect(compatibility.needs).toBeUndefined()
-    const publisherStrategy = workflowJob(ci, 'publisher-isolated').strategy
-    if (!isRecord(publisherStrategy) || !isRecord(publisherStrategy.matrix)
-      || !Array.isArray(publisherStrategy.matrix.os) || typeof publisherStrategy['max-parallel'] !== 'number') {
-      throw new TypeError('publisher-isolated must define an os matrix and max-parallel')
-    }
-    const publisherLanes = publisherStrategy.matrix.os.length
-    expect(publisherStrategy['max-parallel']).toBe(publisherLanes)
-    expect(publisherStrategy.matrix.os).toEqual(['linux', 'macos'])
-    expect(workflowJob(ciWindows, 'windows-build').needs).toBeUndefined()
-    expect(workflowJob(ciWindows, 'windows-publisher').defaults).toEqual({ run: { shell: 'pwsh' } })
+    // One Linux publisher smoke: the macOS leg went with the platform.
+    expect(workflowJob(ci, 'publisher-isolated').strategy).toBeUndefined()
+    const publisherLanes = 1
     // Python reports its own required verdict, so neither its jobs nor a
-    // reusable workflow caller remain in the Linux or Windows workflow.
+    // reusable workflow caller remain in the Linux workflow.
     expect(Object.keys(ci.jobs).filter(name => name.startsWith('python'))).toEqual([])
-    expect(Object.keys(ciWindows.jobs)).not.toContain('python-runtime')
 
     const pythonSdk = workflowJob(ciPython, 'python-sdk')
     expect(pythonSdk).not.toHaveProperty('strategy')
     expect(pythonSdk).not.toHaveProperty('uses')
     expect(runtime.needs).toBe('python-sdk')
     expect(runtime.strategy).toBeUndefined()
-    expect(runtime.with).toMatchObject({ targets: 'node24-linux-x64,node24-win-x64' })
+    expect(runtime.with).toMatchObject({ targets: 'node24-linux-x64' })
     expect(runtime.uses).toBe('./.github/workflows/build-exe-for-python-sdk.yml')
-    const windowsJobs = Object.entries(ciWindows.jobs)
-      .filter(([name]) => !['windows-checks-passed', 'windows-publisher', 'windows-coverage', 'windows-coverage-report'].includes(name))
-    for (const [name, job] of windowsJobs) {
-      if (!isRecord(job)) throw new TypeError(`${name} must define a job`)
-      expect(job).not.toHaveProperty('strategy')
-      expect(job).not.toHaveProperty('uses')
-    }
-
     const builder = loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml')
     if (!isRecord(builder.jobs)) throw new TypeError('Python runtime builder must define jobs')
     expect(Object.keys(builder.jobs).sort()).toEqual(['build', 'plan', 'sdk-wheel'])
@@ -150,12 +121,8 @@ describe('CI workflow', () => {
     if (!isRecord(build.strategy)) throw new TypeError('Python runtime build must define its target matrix')
     expect(build.strategy.matrix).toEqual({ include: '${{ fromJSON(needs.plan.outputs.matrix) }}' })
 
-    // Python's runtime targets start only after the SDK suite; Windows starts
-    // immediately. Plan and wheel stages precede the two-target matrix.
-    // Windows coverage counts its two shards, and the publisher smoke now
-    // overlaps the build; the report job starts after the shards and is not
-    // counted.
-    const windowsActive = windowsJobs.length + windowsCoverageLanes + 1
+    // Python's runtime targets start only after the SDK suite. Plan and wheel
+    // stages precede the two-target matrix.
     // The lint lane owns its own runner, so it raises the ceiling by one; the
     // self-hosted failover pool is still admitted only up to its own limit.
     // The build job and the jobs that need it never run together, so the
@@ -173,8 +140,8 @@ describe('CI workflow', () => {
     const whileBuilding = besideBuild + 1 + coverageLanes + publisherLanes
     const onBuildOutput = besideBuild + afterBuild + webSnapshotShards + coverageLanes + benchPhases + publisherLanes
     const linuxActive = Math.max(whileBuilding, onBuildOutput)
-    const beforeSdk = linuxActive + compatibilityLimit + windowsActive + 1
-    const afterSdk = linuxActive + compatibilityLimit + windowsActive + Math.max(1, targets.split(',').length)
+    const beforeSdk = linuxActive + compatibilityLimit + 1
+    const afterSdk = linuxActive + compatibilityLimit + Math.max(1, targets.split(',').length)
     expect(beforeSdk).toBeLessThanOrEqual(21)
     expect(afterSdk).toBeLessThanOrEqual(21)
   })
@@ -182,7 +149,6 @@ describe('CI workflow', () => {
   it('keeps required PR verdicts covering runtime and publisher jobs', () => {
     const verdicts = [
       ['ci.yml', 'all-checks-passed'],
-      ['ci-windows.yml', 'windows-checks-passed'],
       ['ci-python.yml', 'python-checks-passed'],
     ] as const
     const blocking: string[] = []
@@ -229,11 +195,6 @@ describe('CI workflow', () => {
       'publisher-isolated',
       'python-runtime',
       'python-sdk',
-      'windows-build',
-      'windows-coverage',
-      'windows-coverage-report',
-      'windows-native-tests',
-      'windows-publisher',
     ])
   })
 
@@ -263,7 +224,7 @@ describe('CI workflow', () => {
 
   it('passes the experimental compiler switch to every workflow from one repository variable', () => {
     const files = readdirSync(resolve(root, '.github/workflows')).filter(file => /\.ya?ml$/.test(file))
-    expect(files).toEqual(expect.arrayContaining(['ci.yml', 'ci-windows.yml', 'ci-master.yml', 'release-publish.yml']))
+    expect(files).toEqual(expect.arrayContaining(['ci.yml', 'ci-master.yml', 'release-publish.yml']))
     for (const file of files) {
       const workflow = loadWorkflow(`.github/workflows/${file}`)
       // Every file carries the line, whether or not its jobs compile: a reusable workflow does not inherit the
@@ -283,7 +244,6 @@ describe('CI workflow', () => {
       ['ci.yml', 'node-24-build', 'pnpm run check:ci:build'],
       ['ci.yml', 'node-24-consumers', 'pnpm run check:ci:consumers-prebuilt'],
       ['ci.yml', 'node-24-web-snapshot', 'pnpm run check:ci:web-snapshot-prebuilt'],
-      ['ci-windows.yml', 'windows-build', 'pnpm run check:ci:windows-blocking'],
     ] as const) {
       const job = workflowJob(loadWorkflow('.github/workflows/' + file), name)
       expect(job.steps).toContainEqual(expect.objectContaining({ run: command }))
@@ -430,12 +390,8 @@ describe('CI workflow', () => {
     }
   })
 
-  it('skips coverage-history uploads on cancellation but retains Wine cleanup', () => {
-    const coverage = workflowJob(loadWorkflow('.github/workflows/ci-windows.yml'), 'windows-coverage-report')
+  it('retains Wine cleanup in the master Windows standby', () => {
     const wine = workflowJob(loadWorkflow('.github/workflows/ci-master.yml'), 'windows')
-    expect(coverage.steps).toContainEqual(expect.objectContaining({
-      name: 'Save coverage duration history', if: '${{ !cancelled() }}',
-    }))
     expect(wine.steps).toContainEqual(expect.objectContaining({ name: 'Shut down wineserver', if: 'always()' }))
   })
 
@@ -463,48 +419,8 @@ describe('CI workflow', () => {
     })
   })
 
-  it('restores Windows coverage timings on the shards and saves the merged timings only from the report job', () => {
-    const windows = loadWorkflow('.github/workflows/ci-windows.yml')
-    const prefix = "coverage-times-Windows-${{ runner.environment }}-${{ vars.DSH_CI_FAILOVER_WINDOWS || 'enterprise' }}-"
-    const stepsOf = (jobName: string): Record<string, unknown>[] => {
-      const job = workflowJob(windows, jobName)
-      if (!Array.isArray(job.steps)) throw new TypeError(`${jobName} must define steps`)
-      return job.steps.filter(isRecord)
-    }
-    const lanes = stepsOf('windows-coverage')
-    const key = expectCoverageShardTimingRestore(lanes, prefix)
-    expect(lanes.find(step => step.name === 'Upload coverage shard blobs')).toMatchObject({
-      uses: 'actions/upload-artifact@v7.0.1',
-      with: {
-        name: 'coverage-blobs-${{ matrix.shard }}',
-        path: 'coverage/shard/',
-        overwrite: true,
-      },
-    })
-    const report = stepsOf('windows-coverage-report')
-    expect(report.filter(step => step.name === 'Restore coverage duration history')).toEqual([])
-    const download = report.findIndex(step => step.name === 'Download coverage shard blobs')
-    expect(report[download]).toMatchObject({
-      uses: 'actions/download-artifact@v8.0.1',
-      with: { pattern: 'coverage-blobs-*', path: '${{ runner.temp }}/coverage-shards' },
-    })
-    const merge = report.findIndex(step => step.run === 'pnpm run test:coverage:merge-shards "$env:RUNNER_TEMP/coverage-shards"')
-    expect(report[merge]).toMatchObject({
-      shell: 'pwsh',
-      env: { NODE_OPTIONS: '--max-old-space-size=4096' },
-    })
-    expect(merge).toBeGreaterThan(download)
-    const save = report.findIndex(step => step.name === 'Save coverage duration history')
-    expect(save).toBeGreaterThan(merge)
-    expect(report[save]).toMatchObject({
-      uses: 'actions/cache/save@v6.1.0',
-      if: '${{ !cancelled() }}',
-      with: { path: '.coverage-times.json', key },
-    })
-  })
-
   it('isolates every pnpm action setup destination per runner', () => {
-    const files = ['.github/workflows/ci.yml', '.github/workflows/ci-windows.yml', '.github/workflows/ci-master.yml']
+    const files = ['.github/workflows/ci.yml', '.github/workflows/ci-master.yml']
     const setups: Array<{ jobName: string; step: unknown }> = []
     for (const file of files) {
       const workflow: unknown = yaml.load(readFileSync(resolve(root, file), 'utf8'))
@@ -587,306 +503,6 @@ describe('CI workflow', () => {
         with: { dest: nativeWindowsPnpmDestination },
       })
     }
-  })
-
-  it('keeps split native Windows PR jobs with failover in their own workflow, plus a master-only standby', () => {
-    const workflow = loadWorkflow('.github/workflows/ci.yml')
-    const windowsWorkflow = loadWorkflow('.github/workflows/ci-windows.yml')
-    const masterWorkflow = loadWorkflow('.github/workflows/ci-master.yml')
-    if (!isRecord(workflow.jobs)
-      || !isRecord(windowsWorkflow.jobs)
-      || !isRecord(windowsWorkflow.jobs['windows-build'])
-      || !isRecord(windowsWorkflow.jobs['windows-coverage'])
-      || !isRecord(windowsWorkflow.jobs['windows-coverage-report'])
-      || !isRecord(windowsWorkflow.jobs['windows-native-tests'])
-      || !isRecord(windowsWorkflow.jobs['windows-checks-passed'])
-      || !isRecord(workflow.jobs['node-24'])
-      || !isRecord(workflow.jobs['node-24-coverage'])
-      || !isRecord(workflow.jobs['node-24-lint'])
-      || !isRecord(workflow.jobs['node-24-bench'])
-      || !isRecord(workflow.jobs['node-24-consumers'])
-      || !isRecord(workflow.jobs['node-compat'])
-      || !isRecord(workflow.jobs['all-checks-passed'])
-      || !isRecord(masterWorkflow.jobs)
-      || !isRecord(masterWorkflow.jobs['serial-windows'])) {
-      throw new TypeError('CI workflow must define node-24, node-24-coverage, node-24-lint, node-24-bench, node-24-consumers, node-compat, and all-checks-passed; CI Windows must define windows-build, windows-coverage, windows-coverage-report, windows-native-tests, and windows-checks-passed; ci-master must define serial-windows')
-    }
-
-    const windowsBuild = windowsWorkflow.jobs['windows-build']
-    const windowsCoverage = windowsWorkflow.jobs['windows-coverage']
-    const windowsCoverageReport = windowsWorkflow.jobs['windows-coverage-report']
-    const windowsNativeTests = windowsWorkflow.jobs['windows-native-tests']
-    const windowsAggregate = windowsWorkflow.jobs['windows-checks-passed']
-    const serialWindows = masterWorkflow.jobs['serial-windows']
-    const node24 = workflow.jobs['node-24']
-    const node24Coverage = workflow.jobs['node-24-coverage']
-    const node24Bench = workflow.jobs['node-24-bench']
-    const node24Consumers = workflow.jobs['node-24-consumers']
-    const nodeCompat = workflow.jobs['node-compat']
-    const aggregate = workflow.jobs['all-checks-passed']
-    if (!Array.isArray(aggregate.needs) || !Array.isArray(windowsAggregate.needs)) {
-      throw new TypeError('CI and CI Windows aggregates must define needs')
-    }
-    expect(Object.keys(workflow.jobs).filter(name => name.startsWith('windows'))).toEqual([])
-    // The split native jobs all resolve their pool through the Windows switch.
-    for (const [jobName, job, cores, hosted] of [
-      ['windows-build', windowsBuild, 16, 'kh-windows-2025-16core'],
-      ['windows-coverage', windowsCoverage, 16, 'kh-windows-2025-16core'],
-      ['windows-coverage-report', windowsCoverageReport, 8, 'kh-windows-2025-8core'],
-      ['windows-native-tests', windowsNativeTests, 2, 'kh-windows-2025-16core'],
-    ] as const) {
-      expect(typeof job['runs-on']).toBe('string')
-      expect(job['runs-on'], `${jobName} runs-on must use the Windows failover switch`).toContain('DSH_CI_FAILOVER_WINDOWS')
-      expect(job['runs-on'], `${jobName} runs-on must not use the Linux failover switch`).not.toContain('DSH_CI_FAILOVER_LINUX')
-      expect(job['runs-on']).toContain('self-hosted')
-      expect(job['runs-on']).toContain('kh-win-ci')
-      expect(job['runs-on']).toContain(hosted)
-      expect(evaluateRunsOn(job['runs-on'], { vars: { DSH_CI_FAILOVER_WINDOWS: 'blacksmith' } }))
-        .toBe(`blacksmith-${cores}vcpu-windows-2025`)
-      expect(job.if).toBe("github.event_name == 'pull_request'")
-    }
-
-    // windows-build runs the blocking build/site pair.
-    expect(windowsBuild.name).toBe('windows node 24 / build & observational')
-    const buildSteps = windowsBuild.steps as unknown[]
-    const buildCommands = buildSteps.filter((step): step is Record<string, unknown> & { run: string } => (
-      isRecord(step) && typeof step.run === 'string'
-    ))
-    expect(buildCommands.map(step => step.run)).toContain('pnpm run check:ci:windows-blocking')
-
-    // Native Windows installs branch on the workspace filesystem:
-    // clone (ReFS block clone) only on ReFS, plain install elsewhere. This
-    // keeps the TS6231 store-path leak (see the Windows ReFS store note) out
-    // of the self-hosted pool without forcing clone onto hosted NTFS, which
-    // rejects copy-on-write. The branch must stay, or a hosted fallback would
-    // fail installs with ERR_PNPM_LINKING_FAILED.
-    for (const [jobName, job] of [['windows-build', windowsBuild], ['windows-coverage', windowsCoverage], ['windows-coverage-report', windowsCoverageReport], ['windows-native-tests', windowsNativeTests]] as const) {
-      const steps = job.steps as unknown[]
-      const install = steps.find((step): step is Record<string, unknown> & { run: string } => (
-        isRecord(step) && step.name === 'Install (immutable)' && typeof step.run === 'string'
-      ))
-      expect(install, `${jobName} must define the filesystem-branched install`).toBeDefined()
-      expect(install!.run).toContain("$fs -eq 'ReFS'")
-      expect(install!.run).toContain('--package-import-method=clone')
-      expect(install!.run).toContain('corepack pnpm install')
-      // The else branch must keep the plain hosted install as a distinct line
-      // (not the corepack clone line, which contains the same substring);
-      // dropping it or making both branches clone would force clone onto
-      // NTFS, which rejects copy-on-write (ERR_PNPM_LINKING_FAILED). The
-      // YAML folded block keeps the first statement on line 1 and folds the
-      // rest with leading two-space indents.
-      const installLines = install!.run.split('\n').map(line => line.trim())
-      expect(installLines).toContain('} else {')
-      expect(installLines.some(line => line === 'pnpm install --frozen-lockfile'), `${jobName} else branch must keep the plain hosted install`).toBe(true)
-      // The ReFS branch must not use the interpolated empty-flag form, which
-      // passes a stray "" positional argument to pnpm.
-      expect(install!.run).not.toContain('$cloneFlag')
-    }
-
-    expect(windowsCoverage.name).toBe('windows node 24 / coverage ${{ matrix.shard }}/2')
-    expect(windowsCoverage.strategy).toEqual({ 'fail-fast': false, matrix: { shard: [1, 2] } })
-    expect(windowsCoverage.env).toMatchObject({
-      KH_COVERAGE_SHARD: '${{ matrix.shard }}/2',
-      KH_COVERAGE_PARTITIONS: "${{ vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '4' || '' }}",
-    })
-    const coverageSteps = windowsCoverage.steps as unknown[]
-    const coverageCommands = coverageSteps.filter((step): step is Record<string, unknown> & { run: string } => (
-      isRecord(step) && typeof step.run === 'string'
-    ))
-    expect(coverageCommands.map(step => step.run)).toContain('pnpm run check:ci:coverage-shard')
-    expect(windowsCoverageReport.name).toBe('windows node 24 / coverage report')
-    expect(windowsCoverageReport.needs).toBe('windows-coverage')
-    expect(windowsCoverageReport['timeout-minutes']).toBe(30)
-    const coverageReportSteps = windowsCoverageReport.steps as unknown[]
-    const coverageReportCommands = coverageReportSteps.filter((step): step is Record<string, unknown> & { run: string } => (
-      isRecord(step) && typeof step.run === 'string'
-    ))
-    expect(coverageReportCommands.map(step => step.run))
-      .toContain('pnpm run test:coverage:merge-shards "$env:RUNNER_TEMP/coverage-shards"')
-    // Windows coverage runs zero-build like the Linux lane: workspace imports
-    // resolve to src through the tsconfig paths map, and the lib-consuming
-    // suites (webworker-packer image-loadable, webworker-runtime
-    // transform-corpus, client ui-trajectory client-bundle) self-skip on
-    // unbuilt checkouts. The regex catches a regression spelled as
-    // 'corepack pnpm run build' or folded into a multi-line run block, which
-    // an exact string match would miss.
-    for (const commands of [coverageCommands, coverageReportCommands]) {
-      expect(commands.every(step => !/\bpnpm\s+run\s+build(?:\s|$)/.test(step.run))).toBe(true)
-    }
-
-    // windows-native-tests runs the Windows-specific specs.
-    expect(windowsNativeTests.name).toBe('windows node 24 / native tests')
-    const nativeTestSteps = windowsNativeTests.steps as unknown[]
-    const nativeTestCommands = nativeTestSteps.filter((step): step is Record<string, unknown> & { run: string } => (
-      isRecord(step) && typeof step.run === 'string'
-    ))
-    const nativeTestCommand = nativeTestCommands.map(step => step.run).join('\n')
-    expect(nativeTestCommand).toContain('--no-file-parallelism')
-    expect(nativeTestCommand).toContain('--testTimeout 90000')
-    expect(nativeTestCommand).toContain('tool-pwsh/tests/loader.spec.ts')
-    expect(nativeTestCommand).toContain('workflow-ptc.spec.ts')
-
-    expect(windowsWorkflow.jobs['windows-observational']).toBeUndefined()
-    expect(windowsBuild['continue-on-error']).not.toBe(true)
-    const channelCheck = buildCommands.find(step => step.name === 'Verify Desktop updater dependency versions')
-    expect(channelCheck).toMatchObject({ shell: 'pwsh' })
-    expect(channelCheck?.['continue-on-error']).not.toBe(true)
-    expect(channelCheck?.run).toContain('node apps/desktop/tests/updates/electron-updater/check-versions.mjs')
-    expect(buildCommands.indexOf(channelCheck!))
-      .toBeGreaterThan(buildCommands.findIndex(step => step.run === 'pnpm run check:ci:windows-blocking'))
-    const observational = buildCommands.find(step => step.id === 'observational')
-    expect(observational).toMatchObject({
-      run: 'pnpm run check:ci:windows-observational-ready',
-      shell: 'pwsh',
-      'continue-on-error': true,
-      'timeout-minutes': 15,
-      env: {
-        KH_GATE_FAIL_FAST: '',
-        KH_PUBLINT_CONCURRENCY: "${{ vars.DSH_CI_FAILOVER_WINDOWS == 'selfhosted' && github.event.pull_request.user.login != 'dependabot[bot]' && '8' || '' }}",
-      },
-    })
-    expect(observational?.if).toBeUndefined()
-    expect(buildCommands.findIndex(step => step.id === 'observational'))
-      .toBeGreaterThan(buildCommands.findIndex(step => step.run === 'pnpm run check:ci:windows-blocking'))
-    const report = buildCommands.find(step => step.name === 'Report Windows observational failures')
-    expect(report).toMatchObject({
-      'continue-on-error': true,
-      if: "steps.observational.outcome == 'failure'",
-      shell: 'pwsh',
-    })
-    expect(report?.run).toContain('::warning::')
-    expect(report?.run).toContain('Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append')
-
-    // serial-windows: master-only standby, self-hosted, non-blocking, lives in ci-master.
-    expect(serialWindows.if).toBe("github.event_name == 'push' && github.ref == 'refs/heads/master'")
-    expect(serialWindows['runs-on']).toEqual(['self-hosted', 'kh-win-ci', 'windows'])
-    expect(serialWindows.name).toBe('serial / windows (self-hosted standby)')
-    // Its store must share the ReFS workspace volume for clone; the install
-    // must carry the same filesystem branch as the PR jobs.
-    const serialSteps = serialWindows.steps as unknown[]
-    const serialStore = serialSteps.find((step): step is Record<string, unknown> & { run: string } => (
-      isRecord(step) && step.name === 'Configure persistent pnpm store' && typeof step.run === 'string'
-    ))
-    expect(serialStore).toBeDefined()
-    expect(serialStore!.run).toContain('[IO.Path]::GetPathRoot($env:GITHUB_WORKSPACE)')
-    expect(serialStore!.run).toContain("'.pnpm-store'")
-    const serialInstall = serialSteps.find((step): step is Record<string, unknown> & { run: string } => (
-      isRecord(step) && step.name === 'Install (immutable)' && typeof step.run === 'string'
-    ))
-    expect(serialInstall).toBeDefined()
-    expect(serialInstall!.run).toContain("$fs -eq 'ReFS'")
-    expect(serialInstall!.run).toContain('--package-import-method=clone')
-    expect(serialInstall!.run).toContain('corepack pnpm install')
-    // Distinct else-branch line, as for the PR jobs: the corepack clone line
-    // contains the plain-install substring too.
-    expect(serialInstall!.run.split('\n').map(line => line.trim())).toContain('} else {')
-    expect(serialInstall!.run.split('\n').map(line => line.trim())).toContain('pnpm install --frozen-lockfile')
-    expect(serialInstall!.run).not.toContain('$cloneFlag')
-    // The unsharded reference runs the whole coverage inventory at the same
-    // per-test budget the PR coverage lane grants; the default 5000ms times
-    // out load-sensitive store scans (e.g. gen-third-party-notices).
-    const serialGate = serialSteps.find((step): step is Record<string, unknown> & { env?: Record<string, unknown> } => (
-      isRecord(step) && step.name === 'Run complete unsharded Windows gate inventory serially'
-    ))
-    expect(serialGate).toBeDefined()
-    expect(serialGate!.env).toMatchObject({ KH_COVERAGE_TEST_TIMEOUT_MS: '90000' })
-
-    expect(aggregate.needs).not.toContain('windows')
-    expect(windowsAggregate.needs).toEqual(['windows-publisher', 'windows-build', 'windows-coverage', 'windows-coverage-report', 'windows-native-tests'])
-    expect(windowsAggregate.name).toBe('windows checks passed')
-    expect(windowsAggregate['runs-on']).toBe(aggregate['runs-on'])
-    expect(windowsAggregate.if).toBe(aggregate.if)
-    // The benchmark lane is a required verdict input and runs alone so its
-    // wall-clock budgets never share a runner with a concurrent aggregate.
-    expect(aggregate.needs).toContain('node-24-bench')
-    expect(node24Bench.name).toBe('node 24 / benchmarks ${{ matrix.shard }}/2')
-    expect(node24Bench.env).toEqual({ KH_BENCH_PHASE: '${{ matrix.phase }}' })
-    // Browser cases are serial files of phase `last`, so the CPU phase runner
-    // skips the install; the browser phase rewrites APT to HTTPS first.
-    expect(node24Bench.steps).toContainEqual({
-      name: 'Use HTTPS for Ubuntu archives',
-      if: "matrix.phase == 'last'",
-      run: 'bash scripts/prepare-ci-apt-https.sh',
-    })
-    expect(node24Bench.steps).toContainEqual({
-      name: 'Install benchmark browser and hosted dependencies',
-      if: "matrix.phase == 'last'",
-      run: 'pnpm --filter @kinetick-labs/kh-benchmarks exec playwright install --with-deps chromium',
-    })
-    expect(JSON.stringify(node24Bench.steps)).not.toContain('DSH_CI_FAILOVER_LINUX')
-    expect(node24Bench.steps).toContainEqual({
-      name: 'Run performance benchmarks',
-      env: { KH_GATE_VERBOSE: '1' },
-      run: 'pnpm run check:ci:bench-prebuilt',
-    })
-    expect(windowsAggregate.needs).not.toContain('serial-windows')
-
-    // Linux failover is a separate switch: the three enterprise Linux workers
-    // and the verdict job resolve their pool through DSH_CI_FAILOVER_LINUX,
-    // never the Windows switch.
-    for (const [jobName, job] of [['node-24', node24], ['node-24-coverage', node24Coverage], ['node-24-consumers', node24Consumers]] as const) {
-      expect(typeof job['runs-on']).toBe('string')
-      expect(job['runs-on'], `${jobName} runs-on must use the Linux failover switch`).toContain('DSH_CI_FAILOVER_LINUX')
-      expect(job['runs-on'], `${jobName} runs-on must not use the Windows failover switch`).not.toContain('DSH_CI_FAILOVER_WINDOWS')
-      expect(job['runs-on']).toContain('vm-backup')
-      expect(evaluateRunsOn(job['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: 'blacksmith' } }))
-        .toBe(`blacksmith-${jobName === 'node-24' ? 8 : 16}vcpu-ubuntu-2404`)
-    }
-    expect(aggregate['runs-on']).toContain('DSH_CI_FAILOVER_LINUX')
-    expect(aggregate['runs-on']).not.toContain('DSH_CI_FAILOVER_WINDOWS')
-    expect(aggregate['runs-on']).toContain('vm-backup')
-    expect(aggregate['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
-
-    // Evaluating the full selector, not just substring containment, proves the
-    // blacksmith branch is standalone: it must not fall through to the
-    // self-hosted pool when the two values are mutually exclusive.
-    const selectors = {
-      linux: node24['runs-on'] as string,
-      linuxAggregate: aggregate['runs-on'] as string,
-      windows: windowsBuild['runs-on'] as string,
-      windowsCoverageReport: windowsCoverageReport['runs-on'] as string,
-    }
-    const evaluate = (expression: string, vars: Record<string, string>, login = 'maintainer'): unknown => {
-      return evaluateRunsOn(expression, {
-        vars,
-        fromJSON: JSON.parse,
-        github: { event: { pull_request: { user: { login } } } },
-      })
-    }
-    for (const [name, selector, variable, pool, hosted] of [
-      ['linux gates', selectors.linux, 'DSH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'kh-ubuntu-24-04-16core'],
-      ['linux aggregate', selectors.linuxAggregate, 'DSH_CI_FAILOVER_LINUX', ['self-hosted', 'linux', 'x64', 'vm-backup'], 'ubuntu-latest'],
-      ['windows lanes', selectors.windows, 'DSH_CI_FAILOVER_WINDOWS', ['self-hosted', 'kh-win-ci', 'windows'], 'kh-windows-2025-16core'],
-      ['windows coverage report', selectors.windowsCoverageReport, 'DSH_CI_FAILOVER_WINDOWS', ['self-hosted', 'kh-win-ci', 'windows'], 'kh-windows-2025-8core'],
-    ] as const) {
-      expect(evaluate(selector, { [variable]: 'blacksmith' }), `${name} blacksmith value`).toMatch(/^blacksmith-/)
-      expect(evaluate(selector, { [variable]: 'selfhosted' }), `${name} selfhosted value`).toEqual(pool)
-      // The blacksmith branch must not capture the selfhosted pool, and the
-      // dependabot exclusion applies to the pool, not to the blacksmith tier.
-      expect(evaluate(selector, { [variable]: 'selfhosted' }, 'dependabot[bot]'), `${name} dependabot on selfhosted`).toBe(hosted)
-      for (const mode of ['', 'hosted', 'unexpected']) {
-        expect(evaluate(selector, { [variable]: mode }), `${name} default on ${mode}`).toBe(hosted)
-      }
-    }
-
-    // The run-gates aggregate lanes stop at the first blocking gate failure so
-    // a red aggregate does not keep burning runner time on the remaining
-    // gates. Removing the flag silently reverts to running every independent
-    // gate to completion.
-    for (const [jobName, job] of [['node-24', node24], ['node-24-coverage', node24Coverage], ['node-24-consumers', node24Consumers], ['node-compat', nodeCompat]] as const) {
-      expect(job.env, `${jobName} must enable fail-fast`).toMatchObject({ KH_GATE_FAIL_FAST: '1' })
-    }
-
-    // The native Windows lanes with run-gates aggregates fail fast for the
-    // same reason: a failing gate aborts the sibling gate instead of waiting
-    // out the multi-minute instrumented coverage run.
-    expect(windowsBuild.env, 'windows-build must enable fail-fast').toMatchObject({ KH_GATE_FAIL_FAST: '1' })
-    expect(windowsCoverage.env, 'windows-coverage must enable fail-fast').toMatchObject({ KH_GATE_FAIL_FAST: '1' })
-
-    // The observational lane stays complete: it is continue-on-error by design
-    // and exists to collect as much Windows-native evidence per run as
-    // possible, so the first failure must not truncate the rest.
-    expect(observational?.env).toMatchObject({ KH_GATE_FAIL_FAST: '' })
   })
 
   it('runs the darwin unit parity inventory at the coverage lanes\' test budget', () => {
@@ -1135,13 +751,8 @@ describe('CI workflow', () => {
     }
     expect(Object.keys(workflow.on).sort()).toEqual(['push', 'workflow_dispatch'])
     expect(Object.keys(prWorkflow.on)).toEqual(['pull_request'])
-    const windowsWorkflow = loadWorkflow('.github/workflows/ci-windows.yml')
-    if (!isRecord(windowsWorkflow.on)) throw new TypeError('CI Windows workflow must define on')
-    expect(Object.keys(windowsWorkflow.on)).toEqual(['pull_request'])
-    expect(windowsWorkflow.concurrency).toEqual(workflow.concurrency)
     // Duplicated env must not drift: a Node bump on one lane only would run
-    // Linux and Windows against different versions.
-    expect(windowsWorkflow.env).toEqual(prWorkflow.env)
+    // the Python lane against another version.
     const pythonWorkflow = loadWorkflow('.github/workflows/ci-python.yml')
     if (!isRecord(pythonWorkflow.on)) throw new TypeError('CI Python workflow must define on')
     expect(Object.keys(pythonWorkflow.on)).toEqual(['pull_request'])
@@ -1149,7 +760,7 @@ describe('CI workflow', () => {
     expect(pythonWorkflow.env).toEqual(prWorkflow.env)
 
     // Drills share the parent run’s supersession policy.
-    for (const name of ['serial-linux-selfhosted', 'serial-windows']) {
+    for (const name of ['serial-linux-selfhosted']) {
       const job = workflow.jobs[name]
       if (!isRecord(job)) throw new TypeError(`${name} must be defined`)
       expect(job.concurrency).toBeUndefined()
@@ -1173,7 +784,7 @@ describe('CI workflow', () => {
       })
       .map(([name]) => name)
       .sort()
-    expect(pushReachable).toEqual(['python-runtime', 'serial-linux-selfhosted', 'serial-windows', 'windows'])
+    expect(pushReachable).toEqual(['python-runtime', 'serial-linux-selfhosted', 'windows'])
 
     // Manual benchmarks retain their bounded fan-out.
     for (const name of ['larger-runner-benchmark', 'consolidated-runner-benchmark']) {
@@ -1228,7 +839,7 @@ describe('CI workflow', () => {
     expect(config).not.toContain('packages/lsp/lsp-stdio/src/instance.ts')
   })
 
-  it('requires release-shaped Python runtime validation on Linux and Windows x64 in CI Python', () => {
+  it('requires release-shaped Python runtime validation on Linux x64 in CI Python', () => {
     const workflow = loadWorkflow('.github/workflows/ci-python.yml')
     const pythonRuntime = workflowJob(workflow, 'python-runtime')
     const aggregate = workflowJob(workflow, 'python-checks-passed')
@@ -1240,17 +851,15 @@ describe('CI workflow', () => {
       if: "github.event_name == 'pull_request'",
       name: 'python runtime / release-shaped matrix',
       uses: './.github/workflows/build-exe-for-python-sdk.yml',
-      with: { targets: 'node24-linux-x64,node24-win-x64', ci: true },
+      with: { targets: 'node24-linux-x64', ci: true },
       secrets: {
         DEEPSEEK_API_KEY_EXTERNAL: '${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}',
       },
     })
     expect(aggregate.needs).toEqual(['python-sdk', 'python-runtime'])
-    for (const file of ['ci.yml', 'ci-windows.yml']) {
-      const other = loadWorkflow('.github/workflows/' + file)
-      if (!isRecord(other.jobs)) throw new TypeError(`${file} must define jobs`)
-      expect(other.jobs).not.toHaveProperty('python-runtime')
-    }
+    const ci = loadWorkflow('.github/workflows/ci.yml')
+    if (!isRecord(ci.jobs)) throw new TypeError('ci.yml must define jobs')
+    expect(ci.jobs).not.toHaveProperty('python-runtime')
   })
 
   it('builds SSH executables only for explicit manual or release requests', () => {
@@ -1544,7 +1153,7 @@ describe('Python release workflows', () => {
     expect(build).toMatchObject({
       uses: './.github/workflows/build-exe-for-python-sdk.yml',
       with: {
-        targets: 'node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64',
+        targets: 'node24-linux-x64,node24-linux-arm64',
         release: true,
       },
     })

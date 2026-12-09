@@ -27,15 +27,8 @@ concurrency:
 
 jobs:
   publisher-isolated:
-    strategy:
-      # Both platform smokes start immediately.
-      max-parallel: 2
-      fail-fast: false
-      matrix:
-        os: [linux, macos]
     runs-on: >-
-      ${{ matrix.os == 'macos' && 'macos-latest'
-          || vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
+      ${{ vars.DSH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
           || vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
           && github.event.pull_request.user.login != 'dependabot[bot]'
           && fromJSON('["self-hosted", "linux", "x64", "vm-backup"]')
@@ -82,8 +75,8 @@ jobs:
   # Blacksmith's hosted runners sized per workload (see
   # .agents/notes/implemented/process/2026-09-09-blacksmith-failover-leg.md). The
   # in-house pool's readiness is re-proven on every master push by the
-  # serial-linux-selfhosted standby lane in ci-master.yml. Native Windows jobs
-  # and their separate DSH_CI_FAILOVER_WINDOWS switch live in ci-windows.yml.
+  # serial-linux-selfhosted standby lane in ci-master.yml. Windows and macOS
+  # lanes are out for now; the Windows failover switch has no caller.
   node-24:
     if: github.event_name == 'pull_request'
     runs-on: >-
@@ -1185,10 +1178,9 @@ jobs:
   # node versions evolve. Every blocking job in THIS workflow must be listed in
   # `needs` or be needed by a listed job: a failed node-24-coverage shard skips
   # node-24-coverage-report, and a skipped need fails this verdict. `needs`
-  # cannot cross workflow files: native Windows jobs report
-  # the separate "windows checks passed" verdict from ci-windows.yml, Python
-  # jobs report "python checks passed" from ci-python.yml, and Wine plus the
-  # master-only runtime targets live in ci-master.yml.
+  # cannot cross workflow files: Python jobs report "python checks passed" from
+  # ci-python.yml, and Wine plus the master-only runtime targets live in
+  # ci-master.yml.
   # An explicit status function runs the verdict after failed/skipped needs
   # without keeping a cancelled workflow alive for an obsolete verdict.
   all-checks-passed:

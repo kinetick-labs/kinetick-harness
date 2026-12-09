@@ -253,16 +253,16 @@ describe('ComposerAttachments image uploads', () => {
       onRetryFile,
     })} />)
     expect(view.container.querySelector('[style="width: 50%;"]')).toBeTruthy()
-    expect(view.getAllByTitle('查看原图').map(button => button.getAttribute('aria-busy')))
+    expect(view.getAllByTitle('View original').map(button => button.getAttribute('aria-busy')))
       .toEqual(['true', 'true', 'false'])
-    fireEvent.click(view.getByRole('button', { name: '重试上传 failed.png' }))
+    fireEvent.click(view.getByRole('button', { name: 'Retry uploading failed.png' }))
     expect(onRetryFile).toHaveBeenCalledWith('failed')
     // A refusal names its reason and offers neither retry nor preview; removal stays available.
     fireEvent.click(view.getByRole('button', { name: 'refused:IMAGE_DIMENSION_TOO_LARGE' }))
     expect(onRetryFile).toHaveBeenCalledTimes(1)
-    expect(view.queryByRole('button', { name: '重试上传 refused.png' })).toBeNull()
-    expect(view.getByRole('button', { name: '移除图片 refused.png' })).toBeTruthy()
-    expect(view.queryByRole('dialog', { name: '原图预览' })).toBeNull()
+    expect(view.queryByRole('button', { name: 'Retry uploading refused.png' })).toBeNull()
+    expect(view.getByRole('button', { name: 'Remove image refused.png' })).toBeTruthy()
+    expect(view.queryByRole('dialog', { name: 'Original image preview' })).toBeNull()
   })
 
   it('explains a failed image on hover and pins a refusal on tap', () => {
@@ -277,11 +277,11 @@ describe('ComposerAttachments image uploads', () => {
       })} />)
       // The stubbed ResizeObserver never measures, so the bubble mounts unplaced and hidden.
       const bubble = () => view.queryByRole('tooltip', { hidden: true })
-      const retry = view.getByRole('button', { name: '重试上传 failed.png' })
+      const retry = view.getByRole('button', { name: 'Retry uploading failed.png' })
       fireEvent.pointerEnter(retry)
       expect(bubble()).toBeNull()
       act(() => { vi.advanceTimersByTime(300) })
-      expect(bubble()?.textContent).toBe('上传失败，点击重试')
+      expect(bubble()?.textContent).toBe('Upload failed; click to retry')
       fireEvent.pointerLeave(retry)
       expect(bubble()).toBeNull()
 
@@ -301,9 +301,9 @@ describe('ComposerAttachments image uploads', () => {
       attachments: [attachment('pasted', ''), attachment('shown', '')],
       uploads: { pasted: { status: 'error', message: 'boom' } },
     })} />)
-    expect(view.getByRole('button', { name: '重试上传 待发送图片' })).toBeTruthy()
-    expect(view.getAllByRole('button', { name: '移除图片 待发送图片' })).toHaveLength(2)
-    expect(view.getByAltText('待发送图片')).toBeTruthy()
+    expect(view.getByRole('button', { name: 'Retry uploading Pending images' })).toBeTruthy()
+    expect(view.getAllByRole('button', { name: 'Remove image Pending images' })).toHaveLength(2)
+    expect(view.getByAltText('Pending images')).toBeTruthy()
   })
 })
 
@@ -402,7 +402,7 @@ it('accepts internal file tokens only inside the composer without the full-page 
   const target = view.getByTestId('composer')
   fireEvent.dragEnter(target, { dataTransfer: transfer })
   fireEvent.dragOver(target, { dataTransfer: transfer })
-  expect(view.queryByText('文件或图片拖动到此处即可添加')).toBeNull()
+  expect(view.queryByText('Drag files or images here to add them')).toBeNull()
   fireEvent.drop(target, { dataTransfer: transfer })
   expect(onAddFiles).toHaveBeenCalledExactlyOnceWith([file], new Set())
   data.set('application/x-kh-file', 'foreign')

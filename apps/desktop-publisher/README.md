@@ -18,7 +18,7 @@ Publish retained Desktop packages, change an existing release's rollout percenta
 
 ## Use this package
 
-Use [Publish Desktop](../../.github/workflows/desktop-publish.yml) for initial publication and [Rollout & Website](../../.github/workflows/desktop-rollout.yml) for an already published version. The workflows own operator inputs, runner routing, credentials, and approval steps. Rollout installs only this workspace's production dependencies with lifecycle scripts disabled; invoke its entrypoints with Node from this package directory to avoid pnpm's automatic dependency repair.
+Desktop publication is out for now: the `Publish Desktop · COS` and `Publish Desktop · Rollout & Website` workflows, their routing specs, and the `DESKTOP_PUBLISH_RUNNERS` routing matrix are gone from this tree, so this package is a library the `apps/desktop/scripts` publication helpers still import. The entrypoints below stay dependency-free and keep their own argument validation; restore the workflows with the platforms.
 
 The dependency-free preflights run before installation. Their executable regression check is:
 

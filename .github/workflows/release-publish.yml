@@ -1,15 +1,12 @@
 # Publish the kh release sequence to npm and dispatch any selected companion
 # releases from the same tag. Each companion owns its approval and retry.
+# The kh release ships Linux artifacts only: the macOS and Windows CUA helper
+# packages are out of the release set while those platforms are out.
 name: Release publish (kh)
 
 on:
   workflow_dispatch:
     inputs:
-      cua_macos_run_id:
-        description: 'macOS CUA helper run ID，留空复用源码逐字节一致的产物，无匹配则构建'
-        type: string
-        required: false
-        default: ''
       skip-tag-check:
         description: Skip release tag validation for the selected ref; other publication checks still apply.
         type: boolean
@@ -26,7 +23,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 env:
   PRIMARY_NODE_VERSION: '^24.22.3'
@@ -77,25 +73,11 @@ jobs:
           }
           printf 'Started [Deploy documentation](%s) for `%s`.\n' "$run_url" "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
 
-  cua-helper-macos:
-    if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
-    uses: ./.github/workflows/cua-helper-package-macos.yml
-    with:
-      reuse: true
-      preset: production
-      cua_macos_run_id: ${{ inputs.cua_macos_run_id }}
-
-  cua-helper-windows:
-    if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
-    uses: ./.github/workflows/cua-helper-package-windows.yml
-
   pack:
     name: Pack npm tarballs
-    needs: [cua-helper-macos, cua-helper-windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      actions: read
     steps:
       # Complete history: the release scripts read tags.
       - uses: actions/checkout@v7.0.1
@@ -134,54 +116,8 @@ jobs:
           RELEASE_PUBLISH: 'true'
         run: pnpm run release:verify --family kh ${{ inputs.skip-tag-check && '--skip-tag-check' || '' }}
 
-      - name: Download selected macOS CUA helper
-        uses: actions/download-artifact@v8.0.1
-        with:
-          artifact-ids: ${{ needs.cua-helper-macos.outputs.artifact-id }}
-          run-id: ${{ needs.cua-helper-macos.outputs.run-id }}
-          github-token: ${{ github.token }}
-          path: dist/cua-helper
-
-      - name: Download Windows CUA helper
-        uses: actions/download-artifact@v8.0.1
-        with:
-          artifact-ids: ${{ needs.cua-helper-windows.outputs.artifact-id }}
-          run-id: ${{ needs.cua-helper-windows.outputs.run-id }}
-          github-token: ${{ github.token }}
-          path: dist/cua-helper-windows
-
       - name: Build
         run: pnpm run build:official --serial
-
-      - name: Stage verified macOS helper applications
-        env:
-          CUA_EXPECTED_BUILD_KEY: ${{ needs.cua-helper-macos.outputs.build-key }}
-        run: |
-          mkdir dist/cua-helper/extracted
-          tar -xzf dist/cua-helper/cua-helper.tgz -C dist/cua-helper/extracted
-          pnpm exec tsx scripts/cua-helper/stage.ts --from dist/cua-helper/extracted
-
-      - name: Stage Windows CUA helper
-        run: |
-          dest=packages/experimental/cua-windows/native/bin/win-x64
-          test ! -e "$dest"
-          mkdir -p "$dest"
-          unzip -q dist/cua-helper-windows/cua-helper-win-x64.zip -d "$dest"
-          test -f "$dest/kh-cua-windows.exe"
-
-      - name: Record CUA helper builds and publication retry instructions
-        env:
-          CUA_MACOS_RUN_ID: ${{ needs.cua-helper-macos.outputs.run-id }}
-          CUA_MACOS_ARTIFACT_ID: ${{ needs.cua-helper-macos.outputs.artifact-id }}
-          CUA_WINDOWS_RUN_ID: ${{ needs.cua-helper-windows.outputs.run-id }}
-          CUA_WINDOWS_ARTIFACT_ID: ${{ needs.cua-helper-windows.outputs.artifact-id }}
-        run: |
-          {
-            printf '采用 macOS CUA helper 构建 run ID `%s`，artifact ID `%s`。\n\n' "$CUA_MACOS_RUN_ID" "$CUA_MACOS_ARTIFACT_ID"
-            printf '采用 Windows CUA helper 构建 run ID `%s`，artifact ID `%s`。\n\n' "$CUA_WINDOWS_RUN_ID" "$CUA_WINDOWS_ARTIFACT_ID"
-            printf '%s\n\n' 'npm 部分发布失败时，只重跑 Publish to npm job，复用原 kh-npm-tarballs；不要重跑全部 job。'
-            printf '需要重新打包时，可留空自动查找，或填写 `cua_macos_run_id=%s` 指定该 helper；源码和构建配置必须匹配。\n' "$CUA_MACOS_RUN_ID"
-          } >> "$GITHUB_STEP_SUMMARY"
 
       # pnpm's default scheduler width; the recorded publish order drives publication.
       - name: Pack release tarballs

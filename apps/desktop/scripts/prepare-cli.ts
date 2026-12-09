@@ -8,10 +8,12 @@ import { join } from 'node:path'
  * @param destination - Physical runtime/cli directory prepared for the application.
  * @param platform - Target Desktop operating system.
  */
-export function prepareDesktopCli(destination: string, platform: 'darwin' | 'win32'): void {
+export function prepareDesktopCli(destination: string, platform: 'darwin' | 'win32' | 'linux'): void {
+  // Each POSIX platform names the packaged executable differently, so its launcher is own file.
+  const source = platform === 'win32' ? 'kh.cmd' : platform === 'linux' ? 'kh-linux' : 'kh'
   const name = platform === 'win32' ? 'kh.cmd' : 'kh'
   const command = join(destination, 'bin', name)
   mkdirSync(join(destination, 'bin'), { recursive: true })
-  copyFileSync(join(import.meta.dirname, '..', 'cli', name), command)
-  if (platform === 'darwin') chmodSync(command, 0o755)
+  copyFileSync(join(import.meta.dirname, '..', 'cli', source), command)
+  if (platform !== 'win32') chmodSync(command, 0o755)
 }
