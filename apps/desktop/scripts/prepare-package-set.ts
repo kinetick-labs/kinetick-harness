@@ -25,7 +25,7 @@ import {
 } from '../src/core-package-set.ts'
 import { capture } from '../../../scripts/release/process.ts'
 import { tarballFiles } from '../../../scripts/release/tarball.ts'
-import { desktopTargetPlatform, resolveDesktopBuildTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
+import { desktopTargetPlatform, resolveDesktopPackagingTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
 
 const KH_PACKAGE = '@kinetick-labs/kh'
 const ROOT_PACKAGES = [KH_PACKAGE, DESKTOP_HOST_PACKAGE] as const
@@ -193,7 +193,7 @@ function main(): void {
   })
   const inputs = (values.from ?? defaultInputs).map(path => resolve(REPOSITORY_ROOT, path))
   const output = values.out === undefined ? buildPaths.packageSet : resolve(REPOSITORY_ROOT, values.out)
-  prepareDesktopPackageSet(inputs, output, desktopTargetPlatform(resolveDesktopBuildTarget()))
+  prepareDesktopPackageSet(inputs, output, desktopTargetPlatform(resolveDesktopPackagingTarget()))
   console.log(`desktop package set: prepared ${output}`)
 }
 
