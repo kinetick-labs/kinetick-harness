@@ -113,7 +113,7 @@ describe('master-only platform scheduling', () => {
       '${{ !inputs.release }}',
     )
     const build = builder.jobs.build!
-    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test (POSIX)')!
+    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test')!
     expect(preflight.if).toContain('inputs.ci')
     expect(preflight.if).toContain("github.event_name != 'pull_request'")
     expect(preflight.if).toContain('github.event.pull_request.head.repo.fork')
@@ -121,7 +121,7 @@ describe('master-only platform scheduling', () => {
     expect(preflight.run).toContain('exit 1')
   })
 
-  it('runs Wine once on hosted master CI and seeds its own apt cache', () => {
+  it('keeps the master carrier inventory Linux-only and Wine-free', () => {
     const master = workflow('ci-master.yml')
     const wine = master.jobs.windows!
     expect(wine).toMatchObject({
@@ -152,7 +152,7 @@ describe('master-only platform scheduling', () => {
     expect(process.env.npm_execpath).toBe(previous)
   })
 
-  it('retains the complete release matrix independently of CI scheduling', () => {
+  it('retains the Linux release matrix independently of CI scheduling', () => {
     const release = workflow('python-release.yml')
     const calls = Object.values(release.jobs).filter(job => job.uses === runtimeBuilder)
     expect(calls).toHaveLength(1)

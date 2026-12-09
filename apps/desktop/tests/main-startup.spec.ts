@@ -1186,6 +1186,13 @@ describe('desktop main startup', () => {
     try {
       vi.stubEnv('KH_DESKTOP_UPDATE_JOURNAL_DIR', directory)
       await readyForUpdate()
+      // Startup now loads the persisted Host registry before the workspace opens, so wait for
+      // that milestone instead of assuming it shares the navigation microtask.
+      await vi.waitFor(() => {
+        const files = readdirSync(directory)
+        expect(files).toHaveLength(1)
+        expect(readFileSync(join(directory, files[0]!), 'utf8')).toContain('"event":"workspace-ready"')
+      })
       harness.publishUpdate({ phase: 'error', failedOperation: 'download', version: '1.2.3', message: 'ENOSPC secret-url' })
       const checkUpdates = applicationMenuItems().find(item => item.label === en.checkUpdatesMenu)!.click as () => void
       checkUpdates()
@@ -1519,6 +1526,50 @@ describe('desktop main startup', () => {
       ? ['about', 'separator', en.settingsMenu, 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'toggleDevTools', 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
       : ['about', 'separator', en.settingsMenu, 'separator', en.checkUpdatesMenu, 'separator', 'toggleDevTools', 'separator', 'quit'])
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
+  })
+
+  it('renders the Hosts section from the started registry and switches through the Hosts handler', async () => {
+    vi.stubGlobal('process', { ...process, platform: 'linux' })
+    // A remote Host whose attach succeeds gives the section a second, switchable row next to the
+    // spawned Host.
+    const userData = harness.app.getPath('userData')
+    mkdirSync(join(userData, 'desktop'), { recursive: true })
+    writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
+      version: '1',
+      hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'https://spark.lab.ts.net',
+        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: true, certificateFingerprint: null }],
+      activeHostId: null,
+      openHostIds: [],
+    }))
+    writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
+      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
+    }))
+    await readyForUpdate()
+    const hostRows = (): MenuItemConstructorOptions[] => {
+      const items = harness.menu.buildFromTemplate.mock.lastCall?.[0]
+      if (items === undefined) throw new Error('application menu missing')
+      const section = items.find(item => item.id === 'kh-hosts')
+      if (section === undefined || !Array.isArray(section.submenu)) throw new Error('Hosts section missing')
+      return section.submenu.filter(row => row.type === 'radio')
+    }
+    // The boot handler awaits the same startup promise the Host registry is probed under, so this
+    // resolves after the shell has published and rebuilt the menu from the real filesystem state.
+    const window = harness.windows[0]!
+    await harness.handlers.get(DESKTOP_IPC.boot)!({ sender: window.webContents, senderFrame: window.webContents.mainFrame })
+    expect(hostRows().map(row => [row.id, row.label, row.type, row.checked, row.enabled])).toEqual([
+      ['kh-host-local', `This machine — ${en.hostsStateReady}`, 'radio', true, true],
+      ['kh-host-spark', `Spark — ${en.hostsStateReady}`, 'radio', false, true],
+    ])
+    // A menu click switches in-process; the switch rebuilds the menu, which is the only refresh
+    // after the click, so awaiting it keeps the assertion free of timer polls.
+    const republished = Promise.withResolvers<undefined>()
+    harness.menu.setApplicationMenu.mockImplementation(() => { republished.resolve(undefined) })
+    ;(hostRows()[1]!.click as () => void)()
+    await republished.promise
+    harness.menu.setApplicationMenu.mockReset()
+    expect(hostRows().map(row => row.checked)).toEqual([false, true])
+    const saved = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as { activeHostId: string }
+    expect(saved.activeHostId).toBe('spark')
   })
 
   it.each(['en-US', 'zh-CN'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
