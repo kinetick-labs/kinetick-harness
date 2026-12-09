@@ -13,6 +13,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { PUBLISHED_SCOPES } from './release/families.ts'
 import { basename, dirname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { pathToFileURL } from 'node:url'
@@ -254,8 +255,8 @@ class WorkspacePackageSet {
       const isVendored = manifestPath.startsWith('vendor/')
       // Vendored packages are rescoped too (vendor/README.md), so publication
       // never carries an upstream name that would squat it on the registry.
-      if (!name.startsWith('@deepseek-ai/')) {
-        throw new Error(`${manifestPath} must name an @deepseek-ai package`)
+      if (!PUBLISHED_SCOPES.some(scope => name.startsWith(scope))) {
+        throw new Error(`${manifestPath} must name an @kinetick-labs or @deepseek-ai package`)
       }
       if (name === '@kinetick-labs/kh-root') {
         throw new Error(`${manifestPath} unexpectedly selected the workspace root`)
