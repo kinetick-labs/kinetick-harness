@@ -5,6 +5,14 @@
 name: Package (Linux)
 
 on:
+  pull_request:
+    # Packaging inputs only: the AppImage rebuilds whenever the Desktop app, its
+    # prepared runtime, or the lock file the runtime is assembled from changes.
+    paths:
+      - '.github/workflows/linux-package.yml'
+      - 'apps/desktop/**'
+      - 'scripts/primary-runtime/**'
+      - 'pnpm-lock.yaml'
   workflow_dispatch:
   push:
     tags: ['kh-v*']
@@ -14,7 +22,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  # A superseded pull-request build wastes runner minutes; a tag build must finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   PRIMARY_NODE_VERSION: '^24.22.3'
