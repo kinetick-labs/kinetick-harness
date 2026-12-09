@@ -94,7 +94,15 @@ jobs:
             exit 1
           fi
           artifact="${artifacts[0]}"
-          if ! head -c 4 "$artifact" | grep -q '#!'; then
+          # electron-builder emits a type 2 AppImage: an ELF runtime carrying the
+          # AppImage magic at offset 8. Older tooling emitted a shell stub instead.
+          elf_magic="$(head -c 4 "$artifact")"
+          appimage_magic="$(dd if="$artifact" bs=1 skip=8 count=3 status=none)"
+          if [[ "$elf_magic" == '#!'* ]]; then
+            :
+          elif [[ "$elf_magic" == $'\x7fELF' && "$appimage_magic" == $'AI\x02' ]]; then
+            :
+          else
             echo "$artifact is not an AppImage" >&2
             exit 1
           fi
