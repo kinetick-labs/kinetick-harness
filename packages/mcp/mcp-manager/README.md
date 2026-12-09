@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-mcp-manager
 
-English | [中文](README.zh.md)
 
 ## Summary
 

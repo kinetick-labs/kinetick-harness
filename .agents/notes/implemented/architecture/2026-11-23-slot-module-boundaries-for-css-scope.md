@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-23-slot-module-boundaries-for-css-scope.zh.md)
 
 ## Problem
 

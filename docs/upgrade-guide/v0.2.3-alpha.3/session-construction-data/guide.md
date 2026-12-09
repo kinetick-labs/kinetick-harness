@@ -5,7 +5,6 @@ description: "Session construction consumes writable Session data; the legacy st
 
 # Construct Sessions from Session data
 
-English | [中文](guide.zh.md)
 
 ## Change
 

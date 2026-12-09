@@ -1,6 +1,5 @@
 # Frame-forwarding wire-protocol fuzz targets
 
-English | [中文](README.zh.md)
 
 These libFuzzer harnesses cover the native parsing code in `packages/experimental/frame-forwarding/native`. They feed arbitrary bytes to the parsers for what a producer process sends to the receiver and what a producer reads from a receiver, under AddressSanitizer on Windows and macOS and also UndefinedBehaviorSanitizer on macOS, since MSVC has no UBSan. The targets run only when started by hand; no test suite or CI job runs them.
 

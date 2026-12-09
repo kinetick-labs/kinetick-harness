@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-experimental-subagent-oar
 
-English | [中文](README.zh.md)
 
 ## Summary
 

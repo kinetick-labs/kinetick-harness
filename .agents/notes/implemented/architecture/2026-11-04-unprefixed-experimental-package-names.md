@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-04-unprefixed-experimental-package-names.zh.md)
 
 ## Problem
 

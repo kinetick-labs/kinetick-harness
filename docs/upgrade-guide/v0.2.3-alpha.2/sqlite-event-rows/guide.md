@@ -5,7 +5,6 @@ description: "The opt-in SQLite Session store now holds one row per event: the f
 
 # SQLite Session store with one row per event
 
-English | [中文](guide.zh.md)
 
 ## Change
 

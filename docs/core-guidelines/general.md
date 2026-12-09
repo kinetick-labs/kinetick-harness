@@ -1,6 +1,5 @@
 # G: General
 
-English | [中文](general.zh.md)
 
 Rules for all code in this repository, and for these guidelines.
 

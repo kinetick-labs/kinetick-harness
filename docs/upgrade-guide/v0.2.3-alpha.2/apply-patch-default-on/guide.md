@@ -5,7 +5,6 @@ description: "tool-fs.applyPatch now defaults to the edit value, so every tool-f
 
 # `apply_patch` follows `edit` by default
 
-English | [中文](guide.zh.md)
 
 ## Change
 

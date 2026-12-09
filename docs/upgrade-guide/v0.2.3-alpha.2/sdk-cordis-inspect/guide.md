@@ -5,7 +5,6 @@ description: The SDK profile adds the cordis_inspect runtime inspection tool.
 
 # SDK runtime inspection tool
 
-English | [中文](guide.zh.md)
 
 ## Change
 

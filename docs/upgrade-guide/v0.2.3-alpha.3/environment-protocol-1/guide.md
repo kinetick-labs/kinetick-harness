@@ -5,7 +5,6 @@ description: "The execution environment speaks wire protocol 1.0 and installs it
 
 # Execution environment daemons speak protocol 1.0
 
-English | [中文](guide.zh.md)
 
 ## Change
 

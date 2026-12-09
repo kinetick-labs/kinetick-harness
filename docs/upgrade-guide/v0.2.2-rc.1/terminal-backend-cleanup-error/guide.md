@@ -5,7 +5,6 @@ description: "TerminalBackendCleanupError extends TerminalError instead of Aggre
 
 # `TerminalBackendCleanupError` extends `TerminalError`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

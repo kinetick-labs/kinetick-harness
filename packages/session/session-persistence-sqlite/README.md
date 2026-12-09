@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-persistence-sqlite
 
-English | [中文](README.zh.md)
 
 ## Summary
 

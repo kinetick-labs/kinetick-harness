@@ -5,7 +5,6 @@ description: "Computer Use profiles must now opt in before requesting system mou
 
 # Explicit system input requires opt-in
 
-English | [中文](guide.zh.md)
 
 ## Change
 

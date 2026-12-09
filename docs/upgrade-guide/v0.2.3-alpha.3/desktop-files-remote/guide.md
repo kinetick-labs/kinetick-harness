@@ -5,7 +5,6 @@ description: Desktop file actions move to the desktopFiles Remote namespace unde
 
 # Migrate native desktop file actions
 
-English | [中文](guide.zh.md)
 
 ## Change
 

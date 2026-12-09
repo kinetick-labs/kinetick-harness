@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-17-action-card-decision-event
 
-English | [中文](2026-11-17-action-card-decision-event.zh.md)
 
 ## Summary
 

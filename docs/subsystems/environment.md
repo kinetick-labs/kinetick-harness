@@ -1,6 +1,5 @@
 # Execution environments
 
-English | [中文](environment.zh.md)
 
 The [`kh-environment`](../../packages/experimental/environment/README.md) service exposes `ctx.environments`: a registry of provider-contributed execution environments that runs defined functions in them.
 

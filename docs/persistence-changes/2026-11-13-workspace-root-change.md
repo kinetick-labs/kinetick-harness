@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-13-workspace-root-change
 
-English | [中文](2026-11-13-workspace-root-change.zh.md)
 
 ## Summary
 

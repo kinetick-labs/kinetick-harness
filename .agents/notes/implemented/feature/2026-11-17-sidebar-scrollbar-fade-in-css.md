@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-17-sidebar-scrollbar-fade-in-css.zh.md)
 
 ## Problem
 

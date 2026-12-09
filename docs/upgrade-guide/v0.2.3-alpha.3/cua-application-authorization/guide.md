@@ -5,7 +5,6 @@ description: "The macOS and Windows Computer Use helpers omit persistable from n
 
 # Computer Use application authorization
 
-English | [中文](guide.zh.md)
 
 ## Change
 

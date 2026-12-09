@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-deliverable-file-references
 
-English | [中文](README.zh.md)
 
 ## Summary
 

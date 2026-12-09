@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-02-team-task-owner-names
 
-English | [中文](2026-11-02-team-task-owner-names.zh.md)
 
 ## Summary
 

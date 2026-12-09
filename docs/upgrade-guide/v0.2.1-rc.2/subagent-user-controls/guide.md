@@ -5,7 +5,6 @@ description: "Subagent user controls address only the target Session, rename the
 
 # Subagent user controls address the target Session
 
-English | [中文](guide.zh.md)
 
 ## Change
 

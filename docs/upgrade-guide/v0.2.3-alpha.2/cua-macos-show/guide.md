@@ -5,7 +5,6 @@ description: "macOS CUA show() distinguishes displaying an application from rest
 
 # Showing a macOS app or window
 
-English | [中文](guide.zh.md)
 
 ## Change
 

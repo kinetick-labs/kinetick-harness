@@ -5,7 +5,6 @@ description: "Cordis Loader 1.0.0-rc.9 and Include 1.2.0 parse YAML 1.2, reject 
 
 # Loader validates entry options, and Include parses YAML 1.2
 
-English | [中文](guide.zh.md)
 
 ## Change
 

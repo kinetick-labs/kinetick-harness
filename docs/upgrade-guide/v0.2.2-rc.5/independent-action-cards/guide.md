@@ -5,7 +5,6 @@ description: "Earlier action cards stay available when a later turn offers anoth
 
 # Action cards stay available across turns
 
-English | [中文](guide.zh.md)
 
 ## Change
 

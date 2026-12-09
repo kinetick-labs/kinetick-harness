@@ -5,7 +5,6 @@ description: "The bundled office-docx, office-pptx, and office-xlsx skills are r
 
 # One bundled `office` skill replaces the Office format skills
 
-English | [中文](guide.zh.md)
 
 ## Change
 

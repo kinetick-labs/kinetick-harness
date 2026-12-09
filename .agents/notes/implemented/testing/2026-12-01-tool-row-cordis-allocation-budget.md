@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-12-01-tool-row-cordis-allocation-budget.zh.md)
 
 ## Problem
 

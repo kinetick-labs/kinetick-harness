@@ -5,7 +5,6 @@ kind: "package-library"
 
 # @kinetick-labs/kh-home-paths
 
-English | [中文](README.zh.md)
 
 ## Summary
 

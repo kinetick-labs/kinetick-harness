@@ -5,7 +5,6 @@ description: "Background jobs, subagents, and forge change requests move from th
 
 # Session header entries move into the Session panel
 
-English | [中文](guide.zh.md)
 
 ## Change
 

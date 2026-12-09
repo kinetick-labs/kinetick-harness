@@ -5,7 +5,6 @@ description: "The shipped Search default moves from legacy Messages search to th
 
 # Search defaults to the Kinetick Search API; Exa and Perplexity are removed
 
-English | [中文](guide.zh.md)
 
 ## Change
 

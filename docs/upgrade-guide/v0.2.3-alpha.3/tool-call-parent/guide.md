@@ -5,7 +5,6 @@ description: ToolExecutionInput.parent is now an object holding the enclosing ex
 
 # Read the enclosing execution's token from `parent.token`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

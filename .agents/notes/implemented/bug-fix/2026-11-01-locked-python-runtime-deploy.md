@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-01-locked-python-runtime-deploy.zh.md)
 
 ## Problem
 

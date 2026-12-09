@@ -4,7 +4,6 @@ description: "Keep a longer image upload deadline on slow Kinetick gateways."
 ---
 # Kinetick image upload timeout
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,6 +1,5 @@
 # Filesystem
 
-English | [中文](filesystem.zh.md)
 
 The optional filesystem capability composes these roles: [kh-fs](../../packages/fs/fs) owns `ctx.fs` and guarded file mutations, [kh-fs-local](../../packages/fs/fs-local) implements local disk, [kh-fs-observation-policy](../../packages/fs/fs-observation-policy) records observed presence or absence and adds freshness rules through events rather than a service, and [kh-tool-fs](../../packages/fs/tool-fs) directly executes model-facing read/write/edit calls and renders windows. It is outside the agent-loop spine; alternate backends do not change policy or tool schemas. The pure [kh-fs-patch](../../packages/fs/fs-patch/README.md) library supplies patch parsing and text application.
 

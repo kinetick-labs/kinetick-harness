@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-25-desktop-channel-convergence-and-decoupled-publishing.zh.md)
 
 ## Problem
 

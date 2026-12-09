@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-09-sdk-prompt-time-zone
 
-English | [中文](2026-11-09-sdk-prompt-time-zone.zh.md)
 
 ## Summary
 

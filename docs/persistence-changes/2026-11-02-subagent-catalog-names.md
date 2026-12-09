@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-02-subagent-catalog-names
 
-English | [中文](2026-11-02-subagent-catalog-names.zh.md)
 
 ## Summary
 

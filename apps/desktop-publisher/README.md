@@ -4,7 +4,6 @@ kind: "package-library"
 ---
 # Desktop publisher
 
-English | [中文](README.zh.md)
 
 ## Summary
 

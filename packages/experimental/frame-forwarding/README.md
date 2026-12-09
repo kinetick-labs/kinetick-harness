@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-frame-forwarding
 
-English | [中文](README.zh.md)
 
 ## Summary
 

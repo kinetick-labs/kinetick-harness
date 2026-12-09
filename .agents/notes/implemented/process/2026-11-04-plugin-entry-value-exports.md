@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-04-plugin-entry-value-exports.zh.md)
 
 ## Problem
 

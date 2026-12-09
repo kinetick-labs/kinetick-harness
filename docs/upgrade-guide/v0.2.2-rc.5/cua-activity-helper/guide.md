@@ -5,7 +5,6 @@ description: "Update overridden macOS Computer Use helpers for activity lookback
 
 # Update an overridden macOS helper
 
-English | [中文](guide.zh.md)
 
 ## Change
 

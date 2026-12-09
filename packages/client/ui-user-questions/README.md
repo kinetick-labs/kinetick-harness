@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-user-questions
 
-English | [中文](README.zh.md)
 
 ## Summary
 

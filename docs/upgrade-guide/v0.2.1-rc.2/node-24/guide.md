@@ -4,7 +4,6 @@ description: "KH requires Node.js 24.9 or newer and no longer supports Node.js 2
 ---
 # Node.js 24 is required
 
-English | [中文](guide.zh.md)
 
 ## Change
 

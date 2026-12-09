@@ -5,7 +5,6 @@ description: "Authenticate Desktop requests with a private, in-memory credential
 
 # @kinetick-labs/kh-host-authentication-desktop
 
-English | [中文](README.zh.md)
 
 ## Summary
 

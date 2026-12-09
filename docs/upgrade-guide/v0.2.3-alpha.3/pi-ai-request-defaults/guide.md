@@ -5,7 +5,6 @@ description: "pi-ai 1.8.0 changes the default system role, the empty tool list, 
 
 # pi-ai 1.8.0 request default changes
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -5,7 +5,6 @@ description: "The kh-tool-office package and its office_render, office_convert, 
 
 # `kh-tool-office` becomes `kh-tool-document` with `document_*` tools
 
-English | [中文](guide.zh.md)
 
 ## Change
 

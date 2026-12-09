@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-10-27-subagent-settlement-attribution
 
-English | [中文](2026-10-27-subagent-settlement-attribution.zh.md)
 
 ## Summary
 

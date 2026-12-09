@@ -5,7 +5,6 @@ kind: "package-library"
 
 # kh-util-text-search
 
-English | [中文](README.zh.md)
 
 ## Summary
 

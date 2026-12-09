@@ -5,7 +5,6 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-tencent-meeting
 
-English | [中文](README.zh.md)
 
 ## Summary
 

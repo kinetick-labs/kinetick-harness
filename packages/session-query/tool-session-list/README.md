@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-session-list
 
-English | [中文](README.zh.md)
 
 ## Summary
 

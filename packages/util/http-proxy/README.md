@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-http-proxy
 
-English | [中文](README.zh.md)
 
 ## Summary
 

@@ -5,7 +5,6 @@ kind: "package-group"
 
 # schedule/ — Host-owned scheduled tasks
 
-English | [中文](README.zh.md)
 
 ## Summary
 

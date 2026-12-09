@@ -5,7 +5,6 @@ description: "Windows getState returns a marked partial accessibility tree when 
 
 # Windows accessibility reads can return partial trees
 
-English | [中文](guide.zh.md)
 
 ## Change
 

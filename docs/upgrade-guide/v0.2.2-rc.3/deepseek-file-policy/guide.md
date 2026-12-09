@@ -5,7 +5,6 @@ description: "Direct DeepSeekFileStore callers must supply a resolved file uploa
 
 # Resolve the file policy for DeepSeekFileStore
 
-English | [中文](guide.zh.md)
 
 ## Change
 

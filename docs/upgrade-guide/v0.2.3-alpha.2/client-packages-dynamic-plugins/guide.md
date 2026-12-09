@@ -5,7 +5,6 @@ description: "ui-slots, ui-primitives, and ui-dockkit become dynamic plugin pack
 
 # Three Client packages become `immediately` dynamic plugin packages
 
-English | [中文](guide.zh.md)
 
 ## Change
 

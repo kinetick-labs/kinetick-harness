@@ -5,7 +5,6 @@ description: "forgePanel.diffBases and forgePanel.localCommits take a head argum
 
 # The local changes reads of the Forge panel name the branch they show
 
-English | [中文](guide.zh.md)
 
 ## Change
 

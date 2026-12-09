@@ -5,7 +5,6 @@ description: "The Kinetick account route no longer accepts a models catalog; the
 
 # Kinetick account models come from the account listing
 
-English | [中文](guide.zh.md)
 
 ## Change
 

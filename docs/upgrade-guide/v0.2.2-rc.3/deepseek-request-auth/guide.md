@@ -5,7 +5,6 @@ description: "Kinetick model routes and web providers require the new kh-deepsee
 
 # Kinetick consumers authenticate through ctx.deepseekAuth
 
-English | [中文](guide.zh.md)
 
 ## Change
 

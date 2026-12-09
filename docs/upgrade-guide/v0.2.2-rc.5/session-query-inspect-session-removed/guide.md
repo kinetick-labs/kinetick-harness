@@ -5,7 +5,6 @@ description: "ctx.sessionQuery.inspectSession is removed, so a plugin that reads
 
 # `ctx.sessionQuery.inspectSession` is removed
 
-English | [中文](guide.zh.md)
 
 ## Change
 

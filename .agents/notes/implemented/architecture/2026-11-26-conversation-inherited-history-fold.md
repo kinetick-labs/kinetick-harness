@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-26-conversation-inherited-history-fold.zh.md)
 
 ## Problem
 

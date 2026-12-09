@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-settings-account
 
-English | [中文](README.zh.md)
 
 Server-expired account credentials clear the displayed account details and emit a localized sign-in reminder toast once; account snapshot replay does not repeat it.
 

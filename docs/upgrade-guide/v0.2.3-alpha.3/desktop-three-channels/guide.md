@@ -5,7 +5,6 @@ description: "Desktop exposes Development separately from hidden Nightly and lim
 
 # Desktop adds a public Development channel
 
-English | [中文](guide.zh.md)
 
 ## Change
 

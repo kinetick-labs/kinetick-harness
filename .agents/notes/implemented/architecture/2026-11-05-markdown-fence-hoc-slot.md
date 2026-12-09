@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-05-markdown-fence-hoc-slot.zh.md)
 
 ## Problem
 

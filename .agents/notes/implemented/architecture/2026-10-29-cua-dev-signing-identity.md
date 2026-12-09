@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-10-29-cua-dev-signing-identity.zh.md)
 
 ## Problem
 

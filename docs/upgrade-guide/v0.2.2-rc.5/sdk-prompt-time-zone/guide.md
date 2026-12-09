@@ -5,7 +5,6 @@ description: "SDK prompts without a time zone now report the runtime process zon
 
 # SDK prompts report the process time zone by default
 
-English | [中文](guide.zh.md)
 
 ## Change
 

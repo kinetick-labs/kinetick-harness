@@ -5,7 +5,6 @@ description: "PTC display-output overflow truncates output while execution conti
 
 # PTC output truncation
 
-English | [中文](guide.zh.md)
 
 ## Change
 

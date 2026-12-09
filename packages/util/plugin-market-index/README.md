@@ -5,7 +5,6 @@ kind: "package-library"
 
 # kh-plugin-market-index
 
-English | [中文](README.zh.md)
 
 ## Summary
 

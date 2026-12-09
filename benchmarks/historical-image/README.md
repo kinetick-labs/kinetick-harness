@@ -1,6 +1,5 @@
 # Historical image benchmark
 
-English | [中文](README.zh.md)
 
 [historical-image.bench.client.ts](historical-image.bench.client.ts) measures the production Client `Session.readAttachment()` turning the Host's base64 text into image bytes, which the Web GUI does for each image in history when a user opens a Session. A compiled private adapter constructs `Session` with a Remote stub that answers only `session.attachment`. The payload is xorshift32 bytes from a fixed seed, encoded as the Host encodes stored images. One plain-Node worker per size runs two warm-up samples and nine measured samples, each with a fresh Session and payload string. The budget applies to the minimum, because a slower decoder slows every sample while scheduler delay on a shared runner slows only some; the log reports every sample, the minimum and median, the decoder the runtime offers, and peak RSS, and the report records the minimum with its process CPU time.
 

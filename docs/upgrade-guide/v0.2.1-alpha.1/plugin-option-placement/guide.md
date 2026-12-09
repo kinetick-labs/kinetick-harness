@@ -5,7 +5,6 @@ description: "kh plugin reads --profile only before the forwarded pnpm arguments
 
 # `kh plugin` option placement
 
-English | [中文](guide.zh.md)
 
 ## Change
 

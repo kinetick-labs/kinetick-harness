@@ -5,7 +5,6 @@ description: "Schedule clients use one Host-wide management API and typed timing
 
 # Schedule uses one Host-wide management API
 
-English | [中文](guide.zh.md)
 
 ## Change
 

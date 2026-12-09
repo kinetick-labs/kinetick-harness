@@ -5,7 +5,6 @@ kind: "package-group"
 
 # account/ — Kinetick account
 
-English | [中文](README.zh.md)
 
 ## Summary
 

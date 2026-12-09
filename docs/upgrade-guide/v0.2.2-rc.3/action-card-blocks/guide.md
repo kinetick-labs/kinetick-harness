@@ -5,7 +5,6 @@ description: "Personalized recommendations cards come from action-card blocks in
 
 # Action cards come from blocks in answers
 
-English | [中文](guide.zh.md)
 
 ## Change
 

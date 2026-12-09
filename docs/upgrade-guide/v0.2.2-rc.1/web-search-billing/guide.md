@@ -5,7 +5,6 @@ description: "Kinetick Search and Fetch add per-capability billing and replace p
 
 # Kinetick web search and fetch choose their credential by billing
 
-English | [中文](guide.zh.md)
 
 ## Change
 

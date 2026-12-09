@@ -5,7 +5,6 @@ description: "List slot output now sits inside item roots, changing direct-child
 
 # DOM selectors for list slot items
 
-English | [中文](guide.zh.md)
 
 ## Change
 

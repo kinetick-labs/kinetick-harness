@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-06-connector-account-registry.zh.md)
 
 ## Problem
 

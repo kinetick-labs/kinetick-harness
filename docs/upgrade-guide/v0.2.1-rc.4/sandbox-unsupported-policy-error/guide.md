@@ -5,7 +5,6 @@ description: "The sandbox package removes SandboxUnsupportedPolicyError; Windows
 
 # Remove SandboxUnsupportedPolicyError imports
 
-English | [中文](guide.zh.md)
 
 ## Change
 

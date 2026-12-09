@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-title-first-prompt-llm
 
-English | [中文](README.zh.md)
 
 ## Summary
 

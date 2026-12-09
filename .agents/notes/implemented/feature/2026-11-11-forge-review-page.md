@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-11-forge-review-page.zh.md)
 
 ## Problem
 

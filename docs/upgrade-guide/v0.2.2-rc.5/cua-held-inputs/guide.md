@@ -4,7 +4,6 @@ description: Explicit CUA input on macOS and Windows persists across programs an
 ---
 # CUA reports held input after programs
 
-English | [中文](guide.zh.md)
 
 ## Change
 

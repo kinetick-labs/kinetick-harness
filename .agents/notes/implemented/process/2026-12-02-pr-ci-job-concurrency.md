@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-12-02-pr-ci-job-concurrency.zh.md)
 
 ## Problem
 
