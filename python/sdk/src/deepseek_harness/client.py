@@ -29,10 +29,10 @@ UserQuestionHandler: TypeAlias = Callable[[UserQuestionRequest, threading.Event]
 class HarnessConfig:
     """Configuration for launching the local KinetickHarness SDK runtime."""
 
-    dsh_bin: str | None = None
+    kh_bin: str | None = None
     profile: str = "sdk"
     patches: tuple[str, ...] = ()
-    dsh_home: str | None = None
+    kh_home: str | None = None
     cwd: str | None = None
     env: dict[str, str] | None = None
     initialize_timeout_seconds: float = 30.0
@@ -608,7 +608,7 @@ class HarnessClient:
         return "\n".join(parts)
 
     def _default_launch_args(self, env: dict[str, str]) -> tuple[str, ...]:
-        if self.config.dsh_bin is None:
+        if self.config.kh_bin is None:
             try:
                 from deepseek_harness_runtime import resolve_bundled_launch_args
             except ImportError as exc:
@@ -618,15 +618,15 @@ class HarnessClient:
                 ) from exc
             base = resolve_bundled_launch_args()
         else:
-            base = (str(Path(self.config.dsh_bin).expanduser().resolve()),)
+            base = (str(Path(self.config.kh_bin).expanduser().resolve()),)
 
-        if self.config.dsh_home is not None:
-            if not self.config.dsh_home.strip():
-                raise ValueError("HarnessConfig requires a non-empty dsh_home")
-            env["KH_HOME"] = str(Path(self.config.dsh_home).expanduser().resolve())
+        if self.config.kh_home is not None:
+            if not self.config.kh_home.strip():
+                raise ValueError("HarnessConfig requires a non-empty kh_home")
+            env["KH_HOME"] = str(Path(self.config.kh_home).expanduser().resolve())
         elif not env.get("KH_HOME", "").strip():
             raise ValueError(
-                "HarnessConfig requires an explicit dsh_home or non-empty KH_HOME; "
+                "HarnessConfig requires an explicit kh_home or non-empty KH_HOME; "
                 "the Python SDK never uses ~/.kh implicitly"
             )
 

@@ -48,8 +48,8 @@ class MockCompletionHandler(BaseHTTPRequestHandler):
 
 
 def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
-    dsh_home = Path(tempfile.mkdtemp(prefix="kh-sdk-smoke-home-"))
-    session_root = dsh_home / "sessions"
+    kh_home = Path(tempfile.mkdtemp(prefix="kh-sdk-smoke-home-"))
+    session_root = kh_home / "sessions"
     runtime_entry = repo_root / "apps/cli/src/bin.ts"
     server = ThreadingHTTPServer(("127.0.0.1", 0), MockCompletionHandler)
     thread = threading.Thread(target=server.serve_forever, name="mock-messages-server", daemon=True)
@@ -57,7 +57,7 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
     base_url = f"http://127.0.0.1:{server.server_address[1]}"
 
     print(f"repo_root={repo_root}")
-    print(f"dsh_home={dsh_home}")
+    print(f"kh_home={kh_home}")
     print(f"mock_base_url={base_url}")
 
     try:
@@ -74,7 +74,7 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
                 "sdk",
             ),
             env={
-                "KH_HOME": str(dsh_home),
+                "KH_HOME": str(kh_home),
                 "KH_PERMISSION_MODE": "danger-full-access",
                 "DEEPSEEK_BASE_URL": base_url,
                 "DEEPSEEK_API_KEY": "sdk-smoke-key",
@@ -106,9 +106,9 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
         server.server_close()
 
     if keep_sessions:
-        print(f"kept_dsh_home={dsh_home}")
+        print(f"kept_kh_home={kh_home}")
     else:
-        shutil.rmtree(dsh_home)
+        shutil.rmtree(kh_home)
         print("removed temporary kh home")
 
 
