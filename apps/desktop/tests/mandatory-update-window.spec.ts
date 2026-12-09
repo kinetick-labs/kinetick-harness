@@ -271,8 +271,8 @@ it('defers native recovery until foreground and opens the policy download page w
   f.owner.emit('focus')
   expect(native.messageBox).toHaveBeenCalledOnce()
   expect(native.messageBox).toHaveBeenCalledWith(f.owner, expect.objectContaining({
-    message: '请更新后继续使用', cancelId: -1,
-    buttons: ['打开下载页面', '退出'],
+    message: 'Update to continue', cancelId: -1,
+    buttons: ['Open download page', 'Quit'],
   }))
   expect(native.messageBox.mock.calls[0]![1].detail).toContain('1.0.1-nightly.1')
   answer.resolve({ response: 0 })
@@ -355,7 +355,7 @@ it.each([undefined, 'https://unapproved.example.com/download'])('omits native do
   window.loadURL.mockRejectedValueOnce(new Error('local recovery failed'))
   window.webContents.emit('render-process-gone')
   await Promise.resolve()
-  expect(native.messageBox.mock.calls[0]![1].buttons).toEqual(['退出'])
+  expect(native.messageBox.mock.calls[0]![1].buttons).toEqual(['Quit'])
   expect(native.messageBox.mock.calls[0]![1].cancelId).toBe(-1)
   expect(native.open).not.toHaveBeenCalled()
 })
@@ -389,7 +389,7 @@ it('reports a browser-opening failure in the native fallback without claiming do
   await Promise.resolve()
   answer.resolve({ response: 0 })
   await vi.waitFor(() => { expect(native.messageBox).toHaveBeenCalledTimes(2) })
-  expect(native.messageBox.mock.calls[1]![1].detail).toContain('无法打开下载页面，请重试')
+  expect(native.messageBox.mock.calls[1]![1].detail).toContain('Could not open the download page. Please try again.')
   expect(f.view().policy.blocking).toBe(true)
   expect(f.install).not.toHaveBeenCalled()
 })
@@ -405,7 +405,7 @@ it('uses the configured policy title as the native headline without repeating it
   await Promise.resolve()
   const options = native.messageBox.mock.calls[0]![1]
   expect(options.message).toBe('Configured title')
-  expect(options.detail).toBe('Configured detail\n\n新版本：1.0.1-nightly.1')
+  expect(options.detail).toBe('Configured detail\n\nNew version: 1.0.1-nightly.1')
 })
 
 

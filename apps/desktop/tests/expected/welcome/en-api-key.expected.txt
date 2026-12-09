@@ -1,7 +1,7 @@
-KinetickHarness
-KinetickHarness
+Kinetick Harness
+Kinetick Harness
 Add an API key to get started
-Configure official DeepSeek models to start using Harness
+Configure official Kinetick models to start using Harness
 Enter API key [password]
 Save and continue [disabled]
 Set up later
