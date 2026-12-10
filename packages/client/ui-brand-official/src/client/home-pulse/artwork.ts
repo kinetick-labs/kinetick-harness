@@ -1,7 +1,7 @@
-/** Fixed artwork choices for the official home whale. */
+/** Fixed artwork choices for the official home pulse. */
 
 /** Visual parameters shared by the dot and code fills. */
-export interface WhaleArtwork {
+export interface PulseArtwork {
   /** Maximum fill opacity, multiplied by each frame's water and highlight attenuation. */
   activeOpacity: number
   /** Word size in CSS pixels. */
@@ -15,7 +15,7 @@ export interface WhaleArtwork {
 }
 
 /** The official artwork; these values are part of the design, not deployment settings. */
-export const WHALE_ARTWORK: WhaleArtwork = {
+export const PULSE_ARTWORK: PulseArtwork = {
   activeOpacity: 0.65,
   fontSize: 7,
   phrases: [

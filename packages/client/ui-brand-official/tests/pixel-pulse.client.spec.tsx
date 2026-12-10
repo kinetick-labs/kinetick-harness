@@ -3,19 +3,19 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { createPortal } from 'react-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { themeHooks } from '@kinetick-labs/kh-client-test-runtime'
-import { WHALE_ARTWORK } from '../src/client/home-whale/artwork.ts'
-import { PixelWhale } from '../src/client/home-whale/PixelWhale.tsx'
-import { attachPixelWhale } from '../src/client/home-whale/renderer.ts'
+import { PULSE_ARTWORK } from '../src/client/home-pulse/artwork.ts'
+import { PixelPulse } from '../src/client/home-pulse/PixelPulse.tsx'
+import { attachPixelPulse } from '../src/client/home-pulse/renderer.ts'
 
-vi.mock('../src/client/home-whale/renderer.ts', () => ({ attachPixelWhale: vi.fn() }))
+vi.mock('../src/client/home-pulse/renderer.ts', () => ({ attachPixelPulse: vi.fn() }))
 
-const attach = vi.mocked(attachPixelWhale)
+const attach = vi.mocked(attachPixelPulse)
 const light = themeHooks()
 
 function handle() {
-  const whale = { play: vi.fn(), redraw: vi.fn(), dispose: vi.fn() }
-  attach.mockReturnValueOnce(whale)
-  return whale
+  const pulse = { play: vi.fn(), redraw: vi.fn(), dispose: vi.fn() }
+  attach.mockReturnValueOnce(pulse)
+  return pulse
 }
 
 afterEach(() => {
@@ -25,90 +25,90 @@ afterEach(() => {
   attach.mockReset()
 })
 
-describe('pixel whale frame layer', () => {
+describe('pixel pulse frame layer', () => {
   it('attaches the artwork to a canvas before its content and releases it on unmount', () => {
-    const whale = handle()
-    const view = render(<PixelWhale {...light} hero><p>content</p></PixelWhale>)
+    const pulse = handle()
+    const view = render(<PixelPulse {...light} hero><p>content</p></PixelPulse>)
     const canvas = view.container.querySelector('canvas')
     expect(canvas?.getAttribute('aria-hidden')).toBe('true')
     expect(canvas?.nextElementSibling?.textContent).toBe('content')
-    expect(attach).toHaveBeenCalledExactlyOnceWith(canvas, WHALE_ARTWORK, expect.stringContaining('breach-atlas'))
-    view.rerender(<PixelWhale {...light} hero><p>updated</p></PixelWhale>)
+    expect(attach).toHaveBeenCalledExactlyOnceWith(canvas, PULSE_ARTWORK, expect.stringContaining('pulse-atlas'))
+    view.rerender(<PixelPulse {...light} hero><p>updated</p></PixelPulse>)
     expect(attach).toHaveBeenCalledOnce()
     view.unmount()
-    expect(whale.dispose).toHaveBeenCalledOnce()
+    expect(pulse.dispose).toHaveBeenCalledOnce()
   })
 
   it('wraps its content without decoration outside the blank home', () => {
-    const whale = handle()
-    const view = render(<PixelWhale {...light} hero><p>content</p></PixelWhale>)
-    view.rerender(<PixelWhale {...light} hero={false}><p>content</p></PixelWhale>)
+    const pulse = handle()
+    const view = render(<PixelPulse {...light} hero><p>content</p></PixelPulse>)
+    view.rerender(<PixelPulse {...light} hero={false}><p>content</p></PixelPulse>)
     expect(view.container.querySelector('canvas')).toBeNull()
     expect(view.getByText('content')).toBeTruthy()
-    expect(whale.dispose).toHaveBeenCalledOnce()
+    expect(pulse.dispose).toHaveBeenCalledOnce()
     fireEvent.click(view.getByText('content'))
-    expect(whale.play).not.toHaveBeenCalled()
+    expect(pulse.play).not.toHaveBeenCalled()
   })
 
   it('plays only for primary clicks on blank space inside its own frame', () => {
-    const whale = handle()
+    const pulse = handle()
     const overlay = document.createElement('div')
     document.body.append(overlay)
     const view = render(
-      <PixelWhale {...light} hero>
+      <PixelPulse {...light} hero>
         <section data-testid="blank">
           <button type="button">control</button>
           <div data-composer-card=""><span>card</span></div>
           {createPortal(<span>overlay</span>, overlay)}
         </section>
-      </PixelWhale>,
+      </PixelPulse>,
     )
     fireEvent.click(view.getByText('control'))
     fireEvent.click(view.getByText('card'))
     fireEvent.click(view.getByText('overlay'))
     fireEvent.click(view.getByTestId('blank'), { button: 2 })
-    expect(whale.play).not.toHaveBeenCalled()
+    expect(pulse.play).not.toHaveBeenCalled()
     fireEvent.click(view.getByTestId('blank'))
-    expect(whale.play).toHaveBeenCalledOnce()
+    expect(pulse.play).toHaveBeenCalledOnce()
   })
 
   it('does not play when the click ends a text selection made inside its frame', () => {
-    const whale = handle()
+    const pulse = handle()
     const outside = document.createElement('p')
     outside.textContent = 'elsewhere'
     document.body.append(outside)
-    const view = render(<PixelWhale {...light} hero><p data-testid="text">selectable headline</p></PixelWhale>)
+    const view = render(<PixelPulse {...light} hero><p data-testid="text">selectable headline</p></PixelPulse>)
     const text = view.getByTestId('text')
     const selection = window.getSelection()!
     selection.selectAllChildren(text)
     fireEvent.click(text)
-    expect(whale.play).not.toHaveBeenCalled()
+    expect(pulse.play).not.toHaveBeenCalled()
     // A selection left elsewhere in the document does not block playback.
     selection.selectAllChildren(outside)
     fireEvent.click(text)
-    expect(whale.play).toHaveBeenCalledOnce()
+    expect(pulse.play).toHaveBeenCalledOnce()
     selection.removeAllRanges()
     fireEvent.click(text)
-    expect(whale.play).toHaveBeenCalledTimes(2)
+    expect(pulse.play).toHaveBeenCalledTimes(2)
   })
 
   it('plays when the document exposes no selection', () => {
-    const whale = handle()
+    const pulse = handle()
     vi.spyOn(window, 'getSelection').mockReturnValue(null)
-    const view = render(<PixelWhale {...light} hero><p data-testid="text">headline</p></PixelWhale>)
+    const view = render(<PixelPulse {...light} hero><p data-testid="text">headline</p></PixelPulse>)
     fireEvent.click(view.getByTestId('text'))
-    expect(whale.play).toHaveBeenCalledOnce()
+    expect(pulse.play).toHaveBeenCalledOnce()
   })
 
   it('repaints the attached canvas only when the active theme changes', () => {
-    const whale = handle()
-    const view = render(<PixelWhale {...light} hero={false}><p>content</p></PixelWhale>)
-    view.rerender(<PixelWhale {...themeHooks({ colorScheme: 'dark' })} hero={false}><p>content</p></PixelWhale>)
-    view.rerender(<PixelWhale {...themeHooks({ colorScheme: 'dark' })} hero><p>content</p></PixelWhale>)
-    const mounted = whale.redraw.mock.calls.length
-    view.rerender(<PixelWhale {...themeHooks({ colorScheme: 'dark' })} hero><p>updated</p></PixelWhale>)
-    expect(whale.redraw).toHaveBeenCalledTimes(mounted)
-    view.rerender(<PixelWhale {...light} hero><p>updated</p></PixelWhale>)
-    expect(whale.redraw).toHaveBeenCalledTimes(mounted + 1)
+    const pulse = handle()
+    const view = render(<PixelPulse {...light} hero={false}><p>content</p></PixelPulse>)
+    view.rerender(<PixelPulse {...themeHooks({ colorScheme: 'dark' })} hero={false}><p>content</p></PixelPulse>)
+    view.rerender(<PixelPulse {...themeHooks({ colorScheme: 'dark' })} hero><p>content</p></PixelPulse>)
+    const mounted = pulse.redraw.mock.calls.length
+    view.rerender(<PixelPulse {...themeHooks({ colorScheme: 'dark' })} hero><p>updated</p></PixelPulse>)
+    expect(pulse.redraw).toHaveBeenCalledTimes(mounted)
+    view.rerender(<PixelPulse {...light} hero><p>updated</p></PixelPulse>)
+    expect(pulse.redraw).toHaveBeenCalledTimes(mounted + 1)
   })
 })

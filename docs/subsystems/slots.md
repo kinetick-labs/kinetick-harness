@@ -261,7 +261,7 @@ Factory: conversation.content [ConversationContent]
 │  └─ id=queue [QueueDock]
 │     └─ calls Factory: conversation.user.text
 ├─ conversation.hero.frame [hoc]
-│  └─ id=pixel-whale [PixelWhale]
+│  └─ id=pixel-pulse [PixelPulse]
 ├─ conversation.hero.brand.mark
 ├─ conversation.hero.workspace
 │  └─ conversation.hero.workspace.directoryFlow

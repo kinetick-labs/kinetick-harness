@@ -7,9 +7,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { ZH_BROWSER_LOCALE } from './support.ts'
 
-const artifacts = fileURLToPath(new URL('../../../.artifacts/home-whale/', import.meta.url))
+const artifacts = fileURLToPath(new URL('../../../.artifacts/home-pulse/', import.meta.url))
 
-describe('official home whale in the default web profile', () => {
+describe('official home pulse in the default web profile', () => {
   let scaffold: WebScaffold
   let browser: Browser
   let page: Page
@@ -24,7 +24,7 @@ describe('official home whale in the default web profile', () => {
     page = await browser.newPage({ viewport: { width: 1440, height: 960 }, locale: ZH_BROWSER_LOCALE })
     consoleState = watchConsole(page)
     await page.goto(scaffold.authenticatedUrl)
-    await page.locator('[data-home-whale]').waitFor()
+    await page.locator('[data-home-pulse]').waitFor()
     await page.locator('[data-composer-input]').waitFor()
   }, 120_000)
 
@@ -37,7 +37,7 @@ describe('official home whale in the default web profile', () => {
   })
 
   it('alternates grayscale dot and code breaches on click and respects reduced motion', async () => {
-    const canvas = page.locator('[data-home-whale]')
+    const canvas = page.locator('[data-home-pulse]')
     const surface = page.locator('[data-conversation-content]')
     const pixelSummary = () => canvas.evaluate((node: HTMLCanvasElement) => {
       const values = node.getContext('2d')!.getImageData(0, 0, node.width, node.height).data
@@ -109,7 +109,7 @@ describe('official home whale in the default web profile', () => {
   it('keeps native draft editing independent of the decoration', async () => {
     const input = page.locator('[data-composer-input]')
     await input.fill('保留这个试用草稿')
-    const canvas = page.locator('[data-home-whale]')
+    const canvas = page.locator('[data-home-pulse]')
     const idleFrame = await canvas.evaluate((node: HTMLCanvasElement) => node.toDataURL())
     await input.click()
     // Observe several normal animation frames while focus stays in the composer.
@@ -121,7 +121,7 @@ describe('official home whale in the default web profile', () => {
   })
 
   it('paints the decoration between the Conversation background and the home content', async () => {
-    const order = await page.locator('[data-home-whale]').evaluate((node) => {
+    const order = await page.locator('[data-home-pulse]').evaluate((node) => {
       // The canvas's negative z-index resolves in the nearest ancestor that establishes a stacking context. Walk up to
       // the document root and report the first one, which must be the home Conversation root that paints the background.
       const stacking = (element: Element): boolean => {
@@ -147,9 +147,9 @@ describe('official home whale in the default web profile', () => {
 
   it('loads from the default composition without a separately enabled bundle', async () => {
     await page.reload()
-    await page.locator('[data-home-whale]').waitFor()
-    const facts = await page.locator('[data-home-whale]').evaluate(node => ({
-      count: document.querySelectorAll('[data-home-whale]').length,
+    await page.locator('[data-home-pulse]').waitFor()
+    const facts = await page.locator('[data-home-pulse]').evaluate(node => ({
+      count: document.querySelectorAll('[data-home-pulse]').length,
       hiddenFromAssistiveTech: node.getAttribute('aria-hidden'),
       pointerEvents: getComputedStyle(node).pointerEvents,
       nativeComposer: document.querySelectorAll('[data-composer-seat]').length,
@@ -172,7 +172,7 @@ describe('official home whale in the default web profile', () => {
 
   it('keeps neutral dots visible in both themes and fits a narrow home', async () => {
     const settings = scaffold.ctx.get('settings')!
-    const canvas = page.locator('[data-home-whale]')
+    const canvas = page.locator('[data-home-pulse]')
     const visibleDots = () => canvas.evaluate((node: HTMLCanvasElement) =>
       node.getContext('2d')!.getImageData(0, 0, node.width, node.height).data.some((value, i) => i % 4 === 3 && value > 10))
     const clickHome = async () => {
