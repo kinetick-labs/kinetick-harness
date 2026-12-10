@@ -1,6 +1,6 @@
 ---
 description: "Installation-owned lists of official kh bundles (shipped profile templates, the default list, and the optional, on-demand, connector, and retired bundles) and the plugin manager's protected and presented packages."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-official-bundles

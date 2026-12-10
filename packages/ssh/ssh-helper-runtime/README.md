@@ -1,6 +1,6 @@
 ---
 description: "Build and verify SSH helper executables with an embedded Node runtime for Linux and macOS."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-ssh-helper-runtime

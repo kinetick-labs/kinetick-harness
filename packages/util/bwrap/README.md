@@ -1,6 +1,6 @@
 ---
 description: "Bubblewrap (bwrap) arguments and stderr diagnostics that confine a Linux command's file writes under a read-only or workspace-write sandbox policy; used by kh-sandbox-local and the kh-environment daemon."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-util-bwrap

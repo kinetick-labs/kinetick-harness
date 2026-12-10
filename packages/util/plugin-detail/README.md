@@ -1,6 +1,6 @@
 ---
 description: "Plugin detail document selection without state: the meta.detail or README order, language fallback, image paths, and local and npm CDN file sources."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # kh-plugin-detail

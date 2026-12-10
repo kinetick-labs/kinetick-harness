@@ -1,6 +1,6 @@
 ---
 description: "Session data layer for package authors: the read-only and writable views of one Session's header, inherited cut, and event log, incremental state evaluation over that log, fork at an inclusive event, and the abstract ctx.sessionData service that creates and opens the data."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-session-data

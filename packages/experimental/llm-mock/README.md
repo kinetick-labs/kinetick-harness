@@ -38,7 +38,7 @@ Mount the plugin beside `ctx.llm` and select provider `mock`, model `mock`:
     model: mock
 ```
 
-`reply` is the only setting; it defaults to `This is a mock model reply.` and must be nonempty. The model picker lists the route as **Mock** with the model **Mock model**, accepting text input. The [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-llm-mock) lists the accepted fields.
+`reply` is the only setting; it defaults to `This is a mock model reply.` and must be nonempty. The model picker lists the route as **Mock** with the model **Mock model**, accepting text input. The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-llm-mock) lists the accepted fields.
 
 -----
 

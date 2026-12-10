@@ -48,7 +48,7 @@ The dependency-free `lib/daemon.js` bundle is exported as `./daemon.js` and requ
 | `killGraceMs` | 2000 | Time between SIGTERM and SIGKILL for remaining execution-process groups |
 | `connectTimeoutMs` | 30000 | Connection and handshake deadline, excluding human trust confirmation |
 
-Both byte limits are at least 1024, and `maxFrameBytes` is at most `maxMessageBytes`. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-environment) owns the exhaustive field reference.
+Both byte limits are at least 1024, and `maxFrameBytes` is at most `maxMessageBytes`. The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-environment) owns the exhaustive field reference.
 
 ### Registry and execution
 

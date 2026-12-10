@@ -53,7 +53,7 @@ Install `ssh` and `ssh-keygen` locally. The destination needs an SSH server, a P
 | `downloadStallTimeoutMs` | 5000 | Time one ripgrep tarball download may go without receiving bytes |
 | `ripgrepInstallTimeoutMs` | 20000 | Time the whole ripgrep installation may take, below the registry's `connectTimeoutMs` |
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-environment-ssh) owns the exhaustive field reference. Set a distinct handle when separate registrations would otherwise collide. Display names never select an environment.
+The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-environment-ssh) owns the exhaustive field reference. Set a distinct handle when separate registrations would otherwise collide. Display names never select an environment.
 
 ### Host keys
 

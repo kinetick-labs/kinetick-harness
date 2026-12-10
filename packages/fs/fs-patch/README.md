@@ -1,6 +1,6 @@
 ---
 description: "Parse Codex-style patches and apply hunks to text without filesystem I/O."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # kh-fs-patch

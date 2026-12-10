@@ -1,6 +1,6 @@
 ---
 description: "Shared export filenames and native file drag requests for Web and Desktop."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-util-file-drag

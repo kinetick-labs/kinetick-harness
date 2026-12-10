@@ -51,7 +51,7 @@ const models = khPath({ category: 'cache', khHome: '~/other-kh' }, 'my-plugin') 
 
 A new file under the home uses `khPath(category, ...segments)` and passes its owner's directory name, normally the package name without the `@kinetick-labs/kh-` prefix, as the first segment. Use `config` for files a person writes to configure the harness, `data` for records whose loss loses user work, sign-ins, or installed software, `state` for logs, indexes, ids, and other records the harness can lose without losing user work, `cache` for content it can rebuild or download again, and `backup` for backup archives, which users can delete at any time without affecting the harness. Loader `!!js` config expressions receive the same function, for example `root: !!js khPath('data', 'my-plugin')`. `khPath` returns an absolute path without creating directories.
 
-Existing entries keep their current locations: conventional top-level entries such as `sessions/`, `profiles/`, `skills/`, `AGENTS.md`, `.env`, and `.credentials.yaml` stay at the top level, and the [home path categories proposal](../../../.agents/notes/proposed/architecture/2026-11-04-kh-home-path-categories.md) lists the category of every other existing path.
+Existing entries keep their current locations: conventional top-level entries such as `sessions/`, `profiles/`, `skills/`, `AGENTS.md`, `.env`, and `.credentials.yaml` stay at the top level, and the `home path categories proposal` lists the category of every other existing path.
 
 ### Resolving the shared agents root
 
@@ -111,7 +111,7 @@ Read these pages when you need the launcher or the consumers that depend on a si
 
 - [Boot package](../../boot/app-boot/README.md) — the launcher that resolves the home before any plugin mounts.
 - [Shell environment](../../shell/shell-env/README.md) — how `KH_HOME` reaches model shell calls.
-- [Anonymous user id](../../identity/anonymous-user-id/README.md) — a stored identity file under the resolved home.
+- `Anonymous user id` — a stored identity file under the resolved home.
 
 -----
 
