@@ -15,8 +15,8 @@ export type ExcelPreviewKey = keyof typeof zh
 
 /** English Excel preview copy. */
 export const en = {
-  title: 'Spreakheet', language: 'en', loading: 'Rendering document...',
-  invalid: 'This spreakheet could not be opened. Check its format, contents, or password protection.',
+  title: 'Spreadsheet', language: 'en', loading: 'Rendering document...',
+  invalid: 'This spreadsheet could not be opened. Check its format, contents, or password protection.',
   tooLarge: 'This workbook exceeds the preview size limit.', timeout: 'Opening this workbook timed out. Try a smaller file.',
   encoding: 'This text encoding could not be read. Save the file as UTF-8 or UTF-16 with a BOM and retry.',
   formulaWarning: 'This workbook contains formulas. Displayed results may be missing or inaccurate.',

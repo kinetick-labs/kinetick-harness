@@ -72,7 +72,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY || !runtime).each(['native', 'ptc'
         KH_PERMISSION_MODE: 'danger-full-access',
         KH_HOME: join(controlRoot, 'home'),
         KH_AGENTS_HOME: join(controlRoot, 'agents'),
-        KH_TELEMETRY_DISABLED: '1',
+        DSH_TELEMETRY_DISABLED: '1',
         HTTP_PROXY: process.env.KH_OFFICE_TEST_PROXY,
         HTTPS_PROXY: process.env.KH_OFFICE_TEST_PROXY,
       },

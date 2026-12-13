@@ -141,13 +141,13 @@ export interface AccountRequestCredential {
 /**
  * What the server answered to a chat-history export request: `created` started a new export task, `exists` refused
  * because an earlier task is still running or its result is recent, and `no-chat-user` means the account has never
- * used Kinetick chat.
+ * used DeepSeek chat.
  */
 export type ChatHistoryExportRequestOutcome = 'created' | 'exists' | 'no-chat-user'
 
 /** The account's latest chat-history export task on the server. */
 export type ChatHistoryExport =
-  /** The account has never used Kinetick chat. */
+  /** The account has never used DeepSeek chat. */
   | { readonly status: 'no-chat-user' }
   /** No export was ever requested. */
   | { readonly status: 'none' }

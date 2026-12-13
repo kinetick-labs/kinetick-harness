@@ -49,7 +49,7 @@ function evaluate(expression: string, context: Record<string, unknown>): unknown
 
 function route(options: { mode?: string; author?: string; repository?: string; fork?: boolean; actor?: string } = {}): unknown {
   return evaluate(job['runs-on'], {
-    vars: { KH_CI_FAILOVER_LINUX: options.mode ?? 'selfhosted' },
+    vars: { DSH_CI_FAILOVER_LINUX: options.mode ?? 'selfhosted' },
     github: {
       repository: 'kinetick-harness/kinetick-harness',
       actor: options.actor ?? 'maintainer',
@@ -119,7 +119,7 @@ describe('Node compatibility self-hosted routing', () => {
     // and saves; it must stay excluded from the persistent self-hosted pool.
     const remoteCaches = job.steps.filter(step => step.uses?.startsWith('actions/cache/'))
     expect(remoteCaches.length).toBeGreaterThan(0)
-    for (const step of remoteCaches) expect(step.if).toContain("vars.KH_CI_FAILOVER_LINUX != 'selfhosted'")
+    for (const step of remoteCaches) expect(step.if).toContain("vars.DSH_CI_FAILOVER_LINUX != 'selfhosted'")
   })
 
   it('overrides runner exports inside setup-node without affecting later Node processes', () => {

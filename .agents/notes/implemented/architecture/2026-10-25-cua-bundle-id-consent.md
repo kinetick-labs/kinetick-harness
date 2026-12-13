@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-10-25-cua-bundle-id-consent.zh.md)
 
 ## Problem
 

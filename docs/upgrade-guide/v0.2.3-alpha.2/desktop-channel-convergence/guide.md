@@ -4,7 +4,6 @@ description: "Desktop upgrades migrate unversioned settings.json files to versio
 ---
 # Desktop update channels default to stable and require explicit unlock
 
-English | [中文](guide.zh.md)
 
 ## Change
 

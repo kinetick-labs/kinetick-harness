@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-12-cua-program-tool-without-presets.zh.md)
 
 ## Problem
 

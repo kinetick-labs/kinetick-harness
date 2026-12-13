@@ -4,7 +4,6 @@ description: "Task-board changes no longer end wait_agent calls; send a message 
 ---
 # Agent waits require inbox input
 
-English | [中文](guide.zh.md)
 
 ## Change
 

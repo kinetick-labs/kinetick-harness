@@ -22,7 +22,7 @@ permissions:
 env:
   # CI runs must never report to the production telemetry endpoint baked
   # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
-  KH_TELEMETRY_DISABLED: '1'
+  DSH_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
   KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 

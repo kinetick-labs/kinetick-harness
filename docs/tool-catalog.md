@@ -999,7 +999,7 @@ Source: [`packages/document/tool-document/src/index.ts`](../packages/document/to
 
 ### `document_recalculate`
 
-Recalculate spreakheet formulas. Return a temporary workbook to copy to its destination with the shell.
+Recalculate spreadsheet formulas. Return a temporary workbook to copy to its destination with the shell.
 
 ```json
 {
@@ -1041,7 +1041,7 @@ Render document pages, slides, or worksheet areas as images you can view.
     },
     "pages": {
       "type": "array",
-      "description": "Distinct one-based pages or slides; omit for all. Spreakheets use sheet and range instead.",
+      "description": "Distinct one-based pages or slides; omit for all. Spreadsheets use sheet and range instead.",
       "items": {
         "type": "integer"
       }
@@ -1083,7 +1083,7 @@ Declared to an Agent from the step after it successfully loads an Office skill, 
 
 ### `present`
 
-Declare existing files as final deliverables for the user. Hosts may show presented files only after your turn ends, so call it once the files are final. If the user needs to review files earlier, such as before a tool call that waits for their answer, link them in your message instead. Use it when the user needs a separate file, especially Office documents, spreakheets, and slide decks; prefer your final response when that suffices. The user opens the current files; their contents are not copied.
+Declare existing files as final deliverables for the user. Hosts may show presented files only after your turn ends, so call it once the files are final. If the user needs to review files earlier, such as before a tool call that waits for their answer, link them in your message instead. Use it when the user needs a separate file, especially Office documents, spreadsheets, and slide decks; prefer your final response when that suffices. The user opens the current files; their contents are not copied.
 
 ```json
 {

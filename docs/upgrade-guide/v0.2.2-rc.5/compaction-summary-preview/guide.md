@@ -5,7 +5,6 @@ description: Read a compaction summary from its Session event.
 
 # Compaction summary previews
 
-English | [中文](guide.zh.md)
 
 ## Change
 

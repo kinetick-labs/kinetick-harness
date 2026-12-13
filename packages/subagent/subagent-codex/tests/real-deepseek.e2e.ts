@@ -23,8 +23,8 @@ import type { SubprocessHandle } from '@kinetick-labs/kh-subprocess'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as codex from '../src/index.ts'
 import {
-  startKinetickResponsesBridge,
-  type KinetickResponsesBridge,
+  startDeepSeekResponsesBridge,
+  type DeepSeekResponsesBridge,
 } from './deepseek-responses-bridge.ts'
 
 const execFileAsync = promisify(execFile)
@@ -37,7 +37,7 @@ const codexEntry = resolve(dirname(codexPackageJson), codexPackage.bin.codex)
 
 const roots: string[] = []
 const contexts: Context[] = []
-const bridges: KinetickResponsesBridge[] = []
+const bridges: DeepSeekResponsesBridge[] = []
 
 afterEach(async () => {
   await Promise.all(contexts.splice(0).map(ctx => ctx.fiber.dispose()))
@@ -54,7 +54,7 @@ async function expectQuiescent(handles: readonly SubprocessHandle[]): Promise<vo
 }
 
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)(
-  'Codex provider with real Kinetick API',
+  'Codex provider with real DeepSeek API',
   () => {
     it('returns one unique nonce through the production provider and real Codex', async () => {
       const apiKey = process.env.DEEPSEEK_API_KEY
@@ -66,7 +66,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)(
       mkdirSync(workspace)
       mkdirSync(codexHome)
       const nonce = `KH_CODEX_DEEPSEEK_${randomUUID()}`
-      const bridge = await startKinetickResponsesBridge(nonce)
+      const bridge = await startDeepSeekResponsesBridge(nonce)
       bridges.push(bridge)
       writeFileSync(join(codexHome, 'config.toml'), [
         'model = "deepseek-v4-flash"',
@@ -77,7 +77,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)(
         'check_for_update_on_startup = false',
         '',
         '[model_providers.deepseek-e2e]',
-        'name = "Kinetick E2E bridge"',
+        'name = "DeepSeek E2E bridge"',
         `base_url = "${bridge.baseUrl}"`,
         'env_key = "DEEPSEEK_API_KEY"',
         'wire_api = "responses"',

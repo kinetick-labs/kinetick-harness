@@ -1,6 +1,5 @@
 # Python SDK example
 
-English | [中文](README.zh.md)
 
 Runnable Python SDK examples over the sole application launcher, `kh`. The Python client owns JSON-RPC stdio; the selected profile owns the agent composition, persistence, execution policy, and plugins.
 

@@ -5,7 +5,6 @@ description: "A Web Client hoc layer's forwarded children now sit inside a DOM e
 
 # DOM selectors for hoc slot children
 
-English | [中文](guide.zh.md)
 
 ## Change
 

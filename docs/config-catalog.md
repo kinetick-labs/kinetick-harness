@@ -597,7 +597,7 @@ export interface ConnectionRecoveryConfig {
   /** Maximum retry delay cap in ms; retries continue at this cap. Default: 10000. */
   backoffMaxMs?: number
   /**
-   * Delay before reporting a slow hankhake, without cancelling it. Default: 3000.
+   * Delay before reporting a slow handshake, without cancelling it. Default: 3000.
    * Omitted when readiness, failure, cancellation, or the hard deadline occurs first.
    */
   generationReadyWarnMs?: number
@@ -922,7 +922,7 @@ export type Config = DocumentPreviewConfig
 export interface DocumentPreviewConfig {
   /** Transient Office conversion reuse within one Client connection. */
   office: Volatile<OfficeLimits>
-  /** Browser spreakheet parser limits. */
+  /** Browser spreadsheet parser limits. */
   excel: Volatile<ExcelLimits>
   /** Show code in the read-only CodeMirror editor instead of the default code body; the browser observes changes without reloading. */
   newFilePreview: Volatile<boolean>
@@ -940,7 +940,7 @@ export interface OfficeLimits {
   maxReaders: number
 }
 
-/** Browser spreakheet parser and dense cell allocation limits. */
+/** Browser spreadsheet parser and dense cell allocation limits. */
 export interface ExcelLimits {
   /** Maximum source file bytes. */
   maxBytes: number
@@ -1409,7 +1409,7 @@ export interface Config {
   cancelGraceMs: number
   /** Time between SIGTERM and SIGKILL for the process groups of a run's remaining `exec` calls. */
   killGraceMs: number
-  /** Time to open a channel and complete the hankhake, excluding time a person spends confirming trust. */
+  /** Time to open a channel and complete the handshake, excluding time a person spends confirming trust. */
   connectTimeoutMs: number
 }
 ```
@@ -2305,7 +2305,7 @@ export interface Config {
   maxBytes: 'auto' | number
   /**
    * Deadline for adapter detection, native frame delivery including each Desktop shared-texture exchange, producer
-   * hankhakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
+   * handshakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
    * 30000 of them, Desktop's limit.
    */
   requestTimeoutMs: number

@@ -1,0 +1,141 @@
+{
+  "name": "@kinetick-labs/kh-deepseek-chat-import",
+  "description": "Import DeepSeek chat exports as stored Sessions in a chosen Workspace",
+  "version": "0.3.0-rc.1",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/DeepSeekHarness.git",
+    "directory": "packages/account/deepseek-chat-import"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts",
+    "lib/typert.remote-client.d.ts.map",
+    "src"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "yauzl": "^3.4.0",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-error": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-title": "workspace:*",
+    "@kinetick-labs/kh-tool-web": "workspace:*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
+    "@kinetick-labs/kh-api-remotes": "workspace:*",
+    "@kinetick-labs/kh-api-session-controller": "workspace:*",
+    "@kinetick-labs/kh-api-workspace-controller": "workspace:*",
+    "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
+    "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-store": "workspace:*",
+    "@kinetick-labs/kh-client-test-runtime": "workspace:*",
+    "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
+    "@kinetick-labs/kh-client-ui-layout": "workspace:*",
+    "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
+    "@kinetick-labs/kh-client-ui-settings": "workspace:*",
+    "@kinetick-labs/kh-client-ui-settings-account": "workspace:*",
+    "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
+    "@kinetick-labs/kh-deepseek-account": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-projection-cache": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-title": "workspace:*",
+    "@kinetick-labs/kh-storage": "workspace:*",
+    "@kinetick-labs/kh-storage-domain": "workspace:*",
+    "@kinetick-labs/kh-storage-json": "workspace:*",
+    "@kinetick-labs/kh-tool-web": "workspace:*",
+    "@kinetick-labs/kh-typert-registry": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
+    "@kinetick-labs/kh-web": "workspace:*",
+    "@kinetick-labs/kh-workspace": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@types/yauzl": "^3.4.0",
+    "clsx": "^2.0.0",
+    "fflate": "^0.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "kh": {
+    "client": {
+      "inject": [
+        "@kinetick-labs/kh-api-remote-access",
+        "@kinetick-labs/kh-api-remotes",
+        "@kinetick-labs/kh-api-session-controller",
+        "@kinetick-labs/kh-client-locale",
+        "@kinetick-labs/kh-client-ui-renderer",
+        "@kinetick-labs/kh-client-ui-settings",
+        "@kinetick-labs/kh-client-ui-settings-account",
+        "@kinetick-labs/kh-client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  }
+}

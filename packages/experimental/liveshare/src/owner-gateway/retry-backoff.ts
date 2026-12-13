@@ -45,7 +45,7 @@ export const RESTART_BACKOFF_MAX_MS = 10_000
 
 /**
  * A connection that stays up this long is healthy, so the next failure starts the delays over.
- * A peer that replaces the connection right after the hankhake keeps the previous backoff instead
+ * A peer that replaces the connection right after the handshake keeps the previous backoff instead
  * of retrying every 500 ms.
  */
 export const RETRY_STABLE_MS = 30_000

@@ -23,7 +23,7 @@ it('reports each refused MCP server row alone and completes the headless task', 
     tsconfigPath: fileURLToPath(new URL('../../../../../../tsconfig.json', import.meta.url)),
     env: {
       KH_PERMISSION_MODE: 'danger-full-access',
-      KH_TELEMETRY_DISABLED: '1',
+      DSH_TELEMETRY_DISABLED: '1',
     },
   })
   expect(stdout).toBe('CLI tool round trip complete: CLI_TOOL_ROUND_TRIP\n')

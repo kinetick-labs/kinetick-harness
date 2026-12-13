@@ -55,7 +55,7 @@ static void say(const char* word, const std::string& details = {}) {
 static int refuse(const std::string& tx, kh_frame_forwarding_connect_options& connect) {
   const long target = option("count", 1), max_ms = option("max-ms", 20000);
 #if defined(_WIN32)
-  // One device for every attempt, so each attempt costs only the pipe hankhake.
+  // One device for every attempt, so each attempt costs only the pipe handshake.
   ID3D11Device* device = nullptr;
   if (FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT, nullptr, 0,
       D3D11_SDK_VERSION, &device, nullptr, nullptr))) { say("device-failed"); return 6; }

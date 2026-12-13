@@ -487,7 +487,7 @@ describe('execution host through real Loader composition', () => {
       .rejects.toThrow(/^daemon exited with code 3: gone$/)
   })
 
-  it('reports a daemon that refuses the hankhake, and one whose answer is invalid, without claiming an unknown outcome', async () => {
+  it('reports a daemon that refuses the handshake, and one whose answer is invalid, without claiming an unknown outcome', async () => {
     /** A daemon that answers the first request with `fields` in one frame. */
     const answer = (fields: string): string => [
       "const v8 = require('node:v8')",
@@ -795,7 +795,7 @@ describe('execution host through real Loader composition', () => {
 
   it('does not redirect an in-progress run to a replacement registration', async () => {
     const ctx = await boot(serve)
-    const key = ExecHostHandle('replace-during-hankhake')
+    const key = ExecHostHandle('replace-during-handshake')
     let disposeReplacement: (() => void) | undefined
     let replacementOpens = 0
     const disposeOld = ctx.execHosts.register({ handle: key, displayName: 'Old' }, {
@@ -952,7 +952,7 @@ describe('execution host through real Loader composition', () => {
     await expect(ended.promise).resolves.toEqual(new Error('silent channel closed'))
   })
 
-  it('reconnects once when the channel ends during the hankhake, and reports a second loss', async () => {
+  it('reconnects once when the channel ends during the handshake, and reports a second loss', async () => {
     const ctx = await boot(serve, { execHost: 'flaky' })
     let opens = 0
     const daemon = (healthy: boolean) => {
@@ -1287,7 +1287,7 @@ describe('execution host capability negotiation and run policy', () => {
     })
   })
 
-  it('reports a channel that ends during the hankhake, a cancelled read and a disposed registry', async () => {
+  it('reports a channel that ends during the handshake, a cancelled read and a disposed registry', async () => {
     const ctx = await boot(serve)
     const signal = new AbortController().signal
     const handle = ExecHostHandle('closing')
@@ -1297,7 +1297,7 @@ describe('execution host capability negotiation and run policy', () => {
         opens++
         const toDaemon = new PassThrough()
         const toHost = new PassThrough()
-        // The daemon hangs up instead of answering `auth`, so the hankhake learns nothing and nothing was sent.
+        // The daemon hangs up instead of answering `auth`, so the handshake learns nothing and nothing was sent.
         toDaemon.end()
         return {
           input: toHost, output: toDaemon, security: { kind: 'authenticated-transport' as const }, ended: Promise.resolve(new Error('closed')),
@@ -1306,7 +1306,7 @@ describe('execution host capability negotiation and run policy', () => {
       },
     })
     await expect(ctx.execHosts.capabilities(handle, { signal })).rejects.toMatchObject(withCode('EXEC_HOST_UNREACHABLE'))
-    // A hankhake close is retried once, and the second attempt reports the transport's end reason.
+    // A handshake close is retried once, and the second attempt reports the transport's end reason.
     expect(opens).toBe(2)
     const disposal = new AbortController()
     disposal.abort(new Error('stopped'))
@@ -1377,18 +1377,18 @@ describe('execution host capability negotiation and run policy', () => {
     ])
   })
 
-  /** A channel whose daemon answers `auth` with this reply, recording each hankhake request it received. */
+  /** A channel whose daemon answers `auth` with this reply, recording each handshake request it received. */
   function negotiation(
     ctx: Context, handle: string, reply: () => unknown, answer: (params: unknown) => unknown = () => null,
   ): unknown[] {
-    const hankhakes: unknown[] = []
+    const handshakes: unknown[] = []
     ctx.execHosts.register({ handle: ExecHostHandle(handle), displayName: handle }, {
       async open() {
         const toDaemon = new PassThrough()
         const toHost = new PassThrough()
         const peer: RpcPeer = new RpcPeer(toDaemon, toHost, peerLimits, async (method, params) => {
           if (method === 'auth') {
-            hankhakes.push(params)
+            handshakes.push(params)
             return reply()
           }
           return answer(params)
@@ -1399,18 +1399,18 @@ describe('execution host capability negotiation and run policy', () => {
         }
       },
     })
-    return hankhakes
+    return handshakes
   }
 
   it('sends the protocol, required capabilities and host identity, and fixes the verdict for the connection', async () => {
     const ctx = await boot(serve)
     // A reply with a field this host does not know still authenticates.
-    const hankhakes = negotiation(ctx, 'negotiated', () => ({ ...authReply(), surprise: 'ignored' }), () => 'ran')
+    const handshakes = negotiation(ctx, 'negotiated', () => ({ ...authReply(), surprise: 'ignored' }), () => 'ran')
     const signal = new AbortController().signal
     const handle = ExecHostHandle('negotiated')
     const caps = await ctx.execHosts.capabilities(handle, { signal })
     expect(caps).toMatchObject({ platform: process.platform, home: '/' })
-    // A missing or empty `home` fails hankhake validation.
+    // A missing or empty `home` fails handshake validation.
     negotiation(ctx, 'missing-home', () => {
       const { home: _home, ...missing } = authReply()
       return missing
@@ -1421,19 +1421,19 @@ describe('execution host capability negotiation and run policy', () => {
     const call = ctx.execHosts.define(() => 'ran', { result: z.string() })
     await expect(call(handle, undefined, { signal })).resolves.toBe('ran')
     await expect(call(handle, undefined, { signal })).resolves.toBe('ran')
-    // One hankhake served the capability read and both runs: the verdict is fixed per connection.
-    expect(hankhakes).toHaveLength(1)
-    const hankhake = z.object({
+    // One handshake served the capability read and both runs: the verdict is fixed per connection.
+    expect(handshakes).toHaveLength(1)
+    const handshake = z.object({
       protocol: z.object({ major: z.number(), minor: z.number() }),
       requires: z.array(z.string()),
       host: z.object({ version: z.string() }),
       mechanisms: z.array(z.string()),
       limits: z.object({ maxMessageBytes: z.number() }),
-    }).loose().parse(hankhakes[0])
-    expect(hankhake.protocol).toEqual(EXEC_HOST_PROTOCOL_VERSION)
-    expect(hankhake.requires).toEqual([])
-    expect(hankhake.mechanisms).toEqual(['transport'])
-    expect(hankhake.host.version).toMatch(/^\d+\.\d+\.\d+/)
+    }).loose().parse(handshakes[0])
+    expect(handshake.protocol).toEqual(EXEC_HOST_PROTOCOL_VERSION)
+    expect(handshake.requires).toEqual([])
+    expect(handshake.mechanisms).toEqual(['transport'])
+    expect(handshake.host.version).toMatch(/^\d+\.\d+\.\d+/)
   })
 
   it('refuses a daemon that speaks another protocol major, naming both ends and the daemon path', async () => {
@@ -1447,7 +1447,7 @@ describe('execution host capability negotiation and run policy', () => {
     await expect(refused).rejects.toThrow(`Upgrade this Harness so both ends speak protocol ${EXEC_HOST_PROTOCOL_VERSION.major + 1}`)
   })
 
-  it('reports a daemon that refuses the hankhake with the protocol code rather than as an unreachable host', async () => {
+  it('reports a daemon that refuses the handshake with the protocol code rather than as an unreachable host', async () => {
     const ctx = await boot(serve)
     const refusal = new RemoteRequestError({ name: 'Error', message: 'the daemon speaks another protocol', code: EXEC_HOST_PROTOCOL_UNSUPPORTED })
     ctx.execHosts.register({ handle: ExecHostHandle('refusing'), displayName: 'Refusing' }, {
@@ -1500,7 +1500,7 @@ describe('protocol 1.0 between this host and its daemon', () => {
   /** Whether this machine can run bubblewrap, which decides whether its daemon can confine a command. */
   const bwrapUsable = probeRunner('bwrap')
 
-  it('hankhakes with protocol 1.0 and no capability names on either end', async () => {
+  it('handshakes with protocol 1.0 and no capability names on either end', async () => {
     const ctx = await boot(serve)
     const handle = ExecHostHandle('tapped')
     const fromHostBytes: Buffer[] = []

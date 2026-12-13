@@ -6,7 +6,7 @@ import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type { MockLlmBehavior, MockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import { startMockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import type { SessionId } from '@kinetick-labs/kh-session'
@@ -56,7 +56,7 @@ async function harness(
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(LlmKinetick, {
+  await ctx.plugin(LlmDeepSeek, {
     baseURL,
     streamIdleTimeoutMs: options.streamIdleTimeoutMs ?? 1_000,
     retryPolicy: {

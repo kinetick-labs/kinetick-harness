@@ -5,7 +5,6 @@ description: "The `conversation.session.panel.indicator` slot is removed, so mar
 
 # Report on the Session panel toggle without indicators
 
-English | [中文](guide.zh.md)
 
 ## Change
 

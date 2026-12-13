@@ -82,7 +82,7 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** Kinetick Harness config root. Defaults to `$KH_HOME` or `~/.kh`. */
+  /** KinetickHarness config root. Defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
   /** Shared agent config root. Defaults to `$KH_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string
@@ -342,7 +342,7 @@ export class FileSystemSkillProvider implements SkillProvider {
       const handle = execHostFiles.execHosts.handle(host)
       const control = { signal: signal ?? new AbortController().signal }
       let roots: SkillDiscoveryRootSpec[] | undefined
-      // The home directory comes from the connection's hankhake, which the discovery run needs anyway.
+      // The home directory comes from the connection's handshake, which the discovery run needs anyway.
       if (includeHomeRoots) roots = execHostHomeRoots(await execHostFiles.execHosts.capabilities(handle, control))
       result = await execHostFiles.discoverProjectSkills(handle, { projectCwd: cwd, roots }, control)
     } catch (error) {

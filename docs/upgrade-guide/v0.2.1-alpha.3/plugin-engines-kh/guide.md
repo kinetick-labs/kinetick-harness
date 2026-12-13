@@ -5,7 +5,6 @@ description: "Plugin compatibility checks read engines.kh before KH peerDependen
 
 # Plugin compatibility reads `engines.kh` first
 
-English | [中文](guide.zh.md)
 
 ## Change
 

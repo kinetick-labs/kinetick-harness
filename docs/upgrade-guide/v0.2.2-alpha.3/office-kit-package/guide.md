@@ -5,7 +5,6 @@ description: "`@kinetick-labs/kh-office-kit` replaces `@kinetick-labs/kh-office-
 
 # `@kinetick-labs/kh-office-kit` replaces `@kinetick-labs/kh-office-to-pdf`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

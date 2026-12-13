@@ -68,7 +68,7 @@ test('single, touching and overlapping Writer pages never receive an opaque band
   }
 })
 
-test.each(['spreakheet', 'presentation'] as const)('%s has no Writer page-gap overlay', async (kind) => {
+test.each(['spreadsheet', 'presentation'] as const)('%s has no Writer page-gap overlay', async (kind) => {
   await using f = officeViewFixture(kind, true)
   await f.flush()
   expect(f.area().querySelector('[data-office-page-gaps]')).toBeNull()

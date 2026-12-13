@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-cua-macos
 
-English | [中文](README.zh.md)
 
 ## Summary
 
@@ -103,7 +102,7 @@ Three errors mean the action was never dispatched. `USER_ACTIVE` means the selec
 
 User input during an admitted drag is considered when admitting the next action. A drag posts its release at the endpoint unless the gesture itself fails or the task is cancelled. Releases and cleanup bypass admission. Disabling window activity notices still permits these checks.
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-cua-macos) lists all fields. Native tool calls use `{method, params}`; the complete method-specific schema is exposed to the model. `getApp` returns the `appHandle` used by every app-targeted operation, and `app.getWindow(windowId)` returns the object that owns screenshots and pointer input.
+The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-cua-macos) lists all fields. Native tool calls use `{method, params}`; the complete method-specific schema is exposed to the model. `getApp` returns the `appHandle` used by every app-targeted operation, and `app.getWindow(windowId)` returns the object that owns screenshots and pointer input.
 
 `pressKey(key, modifiers?)` presses and releases one key. For shortcuts, pass held modifiers separately, as in `pressKey('a', ['command'])`. Pressing a modifier itself, as in `pressKey('shift')`, sets its flag on press and clears it on release. A single `+` or `plus` sends Shift+=. For `pressKey`, `click`, and `drag`, use `command`, `shift`, `option`/`alt`, `control`/`ctrl`, or `fn`. Only `pressKey` accepts `cmd` as a modifier alias for `command`. Key names are platform-defined; keypad names (`KP_0` through `KP_9`, `KP_Enter`, and keypad operators) retain their physical key codes. `typeText` sends literal text, including its line breaks and tabs. Use the App object's `pressKey` for a short press.
 
@@ -176,7 +175,7 @@ Element clicks use opaque element IDs from the current snapshot. Left clicks sup
 
 The shared helper's `HeldInputs` records connection, process generation, application/window and actual input route before dispatch. One lock orders posts, state queries and releases. Program middleware queries native state after successful execution and defers a logged reminder to the outer tool result. Failure and cancellation close input admission and await `releaseHeldInputs` using an independent bounded request. Native connection shutdown cancels and joins in-flight work before fallback release. A killed host relies on that disconnect path; host callbacks cannot be guaranteed.
 
-Through `cuaCompanionLauncher`, the Host requests `startCompanion` with kind `app-cast` and a listening Unix socket. The helper application verifies and starts its signed `Contents/Helpers/kh-app-cast-helper` child with the socket as standard input and output, and replies with `{ ready: true }` after the child writes its capture protocol hankhake to that socket. macOS attributes screen capture to the helper application, so previews use its Screen Recording grant. Closing the control connection stops the child. When the provider begins unloading it rejects new companion starts and waits for existing control connections to close.
+Through `cuaCompanionLauncher`, the Host requests `startCompanion` with kind `app-cast` and a listening Unix socket. The helper application verifies and starts its signed `Contents/Helpers/kh-app-cast-helper` child with the socket as standard input and output, and replies with `{ ready: true }` after the child writes its capture protocol handshake to that socket. macOS attributes screen capture to the helper application, so previews use its Screen Recording grant. Closing the control connection stops the child. When the provider begins unloading it rejects new companion starts and waits for existing control connections to close.
 
 <details>
 <summary>Dispatch and resource ownership</summary>

@@ -91,7 +91,7 @@ export async function createPackedInstallation(temporaryPrefix: string, extraPac
   Object.assign(environment, {
     KH_HOME: home,
     KH_AGENTS_HOME: join(temporary, 'agents'),
-    KH_TELEMETRY_DISABLED: '1',
+    DSH_TELEMETRY_DISABLED: '1',
     CI: 'true',
   })
   const [pnpm, ...prefix] = pnpmCommand()

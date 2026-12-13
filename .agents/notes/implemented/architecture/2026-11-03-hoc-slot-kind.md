@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-03-hoc-slot-kind.zh.md)
 
 ## Problem
 

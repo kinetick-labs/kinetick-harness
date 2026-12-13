@@ -99,7 +99,6 @@
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-client-shortcuts": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-message-quotes": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-brand": "workspace:*",

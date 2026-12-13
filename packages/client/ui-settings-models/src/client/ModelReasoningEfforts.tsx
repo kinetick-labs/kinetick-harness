@@ -3,8 +3,8 @@
 import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
 import { IconPlusOutlineRegular, IconTrashOutlineRegular, Switch, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
-import type { KinetickModelDraft } from './KinetickModelsEditor.tsx'
-import { modelDrafts } from './KinetickModelsEditor.tsx'
+import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'
+import { modelDrafts } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import styles from './ModelsSection.module.css'
 
@@ -42,7 +42,7 @@ function acceptedValue(level: string, wire: unknown): boolean {
  * @returns the entries; empty for a valueless field, which pi-ai refuses, and
  * `undefined` when the field is absent or `false`.
  */
-function readEfforts(model: KinetickModelDraft): Entries | undefined {
+function readEfforts(model: DeepSeekModelDraft): Entries | undefined {
   const value = model['reasoningEfforts']
   if (value === null) return []
   if (typeof value !== 'object' || Array.isArray(value)) return undefined
@@ -55,7 +55,7 @@ function readEfforts(model: KinetickModelDraft): Entries | undefined {
  * @param entries - the levels to write in row order, or `undefined` to remove the field.
  * @returns the replacement row.
  */
-function withEfforts(model: KinetickModelDraft, entries: Entries | undefined): KinetickModelDraft {
+function withEfforts(model: DeepSeekModelDraft, entries: Entries | undefined): DeepSeekModelDraft {
   const next = { ...model }
   if (entries === undefined) {
     // Absent keeps the installed catalog's levels; a model the catalog does not describe then does not reason.
@@ -110,7 +110,7 @@ export function validateReasoningEfforts(value: unknown, only?: readonly string[
 /** Props of {@link ModelReasoningEfforts}. */
 interface ModelReasoningEffortsProps {
   /** Effective model row, including fields outside the curated editor. */
-  model: KinetickModelDraft
+  model: DeepSeekModelDraft
   /** Levels the adapter's schema accepts as `reasoningEfforts` keys, in escalation order. */
   levels: readonly string[]
   /** Whether the route's protocol accepts only {@link levels}, each sent under its own name. */
@@ -122,7 +122,7 @@ interface ModelReasoningEffortsProps {
   /** Section copy. */
   t: (key: ModelsKey) => string
   /** Replace this row, preserving unrelated configuration. */
-  onChange: (model: KinetickModelDraft) => void
+  onChange: (model: DeepSeekModelDraft) => void
 }
 
 /**

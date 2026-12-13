@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  background: Canvas;
+  color: CanvasText;
+}
+
+#host-form {
+  width: 100%;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 500;
+  color: GrayText;
+}
+
+input {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  border: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+  border-radius: 6px;
+  background: Field;
+  color: FieldText;
+}
+
+input:focus {
+  outline: 2px solid color-mix(in srgb, Highlight 65%, transparent);
+  outline-offset: -1px;
+}
+
+#error {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #c0392b;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+  background: ButtonFace;
+  color: ButtonText;
+  cursor: default;
+}
+
+button.primary {
+  background: Highlight;
+  border-color: Highlight;
+  color: HighlightText;
+}
+
+button:disabled {
+  opacity: 0.6;
+}

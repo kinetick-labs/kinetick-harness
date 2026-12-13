@@ -5,7 +5,6 @@ description: "Node PTC defaults to persistent-in-memory execution with the scope
 
 # Node PTC runs the scoped REPL by default
 
-English | [中文](guide.zh.md)
 
 ## Change
 

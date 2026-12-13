@@ -1,4 +1,4 @@
-/** Shared Kinetick Messages API endpoint and header policy. @module kh-llm-deepseek/messages-api */
+/** Shared DeepSeek Messages API endpoint and header policy. @module kh-llm-deepseek/messages-api */
 
 /** Required opt-in for Messages file operations and file-referenced image requests. */
 export const MESSAGES_FILES_BETA = 'files-api-2025-04-14'

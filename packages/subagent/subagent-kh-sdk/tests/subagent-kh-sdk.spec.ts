@@ -2,7 +2,7 @@ import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-direc
 /**
  * Keyless integration tests for the SDK subagent backend. Each spawns a REAL
  * subprocess — the SDK client package's scripted fake runtime — and drives it
- * through the REAL backend over real stdio JSON-RPC, so the hankhake, the
+ * through the REAL backend over real stdio JSON-RPC, so the handshake, the
  * turn round-trip, stop-reason mapping, cancellation, env scrubbing, and
  * quiescent disposal are all exercised end to end. No model, no key.
  */
@@ -23,9 +23,9 @@ import {
   HarnessClient,
   SdkProtocolError,
 } from '@kinetick-labs/kh-sdk-client'
-import { createProcessKinetickHarness } from '../../../sdk/client/src/api.ts'
+import { createProcessDeepSeekHarness } from '../../../sdk/client/src/api.ts'
 import type { RuntimeProcessOptions } from '../../../sdk/client/src/launch.ts'
-import type { KinetickHarnessOptions } from '@kinetick-labs/kh-sdk-client'
+import type { DeepSeekHarnessOptions } from '@kinetick-labs/kh-sdk-client'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm/types'
 import * as sdk from '../src/index.ts'
@@ -45,7 +45,7 @@ const existingPatch = fileURLToPath(new URL(
   import.meta.url,
 ))
 const defaultCreateHarness = runInternals.createHarness.bind(runInternals)
-let createdHarnessOptions: KinetickHarnessOptions[] = []
+let createdHarnessOptions: DeepSeekHarnessOptions[] = []
 
 beforeEach(() => {
   createdHarnessOptions = []
@@ -63,7 +63,7 @@ beforeEach(() => {
       ...options.disposeEofGraceMs === undefined ? {} : { disposeEofGraceMs: options.disposeEofGraceMs },
       ...options.disposeGraceMs === undefined ? {} : { disposeGraceMs: options.disposeGraceMs },
     }
-    return createProcessKinetickHarness(runtime, options)
+    return createProcessDeepSeekHarness(runtime, options)
   }
 })
 
@@ -529,11 +529,11 @@ describe('kh-subagent-kh-sdk provider', () => {
     await ctx.fiber.dispose()
   })
 
-  it('cancelling between hankhake and publish rejects start after reap', async ({ task }) => {
+  it('cancelling between handshake and publish rejects start after reap', async ({ task }) => {
     // The abort lands while the child is INSIDE initialize (ready-file
-    // hankhake window): the fake touches READY, we abort, then GO lets the
-    // hankhake complete — so the post-race `flags.cancelled` recheck must
-    // reject even though the hankhake itself succeeded.
+    // handshake window): the fake touches READY, we abort, then GO lets the
+    // handshake complete — so the post-race `flags.cancelled` recheck must
+    // reject even though the handshake itself succeeded.
     const tmp = mkdtempSync(join(tmpdir(), 'subagent-kh-sdk-midcancel-'))
     const ready = join(tmp, 'ready')
     const go = join(tmp, 'go')
@@ -561,7 +561,7 @@ describe('kh-subagent-kh-sdk provider', () => {
       )
       try {
         await waitForFile(ready, task.timeout)
-        controller.abort('mid-hankhake')
+        controller.abort('mid-handshake')
         writeFileSync(go, 'go\n')
         await expect(pending).rejects.toThrow('aborted before the SDK child started')
       } finally {
@@ -727,7 +727,7 @@ describe('kh-subagent-kh-sdk provider', () => {
     }
   })
 
-  it('rejects after reaping when the child dies before the hankhake', async () => {
+  it('rejects after reaping when the child dies before the handshake', async () => {
     const rawStderr = 'scripted boot failure at /private/path SECRET_TOKEN'
     const ctx = await setup({ FAKE_EXIT_BEFORE_INIT: '1', FAKE_STDERR: rawStderr })
     const failure = await startExternalActivation(ctx, 'kh-sdk', request()).then(
@@ -752,7 +752,7 @@ describe('kh-subagent-kh-sdk provider', () => {
     await ctx.fiber.dispose()
   })
 
-  it('cancelling mid-hankhake rejects start after reaping the child', async () => {
+  it('cancelling mid-handshake rejects start after reaping the child', async () => {
     const controller = new AbortController()
     const spec: SdkRunSpec = {
       profile: 'sdk',

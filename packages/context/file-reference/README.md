@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-file-reference
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Host-backed user interfaces use `kh-file-reference` to offer `@file` completion: a UI asks for path candidates for the addressed agent, the model types `@path` or `@"path with spaces"`, and picking a candidate inserts the matching mention as ordinary prompt text. The seam itself owns no filesystem access — a concrete provider such as `@kinetick-labs/kh-file-reference-local` supplies candidates, ranking, caching, and invalidation. Selecting a candidate never reads or attaches file contents; the model must call a filesystem tool to inspect a file. The seam exports that discovery itself as the `fileReferences/list` Remote namespace, so browser clients call it without an adapter package.
@@ -79,7 +77,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Local file-reference provider](../file-reference-local/README.md) — the shipped local-workspace implementation of this seam.
 - [Session-reference subsystem](../../../docs/subsystems/session-reference.md) — the shared file-reference and session-reference contracts behind host UIs.
 - [Context group map](../README.md) — sibling request-context packages.
-- [Filesystem tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-tool-fs) — the `read` tool that referenced paths are meant for.
+- [Filesystem tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-fs) — the `read` tool that referenced paths are meant for.
 
 -----
 
@@ -95,7 +93,6 @@ The interface and grammar add no request tokens; a provider-owned prompt section
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the seam is a poor fit. They are current package constraints.
 

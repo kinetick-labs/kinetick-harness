@@ -62,8 +62,7 @@
     "@deepseek-ai/cordis": "workspace:~",
     "react": "^19.3.1",
     "clsx": "^2.0.0",
-    "@kinetick-labs/kh-client-shortcuts": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*"
+    "@kinetick-labs/kh-client-shortcuts": "workspace:*"
   },
   "files": [
     "locale/*.json",

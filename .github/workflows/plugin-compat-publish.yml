@@ -17,7 +17,7 @@ permissions: {}
 
 env:
   PRIMARY_NODE_VERSION: '^24.22.3'
-  KH_TELEMETRY_DISABLED: '1'
+  DSH_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
   KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 

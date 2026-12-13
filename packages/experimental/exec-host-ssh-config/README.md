@@ -1,15 +1,14 @@
 ---
-description: "Discover concrete OpenSSH aliases and contribute lazy SSH execution hosts."
+description: "Discover concrete OpenSSH aliases and contribute lazy SSH execution environments."
 kind: "package-reference"
 ---
 
-# @kinetick-labs/kh-exec-host-ssh-config
+# @kinetick-labs/kh-environment-ssh-config
 
-English | [中文](README.zh.md)
 
 ## Summary
 
-Make concrete aliases from a local OpenSSH configuration available as execution hosts. This provider contributes each selected alias through the single-destination SSH provider, sharing its trust and execution behavior. Discovery reads configuration files without evaluating `Match exec` or contacting destinations, and runs again when those files change. SSH connections start when a caller selects a handle for execution. This package is experimental and requires explicit composition.
+Make concrete aliases from a local OpenSSH configuration available as execution environments. This provider contributes each selected alias through the single-destination SSH provider, sharing its trust and execution behavior. Discovery reads configuration files without evaluating `Match exec` or contacting destinations, and runs again when those files change. SSH connections start when a caller selects a handle for execution. This package is experimental and requires explicit composition.
 
 ## Table of Contents
 
@@ -25,11 +24,11 @@ Make concrete aliases from a local OpenSSH configuration available as execution 
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the registry and discovery provider. The [Execution host bundle](../client-ui-exec-host/README.md) mounts both, reading `~/.ssh/config` with default settings; a profile patch on its `exec-host-ssh-config` row changes them. Each selected destination needs an SSH server and a supported login shell. The [single SSH provider](../exec-host-ssh/README.md#node-runtime) installs Node for recognized targets by default. Set `ssh.node: node` to use a Node executable already on the destination's `PATH`. Each remote user's default daemon path is `~/.cache/kh/daemon/daemon-<protocol major>.js`, which is `daemon-1.js` for protocol major 1. Set `ssh.daemonPath` to override this with a common absolute path; the single-SSH provider owns verification and replacement rules.
+Mount the registry and discovery provider. The [Environment bundle](../client-ui-environment/README.md) mounts both, reading `~/.ssh/config` with default settings; a profile patch on its `environment-ssh-config` row changes them. Each selected destination needs an SSH server, a POSIX shell and Node `^24.22.3 || >=26.13.1`. The single-SSH provider installs missing or older daemons in each remote user's `~/.cache/kh/environment/daemon-<protocol major>.js` by default, which is `daemon-1.js` for protocol 1.0. Set `ssh.daemonPath` to override this with a common absolute path; the single-SSH provider owns verification and replacement rules.
 
 ```yaml
-- name: '@kinetick-labs/kh-exec-host'
-- name: '@kinetick-labs/kh-exec-host-ssh-config'
+- name: '@kinetick-labs/kh-environment'
+- name: '@kinetick-labs/kh-environment-ssh-config'
   config:
     file: ~/.ssh/config
     handlePrefix: ssh-
@@ -43,11 +42,11 @@ Mount the registry and discovery provider. The [Execution host bundle](../client
 | `handlePrefix` | `ssh-` | Stable prefix before each selected alias |
 | `hosts` | `[]` | Concrete alias allowlist; empty selects all discovered aliases |
 | `debounceMs` | `100` | Milliseconds without further changes to the watched files and directories before discovery runs again |
-| `ssh` | `{}` | Common single-SSH provider settings, such as `bootstrap.ripgrep.sources` for the ripgrep download; optional `daemonPath` overrides each remote user's cache path |
+| `ssh` | `{}` | Common single-SSH provider settings, such as `npmRegistry` for the ripgrep download; optional `daemonPath` overrides each remote user's cache path |
 
-An alias `build` contributes `{ handle: 'ssh-build', displayName: 'build' }` with the default prefix. Discovery skips handles already registered by any provider. Register explicit SSH execution hosts before loading discovery; later registrations with the same handle still fail. `host`, `handle`, `displayName` and `configFile` inside `ssh` are rejected because discovery owns those values. Other settings use the [single SSH provider](../exec-host-ssh/README.md#use-this-package) defaults and validation. The [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-exec-host-ssh-config) owns the exhaustive field reference.
+An alias `build` contributes `{ handle: 'ssh-build', displayName: 'build' }` with the default prefix. Discovery skips handles already registered by any provider. Register explicit SSH environments before loading discovery; later registrations with the same handle still fail. `host`, `handle`, `displayName` and `configFile` inside `ssh` are rejected because discovery owns those values. Other settings use the [single SSH provider](../environment-ssh/README.md#use-this-package) defaults and validation. The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-environment-ssh-config) owns the exhaustive field reference.
 
-Aliases must be concrete `Host` names; wildcard patterns and negated names do not create execution hosts. Discovery follows top-level `Include` directives and those under exactly `Host *`. Other conditional Host or Match Includes are excluded, avoiding aliases whose containing condition would not apply when selected. Relative Include paths resolve from the user's `.ssh` directory, as OpenSSH does. Include matches are read in sorted order, duplicate aliases are combined and Include cycles fail. An absent `~/.ssh/config` contributes no aliases, as OpenSSH reads no user configuration then; other missing source files, undeclared requested aliases and invalid SSH settings fail loading.
+Aliases must be concrete `Host` names; wildcard patterns and negated names do not create environments. Discovery follows top-level `Include` directives and those under exactly `Host *`. Other conditional Host or Match Includes are excluded, avoiding aliases whose containing condition would not apply when selected. Relative Include paths resolve from the user's `.ssh` directory, as OpenSSH does. Include matches are read in sorted order, duplicate aliases are combined and Include cycles fail. An absent `~/.ssh/config` contributes no aliases, as OpenSSH reads no user configuration then; other missing source files, undeclared requested aliases and invalid SSH settings fail loading.
 
 ### Configuration changes
 
@@ -55,7 +54,7 @@ While loaded, the provider watches the directories of the configured file and of
 
 An allowlisted alias that is no longer declared is removed with a logged warning and returns once it is declared again; at load, an undeclared allowlisted alias fails loading. Removal prevents OpenSSH from resolving the undeclared name as a host name. A change that leaves the configuration unreadable, such as a parse error, an Include cycle or a deleted file other than `~/.ssh/config`, keeps the previous aliases and logs a warning; the provider stays loaded and applies the next readable configuration. A new alias that the SSH provider rejects, such as one beginning with `-`, is logged and skipped. Discovery skips handles registered by other providers at every rediscovery. If another provider unregisters such a handle, discovery takes it over at the next configuration change or provider reload.
 
-Removing discovery stops watching, removes its SSH child providers and closes their connections; execution hosts registered by other providers remain.
+Removing discovery stops watching, removes its SSH child providers and closes their connections; environments registered by other providers remain.
 
 -----
 
@@ -82,16 +81,16 @@ Non-recursive `fs.watch` watchers are keyed by directory path and file identity,
 <a id="further-exploration"></a>
 ## Further Exploration
 
-- [Execution host registry](../exec-host/README.md) — metadata and explicit handle selection.
-- [Single SSH provider](../exec-host-ssh/README.md) — trust decisions and connection behavior.
-- [Execution host subsystem](../../../docs/subsystems/exec-host.md) — public service reference.
+- [Environment registry](../environment/README.md) — metadata and explicit handle selection.
+- [Single SSH provider](../environment-ssh/README.md) — trust decisions and connection behavior.
+- [Environment subsystem](../../../docs/subsystems/environment.md) — public service reference.
 
 -----
 
 <a id="model-experience"></a>
 ## Model Experience
 
-Indirectly, through tools selecting its contributed execution hosts; those tools own schemas, rendered results and logging. This provider adds no prompt section, model tool or Session event.
+Indirectly, through tools selecting its contributed environments; those tools own schemas, rendered results and logging. This provider adds no prompt section, model tool or Session event.
 
 #### KV Cache effect
 
@@ -105,7 +104,7 @@ None; this package neither assembles nor sends model requests.
 - Watching follows a symbolic link to its final target's directory. Retargeting an intermediate link in a chain of links takes effect at the next change in a watched directory.
 - Conditional Includes other than exactly `Host *` are not enumerated. Explicit single-SSH providers can still target those aliases.
 - All selected aliases share the configured SSH settings, including any explicit `daemonPath`. Without an override, each destination resolves its own remote user's cache path. Use explicit providers for destinations requiring different settings.
-- The provider does not discover destinations from `known_hosts`. Node and daemon setup, compatibility checks, and failures follow the single SSH provider.
+- The provider does not install remote Node or discover destinations from `known_hosts`. Daemon bootstrap, compatibility checks and failures follow the single-SSH provider.
 
 <a id="dev-note"></a>
 ### Dev Note

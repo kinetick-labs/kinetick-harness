@@ -8,10 +8,10 @@ from pathlib import Path
 from tempfile import mkdtemp
 from time import monotonic
 
-from deepseek_harness import KinetickHarness, KinetickHarnessConfig
+from deepseek_harness import KinetickHarness, DeepSeekHarnessConfig
 
 root = Path(mkdtemp(prefix="kh-shutdown-"))
-config = KinetickHarnessConfig(
+config = DeepSeekHarnessConfig(
     profile="sdk-minimal",
     kh_home=str(root / "home"),
     cwd=str(root),

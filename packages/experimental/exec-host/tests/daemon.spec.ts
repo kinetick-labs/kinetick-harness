@@ -102,10 +102,10 @@ describe('execution host daemon', () => {
   it('closes a connection that sends a request other than auth, or file bytes, before it authenticates', async () => {
     const early = connection()
     await expect(early.peer.request('run', { run: 1, ...shipped('() => 1'), args: null })).rejects.toThrow()
-    expect((await early.closed).message).toBe('Execution host peer sent a request frame before completing the auth hankhake')
+    expect((await early.closed).message).toBe('Execution host peer sent a request frame before completing the auth handshake')
     const stray = connection()
     stray.input.write(frame({ type: 'stream', id: 1, reply: false, data: Buffer.of(1) }))
-    expect((await stray.closed).message).toBe('Execution host peer sent a stream frame before completing the auth hankhake')
+    expect((await stray.closed).message).toBe('Execution host peer sent a stream frame before completing the auth handshake')
   })
 
   it('refuses a second auth, another protocol, a missing capability, unaccepted mechanisms and invalid limits', async () => {
@@ -148,7 +148,7 @@ describe('execution host daemon', () => {
     })
   })
 
-  it('bounds frames before auth by the hankhake limits and messages after it by the host limits', async () => {
+  it('bounds frames before auth by the handshake limits and messages after it by the host limits', async () => {
     const { peer, closed } = connection(undefined, { maxFrameBytes: 1024 * 1024, maxMessageBytes: 1024 * 1024 })
     await expect(peer.request('auth', {
       ...authRequest({ maxFrameBytes: 1024 * 1024, maxMessageBytes: 1024 * 1024, maxPending: 4, cancelGraceMs: 10_000, killGraceMs: 100 }),
@@ -730,7 +730,7 @@ describe('execution host sandbox', () => {
     }
   })
 
-  it('reports the confinement it can enforce in its hankhake reply', async () => {
+  it('reports the confinement it can enforce in its handshake reply', async () => {
     const { peer, limits } = connection(undefined, bounds, { sandbox: confining })
     await expect(peer.request('auth', authRequest(limits))).resolves.toEqual(
       authReply({ cwd: process.cwd(), home: daemonHome(), sandbox: confining }),

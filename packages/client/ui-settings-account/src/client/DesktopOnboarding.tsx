@@ -1,5 +1,4 @@
 /** Coordinates onboarding navigation, transitions and the shared native recharge page. */
-import type { ProductEventMap } from '@kinetick-labs/kh-client-product-analytics/client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { OnboardingProcess, OnboardingPurpose } from '../onboarding-settings.ts'
@@ -27,7 +26,7 @@ const onboardingPages = {
  * @returns the active first-run page.
  */
 export function DesktopOnboarding({
-  state, account, openPlatformPage, update, complete, retry, t, locale, colorScheme, track, exiting = false, reducedMotion,
+  state, account, openPlatformPage, update, complete, retry, t, locale, colorScheme, exiting = false, reducedMotion,
 }: DesktopOnboardingProps) {
   const [dialog, setDialog] = useState<OnboardingConfirmationKind | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -64,15 +63,13 @@ export function DesktopOnboarding({
     if (state.status === 'loading') return
     if (shownPage.current === pageName) return
     shownPage.current = pageName
-    track?.('onboarding_page_view', { page_name: pageName })
-  }, [state.visible, state.status, step, pageName, exiting, track])
+  }, [state.visible, state.status, step, pageName, exiting])
   const shownPopup = useRef<string | null>(null)
   useEffect(() => {
     if (dialog === null || !state.visible || state.status === 'loading' || step === 'done') { shownPopup.current = null; return }
     if (shownPopup.current === dialog) return
     shownPopup.current = dialog
-    track?.('onboarding_popup_view', { popup_name: dialog === 'skip' ? 'skip_setting' : 'skip_charge' })
-  }, [dialog, track, state.visible, state.status, step])
+  }, [dialog, state.visible, state.status, step])
   // Handlers are memoized above the early returns their hooks must precede, so each one
   // re-checks the state an early return would have narrowed.
   const go = useCallback((next: 'welcome' | 'credit' | 'purpose' | 'process'): void => { void update({ step: next }) }, [update])
@@ -83,9 +80,7 @@ export function DesktopOnboarding({
     // Every control that reaches this is disabled without the callback.
     releaseRecharge.current = openPlatformPage?.('top-up', () => { releaseRecharge.current = undefined })
   }, [openPlatformPage])
-  const popupClick = useCallback((button_name: ProductEventMap['onboarding_popup_click']['button_name']) => {
-    track?.('onboarding_popup_click', { popup_name: dialog === 'skip' ? 'skip_setting' : 'skip_charge', button_name })
-  }, [dialog, track])
+  const popupClick = useCallback((_button_name: string): void => {}, [])
   const onPurposeSelect = useCallback((purpose: OnboardingPurpose | null): void => { void update({ purpose }) }, [update])
   const onProcessSelect = useCallback((process: OnboardingProcess): void => { void update({ process }) }, [update])
   const onRetry = useCallback((): void => { void retry() }, [retry])
@@ -101,13 +96,7 @@ export function DesktopOnboarding({
     popupClick(dialog === 'skip' ? 'enter' : 'know')
     void complete('skipped').then(() => { setDialog(null) })
   }, [complete, dialog, popupClick])
-  const click = useCallback((button_name: ProductEventMap['onboarding_page_click']['button_name']): void => {
-    /* v8 ignore next -- every control that reports a page click renders only once the page has its name */
-    if (pageName === undefined) return
-    const selected_content = step === 'purpose' && progress.purpose !== null ? ({ office: 'office', development: 'code', both: 'code_office' } as const)[progress.purpose]
-      : step === 'process' && progress.process !== null ? ({ compact: 'focus_result', standard: 'key_detail', detailed: 'full_process' } as const)[progress.process] : undefined
-    track?.('onboarding_page_click', { page_name: pageName, button_name, ...selected_content === undefined ? {} : { selected_content } })
-  }, [pageName, progress.process, progress.purpose, step, track])
+  const click = useCallback((_button_name: string): void => {}, [])
   const later = useCallback((): void => {
     const balance = account.details?.balance
     if (balance?.status === 'ready' && !hasOnboardingCredit(balance)) setDialog('credit')

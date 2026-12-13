@@ -8,7 +8,7 @@ import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import { remoteMethods } from '@kinetick-labs/kh-typert-protocol'
 import { afterEach, expect, it } from 'vitest'
-import { KinetickAccount } from '../src/index.ts'
+import { DeepSeekAccount } from '../src/index.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => { while (cleanups.length) await cleanups.pop()!() })
@@ -20,14 +20,14 @@ async function fixture() {
   cleanups.push(() => ctx.fiber.dispose())
   await ctx.plugin(LocalCredentialProvider, { path: join(home, 'credentials.yaml'), watch: false })
   await ctx.plugin(AuthorizationService)
-  const provider = ctx.plugin(KinetickAccount)
+  const provider = ctx.plugin(DeepSeekAccount)
   await provider
   return { ctx, account: ctx.deepseekAccount, provider }
 }
 
 it('binds only client-safe operations to the existing account namespace', async () => {
   const { account } = await fixture()
-  expect(account.typertRemote.service instanceof KinetickAccount).toBe(true)
+  expect(account.typertRemote.service instanceof DeepSeekAccount).toBe(true)
   expect(account.typertRemote.serviceKey).toBe('deepseekAccount')
   expect(account.typertRemote.namespace).toBe('account')
   expect(remoteMethods(account).map(method => method.exportName ?? method.method).sort()).toEqual([

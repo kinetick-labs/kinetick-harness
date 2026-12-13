@@ -5,7 +5,6 @@ description: "Hand-built Web Client Slot props must supply the responsive and do
 
 # Responsive and document standard props
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -83,7 +83,7 @@
 ## Office unavailable
 
 - DOC, DOCX, PPT, PPTX viewer menus: 0 | 0 | 0 | 0
-- Guidance: Read failed: Office previews are unavailable. Enable the document preview service on the computer running Kinetick Harness.
+- Guidance: Read failed: Office previews are unavailable. Enable the document preview service on the computer running KinetickHarness.
 - Binary text shown: false
 - Plain-text option and viewer picker: hidden
 
@@ -99,11 +99,11 @@
 - Formula bar is read-only; PDF body and editing toolbar absent
 - HTML-looking formulas, text, and cached results stay literal; copying retains text and table cells without executing HTML
 - XLS: merged title copied; worksheet selection retained
-- Invalid XLS/XLSX: This spreakheet could not be opened. Check its format, contents, or password protection.
+- Invalid XLS/XLSX: This spreadsheet could not be opened. Check its format, contents, or password protection.
 
-## Delimited spreakheets
+## Delimited spreadsheets
 
-- CSV and TSV default to Spreakheet; Plain text remains selectable
+- CSV and TSV default to Spreadsheet; Plain text remains selectable
 - Copied ID: 00123; copied literal formula: =SUM(1,2)
 - Plain-text round trip retains complete source lines
 - Reload replaces parsed cells: 00123 -> 00999

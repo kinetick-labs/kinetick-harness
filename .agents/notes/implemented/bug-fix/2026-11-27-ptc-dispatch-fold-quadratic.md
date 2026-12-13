@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-27-ptc-dispatch-fold-quadratic.zh.md)
 
 ## Problem
 

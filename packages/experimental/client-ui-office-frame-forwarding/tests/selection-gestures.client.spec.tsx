@@ -31,7 +31,7 @@ function fixture(spec: typeof cases[number], preview = false) {
   }
   const viewportRef = { current: document.createElement('div') as HTMLDivElement | null }
   const context: OfficeInteractionContext = {
-    documentType: spec.format === 'docx' ? 'text' : 'spreakheet',
+    documentType: spec.format === 'docx' ? 'text' : 'spreadsheet',
     t: key => key,
     request, send: {
       command: value => input.send(() => request.command(value)), input: value => input.send(() => request.input(value)),

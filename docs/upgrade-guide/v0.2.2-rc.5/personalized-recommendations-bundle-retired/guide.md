@@ -5,7 +5,6 @@ description: "The Personalized recommendations optional bundle is removed; the W
 
 # Personalized recommendations bundle removed
 
-English | [中文](guide.zh.md)
 
 ## Change
 

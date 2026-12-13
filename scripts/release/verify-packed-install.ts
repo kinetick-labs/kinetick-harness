@@ -42,7 +42,7 @@ function consumerEnvironment(consumerRoot: string): NodeJS.ProcessEnv {
   delete environment.NODE_PATH
   environment.KH_HOME = resolve(consumerRoot, '.kh')
   environment.KH_AGENTS_HOME = resolve(consumerRoot, '.agents')
-  environment.KH_TELEMETRY_DISABLED = '1'
+  environment.DSH_TELEMETRY_DISABLED = '1'
   return environment
 }
 

@@ -52,7 +52,7 @@ interface Call {
 /** What the platform answers for one path. */
 type Route = (call: Call) => Response | Promise<Response>
 
-/** Stand-in socket, so a mounted bot can complete its long-connection hankhake. */
+/** Stand-in socket, so a mounted bot can complete its long-connection handshake. */
 class Socket extends EventTarget {
   readyState = 1
   binaryType: 'blob' | 'arraybuffer' = 'arraybuffer'
@@ -146,7 +146,7 @@ describe('LarkBot shell', () => {
     expect(lark.bot.adapterName).toBe('lark')
   })
 
-  it('learns its own identity from the hankhake', async () => {
+  it('learns its own identity from the handshake', async () => {
     const { bot, calls } = await mount()
     await vi.waitFor(() => { expect(bot.status).toBe(Status.ONLINE) })
     expect(bot.selfId).toBe('ou_bot')

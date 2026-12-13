@@ -1,5 +1,5 @@
 # Keyless counterpart to child-question.cordis.yml: keep the real interaction
-# seam, model-facing tool, and tripwire provider while replacing Kinetick with
+# seam, model-facing tool, and tripwire provider while replacing DeepSeek with
 # per-session replay.
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
@@ -47,7 +47,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: Kinetick
+            name: DeepSeek
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro

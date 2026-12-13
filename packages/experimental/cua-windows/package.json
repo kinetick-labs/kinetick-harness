@@ -1,7 +1,8 @@
 {
   "name": "@kinetick-labs/kh-cua-windows",
   "description": "Windows C# computer use through shared application and window objects",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
+  "private": true,
   "publishConfig": {
     "access": "public"
   },
@@ -35,7 +36,6 @@
   "dependencies": {
     "zod": "4.6.6",
     "@kinetick-labs/kh-cua": "workspace:*",
-    "@kinetick-labs/kh-llm": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "@kinetick-labs/kh-native-command": "workspace:*",
     "@kinetick-labs/kh-atomic-write": "workspace:*"
@@ -52,6 +52,7 @@
     "@kinetick-labs/kh-attachment": "workspace:*",
     "@kinetick-labs/kh-attachment-local": "workspace:*",
     "@kinetick-labs/kh-computer-use": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",

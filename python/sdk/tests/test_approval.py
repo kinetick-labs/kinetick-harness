@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from deepseek_harness import ApprovalRequestParams, ApprovalRequestResult, KinetickHarnessConfig, HarnessClient
+from deepseek_harness import ApprovalRequestParams, ApprovalRequestResult, DeepSeekHarnessConfig, HarnessClient
 
 
 @pytest.mark.parametrize("enabled", [False, True])
-def test_approval_hankhake_and_response(tmp_path: Path, enabled: bool) -> None:
+def test_approval_handshake_and_response(tmp_path: Path, enabled: bool) -> None:
     peer = tmp_path / "approval_peer.py"
     peer.write_text('''import json
 import sys
@@ -50,6 +50,6 @@ def test_approval_result_rejects_unrecognized_grants() -> None:
 
 
 def test_approval_opt_in_preserves_existing_config_positional_arguments() -> None:
-    config = KinetickHarnessConfig("mock", "model", None, None, "/workspace")
+    config = DeepSeekHarnessConfig("mock", "model", None, None, "/workspace")
     assert config.cwd == "/workspace"
     assert config.approval_requests is False

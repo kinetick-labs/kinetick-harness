@@ -1,9 +1,8 @@
 /** The adapter refuses a request whose provider releases no credential, with the provider's diagnostic when it names one. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { LlmError } from '@kinetick-labs/kh-llm'
-import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
-import { KinetickAdapter, resolveAdapterOptions } from '../src/index.ts'
-import type { KinetickAdapterOptions } from '../src/index.ts'
+import { DeepSeekAdapter, resolveAdapterOptions } from '../src/index.ts'
+import type { DeepSeekAdapterOptions } from '../src/index.ts'
 import { chunks, options as request, prepareExtensions } from './helpers.ts'
 
 afterEach(() => { vi.unstubAllGlobals() })
@@ -11,11 +10,10 @@ afterEach(() => { vi.unstubAllGlobals() })
 const connection = () => resolveAdapterOptions({ baseURL: 'https://route.deepseek.test/anthropic' })
 
 /** A direct adapter without a credential, failing requests through `missingCredential` when given. */
-function adapterWithout(missingCredential?: KinetickAdapterOptions['missingCredential']): KinetickAdapter {
-  return new KinetickAdapter({
+function adapterWithout(missingCredential?: DeepSeekAdapterOptions['missingCredential']): DeepSeekAdapter {
+  return new DeepSeekAdapter({
     options: connection,
     resolveAuth: () => Promise.resolve(undefined),
-    resolveUserId: () => 'fixture-user' as AnonymousUserId,
     prepareExtensions,
     ...missingCredential === undefined ? {} : { missingCredential },
   })

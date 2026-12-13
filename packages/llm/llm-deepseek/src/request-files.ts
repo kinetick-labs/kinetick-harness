@@ -3,8 +3,8 @@
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import type { RequestImageAttachment } from '@kinetick-labs/kh-attachment'
 import { deadline } from '@kinetick-labs/kh-timeout'
-import { FILES_API_TIMEOUT, type KinetickFileStore, type KinetickFileConnection, type KinetickFilePolicy, type FileRequestBackoff } from './file-store.ts'
-import type { KinetickFileId } from './file-id.ts'
+import { FILES_API_TIMEOUT, type DeepSeekFileStore, type DeepSeekFileConnection, type DeepSeekFilePolicy, type FileRequestBackoff } from './file-store.ts'
+import type { DeepSeekFileId } from './file-id.ts'
 
 /** Position of an image occurrence in the request's conversation messages. */
 export interface ImageWireLocation {
@@ -28,7 +28,7 @@ function providerRejectedNormalizedImage(detail: string): boolean {
 
 interface UsedRequestFile {
   version: RequestImageAttachment
-  fileId: KinetickFileId
+  fileId: DeepSeekFileId
   location: ImageWireLocation
 }
 
@@ -39,7 +39,7 @@ function providerRejectedFileId(detail: string): boolean {
   return file && (missing || invalidId)
 }
 
-function detailNamesFileId(detail: string, fileId: KinetickFileId): boolean {
+function detailNamesFileId(detail: string, fileId: DeepSeekFileId): boolean {
   let index = detail.indexOf(fileId)
   while (index >= 0) {
     const before = detail[index - 1]
@@ -98,9 +98,9 @@ export class RequestFiles {
   private readonly backoff: FileRequestBackoff = {}
 
   constructor(
-    private readonly files: KinetickFileStore,
-    private readonly connection: KinetickFileConnection,
-    private readonly policy: KinetickFilePolicy,
+    private readonly files: DeepSeekFileStore,
+    private readonly connection: DeepSeekFileConnection,
+    private readonly policy: DeepSeekFilePolicy,
     private readonly signal: AbortSignal,
     private readonly activity: () => void,
   ) {}
@@ -114,8 +114,8 @@ export class RequestFiles {
    */
   async resolveAll(
     versions: ReadonlyMap<AttachmentId, RequestImageAttachment>,
-  ): Promise<Map<AttachmentId, KinetickFileId>> {
-    const ids = new Map<AttachmentId, KinetickFileId>()
+  ): Promise<Map<AttachmentId, DeepSeekFileId>> {
+    const ids = new Map<AttachmentId, DeepSeekFileId>()
     const pending = versions.entries()
     const batch = new AbortController()
     const signal = AbortSignal.any([this.signal, batch.signal])
@@ -144,7 +144,7 @@ export class RequestFiles {
    * @param fileId - resolved provider id.
    * @param location - position in the request.
    */
-  record(version: RequestImageAttachment, fileId: KinetickFileId, location: ImageWireLocation): void {
+  record(version: RequestImageAttachment, fileId: DeepSeekFileId, location: ImageWireLocation): void {
     this.used.push({ version, fileId, location })
   }
 

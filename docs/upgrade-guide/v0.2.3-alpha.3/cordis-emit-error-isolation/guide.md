@@ -5,7 +5,6 @@ description: "`ctx.emit()` now runs every listener, throws their synchronous err
 
 # `ctx.emit()` isolates listener errors
 
-English | [中文](guide.zh.md)
 
 ## Change
 

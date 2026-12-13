@@ -7,7 +7,7 @@ import { SESSION_FORMAT_VERSION, SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import LlmRuntime, {
   AssistantStreamAccumulator,
   BlockAssembler,
@@ -38,7 +38,7 @@ import {
 } from '../src/index.ts'
 
 declare module '@kinetick-labs/kh-deepseek-llm-api-extensions/types' {
-  interface KinetickLlmApiExtensionMap {
+  interface DeepSeekLlmApiExtensionMap {
     test_replay: { readonly version: 1 }
   }
 }
@@ -1512,7 +1512,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     writeLog(TEXT_CHUNKS, TEXT_CHUNKS, TEXT_CHUNKS)
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(KinetickLlmApiExtensionRegistry)
+    await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
     const accepted = vi.fn()
     ctx.deepseekLlmApiExtensions.register('test_replay', {
       prepare: () => ({ value: { version: 1 }, accept: accepted }),
@@ -1539,7 +1539,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     writeLog(TEXT_CHUNKS)
     const withRegistry = new Context()
     await withRegistry.plugin(LlmRuntime)
-    await withRegistry.plugin(KinetickLlmApiExtensionRegistry)
+    await withRegistry.plugin(DeepSeekLlmApiExtensionRegistry)
     const accepted = vi.fn()
     withRegistry.deepseekLlmApiExtensions.register('test_replay', {
       prepare: () => ({ value: { version: 1 }, accept: accepted }),
@@ -1565,7 +1565,7 @@ describe('installLlmReplay (through the real LlmRuntime)', () => {
     ]), 'utf8')
     const ctx = new Context()
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(KinetickLlmApiExtensionRegistry)
+    await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
     const accepted = vi.fn()
     ctx.deepseekLlmApiExtensions.register('test_replay', {
       prepare: () => ({ value: { version: 1 }, accept: accepted }),

@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-10-15-desktop-shared-texture-api.zh.md)
 
 ## Problem
 
