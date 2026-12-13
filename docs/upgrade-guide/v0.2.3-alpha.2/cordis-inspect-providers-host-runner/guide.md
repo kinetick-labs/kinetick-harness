@@ -5,7 +5,6 @@ description: "The @kinetick-labs/kh-tool-cordis/host plugin entry is removed; co
 
 # Host inspect providers move into `cordis-host-runner`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

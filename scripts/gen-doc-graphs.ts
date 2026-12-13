@@ -421,14 +421,6 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Adapters register provider implementations; the loop and compaction call the provider-neutral stream service.',
   },
   {
-    key: 'sessionLogKinetick',
-    pkg: 'session-log-deepseek',
-    title: 'Session-log upload policy',
-    mode: 'core',
-    implementations: [],
-    note: 'Plugins register caller-owned exclusions before the canonical Session-log request contribution is prepared; unmatched requests use normal upload eligibility.',
-  },
-  {
     key: 'deepseekLlmApiExtensions',
     pkg: 'deepseek-llm-api-extensions',
     title: 'Official Kinetick request extensions',
@@ -686,38 +678,7 @@ const SERVICE_ROLES: ServiceRole[] = [
     consumers: ['llm-pi-ai'],
     note: 'Flows are registered by the plugin that knows how to obtain one credential and keyed by the record they write; the seam owns the conversation and the one-attempt-per-key lifecycle, never the protocol.',
   },
-  {
-    key: 'productAnalytics',
-    pkg: 'client-product-analytics',
-    title: 'Desktop interaction collection',
-    mode: 'service',
-    note: 'Accepts selected Desktop events, enriches available login identity, and observes live compaction under the live Host collection policy.',
-  },
-  {
-    key: 'otel',
-    pkg: 'otel',
-    title: 'Shared OTel reporting channels',
-    mode: 'service',
-    consumers: ['host-product-telemetry-otel', 'session-telemetry-otel'],
-    note: 'Product analytics and Session feedback adapters create independent reporting channels through one injected service.',
-  },
-  {
-    key: 'productTelemetry',
-    pkg: 'host-product-telemetry-otel',
-    title: 'Product usage event sender',
-    mode: 'service',
-    note: 'Exports explicitly submitted analytics events through OTLP/HTTP; mounting alone collects nothing.',
-  },
 
-  {
-    key: 'sessionTelemetry',
-    pkg: 'session-telemetry',
-    title: 'Session telemetry seam',
-    mode: 'seam',
-    implementations: ['session-telemetry-otel'],
-    consumers: [],
-    note: 'The seam captures, redacts, and hands session records to one backend; nothing else consumes the service — its output leaves the process.',
-  },
   {
     key: 'storage',
     pkg: 'storage',
@@ -2017,6 +1978,8 @@ function renderDocs(): GraphDoc[] {
  * localizing paired-document links; the surrounding Chinese prose stays authored.
  */
 function spliceChineseRegions(doc: GraphDoc): GraphDoc {
+  // Chinese locales were dropped from the fork: English side only.
+  return doc
   const rel = doc.rel.replace(/\.md$/, '.zh.md')
   const context = {
     repoRoot: root,

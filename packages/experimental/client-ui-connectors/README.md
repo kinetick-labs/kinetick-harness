@@ -5,7 +5,6 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-client-ui-connectors
 
-English | [中文](README.zh.md)
 
 ## Summary
 

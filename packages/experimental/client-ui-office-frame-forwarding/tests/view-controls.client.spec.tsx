@@ -159,7 +159,7 @@ test('refreshing a presentation restores its selected slide, zoom and scroll', a
 })
 
 test('channel recovery notices remount the document, while revision and empty channel events do not mutate it', async () => {
-  await using f = officeViewFixture('spreakheet')
+  await using f = officeViewFixture('spreadsheet')
   await f.flush()
   await f.emit({ kind: 'channel', state: 'recovering' })
   expect(screen.getByText(en.reconnecting)).toBeDefined()

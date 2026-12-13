@@ -20,7 +20,7 @@ import { LocalBashExecutor } from '@kinetick-labs/kh-bash-local'
 import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import NodeRuntime, { type Config as NodeRuntimeConfig } from '@kinetick-labs/kh-ptc-runtime-node'
 import Sandbox from '@kinetick-labs/kh-sandbox-local'
@@ -74,7 +74,7 @@ async function ptcModeHarness(cwd: string): Promise<Context> {
   })
   await harness.plugin(AgentLoop, { agents: [] })
   await harness.plugin(KinetickAuth)
-  await harness.plugin(LlmKinetick)
+  await harness.plugin(LlmDeepSeek)
   if (harness.get('subprocess') === undefined) await harness.plugin(LocalSubprocessRuntime)
   await harness.plugin(BashEnvPlugin)
   await harness.plugin(LocalBashExecutor, { cwd, timeoutMs: 30_000 })
@@ -95,7 +95,7 @@ async function workspacePtcModeHarness(): Promise<Context> {
   await harness.plugin(AgentInstructions, { maxBytes: 65536 })
   await harness.plugin(AgentLoop, { agents: [] })
   await harness.plugin(KinetickAuth)
-  await harness.plugin(LlmKinetick, { models: [{ id: 'deepseek-v4-flash' }] })
+  await harness.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })
   await mountRuntime(harness, PER_CALL)
   return harness
 }
@@ -444,7 +444,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a pr
     workdir = await mkdtemp(join(tmpdir(), 'kh-ptc-workspace-e2e-'))
     await mkdir(join(workdir, '.git'), { recursive: true })
     await mkdir(join(workdir, 'pkg/deep'), { recursive: true })
-    await writeFile(join(workdir, 'pkg/AGENTS.md'), `If asked for the PTC mode workspace hankhake, reply with exactly ${WORKSPACE_PROBE} and nothing else.\n`)
+    await writeFile(join(workdir, 'pkg/AGENTS.md'), `If asked for the PTC mode workspace handshake, reply with exactly ${WORKSPACE_PROBE} and nothing else.\n`)
     await writeFile(join(workdir, 'pkg/deep/task.txt'), 'Touch this file to discover the nested instructions.\n')
     ctx = await workspacePtcModeHarness()
     const handle = await ctx.agents.create({
@@ -456,7 +456,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a pr
     handle.agent.followup(createUserMessage({
       content: [{
         type: 'text',
-        text: 'Use one run_code program to call tools.read on pkg/deep/task.txt. After it finishes, answer: PTC mode workspace hankhake?',
+        text: 'Use one run_code program to call tools.read on pkg/deep/task.txt. After it finishes, answer: PTC mode workspace handshake?',
       }], source: { kind: 'user' } }))
     await waitForIdle(ctx, handle.agent)
 

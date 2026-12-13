@@ -5,7 +5,6 @@ description: "workspace-changes.timeoutMs now defaults to 3000 instead of 30000,
 
 # Workspace changes give up a git command after 3 seconds
 
-English | [中文](guide.zh.md)
 
 ## Change
 

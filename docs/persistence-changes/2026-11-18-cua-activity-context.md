@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-18-cua-activity-context
 
-English | [中文](2026-11-18-cua-activity-context.zh.md)
 
 ## Summary
 

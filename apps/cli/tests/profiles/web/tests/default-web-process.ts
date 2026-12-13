@@ -70,7 +70,6 @@ export async function withDefaultWeb(
         TSX_TSCONFIG_PATH: undefined,
         KH_HOME: join(root, 'home'),
         KH_AGENTS_HOME: join(root, '.agents'),
-        KH_TELEMETRY_DISABLED: '1',
         DEEPSEEK_API_KEY: 'keyless-default-web-no-call',
         NODE_NO_WARNINGS: '1',
       },

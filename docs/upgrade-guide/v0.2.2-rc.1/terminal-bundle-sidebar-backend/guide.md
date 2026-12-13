@@ -4,7 +4,6 @@ description: "The experimental terminal bundle opens Agent terminals in the Web 
 ---
 # Persistent terminals open in the Web sidebar
 
-English | [中文](guide.zh.md)
 
 ## Change
 

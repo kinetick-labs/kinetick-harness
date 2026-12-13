@@ -35,7 +35,7 @@ afterEach(() => {
   vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers()
 })
 
-const kinds = { docx: 'text', xlsx: 'spreakheet', pptx: 'presentation' } as const
+const kinds = { docx: 'text', xlsx: 'spreadsheet', pptx: 'presentation' } as const
 type Extension = keyof typeof kinds
 
 function fixture() {
@@ -98,7 +98,7 @@ function fixture() {
   const fallbackStore = createOfficeStore().create()
   const fallbackRead = vi.fn(async (file: { path: string }) => ({ ok: true as const, value: {
     absolutePath: file.path, version: 'v1', offset: 0, eof: true,
-    data: new TextEncoder().encode(file.path.endsWith('.xlsx') ? 'Browser spreakheet' : 'PDF preview'),
+    data: new TextEncoder().encode(file.path.endsWith('.xlsx') ? 'Browser spreadsheet' : 'PDF preview'),
   } }))
   const fallback = officeFace(fallbackRead, error => error.message)(brandString<SessionId>('fixture'), fallbackStore.actions)
   function useFallback<T>(selector: (state: OfficeState) => T): T {
@@ -144,7 +144,7 @@ function fixture() {
       renderSlot: (name, owner: object) => {
         if (name === 'sidebar.right.tab.document.office.native') return <Native occupant={occupant} owner={owner as OfficeNativeOwner} />
         const { content } = owner as DocumentBodyOwner
-        return <p data-office-fallback={name.endsWith('.spreakheet') ? 'spreakheet' : 'pdf'}>
+        return <p data-office-fallback={name.endsWith('.spreadsheet') ? 'spreadsheet' : 'pdf'}>
           {content.kind === 'bytes' ? new TextDecoder().decode(content.data) : ''}</p>
       },
     }
@@ -351,7 +351,7 @@ test.each([
       f.office.connection.dispatch({ documentId: brandString<OfficeDocumentId>('doc-1'), event: { kind: 'failure', error: 'duplicate failure' } })
     })
     await f.flush()
-    const expected = extension === 'xlsx' ? 'Browser spreakheet' : 'PDF preview'
+    const expected = extension === 'xlsx' ? 'Browser spreadsheet' : 'PDF preview'
     await act(async () => {})
     expect(within(f.pane(view.container, 'a')).getByText(expected)).toBeDefined()
     expect(tab.props.onNativeUnavailable).toHaveBeenCalledOnce()
@@ -374,7 +374,7 @@ test('a terminally ended engine event stream switches every open view to its for
     await act(async () => {})
     expect(warn).toHaveBeenCalledWith(expect.objectContaining({ message: 'Office preview events ended.' }))
     expect(within(f.pane(view.container, 'a')).getByText('PDF preview')).toBeDefined()
-    expect(within(f.pane(view.container, 'b')).getByText('Browser spreakheet')).toBeDefined()
+    expect(within(f.pane(view.container, 'b')).getByText('Browser spreadsheet')).toBeDefined()
     expect(text.props.onNativeUnavailable).toHaveBeenCalledOnce()
     expect(sheet.props.onNativeUnavailable).toHaveBeenCalledOnce()
     expect(f.remote.release).toHaveBeenCalledTimes(2)

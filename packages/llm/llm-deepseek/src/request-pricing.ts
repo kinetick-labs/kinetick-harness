@@ -15,7 +15,7 @@ import type { ImageAttachmentAccessResolver, ImageBlock, LlmImageRequestPrice, L
 import { longEdgeDimensions, requestImageDimensions } from '@kinetick-labs/kh-attachment'
 import type { ImageAttachmentRef, ImageRequestTarget } from '@kinetick-labs/kh-attachment'
 import { deepSeekImageTokens, deepSeekRequestImageDimensions } from './image-tokens.ts'
-import type { KinetickCatalogModel, KinetickConnectionOptions } from './types.ts'
+import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 
 /** Default bound on accumulated file-referenced image bytes per request. */
 export const DEFAULT_MAX_REQUEST_FILES_BYTES = 128 * 1024 * 1024
@@ -37,7 +37,7 @@ export const REQUEST_IMAGE_MAX_DIMENSION = 4096
  * @returns the route's encoded-byte target.
  * @internal
  */
-export function resolveRequestImageTargetBytes(model: KinetickCatalogModel): number {
+export function resolveRequestImageTargetBytes(model: DeepSeekCatalogModel): number {
   return model.imageTargetBytes ?? DEFAULT_REQUEST_IMAGE_TARGET_BYTES
 }
 
@@ -51,7 +51,7 @@ export function resolveRequestImageTargetBytes(model: KinetickCatalogModel): num
  * @internal
  */
 export function resolveRequestImageTarget(
-  model: KinetickCatalogModel,
+  model: DeepSeekCatalogModel,
   source: Pick<ImageAttachmentRef, 'width' | 'height'>,
 ): ImageRequestTarget {
   const budget = model.imagePixelBudget === 'low' ? DEFAULT_LOW_DETAIL_IMAGE_PIXEL_BUDGET : model.imagePixelBudget
@@ -88,7 +88,7 @@ function textOnlyPrice(block: ImageBlock): LlmImageRequestPrice {
  * @returns synchronous per-occurrence pricing for the route.
  */
 export function deepSeekImageRequestPricing(
-  connection: KinetickConnectionOptions,
+  connection: DeepSeekConnectionOptions,
   model: string,
   resolveAccess?: ImageAttachmentAccessResolver,
 ): LlmImageRequestPricing {

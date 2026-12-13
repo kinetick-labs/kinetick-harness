@@ -5,7 +5,6 @@ description: "Custom Client compositions must provide the context-menu and file-
 
 # Context menu services in custom Client compositions
 
-English | [中文](guide.zh.md)
 
 ## Change
 

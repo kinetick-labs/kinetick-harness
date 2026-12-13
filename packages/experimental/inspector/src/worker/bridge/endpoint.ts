@@ -153,7 +153,7 @@ export class InspectorEndpoint {
       },
       close: () => { socket.close(1008, 'invalid CDP request') },
     }
-    const target = { targetId: this.config.targetId, title: 'Kinetick Harness Host' }
+    const target = { targetId: this.config.targetId, title: 'KinetickHarness Host' }
     const session = new CdpSession(
       transport,
       target,
@@ -236,7 +236,7 @@ export class InspectorEndpoint {
     return {
       id: this.config.targetId,
       type: 'page',
-      title: 'Kinetick Harness Host',
+      title: 'KinetickHarness Host',
       description: 'Experimental cross-realm Inspector target',
       url: 'kh://host',
       webSocketDebuggerUrl: this.cdpUrl(),

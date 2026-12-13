@@ -13,7 +13,7 @@ import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
 
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { brandString } from '@kinetick-labs/kh-brand'
 
@@ -56,7 +56,7 @@ async function loopHarness(): Promise<Context> {
   await created.plugin(AgentRegistry)
   await created.plugin(AgentLoop, { agents: [] })
   await created.plugin(KinetickAuth)
-  await created.plugin(LlmKinetick)
+  await created.plugin(LlmDeepSeek)
   created.tools.register(defineContentToolFixture({
     name: 'lookup',
     description: 'Look up the stored value for a key.',

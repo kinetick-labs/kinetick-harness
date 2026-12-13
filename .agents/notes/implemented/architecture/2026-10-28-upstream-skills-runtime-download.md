@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-10-28-upstream-skills-runtime-download.zh.md)
 
 ## Problem
 

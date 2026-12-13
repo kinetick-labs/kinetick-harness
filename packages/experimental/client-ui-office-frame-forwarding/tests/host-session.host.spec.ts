@@ -598,14 +598,14 @@ test.each([
   expect(f.frameForwarding.close).not.toHaveBeenCalled()
 })
 
-test.each(['text', 'spreakheet'] as const)('%s paints the active view and rejects background parts like Kit', async (documentType) => {
+test.each(['text', 'spreadsheet'] as const)('%s paints the active view and rejects background parts like Kit', async (documentType) => {
   await using f = await fixture({ documentInfo: { ...info, documentType,
     parts: [{ index: 0, name: 'First' }, { index: 1, name: 'Second' }] } })
   const id = (await f.open()).document!.documentId, native = f.documents[0]!.mock
   const request = { ...area, pixelWidth: 1, pixelHeight: 2, frame }
   await expect(f.service.paint(id, request)).resolves.toMatchObject({ width: 1, height: 2 })
   expect(native.renderSurface).toHaveBeenLastCalledWith(area, 1, 2, { requestId: expect.any(String) as string, ...frame })
-  if (documentType === 'spreakheet') {
+  if (documentType === 'spreadsheet') {
     for (const part of [1, 0]) {
       await expect(f.service.part(id, part)).resolves.toMatchObject({ info: { documentType, part } })
       expect(native.setPart).toHaveBeenLastCalledWith(part)

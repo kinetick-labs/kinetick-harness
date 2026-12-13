@@ -74,7 +74,7 @@ it.each([excelFixture, excelHtmlFixture])('preserves cells and attributes under 
   for (const [path, bytes] of Object.entries(files)) {
     if (!/^xl\/worksheets\/[^/]+\.xml$/.test(path)) continue
     files[path] = strToU8(strFromU8(bytes)
-      .replace('xmlns="http://schemas.openxmlformats.org/spreakheetml/2006/main"', 'xmlns:s="http://schemas.openxmlformats.org/spreakheetml/2006/main"')
+      .replace('xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', 'xmlns:s="http://schemas.openxmlformats.org/spreadsheetml/2006/main"')
       .replace(/<(\/?)([A-Za-z_][\w.-]*)(?=[\s/>])/g, '<$1s:$2')
       .replaceAll('xmlns:r=', 'xmlns:link=').replaceAll(' r:id=', ' link:id='))
   }

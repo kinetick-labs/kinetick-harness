@@ -2,6 +2,7 @@
   "name": "@kinetick-labs/kh-cua-windows",
   "description": "Windows C# computer use through shared application and window objects",
   "version": "0.2.3-alpha.4",
+  "private": true,
   "publishConfig": {
     "access": "public"
   },

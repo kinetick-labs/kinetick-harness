@@ -14,7 +14,7 @@ const reportSchema = z.object({
   restrictedWorker: z.boolean().optional(), expectedBackend: z.string().nullable().optional(), glibc: z.string().optional(),
   readonlyInstall: z.boolean().optional(), concurrentColdStarts: z.number().optional(),
 }).strict()
-const coreChecks = ['executable-hankhake', 'guarded-files-and-streams', 'managed-process-output', 'process-cancellation', 'native-pty', 'native-flock', 'embedded-ptc-and-deadline']
+const coreChecks = ['executable-handshake', 'guarded-files-and-streams', 'managed-process-output', 'process-cancellation', 'native-pty', 'native-flock', 'embedded-ptc-and-deadline']
 
 async function report(path: string, manifest: ArtifactManifest, checks: readonly string[]) {
   const evidence = reportSchema.parse(JSON.parse(await readFile(path, 'utf8')))

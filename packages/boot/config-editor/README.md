@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-config-editor
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Save plugin configuration in the active profile’s patch and apply it immediately. Callers can also add a row, remove a row that the patch added, and replace the config of a row that is switched off or failed. Writes serialize with profile changes and HMR. A running plugin validates the complete candidate before the file changes, and higher-layer overrides leave the file unchanged. When a written row does not start, the file gets its prior content back.

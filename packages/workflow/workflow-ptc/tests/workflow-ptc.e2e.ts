@@ -4,7 +4,7 @@ import type { SessionId } from '@kinetick-labs/kh-session'
 
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import * as Spawn from '@kinetick-labs/kh-subagent-spawn-in-process'
 import PtcWorkflowEngine from '../src/index.ts'
@@ -25,7 +25,7 @@ async function harness(): Promise<Context> {
   await mountPtcRuntime(built)
   await built.plugin(AgentLoop, { agents: [] })
   await built.plugin(KinetickAuth)
-  await built.plugin(LlmKinetick)
+  await built.plugin(LlmDeepSeek)
   await built.plugin(SubagentRuntime)
   await built.plugin(Spawn, { providerName: 'spawn' })
   await built.plugin(PtcWorkflowEngine, { provider: 'spawn' })

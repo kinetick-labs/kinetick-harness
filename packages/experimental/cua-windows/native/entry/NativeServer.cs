@@ -122,7 +122,7 @@ internal static class NativeServer
                 }
                 if (hello.ValueKind != JsonValueKind.Object || hello.EnumerateObject().Select(item => item.Name).Order().SequenceEqual(["config", "protocol", "runtimeKey", "type"]) == false
                     || hello.GetProperty("type").GetString() != "hello" || hello.GetProperty("protocol").GetInt32() != 1 || hello.GetProperty("runtimeKey").GetString() != runtime)
-                    throw new NativeFailure("INVALID_REQUEST", "The native hankhake did not match this helper");
+                    throw new NativeFailure("INVALID_REQUEST", "The native handshake did not match this helper");
                 var config = NativeConfig.Parse(hello.GetProperty("config"));
                 cleanupTimeoutMs = config.GraceMs;
                 await Write(pipe, writer, new { type = "ready", protocol = 1, runtimeKey = runtime, pid = Environment.ProcessId, instanceId = instance }, 8192, config.GraceMs, lifetime.Token);

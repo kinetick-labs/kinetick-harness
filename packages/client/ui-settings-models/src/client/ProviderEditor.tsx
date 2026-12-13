@@ -32,9 +32,9 @@ import type { CredentialInfo, LlmNativeAuth, SettingsNamespaceView, SettingsPath
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import { Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import {
-  KinetickModelsEditor, modelDrafts, validateKinetickModels,
-} from './KinetickModelsEditor.tsx'
-import type { KinetickModelsValidationFailure } from './KinetickModelsEditor.tsx'
+  DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels,
+} from './DeepSeekModelsEditor.tsx'
+import type { DeepSeekModelsValidationFailure } from './DeepSeekModelsEditor.tsx'
 import { apiKeyFailure } from './apiKey.ts'
 import { EditorFooter } from './EditorFooter.tsx'
 import { FoldSection } from './FoldSection.tsx'
@@ -278,8 +278,8 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
   const probeApi = stringAt(draft, 'api') ?? stringAt(fallback, 'api')
   const reasoning = protocolReasoningLevels(probeApi, schemaReasoningLevels)
   const editsReasoning = reasoning.levels.length > 0
-  const validateModels = (value: unknown): KinetickModelsValidationFailure | ReasoningEffortsFailure | undefined =>
-    validateKinetickModels(value)
+  const validateModels = (value: unknown): DeepSeekModelsValidationFailure | ReasoningEffortsFailure | undefined =>
+    validateDeepSeekModels(value)
     ?? (editsReasoning ? validateReasoningEfforts(value, reasoning.levelsOnly ? reasoning.levels : undefined) : undefined)
   // Inherited models are checked too where the protocol narrows their levels:
   // switching an inherited route's protocol must not write a route its own models break.
@@ -563,7 +563,7 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
                   endpoint interrogation. */}
               {family === 'deepseek'
                 ? (
-                  <KinetickModelsEditor
+                  <DeepSeekModelsEditor
                     {...catalogProps}
                     defaultContextWindow={typeof defaultContextWindow === 'number'
                       ? defaultContextWindow

@@ -5,7 +5,6 @@ description: "The pi-ai 1.8.0 catalog removes 310 model IDs, lowers some model c
 
 # pi-ai 1.8.0 model catalog changes
 
-English | [中文](guide.zh.md)
 
 ## Change
 

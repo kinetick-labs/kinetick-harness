@@ -97,6 +97,19 @@ export interface InstalledEntry {
 }
 
 /** A release sequence: its members, its version baseline, and its tag naming. */
+/** npm scopes this workspace publishes under: the rebranded scope and the upstream one vendored packages still carry. */
+export const PUBLISHED_SCOPES = ['@kinetick-labs/', '@deepseek-ai/'] as const
+
+/**
+ * Strip a published scope from a package name.
+ * @param name - the package name.
+ * @returns the name without its scope, or the name when it carries none.
+ */
+export function withoutPublishedScope(name: string): string {
+  const scope = PUBLISHED_SCOPES.find(candidate => name.startsWith(candidate))
+  return scope === undefined ? name : name.slice(scope.length)
+}
+
 export abstract class ReleaseFamily {
   /** Workflow-facing `--family` identifier. */
   abstract readonly id: string
@@ -132,7 +145,9 @@ export abstract class ReleaseFamily {
       const name = requireString(manifest, 'name', normalized)
       const version = requireString(manifest, 'version', normalized)
       if (name === WORKSPACE_ROOT_PACKAGE) throw new Error(`${normalized} selected the workspace root`)
-      if (!name.startsWith('@deepseek-ai/')) throw new Error(`${normalized} must name an @deepseek-ai package`)
+      if (!PUBLISHED_SCOPES.some(scope => name.startsWith(scope))) {
+        throw new Error(`${normalized} must name an @kinetick-labs or @deepseek-ai package`)
+      }
       if (seen.has(name)) throw new Error(`${name} appears twice in release family ${this.id}`)
       seen.add(name)
       members.push({
@@ -461,7 +476,7 @@ class VendorFamily extends ReleaseFamily {
    * @returns `vendor-<unscoped name>-v`.
    */
   tagPrefixFor(member: ReleaseMember): string {
-    return `${this.tagPrefix}${member.name.replace('@deepseek-ai/', '')}-v`
+    return `${this.tagPrefix}${withoutPublishedScope(member.name)}-v`
   }
 
   /**

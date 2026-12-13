@@ -21,7 +21,7 @@ import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-a
 import { buildForkSeed, SessionLogOffset, type SessionId, type SessionEvent } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import { brandString } from '@kinetick-labs/kh-brand'
 import SubagentRuntime, { type SubagentRunId, type SubagentStartRequest, type SubagentRun, type SubagentResult, type SubagentRunEndInfo } from '@kinetick-labs/kh-subagent'
 import type { JsonRpcTransportPeer } from '@kinetick-labs/kh-sdk-protocol'
@@ -74,7 +74,7 @@ async function promptAgentFixture(ctx: Context, fields: Pick<Agent, 'id' | 'foll
   }
 }
 
-/** Complete the hankhake on a route that is already registered, so no adapter is mounted. */
+/** Complete the handshake on a route that is already registered, so no adapter is mounted. */
 async function initializedServer(ctx: Context): Promise<HarnessSdkJsonRpcServer> {
   ctx.provide('llm', { listProviders: () => [{ id: 'fake' }], resolveCallConfig: () => Promise.resolve({}) })
   const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
@@ -388,7 +388,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     const ctx = testContext()
     ctx.provide('agents', { create, get: (id: SessionId) => liveAgents.get(String(id)) })
     const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
-    // This isolated prompt test begins after the hankhake boundary.
+    // This isolated prompt test begins after the handshake boundary.
     ;(server as unknown as { initialized: boolean }).initialized = true
     const prompt = (sessionId: string, text: string) => server.prompt({
       sessionId,
@@ -423,7 +423,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     ctx.provide('agents', { create: vi.fn(async () => handle), get: () => agent })
     ctx.provide('attachments', { saveImages })
     const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
-    // This isolated prompt test begins after the hankhake boundary.
+    // This isolated prompt test begins after the handshake boundary.
     ;(server as unknown as { initialized: boolean }).initialized = true
 
     const text = entry === 'image-only' ? '' : entry === 'whitespace' ? '  ' : 'inspect'
@@ -450,7 +450,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     const ctx = testContext()
     ctx.provide('agents', { create: vi.fn(async () => handle), get: () => agent })
     const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
-    // This isolated prompt test begins after the hankhake boundary.
+    // This isolated prompt test begins after the handshake boundary.
     ;(server as unknown as { initialized: boolean }).initialized = true
 
     await expect(server.prompt({
@@ -480,7 +480,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     })
     ctx.provide('attachments', { saveImages })
     const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
-    // This isolated prompt test begins after the hankhake boundary.
+    // This isolated prompt test begins after the handshake boundary.
     ;(server as unknown as { initialized: boolean }).initialized = true
 
     const prompting = server.prompt({
@@ -514,7 +514,7 @@ describe('HarnessSdkJsonRpcServer', () => {
       get: (id: SessionId) => (live && String(id) === 'zombie' ? agent : undefined),
     })
     const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
-    // This isolated prompt test begins after the hankhake boundary.
+    // This isolated prompt test begins after the handshake boundary.
     ;(server as unknown as { initialized: boolean }).initialized = true
     const prompt = (text: string) => server.prompt({
       sessionId: 'zombie',
@@ -1163,7 +1163,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     const ctx = await makeHarness(storageDir)
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     await ctx.plugin(KinetickAuth)
-    await ctx.plugin(LlmKinetick, { models: [{ id: 'preinstalled-model' }] })
+    await ctx.plugin(LlmDeepSeek, { models: [{ id: 'preinstalled-model' }] })
     try {
       const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
       const inspect = server as unknown as { hasAdapterFor(provider: string): boolean }
@@ -1237,7 +1237,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     try {
       const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
       await server.initialize({ cwd: storageDir, provider: 'deepseek-official', model: 'deepseek-v4-flash' })
-      const [route] = ctx.registry.get(LlmKinetick)?.fibers ?? []
+      const [route] = ctx.registry.get(LlmDeepSeek)?.fibers ?? []
       if (route === undefined) throw new Error('expected the fallback route fiber')
       const rawDispose = route.dispose
       const failure = new Error('route teardown failed')
@@ -1258,7 +1258,7 @@ describe('HarnessSdkJsonRpcServer', () => {
     const ctx = await makeHarness(storageDir)
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     await ctx.plugin(KinetickAuth)
-    await ctx.plugin(LlmKinetick)
+    await ctx.plugin(LlmDeepSeek)
     try {
       const server = new HarnessSdkJsonRpcServer(ctx, new FakeTransport())
 

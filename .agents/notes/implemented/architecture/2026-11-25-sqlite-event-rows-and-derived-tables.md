@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-25-sqlite-event-rows-and-derived-tables.zh.md)
 
 ## Problem
 

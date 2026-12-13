@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-28-typescript-7-native-compiler.zh.md)
 
 ## Problem
 

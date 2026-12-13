@@ -3,7 +3,7 @@ import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
@@ -26,7 +26,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with
     contexts.push(ctx)
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(KinetickAuth)
-    await ctx.plugin(LlmKinetick, { thinking: 'disabled' })
+    await ctx.plugin(LlmDeepSeek, { thinking: 'disabled' })
     await ctx.plugin(SessionStore)
     await ctx.plugin(PersistedSessionDataService)
     await ctx.plugin(SessionProjectionRegistry)

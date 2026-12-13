@@ -5,7 +5,6 @@ description: "`@kinetick-labs/kh-client-hmr` removes `GET /plugins/events` and `
 
 # Plugin events stream and synced browser configuration
 
-English | [中文](guide.zh.md)
 
 ## Change
 

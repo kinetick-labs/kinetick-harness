@@ -24,7 +24,7 @@ concurrency:
 
 env:
   PRIMARY_NODE_VERSION: '^24.22.3'
-  KH_TELEMETRY_DISABLED: '1'
+  DSH_TELEMETRY_DISABLED: '1'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
   KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
@@ -33,7 +33,7 @@ jobs:
     name: Pack npm tarballs
     # Persistent runners accept only trusted, credential-free rehearsals.
     runs-on: >-
-      ${{ vars.KH_CI_FAILOVER_LINUX == 'selfhosted'
+      ${{ vars.DSH_CI_FAILOVER_LINUX == 'selfhosted'
         && github.repository == 'kinetick-harness/kinetick-harness'
         && github.actor != 'dependabot[bot]'
         && ((github.event_name == 'push' && github.ref == 'refs/heads/master')

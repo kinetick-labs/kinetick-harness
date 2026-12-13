@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-19-cua-input-notices
 
-English | [中文](2026-11-19-cua-input-notices.zh.md)
 
 ## Summary
 

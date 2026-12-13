@@ -1,11 +1,10 @@
 ---
 description: "Define test tools and invoke tool pipelines or selected root registries in repository tests and benchmarks."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-tool-testkit
 
-English | [中文](README.zh.md)
 
 ## Summary
 

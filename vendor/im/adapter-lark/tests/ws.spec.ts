@@ -1,5 +1,5 @@
 /**
- * The Lark long connection: the gateway hankhake, protobuf frames and fragment reassembly, the ACK rules for events,
+ * The Lark long connection: the gateway handshake, protobuf frames and fragment reassembly, the ACK rules for events,
  * and `card.action.trigger` → `interaction/button` with its single answer (a `respond()` toast, else `{}`).
  *
  * Every socket is a local stand-in delivered through the `http/websocket` hook and every request goes through the
@@ -74,7 +74,7 @@ afterEach(async () => {
   vi.restoreAllMocks()
 })
 
-/** Answer the routes the hankhake and the card-callback chat probe need. */
+/** Answer the routes the handshake and the card-callback chat probe need. */
 function router(overrides: Record<string, () => Response | Promise<Response>> = {}) {
   const requests: string[] = []
   const handler = async (url: URL): Promise<Response> => {
@@ -217,7 +217,7 @@ function headerOf(frame: RawFrame, key: string) {
   return frame.headers.find(header => header.key === key)?.value
 }
 
-describe('Lark gateway hankhake', () => {
+describe('Lark gateway handshake', () => {
   it('opens the socket the endpoint announced and starts heartbeating', async () => {
     const mounted = await mount()
     const socket = await dial(mounted)
@@ -227,7 +227,7 @@ describe('Lark gateway hankhake', () => {
     const frames = sentFrames(mounted, socket)
     expect(frames[0]!).toMatchObject({ method: FrameType.control, service: 7 })
     expect(headerOf(frames[0]!, 'type')).toBe(MessageType.ping)
-    // The hankhake learns the bot identity before the first event.
+    // The handshake learns the bot identity before the first event.
     expect(mounted.bot.status).toBe(Status.ONLINE)
     expect(mounted.bot.selfId).toBe('ou_bot')
     expect(mounted.bot.user).toEqual({ id: 'ou_bot', name: 'Lark Bot', avatar: 'https://a/1.png', isBot: true })

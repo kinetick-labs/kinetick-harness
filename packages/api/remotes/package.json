@@ -103,7 +103,6 @@
     "@kinetick-labs/kh-client-ui-plugin-manager": "workspace:*",
     "@kinetick-labs/kh-office-kit": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-client-ui-session-status": "workspace:*",
     "@kinetick-labs/kh-agent-team": "workspace:*",
     "@kinetick-labs/kh-client-ui-trajectory": "workspace:*",

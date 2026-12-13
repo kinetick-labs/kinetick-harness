@@ -33,7 +33,7 @@ Do not install another lark-cli or run `lark-cli update`.
 - `lark-okr`: Feishu OKR: view and edit cycles, objectives, key results, alignments, metrics, and progress records.
 - `lark-openapi-explorer`: Feishu native OpenAPI exploration: find and call OpenAPI endpoints the CLI does not wrap when no other guide or registered command fits.
 - `lark-shared`: lark-cli setup and auth: login, status, and logout, user versus bot identity, business-domain permissions, missing scopes, revoking authorization, and `_notice` JSON.
-- `lark-sheets`: Feishu Sheets: create and edit spreakheets, sheet and row or column structure, cell values, formulas, styles, charts, pivot tables, conditional formats, filters, and Excel or CSV import and export; Base belongs to `lark-base`, and searching Drive for a sheet to `lark-drive`.
+- `lark-sheets`: Feishu Sheets: create and edit spreadsheets, sheet and row or column structure, cell values, formulas, styles, charts, pivot tables, conditional formats, filters, and Excel or CSV import and export; Base belongs to `lark-base`, and searching Drive for a sheet to `lark-drive`.
 - `lark-skill-maker`: create custom lark-cli skills that wrap Feishu API operations or multi-step flows.
 - `lark-slides`: Feishu Slides: create presentations, read slide content, and create, delete, read, or partially replace pages; whiteboards inside documents belong to `lark-whiteboard`.
 - `lark-task`: Feishu Tasks: create and update tasks and their status, subtasks, task lists, assignees, attachments, and task agents.

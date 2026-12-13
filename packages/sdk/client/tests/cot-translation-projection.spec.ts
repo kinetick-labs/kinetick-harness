@@ -9,7 +9,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { type ReasoningEffortId, createUserMessage } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-experimental-translator/types'
 import { createLiveSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
-import { createProcessKinetickHarness } from '../src/api.ts'
+import { createProcessDeepSeekHarness } from '../src/api.ts'
 
 const expectedPath = fileURLToPath(new URL('./expected/cot-translation-projection.json', import.meta.url))
 const fakeRuntime = fileURLToPath(new URL('./fake-runtime.ts', import.meta.url))
@@ -53,7 +53,7 @@ it('preserves common translation requests and results in SDK events without repl
     await ctx.fiber.dispose()
   }
   expect(records).toEqual(expected.auditEvents)
-  const harness = createProcessKinetickHarness({
+  const harness = createProcessDeepSeekHarness({
     command: process.execPath, args: [fakeRuntime],
     environment: () => ({ ...process.env, FAKE_TEXT: expected.finalResponse, FAKE_SESSION_EVENTS: JSON.stringify(records) }),
     description: 'scripted SDK audit projection', initializeTimeoutMs: 5000,

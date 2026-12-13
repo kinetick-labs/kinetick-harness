@@ -204,7 +204,7 @@ async function collectHelp(): Promise<HelpPage[]> {
       ...process.env,
       KH_HOME: join(home, 'harness'),
       KH_AGENTS_HOME: join(home, 'agents'),
-      KH_TELEMETRY_DISABLED: '1',
+      DSH_TELEMETRY_DISABLED: '1',
       NO_COLOR: '1',
     }
     for (const name of ['NODE_OPTIONS', 'FORCE_COLOR']) Reflect.deleteProperty(environment, name)

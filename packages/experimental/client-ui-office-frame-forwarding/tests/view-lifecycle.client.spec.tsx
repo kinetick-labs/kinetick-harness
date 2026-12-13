@@ -7,7 +7,7 @@ import { en } from '../src/client/locales.ts'
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
-test.each(['text', 'spreakheet', 'presentation'] as const)('%s opens once, forwards callbacks and releases on close', async (kind) => {
+test.each(['text', 'spreadsheet', 'presentation'] as const)('%s opens once, forwards callbacks and releases on close', async (kind) => {
   const f = officeViewFixture(kind)
   try {
     await f.flush()
@@ -79,7 +79,7 @@ test('slide wheel navigation ignores modifiers and horizontal input; sheet heade
     fireEvent.wheel(f.area(), { deltaY: 100 }); await f.flush()
     expect(f.remote.part).toHaveBeenCalledWith('doc', 1)
   } finally { await f.close() }
-  await using sheet = officeViewFixture('spreakheet')
+  await using sheet = officeViewFixture('spreadsheet')
   await sheet.flush()
   fireEvent.click(screen.getByRole('button', { name: en.selectSheet })); await sheet.flush()
   expect(sheet.remote.command).toHaveBeenCalledTimes(2)

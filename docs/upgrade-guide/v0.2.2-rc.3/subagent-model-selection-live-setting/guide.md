@@ -5,7 +5,6 @@ description: "Subagent model selection reads the current Host setting at each ca
 
 # Read subagent model selection from the current setting
 
-English | [中文](guide.zh.md)
 
 ## Change
 

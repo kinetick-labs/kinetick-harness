@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-pwsh-sandbox
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-pwsh-sandbox` is the sandbox-consuming PowerShell executor: every command runs as a fresh `pwsh -Command` process confined through the `ctx.sandbox` capability, with the selected mode, enforcement, and denial facts stamped on each settled result. On Windows the sandbox seam resolves to the ACL restricted-token runner chain; on Linux and macOS it uses bwrap, Landlock, or Seatbelt. When no runner can enforce a confined mode, the call fails closed with a structured `SANDBOX_UNAVAILABLE` error rather than running unconfined. It is the pwsh twin of `kh-bash-sandbox`, mirroring it call-for-call.
@@ -41,7 +39,7 @@ Choose it when a deployment needs file-level confinement for PowerShell commands
 
 ### Minimal configuration
 
-On Windows, mount the ACL restricted-token provider; on Linux and macOS, mount the local runner provider instead. The executor's own config is the local pwsh executor's knobs verbatim; the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-pwsh-sandbox) is the exhaustive source.
+On Windows, mount the ACL restricted-token provider; on Linux and macOS, mount the local runner provider instead. The executor's own config is the local pwsh executor's knobs verbatim; the generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-pwsh-sandbox) is the exhaustive source.
 
 ```yaml
 - id: sandbox
@@ -133,7 +131,6 @@ None directly; the denial surface belongs to the tool layer.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when this executor is only a partial boundary on Windows. They are current package constraints, not a roadmap.
 

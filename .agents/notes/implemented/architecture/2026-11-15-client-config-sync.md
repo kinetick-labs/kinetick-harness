@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-15-client-config-sync.zh.md)
 
 ## Problem
 

@@ -680,7 +680,7 @@ export async function apply(ctx: Context, config: Config): Promise<() => Promise
     }
     disposed = true
     // The claim goes last: a successor that took it now would register the same shares while this
-    // host's worker is still stopping its registrations, and the hankhake it is finishing would
+    // host's worker is still stopping its registrations, and the handshake it is finishing would
     // then overwrite the successor's registration.
     try {
       await tunnel.dispose(() => { viewerRead.close() })

@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-11-24-session-auto-resume-source
 
-English | [中文](2026-11-24-session-auto-resume-source.zh.md)
 
 ## Summary
 

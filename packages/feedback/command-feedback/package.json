@@ -52,7 +52,6 @@
   "peerDependencies": {
     "@kinetick-labs/kh-commands": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@kinetick-labs/kh-anonymous-user-id": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-typert-protocol": "workspace:*"
   },
@@ -69,7 +68,6 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
-    "@kinetick-labs/kh-anonymous-user-id": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*"

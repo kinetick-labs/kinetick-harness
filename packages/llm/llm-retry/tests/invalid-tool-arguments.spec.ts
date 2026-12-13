@@ -6,7 +6,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
@@ -62,7 +62,7 @@ it('retries invalid Kinetick tool arguments under the default retry codes and co
   cleanups.push(() => ctx.fiber.dispose())
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(LlmKinetick, {
+  await ctx.plugin(LlmDeepSeek, {
     baseURL: server.url,
     retryPolicy: { mode: 'normal', backoff: { initialDelayMs: 1, maxDelayMs: 1, jitterRatio: 0 } },
   })

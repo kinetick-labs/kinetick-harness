@@ -8,7 +8,7 @@ import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import * as ToolTodo from '@kinetick-labs/kh-tool-todo'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import ToolResultPruner from '@kinetick-labs/kh-compaction-tool-result-pruner'
@@ -72,7 +72,7 @@ export async function codingHarness(workdir: string, options: CodingHarnessOptio
   })
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(LlmKinetick, {
+  await ctx.plugin(LlmDeepSeek, {
     ...options.modelContextWindow === undefined && options.modelMaxTokens === undefined ? {} : {
       models: [{
         id: 'deepseek-v4-flash',

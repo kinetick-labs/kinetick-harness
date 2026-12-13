@@ -287,6 +287,7 @@ describe('Session fork failures', () => {
     await ctx.fiber.dispose()
   })
 
+
   it('carries the composed Agent preset into the child metadata', async () => {
     const ctx = await baseContext()
     ctx.provide('workspaceRegistry', { list: () => [] } as never)

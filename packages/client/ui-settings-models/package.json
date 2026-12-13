@@ -57,7 +57,6 @@
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-remote-mock": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-util-text-search": "workspace:*",
     "@kinetick-labs/kh-client-config": "workspace:*"
   },

@@ -5,7 +5,6 @@ description: "LiveShare offers share viewers no plugin method until the plugin m
 
 # LiveShare plugin methods wait for the plugin manager's bundle list
 
-English | [中文](guide.zh.md)
 
 ## Change
 

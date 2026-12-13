@@ -501,7 +501,7 @@ describe('liveshare owner host', () => {
 
   it('keeps the claim until the worker has stopped registering its shares', async () => {
     // A successor that takes the claim while this worker is still stopping would register the same
-    // shares, and the hankhake this host is finishing could overwrite that registration.
+    // shares, and the handshake this host is finishing could overwrite that registration.
     const upgrades: GatewayUpgrade[] = []
     const relay = new WebSocketServer({ host: '127.0.0.1', port: 0 })
     await new Promise<void>((resolve) => { relay.once('listening', resolve) })

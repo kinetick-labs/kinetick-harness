@@ -5,7 +5,6 @@ description: "Session data moves into the new `@kinetick-labs/kh-session-data` l
 
 # Agent sessions are created, opened, and forked through Session data
 
-English | [中文](guide.zh.md)
 
 ## Change
 

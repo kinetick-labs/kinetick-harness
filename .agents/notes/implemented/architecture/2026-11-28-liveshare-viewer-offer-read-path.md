@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-28-liveshare-viewer-offer-read-path.zh.md)
 
 ## Problem
 

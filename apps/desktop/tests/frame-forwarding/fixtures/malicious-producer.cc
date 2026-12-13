@@ -134,10 +134,10 @@ static RawChannel connect_raw(const Endpoint& endpoint) {
   send_raw(listener, outbound);
   mach_port_deallocate(mach_task_self(), listener);
   RawMessage response;
-  if (!receive_raw(channel.local, 10000, response)) throw std::runtime_error("receiver did not answer the hankhake");
-  if (packet_kind(response) != ready || !response.port.name) throw std::runtime_error("hankhake refused");
+  if (!receive_raw(channel.local, 10000, response)) throw std::runtime_error("receiver did not answer the handshake");
+  if (packet_kind(response) != ready || !response.port.name) throw std::runtime_error("handshake refused");
   channel.connection = parse_connection(response.wire.token);
-  if (!channel.connection) throw std::runtime_error("hankhake returned no connection identifier");
+  if (!channel.connection) throw std::runtime_error("handshake returned no connection identifier");
   // The descriptor is the receiver's connection port; this producer keeps the send right it received.
   channel.remote = response.port.name;
   return channel;
@@ -211,7 +211,7 @@ int main(int argc, char** argv) {
     }
     if (mode == "mach-forged-notice-listener") {
       // Forged dead-name and no-senders notices carrying send-once reply rights, sent straight to the listener port
-      // without a hankhake. The receiver must destroy every reply right so the sender observes send-once notices.
+      // without a handshake. The receiver must destroy every reply right so the sender observes send-once notices.
       auto endpoint = parse_endpoint(argv[1]);
       mach_port_t listener = MACH_PORT_NULL;
       if (bootstrap_look_up(bootstrap_port, endpoint.name.c_str(), &listener) != KERN_SUCCESS) throw std::runtime_error("listener lookup failed");
@@ -295,7 +295,7 @@ int main(int argc, char** argv) {
     Packet greeting; greeting.kind = hello; greeting.max_frames = hello_capabilities;
     std::snprintf(greeting.token, sizeof(greeting.token), "%s", endpoint.token.c_str()); send(*channel, greeting);
     auto readyPacket = receive(*channel);
-    if (readyPacket.kind != ready) throw std::runtime_error("hankhake refused");
+    if (readyPacket.kind != ready) throw std::runtime_error("handshake refused");
     channel->bind_connection(parse_connection(readyPacket.token));
     if (mode == "foreign") {
       channel->bind_connection(channel->connection() + 1);

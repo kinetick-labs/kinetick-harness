@@ -95,7 +95,7 @@ async function dump(
     builtBin, '--profile', profileName, format, ...args,
   ], {
     cwd: fixture.root,
-    env: { ...env, KH_HOME: fixture.home, KH_TELEMETRY_DISABLED: '1' },
+    env: { ...env, KH_HOME: fixture.home },
     extendEnv: false,
     input: '',
     timeout: processTimeoutMs,

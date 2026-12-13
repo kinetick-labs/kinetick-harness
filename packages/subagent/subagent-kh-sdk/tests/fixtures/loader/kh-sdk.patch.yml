@@ -53,7 +53,6 @@
         provider: mock
         model: mock-routed
         env:
-          KH_TELEMETRY_DISABLED: '1'
           KH_TEST_CHILD_FAILURE: !!js String(process.env.KH_TEST_CHILD_FAILURE ?? '')
 
 - id: sandbox-policy

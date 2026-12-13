@@ -5,7 +5,6 @@ description: "Component Factories now wrap their output and caller-selected loca
 
 # DOM roots for Component Factories
 
-English | [中文](guide.zh.md)
 
 ## Change
 

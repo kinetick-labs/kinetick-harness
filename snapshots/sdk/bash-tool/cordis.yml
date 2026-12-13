@@ -24,6 +24,8 @@
     toolName: subagent
     maxDepth: 1
 
-- id: session-log-deepseek
+- id: agent-default-model
+  name: '@kinetick-labs/kh-agent-default-model'
   config:
-    enabled: false
+    provider: deepseek-official
+    model: deepseek-flash

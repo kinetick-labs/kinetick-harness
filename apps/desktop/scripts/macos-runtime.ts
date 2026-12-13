@@ -12,7 +12,7 @@ import { signMacOSRuntimeCode, verifyMacOSNotarizedApplication, verifyMacOSRunti
 
 const MACH_O_MAGICS = new Set(['cafebabe', 'cafebabf', 'cefaedfe', 'cffaedfe', 'feedface', 'feedfacf', 'bebafeca', 'bfbafeca'])
 /**
- * The notarized Computer Use helper bundle containing a runtime path, as staged by `scripts/cua-helper/stage.ts`:
+ * The notarized Computer Use helper bundle containing a runtime path:
  * `native/bin/darwin-<arch>/<generation>/<name>.app`. Other bundles, such as LibreOffice's unsigned application,
  * are not matched and keep per-file runtime signing.
  */

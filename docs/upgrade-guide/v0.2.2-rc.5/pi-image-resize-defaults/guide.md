@@ -4,7 +4,6 @@ description: "Request-image byte limits are enforced after encoding, and Kinetic
 ---
 # Request-image byte limits
 
-English | [中文](guide.zh.md)
 
 ## Change
 

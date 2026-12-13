@@ -11,7 +11,7 @@ import type { Agent } from '@kinetick-labs/kh-agent'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
 import LocalCredentialProvider from '@kinetick-labs/kh-credentials-local'
 import { createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY } from '@kinetick-labs/kh-launch-environment'
-import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import * as AccountRoute from '@kinetick-labs/kh-llm-deepseek-account'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
@@ -19,7 +19,7 @@ import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import WebRuntime, { WebError, type WebSearchResult } from '@kinetick-labs/kh-web'
 import {
-  KinetickSearchProvider,
+  DeepSeekSearchProvider,
   DEEPSEEK_PROVIDER_ID,
 } from '@kinetick-labs/kh-web-search-deepseek'
 import * as deepseekPlugin from '@kinetick-labs/kh-web-search-deepseek'
@@ -28,15 +28,15 @@ import type { AnthropicResponse } from '@kinetick-labs/kh-web-search-deepseek/sr
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
 
 /** Construct the provider over a fixed options value; production passes a live thunk. */
-import type { KinetickSearchProviderOptions } from '@kinetick-labs/kh-web-search-deepseek'
+import type { DeepSeekSearchProviderOptions } from '@kinetick-labs/kh-web-search-deepseek'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
-const searchProvider = (options: KinetickSearchProviderOptions): KinetickSearchProvider =>
-  new KinetickSearchProvider(() => options)
+const searchProvider = (options: DeepSeekSearchProviderOptions): DeepSeekSearchProvider =>
+  new DeepSeekSearchProvider(() => options)
 
 /** The provider's credential resolver. */
-type Authorize = NonNullable<KinetickSearchProviderOptions['authorize']>
+type Authorize = NonNullable<DeepSeekSearchProviderOptions['authorize']>
 
 /**
  * A resolver releasing the account sign-in over `token`, as `ctx.deepseekAuth` releases one, with `reject` observing
@@ -237,7 +237,7 @@ describe('mapAnthropicResponse', () => {
   })
 })
 
-describe('KinetickSearchProvider availability', () => {
+describe('DeepSeekSearchProvider availability', () => {
   it('is unavailable without a key', () => {
     expect(searchProvider({ ...options, apiKey: '' }).available()).toBe(false)
   })
@@ -262,7 +262,7 @@ describe('KinetickSearchProvider availability', () => {
   })
 })
 
-describe('KinetickSearchProvider request mapping', () => {
+describe('DeepSeekSearchProvider request mapping', () => {
   it.each(['bad key', '非法密钥'])('rejects malformed referenced keys before a legacy request: %s', async (value) => {
     const ctx = new Context()
     const fetchMock = vi.fn()
@@ -316,7 +316,7 @@ describe('KinetickSearchProvider request mapping', () => {
   })
 })
 
-describe('KinetickSearchProvider account authentication', () => {
+describe('DeepSeekSearchProvider account authentication', () => {
   /** Stub fetch and read back the endpoint and headers of its first call. */
   function captureFetch() {
     // The provider always passes the endpoint as a string.
@@ -419,7 +419,7 @@ describe('KinetickSearchProvider account authentication', () => {
   const ACCOUNT_SIGNED_OUT = 'The Kinetick account signed out before this web search finished. Guide the user to sign in to Kinetick'
     + ' again; the search endpoint does not need changing.'
   /** A provider authenticating with an account credential whose sign-out signal is `revoked`. */
-  const signedIn = (revoked: AbortSignal): KinetickSearchProvider =>
+  const signedIn = (revoked: AbortSignal): DeepSeekSearchProvider =>
     searchProvider({ ...options, authorize: accountCredential(async () => 'account-token', undefined, revoked) })
 
   it('ends an open search when the account signs out and reports sign-in guidance instead of a cancellation', async () => {
@@ -517,7 +517,7 @@ describe('KinetickSearchProvider account authentication', () => {
   })
 })
 
-describe('KinetickSearchProvider settings changes mid-search', () => {
+describe('DeepSeekSearchProvider settings changes mid-search', () => {
   it('serves one search from one section even when settings land during credential resolution', async () => {
     // The section the search starts on, and the one a user commits while the
     // credential is still resolving.
@@ -531,7 +531,7 @@ describe('KinetickSearchProvider settings changes mid-search', () => {
     const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init: RequestInit = {}) => jsonResponse(searchResponse()))
     vi.stubGlobal('fetch', fetchMock)
 
-    const provider = new KinetickSearchProvider(() => ({ ...current, authorize: keyCredential(resolveApiKey) }))
+    const provider = new DeepSeekSearchProvider(() => ({ ...current, authorize: keyCredential(resolveApiKey) }))
     const search = provider.search({ query: 'q' })
     await vi.waitFor(() => { expect(typeof commitSettings).toBe('function') })
     commitSettings()
@@ -546,7 +546,7 @@ describe('KinetickSearchProvider settings changes mid-search', () => {
   })
 })
 
-describe('KinetickSearchProvider error handling', () => {
+describe('DeepSeekSearchProvider error handling', () => {
   it('does not start credential resolution or dispatch for a pre-aborted call', async () => {
     const resolveApiKey = vi.fn(async () => 'late-key')
     const recordRequest = vi.fn()
@@ -1007,7 +1007,7 @@ describe('web-search-deepseek search readiness', () => {
 
   interface Setup {
     config?: Record<string, unknown>
-    account?: KinetickAccount
+    account?: DeepSeekAccount
     credentialsDir?: string
   }
 
@@ -1017,7 +1017,7 @@ describe('web-search-deepseek search readiness', () => {
    * @param asked - receives every URL the account is asked to authenticate.
    * @returns the account double.
    */
-  function officialOriginAccount(asked: string[] = []): KinetickAccount {
+  function officialOriginAccount(asked: string[] = []): DeepSeekAccount {
     return accountStub({ token: (url) => {
       asked.push(url)
       return new URL(url).origin === 'https://api.deepseek.com' ? 'account-token' : undefined

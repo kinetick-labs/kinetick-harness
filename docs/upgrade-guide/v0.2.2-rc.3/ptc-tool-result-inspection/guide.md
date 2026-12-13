@@ -5,7 +5,6 @@ description: "Direct inspection of unchanged PTC object and array tool results u
 
 # PTC tool-result inspection and bootstrap protocol 5
 
-English | [中文](guide.zh.md)
 
 ## Change
 

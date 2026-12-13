@@ -4,7 +4,7 @@ import { attributionHeaders, LlmError } from '@kinetick-labs/kh-llm'
 import type { ImageMediaType } from '@kinetick-labs/kh-attachment'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { retryAfterMs } from './transport.ts'
-import type { KinetickFileId as KinetickFileIdType } from './file-id.ts'
+import type { DeepSeekFileId as DeepSeekFileIdType } from './file-id.ts'
 import { messagesApiRoot, MESSAGES_FILES_BETA } from './messages-api.ts'
 
 /** Minimum provider-supported file lifetime. */
@@ -19,8 +19,8 @@ export const MAX_STORED_FILE_COUNT = 10_000
 export const MAX_STORED_FILE_BYTES = 25 * 1024 * 1024 * 1024
 
 /** Validated provider file metadata. */
-export interface KinetickFileObject {
-  id: KinetickFileIdType
+export interface DeepSeekFileObject {
+  id: DeepSeekFileIdType
   bytes: number
   createdAt: number
   filename: string
@@ -29,15 +29,15 @@ export interface KinetickFileObject {
 }
 
 /** One page returned by `GET /files`. */
-export interface KinetickFilePage {
-  data: KinetickFileObject[]
-  firstId?: KinetickFileIdType
-  lastId?: KinetickFileIdType
+export interface DeepSeekFilePage {
+  data: DeepSeekFileObject[]
+  firstId?: DeepSeekFileIdType
+  lastId?: DeepSeekFileIdType
   hasMore: boolean
 }
 
 /** Files API operation failure with its HTTP status retained for recovery policy. */
-export class KinetickFilesError extends LlmError {
+export class DeepSeekFilesError extends LlmError {
   /** Parsed provider detail used only for error classification. */
   readonly detail: string
 
@@ -56,7 +56,7 @@ export class KinetickFilesError extends LlmError {
         : status >= 500
           ? 'SERVER'
           : 'FILES_API', { status, ...wait === undefined ? {} : { providerRetryAfterMs: wait } })
-    this.name = 'KinetickFilesError'
+    this.name = 'DeepSeekFilesError'
     this.detail = detail
   }
 }
@@ -66,8 +66,8 @@ export class KinetickFilesError extends LlmError {
  * @param error - Files API operation failure.
  * @returns whether one bounded remote cleanup and upload retry may recover.
  */
-export function isFilesQuotaError(error: unknown): error is KinetickFilesError {
-  return error instanceof KinetickFilesError
+export function isFilesQuotaError(error: unknown): error is DeepSeekFilesError {
+  return error instanceof DeepSeekFilesError
     && /(?:quota|storage|stored files|file count|too many files)/iu.test(error.detail)
 }
 
@@ -95,7 +95,7 @@ async function responseJson(response: Response, operation: string): Promise<unkn
   }
 }
 
-function parseFileObject(value: unknown, operation: string): KinetickFileObject {
+function parseFileObject(value: unknown, operation: string): DeepSeekFileObject {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) throw invalidResponse(operation)
   const wire = value as Record<string, unknown>
   const createdAt = typeof wire.created_at === 'string' ? Math.floor(Date.parse(wire.created_at) / 1_000) : NaN
@@ -109,7 +109,7 @@ function parseFileObject(value: unknown, operation: string): KinetickFileObject 
     throw invalidResponse(operation)
   }
   return {
-    id: brandString<KinetickFileIdType>(wire.id),
+    id: brandString<DeepSeekFileIdType>(wire.id),
     bytes: wire.size_bytes,
     createdAt,
     filename: wire.filename,
@@ -131,7 +131,7 @@ function providerErrorDetail(value: unknown): { message?: string; detail: string
 }
 
 /** Direct Files client retaining the configured URL root and refusing redirects before credentials can leave its origin. */
-export class KinetickFilesClient {
+export class DeepSeekFilesClient {
   private readonly baseURL: string
   private readonly authHeaders: Readonly<Record<string, string>>
   private readonly fetchImpl: typeof fetch
@@ -170,7 +170,7 @@ export class KinetickFilesClient {
       // A status remains sufficient to report the provider failure.
     }
     const { message, detail } = providerErrorDetail(parsed)
-    throw new KinetickFilesError(
+    throw new DeepSeekFilesError(
       message ?? `Kinetick Files API error (HTTP ${response.status})`,
       response.status,
       detail,
@@ -190,7 +190,7 @@ export class KinetickFilesClient {
     filename: string
     expiresAfterSeconds: number
     signal?: AbortSignal
-  }): Promise<KinetickFileObject & { expiresAt: number }> {
+  }): Promise<DeepSeekFileObject & { expiresAt: number }> {
     if (input.data.byteLength > MAX_FILE_UPLOAD_BYTES) {
       throw new LlmError('Kinetick Files API upload exceeds 128 MiB.', 'INVALID_REQUEST')
     }
@@ -214,10 +214,10 @@ export class KinetickFilesClient {
    * @returns the validated page with null cursors omitted.
    */
   async list(options: {
-    after?: KinetickFileIdType
+    after?: DeepSeekFileIdType
     limit?: number
     signal?: AbortSignal
-  } = {}): Promise<KinetickFilePage> {
+  } = {}): Promise<DeepSeekFilePage> {
     const query = new URLSearchParams()
     if (options.after !== undefined) query.set('after_id', options.after)
     if (options.limit !== undefined) query.set('limit', String(options.limit))
@@ -234,8 +234,8 @@ export class KinetickFilesClient {
     }
     return {
       data: wire.data.map(item => parseFileObject(item, 'list')),
-      ...typeof firstId === 'string' ? { firstId: brandString<KinetickFileIdType>(firstId) } : {},
-      ...typeof lastId === 'string' ? { lastId: brandString<KinetickFileIdType>(lastId) } : {},
+      ...typeof firstId === 'string' ? { firstId: brandString<DeepSeekFileIdType>(firstId) } : {},
+      ...typeof lastId === 'string' ? { lastId: brandString<DeepSeekFileIdType>(lastId) } : {},
       hasMore: wire.has_more,
     }
   }
@@ -246,7 +246,7 @@ export class KinetickFilesClient {
    * @param signal - request cancellation.
    * @returns the validated file object.
    */
-  async retrieve(fileId: KinetickFileIdType, signal?: AbortSignal): Promise<KinetickFileObject> {
+  async retrieve(fileId: DeepSeekFileIdType, signal?: AbortSignal): Promise<DeepSeekFileObject> {
     const response = await this.request(`/files/${encodeURIComponent(fileId)}`, { method: 'GET' }, signal)
     return parseFileObject(await responseJson(response, 'retrieve'), 'retrieve')
   }
@@ -256,7 +256,7 @@ export class KinetickFilesClient {
    * @param fileId - provider file identifier.
    * @param signal - request cancellation.
    */
-  async delete(fileId: KinetickFileIdType, signal?: AbortSignal): Promise<void> {
+  async delete(fileId: DeepSeekFileIdType, signal?: AbortSignal): Promise<void> {
     const response = await this.request(`/files/${encodeURIComponent(fileId)}`, { method: 'DELETE' }, signal)
     const value: unknown = await responseJson(response, 'delete')
     if (value === null || typeof value !== 'object' || Array.isArray(value)) throw invalidResponse('delete')

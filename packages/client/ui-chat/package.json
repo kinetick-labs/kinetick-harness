@@ -98,7 +98,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "@kinetick-labs/kh-settings": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-client-ui-file-drag": "workspace:*",
     "@kinetick-labs/kh-client-ui-context-menu": "workspace:*"
   },

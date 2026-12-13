@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-13-no-new-cordis-root-reads.zh.md)
 
 ## Problem
 

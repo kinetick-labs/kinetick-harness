@@ -19,7 +19,7 @@ import AuthorizationService from '@kinetick-labs/kh-authorization'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import LocalCredentials from '@kinetick-labs/kh-credentials-local'
-import KinetickAccount, { type AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
+import DeepSeekAccount, { type AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
 import LlmRuntime, { type StreamChunk } from '@kinetick-labs/kh-llm'
 import * as AccountRoute from '@kinetick-labs/kh-llm-deepseek-account'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
@@ -115,7 +115,7 @@ async function boot(origin: string) {
     ['@kinetick-labs/kh-agent', { module: AgentRegistry }], ['@kinetick-labs/kh-agent-loop', { module: AgentLoop, config: { agents: [] } }],
     ['@kinetick-labs/kh-credentials-local', { module: LocalCredentials, config: { path: join(home, '.credentials.yaml'), watch: false } }],
     ['@kinetick-labs/kh-authorization', { module: AuthorizationService }],
-    ['@kinetick-labs/kh-deepseek-account', { module: KinetickAccount, config: {
+    ['@kinetick-labs/kh-deepseek-account', { module: DeepSeekAccount, config: {
       platformOrigin: origin, inferenceOrigin: origin, allowLoopbackHttp: true, logoutRetryDelayMs: 1,
     } }],
     ['@kinetick-labs/kh-deepseek-auth', { module: KinetickAuth }],

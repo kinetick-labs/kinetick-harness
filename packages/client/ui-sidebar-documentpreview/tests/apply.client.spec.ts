@@ -110,7 +110,7 @@ describe('ui-sidebar-documentpreview apply', () => {
       ['sidebar.right.tab.document', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office', 'sidebarOffice', OfficeBody],
       ['sidebar.right.tab.document.office.pdf', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office', 'sidebarPdf', LazyPdfBody],
       ['sidebar.right.tab.document', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/excel', 'sidebarExcel', LazyExcelBody],
-      ['sidebar.right.tab.document.office.spreakheet', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office', 'sidebarExcel', LazyExcelBody],
+      ['sidebar.right.tab.document.office.spreadsheet', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office', 'sidebarExcel', LazyExcelBody],
       ['sidebar.right.tab.document', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/code', 'sidebarCodePreview', CodeBody],
       ['sidebar.right.pane.tab', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/compaction', 'documentMarkdown', SummaryPreview],
       ['sidebar.right.pane.tab.title', '@kinetick-labs/kh-client-ui-sidebar-documentpreview/compaction', 'documentMarkdown', SummaryTitle],
@@ -123,7 +123,7 @@ describe('ui-sidebar-documentpreview apply', () => {
     expect(typeof registered[0]?.inject).toBe('function')
   })
 
-  it('hands the synced Excel limits to the spreakheet body, and the schema defaults while none arrived', async () => {
+  it('hands the synced Excel limits to the spreadsheet body, and the schema defaults while none arrived', async () => {
     const excel = '@kinetick-labs/kh-client-ui-sidebar-documentpreview/excel'
     const limits = { ...EXCEL_DEFAULTS, maxCells: 7 }
     const synced = await boot({ office: { ...OFFICE_DEFAULTS, maxReaders: 2 }, excel: limits })

@@ -9,7 +9,7 @@ import { LocalBashExecutor } from '@kinetick-labs/kh-bash-local'
 import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import * as Spawn from '../src/index.ts'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
@@ -34,7 +34,7 @@ export async function spawnHarness(workdir: string): Promise<Context> {
   })
   await ctx.plugin(AgentLoop, { agents: [] })
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(LlmKinetick)
+  await ctx.plugin(LlmDeepSeek)
   await ctx.plugin(LocalSubprocessRuntime)
   await ctx.plugin(BashEnvPlugin)
   await ctx.plugin(LocalBashExecutor, { cwd: workdir, timeoutMs: 30_000 })

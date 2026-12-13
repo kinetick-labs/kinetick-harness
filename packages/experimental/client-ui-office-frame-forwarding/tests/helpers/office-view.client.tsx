@@ -22,7 +22,7 @@ import { mountEnvironment } from './mount-environment.client.ts'
  * @param wire - Frame service shared with a mounted Client plugin.
  * @returns UI, typed RPC spies and compositor controls.
  */
-export function officeViewFixture(kind: 'text' | 'spreakheet' | 'presentation' = 'text', docked = false,
+export function officeViewFixture(kind: 'text' | 'spreadsheet' | 'presentation' = 'text', docked = false,
   configure?: (setup: {
     remote: Partial<OfficePreviewRemote>
     lease: ReturnType<typeof vi.fn<ConstructorParameters<typeof OfficeConnection>[2]>>
@@ -36,7 +36,7 @@ export function officeViewFixture(kind: 'text' | 'spreakheet' | 'presentation' =
   let channelNumber = 1, rx = brandString<FrameRxId>('rx')
   const nativeView = () => ({ rx, frameTimeoutMs: 1000 })
   const opened: OfficeOpenedDocument = { documentId: brandString<OfficeOpenedDocument['documentId']>('doc'),
-    format: kind === 'text' ? 'docx' : kind === 'spreakheet' ? 'xlsx' : 'pptx', version: 'v1',
+    format: kind === 'text' ? 'docx' : kind === 'spreadsheet' ? 'xlsx' : 'pptx', version: 'v1',
     nativeView: nativeView(),
     rendering: { operationTimeoutMs: 30000, overscanViewports: 0.5, reanchorHysteresis: 0.25, zoomSettleMs: 120, creditRetryLimit: 3,
       maxPagePreviewBytes: 1048576 },

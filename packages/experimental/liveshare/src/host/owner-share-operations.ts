@@ -318,13 +318,13 @@ export function createOwnerShareOperations(deps: OwnerShareOperationDeps): Owner
 
   async function reconnect(share: OwnerShare): Promise<void> {
     const { shareId } = share
-    // A gateway hankhake can create a missing Relay row. Only reconnect a row the Relay still serves.
+    // A gateway handshake can create a missing Relay row. Only reconnect a row the Relay still serves.
     const authority = await relay.readRelayAuthority(share)
     const current = reconnectableShare(shareId)
     if (current.online) return
     const sessionMode = relay.drivableModeOf(shareId)
     if (!authority.ok) {
-      // The Relay no longer serves this row and no hankhake will create it again, so retrying the
+      // The Relay no longer serves this row and no handshake will create it again, so retrying the
       // link cannot succeed and the manager offers no further button.
       if (authority.failure === 'missing') {
         throw new RemoteError('liveshareShares/share-not-found', `share ${shareId} is no longer published on ${current.relay}`, { shareId })

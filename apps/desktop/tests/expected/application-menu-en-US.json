@@ -32,7 +32,7 @@
   },
   {
     "role": "hide",
-    "label": "Hide Kinetick Harness"
+    "label": "Hide KinetickHarness"
   },
   {
     "role": "hideOthers",
@@ -47,6 +47,6 @@
   },
   {
     "role": "quit",
-    "label": "Quit Kinetick Harness"
+    "label": "Quit KinetickHarness"
   }
 ]

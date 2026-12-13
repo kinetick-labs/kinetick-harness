@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-26-package-local-chunk-dependencies.zh.md)
 
 ## Problem
 

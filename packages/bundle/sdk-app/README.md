@@ -5,8 +5,6 @@ kind: "package-bundle"
 
 # `@kinetick-labs/kh-sdk-app`
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 The SDK stdio application as a `kh` profile bundle over [`kh-base`](../base/README.md). It inherits the base's disabled module-HMR policy; its patch mounts an app-owned zero-option command provider, and starts [`kh-sdk-jsonrpc-server`](../../sdk/server/README.md) only after that provider accepts the invocation. `kh --profile sdk --help` therefore writes help and exits without claiming stdin or stdout. The standalone [`sdk-minimal`](../sdk-minimal/README.md) bundle reuses the same startup provider with its own profile name.
@@ -76,7 +74,6 @@ Enabling `plugin_manager` changes the tool-schema prefix from earlier SDK versio
 - **Configuration changes require restart** — the `sdk-app` bundle disables HMR in YAML so one stdio connection never observes a replacement server or Agent dependency.
 - **MCP servers can miss the first prompt** — the profile sets `sdk-jsonrpc-server.startupWaitMs` to 5000, so `initialize` waits at most 5 seconds for managed servers in their first connection attempt; a profile patch can change it, and `0` skips the wait. A server still connecting after that, or added later, joins the tool list when it connects, so earlier requests reach the model without its tools.
 - **No OAuth authorization in the SDK** — starting an authorization requires a Web server; authorize the server in Desktop with the same KH home, or configure a header template instead.
-
 
 <a id="dev-note"></a>
 ### Dev Note

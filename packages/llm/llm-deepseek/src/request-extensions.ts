@@ -1,8 +1,8 @@
 /** Prepare plugin-contributed request fields and commit their delivery after HTTP acceptance. */
 
 import { errorChain, LlmError } from '@kinetick-labs/kh-llm'
-import type { KinetickLlmApiExtensionRequest, PreparedKinetickLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { KinetickAdapterOptions } from './types.ts'
+import type { DeepSeekLlmApiExtensionRequest, PreparedDeepSeekLlmApiExtensions } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { DeepSeekAdapterOptions } from './types.ts'
 
 /**
  * Merge contributions without replacing Messages fields. A rejected preparation or
@@ -19,13 +19,13 @@ import type { KinetickAdapterOptions } from './types.ts'
  * @returns HTTP payload and a commit to invoke only after a successful HTTP response.
  */
 export async function prepareRequestExtensions(
-  body: KinetickLlmApiExtensionRequest['body'],
-  options: Omit<KinetickLlmApiExtensionRequest, 'body'>,
-  prepare: KinetickAdapterOptions['prepareExtensions'],
+  body: DeepSeekLlmApiExtensionRequest['body'],
+  options: Omit<DeepSeekLlmApiExtensionRequest, 'body'>,
+  prepare: DeepSeekAdapterOptions['prepareExtensions'],
   onOmitted: (fields: readonly string[], error: unknown) => void,
   onUnaccepted: (error: unknown) => void,
 ): Promise<{ payload: string; accept(): Promise<void> }> {
-  let extensions: PreparedKinetickLlmApiExtensions
+  let extensions: PreparedDeepSeekLlmApiExtensions
   try {
     extensions = await prepare({ body, ...options })
   } catch (error) {

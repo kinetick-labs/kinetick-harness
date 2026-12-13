@@ -29,7 +29,8 @@ declare module '@deepseek-ai/cordis' {
      * Collect the Timeline installations that can manage one Agent; the
      * nearest one in the Agent's scope chain owns its planning tools. Each
      * installation answers with its own record.
-     * Scope-filtered dispatch (`@kinetick-labs/kh-scope`): an installation in a preset or Agent scope answers only for Agents in that scope.
+     * Scope-filtered dispatch (`@kinetick-labs/kh-scope`): an installation in a preset or
+     * Agent scope answers only for Agents in that scope.
      * @param installations - receives each answering installation's record.
      * @mode emit
      */

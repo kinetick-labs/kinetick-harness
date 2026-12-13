@@ -38,11 +38,11 @@ export const ENVIRONMENT_PROTOCOL_VERSION: EnvironmentProtocolVersion = { major:
  */
 export const ENVIRONMENT_CAPABILITIES: readonly string[] = []
 
-/** Capability names this host requires of every daemon; either end refuses a hankhake with a daemon that lacks one. */
+/** Capability names this host requires of every daemon; either end refuses a handshake with a daemon that lacks one. */
 export const ENVIRONMENT_REQUIRED_CAPABILITIES: readonly string[] = []
 
 /**
- * Code of a hankhake whose two ends cannot work together: different protocol majors, or a daemon that lacks a
+ * Code of a handshake whose two ends cannot work together: different protocol majors, or a daemon that lacks a
  * capability the host requires. The connection closes before either end sends a run.
  */
 export const ENVIRONMENT_PROTOCOL_UNSUPPORTED = 'ENVIRONMENT_PROTOCOL_UNSUPPORTED'
@@ -65,7 +65,7 @@ export interface EnvironmentDaemonIdentity {
   readonly path: string
 }
 
-/** What one end of a refused hankhake knows about both ends. */
+/** What one end of a refused handshake knows about both ends. */
 export interface ProtocolRefusal {
   /** This end: its package version, protocol and the capabilities it requires of the daemon. */
   readonly host: {
@@ -96,7 +96,7 @@ function describeCapabilities(names: readonly string[]): string {
 }
 
 /**
- * Compose the message of a refused hankhake. Both ends build it from what they know, so the same facts are named
+ * Compose the message of a refused handshake. Both ends build it from what they know, so the same facts are named
  * whether the daemon or the host made the decision.
  * @param facts - both ends' versions, protocols and capability lists.
  * @returns the message: both versions and protocols, the missing capabilities, the artifact path and the action.
@@ -117,7 +117,7 @@ export function protocolUnsupportedMessage(facts: ProtocolRefusal): string {
 
 /**
  * Smallest `maxFrameBytes` and `maxMessageBytes` a connection accepts, so that every `part` frame carries message bytes
- * and every hankhake message fits.
+ * and every handshake message fits.
  */
 export const MIN_LIMIT_BYTES = 1024
 

@@ -5,7 +5,6 @@ description: "Third-party replacements of built-in General Settings rows must ta
 
 # Built-in General Settings rows use group item slots
 
-English | [中文](guide.zh.md)
 
 ## Change
 

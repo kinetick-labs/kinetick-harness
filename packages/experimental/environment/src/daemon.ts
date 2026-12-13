@@ -114,12 +114,12 @@ function bannerVersion(artifact: string): string {
 }
 
 /**
- * Decide whether this daemon serves a host's hankhake.
+ * Decide whether this daemon serves a host's handshake.
  * @param request - the host's parsed `auth` request.
  * @param identity - this daemon's identity.
  * @returns the refusal, coded `ENVIRONMENT_PROTOCOL_UNSUPPORTED`, or undefined when the connection may proceed.
  */
-function hankhakeRefusal(request: AuthRequest, identity: EnvironmentDaemonIdentity): Error | undefined {
+function handshakeRefusal(request: AuthRequest, identity: EnvironmentDaemonIdentity): Error | undefined {
   const missing = missingCapabilities(request.requires, ENVIRONMENT_CAPABILITIES)
   if (request.protocol.major === ENVIRONMENT_PROTOCOL_VERSION.major && missing.length === 0) return undefined
   return Object.assign(new Error(protocolUnsupportedMessage({
@@ -316,7 +316,7 @@ export function serveConnection(options: ConnectionOptions): Promise<Error> {
     if (method === 'auth') {
       if (session !== undefined) throw new Error('Execution environment connection is already authenticated')
       const request = authRequestSchema.parse(params)
-      const refusal = hankhakeRefusal(request, identity)
+      const refusal = handshakeRefusal(request, identity)
       if (refusal !== undefined) throw refusal
       const mechanism = options.mechanisms.find(accepted => request.mechanisms.includes(accepted))
       if (mechanism === undefined) {
@@ -325,7 +325,7 @@ export function serveConnection(options: ConnectionOptions): Promise<Error> {
       const { killGraceMs, ...limits } = request.limits
       peer.setLimits(limits)
       clearTimeout(deadline)
-      // The probe runs once per connection, at the hankhake that first needs its verdict.
+      // The probe runs once per connection, at the handshake that first needs its verdict.
       const capability = options.sandbox ?? daemonCapability()
       session = {
         maxMessageBytes: limits.maxMessageBytes, killGraceMs, cancelGraceMs: limits.cancelGraceMs, sandbox: capability,

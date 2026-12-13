@@ -1,6 +1,6 @@
 ---
 name: kh-ci-test-reliability
-description: Design, review, and diagnose Kinetick Harness tests and fixtures that can fail nondeterministically under CI concurrency, shared host resources, clocks, process-global state, subprocesses, network listeners, or asynchronous teardown. Use when adding or changing tests with those risks, investigating flaky CI, or reviewing test isolation; use kh-pre-push-checks separately to select outgoing commands.
+description: Design, review, and diagnose KinetickHarness tests and fixtures that can fail nondeterministically under CI concurrency, shared host resources, clocks, process-global state, subprocesses, network listeners, or asynchronous teardown. Use when adding or changing tests with those risks, investigating flaky CI, or reviewing test isolation; use kh-pre-push-checks separately to select outgoing commands.
 ---
 
 # Reliable KH CI tests
@@ -76,7 +76,7 @@ Where a timeout is the subject, keep the outer wait far larger than the timeout 
 
 A fixed sleep is not evidence that setup completed or cleanup settled.
 
-- Wait for an explicit readiness event, hankhake, state transition, owned promise, or externally observable condition.
+- Wait for an explicit readiness event, handshake, state transition, owned promise, or externally observable condition.
 - Use deferred promises or barriers to place a race at a deterministic point and prove the relevant operations overlap.
 - Use a timeout only to bound a wait, never as the condition that makes the assertion correct.
 - Do not assert scheduler-dependent ordering unless that ordering is the product behavior under test.

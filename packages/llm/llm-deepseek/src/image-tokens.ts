@@ -1,5 +1,5 @@
 /**
- * Kinetick vision-token accounting: the provider's published image-token
+ * DeepSeek vision-token accounting: the provider's published image-token
  * calculator (api-docs.deepseek.com, Token & Token Usage) ported verbatim in
  * its current `v41` configuration. The provider scales an image below
  * 544×544 total pixels up, aligns it to a 14px-patch grid, downsamples 3:1
@@ -138,7 +138,7 @@ export function deepSeekRequestImageDimensions(width: number, height: number): P
 }
 
 /**
- * Vision tokens Kinetick charges for one request image of the given
+ * Vision tokens DeepSeek charges for one request image of the given
  * dimensions.
  * @param width - positive integer request-image width in pixels.
  * @param height - positive integer request-image height in pixels.

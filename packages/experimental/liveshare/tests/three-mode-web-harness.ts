@@ -425,7 +425,7 @@ export async function bootWebOwner(options: WebOwnerOptions = {}): Promise<WebOw
     env: {
       KH_HOME: home,
       KH_AGENTS_HOME: join(cwd, '.agents'),
-      KH_TELEMETRY_DISABLED: '1',
+      DSH_TELEMETRY_DISABLED: '1',
       DEEPSEEK_API_KEY: '',
       // Diagnostic only: the fixture appends one line per adapter call to this temp file.
       BASE_LLM_LOG: join(cwd, 'base-llm.log'),

@@ -5,7 +5,6 @@ description: "`@kinetick-labs/kh-session` is no longer a plugin: compositions mo
 
 # Mount `@kinetick-labs/kh-session-store` to provide `ctx.sessions`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

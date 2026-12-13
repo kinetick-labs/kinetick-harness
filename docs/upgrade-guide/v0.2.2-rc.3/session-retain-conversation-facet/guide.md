@@ -5,7 +5,6 @@ description: "Client plugins that render a Session's Conversation retain it with
 
 # Request the `conversation` facet when rendering a Session
 
-English | [中文](guide.zh.md)
 
 ## Change
 
