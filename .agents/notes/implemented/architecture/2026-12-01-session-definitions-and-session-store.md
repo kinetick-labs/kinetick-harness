@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-12-01-session-definitions-and-session-store.zh.md)
 
 ## Problem
 

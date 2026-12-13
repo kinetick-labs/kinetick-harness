@@ -10,11 +10,11 @@ import { ToolArgsError } from '@kinetick-labs/kh-tools'
 export type OfficeOperationName = 'render' | 'convert' | 'recalculate'
 
 /** Document family selected by an input extension. */
-export type OfficeFamily = 'text' | 'spreadsheet' | 'presentation' | 'pdf'
+export type OfficeFamily = 'text' | 'spreakheet' | 'presentation' | 'pdf'
 
 const FAMILIES: Readonly<Record<string, OfficeFamily>> = {
   doc: 'text', docx: 'text', odt: 'text',
-  xls: 'spreadsheet', xlsx: 'spreadsheet', ods: 'spreadsheet',
+  xls: 'spreakheet', xlsx: 'spreakheet', ods: 'spreakheet',
   ppt: 'presentation', pptx: 'presentation', odp: 'presentation',
   pdf: 'pdf',
 }
@@ -22,7 +22,7 @@ const FAMILIES: Readonly<Record<string, OfficeFamily>> = {
 /** Conversion outputs per input family. */
 export const CONVERSION_OUTPUTS: Readonly<Record<Exclude<OfficeFamily, 'pdf'>, readonly OfficeConversionFormat[]>> = {
   text: ['pdf', 'docx', 'odt', 'txt'],
-  spreadsheet: ['pdf', 'xlsx', 'ods', 'csv'],
+  spreakheet: ['pdf', 'xlsx', 'ods', 'csv'],
   presentation: ['pdf', 'pptx', 'odp'],
 }
 
@@ -99,7 +99,7 @@ export function inputFamily(operation: OfficeOperationName, path: string): Offic
   const extension = extensionOf(path)
   const family = FAMILIES[extension]
   if (operation === 'recalculate') {
-    if (family !== 'spreadsheet') throw new ToolArgsError([`cannot recalculate "${path}": recalculate accepts xls, xlsx, or ods workbooks`])
+    if (family !== 'spreakheet') throw new ToolArgsError([`cannot recalculate "${path}": recalculate accepts xls, xlsx, or ods workbooks`])
     return family
   }
   if (family === undefined || (family === 'pdf' && operation === 'convert')) {
@@ -117,13 +117,13 @@ export function inputFamily(operation: OfficeOperationName, path: string): Offic
  */
 export function checkRenderArguments(args: OfficeRenderArgs, family: OfficeFamily): void {
   if (args.pages !== undefined) {
-    if (family === 'spreadsheet') throw new ToolArgsError(['pages does not apply to spreadsheets; select sheet and range instead'])
+    if (family === 'spreakheet') throw new ToolArgsError(['pages does not apply to spreakheets; select sheet and range instead'])
     if (args.pages.length === 0 || args.pages.some(page => !Number.isSafeInteger(page) || page < 1)
       || new Set(args.pages).size !== args.pages.length) {
       throw new ToolArgsError(['pages must list distinct one-based page numbers'])
     }
   }
-  if (family !== 'spreadsheet' && args.sheet !== undefined) throw new ToolArgsError(['sheet applies only to spreadsheets'])
+  if (family !== 'spreakheet' && args.sheet !== undefined) throw new ToolArgsError(['sheet applies only to spreakheets'])
   if (args.range !== undefined && args.sheet === undefined) throw new ToolArgsError(['range requires sheet'])
   if (args.sheet !== undefined && args.sheet.trim() === '') throw new ToolArgsError(['sheet must be an exact worksheet name'])
   if (args.dpi !== undefined && (!Number.isSafeInteger(args.dpi) || args.dpi < 24 || args.dpi > 600)) {

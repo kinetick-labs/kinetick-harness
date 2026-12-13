@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-plugin-market
 
+English | [中文](README.zh.md)
 
 ## Summary
 

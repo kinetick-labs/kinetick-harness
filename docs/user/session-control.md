@@ -4,6 +4,7 @@ description: "Enable cross-Session messages in a Web profile and interpret accep
 
 # Send a message to another Session
 
+English | [中文](session-control.zh.md)
 
 ## Summary
 

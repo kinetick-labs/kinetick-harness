@@ -5,6 +5,7 @@ description: "Tool executor packages become root tool registries that ctx.tools 
 
 # Tool executors become root tool registries
 
+English | [中文](guide.zh.md)
 
 ## Change
 

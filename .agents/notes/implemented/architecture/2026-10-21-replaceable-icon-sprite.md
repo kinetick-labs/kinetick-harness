@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-21-replaceable-icon-sprite.zh.md)
 
 ## Problem
 

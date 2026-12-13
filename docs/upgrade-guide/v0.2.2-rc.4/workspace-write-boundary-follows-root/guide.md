@@ -4,6 +4,7 @@ description: "The workspace-write boundary follows the Session's working directo
 ---
 # The `workspace-write` boundary follows the Session's working directory
 
+English | [中文](guide.zh.md)
 
 ## Change
 

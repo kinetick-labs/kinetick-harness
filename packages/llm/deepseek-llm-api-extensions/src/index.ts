@@ -6,29 +6,29 @@
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import type {
-  DeepSeekLlmApiExtensionMap,
-  DeepSeekLlmApiExtensionProvider,
-  DeepSeekLlmApiExtensionRequest,
+  KinetickLlmApiExtensionMap,
+  KinetickLlmApiExtensionProvider,
+  KinetickLlmApiExtensionRequest,
   KinetickLlmApiHeaderMap,
   KinetickLlmApiHeaderProvider,
   KinetickLlmApiHeaderRequest,
-  DeepSeekLlmApiJson,
-  PreparedDeepSeekLlmApiExtensions,
+  KinetickLlmApiJson,
+  PreparedKinetickLlmApiExtensions,
 } from './types.ts'
 
 export type * from './types.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
-    deepseekLlmApiExtensions: DeepSeekLlmApiExtensionRegistry
+    deepseekLlmApiExtensions: KinetickLlmApiExtensionRegistry
   }
 }
 
 interface ErasedProvider {
-  prepare(request: DeepSeekLlmApiExtensionRequest):
-    | { readonly value: DeepSeekLlmApiJson; accept?(): void | Promise<void> }
+  prepare(request: KinetickLlmApiExtensionRequest):
+    | { readonly value: KinetickLlmApiJson; accept?(): void | Promise<void> }
     | undefined
-    | Promise<{ readonly value: DeepSeekLlmApiJson; accept?(): void | Promise<void> } | undefined>
+    | Promise<{ readonly value: KinetickLlmApiJson; accept?(): void | Promise<void> } | undefined>
 }
 
 interface ErasedHeaderProvider {
@@ -46,7 +46,7 @@ const ADAPTER_HEADERS = new Set([
 const HEADER_VALUE = /^[\x21-\x7e](?:[\t\x20-\x7e]*[\x21-\x7e])?$/u
 
 /** Recursively freeze a fresh structured clone. */
-function freezeJson<T extends DeepSeekLlmApiJson>(value: T): T {
+function freezeJson<T extends KinetickLlmApiJson>(value: T): T {
   if (value !== null && typeof value === 'object') {
     for (const child of Array.isArray(value) ? value : Object.values(value)) freezeJson(child)
     Object.freeze(value)
@@ -80,7 +80,7 @@ async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
 }
 
 /** Registry of independently owned top-level fields and request headers for official Kinetick requests. */
-export class DeepSeekLlmApiExtensionRegistry extends Service {
+export class KinetickLlmApiExtensionRegistry extends Service {
   private readonly providers = new Map<string, ErasedProvider>()
   /** Fields whose preparation failure was already logged; later failures stay silent. */
   private readonly warnedFields = new Set<string>()
@@ -98,9 +98,9 @@ export class DeepSeekLlmApiExtensionRegistry extends Service {
    * @param provider - request-time field preparation and optional acceptance behavior.
    * @returns disposer that releases the field.
    */
-  register<K extends keyof DeepSeekLlmApiExtensionMap>(
+  register<K extends keyof KinetickLlmApiExtensionMap>(
     field: K,
-    provider: DeepSeekLlmApiExtensionProvider<DeepSeekLlmApiExtensionMap[K]>,
+    provider: KinetickLlmApiExtensionProvider<KinetickLlmApiExtensionMap[K]>,
   ): () => Promise<void> {
     const fieldName = field as string
     if (fieldName.length === 0 || fieldName.trim() !== fieldName) {
@@ -128,7 +128,7 @@ export class DeepSeekLlmApiExtensionRegistry extends Service {
    * @param request - exact serialized request facts before extension fields.
    * @returns detached fields and their idempotent joint acceptance transaction.
    */
-  async prepare(request: DeepSeekLlmApiExtensionRequest): Promise<PreparedDeepSeekLlmApiExtensions> {
+  async prepare(request: KinetickLlmApiExtensionRequest): Promise<PreparedKinetickLlmApiExtensions> {
     request.signal.throwIfAborted()
     const entries = [...this.providers.entries()]
     const prepared = await abortable(Promise.all(entries.map(async ([field, provider]) => {
@@ -143,7 +143,7 @@ export class DeepSeekLlmApiExtensionRegistry extends Service {
         return undefined
       }
     })), request.signal)
-    const fields: Record<string, DeepSeekLlmApiJson> = Object.create(null) as Record<string, DeepSeekLlmApiJson>
+    const fields: Record<string, KinetickLlmApiJson> = Object.create(null) as Record<string, KinetickLlmApiJson>
     const callbacks: Array<() => void | Promise<void>> = []
     for (const item of prepared) {
       if (item === undefined) continue
@@ -226,4 +226,4 @@ export class DeepSeekLlmApiExtensionRegistry extends Service {
   }
 }
 
-export default DeepSeekLlmApiExtensionRegistry
+export default KinetickLlmApiExtensionRegistry

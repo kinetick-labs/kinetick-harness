@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-08-27-todo-update-reminder.zh.md)
 
 ## Problem
 

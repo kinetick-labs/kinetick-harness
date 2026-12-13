@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-25-self-owned-math-grammar.zh.md)
 
 ## Problem
 

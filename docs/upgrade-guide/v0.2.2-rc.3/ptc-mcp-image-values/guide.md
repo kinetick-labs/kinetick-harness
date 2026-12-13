@@ -5,6 +5,7 @@ description: "Admitted MCP image blocks carry an attachment reference and reach 
 
 # Admitted MCP image blocks become PTC `Image` values
 
+English | [中文](guide.zh.md)
 
 ## Change
 

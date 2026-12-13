@@ -9,7 +9,7 @@ export const OFFICE_DEFAULTS: Readonly<OfficeLimits> = Object.freeze({
   maxReaders: 32,
 })
 
-/** Spreadsheet parser limits a Config without `excel` keys resolves to. */
+/** Spreakheet parser limits a Config without `excel` keys resolves to. */
 export const EXCEL_DEFAULTS: Readonly<ExcelLimits> = Object.freeze({
   maxBytes: 16 * 1024 * 1024,
   maxCells: 250_000,

@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-session-auto-resume
 
+English | [中文](README.zh.md)
 
 ## Summary
 

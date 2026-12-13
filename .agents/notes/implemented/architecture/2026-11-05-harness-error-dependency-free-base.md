@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-05-harness-error-dependency-free-base.zh.md)
 
 ## Problem
 

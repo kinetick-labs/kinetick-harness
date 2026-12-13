@@ -5,6 +5,7 @@ description: "`ctx.sessionProjections.checkpoint(session)` keeps a released unit
 
 # Released projection units stay in checkpoints
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-19-composable-tool-registries.zh.md)
 
 ## Problem
 

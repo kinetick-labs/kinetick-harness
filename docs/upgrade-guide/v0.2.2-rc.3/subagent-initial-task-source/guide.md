@@ -5,6 +5,7 @@ description: "In-process continuable subagents record their initial delegated ta
 
 # Subagent initial tasks are agent messages
 
+English | [中文](guide.zh.md)
 
 ## Change
 

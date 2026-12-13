@@ -5,6 +5,7 @@ description: "Time-context log text gains a system-reminder frame."
 
 # Time-context reminder records
 
+English | [中文](guide.zh.md)
 
 ## Change
 

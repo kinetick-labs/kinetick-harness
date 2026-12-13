@@ -5,6 +5,7 @@ description: "Subagent reasoning overrides require an explicit provider and mode
 
 # Subagent reasoning overrides require an explicit route
 
+English | [中文](guide.zh.md)
 
 ## Change
 

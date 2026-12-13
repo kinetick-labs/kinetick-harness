@@ -5,6 +5,7 @@ description: "The maxBytes budget of @kinetick-labs/kh-agent-instructions caps e
 
 # Size `maxBytes` of `@kinetick-labs/kh-agent-instructions` per instruction chain
 
+English | [中文](guide.zh.md)
 
 ## Change
 

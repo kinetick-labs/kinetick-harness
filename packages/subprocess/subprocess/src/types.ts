@@ -9,13 +9,13 @@
 
 import type { Duplex, Readable, Writable } from 'node:stream'
 
-/** Namespace prefix reserved for KinetickHarness-managed child environment facts. */
+/** Namespace prefix reserved for Kinetick Harness-managed child environment facts. */
 export const KH_ENV_PREFIX = 'KH_' as const
 
 /** One environment key inside the managed {@link KH_ENV_PREFIX} namespace. */
 export type KhEnvironmentKey = `${typeof KH_ENV_PREFIX}${string}`
 
-/** Trusted KinetickHarness variables for one child-process execution. */
+/** Trusted Kinetick Harness variables for one child-process execution. */
 export type KhEnvironment = Readonly<Record<KhEnvironmentKey, string>>
 
 /** One captured stream: the (possibly truncated) text plus recovery info. */

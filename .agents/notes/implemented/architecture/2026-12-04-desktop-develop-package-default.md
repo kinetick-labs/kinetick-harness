@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-12-04-desktop-develop-package-default.zh.md)
 
 ## Problem
 

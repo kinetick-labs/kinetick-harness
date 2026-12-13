@@ -1,6 +1,6 @@
-- region "欢迎使用 KinetickHarness":
-  - heading "欢迎使用 KinetickHarness" [level=1]:
+- region "欢迎使用 Kinetick Harness":
+  - heading "欢迎使用 Kinetick Harness" [level=1]:
     - text: 欢迎使用
-    - emphasis: KinetickHarness
-  - paragraph: KinetickHarness 会以本地文件夹作为工作区，通过调用各种工具，读写本机文件，完成搜索整理资料、制作文档表格、编写代码、排查问题等各种任务。
+    - emphasis: Kinetick Harness
+  - paragraph: Kinetick Harness 会以本地文件夹作为工作区，通过调用各种工具，读写本机文件，完成搜索整理资料、制作文档表格、编写代码、排查问题等各种任务。
   - button "开始设置"

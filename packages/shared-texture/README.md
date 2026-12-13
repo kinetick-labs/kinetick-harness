@@ -5,6 +5,7 @@ kind: "package-group"
 
 # packages/shared-texture
 
+English | [中文](README.zh.md)
 
 ## Summary
 

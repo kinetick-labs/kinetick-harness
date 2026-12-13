@@ -43,8 +43,8 @@ it('shows the application icon with its name as the tooltip and an Open / Quit m
   const f = setup()
   expect(native.createFromPath).toHaveBeenCalledWith('C:/app/resources/tray.ico')
   expect(f.native.image).toEqual({ path: 'C:/app/resources/tray.ico' })
-  expect(f.native.setToolTip).toHaveBeenCalledWith('KinetickHarness')
-  expect(labels(native.menus[0]!)).toEqual(['Open KinetickHarness', 'separator', 'Quit KinetickHarness'])
+  expect(f.native.setToolTip).toHaveBeenCalledWith('Kinetick Harness')
+  expect(labels(native.menus[0]!)).toEqual(['Open Kinetick Harness', 'separator', 'Quit Kinetick Harness'])
   expect(f.native.setContextMenu).toHaveBeenCalledWith({ template: native.menus[0] })
 })
 
@@ -61,9 +61,9 @@ it('opens the window on a single click and routes menu entries to the open and q
 
 it('relabels the menu in the current locale and ignores relabel after disposal', () => {
   const f = setup()
-  f.setLocale('en')
+  f.setLocale('zh')
   f.tray.relabel()
-  expect(labels(native.menus[1]!)).toEqual(['Open KinetickHarness', 'separator', 'Quit KinetickHarness'])
+  expect(labels(native.menus[1]!)).toEqual(['打开 Kinetick Harness', 'separator', '退出 Kinetick Harness'])
   f.tray.dispose()
   f.tray.dispose()
   expect(f.native.destroy).toHaveBeenCalledOnce()

@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-21-schedule-rule-storage.zh.md)
 
 ## Problem
 

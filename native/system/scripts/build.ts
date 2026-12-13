@@ -32,9 +32,7 @@ const host = `${process.platform}-${process.arch}`
 const libc = process.platform === 'linux'
   ? ((process.report.getReport() as { header: { glibcVersionRuntime?: string } }).header.glibcVersionRuntime ? 'glibc' : 'musl')
   : undefined
-const headers = process.env.KH_NODE_API_HEADERS !== undefined
-  ? resolve(process.env.KH_NODE_API_HEADERS)
-  : resolve(dirname(process.execPath), '../include/node')
+const headers = resolve(dirname(process.execPath), '../include/node')
 let built = 0
 
 for (const name of readdirSync(join(root, 'packages')).sort()) {

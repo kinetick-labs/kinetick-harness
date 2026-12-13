@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-im-bundle
 
+English | [中文](README.zh.md)
 
 ## Summary
 

@@ -5,6 +5,7 @@ kind: persistence-change
 
 # 2026-11-05-timeline-priority-notice
 
+English | [中文](2026-11-05-timeline-priority-notice.zh.md)
 
 ## Summary
 

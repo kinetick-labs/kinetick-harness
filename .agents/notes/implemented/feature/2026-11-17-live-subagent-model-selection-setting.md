@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-17-live-subagent-model-selection-setting.zh.md)
 
 ## Problem
 

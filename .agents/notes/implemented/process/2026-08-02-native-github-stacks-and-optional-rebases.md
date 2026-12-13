@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-08-02-native-github-stacks-and-optional-rebases.zh.md)
 
 The equal choice between merge-forward and rebase below is superseded by [rebase with rerere](2026-11-19-prefer-rebase-with-rerere.md), which keeps merge-forward for an explicit PR author request. Stack linkage, landing, lease protection, and post-rewrite audits remain current.
 
@@ -23,7 +24,7 @@ Relevant checks normally run before publication. `gh stack sync` is the explicit
 
 ## Verification
 
-The [stack landing skill](../../../skills/kh-merging-stacked-prs/SKILL.md) verifies native support, same-repository branches, live authors, official membership and order, merge range, and final merged state. The [stack review guide](../../../../docs/cookbook/responding-to-pr-review-on-a-stack.md) keeps fixes on their introducing layer and covers both propagation histories. The [pre-push workflow](../../../skills/kh-pre-push-checks/SKILL.md) owns lease protection and immediate post-sync evidence.
+The [stack landing skill](../../../skills/dsh-merging-stacked-prs/SKILL.md) verifies native support, same-repository branches, live authors, official membership and order, merge range, and final merged state. The [stack review guide](../../../../docs/cookbook/responding-to-pr-review-on-a-stack.md) keeps fixes on their introducing layer and covers both propagation histories. The [pre-push workflow](../../../skills/dsh-pre-push-checks/SKILL.md) owns lease protection and immediate post-sync evidence.
 
 ## Alternatives considered
 

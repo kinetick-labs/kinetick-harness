@@ -4,12 +4,12 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { timeoutOf, type TimeoutReason } from '@kinetick-labs/kh-timeout'
 import type { RequestImageAttachment } from '@kinetick-labs/kh-attachment'
 import { LlmError } from '@kinetick-labs/kh-llm'
-import { DeepSeekFilesClient, DeepSeekFilesError, isFilesQuotaError } from './files-api.ts'
-import type { DeepSeekFileId } from './file-id.ts'
+import { KinetickFilesClient, KinetickFilesError, isFilesQuotaError } from './files-api.ts'
+import type { KinetickFileId } from './file-id.ts'
 import { messagesApiRoot } from './messages-api.ts'
-import { deepSeekFileScope, DeepSeekUploadIndex } from './upload-index.ts'
+import { deepSeekFileScope, KinetickUploadIndex } from './upload-index.ts'
 import { serializeAuthHeaders } from './auth-headers.ts'
-import type { DeepSeekUploadRecord } from './upload-index.ts'
+import type { KinetickUploadRecord } from './upload-index.ts'
 
 import { MAX_IMAGE_BYTES } from './defaults.ts'
 export { MAX_IMAGE_BYTES } from './defaults.ts'
@@ -24,7 +24,7 @@ interface UploadBackoff {
 }
 
 /** Resolved file-store policy from the plugin configuration. */
-export interface DeepSeekFilePolicy {
+export interface KinetickFilePolicy {
   expiresAfterSeconds: number
   refreshMarginSeconds: number
   quotaCleanupBatch: number
@@ -39,20 +39,20 @@ export interface DeepSeekFilePolicy {
 }
 
 /** Connection facts needed by file operations. */
-export interface DeepSeekFileConnection {
+export interface KinetickFileConnection {
   baseURL: string
   /** Provider-resolved authentication headers for this endpoint. */
   headers: Readonly<Record<string, string>>
 }
 
 /** Result of one file-id resolution. */
-export interface DeepSeekFileReference {
-  record: DeepSeekUploadRecord
+export interface KinetickFileReference {
+  record: KinetickUploadRecord
   uploaded: boolean
 }
 
 interface FileStoreOptions {
-  index?: DeepSeekUploadIndex
+  index?: KinetickUploadIndex
   now?: () => number
   fetch?: typeof fetch
 }
@@ -65,14 +65,14 @@ export interface FileRequestBackoff {
 
 interface SharedUpload {
   controller: AbortController
-  promise: Promise<DeepSeekFileReference>
+  promise: Promise<KinetickFileReference>
   settled: boolean
   waiters: number
   onUploadTimeout?: (reason: TimeoutReason) => void
 }
 
 /** The Files resource's parent URL identifies the upload namespace. */
-function fileScope(connection: DeepSeekFileConnection) {
+function fileScope(connection: KinetickFileConnection) {
   return deepSeekFileScope(messagesApiRoot(connection.baseURL), serializeAuthHeaders(connection.headers))
 }
 
@@ -89,7 +89,7 @@ function uploadFailure(error: unknown): Error {
     : new Error('Kinetick file upload failed with a non-Error reason.', { cause: error })
 }
 
-function waitForUpload(operation: SharedUpload, signal: AbortSignal | undefined): Promise<DeepSeekFileReference> {
+function waitForUpload(operation: SharedUpload, signal: AbortSignal | undefined): Promise<KinetickFileReference> {
   signal?.throwIfAborted()
   operation.waiters += 1
   let released = false
@@ -106,7 +106,7 @@ function waitForUpload(operation: SharedUpload, signal: AbortSignal | undefined)
       release()
     })
   }
-  return new Promise<DeepSeekFileReference>((resolve, reject) => {
+  return new Promise<KinetickFileReference>((resolve, reject) => {
     const abort = (): void => {
       const reason = abortReason(signal)
       const timeout = timeoutOf(signal, FILES_API_TIMEOUT)
@@ -143,26 +143,26 @@ function filename(version: RequestImageAttachment): string {
 }
 
 /** User-scoped durable file-id reuse for the Kinetick route. */
-export class DeepSeekFileStore {
-  private readonly index: DeepSeekUploadIndex
+export class KinetickFileStore {
+  private readonly index: KinetickUploadIndex
   private readonly now: () => number
   private readonly fetchImpl: typeof fetch | undefined
-  private readonly backoffs = new Map<DeepSeekUploadRecord['scope'], UploadBackoff>()
+  private readonly backoffs = new Map<KinetickUploadRecord['scope'], UploadBackoff>()
   private readonly inflight = new Map<string, SharedUpload>()
   /** Unclaimed slots from the preceding cleanup in each active Files namespace. */
-  private readonly quotaRecoveries = new Map<DeepSeekUploadRecord['scope'], Promise<number>>()
+  private readonly quotaRecoveries = new Map<KinetickUploadRecord['scope'], Promise<number>>()
 
   /**
    * @param options - testable index, clock, and transport boundaries.
    */
   constructor(options: FileStoreOptions = {}) {
-    this.index = options.index ?? new DeepSeekUploadIndex()
+    this.index = options.index ?? new KinetickUploadIndex()
     this.now = options.now ?? Date.now
     this.fetchImpl = options.fetch
   }
 
-  private client(connection: DeepSeekFileConnection): DeepSeekFilesClient {
-    return new DeepSeekFilesClient({
+  private client(connection: KinetickFileConnection): KinetickFilesClient {
+    return new KinetickFilesClient({
       baseURL: connection.baseURL,
       headers: connection.headers,
       ...this.fetchImpl === undefined ? {} : { fetch: this.fetchImpl },
@@ -181,11 +181,11 @@ export class DeepSeekFileStore {
    */
   async ensureUploaded(
     version: RequestImageAttachment,
-    connection: DeepSeekFileConnection,
-    policy: DeepSeekFilePolicy,
+    connection: KinetickFileConnection,
+    policy: KinetickFilePolicy,
     signal?: AbortSignal,
     request: FileRequestBackoff = {},
-  ): Promise<DeepSeekFileReference> {
+  ): Promise<KinetickFileReference> {
     signal?.throwIfAborted()
     if (version.bytes > MAX_IMAGE_BYTES) {
       throw new LlmError('Kinetick image exceeds the 32 MiB per-image limit.', 'INVALID_REQUEST')
@@ -241,17 +241,17 @@ export class DeepSeekFileStore {
 
   private async uploadOnce(
     version: RequestImageAttachment,
-    connection: DeepSeekFileConnection,
-    policy: DeepSeekFilePolicy,
-    scope: DeepSeekUploadRecord['scope'],
+    connection: KinetickFileConnection,
+    policy: KinetickFilePolicy,
+    scope: KinetickUploadRecord['scope'],
     shared: SharedUpload,
     retryUntil: number,
-  ): Promise<DeepSeekFileReference> {
+  ): Promise<KinetickFileReference> {
     const signal = shared.controller.signal
     const marginMs = policy.refreshMarginSeconds * 1_000
 
     const client = this.client(connection)
-    const upload = async (): Promise<DeepSeekUploadRecord> => {
+    const upload = async (): Promise<KinetickUploadRecord> => {
       signal.throwIfAborted()
       const previous = this.backoffs.get(scope)
       // Count overlapping uploads from one failure interval once, even if an aborted transport never settles.
@@ -283,7 +283,7 @@ export class DeepSeekFileStore {
       }
     }
 
-    let candidate: DeepSeekUploadRecord
+    let candidate: KinetickUploadRecord
     let reclaimed = false
     for (let attempt = 0; ; attempt++) {
       try {
@@ -295,7 +295,7 @@ export class DeepSeekFileStore {
           if (reclaimed || !await this.reserveQuotaSlot(scope, connection, policy.quotaCleanupBatch, signal)) throw error
           reclaimed = true
         } else {
-          if (!(error instanceof DeepSeekFilesError) || error.code !== 'RATE_LIMIT') throw error
+          if (!(error instanceof KinetickFilesError) || error.code !== 'RATE_LIMIT') throw error
           const wait = Math.max(error.failure.providerRetryAfterMs ?? 0, policy.uploadRetryDelayMs)
           if (wait >= retryUntil - this.now()) throw error
           await delay(wait, undefined, { signal })
@@ -314,7 +314,7 @@ export class DeepSeekFileStore {
   }
 
   /** Overlapping quota failures claim distinct deleted slots, listing again only when the batch runs out. */
-  private async reserveQuotaSlot(scope: DeepSeekUploadRecord['scope'], connection: DeepSeekFileConnection, count: number, signal: AbortSignal) {
+  private async reserveQuotaSlot(scope: KinetickUploadRecord['scope'], connection: KinetickFileConnection, count: number, signal: AbortSignal) {
     const previous = this.quotaRecoveries.get(scope)
     const next = Promise.withResolvers<number>()
     this.quotaRecoveries.set(scope, next.promise)
@@ -341,8 +341,8 @@ export class DeepSeekFileStore {
    * @param connection - endpoint and API-key snapshot.
    */
   async invalidate(
-    generations: readonly Pick<DeepSeekUploadRecord, 'variantId' | 'fileId'>[],
-    connection: DeepSeekFileConnection,
+    generations: readonly Pick<KinetickUploadRecord, 'variantId' | 'fileId'>[],
+    connection: KinetickFileConnection,
   ): Promise<void> {
     await this.index.remove(fileScope(connection), generations)
   }
@@ -357,8 +357,8 @@ export class DeepSeekFileStore {
    */
   async release(
     version: RequestImageAttachment,
-    connection: DeepSeekFileConnection,
-    policy: DeepSeekFilePolicy,
+    connection: KinetickFileConnection,
+    policy: KinetickFilePolicy,
     signal?: AbortSignal,
   ): Promise<boolean> {
     const scope = fileScope(connection)
@@ -382,13 +382,13 @@ export class DeepSeekFileStore {
    * @returns number of successfully deleted files.
    */
   async reclaimOldestOwned(
-    connection: DeepSeekFileConnection,
+    connection: KinetickFileConnection,
     count: number,
     signal?: AbortSignal,
   ): Promise<number> {
     const client = this.client(connection)
-    let after: DeepSeekFileId | undefined
-    const owned: { id: DeepSeekFileId; createdAt: number }[] = []
+    let after: KinetickFileId | undefined
+    const owned: { id: KinetickFileId; createdAt: number }[] = []
     while (true) {
       const page = await client.list({
         ...after === undefined ? {} : { after },
@@ -415,7 +415,7 @@ export class DeepSeekFileStore {
    * @param signal - request cancellation.
    * @returns number of deleted files.
    */
-  async releaseAll(connection: DeepSeekFileConnection, signal?: AbortSignal): Promise<number> {
+  async releaseAll(connection: KinetickFileConnection, signal?: AbortSignal): Promise<number> {
     let total = 0
     for (;;) {
       const deleted = await this.reclaimOldestOwned(connection, 1_000, signal)

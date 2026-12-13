@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-script-realm-iframe
 
+English | [中文](README.zh.md)
 
 ## Summary
 

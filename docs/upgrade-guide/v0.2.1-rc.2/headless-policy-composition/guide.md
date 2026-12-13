@@ -5,6 +5,7 @@ description: "Headless compositions that disable the command-line provider must 
 
 # Configure policy when replacing headless startup
 
+English | [中文](guide.zh.md)
 
 ## Change
 

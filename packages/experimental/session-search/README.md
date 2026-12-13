@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-experimental-session-search
 
+English | [中文](README.zh.md)
 
 ## Summary
 

@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-experimental-client-ui-cot-translation
 
+English | [中文](README.zh.md)
 
 ## Summary
 

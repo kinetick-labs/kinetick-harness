@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-14-webworker-preview-profile-parity.zh.md)
 
 ## Problem
 

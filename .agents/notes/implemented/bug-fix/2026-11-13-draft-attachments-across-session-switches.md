@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-13-draft-attachments-across-session-switches.zh.md)
 
 ## Problem
 

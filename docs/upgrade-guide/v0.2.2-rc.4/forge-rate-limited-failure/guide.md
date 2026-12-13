@@ -5,6 +5,7 @@ description: "ForgeFailure.code gains rate-limited, which forge-github returns w
 
 # `ForgeFailure.code` gains `rate-limited`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

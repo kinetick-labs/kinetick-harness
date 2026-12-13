@@ -5,6 +5,7 @@ description: "Conversation View focus is now a value tagged by kind, and View De
 
 # Conversation View focus values
 
+English | [中文](guide.zh.md)
 
 ## Change
 

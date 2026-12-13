@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-14-host-release-change-refresh-prompt.zh.md)
 
 ## Problem
 

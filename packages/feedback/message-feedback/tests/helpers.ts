@@ -264,7 +264,7 @@ class TestPersistence extends SessionPersistence {
  */
 export class SessionLookupError extends Error {
   /** Structural RemoteError marker read by `remoteErrorOf`. */
-  readonly isDSHRemoteError: true = true
+  readonly isKHRemoteError: true = true
 
   constructor(
     readonly code: 'session/not-found' | 'session/agent-busy' | 'gateway/internal',

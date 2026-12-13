@@ -60,7 +60,7 @@ export interface OfficeViewport extends Rect {
 
 /** Current page, sheet, or slide geometry in twips. */
 export interface OfficeDocumentInfo {
-  readonly documentType: 'text' | 'spreadsheet' | 'presentation'
+  readonly documentType: 'text' | 'spreakheet' | 'presentation'
   readonly width: number
   readonly height: number
   readonly part: number

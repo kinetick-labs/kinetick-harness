@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-ptc-runtime-node
 
+English | [中文](README.zh.md)
 
 ## Summary
 
@@ -61,7 +62,7 @@ Configure the provider row after its required services are available:
 | `graceMs` | `3,000` | Managed termination and output-drain grace |
 | `launch` | Local carrier | Explicit `{ kind: "node-script", executable, bootstrapPath? }` or `{ kind: "embedded", executable }` in the subprocess world |
 
-The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-ptc-runtime-node) defines accepted config fields. `resolve(request)` defaults cwd to the sandbox policy workspace root and supplies the numeric or null deadline choice and execution policy; `run(spec)` accepts those resolved inputs and does not fill missing values.
+The [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-ptc-runtime-node) defines accepted config fields. `resolve(request)` defaults cwd to the sandbox policy workspace root and supplies the numeric or null deadline choice and execution policy; `run(spec)` accepts those resolved inputs and does not fill missing values.
 
 Profile editors can import `resolvePersistentExecution` from `@kinetick-labs/kh-ptc-runtime-node/configuration` to select retained execution from the effective program format. Merge all three returned settings atomically: Script and scoped REPL keep their syntax, while function bodies and REPL statements switch to `persistent-in-memory` with its default `replScoped`, the scoped REPL.
 
@@ -205,7 +206,7 @@ AsyncFunction and Node REPL share synchronous `registerHooks` and a symbol-keyed
 | [`src/evaluators/scoped-repl.ts`](src/evaluators/scoped-repl.ts) | Scoped REPL scope chain: bindings copied between programs, declaration scanning, source generation and Script compilation |
 | [`src/output-stream.ts`](src/output-stream.ts) | Bounded stream capture and process-output draining |
 | [`src/launch.ts`](src/launch.ts) | Executable/bootstrap arguments and execution-world asset mapping |
-| [`src/process.ts`](src/process.ts) | Common child handshake, evaluator lifetime and binding RPC |
+| [`src/process.ts`](src/process.ts) | Common child hankhake, evaluator lifetime and binding RPC |
 | [`src/bootstrap.ts`](src/bootstrap.ts) | Binding proxies, JSON validation, cross-realm exception formatting and output capture |
 | [`src/rpc.ts`](src/rpc.ts) | Typed birpc transport, message limits and connection lifetime |
 | [`src/protocol.ts`](src/protocol.ts) | Host and program methods, and validation of untrusted program results |

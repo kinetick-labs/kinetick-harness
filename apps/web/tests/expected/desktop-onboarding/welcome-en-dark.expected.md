@@ -1,6 +1,6 @@
-- region "Welcome to KinetickHarness":
-  - heading "Welcome to KinetickHarness" [level=1]:
+- region "Welcome to Kinetick Harness":
+  - heading "Welcome to Kinetick Harness" [level=1]:
     - text: Welcome to
-    - emphasis: KinetickHarness
-  - paragraph: KinetickHarness works in a local folder and uses tools to read and write files on your computer. It can help you research and organize information, create documents and spreadsheets, write code, troubleshoot issues, and more.
+    - emphasis: Kinetick Harness
+  - paragraph: Kinetick Harness works in a local folder and uses tools to read and write files on your computer. It can help you research and organize information, create documents and spreakheets, write code, troubleshoot issues, and more.
   - button "Get started"

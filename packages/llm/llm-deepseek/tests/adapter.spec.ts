@@ -1,6 +1,7 @@
 /** HTTP lifecycle, routing and optional Cordis services under real composition. */
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
+import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -25,11 +26,12 @@ import LocalCredentials from '@kinetick-labs/kh-credentials-local'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
-import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
-import { DeepSeekAdapter } from '../src/adapter.ts'
+import { KinetickAdapter } from '../src/adapter.ts'
 import { object } from '../src/replay.ts'
-import { DeepSeekFileStore } from '../src/file-store.ts'
+import { KinetickFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
@@ -163,7 +165,7 @@ describe('direct Messages HTTP', () => {
     })
     expect(http.requests[0]).toMatchObject({ path: '/anthropic/v1/messages', headers: {
       'x-api-key': 'test-key', 'anthropic-version': '2023-06-01',
-      'user-agent': expect.stringContaining('kinetick-harness/') as string,
+      'user-agent': expect.stringContaining('kinetick-harness/') as string, 'x-kinetick-harness-user-id': 'test-user',
       'x-kinetick-harness-session-id': 'session-test', 'x-kinetick-harness-compact': '1',
     }, body: { thinking: { type: 'enabled' }, output_config: { effort: 'high' } } })
     expect(llm.providerInfo('deepseek-official')).toEqual({ id: 'deepseek-official', name: 'Kinetick' })
@@ -206,10 +208,10 @@ describe('direct Messages HTTP', () => {
     })
     const accept = vi.fn(async () => {})
     const prepare = vi.fn(async () => ({ fields: {}, accept }))
-    const files = new DeepSeekFileStore()
-    const llm = new DeepSeekAdapter({
+    const files = new KinetickFileStore()
+    const llm = new KinetickAdapter({
       options: () => resolveAdapterOptions({ baseURL: source.url }),
-      resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }),
+      resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'test-key' } }), resolveUserId: () => 'test-user' as AnonymousUserId,
       resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files,
       prepareExtensions: prepare,
     })
@@ -225,8 +227,8 @@ describe('direct Messages HTTP', () => {
   it('freezes endpoint and defaults for a prepared call while the next call sees new settings', async () => {
     const first = await endpoint(), second = await endpoint()
     let config = resolveAdapterOptions({ baseURL: first.url, maxTokens: 10, models: [{ id: MODEL, systemPromptUpdate: 'in-history' }] })
-    const files = new DeepSeekFileStore()
-    const llm = new DeepSeekAdapter({ options: () => config, resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': snapshot.maxTokens === 10 ? 'first' : 'second' } }), resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions })
+    const files = new KinetickFileStore()
+    const llm = new KinetickAdapter({ options: () => config, resolveAuth: snapshot => Promise.resolve({ headers: { 'x-api-key': snapshot.maxTokens === 10 ? 'first' : 'second' } }), resolveUserId: () => 'user' as AnonymousUserId, resolveAttachments: () => undefined, resolveImageAccess: () => undefined, resolveFiles: () => files, prepareExtensions })
     const prepared = await llm.prepareCall('deepseek-official', MODEL)
     config = resolveAdapterOptions({ baseURL: second.url, maxTokens: 20 })
     expect(prepared.model.systemPromptUpdate).toBe('in-history')
@@ -314,11 +316,12 @@ describe('direct Messages HTTP', () => {
 
   it('preserves the transport failure when a provider error callback rejects', async () => {
     vi.stubGlobal('fetch', async () => new Response('Unauthorized', { status: 401 }))
-    const llm = new DeepSeekAdapter({
+    const llm = new KinetickAdapter({
       options: () => resolveAdapterOptions({}),
       resolveAuth: () => Promise.resolve({ headers: { 'x-api-key': 'fixture-key' },
         onRequestError: async () => { throw new Error('credential storage unavailable') },
       }),
+      resolveUserId: () => 'fixture-user' as import('@kinetick-labs/kh-anonymous-user-id').AnonymousUserId,
       prepareExtensions,
     })
     await expect(chunks(llm.stream(options()))).rejects.toMatchObject({ code: 'AUTH', failure: { status: 401 } })
@@ -692,7 +695,8 @@ it.each([
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
   await ctx.plugin(MemorySessionDataService)
-  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(KinetickLlmApiExtensionRegistry)
+  await ctx.plugin(SessionLogKinetick, { enabled: false })
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(expected === 'account-token' ? AccountProvider : Messages, { baseURL })
   const parent = await createLiveSession(ctx, { id: brandString<SessionId>('credential-endpoint-parent') })
@@ -715,7 +719,7 @@ it.each([
 
 it('keeps the route credential when a registered header reuses its name', async () => {
   const { ctx } = await context()
-  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(KinetickLlmApiExtensionRegistry)
   const name = 'x-kinetick-harness-test-credential'
   ctx.deepseekLlmApiExtensions.registerHeader(name, { value: () => 'plugin-value' })
 

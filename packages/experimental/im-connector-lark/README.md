@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-im-connector-lark
 
+English | [中文](README.zh.md)
 
 ## Summary
 

@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-16-session-panel-makes-room.zh.md)
 
 ## Problem
 

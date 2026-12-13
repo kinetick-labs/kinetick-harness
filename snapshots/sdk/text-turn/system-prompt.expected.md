@@ -1,4 +1,4 @@
-You are an AI agent powered by KinetickHarness.
+You are an AI agent powered by Kinetick Harness.
 
 You are a coding agent powered by the deepseek-v4-flash model.
 

@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-07-browser-authentication-development.zh.md)
 
 ## Problem
 

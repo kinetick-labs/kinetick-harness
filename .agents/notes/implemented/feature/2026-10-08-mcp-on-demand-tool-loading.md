@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-08-mcp-on-demand-tool-loading.zh.md)
 
 ## Problem
 

@@ -26,7 +26,7 @@ export type {
   SdkUserQuestionAnswer,
   SdkUserQuestionResult,
   SdkUserQuestionRequest,
-  DeepSeekHarnessOptions,
+  KinetickHarnessOptions,
   HarnessClientOptions,
   HarnessNotification,
   NotificationFilter,

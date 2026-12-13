@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-experimental-forge-bundle
 
+English | [中文](README.zh.md)
 
 ## Summary
 

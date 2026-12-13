@@ -4,6 +4,7 @@ description: "The `create_worktree` model tool is removed; `enter_worktree` crea
 ---
 # `enter_worktree` replaces `create_worktree`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

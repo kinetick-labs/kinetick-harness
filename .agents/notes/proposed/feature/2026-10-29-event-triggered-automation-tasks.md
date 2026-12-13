@@ -2,6 +2,7 @@
 
 Status: proposed
 
+English | [中文](2026-10-29-event-triggered-automation-tasks.zh.md)
 
 ## Problem
 

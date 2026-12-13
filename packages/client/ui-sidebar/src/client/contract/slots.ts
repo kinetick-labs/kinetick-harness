@@ -15,6 +15,7 @@ import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { WorkspaceId } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type { ShortcutCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { MainPanelId } from '@kinetick-labs/kh-client-ui-layout/client'
+import type { ProductEventMap } from '@kinetick-labs/kh-client-product-analytics/client'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface SlotFactoryMap {
@@ -248,6 +249,7 @@ export type SidebarRootInjected = {
    */
   setPinned: (id: string, pinned: boolean) => void
   /** Record activation of an official navigation control without changing navigation. */
+  trackEntryClick: (attributes: ProductEventMap['sidebar_menu_click']) => void
   /** Private reactive sources bound to framework selector hooks. */
   hooks: {
     panels: ObservableSnapshot<readonly SidebarPanelMetadata[]>

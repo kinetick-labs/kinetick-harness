@@ -4,6 +4,7 @@ description: "Review a KH page or modal as a whole, explain findings through des
 
 # Cookbook: review a UI design
 
+English | [中文](reviewing-ui-design.zh.md)
 
 ## Summary
 

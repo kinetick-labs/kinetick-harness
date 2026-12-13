@@ -31,7 +31,7 @@ afterEach(() => {
 
 const formats = [
   { extension: 'docx', documentType: 'text' },
-  { extension: 'xlsx', documentType: 'spreadsheet' },
+  { extension: 'xlsx', documentType: 'spreakheet' },
   { extension: 'pptx', documentType: 'presentation' },
 ] as const
 

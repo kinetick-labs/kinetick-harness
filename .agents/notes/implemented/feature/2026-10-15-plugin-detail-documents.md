@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-15-plugin-detail-documents.zh.md)
 
 ## Problem
 

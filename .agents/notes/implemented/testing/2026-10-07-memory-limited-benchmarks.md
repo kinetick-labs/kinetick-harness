@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-07-memory-limited-benchmarks.zh.md)
 
 ## Problem
 

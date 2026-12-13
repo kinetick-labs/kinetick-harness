@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-document
 
+English | [中文](README.zh.md)
 
 ## Summary
 

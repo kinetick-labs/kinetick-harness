@@ -5,6 +5,7 @@ description: "Agent creation and resume options rename parentAgent to ownerAgent
 
 # Agent runtime ownership uses `ownerAgent`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

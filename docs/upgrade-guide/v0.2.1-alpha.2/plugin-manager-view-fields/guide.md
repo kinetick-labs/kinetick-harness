@@ -5,6 +5,7 @@ description: "viewProfilePackage from @kinetick-labs/kh-plugin-manager/operation
 
 # `viewProfilePackage` takes the fields it prints
 
+English | [中文](guide.zh.md)
 
 ## Change
 

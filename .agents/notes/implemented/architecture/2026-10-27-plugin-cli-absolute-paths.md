@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-27-plugin-cli-absolute-paths.zh.md)
 
 ## Problem
 

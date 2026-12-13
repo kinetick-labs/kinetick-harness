@@ -5,6 +5,7 @@ description: "Archive cleanup removes a checkout whose creator's sandbox policy 
 
 # Archive cleanup ignores the creator's sandbox policy
 
+English | [中文](guide.zh.md)
 
 ## Change
 

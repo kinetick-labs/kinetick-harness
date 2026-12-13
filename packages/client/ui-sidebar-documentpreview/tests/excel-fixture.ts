@@ -10,7 +10,7 @@ export async function excelFixture(): Promise<Uint8Array<ArrayBuffer>> {
   const sheet = workbook.addWorksheet('季度预算', { views: [{ state: 'frozen', xSplit: 1, ySplit: 2 }] })
   sheet.columns = [{ width: 24 }, { width: 18 }, { width: 18 }, { width: 18 }]
   sheet.mergeCells('A1:D1')
-  sheet.getCell('A1').value = 'DeepSeek · 项目预算'
+  sheet.getCell('A1').value = 'Kinetick · 项目预算'
   sheet.getCell('A1').font = { name: 'Arial', size: 18, bold: true, color: { argb: 'FFFFFFFF' } }
   sheet.getCell('A1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF3B5CCC' } }
   sheet.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle' }
@@ -54,7 +54,7 @@ export async function excelFixture(): Promise<Uint8Array<ArrayBuffer>> {
 }
 
 /** Cell text whose markup and ampersand must remain literal in the preview and clipboard. */
-export const excelHtmlText = '<span><img src=data:, onerror=document.documentElement.dataset.spreadsheetHtml=1></span>& literal'
+export const excelHtmlText = '<span><img src=data:, onerror=document.documentElement.dataset.spreakheetHtml=1></span>& literal'
 
 /**
  * Build a workbook carrying HTML-looking formulas, text, and saved formula results.
@@ -86,7 +86,7 @@ export async function meetingMinutesFixture(): Promise<Uint8Array<ArrayBuffer>> 
   workbook.addWorksheet('风险与依赖')
   const dashboard = workbook.addWorksheet('统计看板')
   dashboard.getCell('A1').value = '会议纪要 · 统计看板'
-  dashboard.getCell('A5').value = 'Not started'
+  dashboard.getCell('A5').value = '未开始'
   dashboard.getCell('B5').value = { formula: 'COUNTIF(行动计划!$G$4:$G$23,$A5)' }
   dashboard.getCell('C5').value = { formula: 'IF($B5=0,"",REPT("█",MAX(1,ROUND($B5/MAX(1,$B$5)*16,0))))' }
   dashboard.getCell('D5').value = { formula: 'IFERROR($B5/$B$10,0)' }

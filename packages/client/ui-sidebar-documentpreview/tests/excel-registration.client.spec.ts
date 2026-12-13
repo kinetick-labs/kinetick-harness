@@ -6,9 +6,9 @@ import { binaryDocumentPath, DocumentPreviewRegistry } from '../src/client/docum
 import { EXCEL_DEFAULTS } from '../src/defaults.ts'
 import { apply } from '../src/client/excel/index.ts'
 import { LazyExcelBody } from '../src/client/excel/LazyExcelBody.tsx'
-import { en, ja, es, fr, de, ru, pt } from '../src/client/excel/locales.ts'
+import { en, ja, zh, es, fr, de, ru, pt } from '../src/client/excel/locales.ts'
 
-it('registers CSV/TSV reads and the Office spreadsheet fallback slot', async () => {
+it('registers CSV/TSV reads and the Office spreakheet fallback slot', async () => {
   const ctx = new Context()
   const registry = new DocumentPreviewRegistry()
   const removeLocale = vi.fn()
@@ -25,11 +25,11 @@ it('registers CSV/TSV reads and the Office spreadsheet fallback slot', async () 
     for (const path of ['table.CSV', 'table.tsv']) {
       const candidate = registry.candidates(path)[0]!
       expect(candidate).toMatchObject({ loading: 'bytes-complete', wrap: false, binaryExtensions: [] })
-      expect(candidate.title()).toBe('Spreadsheet')
+      expect(candidate.title()).toBe('Spreakheet')
       expect(binaryDocumentPath(registry.getSnapshot(), path)).toBe(false)
     }
     for (const path of ['budget.xlsx', 'legacy.xls']) expect(registry.candidates(path)).toEqual([])
-    expect(registerLocale).toHaveBeenCalledWith('sidebarExcel', { en, ja, es, fr, de, ru, pt })
+    expect(registerLocale).toHaveBeenCalledWith('sidebarExcel', { zh, en, ja, es, fr, de, ru, pt })
     expect(register).toHaveBeenCalledTimes(2)
     expect(register.mock.calls[0]![1]).toBe(LazyExcelBody)
     const options = register.mock.calls[0]![0] as { inject: () => unknown }
@@ -37,7 +37,7 @@ it('registers CSV/TSV reads and the Office spreadsheet fallback slot', async () 
     expect(options.inject).toBeTypeOf('function')
     expect(options.inject()).toEqual({ limits })
     const fallback = register.mock.calls[1]![0] as { inject: () => unknown }
-    expect(fallback).toMatchObject({ name: 'sidebar.right.tab.document.office.spreadsheet' })
+    expect(fallback).toMatchObject({ name: 'sidebar.right.tab.document.office.spreakheet' })
     expect(fallback.inject()).toEqual({ limits })
   } finally { await fiber.dispose() }
   expect(registry.getSnapshot()).toEqual([])

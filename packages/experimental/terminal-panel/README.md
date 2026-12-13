@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-terminal-panel
 
+English | [中文](README.zh.md)
 
 ## Summary
 
@@ -133,7 +134,7 @@ Prefix-stable while the plugin stays loaded; loading or unloading it changes the
 
 #### What the model sees
 
-The two schemas are listed in the [`kh-terminal-panel` catalog section](../../../docs/tool-catalog.md#kinetick-labskh-terminal-panel). The six terminal tools keep the schemas of [`kh-tool-terminal`](../../../docs/tool-catalog.md#kinetick-labskh-tool-terminal).
+The two schemas are listed in the [`kh-terminal-panel` catalog section](../../../docs/tool-catalog.md#deepseek-aikh-terminal-panel). The six terminal tools keep the schemas of [`kh-tool-terminal`](../../../docs/tool-catalog.md#deepseek-aikh-tool-terminal).
 
 #### Token effect
 

@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-26-cua-permission-attributes.zh.md)
 
 ## Problem
 

@@ -1,7 +1,7 @@
 Usage: kh [--profile] <name> [options] [app-args...]
        kh plugin --profile <name> <pnpm-args...>
 
-kh: boot a KinetickHarness profile — an ordered stack of plugin-bundle patch
+kh: boot a Kinetick Harness profile — an ordered stack of plugin-bundle patch
 layers under your own overrides.
 
 Arguments:

@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-working-directory
 
+English | [中文](README.zh.md)
 
 ## Summary
 
@@ -24,7 +25,7 @@ Change one Session’s working directory while existing processes retain theirs.
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount alongside `fs`, `sessionProjections`, and `systemPrompt`. `defaultDirectory` selects an absolute fallback for Sessions without an original directory; omission uses the launch directory. See the [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-working-directory).
+Mount alongside `fs`, `sessionProjections`, and `systemPrompt`. `defaultDirectory` selects an absolute fallback for Sessions without an original directory; omission uses the launch directory. See the [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-working-directory).
 
 ```yaml
 - name: '@kinetick-labs/kh-working-directory'

@@ -331,7 +331,7 @@ export class HarnessClient {
   }
 
   /**
-   * Start the runtime if needed, then perform the process-wide handshake.
+   * Start the runtime if needed, then perform the process-wide hankhake.
    * @param params - workspace cwd plus the provider/model route.
    * @returns the runtime's wire identity.
    */

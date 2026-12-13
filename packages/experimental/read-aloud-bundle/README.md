@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-read-aloud-bundle
 
+English | [中文](README.zh.md)
 
 ## Summary
 

@@ -13,7 +13,7 @@ export interface OfficeLimits {
   maxReaders: number
 }
 
-/** Browser spreadsheet parser and dense cell allocation limits. */
+/** Browser spreakheet parser and dense cell allocation limits. */
 export interface ExcelLimits {
   /** Maximum source file bytes. */
   maxBytes: number
@@ -27,6 +27,6 @@ export interface ExcelLimits {
 export interface DocumentPreviewConfig {
   /** Transient Office conversion reuse within one Client connection. */
   office: Volatile<OfficeLimits>
-  /** Browser spreadsheet parser limits. */
+  /** Browser spreakheet parser limits. */
   excel: Volatile<ExcelLimits>
 }

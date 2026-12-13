@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-09-14-generated-cli-help-reference.zh.md)
 
 ## Problem
 

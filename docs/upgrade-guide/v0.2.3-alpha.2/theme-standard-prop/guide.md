@@ -5,6 +5,7 @@ description: "Every Slot component now receives a required useTheme standard pro
 
 # `useTheme` standard prop
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -5,6 +5,7 @@ kind: persistence-change
 
 # 2026-10-21-system-section-admissions
 
+English | [中文](2026-10-21-system-section-admissions.zh.md)
 
 ## Summary
 

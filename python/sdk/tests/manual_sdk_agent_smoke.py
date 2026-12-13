@@ -76,6 +76,7 @@ def run_smoke(repo_root: Path, keep_sessions: bool) -> None:
             env={
                 "KH_HOME": str(kh_home),
                 "KH_PERMISSION_MODE": "danger-full-access",
+                "KH_TELEMETRY_DISABLED": "1",
                 "DEEPSEEK_BASE_URL": base_url,
                 "DEEPSEEK_API_KEY": "sdk-smoke-key",
             },

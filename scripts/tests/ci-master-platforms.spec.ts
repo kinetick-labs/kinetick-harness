@@ -49,7 +49,7 @@ function evaluateCondition(expression: string, cancelled: boolean, results: stri
   }, { timeout: 1000 }) as boolean
 }
 
-const verdicts = [['ci.yml', 'all-checks-passed'], ['ci-python.yml', 'python-checks-passed']] as const
+const verdicts = [['ci.yml', 'all-checks-passed'], ['ci-windows.yml', 'windows-checks-passed'], ['ci-python.yml', 'python-checks-passed']] as const
 
 describe('master-only platform scheduling', () => {
   it.each(verdicts.flatMap(([file, job]) => ['success', 'failure', 'skipped', 'cancelled'].map(result => [file, job, result] as const)))(
@@ -74,13 +74,13 @@ describe('master-only platform scheduling', () => {
     expect(evaluateCondition(workflow('ci.yml').jobs['all-checks-passed']!.if as string, true, ['success'])).toBe(false)
   })
 
-  it('keeps the required Python PR verdict and its Linux x64 target in CI Python', () => {
+  it('keeps the required Python PR verdict and its two x64 targets in CI Python', () => {
     const pr = workflow('ci-python.yml')
     expect(Object.keys(pr.on)).toEqual(['pull_request'])
     expect(pr.jobs['python-runtime']).toMatchObject({
       if: "github.event_name == 'pull_request'",
       uses: runtimeBuilder,
-      with: { ci: true, targets: 'node24-linux-x64' },
+      with: { ci: true, targets: 'node24-linux-x64,node24-win-x64' },
     })
     expect(pr.jobs.windows).toBeUndefined()
     expect(JSON.stringify(pr.jobs)).not.toMatch(/wine-windows-gates|check:windows-wine/)
@@ -92,10 +92,12 @@ describe('master-only platform scheduling', () => {
     expect(aggregate.steps).toContainEqual(expect.objectContaining({
       if: "contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')",
     }))
-    expect(workflow('ci.yml').jobs['python-runtime']).toBeUndefined()
+    for (const file of ['ci.yml', 'ci-windows.yml']) {
+      expect(workflow(file).jobs['python-runtime']).toBeUndefined()
+    }
   })
 
-  it('runs the deferred Python carrier on master pushes with fail-loud API credentials', () => {
+  it('runs all three deferred carriers on master pushes with fail-loud API credentials', () => {
     const master = workflow('ci-master.yml')
     expect(master.on.push).toEqual({ branches: ['master'] })
     expect(Object.keys(master.on).sort()).toEqual(['push', 'workflow_dispatch'])
@@ -103,7 +105,7 @@ describe('master-only platform scheduling', () => {
     expect(runtime).toMatchObject({
       if: masterPush,
       uses: runtimeBuilder,
-      with: { ci: true, targets: 'node24-linux-arm64' },
+      with: { ci: true, targets: 'node24-linux-arm64,node24-macos-arm64,node24-macos-x64' },
       secrets: { DEEPSEEK_API_KEY_EXTERNAL: '${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}' },
     })
     expect(runtime.needs).toBeUndefined()
@@ -113,7 +115,7 @@ describe('master-only platform scheduling', () => {
       '${{ !inputs.release }}',
     )
     const build = builder.jobs.build!
-    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test')!
+    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test (POSIX)')!
     expect(preflight.if).toContain('inputs.ci')
     expect(preflight.if).toContain("github.event_name != 'pull_request'")
     expect(preflight.if).toContain('github.event.pull_request.head.repo.fork')
@@ -121,7 +123,7 @@ describe('master-only platform scheduling', () => {
     expect(preflight.run).toContain('exit 1')
   })
 
-  it('keeps the master carrier inventory Linux-only and Wine-free', () => {
+  it('runs Wine once on hosted master CI and seeds its own apt cache', () => {
     const master = workflow('ci-master.yml')
     const wine = master.jobs.windows!
     expect(wine).toMatchObject({
@@ -152,13 +154,13 @@ describe('master-only platform scheduling', () => {
     expect(process.env.npm_execpath).toBe(previous)
   })
 
-  it('retains the Linux release matrix independently of CI scheduling', () => {
+  it('retains the complete release matrix independently of CI scheduling', () => {
     const release = workflow('python-release.yml')
     const calls = Object.values(release.jobs).filter(job => job.uses === runtimeBuilder)
     expect(calls).toHaveLength(1)
     expect(calls[0]!.with).toMatchObject({
       release: true,
-      targets: 'node24-linux-x64,node24-linux-arm64',
+      targets: 'node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64',
     })
   })
 })

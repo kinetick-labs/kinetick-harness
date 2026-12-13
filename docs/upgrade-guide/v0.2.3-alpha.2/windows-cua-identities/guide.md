@@ -5,6 +5,7 @@ description: "Windows Computer Use shares application consent between selections
 
 # Windows application permissions
 
+English | [中文](guide.zh.md)
 
 ## Change
 

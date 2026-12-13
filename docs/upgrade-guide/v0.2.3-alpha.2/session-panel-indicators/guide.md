@@ -5,6 +5,7 @@ description: "Plugins that relied on the Session panel toggle to turn their outp
 
 # Draw indicators on the Session panel toggle
 
+English | [中文](guide.zh.md)
 
 ## Change
 

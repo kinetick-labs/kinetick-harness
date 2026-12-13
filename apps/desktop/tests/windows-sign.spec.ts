@@ -203,7 +203,7 @@ describe('Windows token signing', () => {
     }, {
       certificateFile: CERTIFICATE_FILE,
       signTool: 'C:\\tools\\signtool.exe',
-      path: 'C:\\release\\KinetickHarness.exe',
+      path: 'C:\\release\\Kinetick Harness.exe',
       isNest: false,
       tokenPin: 'token-secret!',
       keyContainer: 'te-container',
@@ -213,7 +213,7 @@ describe('Windows token signing', () => {
       KH_DESKTOP_WINDOWS_CER_FILE: CERTIFICATE_FILE,
       KH_DESKTOP_WINDOWS_TOKEN_PIN: 'token-secret!',
       KH_DESKTOP_WINDOWS_KEY_CONTAINER: 'te-container',
-      KH_DESKTOP_WINDOWS_SIGN_TARGET: 'C:\\release\\KinetickHarness.exe',
+      KH_DESKTOP_WINDOWS_SIGN_TARGET: 'C:\\release\\Kinetick Harness.exe',
       KH_DESKTOP_WINDOWS_SIGN_APPEND: '',
     })
   })

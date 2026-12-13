@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-26-malformed-charset-declaration.zh.md)
 
 ## Problem
 

@@ -5,6 +5,7 @@ description: Clients and access policies must use the models Remote namespace fo
 
 # Update model catalog and default-model calls
 
+English | [中文](guide.zh.md)
 
 ## Change
 

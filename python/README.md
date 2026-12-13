@@ -1,6 +1,8 @@
-# KinetickHarness Python SDK
+# Kinetick Harness Python SDK
 
-Python packages for driving KinetickHarness as a subprocess. The client SDK communicates with the bundled runtime over newline-delimited JSON-RPC on stdio.
+English | [中文](README.zh.md)
+
+Python packages for driving Kinetick Harness as a subprocess. The client SDK communicates with the bundled runtime over newline-delimited JSON-RPC on stdio.
 
 ## Packages
 

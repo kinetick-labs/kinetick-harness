@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-15-session-retain-facets-and-recent-views.zh.md)
 
 ## Problem
 

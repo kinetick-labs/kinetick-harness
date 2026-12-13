@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-09-30-job-session-lifecycle.zh.md)
 
 ## Problem
 
