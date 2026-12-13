@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-workspace-files",
   "description": "Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace, plus verified native desktop opening over desktopFiles",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -79,7 +79,7 @@
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
-    "@kinetick-labs/kh-session-projection-cache": "workspace:*",
+    "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-subprocess-local": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-query",
   "description": "Combined session query service contract with concrete reads, traces, and filters",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -43,14 +43,10 @@
     "@kinetick-labs/kh-tool-todo": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
   },
   "peerDependenciesMeta": {
     "@kinetick-labs/kh-session-persistence": {
-      "optional": true
-    },
-    "@kinetick-labs/kh-session-projection-cache": {
       "optional": true
     }
   },
@@ -65,7 +61,6 @@
     "@kinetick-labs/kh-tool-todo": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   },

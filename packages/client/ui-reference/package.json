@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-reference",
   "description": "Unified Web @file and @session reference source",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -56,6 +56,7 @@
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "react": "^19.3.1",
@@ -63,7 +64,9 @@
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
     "@kinetick-labs/kh-file-reference": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-reference": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",

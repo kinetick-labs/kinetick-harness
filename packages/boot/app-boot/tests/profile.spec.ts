@@ -397,7 +397,10 @@ describe('loadProfile', () => {
     ])
   })
 
-  it.each(['@kinetick-labs/kh-experimental-schedule-bundle', '@kinetick-labs/kh-experimental-agent-team-profile'])('removes retired %s and keeps the rest of an application-owned manifest', (retired) => {
+  it.each([
+    '@kinetick-labs/kh-experimental-schedule-bundle', '@kinetick-labs/kh-experimental-agent-team-profile',
+    '@kinetick-labs/kh-deepseek-chat-import',
+  ])('removes retired %s and keeps the rest of an application-owned manifest', (retired) => {
     const anchor = stageInstallation({
       '@kinetick-labs/kh-base': { patch: '[]\n' },
       'custom-bundle': { patch: '[]\n' },

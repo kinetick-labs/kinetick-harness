@@ -17,7 +17,7 @@ import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 export async function fsHarness(fsCwd: string, persona = ''): Promise<Context> {
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx, { systemPrompt: { personaPrefix: persona } })
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick)
   await ctx.plugin(LocalFileSystem, { cwd: fsCwd })

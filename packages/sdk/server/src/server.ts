@@ -19,12 +19,14 @@ import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRe
 import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@kinetick-labs/kh-llm'
 import type { SessionId, SessionLogOffset } from '@kinetick-labs/kh-session'
 import { canonicalClientTimeZone } from '@kinetick-labs/kh-util-time'
-import type {} from '@kinetick-labs/kh-working-directory'
+import { WorkingDirectoryError } from '@kinetick-labs/kh-working-directory'
+import type { WorkingDirectoryService } from '@kinetick-labs/kh-working-directory'
 import type {} from '@kinetick-labs/kh-user-approval'
 import type {} from '@kinetick-labs/kh-permission-presets'
 
 import type {} from '@kinetick-labs/kh-schedule'
 import type {} from '@kinetick-labs/kh-mcp-manager'
+import type {} from '@kinetick-labs/kh-agent-preset-registry'
 import type { SubagentRunEndInfo } from '@kinetick-labs/kh-subagent'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
@@ -544,7 +546,7 @@ export class HarnessSdkJsonRpcServer {
    */
   async getWorkingDirectory(params: SessionWorkingDirectoryParams): Promise<SessionWorkingDirectoryResult> {
     const agent = await this.workingDirectoryAgent(params.sessionId)
-    return { cwd: await this.ctx.workingDirectory.ensure(agent) }
+    return { cwd: await this.workingDirectory().ensure(agent) }
   }
 
   /**
@@ -554,7 +556,23 @@ export class HarnessSdkJsonRpcServer {
    */
   async setWorkingDirectory(params: SessionWorkingDirectorySetParams): Promise<SessionWorkingDirectoryResult> {
     const agent = await this.workingDirectoryAgent(params.sessionId)
-    return { cwd: await this.ctx.workingDirectory.set(agent, params.path) }
+    return { cwd: await this.workingDirectory().set(agent, params.path) }
+  }
+
+  /**
+   * Read the Session directory service for one call, so its reload leaves this server and its hankhake mounted.
+   * @returns the service the composition currently provides.
+   * @throws WorkingDirectoryError `WORKING_DIRECTORY_UNAVAILABLE` while no provider is mounted.
+   */
+  private workingDirectory(): WorkingDirectoryService {
+    const service = this.ctx.get('workingDirectory')
+    if (service === undefined) {
+      throw new WorkingDirectoryError(
+        'working-directory: the service is not mounted; retry after it reloads, or add the working-directory plugin to the profile',
+        'WORKING_DIRECTORY_UNAVAILABLE',
+      )
+    }
+    return service
   }
 
   private async workingDirectoryAgent(sessionId: string): Promise<Agent> {
@@ -714,10 +732,10 @@ export class HarnessSdkJsonRpcServer {
     if (resume && (await this.ctx.get('sessionPersistence')?.stat(brandString<SessionId>(sessionId)))?.header.origin === 'subagent') {
       throw new Error(`subagent session "${sessionId}" cannot be resumed directly; resume its root session instead`)
     }
-    // No preset composition: this server's compositions keep the model-facing
-    // rows in the host plane, so this agent reads them from the global layer. A
-    // deployment that configures a roster has to join one here first
-    // (@kinetick-labs/kh-agent-preset-registry README, "Composing a child agent").
+    // A profile without the preset registry keeps the model-facing rows in the
+    // host plane, and this Agent reads them from the global layer.
+    const presets = this.ctx.get('agentPresets')
+    const createdPreset = presets === undefined || resume ? undefined : (await presets.resolve()).id
     const agentOptions = {
       provider: this.provider,
       model: this.model,
@@ -727,11 +745,14 @@ export class HarnessSdkJsonRpcServer {
     // The header records the canonical spelling of the configured directory; see SessionHeader.cwd.
     const fs = this.ctx.get('fs')
     const cwd = fs === undefined ? this.cwd : fs.processPath(await fs.resolve(this.cwd))
+    const meta = createdPreset === undefined ? { cwd } : { cwd, agentPreset: createdPreset }
     const handle = await (resume ? this.ctx.agents.resume({
       resumeSessionId: brandString<SessionId>(sessionId),
       agentOptions,
       // The initialized route replaces the restored Session's model selection.
-      setup: (_agentCtx, agent) => {
+      setup: async (agentCtx, agent) => {
+        // A Session that records no preset joins the registry default.
+        await presets?.mount(agentCtx, presets.presetForSession(agent.session) ?? undefined)
         if (permissionMode !== undefined && permissions !== undefined) {
           permissions.set(agent.session, permissionMode)
         }
@@ -746,8 +767,9 @@ export class HarnessSdkJsonRpcServer {
       },
     }) : this.ctx.agents.create({
       sessionId: brandString<SessionId>(sessionId),
-      meta: { cwd },
+      meta,
       agentOptions,
+      setup: async (agentCtx) => { await presets?.mount(agentCtx, createdPreset) },
     }))
     const rec: SessionRecord = { handle, failure: undefined, disposal: undefined }
     this.sessions.set(sessionId, rec)

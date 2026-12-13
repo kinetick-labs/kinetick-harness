@@ -13,7 +13,7 @@ import * as SkillTool from '@kinetick-labs/kh-tool-skill'
 import RemoteAccess from '@kinetick-labs/kh-api-remote-access'
 import ActionCards, { type ActionCardId } from '@kinetick-labs/kh-action-cards'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import type { BundleInfo, ChangeResult } from '@kinetick-labs/kh-plugin-manager/types'
+import type { BundleInfo, ChangeResult, ListBundlesOptions } from '@kinetick-labs/kh-plugin-manager/types'
 import type { SubagentActivationSpec, SubagentResult } from '@kinetick-labs/kh-subagent'
 import * as CreationRecommendations from '../src/index.ts'
 import type { PageData } from '../src/types.ts'
@@ -55,7 +55,11 @@ export async function fixture(initial?: PageCardState) {
   await ctx.plugin(ActionCards)
   const bundles: BundleInfo[] = []
   const manager = {
-    listBundles: vi.fn(async (): Promise<BundleInfo[]> => bundles),
+    listBundles: vi.fn(async (options?: ListBundlesOptions): Promise<BundleInfo[]> => {
+      const names = options?.names
+      if (names === undefined) return bundles
+      return bundles.filter(bundle => names.includes(bundle.name))
+    }),
     installBundle: vi.fn(async (path: string): Promise<ChangeResult> => {
       bundles.push(installedBundle(current()!.bundleName!))
       return { application: 'applied', changed: true, stage: 'install', target: path }

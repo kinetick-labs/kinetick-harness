@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-sidebar-documentpreview",
   "description": "Extensible Sidebar previews for Office documents, spreakheets, Markdown, code, images, PDF, HTML, and plain text",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -38,7 +38,8 @@
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-settings",
         "@kinetick-labs/kh-client-ui-file-drag",
-        "@kinetick-labs/kh-client-ui-context-menu"
+        "@kinetick-labs/kh-client-ui-context-menu",
+        "@kinetick-labs/kh-client-shortcuts"
       ],
       "platform": "web"
     }
@@ -52,14 +53,21 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@kinetick-labs/kh-brand": "workspace:*",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/search": "^6.7.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-api-workspace-files": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-resources": "workspace:*",
+    "@kinetick-labs/kh-client-shortcuts": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-dockkit": "workspace:*",
@@ -70,12 +78,14 @@
     "@kinetick-labs/kh-client-ui-sidebar-files": "workspace:*",
     "@kinetick-labs/kh-client-ui-sidebar-right": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
-    "@kinetick-labs/kh-office-kit": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
+    "@kinetick-labs/kh-office-kit": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-util-code-language": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
     "@fortune-sheet/core": "1.0.4",
     "@fortune-sheet/react": "1.0.4",
+    "@lezer/highlight": "^1.2.5",
     "@testing-library/react": "^16.3.3",
     "@types/papaparse": "^5.3.16",
     "clsx": "^2.0.0",

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh",
   "description": "kh CLI: profile launch, plugin management, and configuration inspection",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -49,6 +49,7 @@
     "@kinetick-labs/kh-headless": "workspace:*",
     "@kinetick-labs/kh-home-paths": "workspace:*",
     "@kinetick-labs/kh-jobs-local": "workspace:*",
+    "@kinetick-labs/kh-latest-reminder": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-mcp-client": "workspace:*",
     "@kinetick-labs/kh-official-bundles": "workspace:*",
@@ -59,6 +60,7 @@
     "@kinetick-labs/kh-schedule": "workspace:*",
     "@kinetick-labs/kh-sdk-app": "workspace:*",
     "@kinetick-labs/kh-sdk-minimal": "workspace:*",
+    "@kinetick-labs/kh-sdk-preset": "workspace:*",
     "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-reference": "workspace:*",
@@ -117,11 +119,10 @@
     "@kinetick-labs/kh-timeline": "workspace:*",
     "@kinetick-labs/kh-experimental-plugin-market-bundle": "workspace:*",
     "@kinetick-labs/kh-experimental-forge-bundle": "workspace:*",
-    "@kinetick-labs/kh-deepseek-chat-import": "workspace:*",
     "@kinetick-labs/kh-client-ui-connectors": "workspace:*",
     "@kinetick-labs/kh-office-frame-forwarding-bundle": "workspace:*",
     "@kinetick-labs/kh-session-auto-resume": "workspace:*",
-    "@kinetick-labs/kh-client-ui-environment": "workspace:*"
+    "@kinetick-labs/kh-client-ui-exec-host": "workspace:*"
   },
   "devDependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",

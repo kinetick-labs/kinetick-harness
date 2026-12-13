@@ -19,7 +19,7 @@ export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
 
 /**
  * Built-in profile bundles, the standalone worktree tool, the Computer Use MCP profile
- * bundle, and the execution environment option, which have no plugin manager page, also
+ * bundle, and the execution host option, which have no plugin manager page, also
  * while enabled. Their Host availability and activation stay intact, so a deployment's
  * configuration still enables them.
  */
@@ -29,11 +29,12 @@ export const HIDDEN_BUNDLES: ReadonlySet<string> = new Set([
   '@kinetick-labs/kh-desktop-host',
   '@kinetick-labs/kh-headless',
   '@kinetick-labs/kh-sdk-app',
+  '@kinetick-labs/kh-sdk-preset',
   '@kinetick-labs/kh-acp-app',
   '@kinetick-labs/kh-sdk-minimal',
   '@kinetick-labs/kh-experimental-tool-worktree',
   '@kinetick-labs/kh-cua-mcp',
-  '@kinetick-labs/kh-client-ui-environment',
+  '@kinetick-labs/kh-client-ui-exec-host',
 ])
 
 /** Bundles whose plugin manager cards and details require the Desktop renderer. */
@@ -46,10 +47,10 @@ export const DESKTOP_ONLY_BUNDLES: ReadonlySet<string> = new Set([
  * this list, decides whether a bundle appears on the main list.
  */
 export const EXTENSION_BUNDLES: readonly string[] = [
+  '@kinetick-labs/kh-cua-bundle',
   '@kinetick-labs/kh-experimental-voice-input-bundle',
   '@kinetick-labs/kh-read-aloud-bundle',
   '@kinetick-labs/kh-experimental-plugin-market-bundle',
-  '@kinetick-labs/kh-experimental-auto-review',
 ]
 
 /**
@@ -58,7 +59,7 @@ export const EXTENSION_BUNDLES: readonly string[] = [
  */
 export const MORE_BUNDLES: readonly string[] = [
   '@kinetick-labs/kh-experimental-inspector-profile',
-  '@kinetick-labs/kh-cua-bundle',
+  '@kinetick-labs/kh-experimental-auto-review',
   '@kinetick-labs/kh-timeline',
   '@kinetick-labs/kh-experimental-terminal-bundle',
   '@kinetick-labs/kh-experimental-cot-translation-bundle',
@@ -66,7 +67,6 @@ export const MORE_BUNDLES: readonly string[] = [
   '@kinetick-labs/kh-experimental-session-titles-bundle',
   '@kinetick-labs/kh-experimental-badge-skill-bundle',
   '@kinetick-labs/kh-experimental-ralph-bundle',
-  '@kinetick-labs/kh-deepseek-chat-import',
   '@kinetick-labs/kh-office-frame-forwarding-bundle',
   '@kinetick-labs/kh-session-auto-resume',
   '@kinetick-labs/kh-subagent-codex',
@@ -92,9 +92,8 @@ export const EXPERIMENTAL_BUNDLES: ReadonlySet<string> = new Set([
   '@kinetick-labs/kh-experimental-ralph-bundle',
   '@kinetick-labs/kh-experimental-plugin-market-bundle',
   '@kinetick-labs/kh-experimental-liveshare',
-  '@kinetick-labs/kh-deepseek-chat-import',
   '@kinetick-labs/kh-session-auto-resume',
   '@kinetick-labs/kh-client-ui-connectors',
-  '@kinetick-labs/kh-client-ui-environment',
+  '@kinetick-labs/kh-client-ui-exec-host',
   '@kinetick-labs/kh-office-frame-forwarding-bundle',
 ])

@@ -13,24 +13,17 @@ import { type ToolCallId, createUserMessage, expandAssistantStream } from '@kine
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import { type SessionId, SessionLogOffset, TurnEndReason } from '@kinetick-labs/kh-session'
+import { type SessionId, TurnEndReason } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime, { TOOL_ABORTED_BEFORE_DISPATCH } from '@kinetick-labs/kh-tools'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
-import { MemorySessionDataService, replaySessionFixture } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import AgentRegistry, { type Agent, type AgentCancelCause } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { MockAdapter, textResponse, toolCallResponse } from './mock-adapter.ts'
-
-/** An isolated child of `ctx` whose Memory-backed `sessionData` serves unpublished fixtures; `ctx`'s own provider is untouched. */
-async function memoryFixtureContext(ctx: Context): Promise<Context> {
-  const fixtureCtx = ctx.isolate('sessionData')
-  await fixtureCtx.plugin(MemorySessionDataService)
-  return fixtureCtx
-}
 
 function driverDone(agent: Agent): Promise<void> {
   return (agent as Agent & { done: Promise<void> }).done
@@ -46,7 +39,7 @@ async function harness(adapter: MockAdapter) {
   await ctx.plugin(ToolRuntime)
   await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentRegistry)
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   ctx.llm.registerAdapter(['mock'], adapter)
   return ctx
 }
@@ -675,14 +668,12 @@ describe('Agent.cancel()', () => {
     expect(message?.type === 'assistant/message' ? message.data.message.source.replayState : undefined)
       .toEqual(replayState)
     expect(message?.type === 'assistant/message' ? message.data.interrupted : undefined).toBe(true)
-    const fixtureCtx = await memoryFixtureContext(ctx)
-    expect(() => replaySessionFixture(fixtureCtx, {
+    // The interrupted log replays through the mounted provider as any stored log does.
+    await expect(createDetachedSession(ctx, {
       id: agent.session.id,
-      events: structuredClone([...agent.session.snapshotEvents()]),
       header: structuredClone(agent.session.header),
-      inheritedEventCount: SessionLogOffset(0),
-      eventState: 'detached',
-    })).not.toThrow()
+      seed: structuredClone([...agent.session.snapshotEvents()]),
+    })).resolves.toBeDefined()
   })
 
   it('cancel during reasoning-only streaming finalizes the reasoning prefix', async () => {
@@ -879,7 +870,7 @@ describe('Agent.cancel()', () => {
     await ctx.plugin(ToolRuntime)
     await ctx.plugin(NativeToolRegistry)
     await ctx.plugin(AgentRegistry)
-    await ctx.plugin(AgentLoop, { agents: [] })
+    await ctx.plugin(AgentLoop, {})
     ctx.llm.registerAdapter(['mock'], adapter)
 
     const handle = await ctx.agents.create({

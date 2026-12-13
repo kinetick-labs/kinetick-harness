@@ -199,10 +199,13 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-tools': ['lib/pipeline.js', 'lib/shared-*.js'],
   // The embedded OAR implementation retains its upstream license.
   '@kinetick-labs/kh-experimental-subagent-oar': ['LICENSE-OAR'],
-  // CUA publishes its client API and attributed native source for local macOS builds.
-  '@kinetick-labs/kh-cua': ['lib/remote-types.js', 'lib/api.js', 'lib/bridge.js', 'lib/native-client.js', 'lib/protocol.js', 'lib/config.js', 'lib/native-schema.js', 'lib/native-build.js', 'lib/guidance.js'],
+  // CUA publishes its client API and attributed native source for local macOS builds, and the rules its skill loads.
+  '@kinetick-labs/kh-cua': ['lib/remote-types.js', 'lib/api.js', 'lib/bridge.js', 'lib/native-client.js', 'lib/protocol.js', 'lib/config.js', 'lib/native-schema.js', 'lib/native-build.js', 'lib/guidance.js', 'assets'],
   '@kinetick-labs/kh-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/KHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/README.zh.md', 'native/protocol.schema.json'],
   '@kinetick-labs/kh-cua-windows': ['native/bin'],
+  '@kinetick-labs/kh-app-cast': ['native/macos', 'native/windows', 'native/build.mjs', 'native/bin/win32-*/kh-app-cast-helper*'],
+  // The animator builds from these sources; SwiftPM reads the test target that Package.swift names.
+  '@kinetick-labs/kh-cua-animations': ['native/macos', 'native/windows', 'native/window-border', 'native/Package.swift', 'native/tests/swift', 'native/build.mjs'],
   '@kinetick-labs/kh-webhook-github': ['examples/github-review/cordis.yml', 'examples/github-review/github-ready-review-rule.mjs'],
   // Liveshare publishes its built Relay gateway entry and the shared runtime
   // chunk that entry imports. Its `./types` export is a type-only module, so
@@ -221,6 +224,8 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-client-ui-sidebar-terminal': ['lib/client.*.js'],
   '@kinetick-labs/kh-client-web': ['lib/**/*.css', 'lib/apply-injections.js'],
   '@kinetick-labs/kh-client-ui-theme': ['lib/styles'],
+  // Authentication providers import these Host helpers independently of the mounted directory.
+  '@kinetick-labs/kh-device-hub': ['lib/identity.js'],
   // The physical-key protocol is a public entry usable without the browser service.
   '@kinetick-labs/kh-client-shortcuts': ['lib/protocol.js'],
   // The Feishu entry skill travels with the package; the guides it indexes stay in lark-cli.
@@ -234,8 +239,8 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-experimental-speech-to-text-sensevoice': ['runtime/assets.json'],
   // Node profile configuration and process bootstraps have separate bundles.
   '@kinetick-labs/kh-ptc-runtime-node': ['lib/configuration.js', 'lib/process.js', 'lib/persistent-process.js'],
-  // The Inspector owns a Worker and a mirrored frontend outside package export paths.
-  '@kinetick-labs/kh-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**'],
+  // The Inspector owns a Worker, a mirrored frontend, and its agent skill outside package export paths.
+  '@kinetick-labs/kh-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**', 'skills'],
   // Creator's composition guidance travels with the declaration package.
   '@kinetick-labs/kh-agent-preset': ['skills'],
   // Personalized pages ship the location guidance used by their Creator.
@@ -264,8 +269,8 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-skill-badge': ['assets'],
   '@kinetick-labs/kh-skill-office': ['assets'],
   '@kinetick-labs/kh-subprocess': ['lib/control.js'],
-  // The execution environment daemon is copied alone to another machine as its own bundle.
-  '@kinetick-labs/kh-environment': ['lib/daemon.js'],
+  // The execution host daemon is copied alone to another machine as its own bundle.
+  '@kinetick-labs/kh-exec-host': ['lib/daemon.js'],
   // SSH launches a private helper and shares wire definitions and TLS setup
   // between that helper and the connection owner.
   '@kinetick-labs/kh-ssh': [

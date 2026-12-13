@@ -25,6 +25,7 @@
     "@kinetick-labs/kh-deque": "workspace:*",
     "@kinetick-labs/kh-lazy-require": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-llm-mock-server": "workspace:*",
     "@kinetick-labs/kh-sdk-client": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",

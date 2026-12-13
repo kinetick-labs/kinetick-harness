@@ -15,7 +15,7 @@ import type {
   JobErrorCode, JobEvent, JobEventFilter, JobHandle, JobHooks, JobKind, JobOutcome, JobOutputSource, JobSpec, JobView,
 } from '@kinetick-labs/kh-jobs'
 import LocalJobRegistry, { type Config as JobsConfig } from '@kinetick-labs/kh-jobs-local'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 vi.mock('node:crypto', async (importOriginal) => {
@@ -46,9 +46,7 @@ async function stubAgent(ctx: Context, rawId: string, presetScope?: ScopeKey): P
     bindScopeParent(key, presetScope)
     agentCtx = createScope(scopeFiber.ctx, key).ctx
   }
-  const fixtureCtx = ctx.isolate('sessionData')
-  await fixtureCtx.plugin(MemorySessionDataService)
-  const session = await createUnpublishedSession(fixtureCtx, { id })
+  const session = await createDetachedSession(ctx, { id })
   const agent = {
     id,
     options: {},

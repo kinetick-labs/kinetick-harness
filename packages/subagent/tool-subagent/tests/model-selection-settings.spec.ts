@@ -14,7 +14,7 @@ import Include from '@deepseek-ai/cordis-plugin-include'
 import AgentPresets from '@kinetick-labs/kh-agent-preset-registry'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import * as SubagentSpawn from '@kinetick-labs/kh-subagent-spawn-in-process'
 import * as tool from '../src/index.ts'
@@ -45,7 +45,7 @@ async function boot(withPreset = true): Promise<Context> {
 
   await mountAgentLoopTestDependencies(ctx)
   selectionConfigs.set(ctx, await liveConfig(ctx, SubagentModelSelectionConfig))
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   await mountWorkingDirectoryFixture(ctx)
   subagentConfigs.set(ctx, await liveConfig(ctx, SubagentRuntime))
   await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
@@ -177,9 +177,7 @@ describe('SubagentModelSelectionConfig', () => {
 
   it('ignores a policy recorded in a resumed Session', async () => {
     const ctx = await boot()
-    const fixtureCtx = ctx.isolate('sessionData')
-    await fixtureCtx.plugin(MemorySessionDataService)
-    const seed = await createUnpublishedSession(fixtureCtx, { id: brandString<SessionId>('legacy-seed') })
+    const seed = await createDetachedSession(ctx, { id: brandString<SessionId>('legacy-seed') })
     seed.append('subagent/model-selection-policy', { allowedModels: ALLOWED_MODELS })
     const resumed = await createAgent(ctx, 'legacy-resumed', { seed: seed.snapshotEvents() })
     const result = await delegate(ctx, resumed, 'legacy-route')

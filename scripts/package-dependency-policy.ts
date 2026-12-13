@@ -79,9 +79,11 @@ const SAFE_HOST_DEPENDENCY_EXPORTS = {
   // Pure rendering of the caller's own value; no shared class identity or module state.
   '@kinetick-labs/kh-error': ['errorMessage'],
   // Each consumer defines its own file operations over its own registry instance; nothing shares identity.
-  '@kinetick-labs/kh-fs-env': ['EnvironmentFiles'],
+  '@kinetick-labs/kh-fs-exec-host': ['ExecHostFiles'],
   // Builds a dispatcher from the resolved proxy policy; the caller owns and closes it.
   '@kinetick-labs/kh-http-proxy': ['createRouteDispatcher'],
+  // Stateless host metadata reads over node:os and fixed system commands; each call owns its child processes.
+  '@kinetick-labs/kh-host-environment': ['collectEnvironment'],
   // Only read the caller's Context or make structural calls on the caller's launch snapshot; the fallback creates a
   // plain object on the spot, and neither function checks class identity or keeps module state.
   '@kinetick-labs/kh-launch-environment': ['launchEnvironmentOf', 'launchedThroughSsh'],
@@ -96,6 +98,8 @@ const SAFE_HOST_DEPENDENCY_EXPORTS = {
   // Messages and assembled blocks are plain data. Each caller owns its assembler.
   '@kinetick-labs/kh-llm': ['BlockAssembler', 'callConfigEquals', 'createUserMessage'],
   '@kinetick-labs/kh-session-format': ['sessionFormatLogFilename'],
+  // A string constant: the error code a kernel read reports for an unregistered state key.
+  '@kinetick-labs/kh-session-data': ['SESSION_STATE_UNREGISTERED'],
   '@kinetick-labs/kh-storage-domain': ['defineDomain'],
   '@kinetick-labs/kh-timeout': ['MAX_TIMER_DELAY_MS'],
   // Both operate only on the caller's subprocess service and handle; the module memoizes only the binary path.
@@ -126,6 +130,8 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   '@kinetick-labs/kh-error': ['HarnessError'],
   // The Remote plugin uses the injected credential service; its key helper follows that peer.
   '@kinetick-labs/kh-credentials': ['credentialKey'],
+  // The two login issuers share the directory's display fields and requested browser hints.
+  '@kinetick-labs/kh-device-hub/identity': ['newDeviceId', 'readBrowserDeviceDetails', 'BROWSER_DEVICE_HINTS'],
   // `instanceof` checks need the translator's own class instance.
   '@kinetick-labs/kh-experimental-translator': ['TranslationError'],
   // Stateless; a safe classification would turn the forge panel's forge and worktree peers into dependencies.

@@ -12,7 +12,7 @@ import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
 import type SessionController from '@kinetick-labs/kh-api-session-controller'
 import { currentSessionMessageProjections } from '@kinetick-labs/kh-session-format-catalog/message-projections'
 import { SessionLogOffset } from '@kinetick-labs/kh-session'
-import { validateSessionLog } from '@kinetick-labs/kh-session-store'
+import { Session, validateSessionLog } from '@kinetick-labs/kh-session-store'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@kinetick-labs/kh-session-projection-cache'
@@ -148,7 +148,7 @@ async function mountHost(root: string): Promise<{ readonly ctx: Context; readonl
   await ctx.plugin(SessionStatsPlugin)
   await ctx.plugin(SessionTurnOutlinePlugin)
   await ctx.plugin(TokenMeter)
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   // Transport, upload, model-default, and Workspace services are outside every measured path.
   const dispose = (): void => {}
   ctx.provide('typert', {
@@ -202,13 +202,17 @@ async function prepareAnchors(root: string, anchors: readonly number[]): Promise
       const log = await writer.author(anchor)
       // Replay validation, as in `sessionQuery.readSession`, rejects an invalid authored body before any write.
       validateSessionLog(header, log, SessionLogOffset(0), undefined, currentSessionMessageProjections)
-      // The production cold-read write-back folds each shared body once.
-      host.ctx.sessionProjectionCache.coldSnapshot(header, SessionLogOffset(0), log)
+      // Store each shared body through the fold directory's JSONL provider, then fold it once and write its checkpoint.
+      const data = await host.ctx.sessionData.create(header, { seed: log })
+      await data.flush()
+      const session = Session.fromData(data, { mode: 'restore' })
+      await host.ctx.sessionProjectionCache.write(session)
+      await data.close()
       facts.set(anchor, await writer.saveBody(join(root, 'bodies'), anchor))
     }
-    // Write-backs are fire-and-forget; the cache serves a record only after it is durable.
+    // The cache serves a record only after it is durable.
     const deadline = performance.now() + SEED_DRAIN_TIMEOUT_MS
-    while (anchors.some(anchor => host.ctx.sessionProjectionCache.cachedSnapshot(anchorHeader(anchor)) === undefined)) {
+    while (anchors.some(anchor => host.ctx.sessionProjections.getProjectionsFromCache(anchorHeader(anchor)) === undefined)) {
       if (performance.now() > deadline) throw new Error('projection-cache write-back did not become durable')
       await scheduler.wait(20)
     }

@@ -1,4 +1,5 @@
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { Context } from '@deepseek-ai/cordis'
@@ -58,6 +59,7 @@ interface Harness {
 export async function setup(config?: Config): Promise<Harness> {
   const ctx = new Context()
   await ctx.plugin(Timer)
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRegistry)

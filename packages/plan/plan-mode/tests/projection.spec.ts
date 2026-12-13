@@ -15,7 +15,7 @@ import UserQuestionService from '@kinetick-labs/kh-user-questions'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import PlanModeController from '@kinetick-labs/kh-plan-mode'
-import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
 interface Bench {
   ctx: Context
@@ -39,7 +39,7 @@ async function harness(withPlanMode: boolean): Promise<Bench> {
   return {
     ctx,
     session,
-    values: () => ctx.sessionProjections.snapshot(session).values,
+    values: () => ctx.sessionProjections.getProjections(session).values,
   }
 }
 
@@ -122,13 +122,13 @@ describe('plan projection unit', () => {
 
   it('records that plan mode was entered and keeps the record after leaving', async () => {
     const bench = await harness(true)
-    expect(bench.ctx.sessionProjections.checkpoint(bench.session).plan?.val).toMatchObject({ entered: false })
+    expect(checkpointRowsOf(bench.ctx, bench.session).plan?.val).toMatchObject({ entered: false })
     commitPlanMode(bench.session, false, 0)
-    expect(bench.ctx.sessionProjections.checkpoint(bench.session).plan?.val).toMatchObject({ entered: false })
+    expect(checkpointRowsOf(bench.ctx, bench.session).plan?.val).toMatchObject({ entered: false })
     commitPlanMode(bench.session, true, 1)
-    expect(bench.ctx.sessionProjections.checkpoint(bench.session).plan?.val).toMatchObject({ active: true, entered: true })
+    expect(checkpointRowsOf(bench.ctx, bench.session).plan?.val).toMatchObject({ active: true, entered: true })
     commitPlanMode(bench.session, false, 2)
-    expect(bench.ctx.sessionProjections.checkpoint(bench.session).plan?.val).toMatchObject({ active: false, entered: true })
+    expect(checkpointRowsOf(bench.ctx, bench.session).plan?.val).toMatchObject({ active: false, entered: true })
   })
 
   it('has no plan key when plan-mode is not composed', async () => {

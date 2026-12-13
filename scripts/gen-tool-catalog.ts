@@ -64,8 +64,8 @@ import * as ToolFsSearch from '@kinetick-labs/kh-tool-fs-search'
 import * as ToolStrReplaceEditor from '@kinetick-labs/kh-tool-str-replace-editor'
 import TerminalSessionService from '@kinetick-labs/kh-terminal'
 import * as ToolPty from '@kinetick-labs/kh-tool-terminal'
-import * as ToolEnvironment from '@kinetick-labs/kh-tool-environment'
-import EnvironmentRegistry from '@kinetick-labs/kh-environment'
+import * as ToolExecHost from '@kinetick-labs/kh-tool-exec-host'
+import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
 import * as TerminalPanel from '@kinetick-labs/kh-terminal-panel'
 import * as ToolGoal from '@kinetick-labs/kh-tool-goal'
 import { Config as ImConfig } from '@kinetick-labs/kh-im/src/config.ts'
@@ -170,7 +170,7 @@ function registerCatalogSubagentProvider(ctx: Context, name: string): void {
     inheritsParentContext: false,
     start: () => Promise.reject(new Error('tool-catalog provider cannot start a child')),
     // Declared so consumers configured for continuable background mode mount.
-    prepareContinuable: () => Promise.reject(new Error('tool-catalog provider cannot prepare a child')),
+    continuable: true,
   }
   ctx.subagents.registerProvider(provider)
 }
@@ -494,18 +494,19 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'glob and grep are unconditional discovery tools that spawn the packaged ripgrep binary (`@vscode/ripgrep`) through ctx.subprocess as ordinary foreground calls (never background jobs) — no host `rg` install and no shell layer. The catalog uses `sampleOverCapGlobResults: true`; deployments must choose that behavior explicitly. Capped results save the complete formatted list through the optional ctx.spillStore backend; returned locators are follow-up-readable/searchable when the backend exposes local paths in co-located deployments.',
   },
   {
-    pkg: '@kinetick-labs/kh-tool-environment',
-    dir: 'tool-environment',
-    source: 'packages/experimental/tool-environment/src/change-host.ts',
-    requires: ['ctx.tools', 'ctx.environments', 'ctx.sessionProjections', 'ctx.systemPrompt', 'ctx.workingDirectory', 'a calling Agent'],
+    pkg: '@kinetick-labs/kh-tool-exec-host',
+    dir: 'tool-exec-host',
+    source: {
+      change_host: 'packages/experimental/tool-exec-host/src/change-host.ts',
+      list_host: 'packages/experimental/tool-exec-host/src/list-host.ts',
+    },
+    requires: ['ctx.tools', 'ctx.execHosts', 'ctx.sessionProjections', 'ctx.systemPrompt', 'ctx.workingDirectory', 'a calling Agent (change_host)'],
     writes: ['tool/call', 'workspace-root/change', 'tool/result'],
     async mount(ctx) {
-      // Schema harvest never connects to an environment; the plugin's environment registry offers the native root the harvest selects.
-      await ctx.plugin(EnvironmentRegistry)
-      // The catalog lists `change_host`, which a deployment must opt into.
-      await ctx.plugin(ToolEnvironment, ToolEnvironment.Config({ allowHostSwitch: true }))
+      await ctx.plugin(ExecHostRegistry)
+      await ctx.plugin(ToolExecHost, ToolExecHost.Config({ allowHostSwitch: true }))
     },
-    note: 'Opt-in, and `change_host` exists only with `allowHostSwitch: true`; the catalog sets it. The plugin selects the environment registry of its scope, which offers whichever root the scope selects. The description lists the local host and every registered environment; the catalog has none registered. Without the flag, only a Host plugin selects a host through `ctx.toolEnvironments`. The `parameter` and `prefix` styles register no `change_host` and instead add a host parameter or prefixed copies to the tools that support environments.',
+    note: 'In the switch style, `allowHostSwitch: true` registers `list_host` and `change_host`; the catalog opts in. With the flag off, the switch-style mount registers neither tool, but Host plugins can still select a host through `ctx.toolExecHosts`. The `parameter` and `prefix` styles register neither tool and add a host parameter or prefixed copies to the tools that support execution hosts.',
   },
   {
     pkg: '@kinetick-labs/kh-tool-terminal',

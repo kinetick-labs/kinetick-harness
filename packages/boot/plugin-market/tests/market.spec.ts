@@ -2,7 +2,7 @@ import { Context, Service } from '@deepseek-ai/cordis'
 import { updateVolatile } from '@deepseek-ai/cosmokit'
 import { getKhRuntimeVersion } from '@kinetick-labs/kh-app-boot'
 import { DetailFailure } from '@kinetick-labs/kh-plugin-detail'
-import type { BundleInfo } from '@kinetick-labs/kh-plugin-manager/types'
+import type { BundleInfo, ListBundlesOptions } from '@kinetick-labs/kh-plugin-manager/types'
 import { remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import PluginMarket, { type Config, type MarketQuery } from '../src/index.ts'
@@ -57,7 +57,9 @@ async function mount(config: Partial<{
   onTestFinished(() => ctx.fiber.dispose())
   class Manager extends Service {
     constructor(inner: Context) { super(inner, 'pluginManager') }
-    listBundles() { return Promise.resolve(options.bundles ?? []) }
+    listBundles(query?: ListBundlesOptions) {
+      return Promise.resolve((options.bundles ?? []).filter(bundle => query?.names?.includes(bundle.name) ?? true))
+    }
     listVersionExemptions() { return { exemptions: options.exemptions ?? {}, warnings: [] } }
   }
   await ctx.plugin(Manager)
@@ -571,7 +573,11 @@ it('pages matches with their total, and annotates only the returned page', async
   expect(last).toMatchObject({ total: 3, nextOffset: null, fetchedAt: first.fetchedAt })
   expect(last.entries.map(item => item.name)).toEqual(['kh-notes'])
   expect(await market.search(URL_A, { sort: { kind: 'index' }, offset: 5, limit: 2 })).toMatchObject({ entries: [], total: 3, nextOffset: null })
-  expect(listBundles).toHaveBeenCalledTimes(3)
+  expect(listBundles.mock.calls).toEqual([
+    [{ names: ['kh-weather', 'kh-auto-review'] }],
+    [{ names: ['kh-notes'] }],
+    [{ names: [] }],
+  ])
 })
 
 it('names a new document with a new fetch time', async () => {
@@ -600,10 +606,12 @@ it.each([
 
 it('reads one plugin by name from the cached document', async () => {
   const fetch = serve(json(SEARCHABLE))
-  const { market } = await mount({}, { bundles: [bundle('kh-notes', { version: '1.0.0' })] })
+  const { ctx, market } = await mount({}, { bundles: [bundle('kh-notes', { version: '1.0.0' })] })
+  const listBundles = vi.spyOn(ctx.pluginManager, 'listBundles')
   expect(await market.entry(URL_A, 'kh-notes')).toMatchObject({ name: 'kh-notes', defaultVersion: '1.0.0', installation: { status: 'installed' } })
   expect(await market.entry(URL_A, 'kh-missing')).toBeUndefined()
   expect(fetch).toHaveBeenCalledOnce()
+  expect(listBundles).toHaveBeenCalledExactlyOnceWith({ names: ['kh-notes'] })
   expect(await failure(market.entry(URL_B, 'kh-notes'))).toMatchObject({ code: 'plugin-market/unknown-index' })
 })
 

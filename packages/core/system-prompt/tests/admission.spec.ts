@@ -6,14 +6,14 @@ import { createScope } from '@kinetick-labs/kh-scope'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
-import type { Session } from '@kinetick-labs/kh-session-store'
+import { buildSessionHeader, SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import { Session } from '@kinetick-labs/kh-session-store'
 import { createSystemMessage, createUserMessage, createToolResultMessage, ToolCallId } from '@kinetick-labs/kh-llm'
 import type { AssembleContext, PromptAssembly } from '@kinetick-labs/kh-system-prompt'
 import type { SystemMessage } from '@kinetick-labs/kh-llm'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { CompactionId } from '@kinetick-labs/kh-compaction'
-import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { assembleSystemAdmission } from '../src/admission.ts'
 import { sectionAdmissionsDefinition } from '../src/projection.ts'
 
@@ -791,17 +791,25 @@ describe('section admission', () => {
     let text = 'Before.'
     h.ctx.systemPrompt.section({ name: 'policy', order: 1, text: () => text })
     await h.commit()
-    const prefixLength = h.session.snapshotEvents().length
-    const checkpoint = h.ctx.sessionProjections.checkpoint(h.session)
+    const checkpoint = checkpointRowsOf(h.ctx, h.session)
     text = 'After.'
     await h.commit()
     markCompaction(h.session)
     const all = h.session.snapshotEvents()
     if (kind === 'missing') delete checkpoint['systemSections']
     if (kind === 'incompatible') checkpoint['systemSections']!.ver = 1
-    const floor = kind === 'usable' ? prefixLength : 0
-    const restored = await createSession(h.ctx, SessionId('checkpoint-replay'), all)
-    h.ctx.sessionProjections.hydrate(restored, checkpoint, all.slice(floor), SessionLogOffset(floor))
+    // The rows seed the unit cells before the Session exists, as a read open
+    // seeds them from the cache; a missing or incompatible row leaves its key
+    // to fold from init over the whole log. The unpublished Session is then
+    // constructed over that data exactly as createUnpublishedSession does.
+    const provider = h.ctx.get('sessionData')
+    if (!(provider instanceof MemorySessionDataService)) throw new Error('harness() mounts the Memory provider')
+    const restored = Session.fromData(provider.replayDecodedLog({
+      header: buildSessionHeader(SessionId('checkpoint-replay')),
+      events: all,
+      inheritedEventCount: SessionLogOffset(0),
+      eventState: 'shared-frozen',
+    }, { checkpoint }), { mode: 'create' })
     expect(needsRebuild(restored)).toBe(true)
     expect(restored.surface.systemNodes).toEqual(h.session.surface.systemNodes)
     expect(await h.commit(restored)).toEqual(['After.'])

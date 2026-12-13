@@ -7,8 +7,6 @@
 - name: '@kinetick-labs/kh-tool-registry-native'
 - name: '@kinetick-labs/kh-agent'
 - name: '@kinetick-labs/kh-agent-loop'
-  config:
-    agents: []
 - name: '@kinetick-labs/kh-credentials-local'
   config:
     path: {{credentials}}

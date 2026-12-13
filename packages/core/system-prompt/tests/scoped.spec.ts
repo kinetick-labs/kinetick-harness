@@ -5,14 +5,14 @@ import { Context } from '@deepseek-ai/cordis'
 import { bindScopeParent, createScope, scopeOf } from '@kinetick-labs/kh-scope'
 import type { Scope, ScopeKey } from '@kinetick-labs/kh-scope'
 import SystemPrompt, { TOOL_ORDER_REST, renderContextSnapshot, renderPrompt } from '@kinetick-labs/kh-system-prompt'
-import type { Config, PromptPresentation } from '@kinetick-labs/kh-system-prompt'
+import type { PromptPresentation } from '@kinetick-labs/kh-system-prompt'
 
 const contexts: Context[] = []
 afterEach(async () => {
   for (const ctx of contexts.splice(0)) await ctx.fiber.dispose()
 })
 
-async function mount(config: Config = {}): Promise<Context> {
+async function mount(config: NonNullable<Parameters<typeof SystemPrompt.Config>[0]> = {}): Promise<Context> {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(PersistedSessionDataService)

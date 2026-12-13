@@ -16,6 +16,7 @@ describe('Inspector profile bundle', () => {
     expect(manifest.dependencies).toEqual({
       '@kinetick-labs/kh-experimental-client-ui-stats': 'workspace:*',
       '@kinetick-labs/kh-experimental-inspector': 'workspace:*',
+      '@kinetick-labs/kh-client-ui-slot-inspector': 'workspace:*',
       '@kinetick-labs/kh-experimental-session-inspector': 'workspace:*',
     })
     expect(parseEntryYaml(readFileSync(new URL(`../${manifest.kh.bundle.patch}`, import.meta.url), 'utf8'))).toEqual([{ insert: [
@@ -25,6 +26,7 @@ describe('Inspector profile bundle', () => {
       },
       { id: 'session-inspector', name: '@kinetick-labs/kh-experimental-session-inspector' },
       { id: 'client-ui-stats', name: '@kinetick-labs/kh-experimental-client-ui-stats' },
+      { id: 'slot-inspector', name: '@kinetick-labs/kh-client-ui-slot-inspector' },
     ] }])
   })
 })

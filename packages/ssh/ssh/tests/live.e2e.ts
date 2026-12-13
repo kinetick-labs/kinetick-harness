@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { NodePtcRuntime, type Config as NodePtcRuntimeConfig } from '@kinetick-labs/kh-ptc-runtime-node'
 import Lsp from '@kinetick-labs/kh-lsp'
 import * as LspStdio from '@kinetick-labs/kh-lsp-stdio'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import { SessionProjectionRegistry } from '@kinetick-labs/kh-session-projection'
 import { SandboxPolicyService } from '@kinetick-labs/kh-sandbox-policy'
 import { SshFileSystem } from '@kinetick-labs/kh-fs-ssh'
@@ -35,13 +36,14 @@ async function setup() {
   const config = JSON.parse(readFileSync(configPath as string, 'utf8')) as Config
   if (config.launch.kind !== 'node-script') throw new Error('live.e2e requires a Node script deployment; executable acceptance is owned by ssh-helper-runtime')
   const ctx = new Context()
+  const data = ctx.plugin(PersistedSessionDataService)
   const projection = ctx.plugin(SessionProjectionRegistry)
   const policy = ctx.plugin(SandboxPolicyService, { mode: 'workspace-write', workspaceRoot: config.workspace })
   const connection = ctx.plugin(SshConnection, config)
   const fs = ctx.plugin(SshFileSystem)
   const subprocess = ctx.plugin(SshSubprocessRuntime)
   const sandbox = ctx.plugin(SshSandboxProvider)
-  const fibers = [projection, policy, connection, fs, subprocess, sandbox]
+  const fibers = [data, projection, policy, connection, fs, subprocess, sandbox]
   const dispose = async (): Promise<void> => { for (const fiber of fibers.reverse()) await fiber.dispose() }
   try {
     await Promise.all(fibers)

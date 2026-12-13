@@ -6,7 +6,7 @@
       name: '@kinetick-labs/kh-agent-preset'
       config:
         id: ptc
-        order: 2
+        order: 3
         plugins:
           - id: persona
             name: '@kinetick-labs/kh-persona'

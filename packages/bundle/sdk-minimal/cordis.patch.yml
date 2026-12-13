@@ -55,6 +55,9 @@
     - id: working-directory
       name: '@kinetick-labs/kh-working-directory'
 
+    - id: working-directory-context
+      name: '@kinetick-labs/kh-working-directory-context'
+
     - id: session-projection
       name: '@kinetick-labs/kh-session-projection'
 
@@ -138,8 +141,6 @@
 
     - id: agent-loop
       name: '@kinetick-labs/kh-agent-loop'
-      config:
-        agents: []
 
     - id: persistent-bash
       name: '@kinetick-labs/kh-tool-bash-persistent'

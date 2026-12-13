@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, type SessionId, type SessionHeader } from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, type SessionHeader, SessionSeq } from '@kinetick-labs/kh-session'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import { describe, expect, it, vi } from 'vitest'
@@ -42,16 +43,18 @@ describe('Workspace Files Session scope lookup', () => {
       return undefined
     })
     const cachedSnapshot = vi.fn((meta: SessionHeader) =>
-      meta.id === coldId ? { asOfSeq: 4, values: { workingDirectory: coldWorktree } } : undefined)
+      meta.id === coldId ? { asOfSeq: SessionSeq(4), values: { workingDirectory: coldWorktree }, meta: {} } : undefined)
     const ctx = new Context()
     ctx.provide('fs', {} as never)
     // A live Session's root is the one the sandbox policy bounds it by.
     const resolvePolicy = vi.fn(() => ({ mode: 'workspace-write', workspaceRoot: liveWorktree }))
     ctx.provide('sandboxPolicy', { workspaceRoot: resolve('fallback-workspace'), resolve: resolvePolicy } as never)
     ctx.provide('sessionPersistence', { stat } as never)
-    ctx.provide('sessionProjectionCache', { cachedSnapshot } as never)
     const sessions = await ctx.plugin(SessionStore)
     await ctx.plugin(MemorySessionDataService)
+    await ctx.plugin(SessionProjectionRegistry)
+    // The stored root is read through the projection registry's zero-I/O face.
+    vi.spyOn(ctx.sessionProjections, 'getProjectionsFromCache').mockImplementation(cachedSnapshot)
     const typert = await ctx.plugin(TypertRegistry)
     const workspaceFiles = await ctx.plugin(WorkspaceFiles, CAPS)
     try {

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-worktree",
   "description": "Creates a named Git worktree and changes the calling Session working directory",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -51,7 +51,6 @@
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
@@ -60,21 +59,23 @@
     "@kinetick-labs/kh-error": "workspace:*"
   },
   "devDependencies": {
-    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-local": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-settings": "workspace:*",
     "@kinetick-labs/kh-storage": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*",
@@ -82,8 +83,6 @@
     "@kinetick-labs/kh-subprocess-local": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
-    "@kinetick-labs/kh-workspace": "workspace:*",
-    "@kinetick-labs/kh-error": "workspace:*",
-    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
+    "@kinetick-labs/kh-workspace": "workspace:*"
   }
 }

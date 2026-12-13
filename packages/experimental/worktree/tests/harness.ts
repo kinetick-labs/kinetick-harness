@@ -6,7 +6,7 @@ import { promisify } from 'node:util'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import SandboxProvider from '@kinetick-labs/kh-sandbox'
 import type { ConfinedArgv, SandboxMode, SandboxPolicy } from '@kinetick-labs/kh-sandbox'
@@ -43,9 +43,7 @@ async function stubAgent(ctx: Context, cwd: string, name: string): Promise<Agent
   const scope = ctx.plugin(() => {})
   const id = brandString<SessionId>(name)
   const header: SessionHeader = { version: SESSION_FORMAT_VERSION, id, createdAt: 0, isSeeded: false, cwd }
-  const fixtureCtx = ctx.isolate('sessionData')
-  await fixtureCtx.plugin(MemorySessionDataService)
-  const session = await createUnpublishedSession(fixtureCtx, { id, seed: [], header })
+  const session = await createDetachedSession(ctx, { id, seed: [], header })
   return {
     id, session, options: {}, status: 'idle', ctx: scope.ctx, model: unsupportedModel(),
     inbox: unsupportedInbox(),

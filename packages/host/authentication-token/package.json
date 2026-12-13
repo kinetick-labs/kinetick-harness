@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-host-authentication-token",
   "description": "Default token authentication provider and HTTP cookie exchange",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": { "access": "public" },
   "repository": {
     "type": "git",
@@ -27,15 +27,23 @@
   "files": ["locale/de.json", "locale/en.json", "locale/es.json", "locale/fr.json", "locale/ja.json", "locale/pt.json", "locale/ru.json", "locale/zh.json", "lib/index.js", "lib/types/**/*.d.ts", "lib/types/**/*.d.ts.map", "lib/**/*.js.map", "src"],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-credentials": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@kinetick-labs/kh-error": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "zod": "4.6.6"
   },
   "peerDependencies": {
+    "@kinetick-labs/kh-device-hub": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-api-gateway": "workspace:*",
+    "@kinetick-labs/kh-api-remote-access": "workspace:*",
+    "@kinetick-labs/kh-typert-registry": "workspace:*",
+    "@kinetick-labs/kh-device-hub": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",

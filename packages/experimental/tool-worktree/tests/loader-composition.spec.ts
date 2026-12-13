@@ -77,7 +77,6 @@ describe('worktree tool through real Loader composition', () => {
     const config = [...modules.keys()].flatMap(name => [
       `- name: 'cordis:${name}'`,
       ...name === '@kinetick-labs/kh-sandbox-policy' ? ['  config:', '    mode: danger-full-access'] : [],
-      ...name === '@kinetick-labs/kh-agent-loop' ? ['  config:', '    agents: []'] : [],
     ]).join('\n') + '\n'
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, config)

@@ -1,6 +1,6 @@
 /** Read-only historical /team failures and fallback output. */
 import { useCallback, useState } from 'react'
-import { DisclosureRow, IconUsersOutlineRegular, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
+import { DisclosureRow, IconAgentsOutlineRegular, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-chat/client'
 import { assertNever } from '@kinetick-labs/kh-util-values'
@@ -10,7 +10,7 @@ import css from './TeamCommandRow.module.css'
 /** Framework command data and the owning Team dictionary. */
 export type TeamCommandRowProps = PropsRuntime<'conversation.chat.commandview'> & PropsLocale<typeof NS>
 
-const TEAM_ICON = <IconUsersOutlineRegular size={14} />
+const TEAM_ICON = <IconAgentsOutlineRegular size={14} />
 
 function commandSummary(node: TeamCommandRowProps['node'], t: TeamCommandRowProps['t']): string {
   const outcome = node.outcome

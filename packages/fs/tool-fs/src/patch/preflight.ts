@@ -5,7 +5,7 @@ import type { FsInfo, FsTarget, FsTargetKey } from '@kinetick-labs/kh-fs'
 import { applyHunks } from '@kinetick-labs/kh-fs-patch'
 import type { ToolExecution } from '@kinetick-labs/kh-tools'
 import { assertNever } from '@kinetick-labs/kh-util-values'
-import type { CallFiles } from '../environment.ts'
+import type { CallFiles } from '../exec-host.ts'
 import type { SandboxExecutionPolicy } from '@kinetick-labs/kh-sandbox'
 import type { FsSandboxController } from '../sandbox.ts'
 import { destinationIntent, patchFailure, sourceIntent } from './plan.ts'
@@ -138,7 +138,7 @@ class Preflight {
  * Collect every independent preflight refusal while simulating only admitted operations.
  * Sandbox containment is the provider's decision at commit, as for write and edit.
  * @param ctx - intent dispatcher; reads never emit observations.
- * @param files - the files of the call's environment.
+ * @param files - the files of the call's execution host.
  * @param sandbox - model-facing denial mapper.
  * @param exec - observation actor and cancellation signal.
  * @param policy - resolved confinement policy used to label refusals.

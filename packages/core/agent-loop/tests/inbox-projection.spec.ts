@@ -5,7 +5,7 @@ import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { SessionLogOffset, type SessionEvent, type SessionEventMap, type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import { inboxProjectionDefinition as projection, type InboxProjectionState } from '../src/inbox.ts'
 
 /** A fresh Memory-backed provider owned by the calling test. */
@@ -230,8 +230,10 @@ describe('inbox settlement replay', () => {
       },
     }
 
-    expect(ctx.sessionProjections.restoreFloor(oldRows)).toBe(0)
-    const restored = ctx.sessionProjections.restore(oldRows, events, SessionLogOffset(0), session.header, SessionLogOffset(0))
+    // An older row version is unusable, so the key refolds from init over the whole log.
+    const restored = restoreCheckpoint(ctx, oldRows, {
+      header: session.header, events, inheritedEventCount: SessionLogOffset(0), eventState: 'shared-frozen',
+    })
     expect(restored.checkpoint).toEqual({ inbox: { ver: 3, seq: returned.seq, val: fold(events) } })
     expect(restored.snapshot.values).toEqual({ inbox: queues })
   })

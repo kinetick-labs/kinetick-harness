@@ -18,11 +18,12 @@ import * as toolsPlugin from '@kinetick-labs/kh-tools'
 import * as fsPlugin from '@kinetick-labs/kh-fs-local'
 import * as toolFsPlugin from '@kinetick-labs/kh-tool-fs'
 import * as sessionPlugin from '@kinetick-labs/kh-session-store'
+import * as sessionPersistencePlugin from '@kinetick-labs/kh-session-persistence-jsonl'
 import * as sessionDataPlugin from '@kinetick-labs/kh-session-data-persisted'
 import * as sessionProjectionPlugin from '@kinetick-labs/kh-session-projection'
 import * as workingDirectoryPlugin from '@kinetick-labs/kh-working-directory'
 import { type SessionId } from '@kinetick-labs/kh-session'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as queryPlugin from '@kinetick-labs/kh-session-query-sqlite'
 import * as referencePlugin from '@kinetick-labs/kh-session-reference'
 import * as spillPlugin from '@kinetick-labs/kh-spill-local'
@@ -43,15 +44,19 @@ describe('session-reference real Loader composition', () => {
   it('logs a bounded preview and reads the full immutable spill owned by the target', async () => {
     root = await mkdtemp(join(tmpdir(), 'reference-loader-'))
     const spillRoot = join(root, 'spills')
+    const sessionsRoot = join(root, 'sessions')
     const fixture = await readFile(new URL('./fixtures/cordis.yml', import.meta.url), 'utf8')
     const configPath = join(root, 'cordis.yml')
-    await writeFile(configPath, fixture.replace('{{spillRoot}}', spillRoot.replaceAll('\\', '/')))
+    await writeFile(configPath, fixture
+      .replace('{{spillRoot}}', spillRoot.replaceAll('\\', '/'))
+      .replace('{{sessionsRoot}}', sessionsRoot.replaceAll('\\', '/')))
     const ctx = context = new Context()
     ctx.baseUrl = pathToFileURL(root).href + '/'
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
       ['@kinetick-labs/kh-session-store', sessionPlugin],
+      ['@kinetick-labs/kh-session-persistence-jsonl', sessionPersistencePlugin],
       ['@kinetick-labs/kh-session-data-persisted', sessionDataPlugin],
       ['@kinetick-labs/kh-session-projection', sessionProjectionPlugin],
       ['@kinetick-labs/kh-working-directory', workingDirectoryPlugin],
@@ -107,7 +112,8 @@ describe('session-reference real Loader composition', () => {
     }>
     expect(notices).toHaveLength(1)
     const notice = notices[0]!
-    expect(notice).toMatchObject({ sessionId: 'reference-source', capturedThroughSeq: 2, omittedMessages: 1 })
+    // The stored source closes its turn after the assistant message at seq 4; the capture ends at the log tail.
+    expect(notice).toMatchObject({ sessionId: 'reference-source', capturedThroughSeq: 6, omittedMessages: 1 })
     expect(notice.omittedBytes).toBeGreaterThan(0)
     expect(notice.fullSnapshot.status).toBe('saved')
     expect(notice.fullSnapshot.retrievalHint).toContain('offset/limit')
@@ -146,9 +152,7 @@ describe('session-reference real Loader composition', () => {
     ctx.sessions.get(brandString<SessionId>('reference-source'))!.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'LATER_SOURCE_MUTATION' }], source: { kind: 'user' },
     }), { surfaceOp: 'append' })
-    const replayCtx = ctx.isolate('sessionData')
-    await replayCtx.plugin(MemorySessionDataService)
-    expect((await createUnpublishedSession(replayCtx, { id: brandString<SessionId>('replayed-target'), seed: target.snapshotEvents() })).deriveMessages()).toEqual(captured)
+    expect((await createDetachedSession(ctx, { id: brandString<SessionId>('replayed-target'), seed: target.snapshotEvents() })).deriveMessages()).toEqual(captured)
     expect(await readFile(notice.fullSnapshot.locator, 'utf8')).toBe(transcript)
   })
 })

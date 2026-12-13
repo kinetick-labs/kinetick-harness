@@ -6,7 +6,6 @@ import z from '@deepseek-ai/schemastery'
 import { errorChain, type MessageSource } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-client-file-upload'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import type {} from '@kinetick-labs/kh-session-projection-cache'
 import type { SessionObservation } from '@kinetick-labs/kh-session-query'
 import { Remote, RemoteError, TypertRemoteService, principalOf } from '@kinetick-labs/kh-typert-protocol'
 import { canonicalClientTimeZone } from '@kinetick-labs/kh-util-time'
@@ -374,7 +373,7 @@ export class SessionController extends TypertRemoteService {
    * Subscribe to Session projection changes.
    * @param request - target Session.
    * @param signal - subscription cancellation.
-   * @returns readiness followed by one projection change frame per committed event.
+   * @returns readiness followed by one projection change frame per driven event.
    */
   @Remote({ mode: 'stream' })
   observeProjections(request: SessionProjectionsRequest, signal: AbortSignal): AsyncIterable<SessionProjectionFrame> {

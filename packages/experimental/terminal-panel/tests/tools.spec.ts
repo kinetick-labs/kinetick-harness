@@ -9,6 +9,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import TerminalSessionService from '@kinetick-labs/kh-terminal'
@@ -32,6 +33,7 @@ function info(id: string, change: Partial<WebTerminalInfo> = {}): WebTerminalInf
 
 async function registries(): Promise<Context> {
   const ctx = new Context()
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)

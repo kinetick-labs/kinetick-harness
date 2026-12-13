@@ -15,6 +15,7 @@ Run `pnpm run gen-cli-help` to regenerate; run `pnpm run verify-cli-help` to che
 - [`kh headless`](#kh-headless)
 - [`kh sdk`](#kh-sdk)
 - [`kh sdk-minimal`](#kh-sdk-minimal)
+- [`kh sdk-preset`](#kh-sdk-preset)
 - [`kh web`](#kh-web)
 
 <a id="kh"></a>
@@ -167,6 +168,24 @@ Options:
 
 Example:
   kh --profile sdk-minimal     serve one SDK runtime until its client disconnects
+
+```
+
+<a id="kh-sdk-preset"></a>
+## `kh sdk-preset`
+
+Invocations: `kh sdk-preset --help`, `kh --profile sdk-preset --help`
+
+```text
+Usage: kh --profile sdk-preset [options]
+
+Serve Kinetick Harness SDK clients over stdio JSON-RPC.
+
+Options:
+  -h, --help  show this help
+
+Example:
+  kh --profile sdk-preset     serve one SDK runtime until its client disconnects
 
 ```
 

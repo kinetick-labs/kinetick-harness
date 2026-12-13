@@ -10,6 +10,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@kinetick-labs/kh-deepseek-account` | yes | Sign in to Kinetick and manage account credentials and notifications |
 | `@kinetick-labs/kh-deepseek-auth` | no | Kinetick request authentication (ctx.deepseekAuth): choose between the API key and the account sign-in for one Kinetick API request and release its headers |
+| `@kinetick-labs/kh-deepseek-chat-import` | yes | Import Kinetick chat exports as stored Sessions in a chosen Workspace |
 
 ## acp
 
@@ -92,6 +93,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-client-ui-conversation` | no | Target-neutral Conversation assembly, shell, composer, queue, and view navigation |
 | `@kinetick-labs/kh-client-ui-creation-recommendations` | no | Body of the personalized page card: location choice, creation progress, Undo and Restore |
 | `@kinetick-labs/kh-client-ui-deliverables` | no | Changed-files card with per-file comparison tabs, delivery cards, and clickable final-response file references for Web |
+| `@kinetick-labs/kh-client-ui-device-info` | no | On-demand browser device information from User-Agent and browser APIs |
 | `@kinetick-labs/kh-client-ui-directory-picker-browse` | no | In-app directory browsing surface: provider of the `directory.browser.web` Component Factory, rendering the host's listing and creation primitives |
 | `@kinetick-labs/kh-client-ui-directory-picker-native` | no | Native directory-picker surface: provider of the `directory.browser.native` Component Factory, a renderless driver of the local Desktop or Host OS chooser |
 | `@kinetick-labs/kh-client-ui-dockkit` | no | Docking layout kit: split-tree engine with invertible operations, and the React components that render and drive it (zero cordis) |
@@ -182,9 +184,11 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-agent-instructions` | yes | Workspace context loader for AGENTS.md/CLAUDE.md instruction files |
 | `@kinetick-labs/kh-file-reference-local` | yes | Local-filesystem ctx.fileReferences provider with bounded fuzzy indexes |
 | `@kinetick-labs/kh-harness-dev-context` | no | Model context naming the Kinetick Harness checkout and Web GUI URL without letting either change the system prompt |
+| `@kinetick-labs/kh-latest-reminder` | yes | Durable per-turn user metadata in the Kinetick chat application's reminder format |
 | `@kinetick-labs/kh-session-reference` | yes | Cross-session snapshot references and durable untrusted model context (ctx.sessionReferenceResolver) |
 | `@kinetick-labs/kh-time-context` | yes | Durable per-step context with the current time and elapsed time |
 | `@kinetick-labs/kh-tmux-context` | yes | Opt-in durable per-step context with this agent's tmux pane and window location |
+| `@kinetick-labs/kh-working-directory-context` | no | Required runtime context naming the Session's current working directory |
 
 ## core
 
@@ -226,21 +230,23 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
+| `@kinetick-labs/kh-app-cast` | yes | Experimental Agent application casting through Desktop shared textures |
 | `@kinetick-labs/kh-client-ui-connectors` | no | Plugins page tab that lists, installs, and opens the official connectors and manages custom MCP servers |
-| `@kinetick-labs/kh-client-ui-environment` | no | New Session option that chooses the execution environment and directory the Session's tool calls run in |
+| `@kinetick-labs/kh-client-ui-exec-host` | no | New Session option that chooses the execution host and directory the Session's tool calls run on |
 | `@kinetick-labs/kh-client-ui-im-connector` | no | IM bots page in the sidebar: add Feishu/Lark or QQ bots by QR code or credentials in a dialog, edit access and dispatch, check readiness |
 | `@kinetick-labs/kh-client-ui-office-frame-forwarding` | yes | Experimental Desktop Office native read-only preview |
 | `@kinetick-labs/kh-client-ui-read-aloud` | no | Read assistant replies aloud from the message action row |
 | `@kinetick-labs/kh-client-ui-sidechat` | no | Branch the conversation at its current point into a side conversation that opens in the right Sidebar |
+| `@kinetick-labs/kh-client-ui-slot-inspector` | no | Experimental Slot and Factory tree inspector tab in the Developer tools bottom panel |
 | `@kinetick-labs/kh-cua` | yes | Shared Computer Use application objects, authorization, and logged tool execution |
+| `@kinetick-labs/kh-cua-animations` | yes | Experimental border and pointer animations on the windows that Computer Use operates |
 | `@kinetick-labs/kh-cua-macos` | yes | macOS native provider for shared Computer Use application and window objects |
 | `@kinetick-labs/kh-cua-mcp` | yes | Computer Use as an MCP stdio server: a kh profile bundle that exposes cua_run_code to external agent harnesses |
 | `@kinetick-labs/kh-cua-windows` | yes | Windows C# computer use through shared application and window objects |
-| `@kinetick-labs/kh-deepseek-chat-import` | yes | Import Kinetick chat exports as stored Sessions in a chosen Workspace |
-| `@kinetick-labs/kh-environment` | yes | Runs tool-owned functions in provider-managed execution processes, with calls back to host handlers |
-| `@kinetick-labs/kh-environment-local` | yes | Local execution environment provider using a managed Node process |
-| `@kinetick-labs/kh-environment-ssh` | yes | OpenSSH transport for the execution environment, with strict host-key checking |
-| `@kinetick-labs/kh-environment-ssh-config` | yes | Execution environments contributed from OpenSSH configuration aliases |
+| `@kinetick-labs/kh-exec-host` | yes | Runs tool-owned functions in provider-managed execution processes, with calls back to host handlers |
+| `@kinetick-labs/kh-exec-host-local` | yes | Local execution host provider using a managed Node process |
+| `@kinetick-labs/kh-exec-host-ssh` | yes | OpenSSH transport for the execution host, with strict host-key checking |
+| `@kinetick-labs/kh-exec-host-ssh-config` | yes | Execution hosts contributed from OpenSSH configuration aliases |
 | `@kinetick-labs/kh-experimental-api-speech-to-text` | yes | Authenticated experimental speech transcription for browser clients |
 | `@kinetick-labs/kh-experimental-auto-review` | no | Per-tool LLM authorization review for the Kinetick Harness Auto permission preset |
 | `@kinetick-labs/kh-experimental-browser-use-chrome-devtools-mcp` | yes | Experimental per-Session Chromium browser tools through chrome-devtools-mcp |
@@ -287,7 +293,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-text-to-speech` | yes | Experimental speech synthesis with independently registered providers |
 | `@kinetick-labs/kh-text-to-speech-deepseek` | yes | Kinetick speech synthesis through the /v1/tools/tts API, authenticated by the Kinetick account or API key |
 | `@kinetick-labs/kh-timeline` | yes | Replace Todo in long-running sessions with task trees, a live progress bar, and timed reports |
-| `@kinetick-labs/kh-tool-environment` | yes | Lets the model switch the host that tool calls run on among registered execution environments |
+| `@kinetick-labs/kh-tool-exec-host` | yes | Lets the model switch the host that tool calls run on among registered execution hosts |
 | `@kinetick-labs/kh-tool-ralph` | yes | Model-facing fresh-agent Ralph loop over the workflow and subagent seams |
 | `@kinetick-labs/kh-tool-session-query` | yes | Workspace-authorized model-facing session history search, trace, and event read tools |
 | `@kinetick-labs/kh-tool-terminal` | yes | Six model-facing persistent PTY tools with owner isolation and generic background-job integration |
@@ -343,6 +349,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
+| `@kinetick-labs/kh-device-hub` | yes | Host device identities, authenticated presence, and the device directory |
 | `@kinetick-labs/kh-host-authentication-desktop` | yes | Desktop private-channel authentication provider |
 | `@kinetick-labs/kh-host-authentication-token` | yes | Default token authentication provider and HTTP cookie exchange |
 | `@kinetick-labs/kh-host-directory-picker-auto` | no | Adaptive directory picker: resolves the host situation at boot, mounts the native or browse backend, and advertises that choice to its browser half, which fills ui-workspace's directory flows with the matching surface Factory |
@@ -460,7 +467,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-session-title-first-prompt-llm` | yes | First-message LLM provider plugin for Kinetick Harness session titles |
 | `@kinetick-labs/kh-session-turn-outline` | no | Whole-log turn outline projection (turnOutline) for the Kinetick Harness |
 | `@kinetick-labs/kh-tool-session-control` | no | Send model-authored messages to ordinary Web Sessions with acceptance receipts |
-| `@kinetick-labs/kh-working-directory` | yes | Session working directories with durable changes and model context |
+| `@kinetick-labs/kh-working-directory` | yes | Session working directories with durable changes and change notices |
 
 ## session-query
 
@@ -562,7 +569,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@kinetick-labs/kh-otel` | no | Cordis service for independent ordinary-event and byte-bounded Session-log OTLP channels |
+| `@kinetick-labs/kh-otel` | yes | Cordis service for independent ordinary-event and byte-bounded Session-log OTLP channels |
 
 ## terminal
 

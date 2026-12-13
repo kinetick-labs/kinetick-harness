@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sandbox-policy",
   "description": "Per-call sandbox policy resolver and current model context: deployment fallbacks plus each session's mode and workspace root, shared by every enforcing capability family",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -56,6 +56,7 @@
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
-    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-tool-exec-host": "workspace:*"
   }
 }

@@ -5,7 +5,7 @@
  * @module @kinetick-labs/kh-fs/types
  */
 
-import { HarnessError } from '@kinetick-labs/kh-llm'
+import { HarnessError } from '@kinetick-labs/kh-error'
 import type { Branded } from '@kinetick-labs/kh-brand'
 
 /**

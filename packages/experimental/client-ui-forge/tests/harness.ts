@@ -12,7 +12,8 @@ import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import { createLiveSession, createUnpublishedSession, createInboxStub, MemorySessionDataService, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
 import ForgeService, { changeRequestKey } from '@kinetick-labs/kh-experimental-forge'
 import type {
-  ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ForgeActionFailure, ForgeCommitList, ForgeFailure, ForgeProvider,
+  ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeActionFailure, ForgeCommitList, ForgeFailure,
+  ForgeProvider,
   ForgeReadiness, ForgeRepository, MergeRequest,
 } from '@kinetick-labs/kh-experimental-forge'
 import { GH_COMMANDS } from '@kinetick-labs/kh-experimental-forge-github/src/commands.ts'
@@ -363,6 +364,11 @@ export class FakeProvider implements ForgeProvider {
 
   markReady(ref: ChangeRequestRef): Promise<ForgeActionFailure | undefined> {
     this.actions.push(`ready ${ref.number}`)
+    return Promise.resolve(this.actionResult)
+  }
+
+  changeState(ref: ChangeRequestRef, change: ChangeRequestStateChange): Promise<ForgeActionFailure | undefined> {
+    this.actions.push(`state ${ref.number} ${change}`)
     return Promise.resolve(this.actionResult)
   }
 

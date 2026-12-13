@@ -27,6 +27,7 @@ const PREFIX = 'remote.'
 const SELF_MOUNTED_NAMESPACES: Readonly<Record<string, string>> = {
   pluginEvents: '@kinetick-labs/kh-client-hmr',
   remoteConnection: '@kinetick-labs/kh-client-remote-connection',
+  deviceHub: '@kinetick-labs/kh-device-hub',
 }
 
 /**

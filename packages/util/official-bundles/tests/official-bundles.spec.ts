@@ -41,12 +41,13 @@ describe('Optional Office bundle', () => {
 })
 
 describe('Shipped profile templates', () => {
-  it('stack each mode bundle on base except the standalone minimal SDK', () => {
+  it('stack each mode bundle on base except the standalone minimal SDK, and the preset roster on the SDK app', () => {
     expect(PROFILE_TEMPLATES).toEqual({
       acp: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-acp-app'] },
       web: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-web-app'] },
       headless: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-headless'] },
       sdk: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-sdk-app'] },
+      'sdk-preset': { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-sdk-app', '@kinetick-labs/kh-sdk-preset'] },
       'sdk-minimal': { bundles: ['@kinetick-labs/kh-sdk-minimal'] },
     })
   })

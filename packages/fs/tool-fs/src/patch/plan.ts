@@ -7,14 +7,14 @@ import { parsePatch } from '@kinetick-labs/kh-fs-patch'
 import type { ToolExecution } from '@kinetick-labs/kh-tools'
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import { remediateFsError } from '../error.ts'
-import type { CallFiles } from '../environment.ts'
+import type { CallFiles } from '../exec-host.ts'
 import type { SandboxExecutionPolicy } from '@kinetick-labs/kh-sandbox'
 import type { FsSandboxController } from '../sandbox.ts'
 import type { PatchExecutionRequest, PatchFailure, PatchOperationRecord, PatchPlan, PlannedOperation } from './types.ts'
 
 /**
  * Resolve every operation without dropping repeated aliases or splitting moves.
- * @param files - the files of the call's environment, with its working directory and signal.
+ * @param files - the files of the call's execution host, with its working directory and signal.
  * @param sandbox - filesystem diagnostic mapper.
  * @param request - raw patch and resolved per-call policy.
  * @returns resolved operations sharing one target per canonical key, plus resolution refusals.

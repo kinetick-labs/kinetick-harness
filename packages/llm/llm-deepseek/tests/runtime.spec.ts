@@ -400,6 +400,8 @@ describe('KinetickAdapter against a mock server', () => {
     })
     // App attribution and Kinetick request identity are independent wire facts.
     expect(server.headers[0]?.['user-agent']).toBe(userAgent())
+    expect(server.headers[0]).not.toHaveProperty('x-client-platform')
+    expect(server.headers[0]).not.toHaveProperty('x-client-version')
     expect(server.headers[0]?.['x-kinetick-harness-user-id']).toBe(getOrCreateAnonymousUserId())
     expect(server.headers[0]).not.toHaveProperty('x-kinetick-harness-session-id')
     expect(server.headers[0]).not.toHaveProperty('http-referer')

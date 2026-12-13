@@ -6,7 +6,7 @@
       name: '@kinetick-labs/kh-agent-preset'
       config:
         id: cordis
-        order: 4
+        order: 5
         plugins:
           # The kh-doc skill owns plugin implementation and authorization guidance.
           - id: persona

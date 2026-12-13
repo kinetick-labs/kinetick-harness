@@ -11,6 +11,17 @@ import type { SandboxEnforcement, SandboxExecutionPolicy, SandboxMode } from '@k
 import type { CollectedOutput, KhEnvironment, SubprocessOutputReader } from '@kinetick-labs/kh-subprocess'
 
 export { KH_ENV_PREFIX } from '@kinetick-labs/kh-subprocess'
+
+/** Calling-contract dialect an executor implements. */
+export type ShellDialect = 'bash' | 'pwsh'
+
+/** Identity of the shell program a {@link ShellExecutor} runs commands through. */
+export interface ShellProgram {
+  /** Calling contract the executor honors. */
+  readonly dialect: ShellDialect
+  /** Executable name or configured path every command spawns. */
+  readonly executable: string
+}
 export type { CollectedOutput, KhEnvironment, KhEnvironmentKey, SubprocessOutputRead, SubprocessOutputReader } from '@kinetick-labs/kh-subprocess'
 
 /**

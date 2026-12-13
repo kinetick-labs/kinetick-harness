@@ -7,10 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { agentPresetProjectionDefinition } from '@kinetick-labs/kh-agent-preset-registry'
-import {
-  type SessionId,
-  SessionLogOffset,
-} from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionStore, { Session, SessionPreparation } from '@kinetick-labs/kh-session-store'
 import AgentRegistry, { type AgentHandle } from '@kinetick-labs/kh-agent'
@@ -177,7 +174,7 @@ class SessionBenchmarkHost {
         observation[Symbol.dispose]()
       })
     }
-    if (agentScenario) await ctx.plugin(AgentLoop, { agents: [] })
+    if (agentScenario) await ctx.plugin(AgentLoop, {})
     return new SessionBenchmarkHost(ctx, scenario, history)
   }
 
@@ -242,12 +239,7 @@ class SessionBenchmarkHost {
     this.preparation = preparation
     const sessionRestoreMs = performance.now() - phaseStarted
     phaseStarted = performance.now()
-    const projection = this.ctx.sessionProjections.hydrate(
-      preparation.session,
-      {},
-      seed,
-      SessionLogOffset(0),
-    )
+    const projection = this.ctx.sessionProjections.getProjections(preparation.session)
     const projectionMs = performance.now() - phaseStarted
     this.retained = { preparation, projection, seed }
     return {

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-projection-cache",
   "description": "Persisted projection cache (ctx.sessionProjectionCache): durable per-session checkpoint records on the session_projcache storage domain (per-record layout), throttled write-behind, and the cached listing read",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -40,19 +40,21 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-data": "workspace:*",
-    "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*"
   },
   "devDependencies": {
-    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-data": "workspace:*",
-    "@kinetick-labs/kh-session-store": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-storage": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*",
-    "@kinetick-labs/kh-storage-json": "workspace:*",
-    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+    "@kinetick-labs/kh-storage-json": "workspace:*"
   }
 }

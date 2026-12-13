@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-harness-dev-context",
   "description": "Model context naming the Kinetick Harness checkout and Web GUI URL without letting either change the system prompt",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -50,6 +50,8 @@
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
-    "@kinetick-labs/kh-web-app": "workspace:*"
+    "@kinetick-labs/kh-web-app": "workspace:*",
+    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   }
 }

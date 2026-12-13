@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-bash",
   "description": "Model-facing bash tool with optional generic background-job and sandbox-escalation support",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -80,6 +80,6 @@
     "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
-    "@kinetick-labs/kh-environment": "workspace:*"
+    "@kinetick-labs/kh-exec-host": "workspace:*"
   }
 }

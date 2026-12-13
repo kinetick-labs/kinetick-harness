@@ -20,6 +20,9 @@ export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
   sdk: {
     bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-sdk-app'],
   },
+  'sdk-preset': {
+    bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-sdk-app', '@kinetick-labs/kh-sdk-preset'],
+  },
   'sdk-minimal': {
     bundles: ['@kinetick-labs/kh-sdk-minimal'],
   },
@@ -42,6 +45,9 @@ export const RETIRED_BUNDLES: ReadonlySet<string> = new Set([
   // The Web composition mounts personalized recommendations itself
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.2-rc.5/personalized-recommendations-bundle-retired/guide.md)).
   '@kinetick-labs/kh-personalized-recommendations',
+  // The Web composition mounts the Kinetick chat import row itself; the package stays installed as its plugin
+  // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md)).
+  '@kinetick-labs/kh-deepseek-chat-import',
 ])
 
 /** The bundle list a `kh plugin` init uses for a name with no shipped template. */
@@ -74,10 +80,9 @@ export const OPTIONAL_BUNDLES: readonly string[] = [
   '@kinetick-labs/kh-experimental-plugin-market-bundle',
   '@kinetick-labs/kh-experimental-tool-worktree',
   '@kinetick-labs/kh-experimental-forge-bundle',
-  '@kinetick-labs/kh-deepseek-chat-import',
   '@kinetick-labs/kh-session-auto-resume',
   '@kinetick-labs/kh-client-ui-connectors',
-  '@kinetick-labs/kh-client-ui-environment',
+  '@kinetick-labs/kh-client-ui-exec-host',
 ]
 
 /** Public KH release members available through the ordinary on-demand bundle installer. */

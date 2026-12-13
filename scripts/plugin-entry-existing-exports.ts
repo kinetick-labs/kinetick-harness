@@ -16,7 +16,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-agent-instructions': [
     'discoverBaselineInstructionFiles', 'loadBaselineInstructions', 'renderAgentInstructions',
   ],
-  '@kinetick-labs/kh-agent-loop': ['CONFIGURED_AGENT_IDENTITIES_KEY', 'DEFAULT_MAX_PARALLEL_TOOL_CALLS'],
+  '@kinetick-labs/kh-agent-loop': ['DEFAULT_MAX_PARALLEL_TOOL_CALLS'],
   '@kinetick-labs/kh-agent-preset-registry': [
     'agentPresetProjectionDefinition', 'auditRows', 'entryListProblem', 'leakedServices',
   ],
@@ -60,8 +60,8 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   ],
   '@kinetick-labs/kh-cua': ['CuaConfig', 'installCua'],
   '@kinetick-labs/kh-cua-macos': ['GUIDANCE'],
-  '@kinetick-labs/kh-environment': [
-    'ENVIRONMENT_DAEMON_UPGRADE_REQUIRED', 'SANDBOX_DENIED', 'SANDBOX_UNAVAILABLE',
+  '@kinetick-labs/kh-exec-host': [
+    'EXEC_HOST_DAEMON_UPGRADE_REQUIRED', 'SANDBOX_DENIED', 'SANDBOX_UNAVAILABLE',
   ],
   '@kinetick-labs/kh-experimental-claude-code-mods': [
     'DEFAULT_TOOL_ALIASES', 'KNOWN_EVENTS', 'MODS_API_VERSION', 'SERVED_EVENTS', 'defineMod',
@@ -139,7 +139,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   ],
   '@kinetick-labs/kh-session-persistence-jsonl': ['JsonlCompressionSchema'],
   '@kinetick-labs/kh-session-projection-cache': [
-    'Config', 'checkpointIdentity', 'checkpointRecord', 'checkpointRow', 'projectionCacheDomainSpec',
+    'Config', 'checkpointIdentity', 'checkpointRecord', 'projectionCacheDomainSpec',
   ],
   '@kinetick-labs/kh-session-query-sqlite': [
     'SESSION_QUERY_SQLITE_APPLICATION_ID', 'SESSION_QUERY_SQLITE_DEFAULT_LIMIT', 'SESSION_QUERY_SQLITE_MAX_LIMIT',

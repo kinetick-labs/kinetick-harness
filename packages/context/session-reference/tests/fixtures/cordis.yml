@@ -3,6 +3,10 @@
 - name: '@kinetick-labs/kh-tools'
 - name: '@kinetick-labs/kh-tool-registry-native'
 - name: '@kinetick-labs/kh-fs-local'
+- name: '@kinetick-labs/kh-session-persistence-jsonl'
+  config:
+    root: '{{sessionsRoot}}'
+    compression: none
 - name: '@kinetick-labs/kh-session-data-persisted'
 - name: '@kinetick-labs/kh-session-projection'
 - name: '@kinetick-labs/kh-working-directory'

@@ -47,7 +47,7 @@ async function harness(): Promise<{ ctx: Context; agent: Agent }> {
   vi.stubEnv('KH_HOME', join(workdir, 'absent-kh'))
   vi.stubEnv('KH_AGENTS_HOME', join(workdir, 'absent-agents'))
   await ctx.plugin(AgentInstructions, { maxBytes: 65536 })
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmKinetick, { models: [{ id: 'deepseek-v4-flash' }] })
   const handle = await ctx.agents.create({

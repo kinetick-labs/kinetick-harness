@@ -47,7 +47,11 @@ describe('shipped MCP resource composition', () => {
     try {
       const profile = loadProfile('kh', name, installAnchor, home)
       const rows = composeEntries([...profile.layers.map(layer => layer.patches), profile.patches])
-      expect(rows.filter(row => row.name === '@kinetick-labs/kh-mcp-manager')).toEqual(name === 'web' || name === 'sdk'
+      // `sdk-preset` layers its bundle over the SDK application, which mounts the manager.
+      const application = profile.layers.some(layer => layer.packageName === '@kinetick-labs/kh-web-app'
+        || layer.packageName === '@kinetick-labs/kh-sdk-app')
+      expect(application).toBe(name === 'web' || name === 'sdk' || name === 'sdk-preset')
+      expect(rows.filter(row => row.name === '@kinetick-labs/kh-mcp-manager')).toEqual(application
         ? [{ id: 'mcp-manager', name: '@kinetick-labs/kh-mcp-manager', inject: ['credentials'] }]
         : [])
     } finally {

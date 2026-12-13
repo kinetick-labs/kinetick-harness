@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-working-directory",
-  "description": "Session working directories with durable changes and model context",
-  "version": "0.2.3-alpha.4",
+  "description": "Session working directories with durable changes and change notices",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -43,7 +43,6 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-error": "workspace:*"
   },
   "devDependencies": {
@@ -54,7 +53,6 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-error": "workspace:*"

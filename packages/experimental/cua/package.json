@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-cua",
   "description": "Shared Computer Use application objects, authorization, and logged tool execution",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -83,6 +83,7 @@
     "lib/native-schema.js",
     "lib/native-build.js",
     "lib/guidance.js",
+    "assets",
     "lib/types/**/*.d.ts",
     "lib/types/**/*.d.ts.map",
     "lib/**/*.js.map",
@@ -171,20 +172,26 @@
     "@kinetick-labs/kh-client-ui-approval": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-tool": "workspace:*",
-    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-skill": "workspace:*",
+    "@kinetick-labs/kh-subagent": "workspace:*",
+    "@kinetick-labs/kh-client-ui-session-panel": "workspace:*",
+    "@kinetick-labs/kh-client-resources": "workspace:*"
   },
   "kh": {
     "client": {
       "inject": [
         "@kinetick-labs/kh-api-remotes",
         "@kinetick-labs/kh-client-locale",
+        "@kinetick-labs/kh-client-resources",
         "@kinetick-labs/kh-client-ui-plugin-manager",
         "@kinetick-labs/kh-client-ui-layout",
         "@kinetick-labs/kh-client-ui-settings",
         "@kinetick-labs/kh-client-ui-user-questions",
         "@kinetick-labs/kh-client-ui-approval",
         "@kinetick-labs/kh-client-ui-conversation",
-        "@kinetick-labs/kh-client-ui-tool"
+        "@kinetick-labs/kh-client-ui-tool",
+        "@kinetick-labs/kh-client-ui-session-panel"
       ],
       "platform": "web"
     }

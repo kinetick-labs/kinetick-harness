@@ -1,3 +1,4 @@
 - name: '@kinetick-labs/kh-session-store'
+- name: '@kinetick-labs/kh-session-data-persisted'
 - name: '@kinetick-labs/kh-session-projection'
 - name: './legacy-plugin.ts'

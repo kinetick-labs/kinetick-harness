@@ -43,6 +43,7 @@
 /* Every candidate reserves layout-window margins while browser zoom moves the page. */
 .portal {
   --kh-menu-window-top: max(12px, var(--kh-frame-overlay-top, 12px));
+  --kh-menu-above-inset: max(12px, calc(anchor(top) + 4px));
   position: fixed;
   position-area: none;
   top: max(var(--kh-menu-window-top), calc(anchor(bottom) + 4px));
@@ -57,9 +58,12 @@
   height: fit-content;
   z-index: 1100;
 }
+/* Menus that prefer above can have sticky triggers. A linear inset lets
+   Chromium keep tracking them as the scroll container grows. */
 .portal[data-anchor-side='top'] {
+  --kh-menu-above-inset: calc(anchor(top) + 4px);
   top: var(--kh-menu-window-top);
-  bottom: max(12px, calc(anchor(top) + 4px));
+  bottom: var(--kh-menu-above-inset);
   align-self: end;
   position-try-fallbacks: --kh-menu-wide-above, --kh-menu-below, --kh-menu-wide-below, --kh-menu-window, --kh-menu-wide-window;
 }
@@ -86,7 +90,7 @@
 }
 @position-try --kh-menu-above {
   top: var(--kh-menu-window-top);
-  bottom: max(12px, calc(anchor(top) + 4px));
+  bottom: var(--kh-menu-above-inset);
   align-self: end;
 }
 @position-try --kh-menu-wide-below {
@@ -99,7 +103,7 @@
 }
 @position-try --kh-menu-wide-above {
   top: var(--kh-menu-window-top);
-  bottom: max(12px, calc(anchor(top) + 4px));
+  bottom: var(--kh-menu-above-inset);
   left: 12px;
   right: 12px;
   align-self: end;

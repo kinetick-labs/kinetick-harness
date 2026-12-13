@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-projection",
   "description": "Session-projection seam: the merge-extensible projection type table, the provider contract, and the ctx.sessionProjections registry serving whole current values of log-derived per-session state",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -50,6 +50,7 @@
     "@kinetick-labs/kh-loader-smoke": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-data": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"

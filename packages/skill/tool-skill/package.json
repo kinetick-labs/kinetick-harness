@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-skill",
   "description": "Model-facing skill loading tool for the Kinetick Harness",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -52,6 +52,7 @@
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-skill": "workspace:*",
     "@kinetick-labs/kh-skill-filesystem": "workspace:*",
+    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
     "@kinetick-labs/kh-tool-registry-native": "workspace:*",
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",

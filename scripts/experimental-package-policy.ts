@@ -6,12 +6,14 @@
  * experimental name only through this map.
  */
 export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, string>> = {
-  'packages/experimental/environment-local': '@kinetick-labs/kh-environment-local',
-  'packages/experimental/environment-ssh-config': '@kinetick-labs/kh-environment-ssh-config',
-  'packages/experimental/environment': '@kinetick-labs/kh-environment',
-  'packages/experimental/environment-ssh': '@kinetick-labs/kh-environment-ssh',
-  'packages/experimental/tool-environment': '@kinetick-labs/kh-tool-environment',
+  'packages/experimental/exec-host-local': '@kinetick-labs/kh-exec-host-local',
+  'packages/experimental/exec-host-ssh-config': '@kinetick-labs/kh-exec-host-ssh-config',
+  'packages/experimental/exec-host': '@kinetick-labs/kh-exec-host',
+  'packages/experimental/exec-host-ssh': '@kinetick-labs/kh-exec-host-ssh',
+  'packages/experimental/tool-exec-host': '@kinetick-labs/kh-tool-exec-host',
+  'packages/experimental/app-cast': '@kinetick-labs/kh-app-cast',
   'packages/experimental/cua': '@kinetick-labs/kh-cua',
+  'packages/experimental/cua-animations': '@kinetick-labs/kh-cua-animations',
   'packages/experimental/cua-bundle': '@kinetick-labs/kh-cua-bundle',
   'packages/experimental/cua-macos': '@kinetick-labs/kh-cua-macos',
   'packages/experimental/cua-mcp': '@kinetick-labs/kh-cua-mcp',
@@ -32,7 +34,6 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/webhook': '@kinetick-labs/kh-webhook',
   'packages/experimental/webhook-github': '@kinetick-labs/kh-webhook-github',
   'packages/experimental/forge-gitlab': '@kinetick-labs/kh-forge-gitlab',
-  'packages/experimental/deepseek-chat-import': '@kinetick-labs/kh-deepseek-chat-import',
   'packages/experimental/session-auto-resume': '@kinetick-labs/kh-session-auto-resume',
   'packages/experimental/im': '@kinetick-labs/kh-im',
   'packages/experimental/im-connector': '@kinetick-labs/kh-im-connector',
@@ -45,13 +46,14 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/speech-to-text-deepseek': '@kinetick-labs/kh-speech-to-text-deepseek',
   'packages/experimental/sandbox-policy-git': '@kinetick-labs/kh-sandbox-policy-git',
   'packages/experimental/client-ui-connectors': '@kinetick-labs/kh-client-ui-connectors',
-  'packages/experimental/client-ui-environment': '@kinetick-labs/kh-client-ui-environment',
+  'packages/experimental/client-ui-exec-host': '@kinetick-labs/kh-client-ui-exec-host',
   'packages/experimental/text-to-speech': '@kinetick-labs/kh-text-to-speech',
   'packages/experimental/text-to-speech-deepseek': '@kinetick-labs/kh-text-to-speech-deepseek',
   'packages/experimental/read-aloud': '@kinetick-labs/kh-read-aloud',
   'packages/experimental/client-ui-read-aloud': '@kinetick-labs/kh-client-ui-read-aloud',
   'packages/experimental/read-aloud-bundle': '@kinetick-labs/kh-read-aloud-bundle',
   'packages/experimental/client-ui-sidechat': '@kinetick-labs/kh-client-ui-sidechat',
+  'packages/experimental/client-ui-slot-inspector': '@kinetick-labs/kh-client-ui-slot-inspector',
   'packages/experimental/llm-mock': '@kinetick-labs/kh-llm-mock',
 } satisfies Record<`packages/experimental/${string}`, `@kinetick-labs/kh-${string}`>
 

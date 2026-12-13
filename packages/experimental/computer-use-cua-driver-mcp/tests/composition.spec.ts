@@ -80,19 +80,22 @@ async function load(mode?: string): Promise<{ ctx: Context; root: string; model:
     ['@fixture/model', { inject: ['llm'], apply(ctx: Context) { ctx.effect(() => ctx.llm.registerAdapter(['fixture'], model)) } }],
     ['@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp', Provider],
   ])
-  const configPath = join(root, 'cordis.yml')
-  await writeFile(configPath, JSON.stringify([...modules.keys()].map(name => ({
-    id: name === '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp' ? 'computer-use-driver' : undefined,
-    name,
-    config: name === '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp'
-      ? {
+  const configFor = (name: string): Record<string, unknown> => {
+    if (name === '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp') {
+      return {
         command: process.execPath,
         args: [fixture, root, ...(mode === undefined ? [] : [mode])],
         reconnect: { initialDelayMs: 20, maxDelayMs: 40, maxAttempts: 2 },
       }
-      : name === '@kinetick-labs/kh-attachment-local'
-        ? { khHome: root }
-        : name === '@kinetick-labs/kh-agent-loop' ? { agents: [] } : {},
+    }
+    if (name === '@kinetick-labs/kh-attachment-local') return { khHome: root }
+    return {}
+  }
+  const configPath = join(root, 'cordis.yml')
+  await writeFile(configPath, JSON.stringify([...modules.keys()].map(name => ({
+    id: name === '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp' ? 'computer-use-driver' : undefined,
+    name,
+    config: configFor(name),
   }))))
   const ctx = new Context()
   contexts.push(ctx)

@@ -3,10 +3,10 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { prepareStoredSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, prepareStoredSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import { buildSessionHeader, SessionLogOffset, checkSessionLog } from '@kinetick-labs/kh-session'
 import { ArraySessionData } from '@kinetick-labs/kh-session-data'
-import { Service, type Context } from '@deepseek-ai/cordis'
+import { Context, Service } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ModelSelection as AgentModelSelection } from '@kinetick-labs/kh-agent'
 import type {
@@ -208,13 +208,17 @@ export function testSessionPersistence(
   return adapted
 }
 
+/** A context whose Memory `sessionData` service binds the detached data of hand-built Observations. */
+const detachedContext = new Context()
+new MemorySessionDataService(detachedContext)
+
 /**
  * Detached Session data members for a hand-built Observation over an unseeded header.
  * @param header - header the Observation reports.
  * @returns `data`, whose state reads fold in memory.
  */
 export function observationData(header: SessionHeader): Pick<SessionObservation, 'data'> {
-  const data = new ArraySessionData(checkSessionLog(header.id, header, undefined, undefined, 'snapshot')).readonlyView()
+  const data = new ArraySessionData(checkSessionLog(header.id, header, undefined, undefined, 'snapshot'), detachedContext.sessionData).readonlyView()
   return { data }
 }
 

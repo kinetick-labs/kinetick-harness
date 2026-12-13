@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-session-list",
   "description": "Read-only paginated Workspace and Session metadata tools",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -37,37 +37,33 @@
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
-    "@kinetick-labs/kh-session-projection-cache": "workspace:*",
     "@kinetick-labs/kh-workspace": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@kinetick-labs/kh-session-store": "workspace:*",
-    "@kinetick-labs/kh-session-query": "workspace:*",
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-session-persistence": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-projection-cache": "workspace:*",
-    "@kinetick-labs/kh-workspace": "workspace:*",
-    "@kinetick-labs/kh-agent": "workspace:*",
-    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-session-query": "workspace:*",
+    "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",
-    "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-storage": "workspace:*",
     "@kinetick-labs/kh-storage-domain": "workspace:*",
+    "@kinetick-labs/kh-storage-json": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-tool-registry-native": "workspace:*",
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
-    "@kinetick-labs/kh-storage-json": "workspace:*",
-    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
-    "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
-    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-workspace": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@kinetick-labs/kh-session-projection-cache": {
-      "optional": true
-    },
     "@kinetick-labs/kh-session-title": {
       "optional": true
     }

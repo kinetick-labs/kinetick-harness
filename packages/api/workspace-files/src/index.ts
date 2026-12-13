@@ -29,7 +29,7 @@ import type { FsDirEntry, FsInfo, FsPathInfo, FsTarget } from '@kinetick-labs/kh
 import type {} from '@kinetick-labs/kh-sandbox-policy'
 import type {} from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-session-persistence'
-import type {} from '@kinetick-labs/kh-session-projection-cache'
+import type {} from '@kinetick-labs/kh-session-projection'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { Remote, RemoteError, TypertRemoteService, type TypertLookup } from '@kinetick-labs/kh-typert-protocol'
 import type {} from '@kinetick-labs/kh-working-directory'
@@ -88,7 +88,7 @@ async function workspaceFileScopeOf(
   if (live !== undefined) return { sessionId, workspaceRoot: ctx.sandboxPolicy.resolve({ session: live }).workspaceRoot }
   const stored = await ctx.get('sessionPersistence')?.stat(sessionId, signal === undefined ? undefined : { signal })
   if (stored === undefined) return undefined
-  const cached = ctx.get('sessionProjectionCache')?.cachedSnapshot(stored.header, ['workingDirectory'])?.values.workingDirectory
+  const cached = ctx.get('sessionProjections')?.getProjectionsFromCache(stored.header, ['workingDirectory'])?.values.workingDirectory
   return { sessionId, workspaceRoot: cached ?? stored.header.cwd ?? ctx.sandboxPolicy.workspaceRoot }
 }
 

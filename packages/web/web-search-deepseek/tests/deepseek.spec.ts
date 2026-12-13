@@ -32,6 +32,9 @@ import type { KinetickSearchProviderOptions } from '@kinetick-labs/kh-web-search
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
+/** Client identity headers an authorization carries under its credential headers. */
+const CLIENT_HEADERS = { 'x-client-platform': 'web' }
+
 const searchProvider = (options: KinetickSearchProviderOptions): KinetickSearchProvider =>
   new KinetickSearchProvider(() => options)
 
@@ -50,7 +53,7 @@ function accountCredential(
     const value = await token(endpoint)
     if (value === undefined || value.length === 0) return undefined
     return {
-      kind: 'account', headers: { 'x-kh-auth-token': value },
+      kind: 'account', headers: { ...CLIENT_HEADERS, 'x-kh-auth-token': value },
       ...reject === undefined ? {} : { reject: () => reject(value) },
       ...revoked === undefined ? {} : { revoked },
     }
@@ -338,6 +341,7 @@ describe('KinetickSearchProvider account authentication', () => {
     const { url, headers } = first()
     expect(resolveAccountToken).toHaveBeenCalledWith(url)
     expect(headers['x-kh-auth-token']).toBe('account-token')
+    expect(headers['x-client-platform']).toBe('web')
     expect(headers).not.toHaveProperty('x-api-key')
     expect(headers).not.toHaveProperty('authorization')
   })

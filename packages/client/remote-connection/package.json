@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-remote-connection",
   "description": "QR login, private login links, and owner-approved browser pairing",
-  "version": "0.2.3-alpha.4",
+  "version": "0.3.0-rc.1",
   "publishConfig": {
     "access": "public"
   },
@@ -41,6 +41,7 @@
     "client": {
       "platform": "web",
       "inject": [
+        "@kinetick-labs/kh-client-connection",
         "@kinetick-labs/kh-api-remotes",
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-settings-general",
@@ -77,6 +78,7 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-credentials": "workspace:*",
+    "@kinetick-labs/kh-device-hub": "workspace:*",
     "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*"
   },
@@ -87,6 +89,7 @@
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
@@ -94,6 +97,7 @@
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-remote-mock": "workspace:*",
     "@kinetick-labs/kh-credentials": "workspace:*",
+    "@kinetick-labs/kh-device-hub": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "react": "^19.3.1",
     "qrcode.react": "^4.2.0",

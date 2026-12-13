@@ -42,7 +42,7 @@ async function harness() {
   ]) {
     await ctx.plugin(plugin)
   }
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
