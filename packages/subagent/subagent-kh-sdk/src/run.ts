@@ -14,7 +14,7 @@ import { randomUUID } from 'node:crypto'
 import { brandString } from '@kinetick-labs/kh-brand'
 import {
   KinetickHarness,
-  type DeepSeekHarnessOptions,
+  type KinetickHarnessOptions,
   JsonRpcResponseError,
   SdkProtocolError,
   TransportClosedError,
@@ -113,7 +113,7 @@ class SdkRunFailure extends Error {
 }
 
 /** Runtime constructor seam replaced only by package-local fake-runtime tests. */
-export const internals: { createHarness(options: DeepSeekHarnessOptions): KinetickHarness } = {
+export const internals: { createHarness(options: KinetickHarnessOptions): KinetickHarness } = {
   createHarness: options => new KinetickHarness(options),
 }
 

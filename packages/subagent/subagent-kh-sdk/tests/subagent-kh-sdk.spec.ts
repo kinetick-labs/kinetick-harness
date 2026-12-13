@@ -23,9 +23,9 @@ import {
   HarnessClient,
   SdkProtocolError,
 } from '@kinetick-labs/kh-sdk-client'
-import { createProcessDeepSeekHarness } from '../../../sdk/client/src/api.ts'
+import { createProcessKinetickHarness } from '../../../sdk/client/src/api.ts'
 import type { RuntimeProcessOptions } from '../../../sdk/client/src/launch.ts'
-import type { DeepSeekHarnessOptions } from '@kinetick-labs/kh-sdk-client'
+import type { KinetickHarnessOptions } from '@kinetick-labs/kh-sdk-client'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm/types'
 import * as sdk from '../src/index.ts'
@@ -45,7 +45,7 @@ const existingPatch = fileURLToPath(new URL(
   import.meta.url,
 ))
 const defaultCreateHarness = runInternals.createHarness.bind(runInternals)
-let createdHarnessOptions: DeepSeekHarnessOptions[] = []
+let createdHarnessOptions: KinetickHarnessOptions[] = []
 
 beforeEach(() => {
   createdHarnessOptions = []
@@ -63,7 +63,7 @@ beforeEach(() => {
       ...options.disposeEofGraceMs === undefined ? {} : { disposeEofGraceMs: options.disposeEofGraceMs },
       ...options.disposeGraceMs === undefined ? {} : { disposeGraceMs: options.disposeGraceMs },
     }
-    return createProcessDeepSeekHarness(runtime, options)
+    return createProcessKinetickHarness(runtime, options)
   }
 })
 

@@ -11,7 +11,7 @@ import type { SessionResumeParams } from '@kinetick-labs/kh-sdk-protocol'
 import type { SessionEvent, TurnEndReason } from '@kinetick-labs/kh-session'
 import { createProcessHarnessClient, HarnessClient, isRecord, queryInput, SdkProtocolError } from './client.ts'
 import type { RuntimeProcessOptions } from './launch.ts'
-import type { ContentBlock, DeepSeekHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
+import type { ContentBlock, KinetickHarnessOptions, HarnessNotification, RunResult, SdkPromptContentBlock } from './types.ts'
 
 /**
  * Reusable SDK for running Kinetick Harness agent turns in a runtime
@@ -25,15 +25,15 @@ export class KinetickHarness implements AsyncDisposable {
   private readonly cwd: string
   private readonly provider: string
   private readonly model: string
-  private readonly reasoningEffort: DeepSeekHarnessOptions['reasoningEffort']
+  private readonly reasoningEffort: KinetickHarnessOptions['reasoningEffort']
   private readonly maxTokens: number | undefined
   private readonly approvalRequests: boolean | undefined
   private initialized: Promise<void> | undefined
   private closed = false
 
   /** @param options - kh launch configuration plus the session route, effort, and output cap. */
-  constructor(options?: DeepSeekHarnessOptions)
-  constructor(options: DeepSeekHarnessOptions = {}, clientFactory?: () => HarnessClient) {
+  constructor(options?: KinetickHarnessOptions)
+  constructor(options: KinetickHarnessOptions = {}, clientFactory?: () => HarnessClient) {
     this.createClient = clientFactory ?? (() => new HarnessClient(options))
     this.clientInstance = this.createClient()
     // Absolute before the handshake: the child spawns relative to THIS
@@ -150,12 +150,12 @@ export class KinetickHarness implements AsyncDisposable {
 }
 
 /** Construct the high-level API against a generic process for package-local fake-runtime tests. */
-export function createProcessDeepSeekHarness(
+export function createProcessKinetickHarness(
   runtime: RuntimeProcessOptions,
-  options: DeepSeekHarnessOptions = {},
+  options: KinetickHarnessOptions = {},
 ): KinetickHarness {
   const Constructor = KinetickHarness as new (
-    publicOptions: DeepSeekHarnessOptions,
+    publicOptions: KinetickHarnessOptions,
     clientFactory: () => HarnessClient,
   ) => KinetickHarness
   return new Constructor({

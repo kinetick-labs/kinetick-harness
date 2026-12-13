@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-acp",
   "description": "Automation-only Agent Client Protocol server for driving Kinetick Harness agents over JSON-RPC stdio",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },

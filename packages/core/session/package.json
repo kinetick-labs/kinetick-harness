@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session",
   "description": "Session definitions for the Kinetick Harness: types, constants, type guards, and validators; @kinetick-labs/kh-session-store provides ctx.sessions",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },

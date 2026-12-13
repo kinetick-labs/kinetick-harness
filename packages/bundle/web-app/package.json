@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-web-app",
   "description": "The kh browser-surface bundle: the web patch layer over kh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -212,7 +212,6 @@
     "commander": "^15.0.0",
     "open": "^11.0.2",
     "@kinetick-labs/kh-device-hub": "workspace:*",
-    "@kinetick-labs/kh-client-ui-device-info": "workspace:*",
     "@kinetick-labs/kh-client-remote-connection": "workspace:*",
     "@kinetick-labs/kh-action-cards": "workspace:*",
     "@kinetick-labs/kh-client-ui-action-cards": "workspace:*",

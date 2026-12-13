@@ -1,0 +1,97 @@
+{
+  "name": "@kinetick-labs/kh-sdk-preset",
+  "description": "The kh SDK preset profile bundle: the Web agent presets over the SDK application",
+  "version": "0.2.3-alpha.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/bundle/sdk-preset"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./presets/*.patch.yml": "./presets/*.patch.yml",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "presets/standard.patch.yml",
+    "presets/chat.patch.yml",
+    "presets/ptc.patch.yml",
+    "presets/minimal.patch.yml",
+    "presets/cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "kh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml",
+        "./presets/standard.patch.yml",
+        "./presets/chat.patch.yml",
+        "./presets/ptc.patch.yml",
+        "./presets/minimal.patch.yml",
+        "./presets/cordis.patch.yml"
+      ]
+    }
+  },
+  "dependencies": {
+    "@kinetick-labs/kh-agent-instructions": "workspace:*",
+    "@kinetick-labs/kh-agent-preset": "workspace:*",
+    "@kinetick-labs/kh-command-compact": "workspace:*",
+    "@kinetick-labs/kh-command-goal": "workspace:*",
+    "@kinetick-labs/kh-compaction-basic": "workspace:*",
+    "@kinetick-labs/kh-compaction-tool-result-pruner": "workspace:*",
+    "@kinetick-labs/kh-latest-reminder": "workspace:*",
+    "@kinetick-labs/kh-persona": "workspace:*",
+    "@kinetick-labs/kh-plan-mode": "workspace:*",
+    "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-plugin-market": "workspace:*",
+    "@kinetick-labs/kh-skill-filesystem": "workspace:*",
+    "@kinetick-labs/kh-terminal": "workspace:*",
+    "@kinetick-labs/kh-terminal-bash": "workspace:*",
+    "@kinetick-labs/kh-time-context": "workspace:*",
+    "@kinetick-labs/kh-tool-ask-user": "workspace:*",
+    "@kinetick-labs/kh-tool-bash": "workspace:*",
+    "@kinetick-labs/kh-tool-bash-persistent": "workspace:*",
+    "@kinetick-labs/kh-tool-cordis": "workspace:*",
+    "@kinetick-labs/kh-tool-document": "workspace:*",
+    "@kinetick-labs/kh-tool-fs": "workspace:*",
+    "@kinetick-labs/kh-tool-fs-search": "workspace:*",
+    "@kinetick-labs/kh-tool-goal": "workspace:*",
+    "@kinetick-labs/kh-tool-jobs": "workspace:*",
+    "@kinetick-labs/kh-tool-present": "workspace:*",
+    "@kinetick-labs/kh-tool-pwsh": "workspace:*",
+    "@kinetick-labs/kh-tool-pwsh-persistent": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
+    "@kinetick-labs/kh-tool-schedule": "workspace:*",
+    "@kinetick-labs/kh-tool-skill": "workspace:*",
+    "@kinetick-labs/kh-tool-subagent": "workspace:*",
+    "@kinetick-labs/kh-tool-subagent-control": "workspace:*",
+    "@kinetick-labs/kh-tool-todo": "workspace:*",
+    "@kinetick-labs/kh-tool-web": "workspace:*",
+    "@kinetick-labs/kh-tool-workflow": "workspace:*",
+    "@kinetick-labs/kh-workflow-ptc": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis-plugin-include": "workspace:~",
+    "@deepseek-ai/cordis": "workspace:~"
+  }
+}

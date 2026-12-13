@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-voice-input-bundle",
   "description": "Experimental voice input with Kinetick cloud recognition through a Kinetick account or API key, and optional local SenseVoice",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"

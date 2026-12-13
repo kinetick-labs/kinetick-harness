@@ -5,7 +5,7 @@ Status: implemented
 
 ## Problem
 
-Memory plugins need session-specific writes to directories such as `~/.dsh/memory`. Extending Windows process access through ACLs requires managing persistent filesystem grants and token identities for changing directory combinations, increasing reliance on a backend with existing enforcement limitations.
+Memory plugins need session-specific writes to directories such as `~/.kh/memory`. Extending Windows process access through ACLs requires managing persistent filesystem grants and token identities for changing directory combinations, increasing reliance on a backend with existing enforcement limitations.
 
 ## Decision
 

@@ -11,7 +11,7 @@ The next release renames the product from DeepSeek Harness to KinetickHarness. T
 
 ## Migration
 
-1. Move an existing home with `mv ~/.dsh ~/.kh`, or set `KH_HOME` to the old directory. If `KH_HOME` is unset, a non-empty `DSH_HOME` is still read.
+1. Move an existing home with `mv ~/.kh ~/.kh`, or set `KH_HOME` to the old directory. If `KH_HOME` is unset, a non-empty `DSH_HOME` is still read.
 2. Rename other `DSH_*` variables to `KH_*`. `DSH_TELEMETRY_DISABLED`, `DSH_TELEMETRY_MODE`, `DSH_TELEMETRY_OTLP_URL`, and `DSH_PRODUCT_ANALYTICS_OTLP_URL` are removed, not renamed.
 3. In each profile `package.json`, rename the top-level `dsh` object to `kh`. Installed plugin dependencies must use the `@kinetick-labs/kh-*` names.
 4. Invoke `kh` instead of `dsh`. Confirm with `kh --version` and a profile whose `package.json` contains `kh.profile.bundles`.

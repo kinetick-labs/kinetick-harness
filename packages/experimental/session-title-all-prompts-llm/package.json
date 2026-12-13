@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-title-all-prompts-llm",
   "description": "All-user-messages LLM provider plugin for Kinetick Harness session titles",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
