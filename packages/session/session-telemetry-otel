@@ -1,0 +1,10 @@
+tree origin/master:packages/session/session-telemetry-otel
+
+README.i18n.yaml
+README.md
+README.zh.md
+locale/
+package.json
+src/
+tests/
+tsconfig.json

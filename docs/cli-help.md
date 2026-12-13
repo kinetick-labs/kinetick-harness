@@ -179,7 +179,7 @@ Invocations: `kh sdk-preset --help`, `kh --profile sdk-preset --help`
 ```text
 Usage: kh --profile sdk-preset [options]
 
-Serve Kinetick Harness SDK clients over stdio JSON-RPC.
+Serve KinetickHarness SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help

@@ -1268,9 +1268,9 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
       expect(code).toBe(0)
       expect(stderr).toBe('')
       expect(stdout).toContain("name: '@kinetick-labs/kh-headless'")
-      expect(stdout).not.toMatch(/name: '@deepseek-ai\/kh-host-/)
+      expect(stdout).not.toMatch(/name: '@kinetick-labs\/kh-host-/)
       expect(stdout).not.toContain("name: '@kinetick-labs/kh-web-app'")
-      expect(stdout).not.toMatch(/name: '@deepseek-ai\/kh-client-/)
+      expect(stdout).not.toMatch(/name: '@kinetick-labs\/kh-client-/)
     }, SPAWN_TIMEOUT_MS + 30_000)
 
     it('prints the exact standalone sdk-minimal tree without kh-base', async () => {

@@ -1,0 +1,37 @@
+# Bilingual-pair consistency record for cli-help.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/cli-help.md
+/:
+  en: d11ca88bdc409249
+  zh: d11ca88bdc409249
+/kh-cli-help:
+  en: a35c622e44cd71e0
+  zh: 923eba5dabfc8e93
+/kh-cli-help/contents:
+  en: 8cbee73700356f16
+  zh: 037c6e4d50db1e0d
+/kh-cli-help/kh:
+  en: 4d93032548c744b6
+  zh: 54491da3499c8a9e
+/kh-cli-help/kh-plugin:
+  en: 614f5a84fe599cac
+  zh: cd722a2459549325
+/kh-cli-help/kh-acp:
+  en: e95563325bebb2b3
+  zh: 7a23cbd15dd3ea89
+/kh-cli-help/kh-headless:
+  en: b994cb7f5b10cafe
+  zh: ae34546a54dc4e10
+/kh-cli-help/kh-sdk:
+  en: dd101a0a38b97eb0
+  zh: aeeea1fec2dadb39
+/kh-cli-help/kh-sdk-minimal:
+  en: fe71d964e7b71ef8
+  zh: d29477a2e6e2a9f4
+/kh-cli-help/kh-sdk-preset:
+  en: adb69c64eb27eb0d
+  zh: e66570585f981113
+/kh-cli-help/kh-web:
+  en: 499227770aa939c8
+  zh: ae3d8767dbb0822e

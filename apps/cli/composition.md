@@ -68,8 +68,6 @@ flowchart LR
   cfg --> plugin_kh_base_session_query_sqlite
   plugin_kh_base_working_directory["working-directory<br/>@kinetick-labs/kh-working-directory"]
   cfg --> plugin_kh_base_working_directory
-  plugin_kh_base_working_directory_context["working-directory-context<br/>@kinetick-labs/kh-working-directory-context"]
-  cfg --> plugin_kh_base_working_directory_context
   plugin_kh_base_session_projection["session-projection<br/>@kinetick-labs/kh-session-projection"]
   cfg --> plugin_kh_base_session_projection
   plugin_kh_base_agent_preset_registry["agent-preset-registry<br/>@kinetick-labs/kh-agent-preset-registry"]
@@ -242,7 +240,6 @@ flowchart LR
 | `attachment-local` | `@kinetick-labs/kh-attachment-local` |
 | `session-query-sqlite` | `@kinetick-labs/kh-session-query-sqlite` |
 | `working-directory` | `@kinetick-labs/kh-working-directory` |
-| `working-directory-context` | `@kinetick-labs/kh-working-directory-context` |
 | `session-projection` | `@kinetick-labs/kh-session-projection` |
 | `agent-preset-registry` | `@kinetick-labs/kh-agent-preset-registry` |
 | `storage` | `@kinetick-labs/kh-storage` |

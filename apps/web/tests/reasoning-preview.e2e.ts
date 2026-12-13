@@ -13,7 +13,7 @@ const SUMMARY = `Next paragraph: ${'inspect the loaded context and pending tools
 const DELTAS = ['First paragraph', `\nDetails\n\n\n${SUMMARY}`, '\nMore detail', '\n\nExpanded update']
 const UI_EXPECTED = fileURLToPath(new URL('./expected/reasoning-preview/running.expected.md', import.meta.url))
 /** Computed mask of the animated chevron: the ui-chat package asset URL, whose `@` is percent-encoded. */
-const PULSE_MASK = /^url\("([^"]*\/plugins\/@deepseek-ai\/kh-client-ui-chat\/assets\/running-pulse%402x-[0-9a-f]{12}\.png)"\)$/
+const PULSE_MASK = /^url\("([^"]*\/plugins\/@kinetick-labs\/kh-client-ui-chat\/assets\/running-pulse%402x-[0-9a-f]{12}\.png)"\)$/
 
 class PausedReasoningAdapter extends LlmAdapter {
   constructor(private readonly prefix: string) { super() }

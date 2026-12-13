@@ -2,7 +2,6 @@
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { renderPersistencePair } from './persistence-artifacts.ts'
 import type { PersistenceArtifact } from './persistence-artifacts.ts'
 import type { PersistenceReleaseEntry, PersistenceReleases } from './persistence-releases.ts'
 import { canonicalizeSchema, schemaDigest } from './persistence-schema-model.ts'
@@ -66,30 +65,28 @@ export function persistenceReleaseFactArtifacts(root: string, archive: Persisten
     return types.size
   })
   const read = (name: string): string => readFileSync(join(root, directory, name), 'utf8')
-  const index = (language: Language): string => {
-    const heading = language === 'en'
-      ? '| Tag | Source date (UTC) | Session version | Roots / types | Changed roots |'
-      : '| Tag | 源码日期（UTC） | Session 版本 | 根 / 类型 | 变化根 |'
-    const rows = archive.entries.map((entry, index) => {
+  const index = (): string => {
+    const heading = '| Tag | Source date (UTC) | Session version | Roots / types | Changed roots |'
+    const rows = archive.entries.map((entry, position) => {
       const tag = entry.release.tag
       const date = new Date(entry.release.sourceDate).toISOString().slice(0, 10)
-      return `| [${tag}](${tag}${language === 'zh' ? '.zh' : ''}.md) | ${date} | ${entry.release.sessionFormatVersion} | ${entry.roots.size} / ${typeCounts[index]} | ${entry.record.changes.length} |`
+      return `| [${tag}](${tag}.md) | ${date} | ${entry.release.sessionFormatVersion} | ${entry.roots.size} / ${typeCounts[position]} | ${entry.record.changes.length} |`
     })
     return '\n\n' + [heading, '|---|---|---|---|---|', ...rows].join('\n') + '\n\n'
   }
-  const artifacts = renderPersistencePair(root, `${directory}/README.md`,
-    replaceFacts(read('README.md'), 'index', index('en'), 'README.md'),
-    replaceFacts(read('README.zh.md'), 'index', index('zh'), 'README.zh.md'))
-  for (const [index, entry] of archive.entries.entries()) {
-    const document = (language: Language): string => {
-      const path = `${entry.release.tag}${language === 'zh' ? '.zh' : ''}.md`
-      const inventory = language === 'en'
-        ? `${count(entry.roots.size, 'root')} / ${count(typeCounts[index] as number, 'type')}`
-        : `${entry.roots.size} 个根类型 / ${typeCounts[index]} 种类型`
-      return replaceFacts(replaceFacts(read(path), 'inventory', inventory, path),
-        'changes', '\n\n' + structuralChanges(entry, language) + '\n\n', path)
-    }
-    artifacts.push(...renderPersistencePair(root, `${directory}/${entry.release.tag}.md`, document('en'), document('zh')))
+  // The Kinetick checkout ships one language, so the archive keeps English documents only.
+  const artifacts: PersistenceArtifact[] = [{
+    path: `${directory}/README.md`,
+    content: replaceFacts(read('README.md'), 'index', index(), 'README.md'),
+  }]
+  for (const [position, entry] of archive.entries.entries()) {
+    const path = `${entry.release.tag}.md`
+    const inventory = `${count(entry.roots.size, 'root')} / ${count(typeCounts[position] as number, 'type')}`
+    artifacts.push({
+      path: `${directory}/${path}`,
+      content: replaceFacts(replaceFacts(read(path), 'inventory', inventory, path),
+        'changes', '\n\n' + structuralChanges(entry, 'en') + '\n\n', path),
+    })
   }
   return artifacts
 }

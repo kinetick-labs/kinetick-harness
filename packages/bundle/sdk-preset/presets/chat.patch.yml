@@ -12,7 +12,7 @@
           - id: persona
             name: '@kinetick-labs/kh-persona'
             config:
-              prefix: You are a helpful assistant powered by the {{model}} model.
+              prefix: 该助手为Kinetick，由深度求索公司创造。
               complete: true
               includeRuntimeContext: false
           - id: latest-reminder
