@@ -24,7 +24,7 @@ Make concrete aliases from a local OpenSSH configuration available as execution 
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount the registry and discovery provider. The [Environment bundle](../client-ui-environment/README.md) mounts both, reading `~/.ssh/config` with default settings; a profile patch on its `environment-ssh-config` row changes them. Each selected destination needs an SSH server, a POSIX shell and Node `^24.22.3 || >=26.13.1`. The single-SSH provider installs missing or older daemons in each remote user's `~/.cache/kh/environment/daemon-<protocol major>.js` by default, which is `daemon-1.js` for protocol 1.0. Set `ssh.daemonPath` to override this with a common absolute path; the single-SSH provider owns verification and replacement rules.
+Mount the registry and discovery provider. The [Environment bundle](../../client/ui-device-info/README.md) mounts both, reading `~/.ssh/config` with default settings; a profile patch on its `environment-ssh-config` row changes them. Each selected destination needs an SSH server, a POSIX shell and Node `^24.22.3 || >=26.13.1`. The single-SSH provider installs missing or older daemons in each remote user's `~/.cache/kh/environment/daemon-<protocol major>.js` by default, which is `daemon-1.js` for protocol 1.0. Set `ssh.daemonPath` to override this with a common absolute path; the single-SSH provider owns verification and replacement rules.
 
 ```yaml
 - name: '@kinetick-labs/kh-environment'
@@ -44,7 +44,7 @@ Mount the registry and discovery provider. The [Environment bundle](../client-ui
 | `debounceMs` | `100` | Milliseconds without further changes to the watched files and directories before discovery runs again |
 | `ssh` | `{}` | Common single-SSH provider settings, such as `npmRegistry` for the ripgrep download; optional `daemonPath` overrides each remote user's cache path |
 
-An alias `build` contributes `{ handle: 'ssh-build', displayName: 'build' }` with the default prefix. Discovery skips handles already registered by any provider. Register explicit SSH environments before loading discovery; later registrations with the same handle still fail. `host`, `handle`, `displayName` and `configFile` inside `ssh` are rejected because discovery owns those values. Other settings use the [single SSH provider](../environment-ssh/README.md#use-this-package) defaults and validation. The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-environment-ssh-config) owns the exhaustive field reference.
+An alias `build` contributes `{ handle: 'ssh-build', displayName: 'build' }` with the default prefix. Discovery skips handles already registered by any provider. Register explicit SSH environments before loading discovery; later registrations with the same handle still fail. `host`, `handle`, `displayName` and `configFile` inside `ssh` are rejected because discovery owns those values. Other settings use the [single SSH provider](../exec-host-ssh/README.md#use-this-package) defaults and validation. The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-exec-host-ssh-config) owns the exhaustive field reference.
 
 Aliases must be concrete `Host` names; wildcard patterns and negated names do not create environments. Discovery follows top-level `Include` directives and those under exactly `Host *`. Other conditional Host or Match Includes are excluded, avoiding aliases whose containing condition would not apply when selected. Relative Include paths resolve from the user's `.ssh` directory, as OpenSSH does. Include matches are read in sorted order, duplicate aliases are combined and Include cycles fail. An absent `~/.ssh/config` contributes no aliases, as OpenSSH reads no user configuration then; other missing source files, undeclared requested aliases and invalid SSH settings fail loading.
 
@@ -81,9 +81,9 @@ Non-recursive `fs.watch` watchers are keyed by directory path and file identity,
 <a id="further-exploration"></a>
 ## Further Exploration
 
-- [Environment registry](../environment/README.md) — metadata and explicit handle selection.
-- [Single SSH provider](../environment-ssh/README.md) — trust decisions and connection behavior.
-- [Environment subsystem](../../../docs/subsystems/environment.md) — public service reference.
+- [Environment registry](../exec-host/README.md) — metadata and explicit handle selection.
+- [Single SSH provider](../exec-host-ssh/README.md) — trust decisions and connection behavior.
+- [Environment subsystem](../../../docs/subsystems/exec-host.md) — public service reference.
 
 -----
 

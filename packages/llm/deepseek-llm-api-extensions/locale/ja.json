@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Kinetick API 拡張",
-    "description": "他のプラグインが Kinetick モデルのリクエストに拡張フィールドを追加できます。"
-  }
-}

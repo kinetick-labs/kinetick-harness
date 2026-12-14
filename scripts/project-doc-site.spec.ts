@@ -805,7 +805,7 @@ function relativeTargets(markdown: string): string[] {
 }
 
 describe('llmsTxt', () => {
-  const site = { base: '/x/', title: 'KinetickHarness', description: '插件化 SDK' }
+  const site = { base: '/x/', title: 'KinetickHarness', description: 'Plugin-driven SDK' }
 
   it('lists every sidebar page as a base-prefixed raw-Markdown link', () => {
     const text = llmsTxt(site)
@@ -815,19 +815,17 @@ describe('llmsTxt', () => {
     }
   })
 
-  it('groups the two locale trees under English headings', () => {
-    // Chinese content was dropped; both route trees list English copy.
+  it('groups the published tree under one English heading', () => {
+    // Chinese content was dropped, so the site publishes one English tree.
     const text = llmsTxt(site)
-    const first = text.indexOf('## English')
-    expect(first).toBeGreaterThan(-1)
-    expect(text.indexOf('## English', first + 1)).toBeGreaterThan(first)
+    expect(text.indexOf('## English')).toBeGreaterThan(-1)
     expect(text).not.toContain('## 简体中文')
   })
 
   it('carries the site identity and the raw-Markdown convention', () => {
     const text = llmsTxt(site)
     expect(text.startsWith('# KinetickHarness\n')).toBe(true)
-    expect(text).toContain('> 插件化 SDK')
+    expect(text).toContain('> Plugin-driven SDK')
     expect(text).toMatch(/`\.md`/)
   })
 })

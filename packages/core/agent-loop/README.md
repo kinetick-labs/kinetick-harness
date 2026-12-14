@@ -25,7 +25,7 @@ kind: "package-reference"
 
 Mount `kh-agent-loop` in any composition that should run agents. It registers the creation factory behind `ctx.agents`; both [`kh-base`](../../bundle/base/README.md) and [`kh-sdk-minimal`](../../bundle/sdk-minimal/README.md) mount it as an explicit row. The loop also requires a `ctx.sessionData` provider; both bundles mount `kh-session-data-persisted` for it.
 
-`maxParallelToolCalls` is a volatile positive-integer Config field with default `10`; `1` selects serial execution. The loop passes its current value to each batch's `execute()` call, taking precedence over the root registry's own limit. Live edits apply to the next batch. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-agent-loop) lists every accepted field.
+`maxParallelToolCalls` is a volatile positive-integer Config field with default `10`; `1` selects serial execution. The loop passes its current value to each batch's `execute()` call, taking precedence over the root registry's own limit. Live edits apply to the next batch. The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-agent-loop) lists every accepted field.
 
 The removed `agents` config key fails config validation; create and resume Agents through `ctx.agents`.
 

@@ -45,7 +45,7 @@ Mount the registry and provider, then pass the contributed handle to the runners
 | `killGraceMs` | 2000 | Additional daemon termination grace after the negotiated `exec` process-group grace |
 | `maxStderrBytes` | 64 KiB | Retained daemon stderr |
 
-The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-environment-local) owns the exhaustive field reference. The default daemon is the installed `kh-environment` bundle and requires Node 24. Provider removal removes the handle and closes its connection. Before forcing daemon termination, the provider allows the registry's negotiated `exec` process-group grace plus this provider's additional `killGraceMs`. The registry owns cancellation, result validation and origin callbacks exactly as for SSH environments.
+The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-exec-host-local) owns the exhaustive field reference. The default daemon is the installed `kh-environment` bundle and requires Node 24. Provider removal removes the handle and closes its connection. Before forcing daemon termination, the provider allows the registry's negotiated `exec` process-group grace plus this provider's additional `killGraceMs`. The registry owns cancellation, result validation and origin callbacks exactly as for SSH environments.
 
 -----
 
@@ -66,9 +66,9 @@ Each transport open starts a fresh `daemon.js serve --stdio` process through `ct
 <a id="further-exploration"></a>
 ## Further Exploration
 
-- [Environment registry](../environment/README.md) — handles, typed execution and lifecycle.
-- [Environment subsystem](../../../docs/subsystems/environment.md) — public service reference.
-- [SSH provider](../environment-ssh/README.md) — execution on another machine.
+- [Environment registry](../exec-host/README.md) — handles, typed execution and lifecycle.
+- [Environment subsystem](../../../docs/subsystems/exec-host.md) — public service reference.
+- [SSH provider](../exec-host-ssh/README.md) — execution on another machine.
 
 -----
 

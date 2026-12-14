@@ -23,7 +23,7 @@ Change one Session’s working directory while existing processes retain theirs.
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount alongside `fs` and `sessionProjections`. `defaultDirectory` selects an absolute fallback for Sessions without an original directory; omission uses the launch directory. See the [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-working-directory). Mount [`kh-working-directory-context`](../../context/working-directory-context/README.md) beside it to name the directory in every model request.
+Mount alongside `fs` and `sessionProjections`. `defaultDirectory` selects an absolute fallback for Sessions without an original directory; omission uses the launch directory. See the [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-working-directory). Mount [`kh-working-directory-context`](../../context/working-directory-context/README.md) beside it to name the directory in every model request.
 
 ```yaml
 - name: '@kinetick-labs/kh-working-directory'

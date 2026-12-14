@@ -3,9 +3,6 @@
   "description": "macOS native provider for shared Computer Use application and window objects",
   "version": "0.2.3-alpha.4",
   "private": true,
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
@@ -39,7 +36,6 @@
     "native/LICENSE.computer-use-icon",
     "native/upstream.json",
     "native/README.md",
-    "native/README.zh.md",
     "native/protocol.schema.json",
     "lib/types/**/*.d.ts",
     "lib/types/**/*.d.ts.map",

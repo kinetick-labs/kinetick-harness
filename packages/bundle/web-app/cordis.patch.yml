@@ -370,6 +370,9 @@
     - id: device-hub
       name: '@kinetick-labs/kh-device-hub'
 
+    - id: ui-device-info
+      name: '@kinetick-labs/kh-client-ui-device-info'
+
     - id: remote-connection
       name: '@kinetick-labs/kh-client-remote-connection'
 

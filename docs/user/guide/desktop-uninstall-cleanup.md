@@ -33,7 +33,7 @@ rm -rf -- \
   "$HOME/Library/Caches/com.deepseek.kh" \
   "$HOME/Library/Caches/com.deepseek.kh.ShipIt" \
   "$HOME/Library/HTTPStorages/com.deepseek.kh" \
-  "$HOME/Library/Caches/@deepseek-aikh-desktop-updater" \
+  "$HOME/Library/Caches/@kinetick-labskh-desktop-updater" \
   "$(getconf DARWIN_USER_CACHE_DIR)/com.deepseek.kh" \
   "$(getconf DARWIN_USER_CACHE_DIR)/com.deepseek.kh.helper"
 '
@@ -44,7 +44,7 @@ $ErrorActionPreference = 'Stop'
 @(
     (Join-Path $env:USERPROFILE '.kh'),
     (Join-Path $env:APPDATA '@deepseek-ai\kh-desktop'),
-    (Join-Path $env:LOCALAPPDATA '@deepseek-aikh-desktop-updater')
+    (Join-Path $env:LOCALAPPDATA '@kinetick-labskh-desktop-updater')
 ) | ForEach-Object {
     if (Test-Path -LiteralPath $_) {
         Remove-Item -LiteralPath $_ -Recurse -Force
