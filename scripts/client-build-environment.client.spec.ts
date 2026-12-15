@@ -30,7 +30,6 @@ const khBuildWorkflows = [
   'build-exe-for-python-sdk.yml',
   'ci.yml',
   'ci-python.yml',
-  'e2e.yml',
   'release.yml',
   'release-publish.yml',
   'sandbox.yml',
