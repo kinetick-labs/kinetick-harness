@@ -2,7 +2,7 @@ import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, provideWorkingDirectoryFixture, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
 import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
@@ -60,7 +60,7 @@ async function agent(ctx: Context, cwd: string | undefined): Promise<Agent> {
     runMaintenance: task => task(new AbortController().signal),
     whenIdle: () => Promise.resolve(),
   }
-  await ctx.agents.register(value)
+  await registerTestAgent(ctx, value)
   return value
 }
 

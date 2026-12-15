@@ -3,7 +3,7 @@ import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent, AgentCancelCause, AgentStatus, CancelOptions } from '@kinetick-labs/kh-agent'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import type { Session } from '@kinetick-labs/kh-session'
@@ -54,7 +54,7 @@ async function liveAgent(ctx: Context, session: Session, initial: AgentStatus): 
     cancels,
     setStatus: (next) => { status = next },
   }
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return agent
 }
 

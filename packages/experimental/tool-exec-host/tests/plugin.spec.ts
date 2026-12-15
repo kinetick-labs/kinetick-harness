@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createUnpublishedSession, MemorySessionDataService, unsupportedInbox, unsupportedModel, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
 import { ToolCallId } from '@kinetick-labs/kh-llm'
@@ -99,7 +99,7 @@ async function agent(ctx: Context, seed?: readonly SessionEvent[]): Promise<Agen
     runMaintenance: task => task(new AbortController().signal),
     whenIdle: () => Promise.resolve(),
   }
-  await ctx.agents.register(value)
+  await registerTestAgent(ctx, value)
   return value
 }
 

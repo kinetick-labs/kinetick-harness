@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-storage-json",
   "description": "JSON file KV storage backend for the Kinetick Harness storage hub",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "publishConfig": {
     "access": "public"
   },

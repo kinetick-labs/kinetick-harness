@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "publishConfig": {
     "access": "public"
   },
@@ -64,6 +64,7 @@
   },
   "devDependencies": {
     "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
     "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-api-job-controller": "workspace:*",

@@ -161,7 +161,13 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
+| `@kinetick-labs/kh-app-cast` | yes | Agent application casting through Desktop shared textures |
 | `@kinetick-labs/kh-computer-use` | no | Exclusive named computer-use provider registration |
+| `@kinetick-labs/kh-cua` | yes | Shared Computer Use application objects, authorization, and logged tool execution |
+| `@kinetick-labs/kh-cua-animations` | yes | Border and pointer animations on the windows that Computer Use operates |
+| `@kinetick-labs/kh-cua-macos` | yes | macOS native provider for shared Computer Use application and window objects |
+| `@kinetick-labs/kh-cua-mcp` | yes | Computer Use as an MCP stdio server: a kh profile bundle that exposes cua_run_code to external agent harnesses |
+| `@kinetick-labs/kh-cua-windows` | yes | Windows C# computer use through shared application and window objects |
 
 ## connector
 
@@ -230,7 +236,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@kinetick-labs/kh-app-cast` | yes | Experimental Agent application casting through Desktop shared textures |
 | `@kinetick-labs/kh-client-ui-connectors` | no | Plugins page tab that lists, installs, and opens the official connectors and manages custom MCP servers |
 | `@kinetick-labs/kh-client-ui-exec-host` | no | New Session option that chooses the execution host and directory the Session's tool calls run on |
 | `@kinetick-labs/kh-client-ui-im-connector` | no | IM bots page in the sidebar: add Feishu/Lark or QQ bots by QR code or credentials in a dialog, edit access and dispatch, check readiness |
@@ -238,11 +243,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-client-ui-read-aloud` | no | Read assistant replies aloud from the message action row |
 | `@kinetick-labs/kh-client-ui-sidechat` | no | Branch the conversation at its current point into a side conversation that opens in the right Sidebar |
 | `@kinetick-labs/kh-client-ui-slot-inspector` | no | Experimental Slot and Factory tree inspector tab in the Developer tools bottom panel |
-| `@kinetick-labs/kh-cua` | yes | Shared Computer Use application objects, authorization, and logged tool execution |
-| `@kinetick-labs/kh-cua-animations` | yes | Experimental border and pointer animations on the windows that Computer Use operates |
-| `@kinetick-labs/kh-cua-macos` | yes | macOS native provider for shared Computer Use application and window objects |
-| `@kinetick-labs/kh-cua-mcp` | yes | Computer Use as an MCP stdio server: a kh profile bundle that exposes cua_run_code to external agent harnesses |
-| `@kinetick-labs/kh-cua-windows` | yes | Windows C# computer use through shared application and window objects |
 | `@kinetick-labs/kh-exec-host` | yes | Runs tool-owned functions in provider-managed execution processes, with calls back to host handlers |
 | `@kinetick-labs/kh-exec-host-local` | yes | Local execution host provider using a managed Node process |
 | `@kinetick-labs/kh-exec-host-ssh` | yes | OpenSSH transport for the execution host, with strict host-key checking |
@@ -273,7 +273,6 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-experimental-translator` | yes | Machine translation with reusable Session results |
 | `@kinetick-labs/kh-experimental-worktree` | yes | Creates a named Git worktree and changes the calling Session working directory |
 | `@kinetick-labs/kh-forge-gitlab` | yes | GitLab provider for the experimental forge registry, read and written through the GitLab CLI on the host |
-| `@kinetick-labs/kh-frame-forwarding` | yes | Experimental native frame forwarding: transferable channels whose producer processes present frames through Desktop shared textures |
 | `@kinetick-labs/kh-hooks-claude-code` | yes | Bridge plugin: run a Claude Code hooks.json / settings hook config on the Kinetick Harness interception seams |
 | `@kinetick-labs/kh-hooks-codex` | yes | Bridge plugin: run a Codex hooks.json hook config on the Kinetick Harness interception seams |
 | `@kinetick-labs/kh-im` | yes | Platform-neutral IM host: intake, message store, im/message waterfall, hosted sessions, send funnel and output renderers |
@@ -487,6 +486,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
+| `@kinetick-labs/kh-frame-forwarding` | yes | Native frame forwarding: transferable channels whose producer processes present frames through Desktop shared textures |
 | `@kinetick-labs/kh-shared-texture` | no | Host and Client shared-texture Cordis services (ctx.sharedTexture) and renderer bridge types |
 
 ## shell

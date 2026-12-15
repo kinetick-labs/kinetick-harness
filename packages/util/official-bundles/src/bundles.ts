@@ -26,6 +26,9 @@ export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
   'sdk-minimal': {
     bundles: ['@kinetick-labs/kh-sdk-minimal'],
   },
+  'cua-mcp': {
+    bundles: ['@kinetick-labs/kh-cua-mcp'],
+  },
 }
 
 /**
@@ -58,12 +61,10 @@ export const DEFAULT_PROFILE_BUNDLES: readonly string[] = ['@kinetick-labs/kh-ba
  * runtime dependency of the installation that declares `kh.bundle.patch`,
  * an `icon`, and `./locale/*.json` display metadata, selected by no shipped
  * template, and offered switched off by the plugin manager when listed
- * ([rationale](../../../../.agents/notes/implemented/process/2026-09-15-shipped-optional-bundles.md),
+ * ([rationale](../../../../.agents/notes/archived/process/2026-09-15-shipped-optional-bundles.md),
  * [admission](../../../../.agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md)).
  */
 export const OPTIONAL_BUNDLES: readonly string[] = [
-  '@kinetick-labs/kh-cua-bundle',
-  '@kinetick-labs/kh-cua-mcp',
   '@kinetick-labs/kh-timeline',
   '@kinetick-labs/kh-office-frame-forwarding-bundle',
   '@kinetick-labs/kh-experimental-session-search',

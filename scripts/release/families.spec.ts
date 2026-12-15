@@ -1,14 +1,20 @@
-/** Release family discovery, publish order, tag naming, and the bump judgements. */
+/** Release family discovery, publish order, tag naming, and version planning. */
 
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { officialClientBuildEnvironment, writeClientBuildRecord } from '../client-build-environment.ts'
+import {
+  EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS,
+  EXPERIMENTAL_PACKAGE_NAME_PREFIX,
+  isPublicExperimentalPackageDirectory,
+  LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES,
+} from '../experimental-package-policy.ts'
 import { ON_DEMAND_BUNDLES } from '../../packages/util/official-bundles/src/bundles.ts'
 import { releaseFamily, type ReleaseMember } from './families.ts'
-import { compareVersions, nextVendorVersion, planPerPackage, planShared, reachesPayload } from './bump.ts'
+import { compareVersions, nextVendorVersion, planPerPackage, planShared } from './bump.ts'
 
 /**
  * A release member standing in for a manifest on disk.
@@ -44,102 +50,25 @@ afterEach(() => {
 })
 
 describe('release families', () => {
-  it('publishes all current experimental packages', () => {
-    const members = releaseFamily('kh').members(resolve(import.meta.dirname, '../..'))
+  it('publishes every public experimental package under its declared name in manifest path order', () => {
+    const expected = [
+      ...Object.keys(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS),
+      ...LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES,
+    ]
+      .filter(directory => isPublicExperimentalPackageDirectory(directory))
+      .map(directory => `${directory}/package.json`)
+      .sort()
+      .map((path) => {
+        const directory = dirname(path)
+        const name = EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS[directory]
+          ?? `${EXPERIMENTAL_PACKAGE_NAME_PREFIX}${basename(directory)}`
+        return { directory, name }
+      })
 
+    const members = releaseFamily('kh').members(resolve(import.meta.dirname, '../..'))
     expect(members
       .filter(member => member.directory.startsWith('packages/experimental/'))
-      .map(member => member.name)).toEqual([
-      '@kinetick-labs/kh-experimental-api-speech-to-text',
-      '@kinetick-labs/kh-app-cast',
-      '@kinetick-labs/kh-experimental-auto-review',
-      '@kinetick-labs/kh-experimental-badge-skill-bundle',
-      '@kinetick-labs/kh-experimental-browser-use-chrome-devtools-mcp',
-      '@kinetick-labs/kh-experimental-browser-use-playwright-mcp',
-      '@kinetick-labs/kh-experimental-browser-use-runtime',
-      '@kinetick-labs/kh-experimental-browser-use-stagehand-native',
-      '@kinetick-labs/kh-experimental-claude-code-mods',
-      '@kinetick-labs/kh-experimental-client-ui-claude-code-mods',
-      '@kinetick-labs/kh-client-ui-connectors',
-      '@kinetick-labs/kh-experimental-client-ui-cot-translation',
-      '@kinetick-labs/kh-client-ui-exec-host',
-      '@kinetick-labs/kh-experimental-client-ui-forge',
-      '@kinetick-labs/kh-client-ui-im-connector',
-      '@kinetick-labs/kh-client-ui-office-frame-forwarding',
-      '@kinetick-labs/kh-client-ui-read-aloud',
-      '@kinetick-labs/kh-client-ui-sidechat',
-      '@kinetick-labs/kh-client-ui-slot-inspector',
-      '@kinetick-labs/kh-experimental-client-ui-stats',
-      '@kinetick-labs/kh-experimental-client-ui-voice-input',
-      '@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp',
-      '@kinetick-labs/kh-experimental-computer-use-cua-driver-native',
-      '@kinetick-labs/kh-experimental-cot-translation-bundle',
-      '@kinetick-labs/kh-cua-animations',
-      '@kinetick-labs/kh-cua-bundle',
-      '@kinetick-labs/kh-cua-macos',
-      '@kinetick-labs/kh-cua-mcp',
-      '@kinetick-labs/kh-cua-windows',
-      '@kinetick-labs/kh-cua',
-      '@kinetick-labs/kh-exec-host-local',
-      '@kinetick-labs/kh-exec-host-ssh-config',
-      '@kinetick-labs/kh-exec-host-ssh',
-      '@kinetick-labs/kh-exec-host',
-      '@kinetick-labs/kh-experimental-forge-bundle',
-      '@kinetick-labs/kh-experimental-forge-github',
-      '@kinetick-labs/kh-forge-gitlab',
-      '@kinetick-labs/kh-experimental-forge-session',
-      '@kinetick-labs/kh-experimental-forge',
-      '@kinetick-labs/kh-frame-forwarding',
-      '@kinetick-labs/kh-hook-protocol',
-      '@kinetick-labs/kh-hooks-claude-code',
-      '@kinetick-labs/kh-hooks-codex',
-      '@kinetick-labs/kh-im-bundle',
-      '@kinetick-labs/kh-im-connector-lark',
-      '@kinetick-labs/kh-im-connector-qq',
-      '@kinetick-labs/kh-im-connector',
-      '@kinetick-labs/kh-im-session-commands',
-      '@kinetick-labs/kh-im-telegram-store',
-      '@kinetick-labs/kh-im',
-      '@kinetick-labs/kh-experimental-inspector-profile',
-      '@kinetick-labs/kh-experimental-inspector',
-      '@kinetick-labs/kh-experimental-liveshare-protocol',
-      '@kinetick-labs/kh-experimental-liveshare',
-      '@kinetick-labs/kh-llm-mock',
-      '@kinetick-labs/kh-office-frame-forwarding-bundle',
-      '@kinetick-labs/kh-experimental-plugin-market-bundle',
-      '@kinetick-labs/kh-experimental-ralph-bundle',
-      '@kinetick-labs/kh-read-aloud-bundle',
-      '@kinetick-labs/kh-read-aloud',
-      '@kinetick-labs/kh-sandbox-policy-git',
-      '@kinetick-labs/kh-session-auto-resume',
-      '@kinetick-labs/kh-experimental-session-inspector',
-      '@kinetick-labs/kh-experimental-session-search',
-      '@kinetick-labs/kh-session-title-all-prompts-llm',
-      '@kinetick-labs/kh-experimental-session-titles-bundle',
-      '@kinetick-labs/kh-skill-badge',
-      '@kinetick-labs/kh-speech-to-text-deepseek',
-      '@kinetick-labs/kh-experimental-speech-to-text-sensevoice',
-      '@kinetick-labs/kh-experimental-speech-to-text',
-      '@kinetick-labs/kh-experimental-subagent-oar',
-      '@kinetick-labs/kh-experimental-terminal-bundle',
-      '@kinetick-labs/kh-terminal-panel',
-      '@kinetick-labs/kh-text-to-speech-deepseek',
-      '@kinetick-labs/kh-text-to-speech',
-      '@kinetick-labs/kh-timeline',
-      '@kinetick-labs/kh-tool-exec-host',
-      '@kinetick-labs/kh-tool-ralph',
-      '@kinetick-labs/kh-tool-session-query',
-      '@kinetick-labs/kh-experimental-tool-subagent-oar',
-      '@kinetick-labs/kh-tool-terminal',
-      '@kinetick-labs/kh-experimental-tool-worktree',
-      '@kinetick-labs/kh-experimental-translator',
-      '@kinetick-labs/kh-experimental-voice-input-bundle',
-      '@kinetick-labs/kh-webhook-github',
-      '@kinetick-labs/kh-webhook',
-      '@kinetick-labs/kh-experimental-webworker-packer',
-      '@kinetick-labs/kh-experimental-webworker-runtime',
-      '@kinetick-labs/kh-experimental-worktree',
-    ])
+      .map(({ directory, name }) => ({ directory, name }))).toEqual(expected)
   })
 
   it('excludes private applications from the publish set', () => {
@@ -545,39 +474,5 @@ describe('version precedence', () => {
     expect(compareVersions('4.0.1-rc', '4.0.1-rc.1')).toBeLessThan(0)
     expect(compareVersions('4.0.2', '4.0.1')).toBeGreaterThan(0)
     expect(compareVersions('4.0.1-rc.1', '4.0.1-rc.1')).toBe(0)
-  })
-})
-
-describe('payload change judgement', () => {
-  const sourceShipping = member('vendor/cosmokit', '@deepseek-ai/cosmokit', {
-    files: ['lib/index.js', 'lib/types/**/*.d.ts', 'src'],
-  })
-  const buildOutputOnly = member('vendor/cordis', '@deepseek-ai/cordis', {
-    files: ['lib/index.js', 'lib/types/**/*.d.ts', 'bin.js'],
-  })
-
-  it('counts the manifest and the files npm always publishes', () => {
-    expect(reachesPayload(sourceShipping, 'vendor/cosmokit/package.json')).toBe(true)
-    expect(reachesPayload(sourceShipping, 'vendor/cosmokit/README.md')).toBe(true)
-    expect(reachesPayload(sourceShipping, 'vendor/cosmokit/src/index.ts')).toBe(true)
-  })
-
-  it('counts build inputs for a package whose payload is build output', () => {
-    // cordis publishes lib/ only, and lib/ is not tracked: without this, a real
-    // source change reads as "nothing changed" and the next publish fails on a
-    // version whose bytes moved.
-    expect(reachesPayload(buildOutputOnly, 'vendor/cordis/src/context.ts')).toBe(true)
-    expect(reachesPayload(buildOutputOnly, 'vendor/cordis/tsconfig.json')).toBe(true)
-  })
-
-  it('ignores paths no tarball carries', () => {
-    expect(reachesPayload(sourceShipping, 'vendor/cosmokit/tests/unit.spec.ts')).toBe(false)
-    expect(reachesPayload(sourceShipping, 'vendor/cosmokit/CHANGELOG.md')).toBe(false)
-    // The README pattern is deliberately loose: over-reporting a change costs one
-    // unnecessary patch bump, while under-reporting fails the next publish on a
-    // version whose bytes moved.
-    expect(reachesPayload(sourceShipping, 'vendor/cosmokit/README.i18n.yaml')).toBe(true)
-    expect(reachesPayload(member('packages/a/library', '@kinetick-labs/kh-library', { files: ['lib/index.js'] }),
-      'packages/a/library/tests/library.spec.ts')).toBe(false)
   })
 })

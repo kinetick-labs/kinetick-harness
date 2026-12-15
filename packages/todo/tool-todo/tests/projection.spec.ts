@@ -22,7 +22,7 @@ import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persiste
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import UserQuestionService from '@kinetick-labs/kh-user-questions'
 import * as ToolTodo from '@kinetick-labs/kh-tool-todo'
-import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 interface Bench {
@@ -43,7 +43,7 @@ async function harness(withTodoTool: boolean): Promise<Bench> {
   await ctx.plugin(AgentRegistry)
   if (withTodoTool) await ctx.plugin(ToolTodo, { allowParallelInProgress: true })
   const session = await createLiveSession(ctx, { id: brandString<SessionId>('todo-projection-harness') })
-  await ctx.agents.register({ id: session.id, session, status: 'idle', ctx } as Agent)
+  await registerTestAgent(ctx, { id: session.id, session, status: 'idle', ctx } as Agent)
   return {
     ctx,
     session,

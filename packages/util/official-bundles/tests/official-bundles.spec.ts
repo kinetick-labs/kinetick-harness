@@ -41,7 +41,7 @@ describe('Optional Office bundle', () => {
 })
 
 describe('Shipped profile templates', () => {
-  it('stack each mode bundle on base except the standalone minimal SDK, and the preset roster on the SDK app', () => {
+  it('stack each mode bundle on base except the standalone minimal SDK and Computer Use MCP trees, and the preset roster on the SDK app', () => {
     expect(PROFILE_TEMPLATES).toEqual({
       acp: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-acp-app'] },
       web: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-web-app'] },
@@ -49,6 +49,14 @@ describe('Shipped profile templates', () => {
       sdk: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-sdk-app'] },
       'sdk-preset': { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-sdk-app', '@kinetick-labs/kh-sdk-preset'] },
       'sdk-minimal': { bundles: ['@kinetick-labs/kh-sdk-minimal'] },
+      'cua-mcp': { bundles: ['@kinetick-labs/kh-cua-mcp'] },
     })
+  })
+
+  it('keep every template bundle off the plugin manager page and out of the optional list', () => {
+    for (const name of Object.values(PROFILE_TEMPLATES).flatMap(template => template.bundles)) {
+      expect(HIDDEN_BUNDLES.has(name)).toBe(true)
+      expect(OPTIONAL_BUNDLES).not.toContain(name)
+    }
   })
 })

@@ -26,6 +26,7 @@ import { SessionQueryError } from '@kinetick-labs/kh-session-query'
 import { AgentModel, modelSelectionProjectionDefinition } from '@kinetick-labs/kh-agent'
 import {
   MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture,
+  registerTestAgent,
 } from '@kinetick-labs/kh-agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
@@ -210,7 +211,7 @@ async function bench(script: Script, options: BenchOptions = {}): Promise<{
       },
     }
     await createOptions.setup?.(ownerCtx, agent)
-    await ctx.agents.register(agent)
+    await registerTestAgent(ctx, agent)
     return agent
   }
 

@@ -12,7 +12,7 @@ import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { UserMessage } from '@kinetick-labs/kh-llm'
 import type { Session as SessionInterface, SessionEvent } from '@kinetick-labs/kh-session'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import { MemorySessionDataService, createUnpublishedSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { bindScopeParent, createScope, scopeOf } from '@kinetick-labs/kh-scope'
 import type { JobId } from '@kinetick-labs/kh-jobs'
 import LocalJobRegistry from '@kinetick-labs/kh-jobs-local'
@@ -100,7 +100,7 @@ async function fakeAgent(ctx: Context, sessionId: string, delivery: FakeDelivery
   const nextStep: ReturnType<typeof createUserMessage>[] = []
   Object.assign(agent, { inbox: { nextStep, nextTurn: [], remove: delivery.remove ?? (() => true) } })
   fakeInboxes.set(agent, nextStep)
-  agentRegistryDisposers.set(agent, await ctx.agents.register(agent))
+  agentRegistryDisposers.set(agent, await registerTestAgent(ctx, agent))
   agentScopeFibers.set(agent, scopeFiber)
   return agent
 }
@@ -789,7 +789,7 @@ describe('completion notices across scoped mounts', () => {
     const owner = await fakeAgent(ctx, 'sess-scoped', { inject })
     await detachAgent(owner)
     Object.assign(owner, { ctx: agentScope.ctx })
-    const dispose = await ctx.agents.register(owner)
+    const dispose = await registerTestAgent(ctx, owner)
 
     try {
       const p = producer({ owner: owner.id, label: 'pnpm test' })

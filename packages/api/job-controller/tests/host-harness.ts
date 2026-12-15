@@ -1,7 +1,7 @@
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
-import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type { JobAppendOptions, JobHandle, JobOutcome } from '@kinetick-labs/kh-jobs'
 import LocalJobRegistry from '@kinetick-labs/kh-jobs-local'
@@ -41,7 +41,7 @@ export async function registerAgent(ctx: Context, rawId: string): Promise<Agent 
     whenIdle: () => Promise.resolve(),
     disposeScope: () => scopeFiber.dispose(),
   }
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return agent
 }
 

@@ -21,6 +21,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import {
   MemorySessionDataService, createLiveSession, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
+  registerTestAgent,
 } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session'
@@ -54,7 +55,7 @@ async function harness(): Promise<{ ctx: Context; remote: TestSessionRemote; att
     ctx,
     remote: await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'p', model: 'm' }), cwd: '/tmp' }),
     attach: async (session) => {
-      await ctx.agents.register({ id: session.id, session, status: 'idle', ctx } as Agent)
+      await registerTestAgent(ctx, { id: session.id, session, status: 'idle', ctx } as Agent)
     },
   }
 }

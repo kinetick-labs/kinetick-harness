@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-speech-to-text-deepseek",
   "description": "Kinetick speech recognition through the /v1/tools/asr API, authenticated by the Kinetick account or API key",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "publishConfig": {
     "access": "public"
   },

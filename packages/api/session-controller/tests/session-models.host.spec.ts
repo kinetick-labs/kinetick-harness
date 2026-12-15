@@ -4,7 +4,7 @@
  * boundary for a running selection change.
  */
 import { AgentModel, modelSelectionProjectionDefinition } from '@kinetick-labs/kh-agent'
-import { createInboxStub, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createInboxStub, createLiveSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 
@@ -150,7 +150,7 @@ async function harness(logged?: {
     followup: vi.fn(),
     steer: vi.fn(),
   } satisfies Agent
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return { ctx, agent, sessionId: session.id }
 }
 
@@ -431,7 +431,7 @@ describe('Web session model selection', () => {
         const model = new AgentModel(() => projection.stateOf(session), session, agentOptions)
         const agent: Agent = { ...template, id: session.id, session, ctx: ownerCtx, options: agentOptions, model }
         await options.setup?.(ownerCtx, agent)
-        await ctx.agents.register(agent)
+        await registerTestAgent(ctx, agent)
         return { agent, dispose: () => Promise.resolve() }
       },
       resume: () => Promise.reject(new Error('unexpected resume')),

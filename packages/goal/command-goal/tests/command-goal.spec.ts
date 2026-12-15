@@ -11,7 +11,7 @@ import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import * as commandGoal from '@kinetick-labs/kh-command-goal'
-import { createLiveSession, unsupportedModel, createInboxStub } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, createInboxStub, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 interface Harness {
@@ -57,7 +57,7 @@ async function harness(): Promise<Harness> {
   await ctx.plugin(GoalService)
   const plugin = await ctx.plugin(commandGoal)
   const { agent, session } = await stubAgent(ctx, `command-goal-${Math.random()}`)
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return { ctx, agent, session, plugin }
 }
 

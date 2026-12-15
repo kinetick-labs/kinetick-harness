@@ -102,11 +102,11 @@ describe('desktop package-set selection', () => {
 })
 
 const macProvider = '@kinetick-labs/kh-cua-macos'
-const cuaBundle = '@kinetick-labs/kh-cua-bundle'
+const webBundle = '@kinetick-labs/kh-web-app'
 const targetManifests = () => new Map<string, PackedDesktopPackage>([
-  ['@kinetick-labs/kh', packed('@kinetick-labs/kh', { dependencies: { [cuaBundle]: '1.0.0' } })],
+  ['@kinetick-labs/kh', packed('@kinetick-labs/kh', { dependencies: { [webBundle]: '1.0.0' } })],
   ['@kinetick-labs/kh-desktop-host', packed('@kinetick-labs/kh-desktop-host')],
-  [cuaBundle, packed(cuaBundle, {
+  [webBundle, packed(webBundle, {
     optionalDependencies: { [macProvider]: '1.0.0' }, dependencies: { '@kinetick-labs/kh-cua': '1.0.0' },
   })],
   ['@kinetick-labs/kh-cua', packed('@kinetick-labs/kh-cua')],
@@ -119,7 +119,7 @@ it.each([
   const selected = selectDesktopPackageClosure(targetManifests(), { platform, arch }).map(entry => entry.manifest.name)
   expect(selected.includes(macProvider)).toBe(included)
   expect(selected).toContain('@kinetick-labs/kh-cua')
-  expect(selected).toContain(cuaBundle)
+  expect(selected).toContain(webBundle)
 })
 
 it.each([

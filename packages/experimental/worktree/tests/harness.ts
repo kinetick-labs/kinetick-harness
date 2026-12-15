@@ -6,7 +6,7 @@ import { promisify } from 'node:util'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createDetachedSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import SandboxProvider from '@kinetick-labs/kh-sandbox'
 import type { ConfinedArgv, SandboxMode, SandboxPolicy } from '@kinetick-labs/kh-sandbox'
@@ -58,14 +58,14 @@ async function stubAgent(ctx: Context, cwd: string, name: string): Promise<Agent
  */
 export async function testAgent(ctx: Context, cwd: string, name = 'worktree-test'): Promise<Agent> {
   const agent = await stubAgent(ctx, cwd, name)
-  void ctx.agents.register(agent)
+  void registerTestAgent(ctx, agent)
   return agent
 }
 
 /** An Agent whose registration and creation listeners have finished, the linked-worktree grant's first read of `cwd` among them. */
 export async function announcedAgent(ctx: Context, cwd: string, name = 'worktree-test'): Promise<Agent> {
   const agent = await stubAgent(ctx, cwd, name)
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return agent
 }
 

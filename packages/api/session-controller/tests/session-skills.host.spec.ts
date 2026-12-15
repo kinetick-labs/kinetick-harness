@@ -2,7 +2,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { createLiveSession, provideWorkingDirectoryFixture } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, provideWorkingDirectoryFixture, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
@@ -134,7 +134,7 @@ describe('SessionSkillCatalog', () => {
     const sessionId = brandString<SessionId>('live-skills')
     const session = await createLiveSession(ctx, { id: sessionId, meta: { cwd: '/live/project' } })
     const agent = { id: sessionId, session, status: 'idle', ctx } as Agent
-    await ctx.agents.register(agent)
+    await registerTestAgent(ctx, agent)
     const ensureDirectory = vi.spyOn(ctx.workingDirectory, 'ensure').mockResolvedValue('/live/current')
     ctx.provide('sessionQuery', {
       observeSession: () => Promise.resolve(observation(sessionId, { cwd: '/live/project' })),

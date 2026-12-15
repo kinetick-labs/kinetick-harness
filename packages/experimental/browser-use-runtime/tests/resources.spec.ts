@@ -2,7 +2,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BrowserSessionError, SessionResources } from '../src/index.ts'
@@ -32,7 +32,7 @@ async function fixture() {
       runMaintenance: task => task(new AbortController().signal),
       whenIdle: () => Promise.resolve(undefined),
     }
-    const unregister = ctx.agents.register(agent)
+    const unregister = registerTestAgent(ctx, agent)
     await unregister
     return { agent, async dispose() { await fiber.dispose(); await unregister() } }
   }

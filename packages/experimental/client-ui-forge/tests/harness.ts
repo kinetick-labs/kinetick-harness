@@ -9,7 +9,7 @@ import { expect } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry, { agentEvents } from '@kinetick-labs/kh-agent'
 import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
-import { createLiveSession, createUnpublishedSession, createInboxStub, MemorySessionDataService, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, createUnpublishedSession, createInboxStub, MemorySessionDataService, unsupportedModel, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import ForgeService, { changeRequestKey } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeActionFailure, ForgeCommitList, ForgeFailure,
@@ -603,7 +603,7 @@ export async function runtime(cwd: string, options: BenchOptions = {}): Promise<
       if (record?.type === CREATED_RECORD) created.push(record.data)
     })
     const agent = testAgent(ctx, session)
-    await ctx.agents.register(agent)
+    await registerTestAgent(ctx, agent)
     return { ctx, provider, sandbox, session, agent, records, created, worktrees }
   } catch (error) {
     await ctx.fiber.dispose()

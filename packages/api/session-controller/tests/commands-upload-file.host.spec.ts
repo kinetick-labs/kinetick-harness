@@ -3,7 +3,7 @@ import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persiste
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
-import { MemorySessionDataService, createInboxStub, createLiveSession, createUnpublishedSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createInboxStub, createLiveSession, createUnpublishedSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent, InboxTarget } from '@kinetick-labs/kh-agent'
 import AttachmentStore from '@kinetick-labs/kh-attachment'
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
@@ -102,7 +102,7 @@ async function uploadHarness(
     cancel: vi.fn(),
   } satisfies Agent
   agent.ctx = createScope(ctx, agent).ctx
-  const disposeAgent = await ctx.agents.register(agent)
+  const disposeAgent = await registerTestAgent(ctx, agent)
   const saveFile = vi.fn((input: SaveFileAttachment): Promise<FileAttachmentRef> => Promise.resolve({
     attachmentId: brandString<AttachmentId>(`sha256:${'cd'.repeat(32)}`),
     name: input.name ?? 'file',
@@ -423,7 +423,7 @@ describe('Session file uploads', () => {
     const { ctx, uploads, agent, disposeAgent } = await uploadHarness()
     await disposeAgent()
     const resolveAgent = vi.fn(async () => {
-      await ctx.agents.register(agent)
+      await registerTestAgent(ctx, agent)
       return agent
     })
     const resolverOwner = {

@@ -12,7 +12,7 @@ import type { Agent, AgentHandle, CreateAgentOptions } from '@kinetick-labs/kh-a
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { agentPresetProjectionDefinition } from '@kinetick-labs/kh-agent-preset-registry'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { GoalId, goalProjectionDefinition } from '@kinetick-labs/kh-goal'
@@ -115,7 +115,7 @@ async function composed(workspaces: readonly ForkWorkspace[] = []): Promise<Cont
         inject: () => {},
       })
       await options.setup?.(ownerCtx, agent)
-      await ctx.agents.register(agent)
+      await registerTestAgent(ctx, agent)
       return { agent, dispose: () => Promise.resolve() }
     },
     resume: () => Promise.reject(new Error('fork test sources are live')),
@@ -165,7 +165,7 @@ async function liveAgent(
     inbox: { nextStep: [] } as never,
     inject: () => {},
   }
-  await ctx.agents.register(stub as Agent)
+  await registerTestAgent(ctx, stub as Agent)
   return session
 }
 

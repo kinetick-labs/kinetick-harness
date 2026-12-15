@@ -12,6 +12,7 @@ Run `pnpm run gen-cli-help` to regenerate; run `pnpm run verify-cli-help` to che
 - [`kh`](#kh)
 - [`kh plugin`](#kh-plugin)
 - [`kh acp`](#kh-acp)
+- [`kh cua-mcp`](#kh-cua-mcp)
 - [`kh headless`](#kh-headless)
 - [`kh sdk`](#kh-sdk)
 - [`kh sdk-minimal`](#kh-sdk-minimal)
@@ -95,6 +96,26 @@ Options:
 
 Example:
   kh --profile acp     serve ACP until the client disconnects
+
+```
+
+<a id="kh-cua-mcp"></a>
+## `kh cua-mcp`
+
+Invocations: `kh cua-mcp --help`, `kh --profile cua-mcp --help`
+
+```text
+Usage: kh --profile cua-mcp [options]
+
+Serve Kinetick Harness Computer Use to an MCP client over stdio.
+
+Options:
+  -h, --help  display help for command
+
+Examples:
+  kh --profile cua-mcp                          serve one MCP client until it closes stdin
+  KH_CUA_CONSENT=allow kh --profile cua-mcp    grant application access without a human
+  KH_CUA_WORKSPACE=/work kh --profile cua-mcp  start programs in /work and let them write there
 
 ```
 

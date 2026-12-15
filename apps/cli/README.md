@@ -10,15 +10,10 @@ The `kh` command is the sole supported Node application launcher: profiles are o
 |---|---|
 | `kh <name>` / `kh --profile <name>` | Boot the named profile under `$KH_HOME/profiles/<name>`. |
 | `kh --profile <name> --from-default-profile <template>` | Replace a custom profile with a fresh copy of a shipped template, then boot it. |
-| `kh --profile acp` | Serve automation clients over ACP stdio until disconnect. |
-| `kh --profile headless "job"` | Run one fresh persisted session, print the final answer, and exit. |
-| `kh --profile sdk` | Serve SDK clients over JSON-RPC stdio until shutdown or disconnect. |
-| `kh --profile sdk-preset` | Serve SDK clients whose Agents mount the Web app's agent presets. |
-| `kh --profile sdk-minimal` | Serve SDK clients with the standalone minimal agent tree. |
-| `kh web` | Boot the Web profile. |
+| `kh --profile <name> --help` | Print the selected profile's command-line options via its mounted app plugin. |
 | `kh plugin --profile <name> <pnpm args>` | Manage a profile's plugins by forwarding to pnpm in the profile directory. |
 
-The invoking directory is the default workspace root. The `web`, `headless`, `sdk`, `sdk-preset`, `sdk-minimal`, and `acp` profiles auto-initialize on first use from shipped templates. Create or reset another profile at a non-shipped name with `--from-default-profile`, or initialize a base-backed profile through `kh plugin`. The `desktop` name is reserved for the Electron-owned profile, so the CLI rejects boot and config-dump requests for it. The npm CLI also rejects its plugin-management requests; the [Desktop-installed command](../desktop/README.md#bundled-command-runtime) can manage the initialized Desktop profile using that installation’s runtime.
+The invoking directory is the default workspace root. Shipped profiles listed in [`@kinetick-labs/kh-official-bundles`](../../packages/util/official-bundles/README.md) auto-initialize on first use from their templates. Create or reset another profile at a non-shipped name with `--from-default-profile`, or initialize a base-backed profile through `kh plugin`. The `desktop` name is reserved for the Electron-owned profile, so the CLI rejects boot and config-dump requests for it. The npm CLI also rejects its plugin-management requests; the [Desktop-installed command](../desktop/README.md#bundled-command-runtime) can manage the initialized Desktop profile using that installation’s runtime.
 
 ## App arguments
 
@@ -35,16 +30,11 @@ kh --help                          # the launcher's own help
 <a id="profiles"></a>
 ## Profiles
 
-A profile directory holds a `package.json` (out-of-tree plugin dependencies plus the profile manifest `kh.profile` with its ordered `bundles` list) and a `cordis.patch.yml` (the user's own patch layer). `kh-hmr`, when enabled in YAML, watches the profile manifest, the profile and home patch files, and every `--patch` overlay file, then recomposes all layers through one serialized reload. Without HMR, changes apply on restart, except that a Config Editor save applies the current contents of every patch and overlay file. Edits arriving during watcher registration use the same nonfatal reload reporting as later edits. [Plugin Manager](../../packages/boot/plugin-manager/README.md) shares package operations and the profile write lock with `kh plugin`; package updates retain disabled bundle selections. CLI package commands inherit authentication variables and terminal descriptors, including interactive build approval; service calls retain their scrubbed environment and captured diagnostics.
+A profile directory holds a `package.json` (out-of-tree plugin dependencies plus the profile manifest `kh.profile` with its ordered `bundles` list) and a `cordis.patch.yml` (the user's own patch layer). The [profile-boot reference](reference/README.md#profile-boot) owns exact layer precedence, live-reload (`kh-hmr`) defaults, and launcher flags; [`@kinetick-labs/kh-official-bundles`](../../packages/util/official-bundles/README.md) owns the shipped profile list and in-box bundle tuples. [Plugin Manager](../../packages/boot/plugin-manager/README.md) shares package operations and the profile write lock with `kh plugin`; package updates retain disabled bundle selections. CLI package commands inherit authentication variables and terminal descriptors, including interactive build approval; service calls retain their scrubbed environment and captured diagnostics.
 
 Installation and profile startup enforce the declared `engines.kh` range, or KH peer ranges when it is absent, against the same runtime version shown by `kh --version`. Incompatible plugins require an explicitly acknowledged exact-version exemption. The [plugin manager's compatibility reference](../../packages/boot/plugin-manager/README.md#version-compatibility-and-exemptions) documents `version-exemptions`, `allow-version`, `revoke-version`, persistence, and risks.
 
-The tree composes over an empty root:
-- each bundle's patch in `kh.profile.bundles` order
-- then the profile's `cordis.patch.yml`, then the home-level `$KH_HOME/cordis.patch.yml`
-- then `--patch` overlays
-
-Bundles named in `kh.profile.bundles` resolve from the kh installation first (`@kinetick-labs/kh-base`, `@kinetick-labs/kh-web-app`, `@kinetick-labs/kh-headless`, `@kinetick-labs/kh-sdk-app`, `@kinetick-labs/kh-sdk-preset`, `@kinetick-labs/kh-sdk-minimal`, `@kinetick-labs/kh-acp-app`), then from the profile's own `node_modules`, where pnpm installs out-of-tree plugins.
+Bundles named in `kh.profile.bundles` resolve from the kh installation first, then from the profile's own `node_modules`, where pnpm installs out-of-tree plugins.
 
 Use `--dump-default-config` and `--dump-config` to inspect the composed tree without booting it. `--dump-config-schema` imports the composed tree's declared plugin schemas and prints JSON Schema for entries and patches instead of configuration values; read the [schema-dump safety and scope](reference/README.md#config-schema-dump) before inspecting untrusted plugins.
 

@@ -1,4 +1,4 @@
-import { prepareStoredSession, createLiveSession, provideWorkingDirectoryFixture } from '@kinetick-labs/kh-agent-loop-testkit'
+import { prepareStoredSession, createLiveSession, provideWorkingDirectoryFixture, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
@@ -173,7 +173,7 @@ describe('SessionController subagent catalog', () => {
     })
     const summaries: boolean[] = []
     ctx.on('api-session/added', (summary) => { summaries.push(summary.agentAvailable) })
-    const dispose = ctx.agents.register({ id: PARENT, session: parent, status: 'idle', ctx } as Agent)
+    const dispose = registerTestAgent(ctx, { id: PARENT, session: parent, status: 'idle', ctx } as Agent)
     await dispose
     expect(summaries).toEqual([true])
     const available = await controller.list({}, new AbortController().signal)
@@ -196,7 +196,7 @@ describe('SessionController subagent catalog', () => {
     const detach = ctx.sessions.enter(session)
     let entered = true
     try {
-      const disposeAgent = ctx.agents.register({ id: session.id, session, status: 'idle', ctx } as Agent)
+      const disposeAgent = registerTestAgent(ctx, { id: session.id, session, status: 'idle', ctx } as Agent)
       await disposeAgent
       const added = vi.fn()
       ctx.on('api-session/added', added)

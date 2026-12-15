@@ -9,7 +9,7 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { Agent, AgentFactory } from '@kinetick-labs/kh-agent'
-import { createLiveSession, prepareStoredSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, prepareStoredSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { agentPresetProjectionDefinition } from '@kinetick-labs/kh-agent-preset-registry'
 import { buildSessionHeader, SESSION_FORMAT_VERSION, type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
@@ -136,7 +136,7 @@ async function harness(options: HarnessOptions = {}) {
       ctx.sessions.announce(session)
       const commit = await setup?.(ctx, agent)
       commit?.commit()
-      const unregister = await ctx.agents.register(agent)
+      const unregister = await registerTestAgent(ctx, agent)
       return { agent, dispose: async () => { await unregister(); await detach(); await data.close() } }
     } catch (error) {
       await detach()

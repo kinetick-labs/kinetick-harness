@@ -19,7 +19,7 @@ import { FILE_REFERENCE_PROMPT } from '@kinetick-labs/kh-file-reference'
 import LocalFileReferenceService from '../src/index.ts'
 import { WorkspaceFileSearch } from '../src/search.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
-import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 
 const roots: string[] = []
 
@@ -66,7 +66,7 @@ async function stubAgent(
     cancel() {},
     whenIdle: () => Promise.resolve(),
   } as unknown as Agent
-  return { agent, dispose: await ctx.agents.register(agent) }
+  return { agent, dispose: await registerTestAgent(ctx, agent) }
 }
 
 describe('LocalFileReferenceService', () => {

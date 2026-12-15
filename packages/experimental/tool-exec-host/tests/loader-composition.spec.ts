@@ -11,7 +11,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
-import { createDetachedSession, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, unsupportedInbox, unsupportedModel, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
 import * as LocalExecHost from '@kinetick-labs/kh-exec-host-local'
@@ -177,7 +177,7 @@ async function agent(ctx: Context): Promise<Agent> {
     runMaintenance: task => task(new AbortController().signal),
     whenIdle: () => Promise.resolve(),
   }
-  await ctx.agents.register(value)
+  await registerTestAgent(ctx, value)
   return value
 }
 

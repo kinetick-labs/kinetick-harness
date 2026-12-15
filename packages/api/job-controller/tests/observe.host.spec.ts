@@ -3,7 +3,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type { JobId } from '@kinetick-labs/kh-jobs'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -247,7 +247,7 @@ describe('JobController', () => {
       runMaintenance: task => task(new AbortController().signal),
       whenIdle: () => Promise.resolve(),
     }
-    await ctx.agents.register(owner)
+    await registerTestAgent(ctx, owner)
     return owner
   }
 

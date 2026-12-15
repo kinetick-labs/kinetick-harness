@@ -11,7 +11,7 @@ import SessionStore, { foldSurface } from '@kinetick-labs/kh-session-store'
 import * as commandFeedback from '@kinetick-labs/kh-command-feedback'
 import type { FeedbackRecord } from '@kinetick-labs/kh-command-feedback/types'
 import { remoteMethods } from '@kinetick-labs/kh-typert-protocol'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const { USER_ID, getOrCreateAnonymousUserId } = vi.hoisted(() => {
@@ -64,7 +64,7 @@ async function harness(): Promise<Harness> {
   await ctx.plugin(SessionStore)
   const plugin = await ctx.plugin(commandFeedback)
   const { agent, session } = await stubAgent(ctx, `command-feedback-${Math.random()}`)
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return { ctx, agent, session, plugin }
 }
 

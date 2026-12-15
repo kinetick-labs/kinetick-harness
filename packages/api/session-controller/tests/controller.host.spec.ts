@@ -3,7 +3,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { type LlmAttemptId, createUserMessage } from '@kinetick-labs/kh-llm'
 import type TypertGatewayService from '@kinetick-labs/kh-api-gateway'
@@ -134,7 +134,7 @@ describe('SessionController facade', () => {
       status: 'idle',
       ctx,
     } as Agent
-    await ctx.agents.register(agent)
+    await registerTestAgent(ctx, agent)
     const resolveUploadAgent = (id: SessionId): Promise<Agent> => {
       if (uploadResolver === undefined) throw new Error('file upload resolver was not registered')
       return uploadResolver(id)

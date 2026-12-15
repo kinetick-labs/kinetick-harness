@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import { type SessionId } from '@kinetick-labs/kh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createUnpublishedSession, MemorySessionDataService, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session/types'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime, { TOOL_ABORTED } from '@kinetick-labs/kh-tools'
@@ -420,7 +420,7 @@ describe('foreground commands as jobs', () => {
       runMaintenance: task => task(new AbortController().signal),
       whenIdle: () => Promise.resolve(),
     }
-    ctx.agents.register(owner)
+    registerTestAgent(ctx, owner)
     const result = await executeToolFixture(ctx, {
       signal: testToolSignal,
       callId: brandString<ToolCallId>('background-promote-owned'),
@@ -538,7 +538,7 @@ describe('owned background output', () => {
       runMaintenance: task => task(new AbortController().signal),
       whenIdle: () => Promise.resolve(),
     }
-    ctx.agents.register(owner)
+    registerTestAgent(ctx, owner)
     await executeToolFixture(ctx, {
       signal: testToolSignal,
       callId: brandString<ToolCallId>('background-owned-1'),

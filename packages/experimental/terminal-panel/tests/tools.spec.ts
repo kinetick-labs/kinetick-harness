@@ -9,7 +9,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import TerminalSessionService from '@kinetick-labs/kh-terminal'
@@ -152,7 +152,7 @@ describe('plugin', () => {
     const { ctx, controller } = await composed({})
     const open = vi.spyOn(controller, 'openForAgent').mockRejectedValue(new Error('no shell in this test'))
     const owner = await agentFor(ctx, 'session')
-    await ctx.agents.register(owner)
+    await registerTestAgent(ctx, owner)
     await expect(ctx.terminals.spawn(owner, { type: 'shell', name: 'watch' })).rejects.toThrow('no shell in this test')
     expect(open.mock.calls[0]?.[0]).toBe(owner)
     expect(open.mock.calls[0]?.[1]).toMatchObject({ title: 'watch', policy: { mode: 'workspace-write', workspaceRoot: '/workspace' } })

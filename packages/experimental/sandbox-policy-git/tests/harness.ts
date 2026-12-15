@@ -7,7 +7,7 @@ import { promisify } from 'node:util'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedInbox, unsupportedModel, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { FileSystem } from '@kinetick-labs/kh-fs'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
@@ -104,7 +104,7 @@ export async function compose(base: string, additionalWritableRoots: string[] = 
  */
 export async function agentIn(
   ctx: Context, cwd: string, name: string, detached = false,
-): Promise<{ agent: Agent; register: () => ReturnType<Context['agents']['register']> }> {
+): Promise<{ agent: Agent; register: () => ReturnType<typeof registerTestAgent> }> {
   const scope = ctx.plugin(() => {})
   const id = brandString<SessionId>(name)
   const session = detached
@@ -117,7 +117,7 @@ export async function agentIn(
     send() {}, followup() {}, steer() {}, inject() {}, cancel() {},
     whenIdle: async () => {}, runMaintenance: task => task(new AbortController().signal),
   }
-  return { agent, register: () => ctx.agents.register(agent) }
+  return { agent, register: () => registerTestAgent(ctx, agent) }
 }
 
 /** Announce an Agent in `cwd` and wait for its creation listeners. */

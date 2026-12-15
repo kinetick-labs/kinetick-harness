@@ -9,7 +9,7 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
-import { createLiveSession, unsupportedModel, createInboxStub } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, createInboxStub, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SubagentActivation, SubagentStartRequest } from '../src/types.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
@@ -55,7 +55,7 @@ export async function externalTestParent(ctx: Context, cwd?: string): Promise<Ag
     whenIdle: () => Promise.resolve(),
     runMaintenance: task => task(new AbortController().signal),
   }
-  ctx.agents.register(parent)
+  registerTestAgent(ctx, parent)
   return parent
 }
 

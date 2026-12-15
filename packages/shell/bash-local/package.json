@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-bash-local",
   "description": "Local-subprocess implementation of the Kinetick Harness bash executor seam",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "publishConfig": {
     "access": "public"
   },

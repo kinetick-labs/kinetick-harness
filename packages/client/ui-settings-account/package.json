@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-account",
   "description": "Manage Kinetick login and open Platform billing pages",
-  "version": "0.3.0-rc.1",
+  "version": "0.3.0-rc.2",
   "publishConfig": {
     "access": "public"
   },
@@ -33,6 +33,7 @@
         "@kinetick-labs/kh-api-remotes",
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-chat",
+        "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-layout",
         "@kinetick-labs/kh-client-ui-settings",
         "@kinetick-labs/kh-client-ui-theme",
@@ -57,6 +58,7 @@
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
+    "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-layout": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",

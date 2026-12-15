@@ -136,7 +136,7 @@ A plugin may omit `metadata`, any of its fields, or individual sort values, or u
 | `source` | yes | `{ "type": "npm", "registry"?: url }`, or `{ "type": "git", "url": https-url, "commit": 40-hex-sha, "path"?: directory }`. |
 | `engines.kh` | no | SemVer range of KH versions this version runs on; absent means any. |
 
-KH installs an npm version as `name@version`, asking `registry` first when present, and a Git version as `git+<url>.git#<commit>` with `&path:/<path>` for a package in a subdirectory. `engines.kh` should match the package's own `engines.kh`, which KH checks again at installation; a package without one is checked against its `@kinetick-labs/kh*` peer dependencies instead. The [format note](../../../.agents/notes/implemented/feature/2026-10-02-plugin-market-index-format.md) defines every rule.
+KH installs an npm version as `name@version`, asking `registry` first when present, and a Git version as `git+<url>.git#<commit>` with `&path:/<path>` for a package in a subdirectory. `engines.kh` should match the package's own `engines.kh`, which KH checks again at installation; a package without one is checked against its `@kinetick-labs/kh*` peer dependencies instead.
 
 <a id="further-exploration"></a>
 ## Further Exploration

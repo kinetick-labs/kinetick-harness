@@ -15,7 +15,7 @@ import UserQuestionService from '@kinetick-labs/kh-user-questions'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import PlanModeController from '@kinetick-labs/kh-plan-mode'
-import { checkpointRowsOf, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createLiveSession, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 
 interface Bench {
   ctx: Context
@@ -35,7 +35,7 @@ async function harness(withPlanMode: boolean): Promise<Bench> {
   await ctx.plugin(AgentRegistry)
   if (withPlanMode) await ctx.plugin(PlanModeController, { section: 'plan policy' })
   const session = await createLiveSession(ctx, { id: brandString<SessionId>('plan-projection-harness') })
-  await ctx.agents.register({ id: session.id, session, status: 'idle', ctx } as Agent)
+  await registerTestAgent(ctx, { id: session.id, session, status: 'idle', ctx } as Agent)
   return {
     ctx,
     session,

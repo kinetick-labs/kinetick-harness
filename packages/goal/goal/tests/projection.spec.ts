@@ -22,7 +22,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { GoalId } from '@kinetick-labs/kh-goal/types'
 import GoalService, { applyGoalProjection, foldGoal, goalProjectionDefinition } from '@kinetick-labs/kh-goal'
 import type { GoalProjection, GoalProjectionState, GoalRef } from '@kinetick-labs/kh-goal'
-import { createLiveSession, unsupportedModel, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {
@@ -57,7 +57,7 @@ async function liveAgent(ctx: Context, session: Session): Promise<Agent> {
     runMaintenance: task => task(new AbortController().signal),
     whenIdle() { return Promise.resolve() },
   }
-  await ctx.agents.register(agent)
+  await registerTestAgent(ctx, agent)
   return agent
 }
 
