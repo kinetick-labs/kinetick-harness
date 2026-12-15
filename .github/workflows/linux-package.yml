@@ -82,7 +82,7 @@ jobs:
       # The AppImage packs the primary runtime and the kh CLI, so the run needs
       # the same locked interpreters and wheels the Python release validates.
       - name: Build AppImage
-        run: pnpm --dir apps/desktop run package:linux:x64
+        run: pnpm --dir apps/desktop run package:linux:x64:local
 
       - name: Verify the packaged artifact
         id: artifact
