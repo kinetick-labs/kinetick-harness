@@ -18,7 +18,7 @@ import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { TrajectoryTable as LocalizedTrajectoryTable } from '../src/client/TrajectoryTable.tsx'
 import { deriveTrajectoryLayout, type TrajectoryTurnModel } from '../src/client/layout.ts'
 import { trajectoryRecordId, type TrajectoryCellProps } from '../src/client/trajectory-record.ts'
-import { t, tZh } from './locale.client.ts'
+import { t } from './locale.client.ts'
 
 const loadImage: MessageImageLoader = async () => 'blob:trajectory'
 const renderNoImages: PropsRenderSlots<'conversation.trajectory.images'>['renderSlot'] = () => null
@@ -344,7 +344,7 @@ describe('TrajectoryTable', () => {
     const assistant = TURNS[0]!.groups[0]!.cells[0]!
     render(
       <LocalizedTrajectoryTable
-        t={tZh}
+        t={t}
         renderSlot={renderNoImages} loadImage={loadImage}
         turns={TURNS}
         collapsedTurns={new Set<number>()}
@@ -356,7 +356,7 @@ describe('TrajectoryTable', () => {
       />,
     )
 
-    expect(screen.getByText('2 个工具调用 · bash')).toBeTruthy()
+    expect(screen.getByText('2 tool calls · bash')).toBeTruthy()
   })
 
   it('shows assistant timing facts after keyboard selection', () => {
@@ -671,7 +671,7 @@ describe('TrajectoryTable', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Request #1' }))
 
     view.rerender(
-      <TrajectoryTable turns={[turn('步骤 1')]} requestNumbers={request('步骤 1')} {...FOLD_PROPS} />,
+      <TrajectoryTable turns={[turn('Step 1')]} requestNumbers={request('Step 1')} {...FOLD_PROPS} />,
     )
 
     expect(screen.getByRole('button', { name: 'Request #1' })
@@ -1193,12 +1193,13 @@ describe('TrajectoryTable', () => {
     expect(recovered.style.getPropertyValue('--request-boundary-offset')).toBe('16px')
   })
 
-  it.each([
-    ['English', t, 'Pending', 'Completed', 'Failed', 'Last attempt error', 'Error'],
-    ['Chinese', tZh, '等待中', '已完成', '失败', '上次尝试错误', '错误'],
-  ] as const)('distinguishes retry history from the current request status in %s', (
-    _locale, translate, pending, completed, failed, lastAttemptError, error,
-  ) => {
+  it('distinguishes retry history from the current request status', () => {
+    const translate = t
+    const pending = 'Pending'
+    const completed = 'Completed'
+    const failed = 'Failed'
+    const lastAttemptError = 'Last attempt error'
+    const error = 'Error'
     const turns: readonly TrajectoryTurnModel[] = [{
       turn: 1,
       groups: [{ title: 'Step 1', cells: [{
@@ -1444,64 +1445,66 @@ describe('TrajectoryTable', () => {
     expect(screen.getByText('value:')).toBeTruthy()
   })
 
-  it.each([['English', t, 'Attachments', 'Image 1', 'Summary', 'Preview', 'Raw'],
-    ['Chinese', tZh, '附件', '图片 1', '概述', '预览', '原始内容']] as const)(
-    'keeps mixed attachments ordered and raw fields complete in %s',
-    async (_locale, translate, listLabel, imageLabel, summaryTab, previewTab, rawTab) => {
-      const attachment = {
-        attachmentId: brandString<AttachmentId>(`sha256:${'a'.repeat(64)}`),
-        mediaType: 'image/png' as const,
-        bytes: 68,
-        width: 40,
-        height: 800,
-        originalDimensions: { width: 400, height: 8000 },
-      }
-      const file = {
-        attachmentId: brandString<AttachmentId>(`sha256:${'b'.repeat(64)}`),
-        name: `${'long-filename-'.repeat(12)}.txt`,
-        bytes: 0,
-      }
-      const content = [
-        { type: 'text' as const, text: '**before**' },
-        { type: 'image' as const, attachment },
-        { type: 'text' as const, text: 'after' },
-        { type: 'file' as const, attachment: file },
-        { type: 'image' as const, attachment },
-      ]
-      const turns = deriveTrajectoryLayout({
-        nodes: [{ kind: 'user', seq: 1, time: 1000, source: { kind: 'user' }, content }],
-        partial: null,
-        runningCalls: [],
-      }, translate)
-      const { render, renderSlot: slotRenderer } = await imageSlotFixture()
-      const renderSlot = vi.fn((name: 'conversation.trajectory.images', owner: object) => slotRenderer(name, owner as MessageImagesOwnerProps))
-      const view = render(<LocalizedTrajectoryTable turns={turns} {...FOLD_PROPS} t={translate}
-        renderSlot={renderSlot} loadImage={loadImage} />)
-      fireEvent.click(view.container.querySelector('[data-trajectory-row-key]')!)
-      for (const tab of [summaryTab, previewTab]) {
-        fireEvent.click(screen.getByRole('tab', { name: tab }))
-        const list = screen.getByRole('list', { name: listLabel })
-        const names = [...list.querySelectorAll('[title]')].map(el => el.getAttribute('title'))
-        expect(names).toEqual([imageLabel, file.name, imageLabel.replace('1', '2')])
-        expect(within(list).getByText('TXT · 0B')).toBeTruthy()
-        expect(within(list).getAllByText('image/png · 68B · 40 × 800')).toHaveLength(2)
-        expect(renderSlot).toHaveBeenCalledWith('conversation.trajectory.images', {
-          images: [{ attachment, label: imageLabel }], align: 'start', thumbnail: true, loadImage,
-        })
-      }
-      fireEvent.click(screen.getByRole('tab', { name: rawTab }))
-      expect(screen.queryByTestId('record-images')).toBeNull()
-      const disclosures = [...view.container.querySelectorAll('details')]
-      expect(disclosures).toHaveLength(3)
-      expect(disclosures.every(el => !el.open)).toBe(true)
-      expect(disclosures.map((el): unknown => JSON.parse(el.querySelector('pre')!.textContent)))
-        .toEqual([content[1], content[3], content[4]])
-      const blocks = [...disclosures[0]!.parentElement!.children]
-      expect(blocks.map(el => el.tagName)).toEqual(['SECTION', 'DETAILS', 'SECTION', 'DETAILS', 'DETAILS'])
-      expect(blocks[0]!.querySelector('pre')!.textContent).toBe('**before**')
-      expect(blocks[2]!.querySelector('pre')!.textContent).toBe('after')
-    },
-  )
+  it('keeps mixed attachments ordered and raw fields complete', async () => {
+    const translate = t
+    const listLabel = 'Attachments'
+    const imageLabel = 'Image 1'
+    const summaryTab = 'Summary'
+    const previewTab = 'Preview'
+    const rawTab = 'Raw'
+    const attachment = {
+      attachmentId: brandString<AttachmentId>(`sha256:${'a'.repeat(64)}`),
+      mediaType: 'image/png' as const,
+      bytes: 68,
+      width: 40,
+      height: 800,
+      originalDimensions: { width: 400, height: 8000 },
+    }
+    const file = {
+      attachmentId: brandString<AttachmentId>(`sha256:${'b'.repeat(64)}`),
+      name: `${'long-filename-'.repeat(12)}.txt`,
+      bytes: 0,
+    }
+    const content = [
+      { type: 'text' as const, text: '**before**' },
+      { type: 'image' as const, attachment },
+      { type: 'text' as const, text: 'after' },
+      { type: 'file' as const, attachment: file },
+      { type: 'image' as const, attachment },
+    ]
+    const turns = deriveTrajectoryLayout({
+      nodes: [{ kind: 'user', seq: 1, time: 1000, source: { kind: 'user' }, content }],
+      partial: null,
+      runningCalls: [],
+    }, translate)
+    const { render, renderSlot: slotRenderer } = await imageSlotFixture()
+    const renderSlot = vi.fn((name: 'conversation.trajectory.images', owner: object) => slotRenderer(name, owner as MessageImagesOwnerProps))
+    const view = render(<LocalizedTrajectoryTable turns={turns} {...FOLD_PROPS} t={translate}
+      renderSlot={renderSlot} loadImage={loadImage} />)
+    fireEvent.click(view.container.querySelector('[data-trajectory-row-key]')!)
+    for (const tab of [summaryTab, previewTab]) {
+      fireEvent.click(screen.getByRole('tab', { name: tab }))
+      const list = screen.getByRole('list', { name: listLabel })
+      const names = [...list.querySelectorAll('[title]')].map(el => el.getAttribute('title'))
+      expect(names).toEqual([imageLabel, file.name, imageLabel.replace('1', '2')])
+      expect(within(list).getByText('TXT · 0B')).toBeTruthy()
+      expect(within(list).getAllByText('image/png · 68B · 40 × 800')).toHaveLength(2)
+      expect(renderSlot).toHaveBeenCalledWith('conversation.trajectory.images', {
+        images: [{ attachment, label: imageLabel }], align: 'start', thumbnail: true, loadImage,
+      })
+    }
+    fireEvent.click(screen.getByRole('tab', { name: rawTab }))
+    expect(screen.queryByTestId('record-images')).toBeNull()
+    const disclosures = [...view.container.querySelectorAll('details')]
+    expect(disclosures).toHaveLength(3)
+    expect(disclosures.every(el => !el.open)).toBe(true)
+    expect(disclosures.map((el): unknown => JSON.parse(el.querySelector('pre')!.textContent)))
+      .toEqual([content[1], content[3], content[4]])
+    const blocks = [...disclosures[0]!.parentElement!.children]
+    expect(blocks.map(el => el.tagName)).toEqual(['SECTION', 'DETAILS', 'SECTION', 'DETAILS', 'DETAILS'])
+    expect(blocks[0]!.querySelector('pre')!.textContent).toBe('**before**')
+    expect(blocks[2]!.querySelector('pre')!.textContent).toBe('after')
+  })
 
   it('renders a tool-result image through the shared gallery in the Result tab', async () => {
     const { render, renderSlot } = await imageSlotFixture()

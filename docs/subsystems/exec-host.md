@@ -1,7 +1,5 @@
 # Execution hosts
 
-English | [中文](exec-host.zh.md)
-
 The [`kh-exec-host`](../../packages/experimental/exec-host/README.md) service exposes `ctx.execHosts`: a registry of provider-contributed execution hosts that runs defined functions in them.
 
 ## Registry
@@ -20,13 +18,13 @@ Arguments, results and origin values are `ExecHostValue`s copied by structured c
 
 Trusted host plugins can call `ctx.execHosts.copy()` to upload or download one regular file without defining or running a function. A provider can copy the file directly; otherwise the registry uses a second authenticated daemon connection per execution host, which later copies reuse, not the execution RPC connection. See [file copy requirements](../../packages/experimental/exec-host/README.md#copy-one-file) for paths, cancellation and failure handling.
 
-## Hankhake
+## Handshake
 
 Every connection starts with an `auth` request the registry sends and the daemon answers. The request carries the host's `protocol` (`{ major, minor }`), the capabilities it requires of the daemon, its own package version, the accepted authentication mechanisms and the connection's limits. The reply carries the daemon's protocol, its capability list and `ExecHostCapabilities`. This release speaks protocol 1.0, which defines no capability names, so both lists are empty. Each message drops a field the receiving release does not know, so a `minor` addition never breaks a connection. The verdict is fixed for the connection: an unequal protocol `major`, or a daemon missing a capability the host requires, closes it with `EXEC_HOST_PROTOCOL_UNSUPPORTED`, whose message names both versions and protocols, the missing capabilities, the daemon's absolute path and the action.
 
 ## Sandbox policy
 
-A run carries a `SandboxExecutionPolicy` from `@kinetick-labs/kh-sandbox` as its `sandbox` option, with absolute paths on the target machine; absent means `danger-full-access`. `capabilities(handle, { signal })` reports `ExecHostCapabilities`, negotiated in the hankhake and cached per connection: the daemon's `platform`, its `cwd`, its canonical `home` directory, and its `ExecHostSandboxCapability`, whose `runners` list the usable `bwrap` or `landlock` runners in preference order and whose `enforcement` is `full` exactly when one is usable and `none` otherwise. A daemon that reports `none` still runs a confined mode: its file guard fences the run's writes, and each command the run starts fails with `SANDBOX_UNAVAILABLE`, naming the mode and the platform, instead of running unconfined.
+A run carries a `SandboxExecutionPolicy` from `@kinetick-labs/kh-sandbox` as its `sandbox` option, with absolute paths on the target machine; absent means `danger-full-access`. `capabilities(handle, { signal })` reports `ExecHostCapabilities`, negotiated in the handshake and cached per connection: the daemon's `platform`, its `cwd`, its canonical `home` directory, and its `ExecHostSandboxCapability`, whose `runners` list the usable `bwrap` or `landlock` runners in preference order and whose `enforcement` is `full` exactly when one is usable and `none` otherwise. A daemon that reports `none` still runs a confined mode: its file guard fences the run's writes, and each command the run starts fails with `SANDBOX_UNAVAILABLE`, naming the mode and the platform, instead of running unconfined.
 
 `ExecHostSandbox` reports the run's policy read-only — `mode`, `enforcement`, `workspaceRoot`, `additionalWritableRoots` and `canWrite(absolutePath)` — so a run cannot widen it. `host.fs` resolves the real path of every write-class operation and refuses a target outside the policy's writable roots with `SANDBOX_DENIED`, so a path that escapes through `..`, a symlink or a hard link is refused by where it really is; reads stay unrestricted, as locally. Each `exec` result carries `ExecHostExecSandbox`: the run's `mode`, the runner's `enforcement` when it wrapped the command, and `denied` when that command's own failure was a refused file effect. A runner that cannot start the command rejects the exec with `SANDBOX_UNAVAILABLE` rather than running it unconfined.
 

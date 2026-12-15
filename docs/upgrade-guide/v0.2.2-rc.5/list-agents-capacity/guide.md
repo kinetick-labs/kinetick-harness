@@ -5,7 +5,6 @@ description: "list_agents returns shared capacity and an agents array instead of
 
 # Read list_agents members through agents
 
-English | [中文](guide.zh.md)
 
 ## Change
 

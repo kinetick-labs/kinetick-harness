@@ -1,4 +1,4 @@
-/** Legacy BIFF workbooks mapped to saved values and basic spreakheet layout. */
+/** Legacy BIFF workbooks mapped to saved values and basic spreadsheet layout. */
 import { read, set_cptable, utils, SSF, type CellObject, type WorkBook } from 'xlsx'
 import * as codepages from 'xlsx/dist/cpexcel.full.mjs'
 import type { Cell, Sheet, SheetConfig } from '@fortune-sheet/core'
@@ -7,8 +7,8 @@ import { formatCell, initialSelection, type ExcelLimits, type ExcelPreview } fro
 
 set_cptable(codepages)
 // SheetJS publishes SSF as `any`; this is the one formatter capability used by the adapter.
-const spreakheetFormatter = SSF as { is_date(format: string): boolean }
-const isDateFormat = (format: string) => spreakheetFormatter.is_date(format)
+const spreadsheetFormatter = SSF as { is_date(format: string): boolean }
+const isDateFormat = (format: string) => spreadsheetFormatter.is_date(format)
 
 /**
  * Decode a binary XLS workbook without accepting renamed text or HTML files.

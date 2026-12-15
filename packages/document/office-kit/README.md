@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-office-kit
 
-English | [中文](README.zh.md)
 
 ## Summary
 
@@ -64,7 +63,7 @@ Browsers request PDFs through the `officeKit.render` Remote method with a Sessio
 | `renderers` | `{ office: [libreoffice], pdf: [poppler, libreoffice] }` | Renderer order per input type for requests without `renderer`; each list is nonempty and duplicate-free, and `office` excludes `poppler`. Load rejects other values. |
 | `poppler` | `{ pdftoppm: pdftoppm, pdfinfo: pdfinfo }` | Poppler executables, each a name looked up on the subprocess provider's `PATH` or an absolute path in its execution world. |
 
-The [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-office-kit) owns the full font, archive, and image settings. `fontDirectories` accepts absolute directories; omission uses the kit platform defaults. Explicit `fontFallbacks` replaces the kit's default groups. Installed requested fonts retain precedence, and other system fonts remain eligible for uncovered glyphs. Native engines can select installed metric-compatible fonts before these preferences.
+The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-office-kit) owns the full font, archive, and image settings. `fontDirectories` accepts absolute directories; omission uses the kit platform defaults. Explicit `fontFallbacks` replaces the kit's default groups. Installed requested fonts retain precedence, and other system fonts remain eligible for uncovered glyphs. Native engines can select installed metric-compatible fonts before these preferences.
 
 All four methods share one admission queue, so tool operations and previews compete for the same converters, reservations, and cache. The provider retains successful outputs by converter generation, input extension, the operation and its parameters, and SHA-256 of the exact source bytes. A bounded source-version index avoids rereading known content after an authorized stat; content identity also shares conversion across different source paths. Least-recently-used outputs leave at either retention limit, together with their aliases. Failures and oversized cache entries are not retained. Every result has independent byte and font buffers. Ready alias hits consume no reader slot; active source locators are released when their last reader leaves. Reopening a source after its final reader cancels rereads its bytes before sharing by digest, even if another source kept the conversion alive or its PDF is ready.
 

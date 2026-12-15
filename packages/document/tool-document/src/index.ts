@@ -99,7 +99,7 @@ const RENDER_PARAMETERS = {
   input: { type: 'string', required: true, description: 'Path to doc, docx, odt, xls, xlsx, ods, ppt, pptx, odp, or pdf; not modified.' },
   pages: {
     type: 'array', items: { type: 'integer' },
-    description: 'Distinct one-based pages or slides; omit for all. Spreakheets use sheet and range instead.',
+    description: 'Distinct one-based pages or slides; omit for all. Spreadsheets use sheet and range instead.',
   },
   sheet: {
     type: 'string',
@@ -226,7 +226,7 @@ export function apply(ctx: Context, config: Config): void {
   })), 'tool-document.document_convert')
   ctx.effect(() => tools.register(defineTool({
     name: 'document_recalculate',
-    description: 'Recalculate spreakheet formulas. Return a temporary workbook to copy to its destination with the shell.',
+    description: 'Recalculate spreadsheet formulas. Return a temporary workbook to copy to its destination with the shell.',
     parameters: RECALCULATE_PARAMETERS,
     output: fileOutput('recalculate', RECALCULATION_FORMATS),
     isConcurrencySafe: () => false,

@@ -19,17 +19,17 @@ import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import type {} from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-web'
 import {
-  KinetickSearchProvider,
+  DeepSeekSearchProvider,
   DEEPSEEK_DEFAULT_API_VERSION,
   DEEPSEEK_DEFAULT_BASE_URL,
   DEEPSEEK_DEFAULT_MAX_TOKENS,
   DEEPSEEK_DEFAULT_MAX_USES,
   DEEPSEEK_DEFAULT_MODEL,
 } from './provider.ts'
-import type { KinetickSearchProviderOptions } from './provider.ts'
+import type { DeepSeekSearchProviderOptions } from './provider.ts'
 
 export {
-  KinetickSearchProvider,
+  DeepSeekSearchProvider,
   DEEPSEEK_DEFAULT_API_VERSION,
   DEEPSEEK_DEFAULT_BASE_URL,
   DEEPSEEK_DEFAULT_MAX_TOKENS,
@@ -37,7 +37,7 @@ export {
   DEEPSEEK_DEFAULT_MODEL,
   DEEPSEEK_PROVIDER_ID,
 } from './provider.ts'
-export type { KinetickSearchLlmRequest, KinetickSearchProviderOptions } from './provider.ts'
+export type { DeepSeekSearchLlmRequest, DeepSeekSearchProviderOptions } from './provider.ts'
 
 /** Cordis plugin name used by loader diagnostics. */
 export const name = 'web-search-deepseek'
@@ -88,7 +88,7 @@ const SEARCH_BASE_URL_ENV = 'DEEPSEEK_SEARCH_BASE_URL'
 export const WEB_SEARCH_DEEPSEEK_SETTINGS_NAMESPACE = 'web-search-deepseek'
 
 /** Options for one search, with what the search asks `ctx.deepseekAuth`. */
-type SearchOptions = KinetickSearchProviderOptions & {
+type SearchOptions = DeepSeekSearchProviderOptions & {
   /**
    * The request a search to `endpoint` makes for a model request on `route`, or `undefined` when the literal key is
    * the only credential it can send.
@@ -190,7 +190,7 @@ export function apply(ctx: Context, config: Config): void {
     apiKey: config.apiKey.get(), apiKeyEnv: config.apiKeyEnv.get(), baseURL: config.baseURL.get(), model: config.model.get(),
     apiVersion: config.apiVersion.get(), maxTokens: config.maxTokens.get(), maxUses: config.maxUses.get(),
   })
-  const provider = new KinetickSearchProvider(options)
+  const provider = new DeepSeekSearchProvider(options)
   ctx.web.registerSearchProvider({
     id: provider.id,
     description: provider.description,

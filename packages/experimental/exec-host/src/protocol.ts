@@ -39,11 +39,11 @@ export const EXEC_HOST_PROTOCOL_VERSION: ExecHostProtocolVersion = { major: 1, m
  */
 export const EXEC_HOST_CAPABILITIES: readonly string[] = []
 
-/** Capability names this host requires of every daemon; either end refuses a hankhake with a daemon that lacks one. */
+/** Capability names this host requires of every daemon; either end refuses a handshake with a daemon that lacks one. */
 export const EXEC_HOST_REQUIRED_CAPABILITIES: readonly string[] = []
 
 /**
- * Code of a hankhake whose two ends cannot work together: different protocol majors, or a daemon that lacks a
+ * Code of a handshake whose two ends cannot work together: different protocol majors, or a daemon that lacks a
  * capability the host requires. The connection closes before either end sends a run.
  */
 export const EXEC_HOST_PROTOCOL_UNSUPPORTED = 'EXEC_HOST_PROTOCOL_UNSUPPORTED'
@@ -66,7 +66,7 @@ export interface ExecHostDaemonIdentity {
   readonly path: string
 }
 
-/** What one end of a refused hankhake knows about both ends. */
+/** What one end of a refused handshake knows about both ends. */
 export interface ProtocolRefusal {
   /** This end: its package version, protocol and the capabilities it requires of the daemon. */
   readonly host: {
@@ -97,7 +97,7 @@ function describeCapabilities(names: readonly string[]): string {
 }
 
 /**
- * Compose the message of a refused hankhake. Both ends build it from what they know, so the same facts are named
+ * Compose the message of a refused handshake. Both ends build it from what they know, so the same facts are named
  * whether the daemon or the host made the decision.
  * @param facts - both ends' versions, protocols and capability lists.
  * @returns the message: both versions and protocols, the missing capabilities, the artifact path and the action.
@@ -118,7 +118,7 @@ export function protocolUnsupportedMessage(facts: ProtocolRefusal): string {
 
 /**
  * Smallest `maxFrameBytes` and `maxMessageBytes` a connection accepts, so that every `part` frame carries message bytes
- * and every hankhake message fits.
+ * and every handshake message fits.
  */
 export const MIN_LIMIT_BYTES = 1024
 
@@ -387,8 +387,8 @@ export class RpcPeer {
   private limits: RpcLimits
   private readonly handler: RpcHandler | undefined
   private readonly copyHandler: RpcCopyHandler | undefined
-  /** The one method served until {@link endHankhake}; undefined once every frame is accepted. */
-  private hankhake: string | undefined
+  /** The one method served until {@link endHandshake}; undefined once every frame is accepted. */
+  private handshake: string | undefined
   private readonly pending = new Map<number, Outstanding>()
   private readonly cancelDeadlines = new Map<number, NodeJS.Timeout>()
   /** Requests whose handler runs or whose answer is being queued; a cancellation aborts either. */
@@ -416,20 +416,20 @@ export class RpcPeer {
    * @param output - frames to the other peer.
    * @param limits - frame, message and concurrency bounds.
    * @param handler - serves inbound requests; absent rejects every inbound request.
-   * @param options - `copyHandler` serves inbound copies; absent, an inbound copy closes the peer. `hankhake` names a method
-   * such as `auth`: until {@link endHankhake}, the peer closes on any frame but a request for it, a part of a request
+   * @param options - `copyHandler` serves inbound copies; absent, an inbound copy closes the peer. `handshake` names a method
+   * such as `auth`: until {@link endHandshake}, the peer closes on any frame but a request for it, a part of a request
    * or a cancellation. Absent, the peer accepts every frame from the start.
    */
   constructor(
     input: Readable, output: Writable, limits: RpcLimits, handler?: RpcHandler,
-    options: { readonly copyHandler?: RpcCopyHandler; readonly hankhake?: string } = {},
+    options: { readonly copyHandler?: RpcCopyHandler; readonly handshake?: string } = {},
   ) {
     this.input = input
     this.output = output
     this.limits = limits
     this.handler = handler
     this.copyHandler = options.copyHandler
-    this.hankhake = options.hankhake
+    this.handshake = options.handshake
     input.on('error', (error) => { this.close(error) })
     output.on('error', (error) => { this.close(error) })
     void this.read().then(
@@ -444,12 +444,12 @@ export class RpcPeer {
   }
 
   /**
-   * End the hankhake and apply the bounds it agreed, as a daemon does once `auth` has succeeded.
+   * End the handshake and apply the bounds it agreed, as a daemon does once `auth` has succeeded.
    * @param limits - the bounds for later frames and requests.
    */
-  endHankhake(limits: RpcLimits): void {
+  endHandshake(limits: RpcLimits): void {
     this.limits = limits
-    this.hankhake = undefined
+    this.handshake = undefined
   }
 
   /**
@@ -824,14 +824,14 @@ export class RpcPeer {
   }
 
   private receive(frame: Frame): void {
-    const { hankhake } = this
-    if (hankhake !== undefined) {
-      // A part may carry the hankhake request, which is checked here once assembled; a cancellation may stop it.
+    const { handshake } = this
+    if (handshake !== undefined) {
+      // A part may carry the handshake request, which is checked here once assembled; a cancellation may stop it.
       const expected = frame.type === 'cancel' || (frame.type === 'part' && !frame.reply)
-        || (frame.type === 'request' && frame.method === hankhake)
+        || (frame.type === 'request' && frame.method === handshake)
       if (!expected) {
         throw /* plain-error: A protocol violation closes the peer, whose owner reports the close. */ new Error(
-          `Execution host peer sent a ${frame.type} frame before completing the ${hankhake} hankhake`,
+          `Execution host peer sent a ${frame.type} frame before completing the ${handshake} handshake`,
         )
       }
     }

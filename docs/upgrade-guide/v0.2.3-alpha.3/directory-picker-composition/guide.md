@@ -5,7 +5,6 @@ description: "The adaptive directory picker mounts only a Host backend; both bro
 
 # Directory-picker surfaces are always-registered Factories
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -110,7 +110,7 @@ describe('RemoteStream', () => {
     ], carrierFailed)
 
     await expect(stream[Symbol.asyncIterator]().next()).rejects.toMatchObject({
-      isKHRemoteError: true,
+      isDSHRemoteError: true,
       code: 'gateway/internal',
       message: 'isolated retry failed',
       details: {},
@@ -148,7 +148,7 @@ describe('RemoteStream', () => {
     if (opened.done) throw new Error('fixture generation ended early')
     opened.value.accept()
     await expect(stopping.next()).rejects.toMatchObject({
-      isKHRemoteError: true, code: 'gateway/internal', message: 'domain stream ended', cause: plain,
+      isDSHRemoteError: true, code: 'gateway/internal', message: 'domain stream ended', cause: plain,
     })
     expect(new RemoteStreamCarrierError('socket lost').code).toBe('gateway/carrier-lost')
   })
@@ -174,7 +174,7 @@ describe('RemoteStream', () => {
     })
 
     await expect(stream[Symbol.asyncIterator]().next()).rejects.toMatchObject({
-      isKHRemoteError: true,
+      isDSHRemoteError: true,
       code: 'gateway/internal',
       message: 'generation exploded',
     })

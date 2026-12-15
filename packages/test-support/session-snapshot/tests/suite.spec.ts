@@ -1642,7 +1642,6 @@ describe('stabilizeRefreshLog', () => {
   })
 })
 
-
 describe('raw parent and child catalog clocks', () => {
   const child = '{"type":"session","id":"child","createdAt":100}\n'
   const parent = (time: number, type: 'subagent/catalog' | 'plugin:client-ui-sidechat/forked' = 'subagent/catalog') => [

@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-12-03-session-origin-rewind
 
-English | [中文](2026-12-03-session-origin-rewind.zh.md)
 
 ## Summary
 

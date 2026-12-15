@@ -1,5 +1,5 @@
 /**
- * Import of a complete Kinetick chat export in a staged file into a
+ * Import of a complete DeepSeek chat export in a staged file into a
  * caller-chosen Workspace, one conversation at a time.
  *
  * `chat_session_index.json` selects the conversations to import. One pass

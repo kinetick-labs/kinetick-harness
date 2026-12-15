@@ -69,7 +69,7 @@ function chat(id: string, leafAt: number): ExportSessionFile {
 
 /**
  * Boot the plugin rows through the Loader with stand-ins for the Connection route registry, the attachment store, and,
- * when `account` is given, the Kinetick account service.
+ * when `account` is given, the DeepSeek account service.
  */
 async function boot(
   saveImage: (input: SaveImageAttachment) => Promise<ImageAttachmentRef> = () => Promise.reject(new Error('unused')),
@@ -212,11 +212,11 @@ it('imports an uploaded archive through the registered route into a chosen Works
   expect(ctx.get('deepseekChatImport')?.limits(signal)).toEqual({ maxUploadBytes: 4096, maxSessions: 1, account: false })
   expect(as({ kind: 'owner' }).limits(signal)).toEqual({ maxUploadBytes: 4096, maxSessions: 1, account: false })
   expect(() => as({ kind: 'test-guest', guest: 'viewer' }).limits(signal))
-    .toThrow(expect.objectContaining({ code: 'deepseekChatImport/owner-only', message: 'only the owner may import Kinetick chat exports' }))
+    .toThrow(expect.objectContaining({ code: 'deepseekChatImport/owner-only', message: 'only the owner may import DeepSeek chat exports' }))
   expect(routes.get(UPLOAD_PATH)).toMatchObject({ methods: ['POST'], requestBody: 'streaming' })
   expect(routes.get(ACCOUNT_PATH)).toMatchObject({ methods: ['POST'], requestBody: 'buffered' })
   expect(await lines(await postAccount())).toEqual([{
-    type: 'outcome', outcome: { ok: false, error: { reason: 'signed-out', message: 'the Kinetick account service is not mounted' } },
+    type: 'outcome', outcome: { ok: false, error: { reason: 'signed-out', message: 'the DeepSeek account service is not mounted' } },
   }])
 
   // An unsupported image type exercises the Host log: it stays a placeholder.

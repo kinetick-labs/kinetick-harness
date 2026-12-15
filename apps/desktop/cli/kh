@@ -11,8 +11,4 @@ while [ -L "$launcher" ]; do
   esac
 done
 resources=$(CDPATH= cd -- "$(dirname -- "$launcher")/../../.." && pwd -P)
-case "$(uname -s)" in
-  Linux) executable="$resources/../kinetick-harness" ;;
-  *) executable="$resources/../MacOS/Kinetick Harness" ;;
-esac
-ELECTRON_RUN_AS_NODE=1 exec "$executable" --expose-internals "$resources/app.asar/kh/node_modules/@kinetick-labs/kh-desktop-host/lib/cli.js" "$@"
+ELECTRON_RUN_AS_NODE=1 exec "$resources/../MacOS/KinetickHarness" --expose-internals "$resources/app.asar/kh/node_modules/@kinetick-labs/kh-desktop-host/lib/cli.js" "$@"

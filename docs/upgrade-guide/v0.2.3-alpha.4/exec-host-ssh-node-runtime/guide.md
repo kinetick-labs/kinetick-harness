@@ -5,7 +5,6 @@ description: "SSH execution hosts provision a managed Node executable unless a d
 
 # SSH execution hosts provision Node by default
 
-English | [中文](guide.zh.md)
 
 ## Change
 

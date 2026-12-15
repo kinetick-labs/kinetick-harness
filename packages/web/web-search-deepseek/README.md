@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-web-search-deepseek
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 With `kh-web-search-deepseek`, the harness searches the web through Kinetick's native search using the Kinetick account sign-in or an existing `DEEPSEEK_API_KEY`. Choose it when a deployment wants Kinetick native search and accepts that one search costs a full model turn in latency and tokens; the Kinetick Search and Fetch APIs in [kh-web-deepseek-api](../web-deepseek-api/README.md) retrieve without one. Results come from Kinetick's structured search blocks, never from reply text. It is not ready for a model request without a credential, so `kh-tool-web` withholds `web_search` from that request; a call that still arrives, or a response without a search-result block, fails with a structured error.
@@ -54,7 +52,7 @@ Load the web service, Kinetick authentication, and the provider; the key resolve
 | `maxTokens` | `4096` | Positive-integer upper bound on generated tokens for the Messages request |
 | `maxUses` | `5` | Positive-integer maximum `web_search` server-tool uses per request |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-web-search-deepseek) lists every accepted field. Each search captures options from the live Config references.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web-search-deepseek) lists every accepted field. Each search captures options from the live Config references.
 
 <a id="authentication"></a>
 ### Authentication
@@ -121,7 +119,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Web package map](../README.md) — the web package family and each role.
 - [kh-web](../web/README.md) — the web service this provider registers into.
 - [kh-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-web-search-deepseek) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web-search-deepseek) — every accepted config field and its source declaration.
 
 -----
 

@@ -5,7 +5,6 @@ description: "Custom Node PTC bootstraps configured via launch.bootstrapPath mus
 
 # PTC bootstrap protocol 6
 
-English | [中文](guide.zh.md)
 
 ## Change
 

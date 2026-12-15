@@ -9,7 +9,7 @@ import AuthorizationService from '@kinetick-labs/kh-authorization'
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import type { AccountNotificationBatch, AccountNotificationId, AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
-import { KinetickAccount } from '../src/index.ts'
+import { DeepSeekAccount } from '../src/index.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => { while (cleanups.length) await cleanups.pop()!() })
@@ -126,7 +126,7 @@ async function fixture() {
   const authorization = ctx.plugin(AuthorizationService)
   await authorization
   // The composed client identity is this fixture's choice; `null` is the web profile's documented setting.
-  const provider = ctx.plugin(KinetickAccount, {
+  const provider = ctx.plugin(DeepSeekAccount, {
     platformOrigin: origin, harnessOrigin: origin, allowLoopbackHttp: true, requestTimeoutMs: 5_000, desktopPlatform: null,
   })
   await provider

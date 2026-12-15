@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-llm-pi-ai
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `@kinetick-labs/kh-llm-pi-ai` routes model requests to multiple pi-ai providers, OpenAI-compatible gateways, or self-hosted servers from one configuration. Installed pi-ai providers supply endpoint, protocol, and model-catalog defaults; custom routes can declare those values without code changes. Profiles and credentials are resolved for each request, so settings changes take effect on the next request without a restart. Supported providers can use stored OAuth or interactive-key sign-in with cross-process refresh locking. The package may start with no routes and activate when user settings add them.
@@ -102,7 +100,7 @@ The catalog also supplies the per-image base64 byte limit. `requestImageMaxBytes
 
 pi exposes no separate soft-byte target: the shared encoder's `imageTargetBytes` equals its effective `maxImageBytes`. After the quality ladder, images that still exceed the limit are resized and re-encoded until they fit; an impossible limit fails explicitly. Stored attachments stay unchanged. Image descriptors and screenshot coordinates use the final encoded dimensions. Increase `requestImageBudgetCount` for smaller per-image allocations, or decrease it for larger ones; the aggregate cap still applies to actual payloads.
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-llm-pi-ai) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-llm-pi-ai) is the exhaustive source for every accepted field and its JSDoc.
 
 <a id="add-a-route-from-another-composition-layer"></a>
 ### Add a route from another composition layer
@@ -248,7 +246,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [llm-deepseek adapter](../llm-deepseek/README.md) — the direct Kinetick twin for the `deepseek-official` route.
 - [LLM streaming subsystem](../../../docs/subsystems/llm-streaming.md) — the `StreamChunk` protocol and adapter contract.
 - [llm-retry](../llm-retry/README.md) — the retry executor that applies each profile's `retryPolicy`.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-llm-pi-ai) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-llm-pi-ai) — every accepted config field and its source declaration.
 
 -----
 

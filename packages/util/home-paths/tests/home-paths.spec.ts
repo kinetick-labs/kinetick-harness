@@ -52,6 +52,12 @@ describe('kh path helpers', () => {
     expect(resolveKhHome(undefined, { KH_HOME: '   ' })).toBe(defaultKhHome())
   })
 
+  it('reads DSH_HOME only when KH_HOME is unset', () => {
+    expect(resolveKhHome(undefined, { DSH_HOME: '~/old-kh' })).toBe(join(homedir(), 'old-kh'))
+    expect(resolveKhHome(undefined, { KH_HOME: '~/env-kh', DSH_HOME: '~/old-kh' })).toBe(join(homedir(), 'env-kh'))
+    expect(resolveKhHome(undefined, { KH_HOME: '   ', DSH_HOME: '~/old-kh' })).toBe(join(homedir(), 'old-kh'))
+  })
+
   it('joins child segments onto the resolved KH_HOME', () => {
     vi.stubEnv('KH_HOME', '~/env-kh')
     expect(khHomePath()).toBe(join(homedir(), 'env-kh'))

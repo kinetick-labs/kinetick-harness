@@ -5,7 +5,6 @@ description: "System-message consumers must accumulate section updates and recog
 
 # System sections and custom integrations
 
-English | [中文](guide.zh.md)
 
 ## Change
 

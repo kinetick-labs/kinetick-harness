@@ -133,7 +133,7 @@ function bench(options: BenchOptions = {}) {
 async function open(view: ReturnType<typeof render>) {
   // The dialog appears once the row's question to the Host has settled.
   await act(async () => { fireEvent.click(view.getByRole('button', { name: 'Import' })) })
-  return within(view.getByRole('dialog', { name: 'Import Kinetick chats' }))
+  return within(view.getByRole('dialog', { name: 'Import DeepSeek chats' }))
 }
 
 /** Queries scoped to the import dialog. */
@@ -155,7 +155,7 @@ function dragLeave(target: HTMLElement, to: Element) {
 }
 
 /** The note shown before an import starts. */
-const ONE_TIME_NOTE = 'The import runs once. Later chats on the Kinetick website are not synced automatically.'
+const ONE_TIME_NOTE = 'The import runs once. Later chats on the DeepSeek website are not synced automatically.'
 /** The note's second line: the import limit and the duplicate-import warning share it. */
 const LIMIT_NOTE = 'Each import takes the most recently updated conversations, up to a limit of 1000. Importing again can create duplicate sessions.'
 
@@ -186,8 +186,8 @@ describe('ImportSessionsRow', () => {
 
   it('shows the title, the description, and the action that opens the dialog', async () => {
     const { view, readHostLimits } = bench()
-    expect(view.getByText('Import Kinetick chats')).toBeTruthy()
-    expect(view.getByText('Import your chats from your Kinetick account or from a ZIP export of the Kinetick website, and continue them in Kinetick Harness.')).toBeTruthy()
+    expect(view.getByText('Import DeepSeek chats')).toBeTruthy()
+    expect(view.getByText('Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in DeepSeek Harness.')).toBeTruthy()
     expect(view.queryByRole('dialog')).toBeNull()
     // Rendering the row sends the Host nothing; opening the import asks once.
     expect(readHostLimits).not.toHaveBeenCalled()
@@ -196,7 +196,7 @@ describe('ImportSessionsRow', () => {
     // Without the account import the dialog has one source and no tabs.
     expect(dialog.queryByRole('tablist')).toBeNull()
     expect(dialog.queryByRole('tabpanel')).toBeNull()
-    expect(dropZone(dialog).getAttribute('aria-describedby')).toBe(dialog.getByText('deepseek_data-*.zip, exported from the Kinetick website').id)
+    expect(dropZone(dialog).getAttribute('aria-describedby')).toBe(dialog.getByText('deepseek_data-*.zip, exported from the DeepSeek website').id)
     // The note leads with the exclamation glyph.
     const noteLines = dialog.getByText(ONE_TIME_NOTE).parentElement
     expect(noteLines?.previousElementSibling?.getAttribute('data-icon')).toBe('dsw-icon-warning-outline-regular')
@@ -212,7 +212,7 @@ describe('ImportSessionsRow', () => {
     setAccount({ signedIn: true })
     await act(async () => { answer.resolve(25) })
     // The sources are settled when the dialog appears: it opens on the account, and names the Host's session limit.
-    const dialog = within(view.getByRole('dialog', { name: 'Import Kinetick chats' }))
+    const dialog = within(view.getByRole('dialog', { name: 'Import DeepSeek chats' }))
     expect(dialog.getByRole('tab', { name: 'From account' }).getAttribute('aria-selected')).toBe('true')
     expect(dialog.getByText('Each import takes the most recently updated conversations, up to a limit of 25. Importing again can create duplicate sessions.')).toBeTruthy()
   })
@@ -490,8 +490,8 @@ describe('ImportSessionsRow', () => {
     // A Host failure knows its own limit, so its message is shown instead of the pre-check one.
     [{ reason: 'too-large' }, 'gateway closed', true],
     [{ reason: 'unreadable-archive' }, 'The file is not a readable ZIP archive.', true],
-    [{ reason: 'missing-manifest' }, 'This is not a Kinetick export: manifest.json is missing.', true],
-    [{ reason: 'missing-index' }, 'This is not a Kinetick export: chat_session_index.json is missing or unreadable.', true],
+    [{ reason: 'missing-manifest' }, 'This is not a DeepSeek export: manifest.json is missing.', true],
+    [{ reason: 'missing-index' }, 'This is not a DeepSeek export: chat_session_index.json is missing or unreadable.', true],
     [{ reason: 'unsupported-version' }, 'This export format version is not supported.', true],
     [{ reason: 'no-conversations' }, 'The export contains no conversations that can be imported.', true],
     [{ reason: 'workspace-not-found' }, 'The chosen workspace no longer exists. Choose another one.', false],
@@ -561,7 +561,7 @@ describe('ImportSessionsRow', () => {
       // The archive input belongs to the upload source only.
       expect(dialog.queryByLabelText('Export file')).toBeNull()
       // Until the profile arrives the card shows skeleton lines instead of a placeholder name.
-      expect(dialog.queryByText('Kinetick account')).toBeNull()
+      expect(dialog.queryByText('DeepSeek account')).toBeNull()
       expect(dialog.getByRole('tabpanel').querySelector('[aria-busy="true"]')).toBeTruthy()
       await act(async () => { profile.resolve(ADA) })
       expect(dialog.getByText('Ada')).toBeTruthy()
@@ -579,7 +579,7 @@ describe('ImportSessionsRow', () => {
       const hint = /The export continues after you close this dialog/
       expect(dialog.queryByText(hint)).toBeNull()
       act(() => { report?.({ phase: 'waiting' }) })
-      expect(dialog.getByRole('status').textContent).toBe('Kinetick is exporting your chats…')
+      expect(dialog.getByRole('status').textContent).toBe('DeepSeek is exporting your chats…')
       expect(dialog.getByText(hint)).toBeTruthy()
       expect(bar().hasAttribute('aria-valuenow')).toBe(false)
       act(() => { report?.({ phase: 'downloading', received: 1024, total: null }) })
@@ -622,7 +622,7 @@ describe('ImportSessionsRow', () => {
       fireEvent.click(tab(dialog, 'Upload ZIP file'))
       expect(dropZone(dialog)).toBeTruthy()
       fireEvent.click(tab(dialog, 'From account'))
-      expect(dialog.getByText('Sign in to Kinetick to import your chats directly.')).toBeTruthy()
+      expect(dialog.getByText('Sign in to DeepSeek to import your chats directly.')).toBeTruthy()
       expect(dialog.getByRole('button', { name: 'Import' })).toHaveProperty('disabled', true)
       expect(loadAccount).not.toHaveBeenCalled()
       fireEvent.click(dialog.getByRole('button', { name: 'Sign in' }))
@@ -632,14 +632,14 @@ describe('ImportSessionsRow', () => {
       expect(dialog.queryByRole('button', { name: 'Sign in' })).toBeNull()
       // The sign-in completes elsewhere; the card replaces the prompt.
       setAccount({ signedIn: true })
-      expect(dialog.queryByText('Sign in to Kinetick to import your chats directly.')).toBeNull()
+      expect(dialog.queryByText('Sign in to DeepSeek to import your chats directly.')).toBeNull()
       expect(dialog.getByRole('button', { name: 'Import' })).toHaveProperty('disabled', false)
       expect(loadAccount).toHaveBeenCalledOnce()
     })
 
     it.each([
-      ['a profile that cannot be read', null, 'Kinetick account', null],
-      ['a profile without a name', { name: null, contact: 'a***@example.invalid', avatarUrl: null }, 'Kinetick account', 'a***@example.invalid'],
+      ['a profile that cannot be read', null, 'DeepSeek account', null],
+      ['a profile without a name', { name: null, contact: 'a***@example.invalid', avatarUrl: null }, 'DeepSeek account', 'a***@example.invalid'],
       ['a profile without a contact', { name: 'Ada', contact: null, avatarUrl: null }, 'Ada', null],
     ] as const)('names the account from %s', async (_name, profile, name, contact) => {
       const { view, loadAccount } = bench({ account: SIGNED_IN, loadAccount: () => Promise.resolve(profile) })
@@ -728,10 +728,10 @@ describe('ImportSessionsRow', () => {
     })
 
     it.each([
-      ['signed-out', 'Your Kinetick sign-in has expired. Sign in again.'],
-      ['no-chat-account', 'The signed-in Kinetick account has no chat history.'],
-      ['account-request-failed', 'Could not reach Kinetick. Try again later.'],
-      ['export-failed', 'Kinetick could not export your chats. Try again later.'],
+      ['signed-out', 'Your DeepSeek sign-in has expired. Sign in again.'],
+      ['no-chat-account', 'The signed-in DeepSeek account has no chat history.'],
+      ['account-request-failed', 'Could not reach DeepSeek. Try again later.'],
+      ['export-failed', 'DeepSeek could not export your chats. Try again later.'],
       ['export-timeout', 'The export is not finished yet. Click Import again later to keep waiting for it.'],
       ['download-failed', 'Could not download the export. Try again.'],
       ['staging-failed', 'Could not save the export to disk. Check the free disk space and try again.'],

@@ -16,8 +16,6 @@ kind: "package-reference"
 ```markdown
 # @kinetick-labs/kh-<name>
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Three to five sentences and at most 100 `wc -w`-style words on what a user or agent can DO with the package: outcomes, when to choose it, main cost, most important boundary. Apply the [Summary voice rules](../SKILL.md#voice-rules); never describe its role, type, or internal identity.
@@ -44,7 +42,7 @@ Choose or avoid the package: one paragraph naming the deciding conditions and th
 
 ### Minimal configuration
 
-The smallest mount that works, as a `cordis.yml` snippet showing only the fields a reader needs to start. Do not duplicate a full config field table here; link the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-<name>) as the single source for every accepted field, default, and constraint.
+The smallest mount that works, as a `cordis.yml` snippet showing only the fields a reader needs to start. Do not duplicate a full config field table here; link the generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-<name>) as the single source for every accepted field, default, and constraint.
 
 -----
 

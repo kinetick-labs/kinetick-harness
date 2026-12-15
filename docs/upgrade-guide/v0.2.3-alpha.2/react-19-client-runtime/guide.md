@@ -5,7 +5,6 @@ description: "The Web and Desktop clients run React 19 instead of React 18, so c
 
 # Client plugins run on React 19
 
-English | [中文](guide.zh.md)
 
 ## Change
 

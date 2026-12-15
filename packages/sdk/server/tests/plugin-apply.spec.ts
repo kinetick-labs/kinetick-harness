@@ -509,7 +509,7 @@ describe('kh-sdk-jsonrpc-server plugin apply', () => {
       const error = await harness.waitForFrame(frame => frame.id === 'probe-1', 'error response for unknown method')
       expect(error.error).toMatchObject({
         code: -32603,
-        message: 'unknown Kinetick Harness SDK runtime method: nope/unknown',
+        message: 'unknown KinetickHarness SDK runtime method: nope/unknown',
       })
 
       await harness.fiber.dispose()
@@ -526,7 +526,7 @@ describe('kh-sdk-jsonrpc-server plugin apply', () => {
     }
   })
 
-  it('keeps serving with its hankhake while the working-directory service is absent, mounted, and unloaded', async () => {
+  it('keeps serving with its handshake while the working-directory service is absent, mounted, and unloaded', async () => {
     const storageDir = await mkdtemp(join(tmpdir(), 'kh-jsonrpc-apply-directory-'))
     vi.stubEnv('DEEPSEEK_API_KEY', 'test-key')
     const harness = await mountPlugin(storageDir, { workingDirectory: false })
@@ -551,7 +551,7 @@ describe('kh-sdk-jsonrpc-server plugin apply', () => {
       await provider.dispose()
       const change = await request('unloaded', 'session/working-directory/set', { sessionId: 'directory', path: 'next' })
       expect(change.error).toEqual(unavailable)
-      // The same plugin instance answered every request: a restart would have dropped the hankhake.
+      // The same plugin instance answered every request: a restart would have dropped the handshake.
       expect(harness.fiber.state).toBe(FiberState.ACTIVE)
       expect(harness.exits()).toEqual([])
     } finally {

@@ -1,6 +1,5 @@
 # Kinetick Account
 
-English | [中文](account.zh.md)
 
 The account service of [kh-deepseek-account](../../packages/account/deepseek-account) signs the user in through the system browser, stores the resulting grant as a credential record of the [credential seam](credentials.md), and releases per-request account credentials to Host consumers. Consumers name the destination of one request and receive the headers that request carries; they never read the stored token, choose its header, or decide which origin may receive it. Clients observe account state through the `account` Remote namespace, which carries no credential.
 
@@ -30,7 +29,7 @@ Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnp
 
 <a id="ctxdeepseekaccount--deepseekaccount"></a>
 
-### `ctx.deepseekAccount` — `KinetickAccount`
+### `ctx.deepseekAccount` — `DeepSeekAccount`
 
 Account login, credentials, and client-safe Remote operations.
 
@@ -176,7 +175,7 @@ watch(signal: AbortSignal, includeIdentityChanges: boolean = false): AsyncIterab
 
 Source: [`packages/account/deepseek-account/src/index.ts`](../../packages/account/deepseek-account/src/index.ts)
 
-<a id="ctxdeepseekauth--deepseekauth"></a>
+<a id="ctxdeepseekauth--kinetickauth"></a>
 
 ### `ctx.deepseekAuth` — `KinetickAuth`
 

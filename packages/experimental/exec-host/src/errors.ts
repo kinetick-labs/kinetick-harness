@@ -9,7 +9,7 @@ export { SANDBOX_DENIED, SANDBOX_UNAVAILABLE }
 
 /**
  * Failure classes of a run:
- * - `EXEC_HOST_UNREACHABLE`: the daemon could not be reached, refused the hankhake or did not connect in time; nothing ran remotely.
+ * - `EXEC_HOST_UNREACHABLE`: the daemon could not be reached, refused the handshake or did not connect in time; nothing ran remotely.
  * - `EXEC_HOST_OUTCOME_UNKNOWN`: the connection closed after the run was sent; its remote effects are unknown.
  * - `EXEC_HOST_RUN_STOPPED`: a call with `awaitStop` was cancelled, and either it was never sent or the daemon
  *   reported the run ended once every process it started had ended; effects it completed before stopping remain.

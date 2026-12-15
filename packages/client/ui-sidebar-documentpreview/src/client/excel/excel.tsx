@@ -1,4 +1,4 @@
-/** Read-only spreakheet surface backed by browser-parsed workbook data. */
+/** Read-only spreadsheet surface backed by browser-parsed workbook data. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Workbook } from '@fortune-sheet/react'
 import { Button, IconWarningTriangleOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
@@ -13,10 +13,10 @@ type State = { data: Uint8Array<ArrayBuffer>; format: ExcelFormat } & ({ value: 
 const scopedStyles = `@scope ([data-excel-preview]) { ${fortuneCss} }`
 
 /**
- * Display stored spreakheet values and formats without editing or recalculation.
+ * Display stored spreadsheet values and formats without editing or recalculation.
  * Keep the mounted workbook sized to its preview pane.
  * @param props - Complete workbook bytes, limits, and locale.
- * @returns An isolated spreakheet surface with cancellable loading.
+ * @returns An isolated spreadsheet surface with cancellable loading.
  */
 export function ExcelBody({ content, format, limits, t, loading }: LoadedExcelBodyProps): ReactNode {
   const data = content.kind === 'bytes' ? content.data : undefined

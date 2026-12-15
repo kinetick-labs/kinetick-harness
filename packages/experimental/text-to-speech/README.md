@@ -5,7 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-text-to-speech
 
-English | [中文](README.zh.md)
 
 ## Summary
 

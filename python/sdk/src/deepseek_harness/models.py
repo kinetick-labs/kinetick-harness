@@ -78,7 +78,7 @@ class CommandExecution(BaseModel):
 
 
 class ApprovalRequestParams(BaseModel):
-    """Server-to-client approval/request payload after explicit hankhake opt-in."""
+    """Server-to-client approval/request payload after explicit handshake opt-in."""
 
     sessionId: str
     toolName: str

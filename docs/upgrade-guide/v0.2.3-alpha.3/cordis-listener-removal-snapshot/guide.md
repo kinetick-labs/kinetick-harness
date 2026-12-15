@@ -5,7 +5,6 @@ description: "A listener unregistered before its turn in an active dispatch no l
 
 # A removed listener no longer runs in an active dispatch
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-plugin-manager",
   "description": "Plugin management for the kh web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
-  "version": "0.3.0-rc.2",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -80,7 +80,6 @@
     "@kinetick-labs/kh-util-crypto": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings": "workspace:*",
     "@kinetick-labs/kh-plugin-manager": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-util-text-search": "workspace:*"
   },
   "files": [

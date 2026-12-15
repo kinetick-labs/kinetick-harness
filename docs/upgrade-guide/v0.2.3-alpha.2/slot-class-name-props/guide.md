@@ -5,7 +5,6 @@ description: "The contextMenu.button Factory and the conversation.hero.brand.mar
 
 # Class names removed from the menu button and the hero brand mark
 
-English | [中文](guide.zh.md)
 
 ## Change
 

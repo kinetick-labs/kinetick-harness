@@ -233,9 +233,9 @@ it('reports each probe outcome, and a new probe of the same server replaces the 
   await settled()
   expect(b.state().probes.docs).toEqual({ status: 'passed', tools: 2, truncated: false })
 
-  b.probe.mockResolvedValueOnce(ok({ ok: false, message: 'hankhake refused' }))
+  b.probe.mockResolvedValueOnce(ok({ ok: false, message: 'handshake refused' }))
   b.face.probe('docs')
-  await vi.waitFor(() => { expect(b.state().probes.docs).toEqual({ status: 'failed', message: 'hankhake refused' }) })
+  await vi.waitFor(() => { expect(b.state().probes.docs).toEqual({ status: 'failed', message: 'handshake refused' }) })
   b.probe.mockResolvedValueOnce(refused('manager offline'))
   b.face.probe('docs')
   await vi.waitFor(() => { expect(b.state().probes.docs).toEqual({ status: 'failed', message: 'manager offline' }) })

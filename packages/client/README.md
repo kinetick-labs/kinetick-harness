@@ -5,8 +5,6 @@ kind: "package-group"
 
 # client/ — web-GUI browser half
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 The `client/` group provides the browser experience for the kh web GUI, including conversation, navigation, settings, approvals, file access, and other interactive features. Choose packages from this family when adding browser-visible behavior; use [`host/`](../host/README.md) for server-side page delivery and host integration. Packages cover both the shared browser foundation and focused UI features, while each child README owns its configuration and behavior. Authoring rules live in [AGENTS.md](AGENTS.md), and the related documentation below explains cross-package composition.
@@ -31,7 +29,6 @@ The kernel packages boot and serve the page; the UI feature packages present it.
 | [`config/`](config/README.md) | Types for reading live Host-synced plugin configuration in the browser | `ctx.config` |
 | [`connection/`](connection/README.md) | Maintains browser-host RPC communication and event delivery | `ctx.connection` |
 | [`remote-connection/`](remote-connection/README.md) | QR login, private login links, and owner-approved browser pairing | `ctx.remoteConnection` |
-| [`product-analytics/`](product-analytics/README.md) | Desktop product event collection and authenticated Host reporting | `ctx.productAnalytics` |
 | [`script-realm/`](script-realm/README.md) | Named script-environment provider registry for caller-owned Realm instances | `ctx.scriptRealms` |
 | [`script-realm-iframe/`](script-realm-iframe/README.md) | Optional same-origin iframe script-environment provider | registers on `ctx.scriptRealms` |
 | [`file-upload/`](file-upload/README.md) | Sends raw Blob and byte-stream request bodies outside the page thread | `ctx.fileUpload` |
@@ -91,7 +88,6 @@ The kernel packages boot and serve the page; the UI feature packages present it.
 | [`ui-settings-models/`](ui-settings-models/README.md) | Provides model-provider configuration and Kinetick onboarding | — |
 | [`ui-settings-shell/`](ui-settings-shell/README.md) | Provides the shell settings page on the Plugins page | — |
 | [`ui-settings-agent-loop/`](ui-settings-agent-loop/README.md) | Provides the agent-loop settings page on the Plugins page | — |
-| [`ui-settings-session-log/`](ui-settings-session-log/README.md) | Controls API Session-log upload in General settings | — |
 | [`ui-settings-subagent/`](ui-settings-subagent/README.md) | Provides the Subagent settings page on the Plugins page | — |
 | [`ui-settings-web-search/`](ui-settings-web-search/README.md) | Provides the web search and fetch settings page on the Plugins page | — |
 | [`ui-plugin-manager/`](ui-plugin-manager/README.md) | Contributes the sidebar Plugins panel: install, enable, disable, retry, and compose installed packages | — |

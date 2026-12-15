@@ -1,7 +1,5 @@
 # Computer use
 
-English | [中文](computer-use.zh.md)
-
 Computer use lets the agent follow your instructions to complete tasks in desktop apps on macOS and Windows. Based on what is visible in the app window, the model decides where to click, what to type, or when to scroll; Kinetick Harness (KH) runs each action on your computer and returns the results so the model can choose the next step.
 
 KH includes built-in support for computer use, disabled by default. To expose computer use to external apps such as Claude Code, Cursor, or VS Code instead, see [Computer use MCP](./computer-use-mcp.md).

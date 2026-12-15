@@ -5,11 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "kinetick-harness-runtime-bin"
 version = "0.0.0.dev0"
-description = "Bundled kh CLI runtime for the Kinetick Harness Python SDK"
+description = "Bundled kh CLI runtime for the KinetickHarness Python SDK"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-authors = [{ name = "Kinetick" }]
+authors = [{ name = "DeepSeek" }]
 
 [project.urls]
 Homepage = "https://github.com/kinetick-labs/KinetickHarness"

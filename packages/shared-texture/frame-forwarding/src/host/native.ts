@@ -12,7 +12,7 @@ import type { FrameConnectionId } from '../types.ts'
 export const FRAME_FORWARDING_PROTOCOL_VERSION = 2
 
 /**
- * Hankhake capabilities the receiver requires of producers, as declared in the addon build record; a
+ * Handshake capabilities the receiver requires of producers, as declared in the addon build record; a
  * protocol 1 addon built before transferable channels records none and does not load.
  */
 export const FRAME_FORWARDING_CAPABILITIES: readonly string[] = ['transferable-tx', 'producer-local-handles']
@@ -116,7 +116,7 @@ export interface FrameForwardingReceiverOptions {
   budget: FrameForwardingBudget
   /** Electron's display adapter for Windows shared textures; null on macOS. */
   displayAdapter: FrameForwardingAdapterId | null
-  /** Queued GPU readback and upload deadline, also bounding a connecting producer's hankhake; expiry ends the connection. */
+  /** Queued GPU readback and upload deadline, also bounding a connecting producer's handshake; expiry ends the connection. */
   readbackTimeoutMs: number
 }
 
@@ -168,7 +168,7 @@ function recordCapabilities(record: object): readonly unknown[] | undefined {
  * Load the receiver addon after checking the build record beside it.
  * @param path - Desktop-owned addon file; its record has the same name with a `.json` extension.
  * @returns Receiver operations; throws when the addon or its record is absent, or the record names another platform,
- *   protocol version, or set of hankhake capabilities.
+ *   protocol version, or set of handshake capabilities.
  */
 export function loadFrameForwardingBindings(path: string): FrameForwardingBindings {
   if (!isAbsolute(path)) throw new Error('Desktop frame receiver path must be absolute')

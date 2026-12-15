@@ -136,7 +136,7 @@ describe('session format catalog generator', () => {
     writeFileSync(manifest.path, JSON.stringify(manifest.value))
 
     expect(() => collectSessionFormatMigrations(root, 2))
-      .toThrow(/must depend on @deepseek-ai\/kh-session-format-v0-to-v1/)
+      .toThrow(/must depend on @kinetick-labs\/kh-session-format-v0-to-v1/)
   })
 
   it('requires the package name to identify its declared adjacent edge', () => {
@@ -146,7 +146,7 @@ describe('session format catalog generator', () => {
     writeFileSync(manifest.path, JSON.stringify(manifest.value))
 
     expect(() => collectSessionFormatMigrations(root, 2))
-      .toThrow(/name must be @deepseek-ai\/kh-session-format-v1-to-v2/)
+      .toThrow(/name must be @kinetick-labs\/kh-session-format-v1-to-v2/)
   })
 
   it('requires the catalog to share the installed Session package as a peer', () => {
@@ -162,6 +162,6 @@ describe('session format catalog generator', () => {
     writeFileSync(path, JSON.stringify(manifest))
 
     expect(() => collectSessionFormatMigrations(root, 2))
-      .toThrow(/must share @deepseek-ai\/kh-session through peer \+ dev dependencies/)
+      .toThrow(/must share @kinetick-labs\/kh-session through peer \+ dev dependencies/)
   })
 })

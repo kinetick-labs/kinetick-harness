@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-mcp-manager
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-mcp-manager` manages a live fleet of MCP servers from two sources: entries in `config.servers` on its profile entry (editable through Settings), and entries that plugins and `@kinetick-labs/kh-mcp-manager/server` rows register for their own lifetime. The manager mounts one `kh-mcp-client` instance per enabled entry, adding, rebuilding, disabling, and removing instances live as either source changes. `ctx.mcpManager` aggregates every server's connection status, `restart` recovers a server whose reconnect budget ran out, `probe` tests an entry without touching the live instances, and `watch` streams the server list to Remote clients. `${credential:REF}` templates keep secrets out of entries; mcp-client handles credential rotation inside each instance.
@@ -73,7 +71,7 @@ A profile’s `cordis.patch.yml` replaces the entry’s complete `servers` map. 
 | `startupTimeoutMs` | `30,000` | Budget for template resolution, negotiation, connection, and initial tool discovery |
 | `toolCallTimeoutMs` / `closeTimeoutMs` / `reconnect` / `toolLoading` | mcp-client defaults | Per-server overrides; `toolLoading: on-demand` lets agents [load the server's tools when they need them](../mcp-client/README.md#on-demand-tool-loading) |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-mcp-manager) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-mcp-manager) is the exhaustive source for every accepted field.
 
 <a id="declaring-a-server-as-its-own-row"></a>
 ### Declaring a server as its own row
@@ -213,7 +211,7 @@ Read these pages when the package-level contract is not enough.
 - [Settings package README](../../settings/settings/README.md) — the Config forms, inheritance, revision checks, and profile writes the manager uses.
 - [App-boot README](../../boot/app-boot/README.md#profiles) — the composition layers and patch files that add, edit, and switch off server rows.
 - [Credentials group README](../../credentials/README.md) — the credential references `${credential:…}` templates resolve.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-mcp-manager) — every accepted config field.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-mcp-manager) — every accepted config field.
 
 -----
 

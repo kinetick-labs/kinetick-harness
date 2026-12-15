@@ -5,7 +5,6 @@ description: "`new LlmError` accepts only built-in failure codes; other codes go
 
 # `new LlmError` accepts only built-in failure codes
 
-English | [中文](guide.zh.md)
 
 ## Change
 

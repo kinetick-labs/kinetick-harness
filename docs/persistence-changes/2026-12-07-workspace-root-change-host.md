@@ -5,7 +5,6 @@ kind: persistence-change
 
 # 2026-12-07-workspace-root-change-host
 
-English | [中文](2026-12-07-workspace-root-change-host.zh.md)
 
 ## Summary
 

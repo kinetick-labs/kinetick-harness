@@ -1,4 +1,4 @@
-/** Kinetick account service; browser approval never bypasses local cancellation. */
+/** DeepSeek account service; browser approval never bypasses local cancellation. */
 import { randomBytes, randomUUID, createHash, timingSafeEqual } from 'node:crypto'
 import type { ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
@@ -23,7 +23,7 @@ import { ACCOUNT_TOKEN_HEADER, AccountUnauthorizedError, PlatformAuthError, plat
 export type * from './types.ts'
 
 declare module '@deepseek-ai/cordis' {
-  interface Context { deepseekAccount: KinetickAccount }
+  interface Context { deepseekAccount: DeepSeekAccount }
   interface Events {
     /** Local grant removal has completed. After the listeners return, the `revoked` signal of that grant's request credentials aborts.
      * @mode emit
@@ -106,7 +106,7 @@ interface Attempt {
 }
 
 /** Account login, credentials, and client-safe Remote operations. */
-export class KinetickAccount extends TypertRemoteService {
+export class DeepSeekAccount extends TypertRemoteService {
   static inject = ['credentials', 'authorization']
   static Config = Config
   private readonly origin: string
@@ -168,7 +168,7 @@ export class KinetickAccount extends TypertRemoteService {
       maxRetries: resolved.logoutMaxRetries, delayMs: resolved.logoutRetryDelayMs, requestTimeoutMs: this.requestTimeout,
     }
     ctx.authorization.registerFlow({
-      key: KEY, label: 'Kinetick', methods: [{ id: 'browser', label: 'Kinetick' }],
+      key: KEY, label: 'DeepSeek', methods: [{ id: 'browser', label: 'DeepSeek' }],
       run: (session) => {
         const attempt = this.attempt
         if (attempt === undefined) return Promise.reject(new PlatformAuthError('protocol'))
@@ -916,7 +916,7 @@ export class KinetickAccount extends TypertRemoteService {
     }
   }
 }
-export default KinetickAccount
+export default DeepSeekAccount
 
 /** OS identification shared by login and credential-free identity reads. */
 function deviceOsVersion(): string {

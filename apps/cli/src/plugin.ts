@@ -10,7 +10,7 @@ import { join } from 'node:path'
 
 function requireDesktopProfile(dir: string): void {
   if (!existsSync(join(dir, 'package.json'))) {
-    throw new Error('Open Kinetick Harness Desktop once to initialize its profile, then fully quit it before running kh plugin --profile desktop.')
+    throw new Error('Open KinetickHarness Desktop once to initialize its profile, then fully quit it before running kh plugin --profile desktop.')
   }
 }
 

@@ -5,7 +5,6 @@ description: "The experimental `@kinetick-labs/kh-client-ui-rewind` bundle, its 
 
 # `@kinetick-labs/kh-client-ui-rewind` removed
 
-English | [中文](guide.zh.md)
 
 ## Change
 

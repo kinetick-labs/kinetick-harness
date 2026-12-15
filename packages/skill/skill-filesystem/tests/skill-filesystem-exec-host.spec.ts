@@ -208,7 +208,7 @@ class CountingExecHostRegistry extends ExecHostRegistry {
   }
 }
 
-/** A provider over one in-process daemon whose hankhake reports `home` and `platform` as the remote ones. */
+/** A provider over one in-process daemon whose handshake reports `home` and `platform` as the remote ones. */
 async function countingSetup(home: string, remote: { home: string; platform?: string }): Promise<{
   ctx: Context
   registry: CountingExecHostRegistry

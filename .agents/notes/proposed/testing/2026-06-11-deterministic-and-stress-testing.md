@@ -2,8 +2,6 @@
 
 Status: proposed
 
-English | [中文](2026-06-11-deterministic-and-stress-testing.zh.md)
-
 ## Problem
 
 [Recorded scenarios](../../../../docs/testing.md) cover selected Session histories. A loop test can exercise a new event ordering without comparing the resulting conversation with a fresh replay. A single execution can also miss ordering-dependent inbox failures.
@@ -12,7 +10,7 @@ English | [中文](2026-06-11-deterministic-and-stress-testing.zh.md)
 
 After each loop test, replay its committed log into a fresh Session and compare `deriveMessages()` with the original. Preserve the original failure if teardown and replay both fail.
 
-Run the loop and inbox suites nightly with shuffled test order and repeated runs. Record the seed and iteration of each failure for reproduction. Follow the [CI reliability guidance](../../../skills/dsh-ci-test-reliability/SKILL.md) on observable synchronization and deterministic regression tests.
+Run the loop and inbox suites nightly with shuffled test order and repeated runs. Record the seed and iteration of each failure for reproduction. Follow the [CI reliability guidance](../../../skills/kh-ci-test-reliability/SKILL.md) on observable synchronization and deterministic regression tests.
 
 ## Alternatives considered
 

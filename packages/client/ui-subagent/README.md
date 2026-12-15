@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-subagent
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 Browse local subagent conversations and external tasks in the Session panel's Subagents section, and switch between siblings from a child conversation's breadcrumb. Local conversations show activity, token usage, and duration; continuable children accept follow-up prompts and support Stop. External tasks appear as non-navigable leaves without an execution status. Historical one-shot conversations open as read-only records. The ordinary sidebar omits subagent conversations, and the separate `@` source inserts a running child's label without granting continuation authority.
@@ -121,7 +119,6 @@ Append-only. This package never edits earlier request tokens.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define what the catalog can show and what `@` references mean; they are current package constraints.
 

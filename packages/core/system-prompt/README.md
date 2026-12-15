@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-system-prompt
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-system-prompt` assembles ordered sections, runtime facts, variables, and tool schemas. Each Session receives only new or changed system text; unchanged instructions remain in history. Cordis lifecycle determines whether a registered source is active. Same-named registrations support scoped overrides. Invalid complete-prompt combinations and unresolved variables fail assembly.
@@ -53,7 +51,7 @@ The config owns the fixed opener, runtime context, deployment persona prefix and
 
 `personaPrefix` and `personaSuffix` are read at each assembly. A configuration update that changes only these two fields keeps the plugin and every registration mounted, and a Session receives the new text as an ordinary section update. A change to any other field remounts the plugin, and every contributor registers again.
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-system-prompt) is the exhaustive source for every accepted field. A `toolOrder` list without exactly one rest entry or with duplicates fails at load. At `assemble()`, each listed name must be offered by the assembling scope's own or inherited registrations and inclusions, or declared by its root; any other name rejects that assembly, so a name nothing registers rejects every one. `run_code` is declared only by a PTC root, so listing it rejects assemblies under a native root. A known name that the scope does not declare, because a restriction hides it or a PTC root binds it in programs, is absent from that scope's order.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-system-prompt) is the exhaustive source for every accepted field. A `toolOrder` list without exactly one rest entry or with duplicates fails at load. At `assemble()`, each listed name must be offered by the assembling scope's own or inherited registrations and inclusions, or declared by its root; any other name rejects that assembly, so a name nothing registers rejects every one. `run_code` is declared only by a PTC root, so listing it rejects assemblies under a native root. A known name that the scope does not declare, because a restriction hides it or a PTC root binds it in programs, is absent from that scope's order.
 
 ### Contribute a prompt section
 
@@ -188,7 +186,7 @@ Ordinary updates preserve earlier messages. Route changes, resume, explicit requ
 
 #### What the model sees
 
-For shipped tools, the model receives the entries the Agent's root registry declares for the step: under a native root, the per-agent-visible subset of the [generated tool schemas](../../../docs/tool-catalog.md#deepseek-aikh-tool-registry-ptc), ordered by configuration or lexicographically after restrictions and the tools providers add per Agent; under a [PTC root](../tool-registry-ptc/README.md), only `run_code`. Extensions can contribute additional definitions through the same registry. Sections and schema providers are separate assembly inputs. A tool's `guidance` section has the tool's scope and lifetime and renders only while the Agent can call the tool, so a restriction removes both the schema and that section.
+For shipped tools, the model receives the entries the Agent's root registry declares for the step: under a native root, the per-agent-visible subset of the [generated tool schemas](../../../docs/tool-catalog.md#kinetick-labskh-tool-registry-ptc), ordered by configuration or lexicographically after restrictions and the tools providers add per Agent; under a [PTC root](../tool-registry-ptc/README.md), only `run_code`. Extensions can contribute additional definitions through the same registry. Sections and schema providers are separate assembly inputs. A tool's `guidance` section has the tool's scope and lifetime and renders only while the Agent can call the tool, so a restriction removes both the schema and that section.
 
 #### Token effect
 

@@ -5,7 +5,6 @@ description: "SubagentActivationSpec accepts task options directly instead of a 
 
 # Subagent activation options
 
-English | [中文](guide.zh.md)
 
 ## Change
 

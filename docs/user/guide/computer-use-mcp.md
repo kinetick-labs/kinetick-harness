@@ -1,7 +1,5 @@
 # Computer use MCP
 
-English | [中文](computer-use-mcp.zh.md)
-
 Apps such as Claude Code, Cursor, or VS Code can use Kinetick Harness's built-in Computer Use MCP server (`@kinetick-labs/kh-cua-mcp`). The client communicates with KH over `stdio`, and when the model calls a tool, KH runs the desktop action on your computer and returns the results.
 
 If you already use computer use directly inside KH, see [Computer use](./computer-use.md) instead. The third-party client examples below are provided for interoperability only and do not imply endorsement or support by Kinetick.

@@ -1,6 +1,5 @@
 import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
 /** Registers the target-neutral Conversation assembly, shell, input, and docks. */
-import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type { Context } from '@deepseek-ai/cordis'
 import type { SyncedConfig } from '@kinetick-labs/kh-client-config/types'
 import type { ConversationConfig } from '../types.ts'

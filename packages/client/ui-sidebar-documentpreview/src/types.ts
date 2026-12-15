@@ -13,7 +13,7 @@ export interface OfficeLimits {
   maxReaders: number
 }
 
-/** Browser spreakheet parser and dense cell allocation limits. */
+/** Browser spreadsheet parser and dense cell allocation limits. */
 export interface ExcelLimits {
   /** Maximum source file bytes. */
   maxBytes: number
@@ -27,7 +27,7 @@ export interface ExcelLimits {
 export interface DocumentPreviewConfig {
   /** Transient Office conversion reuse within one Client connection. */
   office: Volatile<OfficeLimits>
-  /** Browser spreakheet parser limits. */
+  /** Browser spreadsheet parser limits. */
   excel: Volatile<ExcelLimits>
   /** Show code in the read-only CodeMirror editor instead of the default code body; the browser observes changes without reloading. */
   newFilePreview: Volatile<boolean>

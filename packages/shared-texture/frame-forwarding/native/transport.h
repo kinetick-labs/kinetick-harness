@@ -45,7 +45,7 @@ struct Packet {
   uint32_t marker = magic, version = KH_FRAME_FORWARDING_PROTOCOL_VERSION, kind = 0;
   uint32_t width = 0, height = 0, stride = 0, max_frames = 0;
   uint64_t frame_id = 0, allocation_id = 0, max_bytes = 0, resource = 0;
-  /** hello: the TX secret. After the hankhake: the decimal connection identifier. */
+  /** hello: the TX secret. After the handshake: the decimal connection identifier. */
   char token[65] = {};
   char text[KH_FRAME_FORWARDING_TEXT_CAPACITY] = {};
 };
@@ -103,8 +103,8 @@ class Listener {
 };
 struct Endpoint { uint32_t pid; std::string token, name; };
 Endpoint parse_endpoint(const std::string& value);
-/** Publish the endpoint name. hankhake_ms bounds how long a connected client may withhold its hello. */
-std::unique_ptr<Listener> listen(Endpoint& endpoint, uint32_t hankhake_ms);
+/** Publish the endpoint name. handshake_ms bounds how long a connected client may withhold its hello. */
+std::unique_ptr<Listener> listen(Endpoint& endpoint, uint32_t handshake_ms);
 std::unique_ptr<Channel> connect_channel(const Endpoint& endpoint, const std::function<bool()>& cancelled = {});
 /** Parse a decimal connection identifier from a token; 0 when it is not one. */
 uint64_t parse_connection(const char (&token)[65]);

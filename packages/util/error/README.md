@@ -1,11 +1,10 @@
 ---
 description: "Dependency-free HarnessError base class whose stable code lets tool results, retries, and replay route failures."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-error
 
-English | [中文](README.zh.md)
 
 ## Summary
 

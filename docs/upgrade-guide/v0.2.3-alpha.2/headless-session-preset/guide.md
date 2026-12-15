@@ -5,7 +5,6 @@ description: "Custom headless profiles need the agent preset registry to resume 
 
 # Resuming a Session from a custom headless profile
 
-English | [中文](guide.zh.md)
 
 ## Change
 

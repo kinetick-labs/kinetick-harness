@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-liveshare-protocol",
   "description": "Liveshare wire frames and the identity contract shared by the owner bundle and the Relay",
-  "version": "0.3.0-rc.2",
+  "version": "0.2.3-alpha.4",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",

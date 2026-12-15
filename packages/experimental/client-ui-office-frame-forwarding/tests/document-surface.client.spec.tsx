@@ -8,7 +8,7 @@ import { en } from '../src/client/locales.ts'
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 test.each([
-  ['text', false], ['text', true], ['spreakheet', false], ['spreakheet', true], ['presentation', false], ['presentation', true],
+  ['text', false], ['text', true], ['spreadsheet', false], ['spreadsheet', true], ['presentation', false], ['presentation', true],
 ] as const)('%s paint requests only target background parts for presentations (docked=%s)', async (kind, docked) => {
   await using f = officeViewFixture(kind, docked)
   await f.flush()
@@ -22,7 +22,7 @@ test.each([
 })
 
 test.each([
-  ['spreakheet', false], ['spreakheet', true], ['presentation', false], ['presentation', true],
+  ['spreadsheet', false], ['spreadsheet', true], ['presentation', false], ['presentation', true],
 ] as const)('%s switches the active part before repainting with Kit-compatible requests (docked=%s)', async (kind, docked) => {
   await using f = officeViewFixture(kind, docked)
   await f.flush()

@@ -21,7 +21,7 @@ import Security
         exitSource.resume()
     }
 
-    /// The capture child signals on fd 3 after writing its protocol hankhake to the Host.
+    /// The capture child signals on fd 3 after writing its protocol handshake to the Host.
     func waitUntilReady() async throws {
         let reader = readiness
         defer { reader.closeFile() }
@@ -29,7 +29,7 @@ import Security
             let received = try await Task.detached { try reader.read(upToCount: 1) }.value
             try Task.checkCancellation()
             guard received == Data([1]) else {
-                throw NativeFailure(code: "COMPANION_START", message: "The app-cast companion exited before its startup hankhake")
+                throw NativeFailure(code: "COMPANION_START", message: "The app-cast companion exited before its startup handshake")
             }
         } onCancel: {
             Task { @MainActor in self.terminate() }

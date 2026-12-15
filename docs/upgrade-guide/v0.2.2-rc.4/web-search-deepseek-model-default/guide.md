@@ -5,7 +5,6 @@ description: "The shipped composition no longer fixes a search provider, so web 
 
 # Search on Kinetick models defaults to legacy Messages search
 
-English | [中文](guide.zh.md)
 
 ## Change
 

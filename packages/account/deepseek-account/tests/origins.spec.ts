@@ -8,7 +8,7 @@ import AuthorizationService from '@kinetick-labs/kh-authorization'
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import type { AccountNotificationId } from '@kinetick-labs/kh-deepseek-account'
-import { KinetickAccount, type Config } from '../src/index.ts'
+import { DeepSeekAccount, type Config } from '../src/index.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => {
@@ -26,7 +26,7 @@ async function fixture(issuer: string, config: Config = {}) {
   await ctx.credentials.modifyRecord(credentialKey('deepseek-account-platform', 'default'), () => Promise.resolve({
     kind: 'grant', payload: { version: 1, token: 'fixture-token', issuer },
   }))
-  await ctx.plugin(KinetickAccount, config)
+  await ctx.plugin(DeepSeekAccount, config)
   return ctx.deepseekAccount
 }
 

@@ -2785,7 +2785,7 @@ describe('Client Typert API', () => {
 
   it('closes the uplink when the stream fails to open and keeps the failure for the reader', async () => {
     const open: NonNullable<ConnectionHandle['rpc']['open']> = () => ({
-      [Symbol.asyncIterator]: () => ({ next: () => Promise.reject(new Error('hankhake failed')) }),
+      [Symbol.asyncIterator]: () => ({ next: () => Promise.reject(new Error('handshake failed')) }),
     })
     const { ctx, client } = await benchFiber(vi.fn<ConnectionHandle['rpc']['call']>(), 'in-process', open)
     const dispose = await ctx.remote.$mount({ package: '@fixture/attach', descriptors: [attachDescriptor()] })
@@ -2794,7 +2794,7 @@ describe('Client Typert API', () => {
       await vi.waitFor(() => {
         expect(() => { handle.send('late') }).toThrow('client api: probe/attach stream has terminated')
       })
-      await expect(drainStream(handle)).rejects.toThrow('hankhake failed')
+      await expect(drainStream(handle)).rejects.toThrow('handshake failed')
     } finally {
       await dispose()
       await client.dispose()
