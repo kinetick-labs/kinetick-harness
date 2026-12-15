@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-device-hub",
   "description": "Host device identities, authenticated presence, and the device directory",
-  "version": "0.2.3-alpha.4",
+  "version": "0.2.3-alpha.5",
   "publishConfig": {
     "access": "public"
   },
