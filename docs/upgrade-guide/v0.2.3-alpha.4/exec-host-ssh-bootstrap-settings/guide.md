@@ -5,7 +5,6 @@ description: "The SSH execution host's top-level ripgrep download settings move 
 
 # SSH ripgrep download settings move under `bootstrap`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

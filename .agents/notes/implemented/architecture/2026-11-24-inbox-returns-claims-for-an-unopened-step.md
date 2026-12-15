@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-24-inbox-returns-claims-for-an-unopened-step.zh.md)
 
 ## Problem
 

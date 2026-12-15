@@ -16,7 +16,7 @@ import ts from 'typescript'
 const SLOTS_MODULES: ReadonlySet<string> = new Set(['@kinetick-labs/kh-client-ui-slots', '@kinetick-labs/kh-client-ui-slots/client'])
 
 /** Cheap textual prefilter for a slot-contract merge, quote-style agnostic. */
-const MERGE_HEAD = /declare module ['"]@deepseek-ai\/kh-client-ui-slots(?:\/client)?['"]/
+const MERGE_HEAD = /declare module ['"]@kinetick-labs\/kh-client-ui-slots(?:\/client)?['"]/
 
 /** Cheap textual prefilter for a Slot or Factory registration call site. */
 const REGISTER_HEAD = /\.(?:register|registerFactory)\(/

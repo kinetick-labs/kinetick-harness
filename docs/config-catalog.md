@@ -10,7 +10,7 @@ Both language versions of this file are GENERATED from source (`scripts/gen-conf
 Each package entry labels its data with three identifiers: `inject` lists the service keys the plugin injects, so its `cordis.yml` tree must also load providers for those services; `refs` lists the referenced types that are not pasted here; `source` links the file that declares the config. Scope is the harness tier (`packages/`); the vendored cordis plugins a config tree may also load (the console logger, …) are pinned upstream source ([vendoring policy](../vendor/README.md)) and not catalogued here.
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-acp -->
-<a id="deepseek-aikh-acp"></a>
+<a id="kinetick-labskh-acp"></a>
 
 ## `@kinetick-labs/kh-acp`
 
@@ -34,7 +34,7 @@ export interface AcpConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-action-cards -->
-<a id="deepseek-aikh-action-cards"></a>
+<a id="kinetick-labskh-action-cards"></a>
 
 ## `@kinetick-labs/kh-action-cards`
 
@@ -56,7 +56,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-action-cards -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-default-model -->
-<a id="deepseek-aikh-agent-default-model"></a>
+<a id="kinetick-labskh-agent-default-model"></a>
 
 ## `@kinetick-labs/kh-agent-default-model`
 
@@ -77,7 +77,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-default-model -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-instructions -->
-<a id="deepseek-aikh-agent-instructions"></a>
+<a id="kinetick-labskh-agent-instructions"></a>
 
 ## `@kinetick-labs/kh-agent-instructions`
 
@@ -112,7 +112,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-instructions -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-loop -->
-<a id="deepseek-aikh-agent-loop"></a>
+<a id="kinetick-labskh-agent-loop"></a>
 
 ## `@kinetick-labs/kh-agent-loop`
 
@@ -138,7 +138,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-loop -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-preset -->
-<a id="deepseek-aikh-agent-preset"></a>
+<a id="kinetick-labskh-agent-preset"></a>
 
 ## `@kinetick-labs/kh-agent-preset`
 
@@ -153,7 +153,7 @@ export type Config = PresetDefinition
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-preset -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-preset-registry -->
-<a id="deepseek-aikh-agent-preset-registry"></a>
+<a id="kinetick-labskh-agent-preset-registry"></a>
 
 ## `@kinetick-labs/kh-agent-preset-registry`
 
@@ -173,7 +173,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-preset-registry -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-team -->
-<a id="deepseek-aikh-agent-team"></a>
+<a id="kinetick-labskh-agent-team"></a>
 
 ## `@kinetick-labs/kh-agent-team`
 
@@ -192,7 +192,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-agent-tool-presentation -->
-<a id="deepseek-aikh-agent-tool-presentation"></a>
+<a id="kinetick-labskh-agent-tool-presentation"></a>
 
 ## `@kinetick-labs/kh-agent-tool-presentation`
 
@@ -218,7 +218,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-agent-tool-presentation -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-gateway -->
-<a id="deepseek-aikh-api-gateway"></a>
+<a id="kinetick-labskh-api-gateway"></a>
 
 ## `@kinetick-labs/kh-api-gateway`
 
@@ -244,7 +244,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-gateway -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-job-controller -->
-<a id="deepseek-aikh-api-job-controller"></a>
+<a id="kinetick-labskh-api-job-controller"></a>
 
 ## `@kinetick-labs/kh-api-job-controller`
 
@@ -263,7 +263,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-job-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-session-controller -->
-<a id="deepseek-aikh-api-session-controller"></a>
+<a id="kinetick-labskh-api-session-controller"></a>
 
 ## `@kinetick-labs/kh-api-session-controller`
 
@@ -282,7 +282,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-session-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-settings-controller -->
-<a id="deepseek-aikh-api-settings-controller"></a>
+<a id="kinetick-labskh-api-settings-controller"></a>
 
 ## `@kinetick-labs/kh-api-settings-controller`
 
@@ -298,7 +298,7 @@ export interface SettingsControllerInternals {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-settings-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-terminal-controller -->
-<a id="deepseek-aikh-api-terminal-controller"></a>
+<a id="kinetick-labskh-api-terminal-controller"></a>
 
 ## `@kinetick-labs/kh-api-terminal-controller`
 
@@ -349,7 +349,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-terminal-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-workspace-controller -->
-<a id="deepseek-aikh-api-workspace-controller"></a>
+<a id="kinetick-labskh-api-workspace-controller"></a>
 
 ## `@kinetick-labs/kh-api-workspace-controller`
 
@@ -368,7 +368,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-workspace-controller -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-api-workspace-files -->
-<a id="deepseek-aikh-api-workspace-files"></a>
+<a id="kinetick-labskh-api-workspace-files"></a>
 
 ## `@kinetick-labs/kh-api-workspace-files`
 
@@ -417,48 +417,8 @@ export interface SearchLimits {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-api-workspace-files -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-app-cast -->
-<a id="deepseek-aikh-app-cast"></a>
-
-## `@kinetick-labs/kh-app-cast`
-
-- `inject`: `subprocess` · `agents`
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/experimental/app-cast/src/config.ts:7`](../packages/experimental/app-cast/src/config.ts)
-
-```ts config-catalog
-/** Deployment-specific capture limits, independent of model screenshot dimensions. */
-export interface Config extends AppCastClientConfig {
-  /** Maximum captured frames per second while visible. */
-  frameRate: number
-  /** Delay before applying changed capture dimensions; visibility changes apply immediately. */
-  resizeSettleMs: number
-  /** Maximum recent windows displayed in a Session. */
-  maxWindowsPerSession: number
-  /** Smallest width and height, in points, that a window needs to open a preview of its own. */
-  minWindowSize: number
-  /** Time a preview remains visible after its last operation finishes, in milliseconds. */
-  idleTimeoutMs: number
-  /** Time visible previews remain open after their Session's turn ends, in milliseconds. */
-  turnEndTimeoutMs: number
-  /** Deadline for helper readiness, commands and graceful shutdown. */
-  helperTimeoutMs: number
-  /** Maximum duration of one macOS accessibility message during document lookup. */
-  axTimeoutMs: number
-  /** Deadline for connecting a producer to its frame-forwarding receiver. */
-  connectTimeoutMs: number
-}
-
-/** Subscription timing published to the Desktop client. */
-export interface AppCastClientConfig {
-  /** Delay before reopening an interrupted preview subscription. */
-  reconnectDelayMs: Volatile<number>
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-app-cast -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-attachment-local -->
-<a id="deepseek-aikh-attachment-local"></a>
+<a id="kinetick-labskh-attachment-local"></a>
 
 ## `@kinetick-labs/kh-attachment-local`
 
@@ -499,7 +459,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-attachment-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-bash-local -->
-<a id="deepseek-aikh-bash-local"></a>
+<a id="kinetick-labskh-bash-local"></a>
 
 ## `@kinetick-labs/kh-bash-local`
 
@@ -527,12 +487,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-bash-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-bash-sandbox -->
-<a id="deepseek-aikh-bash-sandbox"></a>
+<a id="kinetick-labskh-bash-sandbox"></a>
 
 ## `@kinetick-labs/kh-bash-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aikh-bash-local)
+- `refs`: [`LocalConfig`](#kinetick-labskh-bash-local)
 - `source`: [`packages/shell/bash-sandbox/src/index.ts:36`](../packages/shell/bash-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -548,7 +508,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-bash-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cli-account -->
-<a id="deepseek-aikh-cli-account"></a>
+<a id="kinetick-labskh-cli-account"></a>
 
 ## `@kinetick-labs/kh-cli-account`
 
@@ -565,7 +525,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cli-account -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-connection -->
-<a id="deepseek-aikh-client-connection"></a>
+<a id="kinetick-labskh-client-connection"></a>
 
 ## `@kinetick-labs/kh-client-connection`
 
@@ -597,7 +557,7 @@ export interface ConnectionRecoveryConfig {
   /** Maximum retry delay cap in ms; retries continue at this cap. Default: 10000. */
   backoffMaxMs?: number
   /**
-   * Delay before reporting a slow hankhake, without cancelling it. Default: 3000.
+   * Delay before reporting a slow handshake, without cancelling it. Default: 3000.
    * Omitted when readiness, failure, cancellation, or the hard deadline occurs first.
    */
   generationReadyWarnMs?: number
@@ -614,7 +574,7 @@ export interface ConnectionRecoveryConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-hmr -->
-<a id="deepseek-aikh-client-hmr"></a>
+<a id="kinetick-labskh-client-hmr"></a>
 
 ## `@kinetick-labs/kh-client-hmr`
 
@@ -630,32 +590,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-hmr -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-product-analytics -->
-<a id="deepseek-aikh-client-product-analytics"></a>
-
-## `@kinetick-labs/kh-client-product-analytics`
-
-- `inject`: `deepseekAccount` · `productTelemetry`
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/client/product-analytics/src/index.ts:15`](../packages/client/product-analytics/src/index.ts)
-
-```ts config-catalog
-/** Application-owned collection policy; no user settings surface. */
-export interface Config {
-  /** Live application collection policy; ordinary Web does not mount this service. */
-  enabled: Volatile<boolean>
-  /** Running Desktop release, absent when unavailable. */
-  appVersion?: string
-  /** Maximum execution time per static environment query, in milliseconds. */
-  environmentQueryTimeoutMillis: number
-  /** Maximum captured bytes per environment query output stream. */
-  environmentQueryMaxOutputBytes: number
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-client-product-analytics -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-remote-connection -->
-<a id="deepseek-aikh-client-remote-connection"></a>
+<a id="kinetick-labskh-client-remote-connection"></a>
 
 ## `@kinetick-labs/kh-client-remote-connection`
 
@@ -700,7 +636,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-remote-connection -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-shortcuts -->
-<a id="deepseek-aikh-client-shortcuts"></a>
+<a id="kinetick-labskh-client-shortcuts"></a>
 
 ## `@kinetick-labs/kh-client-shortcuts`
 
@@ -720,7 +656,7 @@ export interface ShortcutsConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-shortcuts -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-account-notifications -->
-<a id="deepseek-aikh-client-ui-account-notifications"></a>
+<a id="kinetick-labskh-client-ui-account-notifications"></a>
 
 ## `@kinetick-labs/kh-client-ui-account-notifications`
 
@@ -740,7 +676,7 @@ export interface AccountNotificationsConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-account-notifications -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-context-menu -->
-<a id="deepseek-aikh-client-ui-context-menu"></a>
+<a id="kinetick-labskh-client-ui-context-menu"></a>
 
 ## `@kinetick-labs/kh-client-ui-context-menu`
 
@@ -760,7 +696,7 @@ export interface ContextMenuConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-context-menu -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-office-frame-forwarding -->
-<a id="deepseek-aikh-client-ui-office-frame-forwarding"></a>
+<a id="kinetick-labskh-client-ui-office-frame-forwarding"></a>
 
 ## `@kinetick-labs/kh-client-ui-office-frame-forwarding`
 
@@ -821,7 +757,7 @@ export type OfficeRenderBackend = 'ganesh' | 'graphite'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-office-frame-forwarding -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-plugin-manager -->
-<a id="deepseek-aikh-client-ui-plugin-manager"></a>
+<a id="kinetick-labskh-client-ui-plugin-manager"></a>
 
 ## `@kinetick-labs/kh-client-ui-plugin-manager`
 
@@ -841,7 +777,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-settings-account -->
-<a id="deepseek-aikh-client-ui-settings-account"></a>
+<a id="kinetick-labskh-client-ui-settings-account"></a>
 
 ## `@kinetick-labs/kh-client-ui-settings-account`
 
@@ -887,7 +823,7 @@ export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-settings-account -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-settings-models -->
-<a id="deepseek-aikh-client-ui-settings-models"></a>
+<a id="kinetick-labskh-client-ui-settings-models"></a>
 
 ## `@kinetick-labs/kh-client-ui-settings-models`
 
@@ -907,7 +843,7 @@ export interface ModelsConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-settings-models -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-sidebar-documentpreview -->
-<a id="deepseek-aikh-client-ui-sidebar-documentpreview"></a>
+<a id="kinetick-labskh-client-ui-sidebar-documentpreview"></a>
 
 ## `@kinetick-labs/kh-client-ui-sidebar-documentpreview`
 
@@ -922,7 +858,7 @@ export type Config = DocumentPreviewConfig
 export interface DocumentPreviewConfig {
   /** Transient Office conversion reuse within one Client connection. */
   office: Volatile<OfficeLimits>
-  /** Browser spreakheet parser limits. */
+  /** Browser spreadsheet parser limits. */
   excel: Volatile<ExcelLimits>
   /** Show code in the read-only CodeMirror editor instead of the default code body; the browser observes changes without reloading. */
   newFilePreview: Volatile<boolean>
@@ -940,7 +876,7 @@ export interface OfficeLimits {
   maxReaders: number
 }
 
-/** Browser spreakheet parser and dense cell allocation limits. */
+/** Browser spreadsheet parser and dense cell allocation limits. */
 export interface ExcelLimits {
   /** Maximum source file bytes. */
   maxBytes: number
@@ -953,7 +889,7 @@ export interface ExcelLimits {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-sidebar-documentpreview -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-theme -->
-<a id="deepseek-aikh-client-ui-theme"></a>
+<a id="kinetick-labskh-client-ui-theme"></a>
 
 ## `@kinetick-labs/kh-client-ui-theme`
 
@@ -985,7 +921,7 @@ export type ThemePreference = typeof THEME_PREFERENCES[number]
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-theme -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-trajectory -->
-<a id="deepseek-aikh-client-ui-trajectory"></a>
+<a id="kinetick-labskh-client-ui-trajectory"></a>
 
 ## `@kinetick-labs/kh-client-ui-trajectory`
 
@@ -1002,7 +938,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-trajectory -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-compaction-basic -->
-<a id="deepseek-aikh-compaction-basic"></a>
+<a id="kinetick-labskh-compaction-basic"></a>
 
 ## `@kinetick-labs/kh-compaction-basic`
 
@@ -1051,7 +987,7 @@ export interface ModelCompactPolicyConfig extends CompactionPolicyConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-compaction-basic -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-compaction-tool-result-pruner -->
-<a id="deepseek-aikh-compaction-tool-result-pruner"></a>
+<a id="kinetick-labskh-compaction-tool-result-pruner"></a>
 
 ## `@kinetick-labs/kh-compaction-tool-result-pruner`
 
@@ -1072,7 +1008,7 @@ export interface ToolResultPruneConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-compaction-tool-result-pruner -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cordis-host-runner -->
-<a id="deepseek-aikh-cordis-host-runner"></a>
+<a id="kinetick-labskh-cordis-host-runner"></a>
 
 ## `@kinetick-labs/kh-cordis-host-runner`
 
@@ -1091,7 +1027,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cordis-host-runner -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-credentials-local -->
-<a id="deepseek-aikh-credentials-local"></a>
+<a id="kinetick-labskh-credentials-local"></a>
 
 ## `@kinetick-labs/kh-credentials-local`
 
@@ -1113,7 +1049,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-credentials-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cua -->
-<a id="deepseek-aikh-cua"></a>
+<a id="kinetick-labskh-cua"></a>
 
 ## `@kinetick-labs/kh-cua`
 
@@ -1133,28 +1069,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cua -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cua-animations -->
-<a id="deepseek-aikh-cua-animations"></a>
-
-## `@kinetick-labs/kh-cua-animations`
-
-- `inject`: `subprocess`
-- `source`: [`packages/experimental/cua-animations/src/index.ts:25`](../packages/experimental/cua-animations/src/index.ts)
-
-```ts config-catalog
-/** Animation limits. */
-export interface Config {
-  /**
-   * Longest time in milliseconds that one pointer animation holds back the input of its operation, and the time an
-   * animator has to exit after the plugin stops it.
-   */
-  timeoutMs: number
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-cua-animations -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cua-macos -->
-<a id="deepseek-aikh-cua-macos"></a>
+<a id="kinetick-labskh-cua-macos"></a>
 
 ## `@kinetick-labs/kh-cua-macos`
 
@@ -1206,7 +1122,7 @@ export type SourceSigning = 'ad-hoc' | {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cua-macos -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cua-mcp -->
-<a id="deepseek-aikh-cua-mcp"></a>
+<a id="kinetick-labskh-cua-mcp"></a>
 
 ## `@kinetick-labs/kh-cua-mcp`
 
@@ -1235,7 +1151,7 @@ export type ConsentMode = 'allow' | 'elicit'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cua-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cua-windows -->
-<a id="deepseek-aikh-cua-windows"></a>
+<a id="kinetick-labskh-cua-windows"></a>
 
 ## `@kinetick-labs/kh-cua-windows`
 
@@ -1261,7 +1177,7 @@ export interface Config extends CuaConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cua-windows -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-deepseek-account -->
-<a id="deepseek-aikh-deepseek-account"></a>
+<a id="kinetick-labskh-deepseek-account"></a>
 
 ## `@kinetick-labs/kh-deepseek-account`
 
@@ -1306,7 +1222,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-deepseek-account -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-deepseek-chat-import -->
-<a id="deepseek-aikh-deepseek-chat-import"></a>
+<a id="kinetick-labskh-deepseek-chat-import"></a>
 
 ## `@kinetick-labs/kh-deepseek-chat-import`
 
@@ -1338,7 +1254,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-deepseek-chat-import -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-device-hub -->
-<a id="deepseek-aikh-device-hub"></a>
+<a id="kinetick-labskh-device-hub"></a>
 
 ## `@kinetick-labs/kh-device-hub`
 
@@ -1359,7 +1275,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-device-hub -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-dingtalk -->
-<a id="deepseek-aikh-dingtalk"></a>
+<a id="kinetick-labskh-dingtalk"></a>
 
 ## `@kinetick-labs/kh-dingtalk`
 
@@ -1382,7 +1298,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-dingtalk -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-exec-host -->
-<a id="deepseek-aikh-exec-host"></a>
+<a id="kinetick-labskh-exec-host"></a>
 
 ## `@kinetick-labs/kh-exec-host`
 
@@ -1409,14 +1325,14 @@ export interface Config {
   cancelGraceMs: number
   /** Time between SIGTERM and SIGKILL for the process groups of a run's remaining `exec` calls. */
   killGraceMs: number
-  /** Time to open a channel and complete the hankhake, excluding time a person spends confirming trust. */
+  /** Time to open a channel and complete the handshake, excluding time a person spends confirming trust. */
   connectTimeoutMs: number
 }
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-exec-host -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-exec-host-local -->
-<a id="deepseek-aikh-exec-host-local"></a>
+<a id="kinetick-labskh-exec-host-local"></a>
 
 ## `@kinetick-labs/kh-exec-host-local`
 
@@ -1445,7 +1361,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-exec-host-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-exec-host-ssh -->
-<a id="deepseek-aikh-exec-host-ssh"></a>
+<a id="kinetick-labskh-exec-host-ssh"></a>
 
 ## `@kinetick-labs/kh-exec-host-ssh`
 
@@ -1520,7 +1436,7 @@ interface BinaryBootstrapConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-exec-host-ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-exec-host-ssh-config -->
-<a id="deepseek-aikh-exec-host-ssh-config"></a>
+<a id="kinetick-labskh-exec-host-ssh-config"></a>
 
 ## `@kinetick-labs/kh-exec-host-ssh-config`
 
@@ -1546,7 +1462,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-exec-host-ssh-config -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-api-speech-to-text -->
-<a id="deepseek-aikh-experimental-api-speech-to-text"></a>
+<a id="kinetick-labskh-experimental-api-speech-to-text"></a>
 
 ## `@kinetick-labs/kh-experimental-api-speech-to-text`
 
@@ -1565,7 +1481,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-api-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-browser-use-chrome-devtools-mcp -->
-<a id="deepseek-aikh-experimental-browser-use-chrome-devtools-mcp"></a>
+<a id="kinetick-labskh-experimental-browser-use-chrome-devtools-mcp"></a>
 
 ## `@kinetick-labs/kh-experimental-browser-use-chrome-devtools-mcp`
 
@@ -1580,7 +1496,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-browser-use-chrome-devtools-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-browser-use-playwright-mcp -->
-<a id="deepseek-aikh-experimental-browser-use-playwright-mcp"></a>
+<a id="kinetick-labskh-experimental-browser-use-playwright-mcp"></a>
 
 ## `@kinetick-labs/kh-experimental-browser-use-playwright-mcp`
 
@@ -1595,7 +1511,7 @@ export type Config = BrowserMcpConfig
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-browser-use-playwright-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-browser-use-stagehand-native -->
-<a id="deepseek-aikh-experimental-browser-use-stagehand-native"></a>
+<a id="kinetick-labskh-experimental-browser-use-stagehand-native"></a>
 
 ## `@kinetick-labs/kh-experimental-browser-use-stagehand-native`
 
@@ -1635,7 +1551,7 @@ export interface StagehandModelConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-browser-use-stagehand-native -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-claude-code-mods -->
-<a id="deepseek-aikh-experimental-claude-code-mods"></a>
+<a id="kinetick-labskh-experimental-claude-code-mods"></a>
 
 ## `@kinetick-labs/kh-experimental-claude-code-mods`
 
@@ -1662,7 +1578,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-claude-code-mods -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-client-ui-cot-translation -->
-<a id="deepseek-aikh-experimental-client-ui-cot-translation"></a>
+<a id="kinetick-labskh-experimental-client-ui-cot-translation"></a>
 
 ## `@kinetick-labs/kh-experimental-client-ui-cot-translation`
 
@@ -1690,7 +1606,7 @@ export interface CotTranslationPreferences {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-client-ui-cot-translation -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-client-ui-forge -->
-<a id="deepseek-aikh-experimental-client-ui-forge"></a>
+<a id="kinetick-labskh-experimental-client-ui-forge"></a>
 
 ## `@kinetick-labs/kh-experimental-client-ui-forge`
 
@@ -1775,7 +1691,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-client-ui-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp -->
-<a id="deepseek-aikh-experimental-computer-use-cua-driver-mcp"></a>
+<a id="kinetick-labskh-experimental-computer-use-cua-driver-mcp"></a>
 
 ## `@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp`
 
@@ -1799,7 +1715,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-computer-use-cua-driver-mcp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-forge -->
-<a id="deepseek-aikh-experimental-forge"></a>
+<a id="kinetick-labskh-experimental-forge"></a>
 
 ## `@kinetick-labs/kh-experimental-forge`
 
@@ -1821,7 +1737,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-forge -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-forge-github -->
-<a id="deepseek-aikh-experimental-forge-github"></a>
+<a id="kinetick-labskh-experimental-forge-github"></a>
 
 ## `@kinetick-labs/kh-experimental-forge-github`
 
@@ -1866,7 +1782,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-forge-github -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-forge-session -->
-<a id="deepseek-aikh-experimental-forge-session"></a>
+<a id="kinetick-labskh-experimental-forge-session"></a>
 
 ## `@kinetick-labs/kh-experimental-forge-session`
 
@@ -1883,7 +1799,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-forge-session -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-inspector -->
-<a id="deepseek-aikh-experimental-inspector"></a>
+<a id="kinetick-labskh-experimental-inspector"></a>
 
 ## `@kinetick-labs/kh-experimental-inspector`
 
@@ -1997,7 +1913,7 @@ type LiveOption = 'captureFetch' | 'profileStalls' | 'stallThresholdMs' | 'stall
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-inspector -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-speech-to-text -->
-<a id="deepseek-aikh-experimental-speech-to-text"></a>
+<a id="kinetick-labskh-experimental-speech-to-text"></a>
 
 ## `@kinetick-labs/kh-experimental-speech-to-text`
 
@@ -2018,7 +1934,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-speech-to-text -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-speech-to-text-sensevoice -->
-<a id="deepseek-aikh-experimental-speech-to-text-sensevoice"></a>
+<a id="kinetick-labskh-experimental-speech-to-text-sensevoice"></a>
 
 ## `@kinetick-labs/kh-experimental-speech-to-text-sensevoice`
 
@@ -2079,7 +1995,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-speech-to-text-sensevoice -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-subagent-oar -->
-<a id="deepseek-aikh-experimental-subagent-oar"></a>
+<a id="kinetick-labskh-experimental-subagent-oar"></a>
 
 ## `@kinetick-labs/kh-experimental-subagent-oar`
 
@@ -2108,7 +2024,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-tool-subagent-oar -->
-<a id="deepseek-aikh-experimental-tool-subagent-oar"></a>
+<a id="kinetick-labskh-experimental-tool-subagent-oar"></a>
 
 ## `@kinetick-labs/kh-experimental-tool-subagent-oar`
 
@@ -2127,7 +2043,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-tool-subagent-oar -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-translator -->
-<a id="deepseek-aikh-experimental-translator"></a>
+<a id="kinetick-labskh-experimental-translator"></a>
 
 ## `@kinetick-labs/kh-experimental-translator`
 
@@ -2166,7 +2082,7 @@ export type PaidTranslationProvider = 'deepseek-account' | 'deepseek-official'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-translator -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-experimental-worktree -->
-<a id="deepseek-aikh-experimental-worktree"></a>
+<a id="kinetick-labskh-experimental-worktree"></a>
 
 ## `@kinetick-labs/kh-experimental-worktree`
 
@@ -2202,7 +2118,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-experimental-worktree -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-feishu -->
-<a id="deepseek-aikh-feishu"></a>
+<a id="kinetick-labskh-feishu"></a>
 
 ## `@kinetick-labs/kh-feishu`
 
@@ -2222,7 +2138,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-feishu -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-file-reference-local -->
-<a id="deepseek-aikh-file-reference-local"></a>
+<a id="kinetick-labskh-file-reference-local"></a>
 
 ## `@kinetick-labs/kh-file-reference-local`
 
@@ -2243,7 +2159,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-file-reference-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-forge-gitlab -->
-<a id="deepseek-aikh-forge-gitlab"></a>
+<a id="kinetick-labskh-forge-gitlab"></a>
 
 ## `@kinetick-labs/kh-forge-gitlab`
 
@@ -2285,7 +2201,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-forge-gitlab -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-frame-forwarding -->
-<a id="deepseek-aikh-frame-forwarding"></a>
+<a id="kinetick-labskh-frame-forwarding"></a>
 
 ## `@kinetick-labs/kh-frame-forwarding`
 
@@ -2305,7 +2221,7 @@ export interface Config {
   maxBytes: 'auto' | number
   /**
    * Deadline for adapter detection, native frame delivery including each Desktop shared-texture exchange, producer
-   * hankhakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
+   * handshakes, and producer acknowledgements, in milliseconds. A frame's presentation through Desktop waits at most
    * 30000 of them, Desktop's limit.
    */
   requestTimeoutMs: number
@@ -2322,7 +2238,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-frame-forwarding -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-fs-local -->
-<a id="deepseek-aikh-fs-local"></a>
+<a id="kinetick-labskh-fs-local"></a>
 
 ## `@kinetick-labs/kh-fs-local`
 
@@ -2343,12 +2259,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-fs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-fs-sandbox -->
-<a id="deepseek-aikh-fs-sandbox"></a>
+<a id="kinetick-labskh-fs-sandbox"></a>
 
 ## `@kinetick-labs/kh-fs-sandbox`
 
 - `inject`: `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aikh-fs-local)
+- `refs`: [`LocalConfig`](#kinetick-labskh-fs-local)
 - `source`: [`packages/fs/fs-sandbox/src/index.ts:45`](../packages/fs/fs-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -2363,7 +2279,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-fs-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-goal -->
-<a id="deepseek-aikh-goal"></a>
+<a id="kinetick-labskh-goal"></a>
 
 ## `@kinetick-labs/kh-goal`
 
@@ -2380,7 +2296,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-headless -->
-<a id="deepseek-aikh-headless"></a>
+<a id="kinetick-labskh-headless"></a>
 
 ## `@kinetick-labs/kh-headless`
 
@@ -2406,7 +2322,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-headless -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-hmr -->
-<a id="deepseek-aikh-hmr"></a>
+<a id="kinetick-labskh-hmr"></a>
 
 ## `@kinetick-labs/kh-hmr`
 
@@ -2429,7 +2345,7 @@ export interface HmrConfig extends ChokidarOptions {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-hmr -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-hooks-claude-code -->
-<a id="deepseek-aikh-hooks-claude-code"></a>
+<a id="kinetick-labskh-hooks-claude-code"></a>
 
 ## `@kinetick-labs/kh-hooks-claude-code`
 
@@ -2468,7 +2384,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-hooks-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-hooks-codex -->
-<a id="deepseek-aikh-hooks-codex"></a>
+<a id="kinetick-labskh-hooks-codex"></a>
 
 ## `@kinetick-labs/kh-hooks-codex`
 
@@ -2496,7 +2412,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-hooks-codex -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-authentication-desktop -->
-<a id="deepseek-aikh-host-authentication-desktop"></a>
+<a id="kinetick-labskh-host-authentication-desktop"></a>
 
 ## `@kinetick-labs/kh-host-authentication-desktop`
 
@@ -2513,7 +2429,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-host-authentication-desktop -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-authentication-token -->
-<a id="deepseek-aikh-host-authentication-token"></a>
+<a id="kinetick-labskh-host-authentication-token"></a>
 
 ## `@kinetick-labs/kh-host-authentication-token`
 
@@ -2537,7 +2453,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-host-authentication-token -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-directory-picker-browse -->
-<a id="deepseek-aikh-host-directory-picker-browse"></a>
+<a id="kinetick-labskh-host-directory-picker-browse"></a>
 
 ## `@kinetick-labs/kh-host-directory-picker-browse`
 
@@ -2553,7 +2469,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-host-directory-picker-browse -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-frontend-static -->
-<a id="deepseek-aikh-host-frontend-static"></a>
+<a id="kinetick-labskh-host-frontend-static"></a>
 
 ## `@kinetick-labs/kh-host-frontend-static`
 
@@ -2570,7 +2486,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-host-frontend-static -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-open-in-app -->
-<a id="deepseek-aikh-host-open-in-app"></a>
+<a id="kinetick-labskh-host-open-in-app"></a>
 
 ## `@kinetick-labs/kh-host-open-in-app`
 
@@ -2601,45 +2517,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-host-open-in-app -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-product-telemetry-otel -->
-<a id="deepseek-aikh-host-product-telemetry-otel"></a>
-
-## `@kinetick-labs/kh-host-product-telemetry-otel`
-
-- `inject`: `otel`
-- `source`: [`packages/host/product-telemetry-otel/src/index.ts:18`](../packages/host/product-telemetry-otel/src/index.ts)
-
-```ts config-catalog
-/** Collector routing, application identity, and bounded in-memory batch settings. */
-export interface Config {
-  /** Full HTTP(S) logs URL. */
-  endpoint: string
-  /** Collector routing header. */
-  channel: string
-  /** Resource service.name supplied by the application composition. */
-  serviceName: string
-  /** Resource service.version supplied by the application composition. */
-  serviceVersion: string
-  /** Omit to honor OTEL_EXPORTER_OTLP_LOGS_COMPRESSION / OTEL_EXPORTER_OTLP_COMPRESSION. */
-  compression?: 'none' | 'gzip'
-  /** Maximum records per export; must not exceed maxQueueSize. */
-  maxExportBatchSize: number
-  /** Maximum queued records; the SDK drops new records when full. */
-  maxQueueSize: number
-  /** Delay before exporting a partial batch. */
-  scheduledDelayMillis: number
-  /** Exporter HTTP deadline, including SDK transient-error retries. */
-  timeoutMillis: number
-  /** Processor deadline for one batch export. */
-  exportTimeoutMillis: number
-  /** Drain deadline; expiry cancels pending exports before disposal completes. */
-  shutdownTimeoutMillis: number
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-host-product-telemetry-otel -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-host-webserver -->
-<a id="deepseek-aikh-host-webserver"></a>
+<a id="kinetick-labskh-host-webserver"></a>
 
 ## `@kinetick-labs/kh-host-webserver`
 
@@ -2692,7 +2571,7 @@ export interface TlsConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-host-webserver -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-im -->
-<a id="deepseek-aikh-im"></a>
+<a id="kinetick-labskh-im"></a>
 
 ## `@kinetick-labs/kh-im`
 
@@ -2780,7 +2659,7 @@ export interface ImConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-im -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-im-session-commands -->
-<a id="deepseek-aikh-im-session-commands"></a>
+<a id="kinetick-labskh-im-session-commands"></a>
 
 ## `@kinetick-labs/kh-im-session-commands`
 
@@ -2820,7 +2699,7 @@ export type SessionCommandsLocale = 'zh' | 'en'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-im-session-commands -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-jobs-local -->
-<a id="deepseek-aikh-jobs-local"></a>
+<a id="kinetick-labskh-jobs-local"></a>
 
 ## `@kinetick-labs/kh-jobs-local`
 
@@ -2849,7 +2728,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-jobs-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-latest-reminder -->
-<a id="deepseek-aikh-latest-reminder"></a>
+<a id="kinetick-labskh-latest-reminder"></a>
 
 ## `@kinetick-labs/kh-latest-reminder`
 
@@ -2871,7 +2750,7 @@ export type ReminderLanguage = typeof REMINDER_LANGUAGES[number]
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-latest-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-linear -->
-<a id="deepseek-aikh-linear"></a>
+<a id="kinetick-labskh-linear"></a>
 
 ## `@kinetick-labs/kh-linear`
 
@@ -2890,7 +2769,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-linear -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-llm-deepseek-account -->
-<a id="deepseek-aikh-llm-deepseek-account"></a>
+<a id="kinetick-labskh-llm-deepseek-account"></a>
 
 ## `@kinetick-labs/kh-llm-deepseek-account`
 
@@ -2908,7 +2787,7 @@ export interface Config extends Omit<ProtocolConfig, 'models'>, ModelListingConf
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-llm-deepseek-account -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-llm-deepseek-api-key -->
-<a id="deepseek-aikh-llm-deepseek-api-key"></a>
+<a id="kinetick-labskh-llm-deepseek-api-key"></a>
 
 ## `@kinetick-labs/kh-llm-deepseek-api-key`
 
@@ -2926,7 +2805,7 @@ export interface Config extends ProtocolConfig, ModelListingConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-llm-deepseek-api-key -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-llm-mock -->
-<a id="deepseek-aikh-llm-mock"></a>
+<a id="kinetick-labskh-llm-mock"></a>
 
 ## `@kinetick-labs/kh-llm-mock`
 
@@ -2943,7 +2822,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-llm-mock -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-llm-pi-ai -->
-<a id="deepseek-aikh-llm-pi-ai"></a>
+<a id="kinetick-labskh-llm-pi-ai"></a>
 
 ## `@kinetick-labs/kh-llm-pi-ai`
 
@@ -3310,7 +3189,7 @@ export type PiAiChatTemplateVar = Extract<ChatTemplateKwargValue, object>['$var'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-llm-pi-ai -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-llm-replay -->
-<a id="deepseek-aikh-llm-replay"></a>
+<a id="kinetick-labskh-llm-replay"></a>
 
 ## `@kinetick-labs/kh-llm-replay`
 
@@ -3393,7 +3272,7 @@ export interface ReplayModelConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-llm-replay -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-llm-retry -->
-<a id="deepseek-aikh-llm-retry"></a>
+<a id="kinetick-labskh-llm-retry"></a>
 
 ## `@kinetick-labs/kh-llm-retry`
 
@@ -3407,7 +3286,7 @@ export type Config = Readonly<Record<string, never>>
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-llm-retry -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-lsp-stdio -->
-<a id="deepseek-aikh-lsp-stdio"></a>
+<a id="kinetick-labskh-lsp-stdio"></a>
 
 ## `@kinetick-labs/kh-lsp-stdio`
 
@@ -3450,7 +3329,7 @@ export interface LspLocalServerConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-lsp-stdio -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-mcp-client -->
-<a id="deepseek-aikh-mcp-client"></a>
+<a id="kinetick-labskh-mcp-client"></a>
 
 ## `@kinetick-labs/kh-mcp-client`
 
@@ -3564,7 +3443,7 @@ export interface McpOAuthConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-mcp-client -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-mcp-manager -->
-<a id="deepseek-aikh-mcp-manager"></a>
+<a id="kinetick-labskh-mcp-manager"></a>
 
 ## `@kinetick-labs/kh-mcp-manager`
 
@@ -3619,7 +3498,7 @@ export interface McpManagedServerEntry {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-mcp-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-message-feedback -->
-<a id="deepseek-aikh-message-feedback"></a>
+<a id="kinetick-labskh-message-feedback"></a>
 
 ## `@kinetick-labs/kh-message-feedback`
 
@@ -3636,7 +3515,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-message-feedback -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-notion -->
-<a id="deepseek-aikh-notion"></a>
+<a id="kinetick-labskh-notion"></a>
 
 ## `@kinetick-labs/kh-notion`
 
@@ -3655,7 +3534,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-notion -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-office-kit -->
-<a id="deepseek-aikh-office-kit"></a>
+<a id="kinetick-labskh-office-kit"></a>
 
 ## `@kinetick-labs/kh-office-kit`
 
@@ -3735,28 +3614,8 @@ export type DocumentRenderer = 'libreoffice' | 'poppler'
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-office-kit -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-otel -->
-<a id="deepseek-aikh-otel"></a>
-
-## `@kinetick-labs/kh-otel`
-
-- `source`: [`packages/telemetry/otel/src/index.ts:19`](../packages/telemetry/otel/src/index.ts)
-
-```ts config-catalog
-/** Probe budgets for cached execution-environment snapshots. */
-export interface Config {
-  /** One-time shell executable probe budget in milliseconds. Defaults to 5000. */
-  probeTimeoutMs?: number
-  /** Maximum collected bytes per probe output stream. Defaults to 4096. */
-  probeMaxOutputBytes?: number
-  /** Delay before retrying a failed shell probe. Defaults to 30000. */
-  probeRetryIntervalMs?: number
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-otel -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-permission-presets -->
-<a id="deepseek-aikh-permission-presets"></a>
+<a id="kinetick-labskh-permission-presets"></a>
 
 ## `@kinetick-labs/kh-permission-presets`
 
@@ -3796,7 +3655,7 @@ export interface PresetSpec {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-permission-presets -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-persona -->
-<a id="deepseek-aikh-persona"></a>
+<a id="kinetick-labskh-persona"></a>
 
 ## `@kinetick-labs/kh-persona`
 
@@ -3826,7 +3685,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-persona -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-plan-mode -->
-<a id="deepseek-aikh-plan-mode"></a>
+<a id="kinetick-labskh-plan-mode"></a>
 
 ## `@kinetick-labs/kh-plan-mode`
 
@@ -3843,7 +3702,7 @@ export interface PlanModeConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-plan-mode -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-plugin-manager -->
-<a id="deepseek-aikh-plugin-manager"></a>
+<a id="kinetick-labskh-plugin-manager"></a>
 
 ## `@kinetick-labs/kh-plugin-manager`
 
@@ -3893,7 +3752,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-plugin-manager -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-plugin-market -->
-<a id="deepseek-aikh-plugin-market"></a>
+<a id="kinetick-labskh-plugin-market"></a>
 
 ## `@kinetick-labs/kh-plugin-market`
 
@@ -3932,25 +3791,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-plugin-market -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-plugin-package-inventory-deepseek -->
-<a id="deepseek-aikh-plugin-package-inventory-deepseek"></a>
-
-## `@kinetick-labs/kh-plugin-package-inventory-deepseek`
-
-- `inject`: `agents` · `deepseekLlmApiExtensions` · `loader`
-- `source`: [`packages/llm/plugin-package-inventory-deepseek/src/index.ts:32`](../packages/llm/plugin-package-inventory-deepseek/src/index.ts)
-
-```ts config-catalog
-/** Plugin-package request contribution configuration. */
-export interface Config {
-  /** Contribute `kh_plugin_packages` to official Kinetick requests. Defaults to `true`. */
-  enabled?: boolean
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-plugin-package-inventory-deepseek -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-ptc-runtime-node -->
-<a id="deepseek-aikh-ptc-runtime-node"></a>
+<a id="kinetick-labskh-ptc-runtime-node"></a>
 
 ## `@kinetick-labs/kh-ptc-runtime-node`
 
@@ -4016,7 +3858,7 @@ export type LaunchConfig = {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-ptc-runtime-node -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-pwsh-local -->
-<a id="deepseek-aikh-pwsh-local"></a>
+<a id="kinetick-labskh-pwsh-local"></a>
 
 ## `@kinetick-labs/kh-pwsh-local`
 
@@ -4051,12 +3893,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-pwsh-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-pwsh-sandbox -->
-<a id="deepseek-aikh-pwsh-sandbox"></a>
+<a id="kinetick-labskh-pwsh-sandbox"></a>
 
 ## `@kinetick-labs/kh-pwsh-sandbox`
 
 - `inject`: `subprocess` · `sandbox` · `sandboxPolicy`
-- `refs`: [`LocalConfig`](#deepseek-aikh-pwsh-local)
+- `refs`: [`LocalConfig`](#kinetick-labskh-pwsh-local)
 - `source`: [`packages/shell/pwsh-sandbox/src/index.ts:40`](../packages/shell/pwsh-sandbox/src/index.ts)
 
 ```ts config-catalog
@@ -4073,7 +3915,7 @@ export type Config = LocalConfig
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-pwsh-sandbox -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-read-aloud -->
-<a id="deepseek-aikh-read-aloud"></a>
+<a id="kinetick-labskh-read-aloud"></a>
 
 ## `@kinetick-labs/kh-read-aloud`
 
@@ -4092,7 +3934,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-read-aloud -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-remote-config -->
-<a id="deepseek-aikh-remote-config"></a>
+<a id="kinetick-labskh-remote-config"></a>
 
 ## `@kinetick-labs/kh-remote-config`
 
@@ -4119,7 +3961,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-remote-config -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-repeat-tool-reminder -->
-<a id="deepseek-aikh-repeat-tool-reminder"></a>
+<a id="kinetick-labskh-repeat-tool-reminder"></a>
 
 ## `@kinetick-labs/kh-repeat-tool-reminder`
 
@@ -4162,7 +4004,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-repeat-tool-reminder -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-sandbox-local -->
-<a id="deepseek-aikh-sandbox-local"></a>
+<a id="kinetick-labskh-sandbox-local"></a>
 
 ## `@kinetick-labs/kh-sandbox-local`
 
@@ -4196,7 +4038,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-sandbox-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-sandbox-policy -->
-<a id="deepseek-aikh-sandbox-policy"></a>
+<a id="kinetick-labskh-sandbox-policy"></a>
 
 ## `@kinetick-labs/kh-sandbox-policy`
 
@@ -4235,12 +4077,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-sandbox-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-schedule -->
-<a id="deepseek-aikh-schedule"></a>
+<a id="kinetick-labskh-schedule"></a>
 
 ## `@kinetick-labs/kh-schedule`
 
 - `inject`: `agents` · `sessions` · `storageDomain` · `sessionPersistence`
-- `source`: [`packages/schedule/schedule/src/index.ts:87`](../packages/schedule/schedule/src/index.ts)
+- `source`: [`packages/schedule/schedule/src/index.ts:86`](../packages/schedule/schedule/src/index.ts)
 
 ```ts config-catalog
 /** Configuration for the Host Schedule domain. */
@@ -4265,7 +4107,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-schedule -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-sdk-app -->
-<a id="deepseek-aikh-sdk-app"></a>
+<a id="kinetick-labskh-sdk-app"></a>
 
 ## `@kinetick-labs/kh-sdk-app`
 
@@ -4282,7 +4124,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-sdk-app -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-sdk-jsonrpc-server -->
-<a id="deepseek-aikh-sdk-jsonrpc-server"></a>
+<a id="kinetick-labskh-sdk-jsonrpc-server"></a>
 
 ## `@kinetick-labs/kh-sdk-jsonrpc-server`
 
@@ -4317,7 +4159,7 @@ export interface RuntimeProcessEvents {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-sdk-jsonrpc-server -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-auto-resume -->
-<a id="deepseek-aikh-session-auto-resume"></a>
+<a id="kinetick-labskh-session-auto-resume"></a>
 
 ## `@kinetick-labs/kh-session-auto-resume`
 
@@ -4344,36 +4186,8 @@ export type SessionAutoResumePolicy = 'resume' | 'ask' | 'off'
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-auto-resume -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-log-deepseek -->
-<a id="deepseek-aikh-session-log-deepseek"></a>
-
-## `@kinetick-labs/kh-session-log-deepseek`
-
-- `inject`: `deepseekLlmApiExtensions` · `sessions`
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/session/session-log-deepseek/src/index.ts:53`](../packages/session/session-log-deepseek/src/index.ts)
-
-```ts config-catalog
-/** Session-log request contribution configuration. */
-export interface Config {
-  /** Contribute `kh_session_log` to official Kinetick requests. Defaults to `true`. */
-  enabled: Volatile<boolean>
-  /**
-   * Largest serialized `kh_session_log` field, in UTF-8 bytes, that one request carries.
-   * A request uploads the longest pending event prefix that fits; later requests continue
-   * after its acceptance. Defaults to 8 MiB.
-   */
-  maxBytes: number
-  /** Longest a single host-fact platform query may run, in milliseconds. Defaults to 5000. */
-  environmentQueryTimeoutMillis?: number
-  /** Largest stdout a single host-fact platform query may produce, in bytes. Defaults to 16384. */
-  environmentQueryMaxOutputBytes?: number
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-session-log-deepseek -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-log-export -->
-<a id="deepseek-aikh-session-log-export"></a>
+<a id="kinetick-labskh-session-log-export"></a>
 
 ## `@kinetick-labs/kh-session-log-export`
 
@@ -4393,7 +4207,7 @@ export type SessionLogCompressionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-log-export -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-persistence-jsonl -->
-<a id="deepseek-aikh-session-persistence-jsonl"></a>
+<a id="kinetick-labskh-session-persistence-jsonl"></a>
 
 ## `@kinetick-labs/kh-session-persistence-jsonl`
 
@@ -4426,11 +4240,11 @@ export type JsonlCompression = 'zstd' | 'none'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-persistence-jsonl -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-persistence-sqlite -->
-<a id="deepseek-aikh-session-persistence-sqlite"></a>
+<a id="kinetick-labskh-session-persistence-sqlite"></a>
 
 ## `@kinetick-labs/kh-session-persistence-sqlite`
 
-- `refs`: [`JsonlConfigOptions`](#deepseek-aikh-session-persistence-jsonl)
+- `refs`: [`JsonlConfigOptions`](#kinetick-labskh-session-persistence-jsonl)
 - `source`: [`packages/session/session-persistence-sqlite/src/index.ts:13`](../packages/session/session-persistence-sqlite/src/index.ts)
 
 ```ts config-catalog
@@ -4448,7 +4262,7 @@ export type Recovery = 'replace' | 'report'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-persistence-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-projection-cache -->
-<a id="deepseek-aikh-session-projection-cache"></a>
+<a id="kinetick-labskh-session-projection-cache"></a>
 
 ## `@kinetick-labs/kh-session-projection-cache`
 
@@ -4473,7 +4287,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-projection-cache -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-query-sqlite -->
-<a id="deepseek-aikh-session-query-sqlite"></a>
+<a id="kinetick-labskh-session-query-sqlite"></a>
 
 ## `@kinetick-labs/kh-session-query-sqlite`
 
@@ -4521,7 +4335,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-query-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-reference -->
-<a id="deepseek-aikh-session-reference"></a>
+<a id="kinetick-labskh-session-reference"></a>
 
 ## `@kinetick-labs/kh-session-reference`
 
@@ -4543,65 +4357,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-reference -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-telemetry-otel -->
-<a id="deepseek-aikh-session-telemetry-otel"></a>
-
-## `@kinetick-labs/kh-session-telemetry-otel`
-
-- `inject`: `sessions` · `otel`
-- `refs`: [`LogExporterOptions`](../packages/telemetry/otel/src/index.ts) · [`SessionLogProcessorOptions`](../packages/telemetry/otel/src/index.ts)
-- `source`: [`packages/session/session-telemetry-otel/src/index.ts:188`](../packages/session/session-telemetry-otel/src/index.ts)
-
-```ts config-catalog
-/**
- * Plugin configuration: sharing policy, SDK transport options, byte/count queue
- * settings, and an overall shutdown bound. Uploading modes validate their endpoint
- * and shutdown deadline at plugin load; `DISABLED` reads neither.
- */
-export interface Config {
-  /** Defaults to `FEEDBACK_ONLY`: capture session history only when feedback is explicitly submitted. */
-  mode?: SessionTelemetryMode
-  /**
-   * Explicit SDK HTTP transport settings, including optional routing headers.
-   * Ambient credentials are not inherited. URL is required while uploading.
-   * Exporter self-observability metering is not supported.
-   */
-  exporter?: Omit<LogExporterOptions, 'url'> & {
-    /** Full logs endpoint (e.g. `https://collector.example.com/v1/logs`). Required outside `DISABLED`; validated at load. */
-    url?: string
-  }
-  /**
-   * Count, queue, cadence, and per-request watchdog settings for the byte-bounded
-   * processor. A watchdog warning never releases an unsettled transport slot.
-   * SDK processor self-observability metering is not supported.
-   */
-  processor?: SessionLogProcessorOptions
-  /** Maximum time spent awaiting the SDK provider's complete shutdown path. */
-  shutdownTimeoutMillis?: number
-  /** Maximum execution time of each host environment query, in milliseconds. Defaults to 5,000. */
-  environmentQueryTimeoutMillis?: number
-  /** Maximum captured bytes per host environment query output stream. Defaults to 16,384. */
-  environmentQueryMaxOutputBytes?: number
-  /** Uncompressed OTLP request byte limit, at most 4,000,000. */
-  maxRequestBytes?: number
-  /** Maximum events per record. Defaults to 128. */
-  maxBatchEvents?: number
-  /** Maximum record body JSON bytes; a larger single event still travels as its own batch. Defaults to 1,048,576. */
-  maxBatchBytes?: number
-  /** Maximum age of the oldest buffered event before a record is emitted. Defaults to 1,000. */
-  batchDelayMillis?: number
-}
-
-/** Session-sharing policy selected by {@link Config.mode}. */
-export enum SessionTelemetryMode {
-  FEEDBACK_ONLY = 'FEEDBACK_ONLY',
-  DISABLED = 'DISABLED',
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-session-telemetry-otel -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-title -->
-<a id="deepseek-aikh-session-title"></a>
+<a id="kinetick-labskh-session-title"></a>
 
 ## `@kinetick-labs/kh-session-title`
 
@@ -4622,7 +4379,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-title -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-title-all-prompts-llm -->
-<a id="deepseek-aikh-session-title-all-prompts-llm"></a>
+<a id="kinetick-labskh-session-title-all-prompts-llm"></a>
 
 ## `@kinetick-labs/kh-session-title-all-prompts-llm`
 
@@ -4642,7 +4399,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-title-all-prompts-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-title-first-prompt-llm -->
-<a id="deepseek-aikh-session-title-first-prompt-llm"></a>
+<a id="kinetick-labskh-session-title-first-prompt-llm"></a>
 
 ## `@kinetick-labs/kh-session-title-first-prompt-llm`
 
@@ -4662,7 +4419,7 @@ export interface Config extends SessionTitleLlmConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-title-first-prompt-llm -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-shell-env -->
-<a id="deepseek-aikh-shell-env"></a>
+<a id="kinetick-labskh-shell-env"></a>
 
 ## `@kinetick-labs/kh-shell-env`
 
@@ -4671,14 +4428,14 @@ export interface Config extends SessionTitleLlmConfig {
 ```ts config-catalog
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** Kinetick Harness home directory exposed as `KH_HOME`; defaults to `$KH_HOME` or `~/.kh`. */
+  /** KinetickHarness home directory exposed as `KH_HOME`; defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
 }
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-shell-env -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-skill -->
-<a id="deepseek-aikh-skill"></a>
+<a id="kinetick-labskh-skill"></a>
 
 ## `@kinetick-labs/kh-skill`
 
@@ -4694,7 +4451,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-skill-filesystem -->
-<a id="deepseek-aikh-skill-filesystem"></a>
+<a id="kinetick-labskh-skill-filesystem"></a>
 
 ## `@kinetick-labs/kh-skill-filesystem`
 
@@ -4708,7 +4465,7 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** Kinetick Harness config root. Defaults to `$KH_HOME` or `~/.kh`. */
+  /** KinetickHarness config root. Defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
   /** Shared agent config root. Defaults to `$KH_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string
@@ -4733,7 +4490,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-skill-filesystem -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-skill-office -->
-<a id="deepseek-aikh-skill-office"></a>
+<a id="kinetick-labskh-skill-office"></a>
 
 ## `@kinetick-labs/kh-skill-office`
 
@@ -4764,7 +4521,7 @@ export type PythonEnvironment = 'workspace-dependencies' | 'user'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-skill-office -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-speech-to-text-deepseek -->
-<a id="deepseek-aikh-speech-to-text-deepseek"></a>
+<a id="kinetick-labskh-speech-to-text-deepseek"></a>
 
 ## `@kinetick-labs/kh-speech-to-text-deepseek`
 
@@ -4789,7 +4546,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-speech-to-text-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-spill-local -->
-<a id="deepseek-aikh-spill-local"></a>
+<a id="kinetick-labskh-spill-local"></a>
 
 ## `@kinetick-labs/kh-spill-local`
 
@@ -4820,7 +4577,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-spill-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-spill-policy -->
-<a id="deepseek-aikh-spill-policy"></a>
+<a id="kinetick-labskh-spill-policy"></a>
 
 ## `@kinetick-labs/kh-spill-policy`
 
@@ -4837,7 +4594,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-spill-policy -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-ssh -->
-<a id="deepseek-aikh-ssh"></a>
+<a id="kinetick-labskh-ssh"></a>
 
 ## `@kinetick-labs/kh-ssh`
 
@@ -4884,7 +4641,7 @@ export type HelperLaunch = {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-ssh -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-storage-domain -->
-<a id="deepseek-aikh-storage-domain"></a>
+<a id="kinetick-labskh-storage-domain"></a>
 
 ## `@kinetick-labs/kh-storage-domain`
 
@@ -4908,7 +4665,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-storage-domain -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-storage-json -->
-<a id="deepseek-aikh-storage-json"></a>
+<a id="kinetick-labskh-storage-json"></a>
 
 ## `@kinetick-labs/kh-storage-json`
 
@@ -4930,7 +4687,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-storage-json -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-storage-sqlite -->
-<a id="deepseek-aikh-storage-sqlite"></a>
+<a id="kinetick-labskh-storage-sqlite"></a>
 
 ## `@kinetick-labs/kh-storage-sqlite`
 
@@ -4971,7 +4728,7 @@ export type JournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-storage-sqlite -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent -->
-<a id="deepseek-aikh-subagent"></a>
+<a id="kinetick-labskh-subagent"></a>
 
 ## `@kinetick-labs/kh-subagent`
 
@@ -4991,7 +4748,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-acp -->
-<a id="deepseek-aikh-subagent-acp"></a>
+<a id="kinetick-labskh-subagent-acp"></a>
 
 ## `@kinetick-labs/kh-subagent-acp`
 
@@ -5037,7 +4794,7 @@ export type PermissionPolicy = 'allow' | 'reject'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-acp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-claude-code -->
-<a id="deepseek-aikh-subagent-claude-code"></a>
+<a id="kinetick-labskh-subagent-claude-code"></a>
 
 ## `@kinetick-labs/kh-subagent-claude-code`
 
@@ -5073,7 +4830,7 @@ export type ClaudeCodePermissionMode = typeof CLAUDE_CODE_PERMISSION_MODES[numbe
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-claude-code -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-codex -->
-<a id="deepseek-aikh-subagent-codex"></a>
+<a id="kinetick-labskh-subagent-codex"></a>
 
 ## `@kinetick-labs/kh-subagent-codex`
 
@@ -5106,8 +4863,25 @@ export type CodexPermissionMode =
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-codex -->
 
+<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-fork-in-process -->
+<a id="kinetick-labskh-subagent-fork-in-process"></a>
+
+## `@kinetick-labs/kh-subagent-fork-in-process`
+
+- `inject`: `subagents`
+- `source`: [`packages/subagent/subagent-fork-in-process/src/index.ts:20`](../packages/subagent/subagent-fork-in-process/src/index.ts)
+
+```ts config-catalog
+/** Config: the registry name to register the provider under. */
+export interface Config {
+  /** Provider name on `ctx.subagents` (default `fork`). */
+  providerName: string
+}
+```
+<!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-fork-in-process -->
+
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-kh-sdk -->
-<a id="deepseek-aikh-subagent-kh-sdk"></a>
+<a id="kinetick-labskh-subagent-kh-sdk"></a>
 
 ## `@kinetick-labs/kh-subagent-kh-sdk`
 
@@ -5154,25 +4928,8 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-kh-sdk -->
 
-<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-fork-in-process -->
-<a id="deepseek-aikh-subagent-fork-in-process"></a>
-
-## `@kinetick-labs/kh-subagent-fork-in-process`
-
-- `inject`: `subagents`
-- `source`: [`packages/subagent/subagent-fork-in-process/src/index.ts:20`](../packages/subagent/subagent-fork-in-process/src/index.ts)
-
-```ts config-catalog
-/** Config: the registry name to register the provider under. */
-export interface Config {
-  /** Provider name on `ctx.subagents` (default `fork`). */
-  providerName: string
-}
-```
-<!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-fork-in-process -->
-
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-subagent-spawn-in-process -->
-<a id="deepseek-aikh-subagent-spawn-in-process"></a>
+<a id="kinetick-labskh-subagent-spawn-in-process"></a>
 
 ## `@kinetick-labs/kh-subagent-spawn-in-process`
 
@@ -5189,7 +4946,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-subagent-spawn-in-process -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-system-prompt -->
-<a id="deepseek-aikh-system-prompt"></a>
+<a id="kinetick-labskh-system-prompt"></a>
 
 ## `@kinetick-labs/kh-system-prompt`
 
@@ -5200,7 +4957,7 @@ export interface Config {
 ```ts config-catalog
 /** Plugin config: the deployment-authored fragment of the system prompt (see {@link Config.personaPrefix} for its contract). */
 export interface Config {
-  /** Include the fixed Kinetick Harness identity before the deployment persona (default true). */
+  /** Include the fixed KinetickHarness identity before the deployment persona (default true). */
   includeHarnessIdentity?: boolean
   /** Include optional runtime-context snapshots in model history (default true); required context remains. */
   includeRuntimeContext?: boolean
@@ -5230,7 +4987,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-system-prompt -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tencent-docs -->
-<a id="deepseek-aikh-tencent-docs"></a>
+<a id="kinetick-labskh-tencent-docs"></a>
 
 ## `@kinetick-labs/kh-tencent-docs`
 
@@ -5249,7 +5006,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tencent-docs -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tencent-meeting -->
-<a id="deepseek-aikh-tencent-meeting"></a>
+<a id="kinetick-labskh-tencent-meeting"></a>
 
 ## `@kinetick-labs/kh-tencent-meeting`
 
@@ -5268,7 +5025,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tencent-meeting -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-terminal-bash -->
-<a id="deepseek-aikh-terminal-bash"></a>
+<a id="kinetick-labskh-terminal-bash"></a>
 
 ## `@kinetick-labs/kh-terminal-bash`
 
@@ -5328,7 +5085,7 @@ export type ShellDialect = 'bash' | 'pwsh'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-terminal-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-terminal-panel -->
-<a id="deepseek-aikh-terminal-panel"></a>
+<a id="kinetick-labskh-terminal-panel"></a>
 
 ## `@kinetick-labs/kh-terminal-panel`
 
@@ -5369,7 +5126,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-terminal-panel -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-text-to-speech -->
-<a id="deepseek-aikh-text-to-speech"></a>
+<a id="kinetick-labskh-text-to-speech"></a>
 
 ## `@kinetick-labs/kh-text-to-speech`
 
@@ -5388,7 +5145,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-text-to-speech -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-text-to-speech-deepseek -->
-<a id="deepseek-aikh-text-to-speech-deepseek"></a>
+<a id="kinetick-labskh-text-to-speech-deepseek"></a>
 
 ## `@kinetick-labs/kh-text-to-speech-deepseek`
 
@@ -5407,7 +5164,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-text-to-speech-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-time-context -->
-<a id="deepseek-aikh-time-context"></a>
+<a id="kinetick-labskh-time-context"></a>
 
 ## `@kinetick-labs/kh-time-context`
 
@@ -5426,7 +5183,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-time-context -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-timeline -->
-<a id="deepseek-aikh-timeline"></a>
+<a id="kinetick-labskh-timeline"></a>
 
 ## `@kinetick-labs/kh-timeline`
 
@@ -5519,7 +5276,7 @@ export type ProgressPrecision = (typeof progressPrecisions)[number]
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-timeline -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tmux-context -->
-<a id="deepseek-aikh-tmux-context"></a>
+<a id="kinetick-labskh-tmux-context"></a>
 
 ## `@kinetick-labs/kh-tmux-context`
 
@@ -5536,7 +5293,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tmux-context -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-token-meter -->
-<a id="deepseek-aikh-token-meter"></a>
+<a id="kinetick-labskh-token-meter"></a>
 
 ## `@kinetick-labs/kh-token-meter`
 
@@ -5550,7 +5307,7 @@ export type TokenMeterConfig = Record<string, never>
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-token-meter -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-agent-team -->
-<a id="deepseek-aikh-tool-agent-team"></a>
+<a id="kinetick-labskh-tool-agent-team"></a>
 
 ## `@kinetick-labs/kh-tool-agent-team`
 
@@ -5564,7 +5321,7 @@ export type Config = Record<never, never>
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-agent-team -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-ask-user -->
-<a id="deepseek-aikh-tool-ask-user"></a>
+<a id="kinetick-labskh-tool-ask-user"></a>
 
 ## `@kinetick-labs/kh-tool-ask-user`
 
@@ -5583,7 +5340,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-ask-user -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-bash -->
-<a id="deepseek-aikh-tool-bash"></a>
+<a id="kinetick-labskh-tool-bash"></a>
 
 ## `@kinetick-labs/kh-tool-bash`
 
@@ -5613,7 +5370,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-bash -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-bash-persistent -->
-<a id="deepseek-aikh-tool-bash-persistent"></a>
+<a id="kinetick-labskh-tool-bash-persistent"></a>
 
 ## `@kinetick-labs/kh-tool-bash-persistent`
 
@@ -5636,7 +5393,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-bash-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-document -->
-<a id="deepseek-aikh-tool-document"></a>
+<a id="kinetick-labskh-tool-document"></a>
 
 ## `@kinetick-labs/kh-tool-document`
 
@@ -5661,7 +5418,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-document -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-exec-host -->
-<a id="deepseek-aikh-tool-exec-host"></a>
+<a id="kinetick-labskh-tool-exec-host"></a>
 
 ## `@kinetick-labs/kh-tool-exec-host`
 
@@ -5695,7 +5452,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-exec-host -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-fs -->
-<a id="deepseek-aikh-tool-fs"></a>
+<a id="kinetick-labskh-tool-fs"></a>
 
 ## `@kinetick-labs/kh-tool-fs`
 
@@ -5728,7 +5485,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-fs -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-fs-search -->
-<a id="deepseek-aikh-tool-fs-search"></a>
+<a id="kinetick-labskh-tool-fs-search"></a>
 
 ## `@kinetick-labs/kh-tool-fs-search`
 
@@ -5767,7 +5524,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-fs-search -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-goal -->
-<a id="deepseek-aikh-tool-goal"></a>
+<a id="kinetick-labskh-tool-goal"></a>
 
 ## `@kinetick-labs/kh-tool-goal`
 
@@ -5784,7 +5541,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-goal -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-jobs -->
-<a id="deepseek-aikh-tool-jobs"></a>
+<a id="kinetick-labskh-tool-jobs"></a>
 
 ## `@kinetick-labs/kh-tool-jobs`
 
@@ -5828,7 +5585,7 @@ export type CompletionDelivery = 'quiet' | 'wakeup'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-jobs -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-lsp -->
-<a id="deepseek-aikh-tool-lsp"></a>
+<a id="kinetick-labskh-tool-lsp"></a>
 
 ## `@kinetick-labs/kh-tool-lsp`
 
@@ -5849,7 +5606,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-lsp -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-present -->
-<a id="deepseek-aikh-tool-present"></a>
+<a id="kinetick-labskh-tool-present"></a>
 
 ## `@kinetick-labs/kh-tool-present`
 
@@ -5866,7 +5623,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-present -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-pwsh -->
-<a id="deepseek-aikh-tool-pwsh"></a>
+<a id="kinetick-labskh-tool-pwsh"></a>
 
 ## `@kinetick-labs/kh-tool-pwsh`
 
@@ -5896,12 +5653,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-pwsh -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-pwsh-persistent -->
-<a id="deepseek-aikh-tool-pwsh-persistent"></a>
+<a id="kinetick-labskh-tool-pwsh-persistent"></a>
 
 ## `@kinetick-labs/kh-tool-pwsh-persistent`
 
 - `inject`: `tools` · `terminals` · `workingDirectory`
-- `source`: [`packages/shell/tool-pwsh-persistent/src/index.ts:458`](../packages/shell/tool-pwsh-persistent/src/index.ts)
+- `source`: [`packages/shell/tool-pwsh-persistent/src/index.ts:615`](../packages/shell/tool-pwsh-persistent/src/index.ts)
 
 ```ts config-catalog
 /** Configuration for the persistent pwsh tool. */
@@ -5919,7 +5676,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-pwsh-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-ralph -->
-<a id="deepseek-aikh-tool-ralph"></a>
+<a id="kinetick-labskh-tool-ralph"></a>
 
 ## `@kinetick-labs/kh-tool-ralph`
 
@@ -5942,7 +5699,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-ralph -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-registry-ptc -->
-<a id="deepseek-aikh-tool-registry-ptc"></a>
+<a id="kinetick-labskh-tool-registry-ptc"></a>
 
 ## `@kinetick-labs/kh-tool-registry-ptc`
 
@@ -5961,7 +5718,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-registry-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-session-query -->
-<a id="deepseek-aikh-tool-session-query"></a>
+<a id="kinetick-labskh-tool-session-query"></a>
 
 ## `@kinetick-labs/kh-tool-session-query`
 
@@ -5980,7 +5737,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-session-query -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-skill -->
-<a id="deepseek-aikh-tool-skill"></a>
+<a id="kinetick-labskh-tool-skill"></a>
 
 ## `@kinetick-labs/kh-tool-skill`
 
@@ -5999,7 +5756,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-skill -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-str-replace-editor -->
-<a id="deepseek-aikh-tool-str-replace-editor"></a>
+<a id="kinetick-labskh-tool-str-replace-editor"></a>
 
 ## `@kinetick-labs/kh-tool-str-replace-editor`
 
@@ -6018,7 +5775,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-str-replace-editor -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-subagent -->
-<a id="deepseek-aikh-tool-subagent"></a>
+<a id="kinetick-labskh-tool-subagent"></a>
 
 ## `@kinetick-labs/kh-tool-subagent`
 
@@ -6076,7 +5833,7 @@ export interface PresetSelectionConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-subagent -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-subagent-control -->
-<a id="deepseek-aikh-tool-subagent-control"></a>
+<a id="kinetick-labskh-tool-subagent-control"></a>
 
 ## `@kinetick-labs/kh-tool-subagent-control`
 
@@ -6093,7 +5850,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-subagent-control -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-terminal -->
-<a id="deepseek-aikh-tool-terminal"></a>
+<a id="kinetick-labskh-tool-terminal"></a>
 
 ## `@kinetick-labs/kh-tool-terminal`
 
@@ -6112,7 +5869,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-terminal -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-todo -->
-<a id="deepseek-aikh-tool-todo"></a>
+<a id="kinetick-labskh-tool-todo"></a>
 
 ## `@kinetick-labs/kh-tool-todo`
 
@@ -6147,7 +5904,7 @@ export interface ReminderConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-todo -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-web -->
-<a id="deepseek-aikh-tool-web"></a>
+<a id="kinetick-labskh-tool-web"></a>
 
 ## `@kinetick-labs/kh-tool-web`
 
@@ -6178,7 +5935,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-web -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-workflow -->
-<a id="deepseek-aikh-tool-workflow"></a>
+<a id="kinetick-labskh-tool-workflow"></a>
 
 ## `@kinetick-labs/kh-tool-workflow`
 
@@ -6205,7 +5962,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-workflow -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-workspace-dependencies -->
-<a id="deepseek-aikh-tool-workspace-dependencies"></a>
+<a id="kinetick-labskh-tool-workspace-dependencies"></a>
 
 ## `@kinetick-labs/kh-tool-workspace-dependencies`
 
@@ -6228,7 +5985,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-workspace-dependencies -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-typert-loader -->
-<a id="deepseek-aikh-typert-loader"></a>
+<a id="kinetick-labskh-typert-loader"></a>
 
 ## `@kinetick-labs/kh-typert-loader`
 
@@ -6245,7 +6002,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-typert-loader -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-upstream-skills -->
-<a id="deepseek-aikh-upstream-skills"></a>
+<a id="kinetick-labskh-upstream-skills"></a>
 
 ## `@kinetick-labs/kh-upstream-skills`
 
@@ -6264,7 +6021,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-upstream-skills -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-user-approval -->
-<a id="deepseek-aikh-user-approval"></a>
+<a id="kinetick-labskh-user-approval"></a>
 
 ## `@kinetick-labs/kh-user-approval`
 
@@ -6298,7 +6055,7 @@ export type ApprovalPolicy = 'ask' | 'never'
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-user-approval -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web -->
-<a id="deepseek-aikh-web"></a>
+<a id="kinetick-labskh-web"></a>
 
 ## `@kinetick-labs/kh-web`
 
@@ -6327,7 +6084,7 @@ export interface WebRuntimeConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-web -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web-app -->
-<a id="deepseek-aikh-web-app"></a>
+<a id="kinetick-labskh-web-app"></a>
 
 ## `@kinetick-labs/kh-web-app`
 
@@ -6359,7 +6116,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-web-app -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web-deepseek-api -->
-<a id="deepseek-aikh-web-deepseek-api"></a>
+<a id="kinetick-labskh-web-deepseek-api"></a>
 
 ## `@kinetick-labs/kh-web-deepseek-api`
 
@@ -6412,7 +6169,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-web-deepseek-api -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web-fetch-http -->
-<a id="deepseek-aikh-web-fetch-http"></a>
+<a id="kinetick-labskh-web-fetch-http"></a>
 
 ## `@kinetick-labs/kh-web-fetch-http`
 
@@ -6437,7 +6194,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-web-fetch-http -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web-search-deepseek -->
-<a id="deepseek-aikh-web-search-deepseek"></a>
+<a id="kinetick-labskh-web-search-deepseek"></a>
 
 ## `@kinetick-labs/kh-web-search-deepseek`
 
@@ -6467,7 +6224,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-web-search-deepseek -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-webhook-github -->
-<a id="deepseek-aikh-webhook-github"></a>
+<a id="kinetick-labskh-webhook-github"></a>
 
 ## `@kinetick-labs/kh-webhook-github`
 
@@ -6490,7 +6247,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-webhook-github -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-wecom -->
-<a id="deepseek-aikh-wecom"></a>
+<a id="kinetick-labskh-wecom"></a>
 
 ## `@kinetick-labs/kh-wecom`
 
@@ -6509,7 +6266,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-wecom -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-workflow-ptc -->
-<a id="deepseek-aikh-workflow-ptc"></a>
+<a id="kinetick-labskh-workflow-ptc"></a>
 
 ## `@kinetick-labs/kh-workflow-ptc`
 
@@ -6534,7 +6291,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-workflow-ptc -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-working-directory -->
-<a id="deepseek-aikh-working-directory"></a>
+<a id="kinetick-labskh-working-directory"></a>
 
 ## `@kinetick-labs/kh-working-directory`
 
@@ -6551,12 +6308,12 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-working-directory -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-workspace -->
-<a id="deepseek-aikh-workspace"></a>
+<a id="kinetick-labskh-workspace"></a>
 
 ## `@kinetick-labs/kh-workspace`
 
 - `inject`: `storageDomain` · `sessionPersistence`
-- `source`: [`packages/workspace/workspace/src/index.ts:198`](../packages/workspace/workspace/src/index.ts)
+- `source`: [`packages/workspace/workspace/src/index.ts:197`](../packages/workspace/workspace/src/index.ts)
 
 ```ts config-catalog
 /** Workspace registry deployment policy. */
@@ -6571,7 +6328,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-workspace -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-workspace-changes -->
-<a id="deepseek-aikh-workspace-changes"></a>
+<a id="kinetick-labskh-workspace-changes"></a>
 
 ## `@kinetick-labs/kh-workspace-changes`
 
@@ -6666,7 +6423,6 @@ These load from a `cordis.yml` entry with no `config:` block; they declare no co
 | `@kinetick-labs/kh-client-ui-settings` | — | [`packages/client/ui-settings/src/index.ts`](../packages/client/ui-settings/src/index.ts) |
 | `@kinetick-labs/kh-client-ui-settings-agent-loop` | — | [`packages/client/ui-settings-agent-loop/src/index.ts`](../packages/client/ui-settings-agent-loop/src/index.ts) |
 | `@kinetick-labs/kh-client-ui-settings-general` | — | [`packages/client/ui-settings-general/src/index.ts`](../packages/client/ui-settings-general/src/index.ts) |
-| `@kinetick-labs/kh-client-ui-settings-session-log` | — | [`packages/client/ui-settings-session-log/src/index.ts`](../packages/client/ui-settings-session-log/src/index.ts) |
 | `@kinetick-labs/kh-client-ui-settings-shell` | — | [`packages/client/ui-settings-shell/src/index.ts`](../packages/client/ui-settings-shell/src/index.ts) |
 | `@kinetick-labs/kh-client-ui-settings-subagent` | — | [`packages/client/ui-settings-subagent/src/index.ts`](../packages/client/ui-settings-subagent/src/index.ts) |
 | `@kinetick-labs/kh-client-ui-settings-web-search` | — | [`packages/client/ui-settings-web-search/src/index.ts`](../packages/client/ui-settings-web-search/src/index.ts) |
@@ -6780,7 +6536,6 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `package` | `inject` | `source` |
 | --- | --- | --- |
 | `@kinetick-labs/kh-agent-loop-testkit` | — | [`packages/test-support/agent-loop-testkit/src/index.ts`](../packages/test-support/agent-loop-testkit/src/index.ts) |
-| `@kinetick-labs/kh-anonymous-user-id` | — | [`packages/identity/anonymous-user-id/src/index.ts`](../packages/identity/anonymous-user-id/src/index.ts) |
 | `@kinetick-labs/kh-app-boot` | — | [`packages/boot/app-boot/src/index.ts`](../packages/boot/app-boot/src/index.ts) |
 | `@kinetick-labs/kh-atomic-write` | — | [`packages/util/atomic-write/src/index.ts`](../packages/util/atomic-write/src/index.ts) |
 | `@kinetick-labs/kh-base` | — | [`packages/bundle/base/src/index.ts`](../packages/bundle/base/src/index.ts) |
@@ -6812,7 +6567,6 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `@kinetick-labs/kh-fs-patch` | — | [`packages/fs/fs-patch/src/index.ts`](../packages/fs/fs-patch/src/index.ts) |
 | `@kinetick-labs/kh-home-paths` | — | [`packages/util/home-paths/src/index.ts`](../packages/util/home-paths/src/index.ts) |
 | `@kinetick-labs/kh-hook-protocol` | — | [`packages/experimental/hook-protocol/src/index.ts`](../packages/experimental/hook-protocol/src/index.ts) |
-| `@kinetick-labs/kh-host-environment` | — | [`packages/telemetry/host-environment/src/index.ts`](../packages/telemetry/host-environment/src/index.ts) |
 | `@kinetick-labs/kh-http-proxy` | — | [`packages/util/http-proxy/src/index.ts`](../packages/util/http-proxy/src/index.ts) |
 | `@kinetick-labs/kh-im-bundle` | — | [`packages/experimental/im-bundle/src/index.ts`](../packages/experimental/im-bundle/src/index.ts) |
 | `@kinetick-labs/kh-launch-environment` | — | [`packages/util/launch-environment/src/index.ts`](../packages/util/launch-environment/src/index.ts) |
@@ -6844,7 +6598,6 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 | `@kinetick-labs/kh-session-format-v2-to-v3` | — | [`packages/session/session-format-v2-to-v3/src/index.ts`](../packages/session/session-format-v2-to-v3/src/index.ts) |
 | `@kinetick-labs/kh-session-format-v3-to-v4` | — | [`packages/session/session-format-v3-to-v4/src/index.ts`](../packages/session/session-format-v3-to-v4/src/index.ts) |
 | `@kinetick-labs/kh-session-snapshot` | — | [`packages/test-support/session-snapshot/src/index.ts`](../packages/test-support/session-snapshot/src/index.ts) |
-| `@kinetick-labs/kh-session-telemetry` | — | [`packages/session/session-telemetry/src/index.ts`](../packages/session/session-telemetry/src/index.ts) |
 | `@kinetick-labs/kh-session-title-llm` | — | [`packages/session/session-title-llm/src/index.ts`](../packages/session/session-title-llm/src/index.ts) |
 | `@kinetick-labs/kh-ssh-helper-runtime` | — | [`packages/ssh/ssh-helper-runtime/src/index.ts`](../packages/ssh/ssh-helper-runtime/src/index.ts) |
 | `@kinetick-labs/kh-timeout` | — | [`packages/util/timeout/src/index.ts`](../packages/util/timeout/src/index.ts) |

@@ -178,7 +178,7 @@ export class TokenLoginPeers {
     login.closing ??= Promise.resolve().then(() => this.close(login)).then(() => {
       this.logins.delete(fingerprint)
     }).finally(() => { delete login.closing })
-    // Cancel pending hankhakes before any downstream listener can dispatch them.
+    // Cancel pending handshakes before any downstream listener can dispatch them.
     for (const [socket, upgrade] of login.upgrades) if (upgrade.dispatching) socket.destroy()
     await login.closing
   }

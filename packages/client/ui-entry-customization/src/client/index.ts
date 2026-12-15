@@ -2,7 +2,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type {} from '@kinetick-labs/kh-client-locale/client'
-import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
@@ -41,11 +40,9 @@ export function apply(ctx: Context): void {
     region,
     hooks: { pluginNavigation },
     browsePlugins: () => {
-      ctx.get('productAnalytics')?.track('more_menu_item_click', { region, action: 'browse_plugins' })
       ctx.get('pluginNavigation')?.openList()
     },
     createPlugin: () => {
-      ctx.get('productAnalytics')?.track('more_menu_item_click', { region, action: 'create_plugin' })
       ctx.uiWorkspace.startSession(undefined, {
         agentPreset: 'cordis', prompt: t(`createPrompt.${region}`), whenDraftExists: 'append',
       })

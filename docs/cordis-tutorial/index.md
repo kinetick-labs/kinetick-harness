@@ -1,8 +1,6 @@
 # Cordis tutorial
 
-English | [中文](index.zh.md)
-
-Cordis is the plugin framework underneath Kinetick Harness: a small runtime where every capability — tools, LLM adapters, file access, the agent loop itself — is a plugin mounted into a shared context. This tutorial teaches Cordis hands-on: each chapter is a runnable example you build in a scratch directory inside this repository, ending with a plugin wired into real harness services.
+Cordis is the plugin framework underneath KinetickHarness: a small runtime where every capability — tools, LLM adapters, file access, the agent loop itself — is a plugin mounted into a shared context. This tutorial teaches Cordis hands-on: each chapter is a runnable example you build in a scratch directory inside this repository, ending with a plugin wired into real harness services.
 
 The audience is agent developers. You do not need deep TypeScript experience; the [TypeScript notes](#typescript-notes) below explain the syntax that may be unfamiliar, and every chapter shows the exact commands and expected output.
 
@@ -57,4 +55,4 @@ The examples use three TypeScript features beyond ordinary modern JavaScript:
 
 Chapter 5 also uses an `interface` to describe a configuration object's fields and a generic type such as `Schema<Config>` to say which object fields a schema validates. You can copy those declarations as shown; the surrounding text explains what each one connects.
 
-[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/kinetick-labs/KinetickHarness)
+[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)

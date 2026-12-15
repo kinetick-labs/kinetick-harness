@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-command-feedback",
   "description": "Log-only session feedback: the record event, the sessionFeedback Host Remote, and the human-facing slash command",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -52,7 +52,6 @@
   "peerDependencies": {
     "@kinetick-labs/kh-commands": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
-    "@kinetick-labs/kh-anonymous-user-id": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-typert-protocol": "workspace:*"
   },
@@ -69,7 +68,6 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
-    "@kinetick-labs/kh-anonymous-user-id": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*"

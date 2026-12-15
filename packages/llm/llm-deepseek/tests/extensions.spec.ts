@@ -5,8 +5,8 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { Context, LoggerLevel } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
-import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { KinetickLlmApiExtensionRequest } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import type { DeepSeekLlmApiExtensionRequest } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as Kinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
@@ -14,7 +14,7 @@ import { adapter, assemble, options, sse, textEvents } from './helpers.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 declare module '@kinetick-labs/kh-deepseek-llm-api-extensions' {
-  interface KinetickLlmApiExtensionMap {
+  interface DeepSeekLlmApiExtensionMap {
     kh_messages_test: { value: string }
   }
 }
@@ -35,7 +35,7 @@ async function boot() {
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(KinetickLlmApiExtensionRegistry)
+  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(Kinetick, { baseURL: 'https://messages.example.test/root' })
   return ctx
@@ -73,7 +73,7 @@ function sentBody(fetch: Mock<typeof globalThis.fetch>): Record<string, unknown>
 describe('Messages request extensions', () => {
   it('prepares the native body and accepts its contribution before yielding content', async () => {
     const ctx = await boot()
-    let request: KinetickLlmApiExtensionRequest | undefined
+    let request: DeepSeekLlmApiExtensionRequest | undefined
     const accepted = vi.fn()
     ctx.deepseekLlmApiExtensions.register('kh_messages_test', {
       prepare: (value) => {

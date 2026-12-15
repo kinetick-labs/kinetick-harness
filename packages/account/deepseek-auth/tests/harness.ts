@@ -1,7 +1,7 @@
 /** A context with the Kinetick authentication service over stand-in credential planes. */
 import { Context } from '@deepseek-ai/cordis'
 import KinetickAuth, { type KinetickAuthCandidate, type KinetickAuthRequest, type KinetickAuthUnresolved } from '@kinetick-labs/kh-deepseek-auth'
-import type { KinetickAccount } from '@kinetick-labs/kh-deepseek-account'
+import type { DeepSeekAccount } from '@kinetick-labs/kh-deepseek-account'
 import { KH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 
 /** Credential planes of one test context. */
@@ -11,7 +11,7 @@ export interface Planes {
   /** Values of the mounted credentials service by reference; omitted mounts no service. */
   stored?: Record<string, string>
   /** Account service stand-in. */
-  account?: KinetickAccount
+  account?: DeepSeekAccount
 }
 
 const mounted: Context[] = []

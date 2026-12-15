@@ -5,7 +5,6 @@ description: "The cordis_inspect tool replaces cordis_inspect_list and cordis_in
 
 # Use one Cordis inspection tool
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -18,8 +18,8 @@ import { ApiKeyInput } from '../src/client/ApiKeyInput.tsx'
 import { ProviderEditor, pathOps } from '../src/client/ProviderEditor.tsx'
 import type { ProviderEditorProps } from '../src/client/ProviderEditor.tsx'
 import {
-  KinetickModelsEditor, formatCapacity, modelDrafts, modelRowFailures, parseCapacity, validateKinetickModels,
-} from '../src/client/KinetickModelsEditor.tsx'
+  DeepSeekModelsEditor, formatCapacity, modelDrafts, modelRowFailures, parseCapacity, validateDeepSeekModels,
+} from '../src/client/DeepSeekModelsEditor.tsx'
 import { apiKeyFailure } from '../src/client/apiKey.ts'
 import { SettingsDescribeMirror } from '@kinetick-labs/kh-client-ui-settings/src/client/settings-mirror.ts'
 import { deriveKeyRef, ModelsSettingsStore } from '../src/client/store.ts'
@@ -92,7 +92,7 @@ const PiAiProfile = Schema.object({
 
 const PiAiConfig = Schema.object({ providers: Schema.dict(PiAiProfile) })
 
-const KinetickConfig = Schema.object({
+const DeepSeekConfig = Schema.object({
   apiKeyEnv: Schema.string().role('credential-ref'),
   baseURL: Schema.string().pattern(/^https:\/\//),
   reasoningEffort: Schema.union(['off', 'low', 'high', 'max']),
@@ -134,7 +134,7 @@ function wireNamespaces(): SettingsNamespaceView[] {
   return [
     {
       ns: 'llm-deepseek',
-      schema: JSON.parse(JSON.stringify(KinetickConfig.toJSON())) as JsonValue,
+      schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: {
         apiKeyEnv: 'DEEPSEEK_API_KEY',
         baseURL: 'https://base',
@@ -177,7 +177,7 @@ function wireNamespaces(): SettingsNamespaceView[] {
     },
     {
       ns: 'llm-deepseek-account',
-      schema: JSON.parse(JSON.stringify(KinetickConfig.toJSON())) as JsonValue,
+      schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: {
         baseURL: 'https://base',
         defaultContextWindow: 1_000_000,
@@ -396,7 +396,7 @@ async function mountFirstRun(overrides: Parameters<typeof scriptedFace>[0] = {})
  * openai route, so Kinetick is an ordinary row whose card opens through Edit
  * rather than by itself.
  */
-async function mountKinetickCard(overrides: Parameters<typeof scriptedFace>[0] = {}) {
+async function mountDeepSeekCard(overrides: Parameters<typeof scriptedFace>[0] = {}) {
   const mounted = await mountSection(overrides)
   fireEvent.click(screen.getByRole('button', { name: deepSeekCopy(en.editProvider) }))
   return mounted
@@ -1099,7 +1099,7 @@ describe('ModelsSection', () => {
   })
 
   it('applies customized deepseek fields as path ops', async () => {
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     fireEvent.click(screen.getByText(en.customized))
@@ -1120,7 +1120,7 @@ describe('ModelsSection', () => {
   })
 
   it('materializes inherited models and adds an arbitrary Kinetick id', async () => {
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     // An inherited list carries no state text and nothing to restore, and its
@@ -1205,7 +1205,7 @@ describe('ModelsSection', () => {
   })
 
   it('rejects duplicate Kinetick model ids before writing', async () => {
-    const { mutate } = await mountKinetickCard()
+    const { mutate } = await mountDeepSeekCard()
     fireEvent.click(screen.getByText(en.addModel))
     const id = screen.getByLabelText<HTMLInputElement>(`${en.modelId} 3`)
     fireEvent.change(id, { target: { value: 'deepseek-v4-flash' } })
@@ -1231,7 +1231,7 @@ describe('ModelsSection', () => {
   })
 
   it('marks every refused model field on its own row, unfolds what hides them, and writes once each is fixed', async () => {
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     const field = (label: string, position: number) => screen.getByLabelText<HTMLInputElement>(`${label} ${String(position)}`)
@@ -1289,25 +1289,25 @@ describe('ModelsSection', () => {
   it('validates every adapter-owned model catalog invariant', () => {
     expect(modelDrafts(undefined)).toEqual([])
     expect(modelDrafts([null, 'bad', { id: 'ok' }])).toEqual([{}, {}, { id: 'ok' }])
-    expect(validateKinetickModels([{}])).toEqual({ index: 0, key: 'modelIdRequired' })
-    expect(validateKinetickModels([{ id: 'same' }, { id: 'same' }]))
+    expect(validateDeepSeekModels([{}])).toEqual({ index: 0, key: 'modelIdRequired' })
+    expect(validateDeepSeekModels([{ id: 'same' }, { id: 'same' }]))
       .toEqual({ index: 1, key: 'modelIdDuplicate' })
-    expect(validateKinetickModels([{ id: 'model', name: '' }]))
+    expect(validateDeepSeekModels([{ id: 'model', name: '' }]))
       .toEqual({ index: 0, key: 'modelNameInvalid' })
-    expect(validateKinetickModels([{ id: 'model', contextWindow: null }]))
+    expect(validateDeepSeekModels([{ id: 'model', contextWindow: null }]))
       .toEqual({ index: 0, key: 'modelContextInvalid' })
-    expect(validateKinetickModels([{ id: 'model', contextWindow: 1.5 }]))
+    expect(validateDeepSeekModels([{ id: 'model', contextWindow: 1.5 }]))
       .toEqual({ index: 0, key: 'modelContextInvalid' })
-    expect(validateKinetickModels([{ id: 'model', contextWindow: 0 }]))
+    expect(validateDeepSeekModels([{ id: 'model', contextWindow: 0 }]))
       .toEqual({ index: 0, key: 'modelContextInvalid' })
-    expect(validateKinetickModels([{ id: 'model', contextWindow: 1 }])).toBeUndefined()
-    expect(validateKinetickModels([{ id: 'model', maxTokens: null }]))
+    expect(validateDeepSeekModels([{ id: 'model', contextWindow: 1 }])).toBeUndefined()
+    expect(validateDeepSeekModels([{ id: 'model', maxTokens: null }]))
       .toEqual({ index: 0, key: 'modelMaxTokensInvalid' })
-    expect(validateKinetickModels([{ id: 'model', maxTokens: 1.5 }]))
+    expect(validateDeepSeekModels([{ id: 'model', maxTokens: 1.5 }]))
       .toEqual({ index: 0, key: 'modelMaxTokensInvalid' })
-    expect(validateKinetickModels([{ id: 'model', maxTokens: 0 }]))
+    expect(validateDeepSeekModels([{ id: 'model', maxTokens: 0 }]))
       .toEqual({ index: 0, key: 'modelMaxTokensInvalid' })
-    expect(validateKinetickModels([{ id: 'model', maxTokens: 8192 }])).toBeUndefined()
+    expect(validateDeepSeekModels([{ id: 'model', maxTokens: 8192 }])).toBeUndefined()
   })
 
   it('reports every failing field of every row, and the first of them as the catalog failure', () => {
@@ -1323,7 +1323,7 @@ describe('ModelsSection', () => {
       [['id', 'modelIdDuplicate'], ['contextWindow', 'modelContextInvalid'], ['maxTokens', 'modelMaxTokensInvalid']],
       [['id', 'modelIdRequired']],
     ])
-    expect(validateKinetickModels(models)).toEqual({ index: 0, key: 'modelNameInvalid' })
+    expect(validateDeepSeekModels(models)).toEqual({ index: 0, key: 'modelNameInvalid' })
     // A value that is not a list has no rows to refuse.
     expect(modelRowFailures(undefined)).toEqual([])
     expect(modelRowFailures('models')).toEqual([])
@@ -1364,7 +1364,7 @@ describe('ModelsSection', () => {
   })
 
   it('accepts a suffixed context window and stores the plain count', async () => {
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     expandRow(1)
@@ -1403,7 +1403,7 @@ describe('ModelsSection', () => {
   })
 
   it('keeps unreadable context-window text on screen and refuses the write', async () => {
-    const { mutate } = await mountKinetickCard()
+    const { mutate } = await mountDeepSeekCard()
     expandRow(1)
     expandRow(2)
     const windows = capacityInputs(en.contextWindow)
@@ -1439,7 +1439,7 @@ describe('ModelsSection', () => {
     const stored = { models: [{ id: 'user-only-model', name: 'User Only' }] }
     const overridden: SettingsNamespaceView = {
       ns: 'llm-deepseek',
-      schema: JSON.parse(JSON.stringify(KinetickConfig.toJSON())) as JsonValue,
+      schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: { ...stored, defaultContextWindow: 1_000_000 },
       ...base === undefined ? {} : { base },
       user: stored,
@@ -1475,7 +1475,7 @@ describe('ModelsSection', () => {
     // The regression: one active buffer meant editing a second row displaced
     // the first, which then fell back to rendering its stored NaN as `NaN` —
     // losing the text the user was told they could still correct.
-    await mountKinetickCard()
+    await mountDeepSeekCard()
     expandRow(1)
     expandRow(2)
     const windows = capacityInputs(en.contextWindow)
@@ -1488,7 +1488,7 @@ describe('ModelsSection', () => {
   })
 
   it('re-keys the typed text around a removed row', async () => {
-    await mountKinetickCard()
+    await mountDeepSeekCard()
     const windows = (): HTMLInputElement[] => capacityInputs(en.contextWindow)
     const removeRow = (at: number): void => {
       fireEvent.click(screen.getAllByLabelText(new RegExp(en.removeModel))[at] as HTMLElement)
@@ -1522,7 +1522,7 @@ describe('ModelsSection', () => {
     // The regression: reset removed the override but left the buffer, so an
     // inherited row displayed text no settings layer stores — and because an
     // unreadable buffer never settles, it stayed there indefinitely.
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     expandRow(1)
@@ -1544,7 +1544,7 @@ describe('ModelsSection', () => {
   })
 
   it('edits an output cap per model and carries its text across a removal', async () => {
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     expandRow(1)
@@ -1578,7 +1578,7 @@ describe('ModelsSection', () => {
   })
 
   it('settles a pasted id and refuses whitespace that would never match', async () => {
-    await mountKinetickCard()
+    await mountDeepSeekCard()
     expandRow(1)
     const id = screen.getByLabelText<HTMLInputElement>(`${en.modelId} 1`)
     fireEvent.change(id, { target: { value: '  deepseek-v4-flash  ' } })
@@ -1590,13 +1590,13 @@ describe('ModelsSection', () => {
 
     // An id that is only whitespace is as absent as an empty one, and a padded
     // id is a duplicate of its trimmed twin.
-    expect(validateKinetickModels([{ id: '   ' }])).toEqual({ index: 0, key: 'modelIdRequired' })
-    expect(validateKinetickModels([{ id: 'model' }, { id: 'model ' }]))
+    expect(validateDeepSeekModels([{ id: '   ' }])).toEqual({ index: 0, key: 'modelIdRequired' })
+    expect(validateDeepSeekModels([{ id: 'model' }, { id: 'model ' }]))
       .toEqual({ index: 1, key: 'modelIdDuplicate' })
   })
 
   it('renders malformed draft fallbacks without inventing catalog values', () => {
-    render(<KinetickModelsEditor
+    render(<DeepSeekModelsEditor
       models={[{}]}
       overridden={false}
       defaultContextWindow={undefined}
@@ -1621,7 +1621,7 @@ describe('ModelsSection', () => {
   })
 
   it('can empty and reset the model override, then clear optional fields without dropping hidden data', async () => {
-    const { mutate } = await mountKinetickCard({
+    const { mutate } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteOk(wireNamespaces()[0]))),
     })
     fireEvent.click(screen.getAllByLabelText(new RegExp(en.removeModel))[0] as HTMLElement)
@@ -1657,7 +1657,7 @@ describe('ModelsSection', () => {
 
   it('clears an inherited override with an unset op, never a whole-section replace', async () => {
     // A whole-section replace would clobber sibling overrides to clear one field.
-    const { mutate } = await mountKinetickCard()
+    const { mutate } = await mountDeepSeekCard()
     fireEvent.click(screen.getByText(en.customized))
     const url = screen.getByLabelText<HTMLInputElement>(en.baseUrl)
     expect(url.value).toBe('https://base')
@@ -1677,7 +1677,7 @@ describe('ModelsSection', () => {
     const { face } = scriptedFace()
     const bare: SettingsNamespaceView = {
       ns: 'llm-deepseek',
-      schema: JSON.parse(JSON.stringify(KinetickConfig.toJSON())) as JsonValue,
+      schema: JSON.parse(JSON.stringify(DeepSeekConfig.toJSON())) as JsonValue,
       value: {},
       autoGenerate: true, applies: 'live',
       secrets: [],
@@ -1705,7 +1705,7 @@ describe('ModelsSection', () => {
   })
 
   it('saves credentials without changing the default model', async () => {
-    const { ctx, set } = await mountKinetickCard()
+    const { ctx, set } = await mountDeepSeekCard()
     const initialize = vi.spyOn(ctx.remote.models, 'initializeDefaultModel')
     fireEvent.change(await screen.findByLabelText(en.keyInput), { target: { value: 'test-key' } })
     fireEvent.click(screen.getByText(en.apply))
@@ -1715,7 +1715,7 @@ describe('ModelsSection', () => {
   })
 
   it('reveals only the current key draft and masks it again on change', async () => {
-    const { set } = await mountKinetickCard()
+    const { set } = await mountDeepSeekCard()
     const input = await screen.findByLabelText<HTMLInputElement>(en.keyInput)
     expect(input.type).toBe('password')
     expect(input.value).toBe('')
@@ -1739,7 +1739,7 @@ describe('ModelsSection', () => {
   })
 
   it('rejects an invalid draft before writing', async () => {
-    const { mutate } = await mountKinetickCard()
+    const { mutate } = await mountDeepSeekCard()
     fireEvent.click(screen.getByText(en.customized))
     fireEvent.change(screen.getByLabelText(en.baseUrl), { target: { value: 'not-a-url' } })
     fireEvent.click(screen.getByText(en.apply))
@@ -1898,7 +1898,7 @@ describe('ModelsSection', () => {
   it('tells the user to reopen when another writer moved the namespace first', async () => {
     // The stale-draft overwrite: two tabs open the same card, the other saves,
     // and this one must be refused rather than replay its opening snapshot.
-    const { set } = await mountKinetickCard({
+    const { set } = await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteFail('changed since it was read', 'settings/conflict'))),
     })
     fireEvent.click(screen.getByText(en.customized))
@@ -1911,7 +1911,7 @@ describe('ModelsSection', () => {
   })
 
   it('keeps the card usable after a refused write', async () => {
-    await mountKinetickCard({
+    await mountDeepSeekCard({
       mutate: vi.fn(() => Promise.resolve(remoteFail('the host refused', 'settings/rejected'))),
     })
     fireEvent.click(screen.getByText(en.customized))
@@ -2084,7 +2084,7 @@ describe('ModelsSection', () => {
   })
 
   it('folds the model list and the advanced settings without discarding what they hold', async () => {
-    await mountKinetickCard()
+    await mountDeepSeekCard()
     const models = screen.getByRole('button', { name: en.models })
     const advanced = screen.getByRole('button', { name: en.customized })
     // The list starts in view. The advanced fields start folded: mounted, but
@@ -2116,7 +2116,7 @@ describe('ModelsSection', () => {
   })
 
   it('points a fold heading\'s chevron right while folded and down while unfolded', async () => {
-    await mountKinetickCard()
+    await mountDeepSeekCard()
     const chevron = (title: string): string | null | undefined =>
       screen.getByRole('button', { name: title }).querySelector('[data-icon]')?.getAttribute('data-icon')
     // The chevron adds nothing to the heading's name, which stays the title.

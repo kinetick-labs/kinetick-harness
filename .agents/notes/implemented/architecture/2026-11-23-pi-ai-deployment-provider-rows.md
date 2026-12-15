@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-23-pi-ai-deployment-provider-rows.zh.md)
 
 ## Problem
 

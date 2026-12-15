@@ -408,7 +408,7 @@ describe('filesFace', () => {
     const stream = await h.watches.forPath(ROOT)
     // The Remote face's bundle throws its own copy of the class, which fails `instanceof` in this one.
     stream.fail(Object.assign(new Error('no entry at "/work/app"'), {
-      isKHRemoteError: true, code: 'workspace-file/not-found', details: { path: ROOT },
+      isDSHRemoteError: true, code: 'workspace-file/not-found', details: { path: ROOT },
     }))
     expect((await h.waitForList(0)).path).toBe(ROOT)
     await h.settle({ ok: true, value: LEVEL })

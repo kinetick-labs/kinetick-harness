@@ -27,12 +27,12 @@ Invocations: `kh --help`
 Usage: kh [--profile] <name> [options] [app-args...]
        kh plugin --profile <name> <pnpm-args...>
 
-kh: boot a Kinetick Harness profile — an ordered stack of plugin-bundle patch
+kh: boot a KinetickHarness profile — an ordered stack of plugin-bundle patch
 layers under your own overrides.
 
 Arguments:
-  args                           arguments for the booted profile's app (see:
-                                 kh --profile <name> --help)
+  args                           arguments for the booted profile's app (see: kh
+                                 --profile <name> --help)
 
 Options:
   -V, --version                  output the version number
@@ -143,7 +143,7 @@ Invocations: `kh sdk --help`, `kh --profile sdk --help`
 ```text
 Usage: kh --profile sdk [options]
 
-Serve Kinetick Harness SDK clients over stdio JSON-RPC.
+Serve KinetickHarness SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help
@@ -161,7 +161,7 @@ Invocations: `kh sdk-minimal --help`, `kh --profile sdk-minimal --help`
 ```text
 Usage: kh --profile sdk-minimal [options]
 
-Serve Kinetick Harness SDK clients over stdio JSON-RPC.
+Serve KinetickHarness SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help
@@ -179,7 +179,7 @@ Invocations: `kh sdk-preset --help`, `kh --profile sdk-preset --help`
 ```text
 Usage: kh --profile sdk-preset [options]
 
-Serve Kinetick Harness SDK clients over stdio JSON-RPC.
+Serve KinetickHarness SDK clients over stdio JSON-RPC.
 
 Options:
   -h, --help  show this help
@@ -197,7 +197,7 @@ Invocations: `kh web --help`, `kh --profile web --help`
 ```text
 Usage: kh --profile web [options]
 
-Serve the Kinetick Harness browser UI.
+Serve the KinetickHarness browser UI.
 
 Options:
   --host <host>                  bind address: one concrete IPv4 or IPv6 literal

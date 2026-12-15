@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-12-01-desktop-public-develop-and-opt-in-nightly.zh.md)
 
 ## Problem
 

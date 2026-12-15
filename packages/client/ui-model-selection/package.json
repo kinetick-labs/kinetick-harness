@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-model-selection",
   "description": "Model selection over the shared model catalog, Session projection, and session.selectModel",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -70,7 +70,6 @@
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "clsx": "^2.1.1",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-util-text-search": "workspace:*",
     "@kinetick-labs/kh-client-ui-responsive": "workspace:*"
   },

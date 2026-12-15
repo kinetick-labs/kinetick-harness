@@ -8,7 +8,7 @@ import {
   resolveAdapterOptions as resolveProtocolOptions, resolveListingTiming,
 } from '@kinetick-labs/kh-llm-deepseek'
 import type {
-  Config as ProtocolConfig, KinetickConnectionOptions, ListingSettings, ModelListingConfig, ModelListingOptions, Options as ProtocolOptions,
+  Config as ProtocolConfig, DeepSeekConnectionOptions, ListingSettings, ModelListingConfig, ModelListingOptions, Options as ProtocolOptions,
 } from '@kinetick-labs/kh-llm-deepseek'
 
 /** Origin of the official API, the only endpoint whose `/models` listing this route follows. */
@@ -27,7 +27,7 @@ export const Config = z.object({
 /** Plain deployment inputs for the API-key provider. */
 export type Options = ProtocolOptions & ModelListingOptions & { apiKeyEnv?: string }
 /** Endpoint and credential reference captured from the same configuration generation. */
-export interface ResolvedKinetickOptions extends KinetickConnectionOptions {
+export interface ResolvedDeepSeekOptions extends DeepSeekConnectionOptions {
   /** Credential reference used only for this connection snapshot. */
   apiKeyEnv: CredentialRef
   /**
@@ -48,7 +48,7 @@ export function plainOptions(config: Config): Options {
  * @param environment - application launch environment.
  * @returns validated endpoint facts, the matching credential reference, and the listing the catalog follows.
  */
-export function resolveAdapterOptions(config: Options, environment?: LaunchEnvironmentSnapshot): ResolvedKinetickOptions {
+export function resolveAdapterOptions(config: Options, environment?: LaunchEnvironmentSnapshot): ResolvedDeepSeekOptions {
   const { modelsTimeoutMs: _timeout, modelsMaxAgeMs: _maxAge, apiKeyEnv, ...messages } = config
   const timing = resolveListingTiming(config, 'llm-deepseek-api-key')
   const connection = resolveProtocolOptions(messages, environment)

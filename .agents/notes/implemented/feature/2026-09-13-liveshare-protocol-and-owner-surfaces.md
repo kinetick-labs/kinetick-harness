@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-09-13-liveshare-protocol-and-owner-surfaces.zh.md)
 
 ## Problem
 

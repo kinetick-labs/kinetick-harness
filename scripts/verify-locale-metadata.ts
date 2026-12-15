@@ -1,9 +1,9 @@
 /** Check shipped-language coverage of package metadata and plugin templates without loading plugins. */
-import { existsSync, globSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, posix, join, resolve } from 'node:path'
 import { detailPath } from '../packages/util/plugin-detail/src/document.ts'
 import { PRODUCT_PACKAGE_POLICY } from './product-package-policy.ts'
-import { SHIPPED_LOCALE_IDS, localeTokens, hasInvisibleLocaleCharacters } from './shipped-locales.ts'
+import { SHIPPED_LOCALE_IDS, hasInvisibleLocaleCharacters } from './shipped-locales.ts'
 import { collectConfigCatalog } from './gen-config-catalog.ts'
 
 /** Flatten metadata strings and reject values that cannot be translated. */
@@ -14,7 +14,7 @@ function strings(value: unknown, key = ''): Record<string, string> {
 }
 
 /**
- * Compare shipped-language metadata with every field supplied by English or Chinese.
+ * Validate the shipped English metadata and reject translations that no longer ship.
  * @param root - repository or fixture root.
  * @returns actionable missing-file, field, placeholder and resource diagnostics.
  */
@@ -47,23 +47,11 @@ export function localeMetadataProblems(root: string): string[] {
         return dictionary
       }
       const en = read('en')
-      const zh = existsSync(join(root, directory, 'zh.json')) ? read('zh') : {}
       const description = en['meta.description']
       if (description !== undefined && !/[.!?]$/u.test(description)) problems.push(`${directory}/en.json: meta.description must end with sentence punctuation`)
-      const expected = { ...zh, ...en }
-      for (const language of SHIPPED_LOCALE_IDS.filter(id => id !== 'en' && id !== 'zh')) {
-        const translated = read(language)
-        for (const key of new Set([...Object.keys(expected), ...Object.keys(translated)])) {
-          if (translated[key] === undefined) problems.push(`${directory}/${language}.json: missing ${key}`)
-          else if (expected[key] === undefined) problems.push(`${directory}/${language}.json: unexpected ${key}`)
-          else {
-            if (language !== 'ja' && key === 'meta.description' && ((zh[key] !== undefined && /\p{Script=Han}/u.test(zh[key]) && translated[key] === zh[key])
-              || (en[key] !== undefined && translated[key] === en[key]))) {
-              problems.push(`${directory}/${language}.json: ${key} contains untranslated source text`)
-            }
-            const placeholders = (text: string): string => localeTokens(text).join(',')
-            if (placeholders(translated[key]) !== placeholders(expected[key])) problems.push(`${directory}/${language}.json: ${key} changes placeholders or literal tokens`)
-          }
+      for (const file of readdirSync(join(root, directory)).sort()) {
+        if (file.endsWith('.json') && !SHIPPED_LOCALE_IDS.some(id => file === `${id}.json`)) {
+          problems.push(`${directory}/${file}: unsupported locale, the shipped UI is English only`)
         }
       }
     } catch (error) {

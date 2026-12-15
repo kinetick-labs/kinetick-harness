@@ -5,7 +5,6 @@ description: "Message feedback operations now need a live Session; cold feedback
 
 # List, rate, and retract message feedback through live Sessions
 
-English | [中文](guide.zh.md)
 
 ## Change
 

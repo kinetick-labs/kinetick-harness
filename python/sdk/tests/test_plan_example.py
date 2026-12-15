@@ -42,7 +42,7 @@ def test_plan_example_reports_truncation_and_accepts_explicit_dismissal(
         monkeypatch.setattr(runtime_helpers, "_messages_response", truncated_response)
     terminal_input = tmp_path / "stdin.txt"
     terminal_input.write_text("d\n", encoding="utf-8")
-    monkeypatch.setenv("KH_TELEMETRY_DISABLED", "1")
+    monkeypatch.setenv("DSH_TELEMETRY_DISABLED", "1")
     monkeypatch.setenv("KH_TOOLS_MODE", "native")
     monkeypatch.setattr(sys, "argv", [str(_EXAMPLE), "--kh-home", str(tmp_path / "home"),
                                      "--workspace", str(workspace), "Plan a small change."])

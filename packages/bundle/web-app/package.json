@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-web-app",
   "description": "The kh browser-surface bundle: the web patch layer over kh-base plus the runtime glue plugin (frontend dist serving, bash runtime variables, URL line)",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -78,7 +78,6 @@
     "@kinetick-labs/kh-client-hmr": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-modules": "workspace:*",
-    "@kinetick-labs/kh-client-product-analytics": "workspace:*",
     "@kinetick-labs/kh-client-resources": "workspace:*",
     "@kinetick-labs/kh-client-script-realm": "workspace:*",
     "@kinetick-labs/kh-client-script-realm-iframe": "workspace:*",
@@ -96,6 +95,7 @@
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-cordis": "workspace:*",
     "@kinetick-labs/kh-client-ui-deliverables": "workspace:*",
+    "@kinetick-labs/kh-client-ui-device-info": "workspace:*",
     "@kinetick-labs/kh-client-ui-directory-picker-browse": "workspace:*",
     "@kinetick-labs/kh-client-ui-directory-picker-native": "workspace:*",
     "@kinetick-labs/kh-client-ui-entry-customization": "workspace:*",
@@ -124,7 +124,6 @@
     "@kinetick-labs/kh-client-ui-settings-agent-loop": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-general": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
-    "@kinetick-labs/kh-client-ui-settings-session-log": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-shell": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-subagent": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-web-search": "workspace:*",
@@ -160,7 +159,6 @@
     "@kinetick-labs/kh-host-frontend-static": "workspace:*",
     "@kinetick-labs/kh-host-open-in-app": "workspace:*",
     "@kinetick-labs/kh-host-plugin-inventory": "workspace:*",
-    "@kinetick-labs/kh-host-product-telemetry-otel": "workspace:*",
     "@kinetick-labs/kh-host-webserver": "workspace:*",
     "@kinetick-labs/kh-latest-reminder": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
@@ -215,7 +213,6 @@
     "commander": "^15.0.0",
     "open": "^11.0.2",
     "@kinetick-labs/kh-device-hub": "workspace:*",
-    "@kinetick-labs/kh-client-ui-device-info": "workspace:*",
     "@kinetick-labs/kh-client-remote-connection": "workspace:*",
     "@kinetick-labs/kh-action-cards": "workspace:*",
     "@kinetick-labs/kh-client-ui-action-cards": "workspace:*",
@@ -256,7 +253,6 @@
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-typert-registry": "workspace:*",
-    "@deepseek-ai/libreoffice-kit": "0.2.5",
-    "@kinetick-labs/kh-otel": "workspace:*"
+    "@deepseek-ai/libreoffice-kit": "0.2.5"
   }
 }

@@ -6,14 +6,14 @@ import type {} from '@deepseek-ai/cordis-plugin-loader'
 import { KinetickAuthError } from '@kinetick-labs/kh-deepseek-auth'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import {
-  catalogModelInfo, createModelListingCache, refuseListedModel, registerKinetickProvider, resolveListedCatalog,
+  catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveListedCatalog,
 } from '@kinetick-labs/kh-llm-deepseek'
-import type { CatalogRefusal, KinetickCatalogModel, KinetickRequestAuth, ListingView, ModelListing } from '@kinetick-labs/kh-llm-deepseek'
+import type { CatalogRefusal, DeepSeekCatalogModel, DeepSeekRequestAuth, ListingView, ModelListing } from '@kinetick-labs/kh-llm-deepseek'
 import { Config, plainOptions, resolveAdapterOptions } from './config.ts'
-import type { ResolvedKinetickOptions } from './config.ts'
+import type { ResolvedDeepSeekOptions } from './config.ts'
 
 export { Config } from './config.ts'
-export type { Options, ResolvedKinetickOptions } from './config.ts'
+export type { Options, ResolvedDeepSeekOptions } from './config.ts'
 export const name = 'llm-deepseek-api-key'
 export const inject = ['llm', 'deepseekAuth']
 
@@ -22,9 +22,9 @@ const PROVIDER = 'deepseek-official'
 const LOG_TAG = '[llm-deepseek-api-key]'
 
 /** Connection facts of one operation: protocol settings plus the catalog resolved with them. */
-interface OfficialConnection extends ResolvedKinetickOptions {
+interface OfficialConnection extends ResolvedDeepSeekOptions {
   /** Selectable models: the configured catalog, or the offered part of the followed listing. */
-  readonly offered: readonly KinetickCatalogModel[]
+  readonly offered: readonly DeepSeekCatalogModel[]
   /** Listed models refused before network I/O, by id. */
   readonly refusals: ReadonlyMap<string, CatalogRefusal>
   /** Listed badges of offered models, by id; empty without a followed listing. */
@@ -46,7 +46,7 @@ export function apply(ctx: Context, config: Config): void {
    * expects; `undefined` when none is configured or `endpoint` is outside the route's deployment. An unusable key fails
    * as this route's `INVALID_CREDENTIAL`; store failures propagate.
    */
-  const resolveAuth = async (connection: ResolvedKinetickOptions, endpoint: string): Promise<KinetickRequestAuth | undefined> => {
+  const resolveAuth = async (connection: ResolvedDeepSeekOptions, endpoint: string): Promise<DeepSeekRequestAuth | undefined> => {
     try {
       return await ctx.deepseekAuth.authorize({
         consumer: settingsNs, accepts: ['api-key'], billing: 'api-key', destination: { url: endpoint },
@@ -60,7 +60,7 @@ export function apply(ctx: Context, config: Config): void {
       throw error
     }
   }
-  const missingCredential = (connection: ResolvedKinetickOptions) => new LlmError(
+  const missingCredential = (connection: ResolvedDeepSeekOptions) => new LlmError(
     `llm-deepseek: no API key for provider route "${PROVIDER}"; store ${connection.apiKeyEnv} through the credentials`
     + ` service (the web Models page writes it), or export ${connection.apiKeyEnv} in the launching environment`,
     'MISSING_CREDENTIAL',
@@ -71,7 +71,7 @@ export function apply(ctx: Context, config: Config): void {
   })
   let reportedListing: ModelListing | undefined
   /** Resolve the catalog, reporting each listing's hidden entries and dropped badges once. */
-  const connectionOf = (connection: ResolvedKinetickOptions, view: ListingView | undefined): OfficialConnection => {
+  const connectionOf = (connection: ResolvedDeepSeekOptions, view: ListingView | undefined): OfficialConnection => {
     if (view === undefined) return { ...connection, offered: connection.models, refusals: new Map(), badges: new Map() }
     const catalog = resolveListedCatalog({
       listing: view.listing?.entries,
@@ -89,7 +89,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.llm.registerConfigurableProviders([
     { provider: PROVIDER, displayName: 'Kinetick API', settingsNs, settingsPath: [] },
   ])
-  registerKinetickProvider<OfficialConnection>(ctx, PROVIDER, {
+  registerDeepSeekProvider<OfficialConnection>(ctx, PROVIDER, {
     providerName: 'Kinetick API',
     options: () => {
       const connection = options()

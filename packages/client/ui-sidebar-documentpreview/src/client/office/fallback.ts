@@ -5,6 +5,6 @@
  * @param path - Decoded source file path.
  * @returns Workbook bytes for XLSX and XLS; converted PDF for Word and PowerPoint.
  */
-export function officeFallback(path: string): 'spreakheet' | 'pdf' {
-  return /\.xlsx?$/i.test(path) ? 'spreakheet' : 'pdf'
+export function officeFallback(path: string): 'spreadsheet' | 'pdf' {
+  return /\.xlsx?$/i.test(path) ? 'spreadsheet' : 'pdf'
 }

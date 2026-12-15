@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { deepSeekImageTokens, deepSeekRequestImageDimensions } from '../src/image-tokens.ts'
 
-describe('Kinetick image tokens', () => {
+describe('DeepSeek image tokens', () => {
   // Reference values from the provider's published image token calculator
   // (api-docs.deepseek.com, Token & Token Usage) in its v41 configuration.
   it.each([
@@ -48,7 +48,7 @@ describe('Kinetick image tokens', () => {
   })
 })
 
-describe('Kinetick request image dimensions', () => {
+describe('DeepSeek request image dimensions', () => {
   it('can cross a token-cell boundary when preserving the source aspect ratio', () => {
     const sent = deepSeekRequestImageDimensions(1224, 1429)
     expect(sent).toEqual({ width: 1187, height: 1386 })

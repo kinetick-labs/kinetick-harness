@@ -5,7 +5,6 @@ description: "The pi-ai 1.9.0 catalog removes 22 chat model IDs, including three
 
 # pi-ai 1.9.0 model catalog changes
 
-English | [中文](guide.zh.md)
 
 ## Change
 

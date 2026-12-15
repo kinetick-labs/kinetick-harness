@@ -1,15 +1,13 @@
 ---
-description: "Import Kinetick website chats from General settings, from the signed-in Kinetick account or an uploaded deepseek_data ZIP, and store the recent conversations as Sessions in a chosen Workspace."
+description: "Import DeepSeek website chats from General settings, from the signed-in DeepSeek account or an uploaded deepseek_data ZIP, and store the recent conversations as Sessions in a chosen Workspace."
 kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-deepseek-chat-import
 
-English | [中文](README.zh.md)
-
 ## Summary
 
-Bring the chats exported from the Kinetick website (chat.deepseek.com) into KH and continue them. The Data management group of Settings → General has an "Import Kinetick chats" row whose dialog takes the chats from the signed-in Kinetick account or from an uploaded `deepseek_data-*.zip` file; the Host stores the most recent conversations as Sessions in the Workspace you choose. Imported Sessions keep their original titles and times and show the original questions with their attached files, reasoning, web search cards, read links, and answers. The [Agent Note](../../../.agents/notes/implemented/feature/2026-11-11-deepseek-chat-export-import.md) records the design and its trade-offs.
+Bring the chats exported from the DeepSeek website (chat.deepseek.com) into KH and continue them. The Data management group of Settings → General has an "Import DeepSeek chats" row whose dialog takes the chats from the signed-in DeepSeek account or from an uploaded `deepseek_data-*.zip` file; the Host stores the most recent conversations as Sessions in the Workspace you choose. Imported Sessions keep their original titles and times and show the original questions with their attached files, reasoning, web search cards, read links, and answers. The [Agent Note](../../../.agents/notes/implemented/feature/2026-11-11-deepseek-chat-export-import.md) records the design and its trade-offs.
 
 ## Table of Contents
 
@@ -35,27 +33,27 @@ The Host half injects `typert`, `connection`, `agents`, `sessionData`, `sessionP
 
 ### Import a chat export
 
-1. On the Kinetick website, export all chats and download the `deepseek_data-*.zip` file.
-2. Open Settings → General and, under Data management, click "Import" on the "Import Kinetick chats" row.
-3. When the dialog has the two sources described below, select "Upload ZIP file". Drop the ZIP file on the dashed area, or click the area to choose it; the area then stacks the file icon, name, size, and an outlined "Change" button. Dragging another file over the area shows the same ZIP drop invitation without changing the card's height; leaving restores the selection, and dropping replaces it. A file that is neither named `.zip` nor reported as a ZIP archive by the browser is rejected without an upload. Under "Import into", keep the preselected Workspace of the current Session, pick another one, or choose "Add workspace…" to add a directory. A note below states that the import runs once: later chats on the Kinetick website are not synced.
+1. On the DeepSeek website, export all chats and download the `deepseek_data-*.zip` file.
+2. Open Settings → General and, under Data management, click "Import" on the "Import DeepSeek chats" row.
+3. When the dialog has the two sources described below, select "Upload ZIP file". Drop the ZIP file on the dashed area, or click the area to choose it; the area then stacks the file icon, name, size, and an outlined "Change" button. Dragging another file over the area shows the same ZIP drop invitation without changing the card's height; leaving restores the selection, and dropping replaces it. A file that is neither named `.zip` nor reported as a ZIP archive by the browser is rejected without an upload. Under "Import into", keep the preselected Workspace of the current Session, pick another one, or choose "Add workspace…" to add a directory. A note below states that the import runs once: later chats on the DeepSeek website are not synced.
 4. Click "Import". The dialog then shows the file, a status line, and a progress bar, with "Cancel" as its only action. On a served page the bar shows the upload percentage; a page that carries the archive over its own transport has no byte progress, so the bar starts with the Host reading the archive. Both then show "Importing n/K" while Sessions are written. The bar fills with the measured part of a phase and sweeps while nothing is measured, which includes the import before its first Session is written. Closing the dialog cancels the request.
 5. The dialog reports how many Sessions it imported into which Workspace. Under that line, in smaller text, it lists how many conversations it could not import, in the error color, and then how many older conversations exceeded the limit. However the attempt ends, the Session list refreshes, so Sessions written before a failure or cancellation appear.
 
-### Import from the Kinetick account
+### Import from the DeepSeek account
 
-The dialog offers a second source, "From account", when the Host mounts the Kinetick account service and the page has the account UI; the dialog then opens on that source, whether or not an account is signed in. Without either, the dialog has the upload alone.
+The dialog offers a second source, "From account", when the Host mounts the DeepSeek account service and the page has the account UI; the dialog then opens on that source, whether or not an account is signed in. Without either, the dialog has the upload alone.
 
-1. Open the dialog as above; "From account" is selected. The card shows the picture, the name, and the masked contact of the signed-in account, and reads them again when the stored account changes while the dialog is open; when no account is signed in, it shows "Sign in", which opens the Kinetick sign-in dialog.
-2. Choose the Workspace and click "Import". The Host asks Kinetick to export the account's chats, waits for the export, downloads it, and imports it as an uploaded archive is imported. The dialog shows each phase: requesting the export, waiting for Kinetick, the download percentage, then "Importing n/K".
-3. Closing the dialog while Kinetick writes the export stops only the wait on this Host. Clicking "Import" again follows the same export, or downloads it once it is finished.
-4. Kinetick may refuse a new export shortly after an earlier one. The import then uses the earlier export, and the summary adds the time that export was written, because later chats are not in it.
+1. Open the dialog as above; "From account" is selected. The card shows the picture, the name, and the masked contact of the signed-in account, and reads them again when the stored account changes while the dialog is open; when no account is signed in, it shows "Sign in", which opens the DeepSeek sign-in dialog.
+2. Choose the Workspace and click "Import". The Host asks DeepSeek to export the account's chats, waits for the export, downloads it, and imports it as an uploaded archive is imported. The dialog shows each phase: requesting the export, waiting for DeepSeek, the download percentage, then "Importing n/K".
+3. Closing the dialog while DeepSeek writes the export stops only the wait on this Host. Clicking "Import" again follows the same export, or downloads it once it is finished.
+4. DeepSeek may refuse a new export shortly after an earlier one. The import then uses the earlier export, and the summary adds the time that export was written, because later chats are not in it.
 
 ### Configuration
 
 | Field | Default | Meaning |
 |---|---|---|
 | `maxSessions` | `1000` | Most Sessions one import writes, choosing the conversations the export index lists as most recently updated. |
-| `maxUploadBytes` | `5368709120` (5 GiB) | Largest export archive one upload or account download may carry. The default accepts every archive the Kinetick export API writes, which it caps at 5 GB. |
+| `maxUploadBytes` | `5368709120` (5 GiB) | Largest export archive one upload or account download may carry. The default accepts every archive the DeepSeek export API writes, which it caps at 5 GB. |
 | `stagingDirectory` | `kh-deepseek-chat-import` in the system temporary directory | Directory an archive is staged in while it is imported; it needs free space for one archive of `maxUploadBytes`. The staged file has no name, and its bytes are freed when the import ends or the Host process exits. The shipped Web and Desktop composition sets `$KH_HOME/cache/deepseek-chat-import`, because a system temporary directory can be memory-backed. A patch that sets this row's `config` replaces the whole config and restates this field to keep that directory. |
 | `maxEntryBytes` | `268435456` (256 MiB) | Largest declared uncompressed size of one archive entry; a larger entry is never decompressed. |
 | `maxTitleBytes` | `80` | Largest UTF-8 size of an imported title; keep it equal to the session-title `maxTitleBytes` of the composition. |
@@ -67,7 +65,7 @@ The dialog offers a second source, "From account", when the Host mounts the Kine
 - Each website conversation becomes one Session. The imported chain ends at the message named by `current_message_id`; when that field is absent, null, or names no message, it ends at the message with the largest id. Other branches are dropped.
 - `chat_session_index.json` selects the conversations: the newest `maxSessions` by its `updated_at` (ties by `inserted_at`, then id) are imported in archive order, one at a time. When one of them fails, the next older conversation the index lists takes its place.
 - Titles keep the original title with whitespace collapsed and truncated to `maxTitleBytes`, pinned as a user title, so no title generation runs. A title that is empty after normalization writes no title. Event times follow the export and never decrease; the `elapsed_secs` of reasoning advances the time of the following steps.
-- A user message without text, a stored image, or a file keeps one empty text block: the row renders, and Kinetick request serialization drops it like any other empty user message, so that turn's question is absent from the model context (a first turn without text therefore starts the request with the assistant message).
+- A user message without text, a stored image, or a file keeps one empty text block: the row renders, and DeepSeek request serialization drops it like any other empty user message, so that turn's question is absent from the model context (a first turn without text therefore starts the request with the assistant message).
 - Images in user messages become image attachments when the export contains the file (png, jpg, jpeg, webp, or gif) and the attachment service stores it. Other images and every non-image file become a synthetic file card that shows a file-type icon, the name, and the exported size; the card cannot be opened, holds no bytes, and reaches the model as a file handle whose named path holds no bytes. The Host log records why each image was not stored.
 - Web searches become `web_search` calls and opened pages become `web_fetch` calls, shown as the standard search and fetch cards. A search the export records as failed becomes an error result. A search still in progress, an opened page without an address, and an image search are left out, as the website leaves them out of the reply.
 - A `READ_LINK` record becomes one Markdown link line per linked page, `[title](url)`, with the URL as its own text when the title is missing and the title alone when the URL is missing. A `PARTIAL_FILE_READ`, `TOOL_FIND`, `TIP`, or `CONTENT_RISK` record is left out, as the website shows none of them as reply text.
@@ -90,9 +88,9 @@ Failures detected before the first pass write nothing; the archive's directory i
 | `no-conversations` | `chat_session_index.json` lists no conversation. |
 | `workspace-not-found` | The chosen Workspace no longer exists. During an import, the import stops and keeps the Sessions already written. |
 | `busy` | Another import is running on this Host. |
-| `signed-out` | Account import: no Kinetick account is signed in, the sign-in ended during the import, or the Host has no account service. |
-| `no-chat-account` | Account import: the signed-in account has never used Kinetick chat. |
-| `account-request-failed` | Account import: a request to the Kinetick account API failed. |
+| `signed-out` | Account import: no DeepSeek account is signed in, the sign-in ended during the import, or the Host has no account service. |
+| `no-chat-account` | Account import: the signed-in account has never used DeepSeek chat. |
+| `account-request-failed` | Account import: a request to the DeepSeek account API failed. |
 | `export-failed` | Account import: the server could not write the export, also after the import requested it a second time. |
 | `export-timeout` | Account import: the server did not finish the export within `exportWaitTimeoutMs`. The export continues, and a later import follows it. |
 | `download-failed` | Account import: the finished export could not be downloaded. |

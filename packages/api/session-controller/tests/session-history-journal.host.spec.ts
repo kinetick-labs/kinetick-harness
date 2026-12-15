@@ -662,7 +662,6 @@ describe('Session history raw journal', () => {
     await ctx.fiber.dispose()
   })
 
-
   it('follows raw tool events and preserves result metadata without a Tools service', async () => {
     const { ctx } = await harness()
     const session = await createLiveSession(ctx, { id: brandString<SessionId>('journal-raw-tool-events'), meta: { cwd: '/workspace' } })

@@ -3,7 +3,7 @@
 import { useCallback } from 'react'
 import type { ReactNode } from 'react'
 import { Checkbox } from '@kinetick-labs/kh-client-ui-primitives/client'
-import type { KinetickModelDraft } from './KinetickModelsEditor.tsx'
+import type { DeepSeekModelDraft } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import styles from './ModelsSection.module.css'
 
@@ -16,10 +16,10 @@ function InputTypeCheckbox({ modality, selected, disabled, model, field, t, onCh
   readonly modality: 'text' | 'image'
   readonly selected: readonly string[]
   readonly disabled: boolean
-  readonly model: KinetickModelDraft
+  readonly model: DeepSeekModelDraft
   readonly field: 'inputModalities' | 'input'
   readonly t: (key: ModelsKey) => string
-  readonly onChange: (model: KinetickModelDraft) => void
+  readonly onChange: (model: DeepSeekModelDraft) => void
 }) {
   const isChecked = selected.includes(modality)
   const toggle = useCallback((checked: boolean): void => {
@@ -46,7 +46,7 @@ function InputTypeCheckbox({ modality, selected, disabled, model, field, t, onCh
 /** Props of {@link ModelInputTypes}. */
 interface ModelInputTypesProps {
   /** Effective model row, including fields outside the curated editor. */
-  model: KinetickModelDraft
+  model: DeepSeekModelDraft
   /** Adapter-owned field; pi-ai inherits capabilities when absent or empty. */
   field: 'inputModalities' | 'input'
   /** One-based row position for the accessible group label. */
@@ -58,7 +58,7 @@ interface ModelInputTypesProps {
   /** Section copy. */
   t: (key: ModelsKey) => string
   /** Replace this row, preserving unrelated configuration. */
-  onChange: (model: KinetickModelDraft) => void
+  onChange: (model: DeepSeekModelDraft) => void
 }
 
 /**

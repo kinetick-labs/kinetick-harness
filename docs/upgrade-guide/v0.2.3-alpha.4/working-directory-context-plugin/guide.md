@@ -5,7 +5,6 @@ description: "@kinetick-labs/kh-working-directory no longer adds the Current wor
 
 # `Current working directory` moves to `@kinetick-labs/kh-working-directory-context`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

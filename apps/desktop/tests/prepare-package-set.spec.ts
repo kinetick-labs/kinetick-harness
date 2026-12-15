@@ -66,7 +66,7 @@ describe('desktop package-set selection', () => {
     expect(() => selectDesktopPackageClosure(available, { platform: 'win32', arch: 'x64' })).toThrow(/unpacked package/u)
     expect(() => selectDesktopPackageClosure(new Map([
       ['@kinetick-labs/kh', packed('@kinetick-labs/kh')],
-    ]), { platform: 'win32', arch: 'x64' })).toThrow(/omit @deepseek-ai\/kh-desktop-host/u)
+    ]), { platform: 'win32', arch: 'x64' })).toThrow(/omit @kinetick-labs\/kh-desktop-host/u)
   })
 
   it('leaves independently published Office packages to npm resolution', () => {

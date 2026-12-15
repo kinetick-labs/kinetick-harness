@@ -5,7 +5,6 @@ description: "macOS Computer Use reports system-pointer input over a covered poi
 
 # macOS Computer Use reports obscured pointer targets
 
-English | [中文](guide.zh.md)
 
 ## Change
 

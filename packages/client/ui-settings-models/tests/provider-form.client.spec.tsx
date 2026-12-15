@@ -10,7 +10,7 @@ import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import { ModelsSection, providerCopy } from '../src/client/ModelsSection.tsx'
 import type { ModelsSectionInjected, ModelsSectionProps } from '../src/client/ModelsSection.tsx'
 import { CustomProviderCard } from '../src/client/CustomProviderCard.tsx'
-import { formatCapacity, parseCapacity } from '../src/client/KinetickModelsEditor.tsx'
+import { formatCapacity, parseCapacity } from '../src/client/DeepSeekModelsEditor.tsx'
 import { SettingsDescribeMirror } from '@kinetick-labs/kh-client-ui-settings/src/client/settings-mirror.ts'
 import { ModelsSettingsStore, PI_AI_PROFILE_PATH, deriveKeyRef, protocolChoices, reasoningLevelChoices } from '../src/client/store.ts'
 import { createModelsOperations } from '../src/client/operations.ts'
@@ -635,7 +635,6 @@ describe('model list editing', () => {
     fireEvent.click(models)
     expect(screen.getByRole<HTMLInputElement>('textbox', { name: `${en.modelId} 1` }).value).toBe('kept')
   })
-
 
   it('keeps expansion on the row it belongs to after an earlier one is removed', async () => {
     await mountSection({

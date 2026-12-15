@@ -358,7 +358,7 @@ it('keeps ordinary Token admission available when saving the first device bindin
   }
 })
 
-it.each([true, false])('ends a pending WebSocket hankhake during device logout (listener prepended: %s)', async (prepend) => {
+it.each([true, false])('ends a pending WebSocket handshake during device logout (listener prepended: %s)', async (prepend) => {
   const { ctx, tab, targetCookie, logout } = await gatewayLogins()
   const entered = Promise.withResolvers<undefined>()
   const resume = Promise.withResolvers<undefined>()

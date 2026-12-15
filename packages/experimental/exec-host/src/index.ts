@@ -61,7 +61,7 @@ export interface Config {
   cancelGraceMs: number
   /** Time between SIGTERM and SIGKILL for the process groups of a run's remaining `exec` calls. */
   killGraceMs: number
-  /** Time to open a channel and complete the hankhake, excluding time a person spends confirming trust. */
+  /** Time to open a channel and complete the handshake, excluding time a person spends confirming trust. */
   connectTimeoutMs: number
 }
 
@@ -370,7 +370,7 @@ export class ExecHostRegistry extends Service {
   ): Promise<void> {
     if (transport.copy !== undefined && await transport.copy(request, options) === 'copied') return
     options.signal.throwIfAborted()
-    // One reconnect covers a connection that closed during its hankhake; a copy that was sent is never sent again.
+    // One reconnect covers a connection that closed during its handshake; a copy that was sent is never sent again.
     for (let attempt = 0; ; attempt++) {
       const connection = await this.connected(handle, options, attempt === 0, this.copyConnections)
       if (connection === undefined) continue
@@ -393,7 +393,7 @@ export class ExecHostRegistry extends Service {
     options.signal.throwIfAborted()
     if (this.disposal !== undefined) throw this.disposal
     // Opening the connection resolves the registration, which refuses a handle nobody registered; one reconnect covers a
-    // daemon that hung up before it answered the hankhake.
+    // daemon that hung up before it answered the handshake.
     for (let attempt = 0; ; attempt++) {
       const connection = await this.connected(handle, { signal: options.signal }, attempt === 0)
       if (connection !== undefined) return connection.capabilities
@@ -447,7 +447,7 @@ export class ExecHostRegistry extends Service {
         return await this.send(connection, handle, definition, args, options)
       } catch (error) {
         // The connection closed between opening and sending; nothing ran, so reconnect once.
-        /* v8 ignore start -- needs the channel to end between the hankhake reply and the run request. */
+        /* v8 ignore start -- needs the channel to end between the handshake reply and the run request. */
         if (attempt === 0 && error instanceof ConnectionLostError) continue
         if (error instanceof ConnectionLostError) throw unreachable(error)
         /* v8 ignore stop */
@@ -501,7 +501,7 @@ export class ExecHostRegistry extends Service {
         ...policy === undefined ? {} : { sandbox: policy },
       }, options.signal, { awaitStop })
     } catch (error) {
-      /* v8 ignore next -- needs the channel to end between the hankhake reply and the run request. */
+      /* v8 ignore next -- needs the channel to end between the handshake reply and the run request. */
       if (error instanceof RpcNotSentError) throw new ConnectionLostError(error.message, { cause: error })
       if (awaitStop && options.signal.aborted) throw await this.stopFailure(connection, handle, error)
       if (options.signal.aborted || error === this.disposal) throw error
@@ -613,9 +613,9 @@ export class ExecHostRegistry extends Service {
           mechanisms: MECHANISMS[channel.security.kind],
           limits: { maxFrameBytes, maxMessageBytes, maxPending, cancelGraceMs, killGraceMs },
         }, aborted))
-        // The daemon refuses an incompatible hankhake itself; a reply is checked here too, so a daemon that does not
+        // The daemon refuses an incompatible handshake itself; a reply is checked here too, so a daemon that does not
         // enforce the verdict cannot serve this host.
-        const refusal = hankhakeRefusal(reply)
+        const refusal = handshakeRefusal(reply)
         if (refusal !== undefined) throw refusal
         const capabilities: ExecHostCapabilities = {
           platform: reply.platform,
@@ -626,13 +626,13 @@ export class ExecHostRegistry extends Service {
         connection = { peer, channel, capabilities, definitions: new Set() }
       } catch (error) {
         if (peer.failed) {
-          // The channel ended during the hankhake; this is retryable because nothing was sent.
+          // The channel ended during the handshake; this is retryable because nothing was sent.
           /* v8 ignore next -- an abort while waiting for the channel's end reports the original error instead. */
           const reason = await withEnd(channel, error, aborted).catch(() => asError(error))
           throw new ConnectionLostError(reason.message, { cause: error })
         }
         peer.close(asError(error))
-        throw unsupportedHankhake(error) ?? error
+        throw unsupportedHandshake(error) ?? error
       }
       return connection
     } finally {
@@ -690,7 +690,7 @@ function runPolicy(policy: SandboxExecutionPolicy | undefined): SandboxExecution
  * @param reply - the reply, whose protocol, capabilities and identity decide.
  * @returns the refusal, or undefined when this host can use the connection.
  */
-function hankhakeRefusal({ protocol, capabilities, daemon }: AuthResponse): ExecHostError | undefined {
+function handshakeRefusal({ protocol, capabilities, daemon }: AuthResponse): ExecHostError | undefined {
   const missing = missingCapabilities(EXEC_HOST_REQUIRED_CAPABILITIES, capabilities)
   if (protocol.major === EXEC_HOST_PROTOCOL_VERSION.major && missing.length === 0) return undefined
   return new ExecHostError(protocolUnsupportedMessage({
@@ -699,8 +699,8 @@ function hankhakeRefusal({ protocol, capabilities, daemon }: AuthResponse): Exec
   }), EXEC_HOST_PROTOCOL_UNSUPPORTED)
 }
 
-/** A daemon's own protocol refusal during the hankhake, as this host reports it. */
-function unsupportedHankhake(error: unknown): ExecHostError | undefined {
+/** A daemon's own protocol refusal during the handshake, as this host reports it. */
+function unsupportedHandshake(error: unknown): ExecHostError | undefined {
   if (!(error instanceof RemoteRequestError) || error.code !== EXEC_HOST_PROTOCOL_UNSUPPORTED) return undefined
   const remote = { name: error.name, message: error.message, code: error.code }
   return new ExecHostError(error.message, EXEC_HOST_PROTOCOL_UNSUPPORTED, { cause: error, remote })

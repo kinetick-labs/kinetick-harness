@@ -58,7 +58,6 @@ it.each(['- id: [broken', 'mapping: true\n'])('refuses malformed documents witho
   expect(await readFile(profile.patchPath, 'utf8')).toBe(text)
 })
 
-
 it('retains name-asserting overrides and appends an unambiguous switch', async () => {
   const profile = await fixture('- id: tool\n  name: another-package\n  disabled: false\n')
   await writePluginEnabled(profile, 'tool', 'package', false)

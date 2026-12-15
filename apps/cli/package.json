@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh",
   "description": "kh CLI: profile launch, plugin management, and configuration inspection",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },
@@ -49,7 +49,6 @@
     "@kinetick-labs/kh-headless": "workspace:*",
     "@kinetick-labs/kh-home-paths": "workspace:*",
     "@kinetick-labs/kh-jobs-local": "workspace:*",
-    "@kinetick-labs/kh-latest-reminder": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
     "@kinetick-labs/kh-mcp-client": "workspace:*",
     "@kinetick-labs/kh-official-bundles": "workspace:*",
@@ -155,7 +154,6 @@
     "@kinetick-labs/kh-llm-pi-ai": "workspace:*",
     "@kinetick-labs/kh-llm-replay": "workspace:*",
     "@kinetick-labs/kh-loader-smoke": "workspace:*",
-    "@kinetick-labs/kh-plugin-package-inventory-deepseek": "workspace:*",
     "@kinetick-labs/kh-sandbox-local": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-sdk-client": "workspace:*",
@@ -163,7 +161,6 @@
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-checkpoint-policy": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
-    "@kinetick-labs/kh-session-log-deepseek": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-shell-env": "workspace:*",

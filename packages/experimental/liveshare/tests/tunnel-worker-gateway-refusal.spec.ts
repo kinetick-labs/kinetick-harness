@@ -1,8 +1,8 @@
 /**
- * What one gateway worker does when the Relay answers its hankhake instead of upgrading it.
+ * What one gateway worker does when the Relay answers its handshake instead of upgrading it.
  *
  * Each case runs a real Relay stand-in and a real worker process over IPC, so the assertions are
- * about the events the owner host receives and the hankhakes the Relay actually saw. The bounded
+ * about the events the owner host receives and the handshakes the Relay actually saw. The bounded
  * cases run the worker on fake timers, so neither an hour of the transient window nor a three-minute
  * backoff is waited for.
  */
@@ -59,29 +59,29 @@ async function fakeClockEntry(): Promise<{ readonly entry: string; readonly root
 }
 
 interface RelayStandIn {
-  /** Address the worker registers against; every hankhake here is answered with the status. */
+  /** Address the worker registers against; every handshake here is answered with the status. */
   readonly url: string
   /** URLs of the registrations this stand-in answered, in arrival order. */
-  readonly hankhakes: () => readonly URL[]
-  /** Whether the client closed the unanswered hankhake. */
+  readonly handshakes: () => readonly URL[]
+  /** Whether the client closed the unanswered handshake. */
   readonly heldClosed: () => boolean
   readonly close: () => Promise<void>
 }
 
 /**
- * One Relay that answers every gateway hankhake with the same HTTP status.
- * @param status - HTTP status every hankhake is answered with.
- * @returns The stand-in's address, the hankhakes it received, and its close operation.
+ * One Relay that answers every gateway handshake with the same HTTP status.
+ * @param status - HTTP status every handshake is answered with.
+ * @returns The stand-in's address, the handshakes it received, and its close operation.
  */
 async function relayAnswering(
   status: number,
   options: { readonly holdSecond?: true } = {},
 ): Promise<RelayStandIn> {
-  const hankhakes: URL[] = []
+  const handshakes: URL[] = []
   let heldClosed = false
   const server = createServer((request, response) => {
-    hankhakes.push(new URL(request.url ?? '/', 'http://relay.invalid'))
-    if (options.holdSecond && hankhakes.length === 2) {
+    handshakes.push(new URL(request.url ?? '/', 'http://relay.invalid'))
+    if (options.holdSecond && handshakes.length === 2) {
       response.once('close', () => { heldClosed = true })
       return
     }
@@ -93,7 +93,7 @@ async function relayAnswering(
   if (address === null || typeof address === 'string') throw new Error('Relay stand-in has no port')
   return {
     url: `http://127.0.0.1:${String(address.port)}`,
-    hankhakes: () => hankhakes,
+    handshakes: () => handshakes,
     heldClosed: () => heldClosed,
     close: () => new Promise<void>((resolve) => {
       server.closeAllConnections()
@@ -163,7 +163,7 @@ function stoppedMessages(worker: GatewayProcess): string[] {
   return worker.events.flatMap(event => event.type === 'share-error' && event.reconnectStopped === true ? [event.message] : [])
 }
 
-describe('Relay hankhake refusals', () => {
+describe('Relay handshake refusals', () => {
   it('treats only a decision about the registration as final', () => {
     expect(relayRefusal(401)).toBe('relay refused registration status=401')
     expect(relayRefusal(403)).toBe('relay refused registration status=403')
@@ -189,11 +189,11 @@ describe('Relay hankhake refusals', () => {
       await expect.poll(() => failureMessages(worker)).toContain(`relay refused registration status=${String(status)}`)
       // A refused registration is not retried: the same token reaches the same answer.
       await new Promise((resolve) => { setTimeout(resolve, 1_200) })
-      expect(relay.hankhakes()).toHaveLength(1)
+      expect(relay.handshakes()).toHaveLength(1)
 
       // Registering the share again asks the Relay once more, which is how an owner republish recovers.
       worker.send({ type: 'add-share', registrationToken: randomUUID() as TunnelRegistrationToken, share: shareSpec(relay.url) })
-      await expect.poll(() => relay.hankhakes()).toHaveLength(2)
+      await expect.poll(() => relay.handshakes()).toHaveLength(2)
     } finally {
       await worker.stop()
       await relay.close()
@@ -210,7 +210,7 @@ describe('Relay hankhake refusals', () => {
 
       await expect.poll(() => failureMessages(worker)).toContain('relay answered registration status=500')
       // The status stays diagnosable and the socket comes back on the reconnect schedule.
-      await expect.poll(() => relay.hankhakes().length, { timeout: 10_000 }).toBeGreaterThanOrEqual(2)
+      await expect.poll(() => relay.handshakes().length, { timeout: 10_000 }).toBeGreaterThanOrEqual(2)
     } finally {
       await worker.stop()
       await relay.close()
@@ -232,7 +232,7 @@ describe('Relay hankhake refusals', () => {
       }
       await expect.poll(() => stoppedMessages(worker), { timeout: 20_000 })
         .toEqual(['automatic reconnect attempts exhausted: relay answered registration status=503'])
-      expect(relay.hankhakes()).toHaveLength(RELAY_TRANSIENT_ATTEMPT_LIMIT)
+      expect(relay.handshakes()).toHaveLength(RELAY_TRANSIENT_ATTEMPT_LIMIT)
     } finally {
       await worker.stop()
       await relay.close()
@@ -240,7 +240,7 @@ describe('Relay hankhake refusals', () => {
     }
   }, 120_000)
 
-  it('aborts an unanswered second hankhake at the original deadline', async () => {
+  it('aborts an unanswered second handshake at the original deadline', async () => {
     const { entry, root } = await fakeClockEntry()
     const relay = await relayAnswering(503, { holdSecond: true })
     const worker = startGateway(entry)
@@ -250,11 +250,11 @@ describe('Relay hankhake refusals', () => {
 
       await expect.poll(() => worker.events.some(event => event.type === 'share-closed'), { timeout: 20_000 }).toBe(true)
       worker.advance(RETRY_BACKOFF_MAX_MS)
-      await expect.poll(() => relay.hankhakes().length, { timeout: 20_000 }).toBe(2)
+      await expect.poll(() => relay.handshakes().length, { timeout: 20_000 }).toBe(2)
       worker.advance(RELAY_TRANSIENT_WINDOW_MS - RETRY_BACKOFF_MAX_MS)
       await expect.poll(() => stoppedMessages(worker), { timeout: 20_000 }).toEqual(['automatic reconnect deadline reached'])
       await expect.poll(relay.heldClosed).toBe(true)
-      expect(relay.hankhakes()).toHaveLength(2)
+      expect(relay.handshakes()).toHaveLength(2)
     } finally {
       await worker.stop()
       await relay.close()

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <title></title>
+    <link rel="stylesheet" href="host-form.css">
+  </head>
+  <body>
+    <form id="host-form" novalidate>
+      <h1 id="title"></h1>
+      <label for="label"><span id="label-text"></span></label>
+      <input id="label" name="label" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+      <label for="origin"><span id="origin-text"></span></label>
+      <input id="origin" name="origin" type="text" maxlength="2048" autocomplete="off" spellcheck="false">
+      <label for="token"><span id="token-text"></span></label>
+      <input id="token" name="token" type="password" maxlength="4096" autocomplete="off" spellcheck="false">
+      <p id="error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="cancel" type="button"></button>
+        <button id="submit" type="submit" class="primary"></button>
+      </div>
+    </form>
+    <script src="host-form.js"></script>
+  </body>
+</html>

@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-shell-env
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-shell-env` provides the trusted `KH_*` environment that every model shell call — bash or pwsh — runs with: built-in facts such as `KH_HOME`, `KH_SHELL=1`, the agent's `KH_SESSION_ID`, and the launched profile's `KH_PROFILE` and `KH_PROFILE_DIR`. Plugin authors can register their own facts with declared keys, collected per execution and disposed with their plugin; duplicate ownership or undeclared runtime keys fail loudly instead of silently overwriting. The registry changes nothing else the model sees — the shell tools own their own schemas and prompts. Choose it in any composition that mounts a model shell tool; configuration only picks the Harness home directory.
@@ -60,7 +58,7 @@ The single config field picks the home directory exposed as `KH_HOME`; the defau
 |---|---|---|
 | `khHome` | `$KH_HOME`, then `~/.kh` | Absolute Harness home exposed as `KH_HOME` |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-shell-env) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-shell-env) is the exhaustive source for every accepted field and its JSDoc.
 
 ### What can go wrong
 
@@ -107,7 +105,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [tool-bash](../tool-bash/README.md) — the bash tool that consumes this environment.
 - [tool-pwsh](../tool-pwsh/README.md) — the pwsh tool that consumes this environment.
 - [home paths package](../../util/home-paths/README.md) — how `KH_HOME` is resolved.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-shell-env) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-shell-env) — every accepted config field and its source declaration.
 
 -----
 
@@ -123,7 +121,6 @@ The managed environment never enters the request prefix, so it does not invalida
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the registry is a poor fit or needs care. They are current package constraints, not a task backlog.
 

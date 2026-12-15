@@ -26,7 +26,7 @@ export interface Manifest {
 /** Depth limit of the fallback scan, counted in directories below the repository root. */
 const SCAN_DEPTH = 3
 const SKIPPED_DIRECTORIES = new Set(['node_modules', 'test', 'tests', 'fixtures', 'examples', 'example'])
-const KH_PEER = /^@deepseek-ai\/kh(?:-|$)/u
+const KH_PEER = /^@kinetick-labs\/kh(?:-|$)/u
 /** Ranges that installation reads as the running KH version. */
 const CURRENT_KH = new Set(['workspace:*', 'workspace:^', 'workspace:~'])
 

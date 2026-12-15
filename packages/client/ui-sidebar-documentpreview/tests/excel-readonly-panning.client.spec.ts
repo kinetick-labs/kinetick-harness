@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/** Read-only spreakheet panning keeps the workbook context equal to the clamped scrollbar offsets. */
+/** Read-only spreadsheet panning keeps the workbook context equal to the clamped scrollbar offsets. */
 import { expect, it } from 'vitest'
 import { defaultContext, handleGlobalWheel, type Context, type GlobalCache } from '@fortune-sheet/core'
 

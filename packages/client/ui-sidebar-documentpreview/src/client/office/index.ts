@@ -65,7 +65,7 @@ export function apply(ctx: Context, config: OfficeLimits): void {
     name: 'sidebar.right.tab.document', key: id, locale: 'sidebarOffice', store,
     children: { 'sidebar.right.tab.document.office.native': {
       kind: 'single', scope: 'session', inject: { hooks: { tabInfo: documentTabInfoFactory } },
-    }, 'sidebar.right.tab.document.office.spreakheet': {
+    }, 'sidebar.right.tab.document.office.spreadsheet': {
       kind: 'keyed', scope: 'session', inject: { hooks: { tabInfo: documentTabInfoFactory } },
     }, 'sidebar.right.tab.document.office.pdf': {
       kind: 'keyed', scope: 'session', inject: { hooks: { tabInfo: documentTabInfoFactory } },

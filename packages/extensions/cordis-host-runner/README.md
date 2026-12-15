@@ -5,8 +5,6 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-cordis-host-runner
 
-English | [中文](README.zh.md)
-
 ## Summary
 
 `kh-cordis-host-runner` provides the runtime inspection registry with its first-party Host providers and keeps process-local dynamic definitions available to programmatic callers and browser controls. Host halves run in a `node:vm` realm; browser halves use the Client runner and approval UI. Definitions disappear on restart. Agents discover APIs through `tool-cordis` and install persistent bundles through Plugin Manager; no model tool creates dynamic definitions.
@@ -40,7 +38,7 @@ Mount this plugin once in the Host composition for the inspection registry and i
 | `vmTimeoutMs` | `5000` | Milliseconds the synchronous portion of a host half may run in the vm before evaluation is aborted |
 | `clientInspectTimeoutMs` | `10000` | Maximum wait for a valid Client inspect response; an integer from 1 to 2147483647 milliseconds |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-cordis-host-runner) is the exhaustive source for every accepted field.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-cordis-host-runner) is the exhaustive source for every accepted field.
 
 <a id="host-inspect-providers"></a>
 ### Host inspect providers
@@ -127,7 +125,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Tool package](../tool-cordis/README.md) — the read-only tool that queries its inspection registry.
 - [Client runner](../cordis-client-runner/README.md) — the browser half that answers run requests and loads browser-half code.
 - [UI package](../ui-cordis/README.md) — the panel users approve and operate runs with.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-cordis-host-runner) — every accepted config field.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-cordis-host-runner) — every accepted config field.
 - [Extensions subsystem](../../../docs/subsystems/extensions.md) — the generated `ctx.cordisInspect` and `ctx.dynamicCordisRunner` API and `cordis/*` events.
 - [historical Self-referential Cordis toolset Agent Note](../../../.agents/notes/archived/feature/2026-07-08-self-referential-cordis-toolset.md) — sandbox semantics, lifecycle, and composition rationale.
 
@@ -153,7 +151,6 @@ None of its own. A host half that registers tools changes the next request's too
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
-
 
 These limits define when the runner needs special care. They are current package constraints, not a task backlog.
 

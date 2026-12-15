@@ -5,7 +5,6 @@ description: "ProfileContext replaces parsed overlays with overlay file paths th
 
 # Read command-line overlays from their files
 
-English | [中文](guide.zh.md)
 
 ## Change
 

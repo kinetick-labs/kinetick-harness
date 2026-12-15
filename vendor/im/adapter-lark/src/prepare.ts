@@ -83,7 +83,7 @@ const DOCUMENT_MIME: Readonly<Record<string, LarkFileType>> = Object.assign(
     'application/msword': 'doc' as const,
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'doc' as const,
     'application/vnd.ms-excel': 'xls' as const,
-    'application/vnd.openxmlformats-officedocument.spreakheetml.sheet': 'xls' as const,
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xls' as const,
     'application/vnd.ms-powerpoint': 'ppt' as const,
     'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'ppt' as const,
   },

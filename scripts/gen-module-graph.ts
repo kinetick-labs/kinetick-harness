@@ -8,16 +8,8 @@ import {
   graphNodeId as nodeId,
   type PackageGraphNode,
 } from './package-graph.ts'
-import {
-  computeTranslationPairingRecord,
-  renderTranslationPairingRecord,
-  translationPairPaths,
-} from './translation-pairing-record.ts'
-import {
-  parseTranslationPairingManifest,
-  renderGeneratedRegion,
-  translationPairSourcePredicate,
-} from './translation-pairing.ts'
+import { translationPairPaths } from './translation-pairing-record.ts'
+import { renderGeneratedRegion } from './translation-pairing.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const SOURCE = 'docs/module-graph.md'
@@ -127,22 +119,9 @@ export function renderModuleGraph(pkgs: readonly Pkg[], locale: Locale): string 
 export function computeModuleGraphOutputs(scanRoot: string = root): ReadonlyMap<string, string> {
   const packages = collectPackageGraph(scanRoot, GROUP_ORDER, 'gen-module-graph')
   return new Map([
+    // The Kinetick checkout ships one language, so the graph renders one document.
     [PATHS.source, renderModuleGraph(packages, 'en')],
-    [PATHS.zh, renderModuleGraph(packages, 'zh')],
   ])
-}
-
-/** Render the consistency record for the two computed graph documents. */
-function moduleGraphRecord(scanRoot: string, outputs: ReadonlyMap<string, string>): string {
-  const manifest = parseTranslationPairingManifest(
-    readFileSync(resolve(scanRoot, 'scripts/translation-pairing.manifest.json'), 'utf8'),
-  )
-  return renderTranslationPairingRecord(PATHS, computeTranslationPairingRecord(
-    PATHS,
-    outputs.get(PATHS.source) ?? '',
-    outputs.get(PATHS.zh) ?? '',
-    { repoRoot: scanRoot, isTranslationPairSource: translationPairSourcePredicate(manifest) },
-  ))
 }
 
 /**
@@ -159,19 +138,13 @@ export function writeModuleGraph(scanRoot: string = root): string[] {
     writeFileSync(destination, content)
     changed.push(path)
   }
-  const record = moduleGraphRecord(scanRoot, outputs)
-  const recordPath = resolve(scanRoot, PATHS.meta)
-  if (!existsSync(recordPath) || readFileSync(recordPath, 'utf8') !== record) {
-    writeFileSync(recordPath, record)
-    changed.push(PATHS.meta)
-  }
   return changed.sort()
 }
 
 /** CLI entry: regenerate by default, or verify all paired outputs with `--check`. @returns Nothing. */
 export function main(): void {
   const outputs = computeModuleGraphOutputs(root)
-  const expected = new Map([...outputs, [PATHS.meta, moduleGraphRecord(root, outputs)]])
+  const expected = new Map(outputs)
   if (process.argv.includes('--check')) {
     const stale = [...expected].filter(([path, content]) => (
       !existsSync(resolve(root, path)) || readFileSync(resolve(root, path), 'utf8') !== content

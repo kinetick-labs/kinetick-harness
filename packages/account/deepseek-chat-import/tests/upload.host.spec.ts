@@ -318,7 +318,7 @@ describe('createAccountRoute', () => {
       .toEqual(failure('workspace-not-found', 'workspace missing does not exist'))
     const unmounted = accountRoute(undefined)
     expect(await lines(await unmounted.fetch(accountRequest(VALID))))
-      .toEqual(failure('signed-out', 'the Kinetick account service is not mounted'))
+      .toEqual(failure('signed-out', 'the DeepSeek account service is not mounted'))
     expect([busy(), unmounted.busy(), account.calls]).toEqual([false, false, []])
     const running = await fetch(accountRequest(VALID))
     expect(await lines(await fetch(accountRequest(VALID)))).toEqual(failure('busy', 'another import is running'))
@@ -330,7 +330,7 @@ describe('createAccountRoute', () => {
     const { fetch, busy, imported } = accountRoute(scriptedAccount({ requests: ['no-chat-user'] }).source)
     expect(await lines(await fetch(accountRequest(VALID)))).toEqual([
       { type: 'export', state: 'requesting' },
-      ...failure('no-chat-account', 'the account has no Kinetick chat history'),
+      ...failure('no-chat-account', 'the account has no DeepSeek chat history'),
     ])
     await vi.waitFor(() => { expect(busy()).toBe(false) })
     expect(imported).toEqual([])

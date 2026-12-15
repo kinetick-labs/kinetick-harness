@@ -5,7 +5,6 @@ description: Custom persistent PTC providers must report state loss to preserve 
 
 # State-loss notifications from persistent PTC providers
 
-English | [中文](guide.zh.md)
 
 ## Change
 

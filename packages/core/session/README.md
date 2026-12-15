@@ -1,11 +1,10 @@
 ---
 description: "Session definitions for packages that read, name, or check Session data: event and header types, the Session and SessionStore interfaces, type guards, validators, fork-seed and interrupted-turn repair functions, and the two package entries."
-kind: "package-library"
+kind: "package-reference"
 ---
 
 # @kinetick-labs/kh-session
 
-English | [中文](README.zh.md)
 
 ## Summary
 

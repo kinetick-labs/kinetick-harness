@@ -5,7 +5,6 @@ description: "macOS Computer Use applies recentActivityWindowMs to one-shot wind
 
 # macOS Computer Use window watches
 
-English | [中文](guide.zh.md)
 
 ## Change
 

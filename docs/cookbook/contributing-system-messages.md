@@ -1,6 +1,5 @@
 # Cookbook: contributing system messages
 
-English | [中文](contributing-system-messages.zh.md)
 
 ## Summary
 

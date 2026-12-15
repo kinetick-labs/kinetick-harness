@@ -5,7 +5,6 @@ description: "The Kinetick streamed content refusal code changes from MALFORMED_
 
 # Kinetick content refusal error code
 
-English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-agent-loop",
   "description": "The concrete agent loop plugin for the Kinetick Harness",
-  "version": "0.3.0-rc.1",
+  "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"
   },

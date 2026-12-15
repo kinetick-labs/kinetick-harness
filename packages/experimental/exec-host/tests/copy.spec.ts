@@ -299,7 +299,7 @@ describe('host file copy', () => {
     const channel = daemonChannel()
     const client = new RpcPeer(channel.input, channel.output, HANKHAKE_LIMITS)
     await expect(client.copy('upload', request.remotePath, {}, stream => stream.sender!.send(Buffer.of(1)))).rejects.toThrow()
-    expect((await channel.ended).message).toBe('Execution host peer sent a copy frame before completing the auth hankhake')
+    expect((await channel.ended).message).toBe('Execution host peer sent a copy frame before completing the auth handshake')
     await expect(stat(request.remotePath)).rejects.toMatchObject({ code: 'ENOENT' })
   })
 
@@ -358,7 +358,7 @@ describe('host file copy', () => {
     const reason = new Error('copy channel stopped')
     const ended = serveConnection({ input, output, mechanisms: ['transport'], authTimeoutMs: 30_000, signal: controller.signal })
     onTestFinished(async () => { controller.abort(reason); releaseWrite?.(); await ended })
-    // The daemon answers this malformed hankhake with an error, whose write the transport never completes.
+    // The daemon answers this malformed handshake with an error, whose write the transport never completes.
     input.write(frame({ type: 'request', id: 1, method: 'auth', params: {} }))
     await writeStarted.promise
     let closed: Error | undefined
@@ -405,7 +405,7 @@ describe('host file copy', () => {
     { chunks: [lengthPrefix(64 * 1024 + 1)], message: 'frames hold 1 to 1024 bytes' },
     { chunks: [lengthPrefix(1), Buffer.from([1])], message: 'undecodable frame' },
     { chunks: [Buffer.alloc(2), Buffer.alloc(2)], message: 'sent a frame of 0 bytes' },
-  ])('reports a copy connection that fails its hankhake as unreachable: $message', async ({ chunks, message }) => {
+  ])('reports a copy connection that fails its handshake as unreachable: $message', async ({ chunks, message }) => {
     const { registry, handle, register, request } = await fixture()
     register({ open: async () => replyChannel(chunks) })
     const pending = registry.copy(handle, request, { signal: new AbortController().signal })

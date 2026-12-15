@@ -5,7 +5,6 @@ description: "`@kinetick-labs/kh-agent-loop` no longer exposes factory creation 
 
 # Agent creation and launcher identities move to `ctx.agents`
 
-English | [中文](guide.zh.md)
 
 ## Change
 

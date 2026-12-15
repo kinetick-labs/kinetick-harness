@@ -335,9 +335,9 @@ describe('shipped locale dictionaries', () => {
       }
     }
 
-    const groups = new Map<string, Map<ShippedLocaleId, Dictionary>>()
+    const groups = new Map<string, Map<string, Dictionary>>()
     const place = (key: string, locale: ShippedLocaleId, dict: Dictionary): void => {
-      const slot = groups.get(key) ?? new Map<ShippedLocaleId, Dictionary>()
+      const slot = groups.get(key) ?? new Map<string, Dictionary>()
       if (slot.has(locale)) {
         throw new Error(`two ${locale} dictionaries claim pair ${key}: ${slot.get(locale)?.file} and ${dict.file}`)
       }

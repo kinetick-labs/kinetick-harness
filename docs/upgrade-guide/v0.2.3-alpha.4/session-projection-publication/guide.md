@@ -5,7 +5,6 @@ description: "Projection change feeds publish one frame per driven event, tag it
 
 # Projection change feeds publish per driven event
 
-English | [中文](guide.zh.md)
 
 ## Change
 

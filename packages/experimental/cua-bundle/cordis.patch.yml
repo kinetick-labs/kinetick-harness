@@ -17,9 +17,3 @@
       name: '@kinetick-labs/kh-cua'
     - id: frame-forwarding
       name: '@kinetick-labs/kh-frame-forwarding'
-    - id: app-cast
-      name: '@kinetick-labs/kh-app-cast'
-      inject: [cuaPreviewPreference]
-    - id: cua-animations
-      name: '@kinetick-labs/kh-cua-animations'
-      inject: [cuaAnimationPreference]

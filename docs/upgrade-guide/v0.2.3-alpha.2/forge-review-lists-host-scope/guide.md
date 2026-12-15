@@ -5,7 +5,6 @@ description: "forgePanel.reviewLists takes the repository's host, and ForgeRevie
 
 # The review page's lists name a repository's host and a host's sign-in command
 
-English | [中文](guide.zh.md)
 
 ## Change
 

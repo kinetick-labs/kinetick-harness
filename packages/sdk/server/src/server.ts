@@ -29,7 +29,7 @@ import type {} from '@kinetick-labs/kh-mcp-manager'
 import type {} from '@kinetick-labs/kh-agent-preset-registry'
 import type { SubagentRunEndInfo } from '@kinetick-labs/kh-subagent'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
-import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type {
   ApprovalRequestParams,
   CommandExecution,
@@ -282,8 +282,8 @@ export class HarnessSdkJsonRpcServer {
   /**
    * Validate and configure the SDK route, mounting the Kinetick fallback only when unowned, then hold the answer for
    * startup work for at most the configured `startupWaitMs`.
-   * @param params - SDK hankhake parameters.
-   * @returns server identity for the hankhake.
+   * @param params - SDK handshake parameters.
+   * @returns server identity for the handshake.
    */
   async initialize(params: InitializeParams): Promise<InitializeResult> {
     if (params.approvalRequests !== undefined && typeof params.approvalRequests !== 'boolean') {
@@ -308,7 +308,7 @@ export class HarnessSdkJsonRpcServer {
       // The route requires the Kinetick authentication service; a composition without one gets it with the fallback route.
       if (this.ctx.get('deepseekAuth') === undefined) this.authFiber = await this.ctx.plugin(KinetickAuth)
       try {
-        this.llmFiber = await this.ctx.plugin(LlmKinetick)
+        this.llmFiber = await this.ctx.plugin(LlmDeepSeek)
       } catch (error: unknown) {
         // Without the route nothing here uses the authentication service this call mounted.
         const mounted = this.authFiber
@@ -560,7 +560,7 @@ export class HarnessSdkJsonRpcServer {
   }
 
   /**
-   * Read the Session directory service for one call, so its reload leaves this server and its hankhake mounted.
+   * Read the Session directory service for one call, so its reload leaves this server and its handshake mounted.
    * @returns the service the composition currently provides.
    * @throws WorkingDirectoryError `WORKING_DIRECTORY_UNAVAILABLE` while no provider is mounted.
    */

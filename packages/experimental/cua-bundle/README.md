@@ -5,7 +5,6 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-cua-bundle
 
-English | [中文](README.zh.md)
 
 ## Summary
 
@@ -28,7 +27,6 @@ On macOS or Windows, open **Plugins** and switch on **Computer use** under **Exp
 
 On macOS, the bundle ships with KH and updates with it, so enabling it downloads nothing. Published packages contain the signed and notarized helper; users need no compiler. Source Web and development Desktop prepare an ad-hoc helper when enabled. Grant Accessibility and Screen Recording to `KH Computer Use.app`; Screen Recording also covers the window previews of the **Application cast** row, which is on by default; turning off **Show live previews** under **Preferences** stops them. Previews render only in Desktop, and a capture that needs the grant shows the reason with a shortcut to this permission page.
 
-The **Computer use animations** row, also on by default, draws a border and a virtual pointer on the windows that Computer Use operates and is controlled by **Show operation animations** under **Preferences**; see [`kh-cua-animations`](../cua-animations/README.md).
 
 For macOS setup and permissions, see the [macOS provider](../cua-macos/README.md). To use your own Windows helper, see how to [build it and set `helperPath`](../cua-windows/README.md#setup). Start Web from the repository root:
 

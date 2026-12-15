@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-11-25-desktop-channel-convergence-and-decoupled-publishing.zh.md)
 
 ## Problem
 
@@ -16,13 +15,13 @@ The two-channel choice, hidden selector, locked runtime-channel restriction, rej
 
 Keep two update channels (`stable` and `nightly`). Packaging defaults `DSH_DESKTOP_UPDATE_CHANNEL` to `stable` across local builds and CI workflows. `Publish Desktop · COS` and `Publish Desktop · Rollout & Website` select target channels (`stable`, `nightly`, or both) and website installer upload through independent boolean checkboxes on one retained signed package, writing per-channel locks and audit records and creating `desktop-v<version>` once per production source commit. Website-only rollouts upload and purge the retained production installer without requiring prior channel feed publication, and `rollback-desktop-channel.ts` reconstructs its target destination from `DESKTOP_PUBLISH_ROUTE.channel` rather than `manifest.source.channel`.
 
-`userData/desktop/settings.json` carries `"version": "1"`. Startup initialization writes `"version": "1"` on first launch and migrates valid unversioned documents in place to `"version": "1"`, removing any unversioned `updates.channelUnlocked` field and resetting an unversioned `"nightly"` channel to `"stable"` without overwriting malformed JSON, invalid structure, unsupported `version` values, or invalid field values. Whenever `"version": "1"` and `updates.channelUnlocked: true` are not both present, the client hides **Update channel** (unless a configuration error needs recovery) and locks the effective runtime channel to `stable` regardless of packaged `dshDesktopUpdateChannel` or un-unlocked file fields. Clicking **Current version** five times in Desktop **Settings → General** opens a warning confirmation dialog with initial focus on **Cancel**; confirming writes `"version": "1"`, `updates.channel: "nightly"`, and `updates.channelUnlocked: true`, switches immediately to `nightly`, and keeps **Update channel** visible across subsequent switches back to `stable`.
+`userData/desktop/settings.json` carries `"version": "1"`. Startup initialization writes `"version": "1"` on first launch and migrates valid unversioned documents in place to `"version": "1"`, removing any unversioned `updates.channelUnlocked` field and resetting an unversioned `"nightly"` channel to `"stable"` without overwriting malformed JSON, invalid structure, unsupported `version` values, or invalid field values. Whenever `"version": "1"` and `updates.channelUnlocked: true` are not both present, the client hides **Update channel** (unless a configuration error needs recovery) and locks the effective runtime channel to `stable` regardless of packaged `khDesktopUpdateChannel` or un-unlocked file fields. Clicking **Current version** five times in Desktop **Settings → General** opens a warning confirmation dialog with initial focus on **Cancel**; confirming writes `"version": "1"`, `updates.channel: "nightly"`, and `updates.channelUnlocked: true`, switches immediately to `nightly`, and keeps **Update channel** visible across subsequent switches back to `stable`.
 
 `DesktopUpdateProvider` subclasses `electron-updater`'s `GenericProvider` and attaches non-secret source headers (`x-dsh-config-version`, `x-client-update-channel`, `x-client-channel-source`, `x-client-version`, `x-client-bundled-dsh-version`, `x-client-platform`, `x-client-arch`, and `x-client-device-id` from `<userData>/.updaterId`) exclusively on `.yml` feed requests while keeping `.zip`, `.exe`, and `.blockmap` payload downloads header-free.
 
 ## Channel vocabulary and feed routing
 
-Packaged channel markers (`dshDesktopUpdateChannel`), target publication channels (`stable` / `nightly`), effective runtime channels (`stable` when locked; user-selected when unlocked), and public feed endpoints (`stable[-mac].yml` / `nightly[-mac].yml`) are independent: a build marked `stable` can publish to `nightly`, and `stable` feeds can carry RC or alpha prerelease versions. Because automatic downgrade remains disabled, installations already running a higher prerelease stay on their installed version until a higher release reaches `stable` and then migrate on upgrade.
+Packaged channel markers (`khDesktopUpdateChannel`), target publication channels (`stable` / `nightly`), effective runtime channels (`stable` when locked; user-selected when unlocked), and public feed endpoints (`stable[-mac].yml` / `nightly[-mac].yml`) are independent: a build marked `stable` can publish to `nightly`, and `stable` feeds can carry RC or alpha prerelease versions. Because automatic downgrade remains disabled, installations already running a higher prerelease stay on their installed version until a higher release reaches `stable` and then migrate on upgrade.
 
 | Feed endpoint | Request condition | Served metadata |
 |---|---|---|
@@ -44,7 +43,7 @@ Un-unlocked `nightly[-mac].yml` requests receive the live same-platform `stable`
 
 **Assign separate settings versions (`"1"` and `"2"`) to migrated and newly created files.** Once unversioned `nightly` preferences reset to `stable` during migration, migrated and newly initialized locked files have identical runtime semantics (`version: "1"`, locked to `stable` until `channelUnlocked: true`), so a second schema generation adds branching without behavioral distinction.
 
-**Build separate signed installers per target channel.** Rebuilding and re-notarizing identical source commits solely to flip `dshDesktopUpdateChannel` doubles macOS notarization and Windows EV signing work and prevents promoting a verified build across channels; decoupling target publication channels from the retained package's embedded marker eliminates duplicate builds.
+**Build separate signed installers per target channel.** Rebuilding and re-notarizing identical source commits solely to flip `khDesktopUpdateChannel` doubles macOS notarization and Windows EV signing work and prevents promoting a verified build across channels; decoupling target publication channels from the retained package's embedded marker eliminates duplicate builds.
 
 **Attach source headers to every updater HTTP request.** Putting custom client headers onto `updater.requestHeaders` forwards them to COS/CDN `.zip`, `.exe`, and `.blockmap` range downloads, risking cache fragmentation and cross-origin header rejections; scoping headers to `.yml` requests inside `DesktopUpdateProvider.httpRequest` keeps binary delivery unchanged.
 

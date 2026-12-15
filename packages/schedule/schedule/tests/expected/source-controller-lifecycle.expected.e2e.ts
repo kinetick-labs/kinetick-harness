@@ -146,7 +146,7 @@ it.each(['src', 'lib'] as const)('selects %s launch and package resolution for t
     expect(entries.map(entry => entry.name)).toContain('@kinetick-labs/kh-api-session-controller')
     expect(entries.map(entry => entry.name)).toContain(scheduleProvider)
     for (const { name } of entries) {
-      if (name !== scheduleProvider) expect(name).toMatch(/^@deepseek-ai\/kh-[a-z0-9-]+$/u)
+      if (name !== scheduleProvider) expect(name).toMatch(/^@kinetick-labs\/kh-[a-z0-9-]+$/u)
     }
   } finally {
     await rm(cwd, { recursive: true, force: true })

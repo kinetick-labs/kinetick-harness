@@ -5,7 +5,6 @@ description: "`KH_BUNDLED_OFFICE_SKILLS` and the `office-skills/` resource direc
 
 # Office skills load from the packaged assets
 
-English | [中文](guide.zh.md)
 
 ## Change
 

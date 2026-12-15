@@ -11,7 +11,7 @@ from .models import CommandExecution, JsonObject, Notification, ResumeSessionOpt
 
 
 @dataclass(slots=True)
-class KinetickHarnessConfig:
+class DeepSeekHarnessConfig:
     """Configuration for launching the local Kinetick Harness SDK runtime.
 
     The runtime inherits the caller's environment by default, so existing
@@ -109,14 +109,14 @@ class KinetickHarness:
 
     def __init__(
         self,
-        config: KinetickHarnessConfig | None = None,
+        config: DeepSeekHarnessConfig | None = None,
         *,
         _launch_args: tuple[str, ...] | None = None,
         **kwargs: object,
     ) -> None:
         if config is not None and kwargs:
-            raise TypeError("pass either KinetickHarnessConfig or keyword options, not both")
-        self.config = config or KinetickHarnessConfig(**kwargs)
+            raise TypeError("pass either DeepSeekHarnessConfig or keyword options, not both")
+        self.config = config or DeepSeekHarnessConfig(**kwargs)
         cwd = str(Path(self.config.cwd or Path.cwd()).resolve())
         runtime_cwd = str(Path(self.config.runtime_cwd).resolve()) if self.config.runtime_cwd is not None else cwd
         self._cwd = cwd

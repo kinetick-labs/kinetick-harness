@@ -61,7 +61,7 @@ private func failureCode(_ operation: () throws -> CompanionLaunch) -> String? {
         let child = try CompanionLaunch.start(kind: "app-cast", socket: path, application: app)
         do {
             try await child.waitUntilReady()
-            Issue.record("Startup succeeded without the companion hankhake")
+            Issue.record("Startup succeeded without the companion handshake")
         } catch let failure as NativeFailure { #expect(failure.code == "COMPANION_START") }
         await child.stop()
     }

@@ -53,7 +53,7 @@ const USER_AGENT = 'kinetick-harness/0.0.1'
  * Exact secret-free Kinetick Messages request recorded immediately before one
  * auxiliary search dispatch.
  */
-export interface KinetickSearchLlmRequest {
+export interface DeepSeekSearchLlmRequest {
   /** Fully resolved Messages endpoint. */
   readonly endpoint: string
   /** `anthropic-version` header value. */
@@ -87,12 +87,12 @@ export interface KinetickSearchLlmRequest {
 declare module '@kinetick-labs/kh-session/types' {
   interface SessionEventMap {
     /** Secret-free auxiliary Kinetick search request recorded before dispatch. */
-    'web/deepseek-search-llm-request': KinetickSearchLlmRequest
+    'web/deepseek-search-llm-request': DeepSeekSearchLlmRequest
   }
 }
 
 /** Resolved provider options (the plugin's `apply` supplies credential and constant defaults). */
-export interface KinetickSearchProviderOptions {
+export interface DeepSeekSearchProviderOptions {
   /**
    * Release the credential `ctx.deepseekAuth` binds to one search endpoint: the account sign-in in a
    * conversation the account bills, otherwise the referenced API key. A released credential takes
@@ -120,7 +120,7 @@ export interface KinetickSearchProviderOptions {
    * Record the exact secret-free request immediately before dispatch. A throw
    * prevents dispatch so model-visible auxiliary input cannot escape logging.
    */
-  recordRequest?: (request: KinetickSearchLlmRequest) => void
+  recordRequest?: (request: DeepSeekSearchLlmRequest) => void
 }
 
 /**
@@ -197,7 +197,7 @@ type SearchAuth = Pick<KinetickAuthorization, 'kind' | 'headers' | 'reject' | 'r
  * The Kinetick-backed search provider. HTTP redirects fail as `WEB_PROVIDER_ERROR`;
  * failures after dispatch name the endpoint and tell the model how the user can configure it.
  */
-export class KinetickSearchProvider implements WebSearchProvider {
+export class DeepSeekSearchProvider implements WebSearchProvider {
   readonly id = DEEPSEEK_PROVIDER_ID
   /** Picker description: what this provider suits and what it costs or cannot do. */
   readonly description: NonNullable<WebSearchProvider['description']> = {
@@ -218,7 +218,7 @@ export class KinetickSearchProvider implements WebSearchProvider {
    * between searches, and re-registering the provider to carry a new endpoint
    * would make the seam's selection observable to the user as a flicker.
    */
-  constructor(private readonly resolveOptions: () => KinetickSearchProviderOptions) {}
+  constructor(private readonly resolveOptions: () => DeepSeekSearchProviderOptions) {}
 
   available(): boolean {
     const options = this.resolveOptions()
@@ -236,7 +236,7 @@ export class KinetickSearchProvider implements WebSearchProvider {
     const endpoint = `${options.baseURL}/messages`
     const auth = await this.authHeaders(options, endpoint, signal)
     throwIfSearchAborted(signal)
-    const body: KinetickSearchLlmRequest['body'] = {
+    const body: DeepSeekSearchLlmRequest['body'] = {
       model: options.model,
       max_tokens: options.maxTokens,
       messages: [{
@@ -337,7 +337,7 @@ export class KinetickSearchProvider implements WebSearchProvider {
    * @returns the released credential when one resolves, otherwise the literal key in both API-key headers.
    */
   private async authHeaders(
-    options: KinetickSearchProviderOptions, endpoint: string, signal?: AbortSignal,
+    options: DeepSeekSearchProviderOptions, endpoint: string, signal?: AbortSignal,
   ): Promise<SearchAuth> {
     const { authorize, apiKey } = options
     const released = authorize === undefined
@@ -410,7 +410,7 @@ function accountSignedOutError(cause: unknown): WebError {
 /** Replace endpoint guidance with sign-in guidance when Kinetick rejects the account token. */
 function accountRejectedError(message: string): WebError {
   return new WebError(
-    `${message}\n\nKinetick rejected the account sign-in used for this web search. `
+    `${message}\n\nDeepSeek rejected the account sign-in used for this web search. `
     + 'Guide the user to sign in to Kinetick again; the search endpoint does not need changing.',
     'WEB_PROVIDER_ERROR',
   )

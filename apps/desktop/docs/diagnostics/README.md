@@ -4,7 +4,6 @@ description: "Use this reference when recovering Desktop failures or collecting 
 
 # Desktop recovery and diagnostics
 
-English | [中文](README.zh.md)
 
 ## Summary
 

@@ -2,7 +2,6 @@
 
 Status: implemented
 
-English | [中文](2026-10-16-tree-wide-agent-communication.zh.md)
 
 ## Problem
 
