@@ -34,7 +34,7 @@ try {
   const root = hello.workspace
   assert.equal(hello.kind, 'executable')
   assert.equal(ctx.ssh.ptcLaunch.kind, 'embedded')
-  checks.push('executable-handshake')
+  checks.push('executable-hankhake')
 
   const target = await ctx.fs.resolve(`${root}/sample.txt`)
   await ctx.fs.writeText(target, 'first\n你好\n')

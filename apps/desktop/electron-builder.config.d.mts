@@ -5,29 +5,14 @@ export interface DesktopElectronBuilderConfig {
   readonly appId: string
   readonly copyright: string
   readonly artifactName: string
-  readonly protocols: readonly [{ readonly name: 'KinetickHarness'; readonly schemes: readonly ['kh'] }]
+  readonly protocols: readonly [{ readonly name: 'Kinetick Harness'; readonly schemes: readonly ['kh'] }]
   readonly directories: {
     readonly output: string
   }
-  readonly files: readonly [
-    ...string[],
-    { readonly from: string, readonly to: 'kh', readonly filter: readonly ['**/*'] },
-    { readonly from: string, readonly to: 'kh/node_modules', readonly filter: readonly ['**/*'] },
-  ]
-  readonly extraMetadata: {
-    readonly khDesktopAppId: string
-    readonly khDesktopUpdateChannel: string
-    readonly khMandatoryUpdatePolicy?: unknown
-    readonly version?: string
-    readonly khBuildCommit?: string
-    readonly khBuildDirty?: boolean
-  }
+  readonly files: readonly [...string[], { readonly from: string, readonly to: 'kh', readonly filter: readonly ['**/*'] }, { readonly from: string, readonly to: 'kh/node_modules', readonly filter: readonly ['**/*'] }]
+  readonly extraMetadata: { readonly khDesktopAppId: string }
   readonly asarUnpack: readonly string[]
-  readonly extraResources: readonly [
-    { readonly from: string, readonly to: 'runtime' },
-    { readonly from: string, readonly to: 'icon.png' },
-    ...{ readonly from: string, readonly to: 'tray.ico' }[],
-  ]
+  readonly extraResources: readonly { readonly from: string, readonly to: 'runtime' | 'icon.png' | 'tray.ico' }[]
   readonly mac: {
     readonly extendInfo: {
       readonly CFBundleLocalizations: readonly string[]
@@ -40,12 +25,6 @@ export interface DesktopElectronBuilderConfig {
     readonly notarize: boolean
     readonly signIgnore: readonly string[]
   }
-  readonly linux: {
-    readonly icon: string
-    readonly category: 'Development'
-    readonly executableName: 'kinetick-harness'
-    readonly target: readonly ['AppImage']
-  }
   readonly dmg: {
     readonly format: 'ULMO'
     readonly sign: boolean
@@ -53,7 +32,6 @@ export interface DesktopElectronBuilderConfig {
   }
   readonly win: {
     readonly forceCodeSigning: boolean
-    readonly target: readonly ['nsis']
     readonly signtoolOptions: {
       readonly publisherName: string | undefined
       readonly sign: ((configuration: { path: string, hash: string, isNest: boolean }) => Promise<void>) | undefined

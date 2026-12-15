@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-im-session-commands
 
+English | [中文](README.zh.md)
 
 ## Summary
 
@@ -47,7 +48,7 @@ Mount `@kinetick-labs/kh-im-session-commands` alongside `@kinetick-labs/kh-im`. 
 | `locale` | `'zh'` | Reply language (`'zh'` or `'en'`) |
 | `retentionMs` | 7 days | Minimum age before recorded command receipts expire |
 
-See the generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-im-session-commands) for the complete schema.
+See the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-im-session-commands) for the complete schema.
 
 ### Commands
 

@@ -9,7 +9,7 @@ import AuthorizationService from '@kinetick-labs/kh-authorization'
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import type { AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
-import { DeepSeekAccount } from '../src/index.ts'
+import { KinetickAccount } from '../src/index.ts'
 
 const cleanups: Array<() => Promise<unknown>> = []
 afterEach(async () => {
@@ -31,7 +31,7 @@ interface Answer {
 }
 
 /** Mount the account service over a credentials file, with the given Platform configuration. */
-async function mount(config: ConstructorParameters<typeof DeepSeekAccount>[1]) {
+async function mount(config: ConstructorParameters<typeof KinetickAccount>[1]) {
   const home = await mkdtemp(join(tmpdir(), 'kh-chat-history-'))
   cleanups.push(() => rm(home, { recursive: true, force: true }))
   const ctx = new Context()
@@ -39,7 +39,7 @@ async function mount(config: ConstructorParameters<typeof DeepSeekAccount>[1]) {
   await credentials
   const authorization = ctx.plugin(AuthorizationService)
   await authorization
-  const provider = ctx.plugin(DeepSeekAccount, { requestTimeoutMs: 5_000, desktopPlatform: null, ...config })
+  const provider = ctx.plugin(KinetickAccount, { requestTimeoutMs: 5_000, desktopPlatform: null, ...config })
   await provider
   cleanups.push(async () => { await provider.dispose(); await authorization.dispose(); await credentials.dispose() })
   return {

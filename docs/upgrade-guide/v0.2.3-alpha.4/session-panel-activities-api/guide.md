@@ -5,6 +5,7 @@ description: "The `sessionActivities` service is renamed to `sessionPanelActivit
 
 # Update Session panel activity registrations and client type imports
 
+English | [中文](guide.zh.md)
 
 ## Change
 

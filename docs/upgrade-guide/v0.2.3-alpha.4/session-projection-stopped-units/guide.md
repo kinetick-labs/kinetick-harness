@@ -5,6 +5,7 @@ description: "A projection unit whose `apply` throws stops at the events it acce
 
 # Projection reads report a stopped unit instead of throwing
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -4,13 +4,14 @@ import type {
   SystemPromptUpdate, ToolUpdate,
 } from '@kinetick-labs/kh-llm'
 import type { AttachmentStore, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { AnonymousUserId } from '@kinetick-labs/kh-anonymous-user-id'
 import type {
-  DeepSeekLlmApiExtensionRequest, KinetickLlmApiHeaderRequest, PreparedDeepSeekLlmApiExtensions,
+  KinetickLlmApiExtensionRequest, KinetickLlmApiHeaderRequest, PreparedKinetickLlmApiExtensions,
 } from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import type { DeepSeekFileStore, DeepSeekFilePolicy } from './file-store.ts'
+import type { KinetickFileStore, KinetickFilePolicy } from './file-store.ts'
 
 /** One optional model entry advertised by the direct-fetch adapter. */
-export interface DeepSeekCatalogModel {
+export interface KinetickCatalogModel {
   /** Wire model id accepted by the configured endpoint. */
   id: string
   /** Selector label; defaults to {@link id}. */
@@ -19,7 +20,7 @@ export interface DeepSeekCatalogModel {
   description?: string
   /** Known combined request/response context capacity; omitted when deployment metadata is unavailable. */
   contextWindow?: number
-  /** Per-request output cap for this model; omission falls back to the profile's {@link DeepSeekConnectionOptions.maxTokens}. */
+  /** Per-request output cap for this model; omission falls back to the profile's {@link KinetickConnectionOptions.maxTokens}. */
   maxTokens?: number
   /** Accepted request modalities; omission is text-only. */
   inputModalities?: ModelModality[]
@@ -52,7 +53,7 @@ export interface DeepSeekCatalogModel {
  * shape; the adapter trusts it and re-reads it per operation, which is what
  * makes a configuration change reach the next request without re-registration.
  */
-export interface DeepSeekConnectionOptions {
+export interface KinetickConnectionOptions {
   /** Messages API root; custom paths remain unchanged. */
   baseURL: string
   /** Request defaults applied to every call (thinking mode, effort). */
@@ -62,7 +63,7 @@ export interface DeepSeekConnectionOptions {
   /** Positive context capacity used when the selected model has no exact value. */
   defaultContextWindow: number
   /** Advisory models exposed to discovery consumers; requests remain unrestricted. */
-  models: readonly DeepSeekCatalogModel[]
+  models: readonly KinetickCatalogModel[]
   /** Maximum provider idle time while one stream read is outstanding. */
   streamIdleTimeoutMs: number
   /** Maximum accumulated file-referenced image bytes in one request. */
@@ -80,7 +81,7 @@ export interface DeepSeekConnectionOptions {
   /** Maximum duration of one request-image Files API resolution. */
   filesApiTimeoutMs: number
   /** Upload expiry, refresh, and quota-recovery policy. */
-  filePolicy: DeepSeekFilePolicy
+  filePolicy: KinetickFilePolicy
   /** Provider-owned model-request retry policy, already resolved. */
   retryPolicy: ResolvedRetryPolicy
 }
@@ -89,7 +90,7 @@ export interface DeepSeekConnectionOptions {
  * Authentication the provider plugin releases for one request and its file operations, with the request-failure
  * classification bound to that credential.
  */
-export interface DeepSeekRequestAuth {
+export interface KinetickRequestAuth {
   /** Request headers ready to send. */
   readonly headers: Readonly<Record<string, string>>
   /** Headers to use for credential scopes, when {@link headers} includes more than credentials. */
@@ -107,8 +108,8 @@ export interface DeepSeekRequestAuth {
   onRequestError?: (error: unknown) => Promise<unknown>
 }
 
-/** Constructor options for {@link DeepSeekAdapter}: the operation-local resolution hooks the plugin owns. */
-export interface DeepSeekAdapterOptions<Connection extends DeepSeekConnectionOptions = DeepSeekConnectionOptions> {
+/** Constructor options for {@link KinetickAdapter}: the operation-local resolution hooks the plugin owns. */
+export interface KinetickAdapterOptions<Connection extends KinetickConnectionOptions = KinetickConnectionOptions> {
   /** Report unusable native Messages replay metadata without exposing content or signatures. */
   onReplayDegrade?: (detail: { provider: string; model: string; reason: string }) => void
   /** Report extension fields omitted from one request because the merged request failed to serialize. */
@@ -134,20 +135,22 @@ export interface DeepSeekAdapterOptions<Connection extends DeepSeekConnectionOpt
    * snapshot, or `undefined` when the route has no credential for it; never
    * re-read the endpoint. Model requests pass the connection's own base URL.
    */
-  resolveAuth: (connection: Connection, endpoint: string) => Promise<DeepSeekRequestAuth | undefined>
+  resolveAuth: (connection: Connection, endpoint: string) => Promise<KinetickRequestAuth | undefined>
   /**
    * The failure a model request reports when {@link resolveAuth} releases no
    * credential for the route's own endpoint; omission reports `MISSING_CREDENTIAL`.
    */
   missingCredential?: (connection: Connection, provider: string) => LlmError
+  /** Resolve the harness-home anonymous id shared with telemetry and feedback. */
+  resolveUserId: () => AnonymousUserId
   /** Resolve the current durable attachment service; absence rejects image input. */
   resolveAttachments?: () => AttachmentStore | undefined
   /** Bridge one attachment reference into the current model-tool execution world. */
   resolveImageAccess?: (attachments: AttachmentStore, ref: ImageAttachmentRef) => ImageAttachmentAccess | undefined
   /** Resolve the process-wide upload reuse store. */
-  resolveFiles?: () => DeepSeekFileStore
+  resolveFiles?: () => KinetickFileStore
   /** Prepare the official API's plugin-contributed top-level fields for one exact wire request. */
-  prepareExtensions: (request: DeepSeekLlmApiExtensionRequest) => Promise<PreparedDeepSeekLlmApiExtensions>
+  prepareExtensions: (request: KinetickLlmApiExtensionRequest) => Promise<PreparedKinetickLlmApiExtensions>
   /** Resolve the plugin-registered `x-kinetick-harness-` headers for one model request; omission sends none. */
   resolveHeaders?: (request: KinetickLlmApiHeaderRequest) => Readonly<Record<string, string>>
 }

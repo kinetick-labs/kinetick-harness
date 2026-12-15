@@ -3,7 +3,7 @@
  * stand-in: a sign-out ends the requests that carry its token, whether or not their route is still mounted.
  */
 import { once } from 'node:events'
-import { createServer } from 'node:http'
+import { createServer, type IncomingHttpHeaders } from 'node:http'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -19,8 +19,8 @@ import AuthorizationService from '@kinetick-labs/kh-authorization'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { credentialKey } from '@kinetick-labs/kh-credentials'
 import LocalCredentials from '@kinetick-labs/kh-credentials-local'
-import DeepSeekAccount, { type AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
-import LlmRuntime, { type StreamChunk } from '@kinetick-labs/kh-llm'
+import KinetickAccount, { type AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
+import LlmRuntime, { APP_IDENTITY, type StreamChunk } from '@kinetick-labs/kh-llm'
 import * as AccountRoute from '@kinetick-labs/kh-llm-deepseek-account'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { type SessionId } from '@kinetick-labs/kh-session'
@@ -45,6 +45,7 @@ afterEach(async () => {
 
 /** One open Messages response of the stand-in. */
 interface OpenResponse {
+  readonly headers: IncomingHttpHeaders
   /** Text deltas written so far. */
   deltas: number
   /** Settles when the client closes the response. */
@@ -54,10 +55,12 @@ interface OpenResponse {
 /** Loopback Kinetick stand-in: the account listing, the logout call, and Messages responses that stream until closed. */
 async function upstream() {
   const responses: OpenResponse[] = []
+  const listings: IncomingHttpHeaders[] = []
   const http = createServer((request, response) => {
     request.resume()
     request.once('end', () => {
       if (request.method === 'GET' && request.url === '/models') {
+        listings.push(request.headers)
         response.setHeader('content-type', 'application/json')
         response.end(JSON.stringify({ data: [{
           id: MODEL, name: 'Kinetick-V4.1-Flash', context_window: 1_048_576, max_output_tokens: 100_000,
@@ -72,7 +75,7 @@ async function upstream() {
       }
       if (request.url !== '/anthropic/v1/messages') { response.writeHead(404).end('{}'); return }
       const closed = Promise.withResolvers<undefined>()
-      const open: OpenResponse = { deltas: 0, closed: closed.promise }
+      const open: OpenResponse = { headers: request.headers, deltas: 0, closed: closed.promise }
       responses.push(open)
       response.writeHead(200, { 'content-type': 'text/event-stream' })
       response.write(sse([start, { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } }]))
@@ -97,7 +100,7 @@ async function upstream() {
     await vi.waitFor(() => { expect(responses[0]?.deltas).toBeGreaterThanOrEqual(from + count) }, { timeout: 10_000, interval: 5 })
     return responses[0]!
   }
-  return { origin: `http://127.0.0.1:${String(address.port)}`, streaming }
+  return { origin: `http://127.0.0.1:${String(address.port)}`, listings, streaming }
 }
 
 /** Boot the profile through the Loader with a signed-in account whose inference origin is the stand-in. */
@@ -112,10 +115,10 @@ async function boot(origin: string) {
     ['@kinetick-labs/kh-llm', { module: LlmRuntime }], ['@kinetick-labs/kh-session-store', { module: SessionStore }], ['@kinetick-labs/kh-session-data-persisted', { module: PersistedSessionDataService }],
     ['@kinetick-labs/kh-session-projection', { module: SessionProjectionRegistry }], ['@kinetick-labs/kh-system-prompt', { module: SystemPrompt }],
     ['@kinetick-labs/kh-tools', { module: ToolRuntime }], ['@kinetick-labs/kh-tool-registry-native', { module: NativeToolRegistry }],
-    ['@kinetick-labs/kh-agent', { module: AgentRegistry }], ['@kinetick-labs/kh-agent-loop', { module: AgentLoop, config: { agents: [] } }],
+    ['@kinetick-labs/kh-agent', { module: AgentRegistry }], ['@kinetick-labs/kh-agent-loop', { module: AgentLoop, config: {} }],
     ['@kinetick-labs/kh-credentials-local', { module: LocalCredentials, config: { path: join(home, '.credentials.yaml'), watch: false } }],
     ['@kinetick-labs/kh-authorization', { module: AuthorizationService }],
-    ['@kinetick-labs/kh-deepseek-account', { module: DeepSeekAccount, config: {
+    ['@kinetick-labs/kh-deepseek-account', { module: KinetickAccount, config: {
       platformOrigin: origin, inferenceOrigin: origin, allowLoopbackHttp: true, logoutRetryDelayMs: 1,
     } }],
     ['@kinetick-labs/kh-deepseek-auth', { module: KinetickAuth }],
@@ -160,7 +163,13 @@ it.each([
   const { ctx, disableRoute } = await boot(http.origin)
   const agent = await ctx.agentLoop.create(brandString<SessionId>(`signout-${String(disable)}`), { provider: PROVIDER, model: MODEL })
   agent.followup(user())
-  await http.streaming(2)
+  const { headers } = await http.streaming(2)
+  const expectedHeaders = {
+    'x-kh-auth-token': 'test-platform-grant', 'x-client-platform': 'web', 'x-client-version': APP_IDENTITY.version,
+  }
+  expect(headers).toMatchObject(expectedHeaders)
+  expect(headers).not.toHaveProperty('x-api-key')
+  expect(http.listings).toContainEqual(expect.objectContaining(expectedHeaders))
   if (disable) {
     // Disabling returns while the turn runs, and neither stops the turn nor closes its response.
     await disableRoute()

@@ -5,6 +5,7 @@ description: "pi-ai routes now offload the oldest history images once a request 
 
 # pi-ai request image count
 
+English | [中文](guide.zh.md)
 
 ## Change
 

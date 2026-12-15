@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # Timeline
 
+English | [中文](README.zh.md)
 
 ## Summary
 

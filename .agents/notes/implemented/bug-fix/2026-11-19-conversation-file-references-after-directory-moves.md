@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-19-conversation-file-references-after-directory-moves.zh.md)
 
 ## Problem
 

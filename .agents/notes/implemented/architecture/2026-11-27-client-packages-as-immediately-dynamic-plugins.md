@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-27-client-packages-as-immediately-dynamic-plugins.zh.md)
 
 > The [Client shell layering note](2026-08-15-client-shells-and-dynamic-packages.md) owns build forms, shared module requests, and dependency declarations for every Client package. This note owns why `ui-slots`, `ui-primitives`, and `ui-dockkit` are `immediately` dynamic plugin packages while `client-store` stays statically linked, the compatibility adjustments to their package root, which specifier names them, and the compatibility commitments to code outside the repository.
 
@@ -46,7 +47,7 @@ Published packages give the root and `./client` one declaration file, so code ou
 | A TypeScript consumer may import types from the package root, augment `declare module '<package>'`, and mix both spellings in one file or across files in either order; every importer reads one merged interface, under NodeNext and Bundler resolution | [`verify-client-package-consumer-types`](../../../../scripts/verify-client-package-consumer-types.ts) in `pnpm run hygiene`, compiling the [external consumer fixtures](../../../../scripts/fixtures/client-package-consumer/) against the built `lib/types`; its negative control requires the mixed programs to fail against a forwarding package root |
 | A built plugin's `require('<package>')` returns the same exports as `require('<package>/client')` | [`loader.client.spec.ts`](../../../../packages/client/modules/tests/loader.client.spec.ts) and the browser test [`client-package-specifiers.e2e.ts`](../../../../apps/web/tests/client-package-specifiers.e2e.ts) with a hand-written prebuilt fixture plugin |
 
-A dynamic bundle that imports either specifier emits a module-table `require` and inlines none of the three packages ([`client-bundle-purity.spec.ts`](../../../../scripts/client-bundle-purity.spec.ts)). Values from the package root in Node, the `__$kh_client_module_manifest` export, and stability of the packages' exported APIs are not supported.
+A dynamic bundle that imports either specifier emits a module-table `require` and inlines none of the three packages ([`client-bundle-purity.spec.ts`](../../../../scripts/client-bundle-purity.spec.ts)). Values from the package root in Node, the `__$dsh_client_module_manifest` export, and stability of the packages' exported APIs are not supported.
 
 ## Alternatives considered
 

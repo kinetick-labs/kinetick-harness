@@ -5,6 +5,7 @@ description: "Invalid completed tool arguments from pi-ai and Kinetick Messages 
 
 # Invalid tool arguments error code
 
+English | [中文](guide.zh.md)
 
 ## Change
 

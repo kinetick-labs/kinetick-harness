@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-28-forge-git-session-permissions.zh.md)
 
 ## Problem
 

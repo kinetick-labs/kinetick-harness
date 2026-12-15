@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-27-ptc-stats-panel-quadratic-fold.zh.md)
 
 ## Problem
 

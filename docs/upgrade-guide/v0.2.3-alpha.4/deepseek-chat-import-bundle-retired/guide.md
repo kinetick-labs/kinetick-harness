@@ -5,6 +5,7 @@ description: "The Kinetick chat import optional bundle is removed; the Web compo
 
 # Kinetick chat import bundle removed
 
+English | [中文](guide.zh.md)
 
 ## Change
 
@@ -21,5 +22,5 @@ The import stages an archive in a file on the Host instead of holding it in memo
 1. Start `kh` once with each affected profile to remove the retired bundle selection automatically. A profile directory that another tool writes must drop the entry from `kh.profile.bundles` itself.
 2. To keep the import off, add `- {id: deepseek-chat-import, disabled: true}` to the profile's `cordis.patch.yml`.
 3. A composition that does not include `@kinetick-labs/kh-web-app` and relied on the bundle must insert the row itself: `- insert: [{id: deepseek-chat-import, name: '@kinetick-labs/kh-deepseek-chat-import'}]`. A composition that reads `@kinetick-labs/kh-deepseek-chat-import/cordis.patch.yml` must stop reading it.
-4. To keep staged archives under `$KH_HOME`, add `stagingDirectory: !!js dshHomePath('cache', 'deepseek-chat-import')` to an existing `config` override on `deepseek-chat-import`.
+4. To keep staged archives under `$KH_HOME`, add `stagingDirectory: !!js khHomePath('cache', 'deepseek-chat-import')` to an existing `config` override on `deepseek-chat-import`.
 5. Confirm: `kh.profile.bundles` no longer lists the package, the Plugins page shows no failed Kinetick chat import entry, and Settings → General shows the "Import Kinetick chats" row for the owner.

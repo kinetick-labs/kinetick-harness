@@ -4,6 +4,7 @@ description: "KH requires Node.js 24.22.3 or newer in the 24.x line, or Node.js 
 ---
 # Node.js 24.22.3 or 26.13.1 is required
 
+English | [中文](guide.zh.md)
 
 ## Change
 

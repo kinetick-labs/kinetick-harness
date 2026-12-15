@@ -1,6 +1,6 @@
 /**
- * Data management row of General settings that imports DeepSeek chats into a chosen Workspace, from the signed-in
- * DeepSeek account or from an export archive uploaded from the browser.
+ * Data management row of General settings that imports Kinetick chats into a chosen Workspace, from the signed-in
+ * Kinetick account or from an export archive uploaded from the browser.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type DragEvent } from 'react'
 import clsx from 'clsx'
@@ -40,7 +40,7 @@ export type DeepseekChatImportOutcome =
 export interface DeepseekChatImportAccountSource {
   /** The Host can ask the account for an export and this page has the account UI. */
   readonly offered: boolean
-  /** A DeepSeek account sign-in is stored. */
+  /** A Kinetick account sign-in is stored. */
   readonly signedIn: boolean
   /** This page can open the sign-in dialog. */
   readonly canSignIn: boolean
@@ -77,7 +77,7 @@ export interface DeepseekChatImportInjected {
   readonly loadAccount: () => Promise<DeepseekChatImportAccount | null>
   /** Show a localized import or file-selection failure in the application toast. @param text - failure description. */
   readonly reportError: (text: string) => void
-  /** Open the DeepSeek sign-in dialog. */
+  /** Open the Kinetick sign-in dialog. */
   readonly signIn: () => void
   /**
    * Format a moment in the active language, as a date and a time of day.
@@ -568,7 +568,7 @@ function AccountPortrait({ avatarUrl, loading }: { avatarUrl: string | null; loa
 /**
  * What the chosen source would import.
  * @param source - the selected source.
- * @param signedIn - whether a DeepSeek account is signed in.
+ * @param signedIn - whether a Kinetick account is signed in.
  * @param card - the account's name, contact, and picture as its card shows them.
  * @param file - the chosen archive, or null before one is chosen.
  * @returns the origin, or null while the account is signed out or no archive is chosen.

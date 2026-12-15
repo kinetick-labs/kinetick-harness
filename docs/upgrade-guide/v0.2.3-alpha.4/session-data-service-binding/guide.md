@@ -5,6 +5,7 @@ description: "`ArraySessionData` and `ReadonlyArraySessionData` take the `sessio
 
 # Array Session data is constructed with the `sessionData` service it binds
 
+English | [中文](guide.zh.md)
 
 ## Change
 

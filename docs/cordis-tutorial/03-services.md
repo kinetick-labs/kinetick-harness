@@ -1,5 +1,7 @@
 # 3. Services
 
+English | [中文](03-services.zh.md)
+
 A **service** is a named capability one plugin provides and other plugins consume through `ctx`. In the harness, `ctx.tools`, `ctx.llm`, and `ctx.agents` are services. A consumer names the capability, such as `'tools'`, rather than importing its provider, so configuration can select a provider without changing the consumer.
 
 ## Provide a service
@@ -93,4 +95,4 @@ Service names live in one flat namespace per application. Prefix or namespace yo
 
 Next: [Events](04-events.md) — communication without a shared service.
 
-[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)
+[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/kinetick-labs/KinetickHarness)

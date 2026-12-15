@@ -67,7 +67,7 @@ it('keeps a login admitted from bare headers when a short-lived request ends', a
   expect(admit()).toBe(peer)
 })
 
-it('closes a pending browser handshake as soon as Token disconnects the login', async () => {
+it('closes a pending browser hankhake as soon as Token disconnects the login', async () => {
   const { peers, admit, credential } = await fixture()
   const socket = new PassThrough()
   const peer = admit()!

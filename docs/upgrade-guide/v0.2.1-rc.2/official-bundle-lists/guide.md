@@ -5,6 +5,7 @@ description: "The bundle lists and profile templates move from @kinetick-labs/kh
 
 # Import bundle lists from `@kinetick-labs/kh-official-bundles`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

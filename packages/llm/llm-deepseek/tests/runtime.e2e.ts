@@ -27,8 +27,10 @@ import type {
 import { LocalCredentialProvider } from '@kinetick-labs/kh-credentials-local'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
-import DeepSeekLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
-import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import KinetickLlmApiExtensionRegistry from '@kinetick-labs/kh-deepseek-llm-api-extensions'
+import * as PluginPackageInventoryKinetick from '@kinetick-labs/kh-plugin-package-inventory-deepseek'
+import * as SessionLogKinetick from '@kinetick-labs/kh-session-log-deepseek'
+import * as LlmKinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type { Options as Config } from '@kinetick-labs/kh-llm-deepseek'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
@@ -116,7 +118,7 @@ async function harness(model: string, config: Partial<Config> = {}) {
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(E2eAttachmentStore)
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(LlmDeepSeek, {
+  await ctx.plugin(LlmKinetick, {
     baseURL: Protocol.PUBLIC_BASE_URL,
     ...model === VISION ? { models: [{ id: VISION, inputModalities: ['text', 'image'] }] } : {},
     ...config,
@@ -162,7 +164,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(LocalAttachments)
     await ctx.plugin(KinetickAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL, maxTokens: 4096 })
+    await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL, maxTokens: 4096 })
     const model = 'deepseek-flash'
     await expect(ctx.llm.resolveModelInfo('deepseek-official', model)).resolves.toMatchObject({
       inputModalities: ['text', 'image'], systemPromptUpdate: 'in-history',
@@ -193,7 +195,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     const ctx = await harness(VISION, { baseURL })
     await ctx.plugin(E2eAttachmentStore)
     const attachments = ctx.attachments as E2eAttachmentStore
-    let uploadedFile: Protocol.DeepSeekFileIdType | undefined
+    let uploadedFile: Protocol.KinetickFileIdType | undefined
     const nativeFetch = globalThis.fetch
     const observedFetch: typeof fetch = async (input, init) => {
       const response = await nativeFetch(input, init)
@@ -201,12 +203,12 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       const method = init?.method ?? (input instanceof Request ? input.method : 'GET')
       if (method === 'POST' && url.pathname.endsWith('/files') && response.ok) {
         const value = await response.clone().json() as { id?: unknown }
-        if (typeof value.id === 'string') uploadedFile = brandString<Protocol.DeepSeekFileId>(value.id)
+        if (typeof value.id === 'string') uploadedFile = brandString<Protocol.KinetickFileId>(value.id)
       }
       return response
     }
     vi.stubGlobal('fetch', observedFetch)
-    const files = new Protocol.DeepSeekFilesClient({ baseURL, headers: { 'x-api-key': key } })
+    const files = new Protocol.KinetickFilesClient({ baseURL, headers: { 'x-api-key': key } })
 
     try {
       const result = await assemble(ctx, {
@@ -231,7 +233,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     }
   })
 
-  it('serves a real request for a subagent-created session', async () => {
+  it('accepts subagent headers alongside the session-log and plugin-package request fields', async () => {
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(Loader)
@@ -240,9 +242,11 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(LlmRuntime)
     await ctx.plugin(SessionStore)
-    await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+    await ctx.plugin(KinetickLlmApiExtensionRegistry)
+    await ctx.plugin(SessionLogKinetick, { enabled: true })
+    await ctx.plugin(PluginPackageInventoryKinetick)
     await ctx.plugin(KinetickAuth)
-    await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL, thinking: 'disabled' })
+    await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL, thinking: 'disabled' })
     const parent = await createLiveSession(ctx, { id: brandString<SessionId>('real-subagent-header-parent') })
     const session = await createLiveSession(ctx, {
       id: brandString<SessionId>('real-extension-fields'),
@@ -258,6 +262,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
     })
     expect(result.finish.kind).toBe('stop')
     expect(textOf(result).toLowerCase()).toContain('pong')
+    expect(SessionLogKinetick.acceptedThrough(session)).toBe(0)
   })
 
   it('serves a real request with the key held only by a credentials-local document', async () => {
@@ -276,7 +281,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('llm-deepseek e2e (real API)', ()
       await ctx.plugin(LlmRuntime)
       await ctx.plugin(LocalCredentialProvider, { path: join(dir, '.credentials.yaml'), watch: false })
       await ctx.plugin(KinetickAuth)
-      await ctx.plugin(LlmDeepSeek, { baseURL: Protocol.PUBLIC_BASE_URL })
+      await ctx.plugin(LlmKinetick, { baseURL: Protocol.PUBLIC_BASE_URL })
 
       const result = await assemble(ctx, {
         model: FLASH,

@@ -1,10 +1,11 @@
 ---
 description: "Liveshare gateway frame codecs and the provider-neutral identity contract shared by the owner bundle and the Relay."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @kinetick-labs/kh-experimental-liveshare-protocol
 
+English | [中文](README.zh.md)
 
 ## Summary
 

@@ -5,6 +5,7 @@ description: "forge-session no longer recognizes gh commands by itself; forge pr
 
 # Forge providers register the commands that bind change requests
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,124 +1,137 @@
-# Build the Linux Desktop artifact: one unsigned AppImage published as a release
-# asset, not through the update feed the macOS and Windows targets own. The
-# runtime, shell, and Python payload are prepared from the same lock files CI
-# already validates, so a failing preparation fails here rather than at install.
-name: Package (Linux)
+name: Package Desktop · Linux x64 · test/nightly
 
 on:
-  pull_request:
-    # Packaging inputs only: the AppImage rebuilds whenever the Desktop app, its
-    # prepared runtime, or the lock file the runtime is assembled from changes.
-    paths:
-      - '.github/workflows/linux-package.yml'
-      - 'apps/desktop/**'
-      - 'scripts/primary-runtime/**'
-      - 'pnpm-lock.yaml'
   workflow_dispatch:
-  push:
-    tags: ['kh-v*']
+    inputs:
+      test_release_id:
+        description: '测试 release ID：32 位小写十六进制；留空只检查 runner；连续升级使用同一专用 ID'
+        type: string
+        required: false
 
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  # A superseded pull-request build wastes runner minutes; a tag build must finish.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions: {}
 
 env:
-  PRIMARY_NODE_VERSION: '^24.22.3'
-  DSH_TELEMETRY_DISABLED: '1'
-  # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
   KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
 
 jobs:
-  appimage:
-    name: AppImage / x64
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
+  runner-check:
+    if: inputs.test_release_id == ''
+    concurrency:
+      group: ci4web-package
+      queue: max
+      cancel-in-progress: false
+    runs-on: [self-hosted, Linux, X64, kh-linux-package]
+    timeout-minutes: 5
+    steps:
+      - name: Check runner and available memory
+        run: |
+          hostname
+          uname -m
+          free -h
+
+  package:
+    if: inputs.test_release_id != ''
     permissions:
-      # A tagged run attaches its AppImage to the matching kh-v* release.
-      contents: write
+      contents: read
+    concurrency:
+      group: ci4web-package
+      queue: max
+      cancel-in-progress: false
+    runs-on: [self-hosted, Linux, X64, kh-linux-package]
+    outputs:
+      directory: ${{ steps.retained.outputs.directory }}
+      runner: ${{ steps.retained.outputs.runner }}
+      runner-name: ${{ steps.retained.outputs.runner-name }}
+      attempt: ${{ steps.retained.outputs.attempt }}
+    timeout-minutes: 180
+    env:
+      KH_DESKTOP_TARGET_PLATFORM: linux
+      KH_DESKTOP_TARGET_ARCH: x64
+      KH_PACKAGING_PRESET: test
+      KH_DESKTOP_UPDATE_CHANNEL: nightly
+      KH_TELEMETRY_DISABLED: '1'
+      PACKAGE_VERSION_MODE: build-number
+      PACKAGE_SOURCE_REF: ${{ github.ref_name }}
+      PACKAGE_TEST_RELEASE_ID: ${{ inputs.test_release_id }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          # The build record names the commit a release was packaged from, which reads tags.
-          fetch-depth: 0
           persist-credentials: false
-
-      - name: Configure runner-private caches
+      - name: Configure persistent package caches
+        env:
+          CACHE_ROOT: ${{ runner.tool_cache }}/kh-desktop-package-cache
         run: |
-          echo "NODE_COMPILE_CACHE=${{ runner.temp }}/node-compile-cache" >> "$GITHUB_ENV"
-          echo "npm_config_devdir=${{ runner.temp }}/node-gyp" >> "$GITHUB_ENV"
-          echo "TMPDIR=${{ runner.temp }}" >> "$GITHUB_ENV"
-
+          echo "PNPM_CONFIG_STORE_DIR=$CACHE_ROOT/workspace-pnpm-store" >> "$GITHUB_ENV"
+          echo "KH_DESKTOP_PACKAGE_CACHE_DIR=$CACHE_ROOT" >> "$GITHUB_ENV"
+          echo "ELECTRON_BUILDER_CACHE=$CACHE_ROOT/electron-builder" >> "$GITHUB_ENV"
       - uses: pnpm/action-setup@v5.0.0
         with:
-          dest: ${{ runner.temp }}/setup-pnpm-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
-
+          dest: ${{ runner.temp }}/linux-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: ${{ env.PRIMARY_NODE_VERSION }}
-          package-manager-cache: false
-
-      - name: Configure pnpm store path
-        id: pnpm-store
-        run: |
-          store_root="$HOME/.local/share/pnpm/store"
-          echo "PNPM_CONFIG_STORE_DIR=$store_root" >> "$GITHUB_ENV"
-          store_path=$(PNPM_CONFIG_STORE_DIR="$store_root" pnpm store path --silent)
-          echo "path=$store_path" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/cache/restore@v6.1.0
-        with:
-          path: ${{ steps.pnpm-store.outputs.path }}
-          key: ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-
-
-      - name: Install (immutable)
-        run: pnpm install --frozen-lockfile
-
-      # The AppImage packs the primary runtime and the kh CLI, so the run needs
-      # the same locked interpreters and wheels the Python release validates.
-      - name: Build AppImage
-        run: pnpm --dir apps/desktop run package:linux:x64
-
-      - name: Verify the packaged artifact
-        id: artifact
-        run: |
-          shopt -s nullglob
-          artifacts=(apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts/*.AppImage)
-          if (( ${#artifacts[@]} != 1 )); then
-            echo "expected exactly one AppImage, found ${#artifacts[@]}" >&2
-            exit 1
-          fi
-          artifact="${artifacts[0]}"
-          # electron-builder emits a type 2 AppImage: an ELF runtime carrying the
-          # AppImage magic at offset 8. Older tooling emitted a shell stub instead.
-          elf_magic="$(head -c 4 "$artifact")"
-          appimage_magic="$(dd if="$artifact" bs=1 skip=8 count=3 status=none)"
-          if [[ "$elf_magic" == '#!'* ]]; then
-            :
-          elif [[ "$elf_magic" == $'\x7fELF' && "$appimage_magic" == $'AI\x02' ]]; then
-            :
-          else
-            echo "$artifact is not an AppImage" >&2
-            exit 1
-          fi
-          test -x "$artifact"
-          echo "path=$artifact" >> "$GITHUB_OUTPUT"
-          echo "name=$(basename "$artifact")" >> "$GITHUB_OUTPUT"
-          ls -l "$artifact"
-
-      - uses: actions/upload-artifact@v5.0.0
-        with:
-          name: ${{ steps.artifact.outputs.name }}
-          path: ${{ steps.artifact.outputs.path }}
-          if-no-files-found: error
-
-      - name: Attach the AppImage to the tagged release
-        if: startsWith(github.ref, 'refs/tags/kh-v')
+          node-version: '^24.22.3'
+      - run: pnpm install --frozen-lockfile
+      - name: Check original machine and resolve test build version
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.artifact.outputs.path }}" --clobber
+          DESKTOP_PUBLISH_RUNNERS: ${{ vars.DESKTOP_PUBLISH_RUNNERS }}
+        run: |
+          [[ "$PACKAGE_TEST_RELEASE_ID" =~ ^[0-9a-f]{32}$ ]]
+          node --import tsx apps/desktop/scripts/retain-desktop-ci.ts --check-runner
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          import { desktopCiVersion } from './apps/desktop/scripts/desktop-ci-version.mjs'
+          const product = JSON.parse(readFileSync('apps/desktop/package.json', 'utf8'))
+          appendFileSync(process.env.GITHUB_ENV, 'PACKAGE_VERSION=' + desktopCiVersion(process.env, product.version) + '\n')
+          JS
+      - name: Build official AppImage
+        run: pnpm run package:desktop:linux:x64 --build-version "$PACKAGE_VERSION"
+      - name: Verify and retain package on the original runner
+        id: retained
+        env:
+          DESKTOP_PUBLISH_RUNNERS: ${{ vars.DESKTOP_PUBLISH_RUNNERS }}
+          PACKAGE_SOURCE_SHA: ${{ github.sha }}
+        run: node --import tsx apps/desktop/scripts/retain-desktop-ci.ts
+
+  upload-artifact:
+    permissions:
+      contents: read
+    needs: package
+    runs-on: [self-hosted, '${{ needs.package.outputs.runner }}']
+    timeout-minutes: 30
+    env:
+      DESKTOP_RETAINED_DIRECTORY: ${{ needs.package.outputs.directory }}
+      DESKTOP_PACKAGE_ATTEMPT: ${{ needs.package.outputs.attempt }}
+      DESKTOP_PACKAGE_RUNNER: ${{ needs.package.outputs.runner-name }}
+      DESKTOP_ARCHIVE_NAME: linux-x64-test-nightly-${{ github.run_id }}-${{ needs.package.outputs.attempt }}.zip
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          path: artifact-archiver
+      - name: Configure persistent package caches
+        env:
+          CACHE_ROOT: ${{ runner.tool_cache }}/kh-desktop-package-cache
+        run: |
+          echo "PNPM_CONFIG_STORE_DIR=$CACHE_ROOT/workspace-pnpm-store" >> "$GITHUB_ENV"
+      - uses: pnpm/action-setup@v5.0.0
+        with:
+          package_json_file: artifact-archiver/package.json
+          dest: ${{ runner.temp }}/archive-pnpm-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '^24.22.3'
+      - run: pnpm install --frozen-lockfile
+        working-directory: artifact-archiver
+      - name: Verify original inventory
+        id: archive
+        working-directory: artifact-archiver
+        run: node --import tsx apps/desktop/scripts/archive-desktop-ci.ts
+      - name: Archive retained inventory
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: ${{ env.DESKTOP_ARCHIVE_NAME }}
+          path: ${{ steps.archive.outputs.path }}
+          overwrite: true
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

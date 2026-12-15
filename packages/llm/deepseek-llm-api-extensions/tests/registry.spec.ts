@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, LoggerLevel } from '@deepseek-ai/cordis'
-import DeepSeekLlmApiExtensionRegistry from '../src/index.ts'
+import KinetickLlmApiExtensionRegistry from '../src/index.ts'
 
 declare module '@kinetick-labs/kh-deepseek-llm-api-extensions/types' {
-  interface DeepSeekLlmApiExtensionMap {
+  interface KinetickLlmApiExtensionMap {
     test_alpha: { readonly value: string }
     test_beta: readonly number[]
   }
@@ -25,11 +25,11 @@ afterEach(async () => {
 async function harness(): Promise<Context> {
   const ctx = new Context()
   contexts.push(ctx)
-  await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
+  await ctx.plugin(KinetickLlmApiExtensionRegistry)
   return ctx
 }
 
-describe('DeepSeekLlmApiExtensionRegistry', () => {
+describe('KinetickLlmApiExtensionRegistry', () => {
   it('prepares detached fields and accepts every provider exactly once', async () => {
     const ctx = await harness()
     const first = vi.fn()
@@ -188,7 +188,7 @@ describe('DeepSeekLlmApiExtensionRegistry', () => {
   })
 })
 
-describe('DeepSeekLlmApiExtensionRegistry headers', () => {
+describe('KinetickLlmApiExtensionRegistry headers', () => {
   it('computes registered headers per request and releases ownership with the registering fiber', async () => {
     const ctx = await harness()
     const owner = ctx.extend()

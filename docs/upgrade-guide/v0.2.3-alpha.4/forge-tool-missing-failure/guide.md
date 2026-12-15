@@ -5,6 +5,7 @@ description: "ForgeFailure.code and ForgeReadiness.state gain tool-missing, whic
 
 # `ForgeFailure.code` and `ForgeReadiness.state` gain `tool-missing`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

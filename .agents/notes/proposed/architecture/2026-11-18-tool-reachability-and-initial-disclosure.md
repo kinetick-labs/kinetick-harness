@@ -2,6 +2,7 @@
 
 Status: proposed
 
+English | [中文](2026-11-18-tool-reachability-and-initial-disclosure.zh.md)
 
 ## Problem
 

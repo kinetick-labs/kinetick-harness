@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-device-info
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Read available browser, operating-system and device-class descriptions before or after login. The client reads the page's User-Agent and browser features on demand. The caller decides how to use or store the result.

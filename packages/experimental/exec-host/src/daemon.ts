@@ -160,12 +160,12 @@ function bannerVersion(artifact: string): string {
 }
 
 /**
- * Decide whether this daemon serves a host's handshake.
+ * Decide whether this daemon serves a host's hankhake.
  * @param request - the host's parsed `auth` request.
  * @param identity - this daemon's identity.
  * @returns the refusal, coded `EXEC_HOST_PROTOCOL_UNSUPPORTED`, or undefined when the connection may proceed.
  */
-function handshakeRefusal(request: AuthRequest, identity: ExecHostDaemonIdentity): Error | undefined {
+function hankhakeRefusal(request: AuthRequest, identity: ExecHostDaemonIdentity): Error | undefined {
   const missing = missingCapabilities(request.requires, EXEC_HOST_CAPABILITIES)
   if (request.protocol.major === EXEC_HOST_PROTOCOL_VERSION.major && missing.length === 0) return undefined
   return Object.assign(new Error(protocolUnsupportedMessage({
@@ -364,14 +364,14 @@ export function serveConnection(options: ConnectionOptions): Promise<Error> {
     if (method === 'auth') {
       if (session !== undefined) throw new Error('Execution host connection is already authenticated')
       const request = authRequestSchema.parse(params)
-      const refusal = handshakeRefusal(request, identity)
+      const refusal = hankhakeRefusal(request, identity)
       if (refusal !== undefined) throw refusal
       const mechanism = options.mechanisms.find(accepted => request.mechanisms.includes(accepted))
       if (mechanism === undefined) {
         throw new Error(`Execution host daemon accepts ${options.mechanisms.join(', ')}; the host offered ${request.mechanisms.join(', ')}`)
       }
       const { killGraceMs, ...limits } = request.limits
-      // The probe runs once per connection, at the handshake that first needs its verdict.
+      // The probe runs once per connection, at the hankhake that first needs its verdict.
       const capability = options.sandbox ?? daemonCapability()
       const reply = {
         mechanism,
@@ -383,15 +383,15 @@ export function serveConnection(options: ConnectionOptions): Promise<Error> {
         sandbox: capability,
         daemon: identity,
       }
-      // Nothing below throws, so the handshake ends only when `auth` succeeds.
+      // Nothing below throws, so the hankhake ends only when `auth` succeeds.
       session = {
         maxMessageBytes: limits.maxMessageBytes, killGraceMs, cancelGraceMs: limits.cancelGraceMs, sandbox: capability,
       }
-      peer.endHandshake(limits)
+      peer.endHankhake(limits)
       clearTimeout(deadline)
       return reply
     }
-    /* v8 ignore next -- the peer closes on any other request until the handshake ends. */
+    /* v8 ignore next -- the peer closes on any other request until the hankhake ends. */
     if (session === undefined) throw new Error('Execution host connection is not authenticated')
     switch (method) {
       case 'run': {
@@ -402,7 +402,7 @@ export function serveConnection(options: ConnectionOptions): Promise<Error> {
       }
       default: throw new Error(`Unknown execution host method: ${method}`)
     }
-  }, { handshake: 'auth', copyHandler: async (path, copyOptions, stream, signal) => {
+  }, { hankhake: 'auth', copyHandler: async (path, copyOptions, stream, signal) => {
     const copy = serveCopy(path, copyOptions, stream, signal)
     copies.add(copy)
     try { await copy } finally { copies.delete(copy) }

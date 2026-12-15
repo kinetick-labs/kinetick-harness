@@ -5,6 +5,7 @@ description: "The base profile bundle gains the `upstream-skills` row, which sta
 
 # Upstream skills base row
 
+English | [中文](guide.zh.md)
 
 ## Change
 

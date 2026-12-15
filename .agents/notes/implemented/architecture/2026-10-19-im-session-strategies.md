@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-19-im-session-strategies.zh.md)
 
 ## Problem
 

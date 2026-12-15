@@ -2,6 +2,7 @@
 
 Status: proposed
 
+English | [中文](2026-11-06-chat-history-consumption.zh.md)
 
 ## Problem
 

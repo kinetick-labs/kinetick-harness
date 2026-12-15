@@ -1,8 +1,8 @@
 /**
- * Host plugin importing a DeepSeek chat export (chat.deepseek.com
+ * Host plugin importing a Kinetick chat export (chat.deepseek.com
  * `deepseek_data-*.zip`) as stored KH Sessions in a chosen Workspace. The
  * browser uploads the archive, or the Host obtains it from the signed-in
- * DeepSeek account. The archive is staged in an unnamed file of the staging
+ * Kinetick account. The archive is staged in an unnamed file of the staging
  * directory while it is imported.
  * @module @kinetick-labs/kh-deepseek-chat-import
  */
@@ -63,7 +63,7 @@ export interface Config {
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
-    /** Import routes and Remote limits of the DeepSeek chat export importer. */
+    /** Import routes and Remote limits of the Kinetick chat export importer. */
     deepseekChatImport: DeepseekChatImportService
   }
 }
@@ -74,7 +74,7 @@ export default class DeepseekChatImportService extends TypertRemoteService {
   static Config: Schema<Config> = Schema.object({
     maxSessions: Schema.natural().min(1).default(1000)
       .description('Most Sessions one import writes, choosing the conversations the export index lists as most recently updated.'),
-    // The DeepSeek export API writes archives of at most 5 GB, so the default accepts every export it can produce.
+    // The Kinetick export API writes archives of at most 5 GB, so the default accepts every export it can produce.
     maxUploadBytes: Schema.natural().min(1).default(5 * 1024 * 1024 * 1024)
       .description('Largest export archive, in bytes, one upload or account download may carry.'),
     // The system temporary directory can be memory-backed, so the shipped composition names a directory on disk.
@@ -149,14 +149,14 @@ export default class DeepseekChatImportService extends TypertRemoteService {
    * may import, so every other principal is refused.
    * @param signal - Client cancellation or Remote withdrawal.
    * @returns the largest accepted archive size, the most Sessions one import writes, and whether the Host can import
-   * from the DeepSeek account.
+   * from the Kinetick account.
    * @throws {RemoteError} `deepseekChatImport/owner-only` for a caller that is not the owner.
    */
   @Remote
   limits(signal: AbortSignal): DeepseekChatImportLimits {
     signal.throwIfAborted()
     if (principalOf(this.ctx.invocation) !== undefined) {
-      throw new RemoteError('deepseekChatImport/owner-only', 'only the owner may import DeepSeek chat exports', {})
+      throw new RemoteError('deepseekChatImport/owner-only', 'only the owner may import Kinetick chat exports', {})
     }
     return {
       maxUploadBytes: this.config.maxUploadBytes,

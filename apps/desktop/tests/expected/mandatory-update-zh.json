@@ -1,10 +1,10 @@
 {
-  "title": "Tasks are still in progress",
-  "detail": "Updating will stop the tasks in progress and restart the app. Continue?",
+  "title": "仍有进行中的任务",
+  "detail": "更新将停止进行中的任务并重启应用，是否继续？",
   "status": "",
-  "version": "New version: 1.0.1-nightly.1",
+  "version": "新版本：1.0.1-nightly.1",
   "buttons": [
-    "Stop tasks and update",
-    "Update later"
+    "停止任务并更新",
+    "稍后更新"
   ]
 }

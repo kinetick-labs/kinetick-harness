@@ -1,5 +1,6 @@
 # Import Kinetick chats
 
+English | [中文](deepseek-chat-import.zh.md)
 
 You can import your chat history from the Kinetick website (chat.deepseek.com) into Kinetick Harness (KH) and continue the conversations in the Web UI or the desktop app. Each conversation becomes a session in the workspace you choose and keeps its title and time. This guide assumes you started KH through the [root README](../../../README.md#run).
 

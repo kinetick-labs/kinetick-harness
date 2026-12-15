@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # @kinetick-labs/kh-client-ui-sidechat
 
+English | [中文](README.zh.md)
 
 ## Summary
 

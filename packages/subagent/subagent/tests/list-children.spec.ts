@@ -318,6 +318,7 @@ describe('direct-child catalog reader', () => {
     })
   })
 
+
 })
 
 /** Add discovery facts without requiring a child descriptor. */

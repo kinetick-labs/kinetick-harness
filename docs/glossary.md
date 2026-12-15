@@ -1,6 +1,8 @@
 # Glossary
 
-Domain vocabulary for KinetickHarness uses one canonical term per concept. Terms link to their entries with standard Markdown anchors; implementation detail stays in package READMEs and Agent Notes.
+English | [中文](glossary.zh.md)
+
+Domain vocabulary for Kinetick Harness uses one canonical term per concept. Terms link to their entries with standard Markdown anchors; implementation detail stays in package READMEs and Agent Notes.
 
 ## capability-seam
 

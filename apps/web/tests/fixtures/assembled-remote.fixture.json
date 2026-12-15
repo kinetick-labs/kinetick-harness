@@ -79,11 +79,11 @@
       "groups": [
         {
           "id": "deepseek-official",
-          "name": "DeepSeek",
+          "name": "Kinetick",
           "models": [
             {
               "id": "deepseek-v4-flash",
-              "name": "DeepSeek-V4-Flash",
+              "name": "Kinetick-V4-Flash",
               "description": "快速响应",
               "reasoning": {
                 "efforts": [
@@ -105,7 +105,7 @@
             },
             {
               "id": "deepseek-v4-pro",
-              "name": "DeepSeek-V4-Pro",
+              "name": "Kinetick-V4-Pro",
               "description": "复杂任务",
               "reasoning": {
                 "efforts": [
@@ -2297,7 +2297,7 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "# Markdown fixture\n\nAssistant output renders **strong text**, *emphasis*, and `inline code`.\n\n- first item\n  - nested item\n\n| Area | State |\n| --- | --- |\n| history | rendered |\n| streaming | stable |\n\n[DeepSeek](https://www.deepseek.com)\n\n```ts\nconst markdown = true\n```"
+                  "text": "# Markdown fixture\n\nAssistant output renders **strong text**, *emphasis*, and `inline code`.\n\n- first item\n  - nested item\n\n| Area | State |\n| --- | --- |\n| history | rendered |\n| streaming | stable |\n\n[Kinetick](https://www.deepseek.com)\n\n```ts\nconst markdown = true\n```"
                 }
               ],
               "source": {
@@ -2331,7 +2331,7 @@
                   "index": 0,
                   "block": {
                     "type": "text",
-                    "text": "# Markdown fixture\n\nAssistant output renders **strong text**, *emphasis*, and `inline code`.\n\n- first item\n  - nested item\n\n| Area | State |\n| --- | --- |\n| history | rendered |\n| streaming | stable |\n\n[DeepSeek](https://www.deepseek.com)\n\n```ts\nconst markdown = true\n```"
+                    "text": "# Markdown fixture\n\nAssistant output renders **strong text**, *emphasis*, and `inline code`.\n\n- first item\n  - nested item\n\n| Area | State |\n| --- | --- |\n| history | rendered |\n| streaming | stable |\n\n[Kinetick](https://www.deepseek.com)\n\n```ts\nconst markdown = true\n```"
                   }
                 }
               },
@@ -4837,11 +4837,11 @@
               "isError": false
             },
             "meta": {
-              "answer": "KinetickHarness is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.",
+              "answer": "Kinetick Harness is a plugin-based agent harness on vendored Cordis where **every capability is a plugin**.",
               "sources": [
                 {
                   "url": "https://github.com/kinetick-labs/KinetickHarness",
-                  "title": "KinetickHarness — plugin-based agent harness",
+                  "title": "Kinetick Harness — plugin-based agent harness",
                   "snippet": "Everything is a plugin: session, tools, agent-loop, and LLM adapters all mount on the same Cordis context.",
                   "publishedAt": "2026-07-01"
                 },

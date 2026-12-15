@@ -1,5 +1,7 @@
 # Web Client Slots
 
+English | [中文](slots.zh.md)
+
 Slots are the Web Client's typed React composition system. [`kh-client-ui-slots`](../../packages/client/ui-slots/README.md) defines the React-free registry and type algebra; [`kh-client-ui-renderer`](../../packages/client/ui-renderer/README.md) binds observable sources to hooks, renders the tree, and owns React contexts internally. A feature plugin contributes UI through `ctx.slots.register()` and never imports another feature plugin's component.
 
 This page documents slot ownership, component inputs, extension APIs, and the shipped hierarchy. The surrounding boot, Remote, Client model, and Conversation paths are in [Web Client architecture](web-client.md).
@@ -267,7 +269,7 @@ Factory: conversation.content [ConversationContent]
 │  └─ id=queue [QueueDock]
 │     └─ calls Factory: conversation.user.text
 ├─ conversation.hero.frame [hoc]
-│  └─ id=pixel-pulse [PixelPulse]
+│  └─ id=pixel-whale [PixelWhale]
 ├─ conversation.hero.brand.mark
 ├─ conversation.hero.workspace
 │  └─ conversation.hero.workspace.directoryFlow

@@ -11,7 +11,9 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/exec-host': '@kinetick-labs/kh-exec-host',
   'packages/experimental/exec-host-ssh': '@kinetick-labs/kh-exec-host-ssh',
   'packages/experimental/tool-exec-host': '@kinetick-labs/kh-tool-exec-host',
+  'packages/experimental/app-cast': '@kinetick-labs/kh-app-cast',
   'packages/experimental/cua': '@kinetick-labs/kh-cua',
+  'packages/experimental/cua-animations': '@kinetick-labs/kh-cua-animations',
   'packages/experimental/cua-bundle': '@kinetick-labs/kh-cua-bundle',
   'packages/experimental/cua-macos': '@kinetick-labs/kh-cua-macos',
   'packages/experimental/cua-mcp': '@kinetick-labs/kh-cua-mcp',
@@ -119,7 +121,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@kinetick-labs\/kh-[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@deepseek-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 
@@ -134,10 +136,7 @@ export function experimentalPackageRecordNamespace(name: string): string | undef
 }
 
 /** Experimental packages excluded from public releases and npm baselines. */
-export const PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = [
-  'packages/experimental/cua-macos',
-  'packages/experimental/cua-windows',
-]
+export const PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = []
 
 /**
  * Whether an experimental package publishes under the default-public policy.

@@ -504,21 +504,21 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
   if (mode === 'record' && options.deepSeekMissingCredential === true) {
     throw new Error('deepSeekMissingCredential is a keyless replay/refresh option')
   }
-  const maskDeepSeekCredential = mode !== 'record' && options.deepSeekMissingCredential === true
+  const maskKinetickCredential = mode !== 'record' && options.deepSeekMissingCredential === true
   // A keyless run that replays recorded model calls pins the snapshot replay placeholder: shipped
   // compositions offer web_search only while a Kinetick search key is configured, and recordings
   // ran with a real key. Other runs keep the launching environment, as their goldens do.
-  const pinKinetickCredential = mode !== 'record' && !maskDeepSeekCredential
+  const pinKinetickCredential = mode !== 'record' && !maskKinetickCredential
     && options.replayFixture !== undefined && options.replayProvidersOnly !== true
-  const originalDeepSeekCredential = process.env.DEEPSEEK_API_KEY
+  const originalKinetickCredential = process.env.DEEPSEEK_API_KEY
   let credentialEnvironmentRestored = false
   const restoreCredentialEnvironment = (): void => {
-    if (credentialEnvironmentRestored || (!maskDeepSeekCredential && !pinKinetickCredential)) return
+    if (credentialEnvironmentRestored || (!maskKinetickCredential && !pinKinetickCredential)) return
     credentialEnvironmentRestored = true
-    if (originalDeepSeekCredential === undefined) {
+    if (originalKinetickCredential === undefined) {
       Reflect.deleteProperty(process.env, 'DEEPSEEK_API_KEY')
     } else {
-      process.env.DEEPSEEK_API_KEY = originalDeepSeekCredential
+      process.env.DEEPSEEK_API_KEY = originalKinetickCredential
     }
   }
   const workspaceParent = await realpath(tmpdir())
@@ -574,7 +574,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     if (failures.length > 1) throw new AggregateError(failures, 'web scaffold temp-root setup failed')
     throw error
   }
-  if (maskDeepSeekCredential) Reflect.deleteProperty(process.env, 'DEEPSEEK_API_KEY')
+  if (maskKinetickCredential) Reflect.deleteProperty(process.env, 'DEEPSEEK_API_KEY')
   if (pinKinetickCredential) Object.assign(process.env, REPLAY_CREDENTIAL_ENV)
 
   // The include patch set — the same layer stack the profile boot composes
@@ -715,7 +715,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
         ...options.deepSeekSearch.baseURL === undefined ? {} : { baseURL: options.deepSeekSearch.baseURL },
       },
     }],
-    { id: 'llm-deepseek', disabled: mode !== 'record' && !maskDeepSeekCredential },
+    { id: 'llm-deepseek', disabled: mode !== 'record' && !maskKinetickCredential },
   ]
 
   // Live fields use a shared deployment layer; process-specific ports and roots stay in CLI overlays.

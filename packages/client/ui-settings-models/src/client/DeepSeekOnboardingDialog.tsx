@@ -5,6 +5,7 @@
  * official Kinetick route. The step reuses that page's credential editor in
  * the onboarding plugin's shared modal, so the key is entered once.
  */
+import type { TrackProductEvent } from '@kinetick-labs/kh-client-product-analytics/client'
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { ObservableSnapshot, SnapshotStore } from '@kinetick-labs/kh-client-store'
@@ -17,10 +18,12 @@ import { ProviderEditor } from './ProviderEditor.tsx'
 import type {} from './slot-contract.ts'
 import type { en } from './locales.ts'
 import { OnboardingModal } from './OnboardingModal.tsx'
-import styles from './DeepSeekOnboardingDialog.module.css'
+import styles from './KinetickOnboardingDialog.module.css'
 
-/** Registration-side dependencies of {@link DeepSeekOnboardingDialog}. */
-export interface DeepSeekOnboardingInjected {
+/** Registration-side dependencies of {@link KinetickOnboardingDialog}. */
+export interface KinetickOnboardingInjected {
+  /** Desktop-only event collection. */
+  track?: TrackProductEvent
   hooks: {
     /** Shared Models-page join state, bound by the slot renderer. */
     models: SnapshotStore<ModelsSettingsState>
@@ -41,8 +44,8 @@ export interface DeepSeekOnboardingInjected {
 }
 
 /** Slot owner props plus the feature's injected dependencies. */
-export type DeepSeekOnboardingDialogProps =
-  PropsRuntime<'settings.onboarding'> & PropsRenderSlots<'settings.models.sign-in'> & InjectFace<DeepSeekOnboardingInjected>
+export type KinetickOnboardingDialogProps =
+  PropsRuntime<'settings.onboarding'> & PropsRenderSlots<'settings.models.sign-in'> & InjectFace<KinetickOnboardingInjected>
 
 /* v8 ignore next 3 -- closed-union defaults only defend future source widening */
 function assertNever(_value: never): never {
@@ -55,8 +58,8 @@ function assertNever(_value: never): never {
  * @param props - settings-shell owner state and Models feature dependencies.
  * @returns the onboarding modal or null when onboarding needs no intervention.
  */
-export function DeepSeekOnboardingDialog(props: DeepSeekOnboardingDialogProps): ReactNode {
-  const { complete, controller, useModels, useAutomatic, operations, schema, t, renderSlot, explicit = false } = props
+export function KinetickOnboardingDialog(props: KinetickOnboardingDialogProps): ReactNode {
+  const { complete, controller, useModels, useAutomatic, operations, schema, t, renderSlot, track, explicit = false } = props
   const [apiKey, setApiKey] = useState(explicit)
   const automaticOnMount = useAutomatic(value => value)
   const [automatic] = useState(automaticOnMount)
@@ -84,7 +87,7 @@ export function DeepSeekOnboardingDialog(props: DeepSeekOnboardingDialogProps): 
     void controller.load()
   }, [complete, controller])
 
-  const onSubmitCredential = useCallback((): void => {}, [])
+  const onSubmitCredential = useCallback((): void => { track?.('api_key_save_click', {}) }, [track])
 
   if (!automatic && !explicit) return null
 

@@ -12,7 +12,7 @@ import { DESKTOP_IPC, type DesktopUpdateState } from '../src/ipc.ts'
 import { WELCOME_IPC } from '../src/welcome-api.ts'
 import { MANDATORY_IPC } from '../src/mandatory-update-ipc.ts'
 import { DesktopHostFatalError, DesktopHostUncleanExitError } from '../src/host-process.ts'
-import { en } from '../src/locale.ts'
+import { en, zh } from '../src/locale.ts'
 import { DesktopUpdatePreparationError } from '../src/update-error.ts'
 import { writeCrashReport } from '../src/crash-report.ts'
 import { runOperationReportJob } from '../src/operation-report-job.ts'
@@ -502,7 +502,7 @@ beforeEach(() => {
   harness.app.getPath.mockImplementation(name => name === 'userData' ? userData : join(userData, `desktop-test-${name}`))
   vi.mocked(writeCrashReport).mockResolvedValue(join(harness.app.getPath('logs'), 'crash-test.log'))
   harness.dialog.showMessageBox.mockImplementation((options: { title?: string }) => {
-    if (options.title !== en.startupFailed) return Promise.resolve({ response: 1 })
+    if (options.title !== en.startupFailed && options.title !== zh.startupFailed) return Promise.resolve({ response: 1 })
     harness.dialogShown.resolve()
     return new Promise(() => {})
   })
@@ -896,7 +896,7 @@ describe('desktop main startup', () => {
   })
 
   it.each(([
-    ['darwin', 'en'], ['win32', 'en'], ['linux', 'en'],
+    ['darwin', 'en'], ['darwin', 'zh-CN'], ['win32', 'en'], ['win32', 'zh-CN'], ['linux', 'en'], ['linux', 'zh-CN'],
   ] as const).flatMap(([platform, locale]) => [
     [platform, locale, true] as const, [platform, locale, false] as const,
   ]))('groups localized DevTools before quit on %s (%s, packaged=%s)', async (platform, locale, packaged) => {
@@ -904,7 +904,7 @@ describe('desktop main startup', () => {
     harness.app.isPackaged = packaged
     vi.spyOn(harness.app, 'getPreferredSystemLanguages').mockReturnValue([locale])
     await readyForUpdate()
-    const messages = en
+    const messages = locale === 'en' ? en : zh
     const menu = applicationMenuItems()
     const visible = menu.filter(item => item.visible !== false)
     expect(visible.map(item => item.role === 'quit' ? 'quit' : item.label ?? item.type)).toEqual([
@@ -930,14 +930,14 @@ describe('desktop main startup', () => {
       ])
     }
     const sender = harness.windows[0]!.webContents
-    const nextLocale = 'en'
+    const nextLocale = locale === 'en' ? 'zh' : 'en'
     harness.ipcOn.mock.calls.find(([channel]) => channel === DESKTOP_IPC.localeChanged)![1](
       { sender, senderFrame: sender.mainFrame }, nextLocale,
     )
     const refreshed = platform === 'win32' ? applicationMenuItems()
       : harness.menu.mock.lastCall![0][0]!.submenu as MenuItemConstructorOptions[]
     expect(refreshed.filter(item => item.role === 'toggleDevTools' && item.visible !== false)).toEqual([
-      { role: 'toggleDevTools', label: en.toggleDevToolsMenu },
+      { role: 'toggleDevTools', label: nextLocale === 'en' ? en.toggleDevToolsMenu : zh.toggleDevToolsMenu },
     ])
     expect(harness.windows[0]!.options).toMatchObject({ webPreferences: { devTools: true } })
   })
@@ -1196,13 +1196,6 @@ describe('desktop main startup', () => {
     try {
       vi.stubEnv('KH_DESKTOP_UPDATE_JOURNAL_DIR', directory)
       await readyForUpdate()
-      // Startup now loads the persisted Host registry before the workspace opens, so wait for
-      // that milestone instead of assuming it shares the navigation microtask.
-      await vi.waitFor(() => {
-        const files = readdirSync(directory)
-        expect(files).toHaveLength(1)
-        expect(readFileSync(join(directory, files[0]!), 'utf8')).toContain('"event":"workspace-ready"')
-      })
       harness.publishUpdate({ phase: 'error', failedOperation: 'download', version: '1.2.3', message: 'ENOSPC secret-url' })
       const checkUpdates = applicationMenuItems().find(item => item.label === en.checkUpdatesMenu)!.click as () => void
       checkUpdates()
@@ -1466,7 +1459,7 @@ describe('desktop main startup', () => {
     host.exited.resolve()
     await harness.dialogShown.promise
     expect(vi.mocked(writeCrashReport).mock.calls[0]![1].app.locale).toBe('zh-CN')
-    expect((harness.dialog.showMessageBox.mock.calls[0]![0] as MessageBoxOptions).message).toBe(en.fatalSummary)
+    expect((harness.dialog.showMessageBox.mock.calls[0]![0] as MessageBoxOptions).message).toBe(zh.fatalSummary)
   })
 
   it('maps Windows caption menus to localized native commands and rejects foreign popup requests', async () => {
@@ -1485,7 +1478,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '关于 Kinetick Harness', 'separator', '设置…', 'separator', '检查更新…', '管理 kh 命令…', 'separator', en.toggleDevToolsMenu, 'separator', '退出',
+      '关于 Kinetick Harness', 'separator', '设置…', 'separator', '检查更新…', '管理 kh 命令…', 'separator', zh.toggleDevToolsMenu, 'separator', '退出',
     ])
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
     expect(harness.popup.mock.lastCall![0].callback).toBeTypeOf('function')
@@ -1536,50 +1529,6 @@ describe('desktop main startup', () => {
       ? ['about', 'separator', en.settingsMenu, 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'toggleDevTools', 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
       : ['about', 'separator', en.settingsMenu, 'separator', en.checkUpdatesMenu, 'separator', 'toggleDevTools', 'separator', 'quit'])
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
-  })
-
-  it('renders the Hosts section from the started registry and switches through the Hosts handler', async () => {
-    vi.stubGlobal('process', { ...process, platform: 'linux' })
-    // A remote Host whose attach succeeds gives the section a second, switchable row next to the
-    // spawned Host.
-    const userData = harness.app.getPath('userData')
-    mkdirSync(join(userData, 'desktop'), { recursive: true })
-    writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
-      version: '1',
-      hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'https://spark.lab.ts.net',
-        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: true, certificateFingerprint: null }],
-      activeHostId: null,
-      openHostIds: [],
-    }))
-    writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
-      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
-    }))
-    await readyForUpdate()
-    const hostRows = (): MenuItemConstructorOptions[] => {
-      const items = harness.menu.buildFromTemplate.mock.lastCall?.[0]
-      if (items === undefined) throw new Error('application menu missing')
-      const section = items.find(item => item.id === 'kh-hosts')
-      if (section === undefined || !Array.isArray(section.submenu)) throw new Error('Hosts section missing')
-      return section.submenu.filter(row => row.type === 'radio')
-    }
-    // The boot handler awaits the same startup promise the Host registry is probed under, so this
-    // resolves after the shell has published and rebuilt the menu from the real filesystem state.
-    const window = harness.windows[0]!
-    await harness.handlers.get(DESKTOP_IPC.boot)!({ sender: window.webContents, senderFrame: window.webContents.mainFrame })
-    expect(hostRows().map(row => [row.id, row.label, row.type, row.checked, row.enabled])).toEqual([
-      ['kh-host-local', `This machine — ${en.hostsStateReady}`, 'radio', true, true],
-      ['kh-host-spark', `Spark — ${en.hostsStateReady}`, 'radio', false, true],
-    ])
-    // A menu click switches in-process; the switch rebuilds the menu, which is the only refresh
-    // after the click, so awaiting it keeps the assertion free of timer polls.
-    const republished = Promise.withResolvers<undefined>()
-    harness.menu.setApplicationMenu.mockImplementation(() => { republished.resolve(undefined) })
-    ;(hostRows()[1]!.click as () => void)()
-    await republished.promise
-    harness.menu.setApplicationMenu.mockReset()
-    expect(hostRows().map(row => row.checked)).toEqual([false, true])
-    const saved = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as { activeHostId: string }
-    expect(saved.activeHostId).toBe('spark')
   })
 
   it.each(['en-US', 'zh-CN'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {

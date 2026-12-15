@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-22-subagent-tool-owned-communication.zh.md)
 
 ## Problem
 

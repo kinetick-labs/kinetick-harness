@@ -1,0 +1,10 @@
+- insert:
+    - id: exec-host
+      name: '@kinetick-labs/kh-exec-host'
+    - id: snapshot-build-environment
+      name: './build-environment.ts'
+    - id: tool-exec-host
+      name: '@kinetick-labs/kh-tool-exec-host'
+      config:
+        style: switch
+        allowHostSwitch: true

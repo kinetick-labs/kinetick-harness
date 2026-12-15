@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import { act, cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DeepSeekModelsEditor } from '../src/client/DeepSeekModelsEditor.tsx'
-import type { DeepSeekModelDraft } from '../src/client/DeepSeekModelsEditor.tsx'
+import { KinetickModelsEditor } from '../src/client/KinetickModelsEditor.tsx'
+import type { KinetickModelDraft } from '../src/client/KinetickModelsEditor.tsx'
 import { ModelListEditor } from '../src/client/ModelListEditor.tsx'
 import { en } from '../src/client/locales.ts'
 
@@ -12,19 +12,19 @@ afterEach(() => { cleanup(); vi.restoreAllMocks() })
 
 function Editor(props: {
   family: 'deepseek' | 'pi-ai'
-  initial: DeepSeekModelDraft[]
-  changed: (models: DeepSeekModelDraft[]) => void
+  initial: KinetickModelDraft[]
+  changed: (models: KinetickModelDraft[]) => void
   disabled?: boolean
 }) {
   const [models, setModels] = useState(props.initial)
   const shared = {
     models, disabled: props.disabled === true, overridden: true, attempt: 0,
     t: (key: keyof typeof en) => en[key],
-    onChange: (next: DeepSeekModelDraft[]): void => { props.changed(next); setModels(next) },
+    onChange: (next: KinetickModelDraft[]): void => { props.changed(next); setModels(next) },
     onReset: (): void => { setModels(props.initial) },
   }
   return props.family === 'deepseek'
-    ? <DeepSeekModelsEditor {...shared} defaultContextWindow={undefined} defaultMaxTokens={undefined} />
+    ? <KinetickModelsEditor {...shared} defaultContextWindow={undefined} defaultMaxTokens={undefined} />
     : <ModelListEditor
       {...shared} probe={{ settingsNs: 'llm-pi-ai' }} onBusyChange={() => {}}
       operations={{ discoverModels: vi.fn(), storeCredential: vi.fn(), removeCredential: vi.fn(), writeSettings: vi.fn() }}

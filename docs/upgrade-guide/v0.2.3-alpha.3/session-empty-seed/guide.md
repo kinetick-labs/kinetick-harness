@@ -5,6 +5,7 @@ description: "Creating a Session with an explicitly empty seed and no fork linea
 
 # An empty seed creates a fresh Session
 
+English | [中文](guide.zh.md)
 
 ## Change
 

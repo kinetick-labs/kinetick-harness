@@ -1,10 +1,11 @@
 ---
 description: "The ctx.fs file rules shared by filesystem providers: realpath resolution, version guards, atomic publication, UTF-8 text checks, literal edits, patches, deletes, and moves over a machine's node:fs/promises."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @kinetick-labs/kh-util-file-operations
 
+English | [中文](README.zh.md)
 
 ## Summary
 

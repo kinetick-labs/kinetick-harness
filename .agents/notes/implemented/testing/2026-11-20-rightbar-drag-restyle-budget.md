@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-20-rightbar-drag-restyle-budget.zh.md)
 
 ## Problem
 

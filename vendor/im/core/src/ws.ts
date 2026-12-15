@@ -123,7 +123,7 @@ export abstract class WsClientBase<B extends Bot = Bot> {
 
   /**
    * Drop a half-open or failed socket and schedule a reconnect immediately, without waiting for the peer's close
-   * handshake (undici's `WebSocket.close()` waits for a remote Close frame and never fires `close` on a silent zombie
+   * hankhake (undici's `WebSocket.close()` waits for a remote Close frame and never fires `close` on a silent zombie
    * TCP connection). A late `close` event from the abandoned socket becomes a no-op.
    */
   protected forceReconnect(socket: WebSocket, code: number, reason: string) {

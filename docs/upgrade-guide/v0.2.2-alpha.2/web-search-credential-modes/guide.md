@@ -5,6 +5,7 @@ description: "Kinetick web search and fetch take their endpoint from the Kinetic
 
 # Kinetick web search and fetch follow the Kinetick model route
 
+English | [中文](guide.zh.md)
 
 ## Change
 

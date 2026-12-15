@@ -6,10 +6,10 @@ import { serializeAuthHeaders } from './auth-headers.ts'
 import type { ListingSettings } from './listing-config.ts'
 import { LISTING_TIMEOUT } from './listing.ts'
 import type { ModelListing } from './listing.ts'
-import type { DeepSeekRequestAuth } from './types.ts'
+import type { KinetickRequestAuth } from './types.ts'
 
 /** Dispatch headers and optional credential-only headers for the listing scope. */
-export type ListingCredential = Pick<DeepSeekRequestAuth, 'headers' | 'credentialHeaders'>
+export type ListingCredential = Pick<KinetickRequestAuth, 'headers' | 'credentialHeaders'>
 
 type HeaderMap = Readonly<Record<string, string>>
 

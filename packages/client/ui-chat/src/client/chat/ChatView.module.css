@@ -331,28 +331,28 @@
   overflow: hidden;
 }
 
-.runningPulseAnimated {
+.runningWhaleAnimated {
   display: none;
   position: absolute;
   inset: 0;
 }
 
-.runningPulseStill {
+.runningWhaleStill {
   display: initial;
 }
 
 @supports (mask-mode: alpha) and (mask-image: url('')) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .runningPulseAnimated {
+    .runningWhaleAnimated {
       display: block;
       background: currentColor;
-      mask: url('../assets/running-pulse@2x.png') center / 100% 100% no-repeat;
+      mask: url('../assets/running-whale@2x.png') center / 100% 100% no-repeat;
       mask-mode: alpha;
       /* Keep animated-mask repaints on an icon-sized composited layer. */
       will-change: transform;
     }
 
-    .runningPulseStill {
+    .runningWhaleStill {
       display: none;
     }
   }

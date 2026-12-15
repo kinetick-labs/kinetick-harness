@@ -10,12 +10,10 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
 
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
+- id: session-log-deepseek
   config:
-    provider: deepseek-official
-    model: deepseek-flash
+    enabled: false

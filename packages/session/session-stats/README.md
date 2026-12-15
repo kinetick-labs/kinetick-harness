@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-stats
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 This package gives clients whole-session turn and step counts plus LLM, tool, first-token, and decode wall times through the public `sessionStats` value. The figures come from the complete durable log, so paging and compaction do not change them. Use it when a client must display consistent conversation statistics across reloads and reduced history. When whole-session statistics are unavailable, clients can use window-scoped counting instead.
@@ -94,7 +96,7 @@ Read these pages when the unit's contract is not enough. They move from the regi
 
 - [Session projection subsystem](../../../docs/subsystems/session-projection.md) — the registry that drives units and serves snapshot and change-feed values.
 - [Session projection registry package](../session-projection/README.md) — the registry contract units register against.
-- [Session package map](../README.md) — adjacent persistence, projection, and title packages.
+- [Session package map](../README.md) — adjacent persistence, projection, title, and telemetry packages.
 
 -----
 
@@ -110,6 +112,7 @@ None; the package never assembles or sends provider requests.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define what the figures describe and when the unit is absent. They are current package constraints.
 

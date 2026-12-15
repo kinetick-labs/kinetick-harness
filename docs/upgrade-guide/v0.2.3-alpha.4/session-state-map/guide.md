@@ -5,6 +5,7 @@ description: "Registered Session state moves from the projection registry into `
 
 # Session state is registered and read through `ctx.sessionData`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,5 +1,7 @@
 # 5. Configuration
 
+English | [中文](05-config.zh.md)
+
 Each `cordis.yml` entry can carry a `config` block, and the plugin declares a schema that validates it before `apply` runs. Bad config fails the load with a precise error — the plugin never starts half-configured.
 
 ## A configurable plugin
@@ -106,4 +108,4 @@ The loader used in this repo supports a `!!js` tag for config values that must b
 
 Next: [Composition and HMR](06-composition-and-hmr.md) — treating `cordis.yml` as the application.
 
-[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)
+[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/kinetick-labs/KinetickHarness)

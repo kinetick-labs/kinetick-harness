@@ -1,4 +1,4 @@
-/** One SDK stdio connection keeps its handshake and Sessions while live configuration reloads change the profile. */
+/** One SDK stdio connection keeps its hankhake and Sessions while live configuration reloads change the profile. */
 import { createServer } from 'node:http'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -83,7 +83,7 @@ it('applies a persona edit to a running Session without restarting a plugin', as
   expect(requests.at(-1)!.tools).toEqual(requests[0]!.tools)
 })
 
-it('keeps the handshake and the Session while a sandbox policy edit reloads the working-directory service', async (test) => {
+it('keeps the hankhake and the Session while a sandbox policy edit reloads the working-directory service', async (test) => {
   const { root, harness, statuses, profilePatch } = await fixture(test)
   const session = harness.session('sandbox')
   expect((await session.run('first')).finalResponse).toBe('done')

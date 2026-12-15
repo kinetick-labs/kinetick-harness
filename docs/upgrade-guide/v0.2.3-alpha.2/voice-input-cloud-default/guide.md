@@ -4,6 +4,7 @@ description: "The voice input bundle's recognizer default changes from local Sen
 ---
 # Voice input recognizes in the cloud by default
 
+English | [中文](guide.zh.md)
 
 ## Change
 

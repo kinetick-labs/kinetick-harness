@@ -5,6 +5,7 @@ description: "Kinetick API-key model discovery requires a configured credential.
 
 # Kinetick API-key model visibility
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,5 +1,7 @@
 # LLM adapters
 
+English | [中文](llm-adapter.zh.md)
+
 This guide connects a new LLM provider to Harness.
 
 ## Overview
@@ -141,7 +143,7 @@ The loop starts no Agents from configuration. An application plugin creates one 
 
 The repository contains complete implementations:
 
-- `packages/llm/llm-deepseek/` — DeepSeek adapter using the Messages API
+- `packages/llm/llm-deepseek/` — Kinetick adapter using the Messages API
 - `packages/llm/llm-pi-ai/` — Pi AI adapter using a different API format
 
 Compare the two shipped adapters to see the same harness contract implemented over different provider SDKs.

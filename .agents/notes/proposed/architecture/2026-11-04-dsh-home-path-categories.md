@@ -2,10 +2,11 @@
 
 Status: proposed
 
+English | [中文](2026-11-04-dsh-home-path-categories.zh.md)
 
 ## Problem
 
-Each package builds its own path under `$DSH_HOME` (default `~/.kh`), so the home root mixes user configuration, durable records, logs, indexes, and downloads. A new service or plugin has no rule for where its files belong, and some owners resolve the home by hand: [liveshare](../../../../packages/experimental/liveshare/src/host/share-host.ts) reads `process.env.DSH_HOME` directly, and [migrate-sessions-to-v4](../../../../scripts/migrate-sessions-to-v4.ts) defaults to `~/.kh/sessions` without reading `DSH_HOME`.
+Each package builds its own path under `$DSH_HOME` (default `~/.dsh`), so the home root mixes user configuration, durable records, logs, indexes, and downloads. A new service or plugin has no rule for where its files belong, and some owners resolve the home by hand: [liveshare](../../../../packages/experimental/liveshare/src/host/share-host.ts) reads `process.env.DSH_HOME` directly, and [migrate-sessions-to-v4](../../../../scripts/migrate-sessions-to-v4.ts) defaults to `~/.dsh/sessions` without reading `DSH_HOME`.
 
 ## Proposal
 
@@ -23,7 +24,7 @@ There is no `runtime` category, the XDG kind for sockets and pid files, because 
 
 ### Path helper
 
-[`khPath(category, ...segments)`](../../../../packages/util/home-paths/src/index.ts) in `@deepseek-ai/dsh-home-paths` returns `<home>/<category>/<segments>` without creating directories; `khPath({ category, khHome }, ...segments)` resolves an explicit configured home. Loader `!!js` config expressions receive the same function beside `khHomePath`. A new path under the home uses `khPath` and passes its owner's directory name, normally the package name without the `@deepseek-ai/dsh-` prefix, as the first segment. `khHomePath` remains for the existing top-level entries, and `khCachePath` is `khPath('cache', ...)`.
+[`dshPath(category, ...segments)`](../../../../packages/util/home-paths/src/index.ts) in `@deepseek-ai/dsh-home-paths` returns `<home>/<category>/<segments>` without creating directories; `dshPath({ category, dshHome }, ...segments)` resolves an explicit configured home. Loader `!!js` config expressions receive the same function beside `dshHomePath`. A new path under the home uses `dshPath` and passes its owner's directory name, normally the package name without the `@deepseek-ai/dsh-` prefix, as the first segment. `dshHomePath` remains for the existing top-level entries, and `dshCachePath` is `dshPath('cache', ...)`.
 
 ### Conventional top-level entries
 
@@ -52,7 +53,7 @@ These entries have no user-facing convention. Each row names the category it bel
 | `attachments/v1/` | `data` | [attachment-local](../../../../packages/attachment/attachment-local/README.md) | User attachments; Session history records their absolute paths |
 | `dsh-runtimes/` | `data` | Desktop offline runtimes ([workspace-dependencies](../../../../packages/bundle/web-app/cordis.patch.yml)) | Installed software that may hold user additions |
 | `liveshare/` | `data` | [liveshare](../../../../packages/experimental/liveshare/README.md) owner state and credential | Holds management tokens |
-| `.anonymous-user-id` | `state` | `anonymous-user-id` | Losing it only issues a new id |
+| `.anonymous-user-id` | `state` | [anonymous-user-id](../../../../packages/identity/anonymous-user-id/README.md) | Losing it only issues a new id |
 | `logs/` | `state` | CLI startup failure reports | Logs |
 | `llm-deepseek/files-v3.json` | `state` | [llm-deepseek](../../../../packages/llm/llm-deepseek/README.md) upload index | Derived index |
 | `office-kit/outputs/` | `state` | [office-kit](../../../../packages/document/office-kit/README.md) | Retained conversion outputs removed after their retention period |
@@ -61,7 +62,7 @@ These entries have no user-facing convention. Each row names the category it bel
 
 ### Outside the home
 
-These locations are out of scope: `~/.agents` (`DSH_AGENTS_HOME`), shared with other agent tools; Electron `userData` and `logs`, managed by Electron; the Python SDK resource cache `~/.cache/deepseek-harness/resources` (`DSH_RESOURCE_CACHE`), shared across homes; spill and subprocess output directories under the operating-system temporary directory; and developer or release script state such as `~/.kh-desktop-signing`.
+These locations are out of scope: `~/.agents` (`DSH_AGENTS_HOME`), shared with other agent tools; Electron `userData` and `logs`, managed by Electron; the Python SDK resource cache `~/.cache/deepseek-harness/resources` (`DSH_RESOURCE_CACHE`), shared across homes; spill and subprocess output directories under the operating-system temporary directory; and developer or release script state such as `~/.dsh-desktop-signing`.
 
 ## Alternatives considered
 
@@ -73,7 +74,7 @@ These locations are out of scope: `~/.agents` (`DSH_AGENTS_HOME`), shared with o
 
 ## Acceptance criteria
 
-- New paths under `$DSH_HOME` are built with `khPath` and land in one category directory.
+- New paths under `$DSH_HOME` are built with `dshPath` and land in one category directory.
 - Each move of an entry from "Other existing entries" ships with a migration that preserves existing user data, plus an upgrade guide.
 - The conventional top-level entries keep their locations.
 

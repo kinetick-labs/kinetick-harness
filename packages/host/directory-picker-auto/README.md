@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-host-directory-picker-auto
 
+English | [中文](README.zh.md)
 
 ## Summary
 

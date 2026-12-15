@@ -85,10 +85,7 @@ interface IndexedGuide {
   readonly item: string
   readonly title: string
   readonly summary: string
-  /** Chinese summary, empty when the guide has no `guide.zh.md`. */
   readonly summaryZh: string
-  /** Whether the guide carries a translated sibling. */
-  readonly translated: boolean
 }
 
 /**
@@ -105,9 +102,9 @@ async function upgradeGuideIndex(source: string, files: readonly string[]): Prom
     if (match?.version === undefined || match.item === undefined) continue
     const { version, item } = match
     const english = await guideHeading(join(source, file))
-    const chinese = await optionalGuideHeading(join(source, file.replace(/\.md$/u, '.zh.md')))
+    const chinese = await guideHeading(join(source, file.replace(/\.md$/u, '.zh.md')))
     const guides = versions.get(version) ?? []
-    guides.push({ item, title: english.title, summary: english.description, summaryZh: chinese?.description ?? '', translated: chinese !== undefined })
+    guides.push({ item, title: english.title, summary: english.description, summaryZh: chinese.description })
     versions.set(version, guides)
   }
   const cell = (text: string): string => text.replace(/\s+/gu, ' ').trim().replaceAll('|', '\\|')
@@ -122,8 +119,7 @@ async function upgradeGuideIndex(source: string, files: readonly string[]): Prom
     lines.push('', `## v${version}`, '', '| Item | Summary | 摘要 | English | 中文 |', '| --- | --- | --- | --- | --- |')
     for (const guide of guides) {
       const directory = `v${version}/${guide.item}`
-      const chineseLink = guide.translated ? `[${directory}/guide.zh.md](${directory}/guide.zh.md)` : ''
-      lines.push(`| ${cell(guide.title)} | ${cell(guide.summary)} | ${cell(guide.summaryZh)} | [${directory}/guide.md](${directory}/guide.md) | ${chineseLink} |`)
+      lines.push(`| ${cell(guide.title)} | ${cell(guide.summary)} | ${cell(guide.summaryZh)} | [${directory}/guide.md](${directory}/guide.md) | [${directory}/guide.zh.md](${directory}/guide.zh.md) |`)
     }
   }
   return `${lines.join('\n')}\n`
@@ -146,25 +142,6 @@ async function guideHeading(path: string): Promise<{ readonly description: strin
     throw new Error(`stage-kh-docs: ${path} needs a frontmatter description and a level-one title`)
   }
   return { description: metadata.description, title }
-}
-
-/**
- * Read a guide's heading only when its translated sibling exists.
- *
- * The Chinese locale was removed; guides written since ship English only, so a
- * missing translation leaves the Chinese summary and link empty instead of failing
- * the build.
- * @param path - Absolute path of the guide's `.zh.md` sibling.
- * @returns the heading, or undefined when the sibling is absent.
- * @throws When the sibling exists but lacks a description or title.
- */
-async function optionalGuideHeading(path: string): Promise<{ readonly description: string; readonly title: string } | undefined> {
-  try {
-    return await guideHeading(path)
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
-    throw error
-  }
 }
 
 /**

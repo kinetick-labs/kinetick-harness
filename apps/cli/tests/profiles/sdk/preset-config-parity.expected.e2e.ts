@@ -10,7 +10,7 @@ import { configDumper, leaves, literal, PRESET, type Row } from './fixtures/conf
 import { presetConfigParityExceptions } from './parity-exceptions.ts'
 import { assertParity, compareEntries, type ParityDifference } from './parity.ts'
 
-const UI_PLUGIN = /^@kinetick-labs\/kh-client-ui-/u
+const UI_PLUGIN = /^@deepseek-ai\/kh-client-ui-/u
 
 interface Leaf { name?: string; disabled: unknown }
 

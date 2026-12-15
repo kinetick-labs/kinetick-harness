@@ -5,6 +5,7 @@ description: "The app-cast frameRate default drops from 30 to 15, so live window
 
 # Live app-cast previews refresh at 15 frames per second by default
 
+English | [中文](guide.zh.md)
 
 ## Change
 

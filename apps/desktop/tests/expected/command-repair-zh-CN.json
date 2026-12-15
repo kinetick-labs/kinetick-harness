@@ -1,16 +1,16 @@
 [
   {
-    "message": "The Desktop command is installed.",
+    "message": "Desktop 命令已安装。",
     "buttons": [
-      "Close",
-      "Repair",
-      "Remove"
+      "关闭",
+      "修复",
+      "移除"
     ]
   },
   {
-    "message": "The Desktop command is installed.",
+    "message": "Desktop 命令已安装。",
     "buttons": [
-      "Close"
+      "关闭"
     ]
   }
 ]

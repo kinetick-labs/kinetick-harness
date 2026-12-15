@@ -4,6 +4,7 @@ description: "The `working_directory` model tool, its package, and the `cwd` par
 ---
 # The `working_directory` tool and the subagent `cwd` parameter are removed
 
+English | [中文](guide.zh.md)
 
 ## Change
 

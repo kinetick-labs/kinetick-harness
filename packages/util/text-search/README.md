@@ -1,10 +1,11 @@
 ---
 description: "Multilingual fuzzy search index for maintainers adding a search box or filter over an in-memory list."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # kh-util-text-search
 
+English | [中文](README.zh.md)
 
 ## Summary
 

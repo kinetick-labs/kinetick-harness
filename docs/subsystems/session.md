@@ -1,5 +1,6 @@
 # Sessions
 
+English | [中文](session.zh.md)
 
 The in-memory, event-sourced model of [kh-session](../../packages/core/session). A `Session` is an **append-only log** of typed `SessionEvent`s — the single source of truth for an agent's whole interaction history. The LLM message history is *derived* from the log, never stored separately; replay is re-derivation from the same events. How the log is made **durable** (the persistence seam, backends, crash recovery) is the sibling concern on [persistence.md](persistence.md).
 
@@ -169,15 +170,6 @@ interface SessionEventMap {
    * so tolerating concurrent writers needs a signal beyond the log.
    */
   'session/end-seed': { inherited?: true }
-  /**
-   * Historical watermark kept so logs written before session upload was removed
-   * stay readable. Shipped profiles do not append this event.
-   */
-  'session-log-deepseek/delivery-accepted': {
-    sessionFormatVersion?: number
-    sessionId: string
-    throughSeq: number
-  }
 }
 ```
 
@@ -1120,6 +1112,29 @@ What a persistence backend relies on: the durable log persists every event lossl
 
 The backends that consume this contract are on [persistence.md](persistence.md).
 
+## Session-log upload exclusions
+
+`ctx.sessionLogKinetick.registerExclusion()` registers a caller-owned predicate over `SessionLogUploadRequest`. Any match omits the log contribution and its acceptance callback before reading Session events. No match preserves normal upload eligibility. The [package README](../../packages/session/session-log-deepseek/README.md#upload-exclusions) defines failure and disposal behavior.
+
+```ts type-equiv
+/** Request identity inspected before preparing a Session-log contribution. */
+interface SessionLogUploadRequest {
+  /** Live Session whose canonical log would be contributed. */
+  readonly sessionId: SessionId
+  /** Auxiliary request classification; absent for ordinary conversation requests. */
+  readonly purpose?: string
+}
+```
+
+```ts type-equiv
+/**
+ * Synchronous, side-effect-free upload exclusion owned by its registering plugin.
+ * @param request - request identity; the predicate must not mutate it.
+ * @returns `true` to omit the log field and acceptance callback, or `false` to keep checking eligibility.
+ */
+type SessionLogUploadExclusion = (request: SessionLogUploadRequest) => boolean
+```
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -1423,6 +1438,26 @@ abstract open(id: SessionId, options: SessionDataReadOptions): Promise<ReadonlyS
 Types: [SessionHeader](persistence.md) · [SessionHeaderMeta](persistence.md) · [SessionId](core.md)
 
 Source: [`packages/core/session-data/src/data.ts`](../../packages/core/session-data/src/data.ts)
+
+<a id="ctxsessionlogdeepseek--sessionlogdeepseekservice"></a>
+
+### `ctx.sessionLogKinetick` — `SessionLogKinetickService`
+
+Incremental Session-log contributor with caller-owned upload exclusions.
+
+```ts cordis-catalog
+/**
+ * Exclude matching requests before reading or preparing their log contribution.
+ * Any matching rule suppresses both the field and its acceptance callback. With
+ * no matching rules, normal upload eligibility applies. A throwing rule fails
+ * this contribution; the request-extension registry omits it and reports the error.
+ * @param exclude - synchronous, side-effect-free predicate; `true` skips this upload.
+ * @returns effect disposer that removes this registration when called or when the caller unloads.
+ */
+registerExclusion(exclude: SessionLogUploadExclusion): () => Promise<void>
+```
+
+Source: [`packages/session/session-log-deepseek/src/index.ts`](../../packages/session/session-log-deepseek/src/index.ts)
 
 <a id="ctxsessions--sessionstore"></a>
 
@@ -1762,8 +1797,7 @@ Collect the Timeline installations that can manage one Agent; the nearest one in
  * Collect the Timeline installations that can manage one Agent; the
  * nearest one in the Agent's scope chain owns its planning tools. Each
  * installation answers with its own record.
- * Scope-filtered dispatch (`@kinetick-labs/kh-scope`): an installation in a preset or
- * Agent scope answers only for Agents in that scope.
+ * Scope-filtered dispatch (`@kinetick-labs/kh-scope`): an installation in a preset or Agent scope answers only for Agents in that scope.
  * @param installations - receives each answering installation's record.
  * @mode emit
  */

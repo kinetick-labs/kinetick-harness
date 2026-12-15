@@ -1,10 +1,11 @@
 ---
 description: "Shared export filenames and native file drag requests for Web and Desktop."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @kinetick-labs/kh-util-file-drag
 
+English | [中文](README.zh.md)
 
 ## Summary
 

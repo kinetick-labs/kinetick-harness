@@ -5,6 +5,7 @@ description: "ChangeRequestSummary loses closingIssues and closingIssuesTruncate
 
 # Forge viewer list rows no longer carry closing issues
 
+English | [中文](guide.zh.md)
 
 ## Change
 

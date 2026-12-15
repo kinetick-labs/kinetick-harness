@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-settings-web-search
 
+English | [中文](README.zh.md)
 
 ## Summary
 

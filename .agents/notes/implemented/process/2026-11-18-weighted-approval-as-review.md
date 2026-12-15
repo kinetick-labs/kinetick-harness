@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-18-weighted-approval-as-review.zh.md)
 
 ## Problem
 

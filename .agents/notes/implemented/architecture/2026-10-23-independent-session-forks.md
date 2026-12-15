@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-23-independent-session-forks.zh.md)
 
 ## Problem
 

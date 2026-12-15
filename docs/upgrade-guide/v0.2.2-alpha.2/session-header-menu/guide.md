@@ -5,6 +5,7 @@ description: "Custom Web compositions must provide context menus for Session act
 
 # Session Header menus and export dialogs
 
+English | [中文](guide.zh.md)
 
 ## Change
 

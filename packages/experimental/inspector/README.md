@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-experimental-inspector
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Inspect one running kh Host and its browser Clients in Chrome DevTools: Host and Client Console contexts, Host Sources and debugging, captured Host fetches, and a shared Cordis tree, with all CDP state in a Worker. It also records Host main-thread stalls as CPU profiles that open in the DevTools Performance panel.
@@ -134,7 +136,7 @@ The Host plugin injects `webServer` and `connection` and accepts these fields:
 | `maxStallProfiles` | `20` | yes | Captures retained by the Worker, at most 20 |
 | `traceSkill` | `true` | yes | Register the `inspector-trace` skill while a skill registry exists |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-experimental-inspector) is the exhaustive source for accepted fields and their declarations.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-experimental-inspector) is the exhaustive source for accepted fields and their declarations.
 
 Fields marked **Live** are declared `.volatile()`: a change, from the [Plugins page](#plugins-page-configuration) or a configuration file, applies to the running Inspector without restarting the Worker or remounting the plugin. Every other field is fixed in the Worker and in the Client bootstrap when the Worker starts, so changing one restarts the Inspector. `stallSamplingIntervalUs` is not live because V8 rejects a sampling interval change while a profile is recording, and the rolling profile is always recording.
 
@@ -173,7 +175,7 @@ Publishing validates lossless JSON and schedules delivery without waiting for th
 
 The Elements document has fixed `<host>` and `<clients>` containers. `<host>` contains the Host root Context; `<clients>` contains one `<client>` per Client source, and each `<client>` contains that realm's root Context. The Cordis root Fiber is omitted. After removing Cordis service-call `shadow` wrappers, every other Fiber is a child of `fiber.parent`, owns exactly one Context child for `fiber.ctx`, and carries only `uid="<Cordis Fiber.uid>"`; Context elements have no attributes. Context-only `extend()`, `isolate()`, and `intercept()` layers remain direct Context descendants.
 
-Host and Client publish the same nested `CordisTreeSnapshot` type. Context and Fiber nodes carry opaque object handles for realm-local object lookup; Fiber nodes additionally carry Cordis `uid`. The Worker composes those realm snapshots into one `{ host, clients }` inspection tree. It assigns `BackendNodeId` values per source generation; each DevTools connection assigns its own `NodeId` values; `DOM.resolveNode` asks the owning Host or Client Runtime for a connection-local `RemoteObjectId`. `DOM.requestNode` maps that object id back to the same Elements node. `ctx.inspector.cordis.getTree()` and `DSHInspector.getCordisTree` read the detached consumer-neutral tree without routing handles or CDP ids.
+Host and Client publish the same nested `CordisTreeSnapshot` type. Context and Fiber nodes carry opaque object handles for realm-local object lookup; Fiber nodes additionally carry Cordis `uid`. The Worker composes those realm snapshots into one `{ host, clients }` inspection tree. It assigns `BackendNodeId` values per source generation; each DevTools connection assigns its own `NodeId` values; `DOM.resolveNode` asks the owning Host or Client Runtime for a connection-local `RemoteObjectId`. `DOM.requestNode` maps that object id back to the same Elements node. `ctx.inspector.cordis.getTree()` and `KHInspector.getCordisTree` read the detached consumer-neutral tree without routing handles or CDP ids.
 
 Node delivery is depth-limited per DevTools connection: `DOM.getDocument` serves three document levels when the caller omits `depth`, withheld levels advertise `childNodeCount`, and expansion fetches them through `DOM.requestChildNodes` (`depth: -1` for a whole subtree). Repeated expansion requests deliver only missing child lists, preserving existing frontend node objects and deeper loaded descendants. NodeIds leaving through `DOM.performSearch`, `DOM.requestNode`, or `DOM.pushNodesByBackendIdsToFrontend` first push the not-yet-sent ancestor levels as `DOM.setChildNodes` events.
 

@@ -1,5 +1,5 @@
 /**
- * Conversion of one exported DeepSeek conversation tree into the seed log of
+ * Conversion of one exported Kinetick conversation tree into the seed log of
  * one KH Session.
  *
  * The message named by `current_message_id` selects the imported branch, with
@@ -489,7 +489,7 @@ function openCall(id: string, fragment: Extract<KnownFragment, { type: 'TOOL_OPE
     return { block, result: [{ type: 'text', text: 'Error: the page could not be opened.' }], isError: true }
   }
   const title = nonEmpty(fragment.title)
-  const notice = 'The page content is not included in the DeepSeek chat export.'
+  const notice = 'The page content is not included in the Kinetick chat export.'
   const value: WebFetchResult = {
     url, statusCode: 200, truncated: false,
     body: { kind: 'text', content: title === undefined ? notice : `${title}\n\n${notice}` },

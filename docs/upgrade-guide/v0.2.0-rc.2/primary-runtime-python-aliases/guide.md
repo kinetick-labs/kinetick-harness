@@ -5,6 +5,7 @@ description: "Custom primary-runtime payloads require relocatable Python interpr
 
 # Custom Python runtime aliases must target a sibling interpreter
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -277,7 +277,7 @@ export function apply(ctx: Context, config: Config): void {
         if (remote === undefined) throw new Error('no execution host registry is loaded')
         const handle = remote.execHosts.handle(host.id)
         let homeFiles: string[] = []
-        // The home directory comes from the connection's handshake, which the snapshot run needs anyway.
+        // The home directory comes from the connection's hankhake, which the snapshot run needs anyway.
         if (toolExecHosts?.allowHostSwitch === false) {
           const { home, platform } = await remote.execHosts.capabilities(handle, { signal })
           homeFiles = executionHostHomeFiles(home, platform)

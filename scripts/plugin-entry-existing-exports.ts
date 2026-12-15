@@ -82,6 +82,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-host-directory-picker-browse': ['boundedInsert', 'fullyQualified', 'raceAbort'],
   '@kinetick-labs/kh-host-directory-picker-native': ['pickNativeDirectory'],
   '@kinetick-labs/kh-host-plugin-inventory': ['pluginEntryId', 'readPluginInventory'],
+  '@kinetick-labs/kh-host-product-telemetry-otel': ['Config'],
   '@kinetick-labs/kh-host-webserver': [
     'bindUrlHost', 'isLoopbackHost', 'isWildcardHost', 'normalizeBindAddress', 'renderIndexInjections',
   ],
@@ -130,6 +131,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   ],
   '@kinetick-labs/kh-sdk-app': ['SDK_APP_STARTUP_SERVICE'],
   '@kinetick-labs/kh-sdk-jsonrpc-server': ['HarnessSdkJsonRpcServer'],
+  '@kinetick-labs/kh-session-log-deepseek': ['acceptedThrough'],
   '@kinetick-labs/kh-session-log-export': [
     'DEFAULT_SESSION_LOG_COMPRESSION_LEVEL', 'SESSION_LOG_EXPORT_PATH', 'SESSION_LOG_FILENAME', 'flushLiveSessionLog',
     'formatSessionMarkdown', 'readSessionLogText', 'serializeSessionLog', 'sessionLogExportDeps',
@@ -152,6 +154,9 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-session-store': [
     'Session', 'SessionPreparation', 'appendPluginRecord', 'canonicalHeader', 'foldSurface', 'headerEquals', 'pluginRecordOf',
     'validateSessionLog',
+  ],
+  '@kinetick-labs/kh-session-telemetry-otel': [
+    'Config', 'DEFAULT_SHUTDOWN_TIMEOUT_MILLIS', 'DEFAULT_TELEMETRY_MODE', 'SessionTelemetryMode',
   ],
   '@kinetick-labs/kh-session-title': [
     'SessionTitleProviderId', 'fallbackSessionTitle', 'foldSessionTitle', 'normalizeSessionTitle',
@@ -231,7 +236,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-web-fetch-http': ['DEFAULT_USER_AGENT', 'HttpFetchProvider', 'LOCAL_FETCH_PROVIDER_ID'],
   '@kinetick-labs/kh-web-search-deepseek': [
     'DEEPSEEK_DEFAULT_API_VERSION', 'DEEPSEEK_DEFAULT_BASE_URL', 'DEEPSEEK_DEFAULT_MAX_TOKENS',
-    'DEEPSEEK_DEFAULT_MAX_USES', 'DEEPSEEK_DEFAULT_MODEL', 'DEEPSEEK_PROVIDER_ID', 'DeepSeekSearchProvider',
+    'DEEPSEEK_DEFAULT_MAX_USES', 'DEEPSEEK_DEFAULT_MODEL', 'DEEPSEEK_PROVIDER_ID', 'KinetickSearchProvider',
     'WEB_SEARCH_DEEPSEEK_SETTINGS_NAMESPACE',
   ],
   '@kinetick-labs/kh-webhook': ['WebhookDeliveryId', 'WebhookRuleId', 'WebhookSourceId'],

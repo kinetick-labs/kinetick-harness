@@ -5,6 +5,7 @@ description: "ForgeProvider must list its hosts and name itself, ForgeReadiness 
 
 # Forge providers declare hosts, names, sign-in, and review decisions
 
+English | [中文](guide.zh.md)
 
 ## Change
 

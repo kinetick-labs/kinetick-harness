@@ -5,6 +5,7 @@ description: "Tool execution modes move from kh-tools configuration into explici
 
 # Mount a tool executor
 
+English | [中文](guide.zh.md)
 
 ## Change
 

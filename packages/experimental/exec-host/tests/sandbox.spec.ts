@@ -52,7 +52,7 @@ describe('sandbox capability', () => {
     expect(sandboxCapability('darwin', () => true)).toEqual({ runners: [], enforcement: 'none' })
   })
 
-  it('probes this process platform for the capability the handshake reports', () => {
+  it('probes this process platform for the capability the hankhake reports', () => {
     expect(daemonCapability()).toEqual(sandboxCapability(process.platform, probeRunner))
   })
 })

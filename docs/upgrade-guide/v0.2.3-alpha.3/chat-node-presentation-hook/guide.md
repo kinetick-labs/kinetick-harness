@@ -5,6 +5,7 @@ description: "Chat node renderers receive usePresentation from the node slot, an
 
 # Chat node renderers receive `usePresentation` from the slot
 
+English | [中文](guide.zh.md)
 
 ## Change
 

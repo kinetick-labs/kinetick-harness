@@ -1,5 +1,5 @@
 /**
- * Read-only view of one DeepSeek chat export ZIP archive in a file. Opening
+ * Read-only view of one Kinetick chat export ZIP archive in a file. Opening
  * reads the whole central directory; a pass reads only the entries it is
  * asked for, one at a time, and a by-name read serves a targeted fetch of one
  * entry. yauzl reads the archive through the caller's descriptor, so the

@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-experimental-browser-use-stagehand-native
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Navigate browser tabs, capture screenshots, and ask Stagehand to act, find actions, or extract page data. Stagehand uses a separately configured native model for its AI-assisted operations. Each live Session gets a fresh browser, or one Session exclusively attaches to an explicitly configured existing browser. This public experimental package is opt-in.
@@ -133,7 +135,7 @@ Unchanged guidance preserves its prompt prefix. Mounting or removing the provide
 
 #### What the model sees
 
-The [`stagehand_` tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-experimental-browser-use-stagehand-native) defines navigation, tab management, screenshots, actions, observation, and extraction. Results contain current page facts or validated structured data. Supported screenshots appear as durable image attachments. Errors remain visible so the model can inspect state before retrying.
+The [`stagehand_` tool catalog](../../../docs/tool-catalog.md#deepseek-aikh-experimental-browser-use-stagehand-native) defines navigation, tab management, screenshots, actions, observation, and extraction. Results contain current page facts or validated structured data. Supported screenshots appear as durable image attachments. Errors remain visible so the model can inspect state before retrying.
 
 #### Token effect
 

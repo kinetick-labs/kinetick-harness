@@ -418,7 +418,7 @@ export interface CuaCompanionLauncher {
    * @param kind - Bundled companion to start.
    * @param socket - Listening Host socket for the companion's standard input and output.
    * @param signal - Abandons startup or stops the running companion and releases the helper connection.
-   * @returns Completion after the child writes its startup handshake to the socket. A failed start rejects with the helper error.
+   * @returns Completion after the child writes its startup hankhake to the socket. A failed start rejects with the helper error.
    */
   startCompanion(kind: 'app-cast', socket: string, signal: AbortSignal): Promise<void>
 }

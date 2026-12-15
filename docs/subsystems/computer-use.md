@@ -1,5 +1,7 @@
 # Computer use
 
+English | [中文](computer-use.zh.md)
+
 Computer use lets a model observe and operate the local desktop through a configured provider. The shared KH capability is called **computer use**; **Cua Driver** names the upstream implementation.
 
 [Computer Use](../../packages/experimental/cua-bundle/README.md) is an optional experimental bundle for macOS and Windows.
@@ -200,7 +202,7 @@ Starts the bundled capture companion as a child of the application holding the S
  * @param kind - Bundled companion to start.
  * @param socket - Listening Host socket for the companion's standard input and output.
  * @param signal - Abandons startup or stops the running companion and releases the helper connection.
- * @returns Completion after the child writes its startup handshake to the socket. A failed start rejects with the helper error.
+ * @returns Completion after the child writes its startup hankhake to the socket. A failed start rejects with the helper error.
  */
 startCompanion(kind: 'app-cast', socket: string, signal: AbortSignal): Promise<void>
 ```

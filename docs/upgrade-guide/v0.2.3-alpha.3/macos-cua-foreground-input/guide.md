@@ -5,6 +5,7 @@ description: "macOS Computer Use can refuse foreground actions during user input
 
 # Handle user input during foreground actions on macOS
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -12,9 +12,17 @@ import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import ts from 'typescript'
 import { LINK_MAP } from './gen-cordis-catalog.ts'
 import { parseJsDoc, pointer, rawJsDoc } from './jsdoc.ts'
-import { translationPairPaths } from './translation-pairing-record.ts'
+import { rewriteTranslationLinkLocales } from './translation-links.ts'
 import {
+  computeTranslationPairingRecord,
+  renderTranslationPairingRecord,
+  translationPairPaths,
+} from './translation-pairing-record.ts'
+import {
+  languageSwitcherTargets,
+  parseTranslationPairingManifest,
   renderGeneratedRegion,
+  translationPairSourcePredicate,
 } from './translation-pairing.ts'
 import { githubSlug } from './verify-md-links.ts'
 import { resolveLocal } from './verify-package-dependencies.ts'
@@ -1076,11 +1084,25 @@ export function render(entries: CatalogEntry[], locale: Locale = 'en'): string {
  * @param scanRoot - Repository root used to resolve paired-document links.
  * @returns Repository-relative output paths and exact generated content.
  */
-export function computeConfigCatalogOutputs(_scanRoot: string = root): ReadonlyMap<string, string> {
+export function computeConfigCatalogOutputs(scanRoot: string = root): ReadonlyMap<string, string> {
   const entries = collectConfigCatalog()
+  const context = {
+    repoRoot: scanRoot,
+    isTranslationPairSource: translationPairSourcePredicate(parseTranslationPairingManifest(
+      readFileSync(resolve(scanRoot, 'scripts/translation-pairing.manifest.json'), 'utf8'),
+    )),
+  }
   const en = render(entries, 'en')
-  // The Kinetick checkout ships one language, so the catalog renders one document.
-  return new Map([[PATHS.source, en]])
+  const zh = rewriteTranslationLinkLocales(
+    render(entries, 'zh'),
+    { ...context, sourcePath: PATHS.zh },
+    languageSwitcherTargets(PATHS.source),
+  ).content
+  return new Map([
+    [PATHS.source, en],
+    [PATHS.zh, zh],
+    [PATHS.meta, renderTranslationPairingRecord(PATHS, computeTranslationPairingRecord(PATHS, en, zh, context))],
+  ])
 }
 
 /** CLI entry: default writes the catalog pair and record, `--check` fails if any

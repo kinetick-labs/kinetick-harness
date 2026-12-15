@@ -5,6 +5,7 @@ description: "`@kinetick-labs/kh-agent-loop` no longer accepts `config.agents` o
 
 # Declarative agent config is removed from `kh-agent-loop`
 
+English | [中文](guide.zh.md)
 
 ## Change
 

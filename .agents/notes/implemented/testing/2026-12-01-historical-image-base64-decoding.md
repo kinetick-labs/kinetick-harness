@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-12-01-historical-image-base64-decoding.zh.md)
 
 ## Problem
 

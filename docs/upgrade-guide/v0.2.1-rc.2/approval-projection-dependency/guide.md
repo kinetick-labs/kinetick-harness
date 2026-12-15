@@ -5,6 +5,7 @@ description: "Custom ApprovalService compositions must provide sessionProjection
 
 # Approval requires the Projection registry
 
+English | [中文](guide.zh.md)
 
 ## Change
 

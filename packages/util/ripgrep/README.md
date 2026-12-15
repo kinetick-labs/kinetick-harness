@@ -1,10 +1,11 @@
 ---
 description: "Run the packaged ripgrep binary through the composed subprocess provider, with bounded streaming for file-search consumers."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @kinetick-labs/kh-util-ripgrep
 
+English | [中文](README.zh.md)
 
 ## Summary
 

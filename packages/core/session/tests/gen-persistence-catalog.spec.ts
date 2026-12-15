@@ -80,7 +80,7 @@ describe('gen-persistence-catalog collectLogEvents', () => {
       'packages/group/alien/package.json': '{ "name": "@kinetick-labs/kh-alien" }\n',
       'packages/group/alien/src/types.ts':
         'export interface SessionEventMap {\n  /** Not the real vocabulary. */\n  \'alien/event\': { turn: number }\n}\n',
-    }))).toThrow(/top-level interface SessionEventMap .* is outside @kinetick-labs\/kh-session \(package @kinetick-labs\/kh-alien\)/)
+    }))).toThrow(/top-level interface SessionEventMap .* is outside @deepseek-ai\/kh-session \(package @deepseek-ai\/kh-alien\)/)
   })
 
   it('hard-errors on a non-exported top-level interface even in the owning package', () => {

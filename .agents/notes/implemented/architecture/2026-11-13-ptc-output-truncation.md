@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-13-ptc-output-truncation.zh.md)
 
 ## Problem
 

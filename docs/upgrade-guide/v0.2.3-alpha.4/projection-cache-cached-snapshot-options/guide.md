@@ -5,6 +5,7 @@ description: "`ctx.sessionProjectionCache.cachedPredecessorTitle(header)` is rem
 
 # `sessionProjections.getProjectionsFromCache` replaces `cachedPredecessorTitle` on the projection cache
 
+English | [中文](guide.zh.md)
 
 ## Change
 

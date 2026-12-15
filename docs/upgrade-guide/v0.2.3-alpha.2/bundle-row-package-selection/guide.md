@@ -5,6 +5,7 @@ description: "A package installed into a profile no longer replaces the package 
 
 # Bundle plugin rows load their bundle's package
 
+English | [中文](guide.zh.md)
 
 ## Change
 

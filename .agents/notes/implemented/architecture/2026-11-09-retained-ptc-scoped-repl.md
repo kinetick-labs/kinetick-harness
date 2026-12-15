@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-09-retained-ptc-scoped-repl.zh.md)
 
 ## Problem
 

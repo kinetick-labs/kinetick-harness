@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-12-03-directory-picker-surfaces-and-boot-advertisement.zh.md)
 
 ## Problem
 

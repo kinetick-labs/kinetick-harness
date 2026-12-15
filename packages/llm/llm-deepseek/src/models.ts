@@ -1,11 +1,11 @@
 /** Default Kinetick model catalog. */
-import type { DeepSeekCatalogModel } from './types.ts'
+import type { KinetickCatalogModel } from './types.ts'
 
 /** Context window of both official models, as the official `/models` listing declares it. */
 const OFFICIAL_CONTEXT_WINDOW = 1_048_576
 
 /** Advisory official model entries; deployments may replace the catalog. */
-export const DEFAULT_MODELS: DeepSeekCatalogModel[] = [
+export const DEFAULT_MODELS: KinetickCatalogModel[] = [
   {
     id: 'deepseek-flash',
     name: 'Kinetick-V4.1-Flash',

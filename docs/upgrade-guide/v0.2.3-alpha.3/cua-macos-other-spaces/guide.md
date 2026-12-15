@@ -5,6 +5,7 @@ description: "macOS Computer Use shows windows on other Spaces in place, reports
 
 # macOS Computer Use handles windows on other Spaces
 
+English | [中文](guide.zh.md)
 
 ## Change
 

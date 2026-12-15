@@ -7,7 +7,7 @@ import { globSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
-const KH_PACKAGE_NAME = /^@kinetick-labs\/kh(?:-|$)/
+const KH_PACKAGE_NAME = /^@deepseek-ai\/kh(?:-|$)/
 
 /** Result of checking every KH package reachable through the root workspace list. */
 export interface KhPackageLicenseReport {

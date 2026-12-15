@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-24-mcp-manager-server-rows.zh.md)
 
 ## Problem
 

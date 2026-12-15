@@ -27,7 +27,7 @@ UserQuestionHandler: TypeAlias = Callable[[UserQuestionRequest, threading.Event]
 
 @dataclass(slots=True)
 class HarnessConfig:
-    """Configuration for launching the local KinetickHarness SDK runtime."""
+    """Configuration for launching the local Kinetick Harness SDK runtime."""
 
     kh_bin: str | None = None
     profile: str = "sdk"
@@ -43,7 +43,7 @@ class HarnessConfig:
 
 
 class HarnessClient:
-    """Synchronous JSON-RPC client for the KinetickHarness SDK runtime over stdio."""
+    """Synchronous JSON-RPC client for the Kinetick Harness SDK runtime over stdio."""
 
     def __init__(
         self,
@@ -141,7 +141,7 @@ class HarnessClient:
                 proc.kill()
                 proc.wait()
         self._proc = None
-        self._fail_waiters(self._runtime_closed_error("KinetickHarness runtime closed"))
+        self._fail_waiters(self._runtime_closed_error("Kinetick Harness runtime closed"))
         if self._reader_thread and self._reader_thread.is_alive():
             self._reader_thread.join(timeout=0.5)
         if self._stderr_thread and self._stderr_thread.is_alive():
@@ -396,7 +396,7 @@ class HarnessClient:
                         diagnostics = self._runtime_diagnostics()
                         suffix = f"\n{diagnostics}" if diagnostics else ""
                         raise TimeoutError(
-                            f"{method} timed out waiting for KinetickHarness runtime{suffix}"
+                            f"{method} timed out waiting for Kinetick Harness runtime{suffix}"
                         )
                     wait_timeout = remaining if wait_timeout is None else min(wait_timeout, remaining)
                 try:
@@ -422,14 +422,14 @@ class HarnessClient:
     def _write_message(self, message: JsonObject) -> None:
         proc = self._proc
         if proc is None or proc.stdin is None:
-            raise TransportClosedError("KinetickHarness runtime is not running")
+            raise TransportClosedError("Kinetick Harness runtime is not running")
         try:
             payload = json.dumps(message, separators=(",", ":")) + "\n"
             with self._write_lock:
                 proc.stdin.write(payload)
                 proc.stdin.flush()
         except Exception as exc:
-            raise self._runtime_closed_error("Failed to write to KinetickHarness runtime") from exc
+            raise self._runtime_closed_error("Failed to write to Kinetick Harness runtime") from exc
 
     def _start_reader_thread(self) -> None:
         self._reader_thread = threading.Thread(target=self._reader_loop, name="kh-runtime-reader", daemon=True)
@@ -455,7 +455,7 @@ class HarnessClient:
         except BaseException as exc:
             self._fail_waiters(exc)
         finally:
-            self._fail_waiters(self._runtime_closed_error("KinetickHarness runtime stdout closed"))
+            self._fail_waiters(self._runtime_closed_error("Kinetick Harness runtime stdout closed"))
 
     def _stderr_loop(self) -> None:
         proc = self._proc
@@ -613,7 +613,7 @@ class HarnessClient:
                 from deepseek_harness_runtime import resolve_bundled_launch_args
             except ImportError as exc:
                 raise FileNotFoundError(
-                    "Unable to locate the bundled KinetickHarness kh runtime. "
+                    "Unable to locate the bundled Kinetick Harness kh runtime. "
                     "Install kinetick-harness-runtime-bin."
                 ) from exc
             base = resolve_bundled_launch_args()

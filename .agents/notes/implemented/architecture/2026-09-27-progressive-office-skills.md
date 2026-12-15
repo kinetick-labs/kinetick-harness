@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-09-27-progressive-office-skills.zh.md)
 
 ## Problem
 

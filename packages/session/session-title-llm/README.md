@@ -5,6 +5,7 @@ kind: "package-library"
 
 # @kinetick-labs/kh-session-title-llm
 
+English | [中文](README.zh.md)
 
 ## Summary
 

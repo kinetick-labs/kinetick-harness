@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-12-03-retire-weighted-approval-checks.zh.md)
 
 ## Problem
 

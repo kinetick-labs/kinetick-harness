@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-11-23-bundle-plugin-rows-load-bundle-selected-packages.zh.md)
 
 ## Problem
 

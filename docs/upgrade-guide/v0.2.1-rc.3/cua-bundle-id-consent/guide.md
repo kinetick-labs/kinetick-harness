@@ -5,6 +5,7 @@ description: macOS Computer Use grants use bundle identifiers and require renewe
 
 # macOS Computer Use application identity
 
+English | [中文](guide.zh.md)
 
 ## Change
 

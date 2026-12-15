@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-client-ui-layout
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 This package provides the Web GUI's three-column AppFrame, edge-column widths, and `ctx.layout` presentation control. The right column concedes space before the center; its occupant renders fullscreen while the frame retains the wide-screen track underneath. The theme presenter owns color scheme, alias tokens, font sizes, font lists, and document metadata. Dragged sidebar and right panel widths survive a reload; the rest of the frame state resets.
@@ -91,6 +93,7 @@ None; this package neither assembles nor sends a provider request.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define the current layout behavior. They are current package constraints, not a general window-manager comparison or a task backlog.
 

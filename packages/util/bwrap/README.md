@@ -5,6 +5,8 @@ kind: "package-library"
 
 # @kinetick-labs/kh-util-bwrap
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Use `kh-util-bwrap` to run a Linux command under Bubblewrap (`bwrap`) so that it writes only where a sandbox policy allows. `bwrapRunnerArgv` returns the `bwrap` program and profile arguments that precede `--` and the command; `bwrapProfileArgs` returns the profile arguments alone. `BWRAP_DENIAL_SIGNATURES` and `BWRAP_RUNNER_FAILURE_RULES` let a caller tell a write the profile denied from a Bubblewrap failure that stopped the command from running. [`kh-sandbox-local`](../../sandbox/sandbox-local/README.md) imports this library for its Linux `bwrap` runner, and the daemon of [`kh-exec-host`](../../experimental/exec-host/README.md) imports it for the commands of a confined run; the library registers no service.
@@ -27,7 +29,7 @@ Import the builders when you construct a Bubblewrap invocation yourself. Mount [
 
 ### When to use it
 
-`kh-sandbox-local` uses this library at three call sites: the `bwrap` rung of its Linux runner chain, the probe that decides whether that rung is usable, and the profile arguments it appends to an operator-configured `runnerCommand`. The `kh-exec-host` daemon uses it at two: the wrap of each command of a confined run, which carries both diagnostic constants, and the probe behind the runners its handshake reports. The Bubblewrap end-to-end suites run the same read-only profile to decide whether the host can run `bwrap`.
+`kh-sandbox-local` uses this library at three call sites: the `bwrap` rung of its Linux runner chain, the probe that decides whether that rung is usable, and the profile arguments it appends to an operator-configured `runnerCommand`. The `kh-exec-host` daemon uses it at two: the wrap of each command of a confined run, which carries both diagnostic constants, and the probe behind the runners its hankhake reports. The Bubblewrap end-to-end suites run the same read-only profile to decide whether the host can run `bwrap`.
 
 ### Entry point
 

@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-session-store
 
+English | [中文](README.zh.md)
 
 ## Summary
 

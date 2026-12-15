@@ -5,6 +5,7 @@ description: "Local subagent providers declare continuable in place of prepareCo
 
 # Declare local subagent providers continuable
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -4,6 +4,7 @@ description: "Design judgment for KH: alignment, spatial grouping, hierarchy, st
 
 # UI design principles and review cases
 
+English | [中文](ui-design-review-cases.zh.md)
 
 ## Summary
 

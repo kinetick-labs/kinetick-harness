@@ -5,6 +5,7 @@ description: "Settings → Built-in plugins, its two packages, and the `settings
 
 # Built-in plugins section removal
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -1,9 +1,11 @@
 ---
 description: "The shared hook rules behind the Claude Code and Codex bridges — what a hook can do and what happens when it runs — for users and maintainers of the hooks subsystem."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # @kinetick-labs/kh-hook-protocol
+
+English | [中文](README.zh.md)
 
 ## Summary
 
@@ -120,6 +122,7 @@ No direct invalidation; the named consumers own any request-prefix changes.
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits describe what hooks cannot do through the shared engine yet. They are current package constraints, not a task backlog.
 

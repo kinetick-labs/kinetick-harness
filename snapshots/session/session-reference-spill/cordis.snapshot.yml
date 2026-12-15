@@ -4,6 +4,10 @@
 - id: llm-deepseek
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
+
+- id: plugin-package-inventory-deepseek
+  disabled: true
+
 - id: session-title-llm
   disabled: true
 
@@ -30,7 +34,7 @@
       config:
         providers:
           - id: deepseek-official
-            name: DeepSeek
+            name: Kinetick
             models:
               - id: deepseek-v4-flash
               - id: deepseek-v4-pro
@@ -55,9 +59,3 @@
       config:
         root: !!js process.env.KH_SNAPSHOT_SPILL_ROOT
         locatorRoot: !!js process.env.KH_SNAPSHOT_SPILL_LOCATOR_ROOT
-
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
-  config:
-    provider: deepseek-official
-    model: deepseek-flash

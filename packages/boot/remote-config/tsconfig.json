@@ -23,5 +23,8 @@
     {
       "path": "../../account/deepseek-account"
     },
+    {
+      "path": "../../identity/anonymous-user-id"
+    }
   ]
 }

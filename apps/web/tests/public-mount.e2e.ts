@@ -71,7 +71,7 @@ describe.skipIf(MODE === 'record')('web e2e: public mount through a prefix-strip
     await welcome.getByRole('button', { name: WELCOME_NOTICE_COPY.zh.continueLabel }).click()
     await welcome.waitFor({ state: 'detached', timeout: 15_000 })
 
-    // The forward must be a live two-way pipe, not just a handshake: the page's
+    // The forward must be a live two-way pipe, not just a hankhake: the page's
     // opens reach the Host and its items come back over the same mounted socket.
     await expect.poll(
       () => muxFrames.some(frame => frame.startsWith('sent ') && frame.includes('"type":"open"')),

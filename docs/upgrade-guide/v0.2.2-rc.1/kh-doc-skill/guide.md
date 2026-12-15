@@ -5,6 +5,7 @@ description: "Creator mode replaces its four skills with one `kh-doc` skill, and
 
 # `kh-doc` replaces the Creator mode skills
 
+English | [中文](guide.zh.md)
 
 ## Change
 

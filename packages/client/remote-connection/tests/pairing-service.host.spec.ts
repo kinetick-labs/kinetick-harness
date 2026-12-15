@@ -449,9 +449,9 @@ it('reports failed Remote transport cleanup and stops a pending mux upgrade afte
     await resume.promise
     await next()
   })
-  const handshake = vi.fn()
+  const hankhake = vi.fn()
   const upgrading = ctx.waterfall(ctx.webServer, 'webserver/upgrade', paused, paused.socket, Buffer.alloc(0), peer, async () => {
-    if (!paused.socket.destroyed) handshake()
+    if (!paused.socket.destroyed) hankhake()
   })
   await entered.promise
 
@@ -470,7 +470,7 @@ it('reports failed Remote transport cleanup and stops a pending mux upgrade afte
   expect(paused.socket.destroyed).toBe(true)
   resume.resolve(undefined)
   await upgrading
-  expect(handshake).not.toHaveBeenCalled()
+  expect(hankhake).not.toHaveBeenCalled()
   await ctx.waterfall(ctx.webServer, 'webserver/upgrade', pending, pending.socket, Buffer.alloc(0), peer, delegate)
   expect(pending.socket.destroyed).toBe(true)
   expect(delegate).toHaveBeenCalledOnce()

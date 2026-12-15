@@ -23,7 +23,7 @@
  * (`properties` to `ini`, whose registration carries the `properties` alias) or
  * stay unlisted. Certificate and lock extensions (`pem`, `crt`, `key`, `cer`,
  * `lock`) stay unlisted. Preview registries order specialized viewers before
- * Code so CSV can default to Spreadsheet while retaining syntax highlighting.
+ * Code so CSV can default to Spreakheet while retaining syntax highlighting.
  * `makefile` covers only the suffix
  * (`foo.makefile`); the extensionless `Makefile` name stays unlisted.
  */

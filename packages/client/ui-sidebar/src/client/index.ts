@@ -1,4 +1,5 @@
 /** Registers the sidebar shell and global panel navigation. */
+import type {} from '@kinetick-labs/kh-client-product-analytics/client'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
@@ -81,6 +82,7 @@ export function apply(ctx: ClientContext): void {
     toggleSidebar: () => { ctx.layout.toggleSidebar() },
     selectPanel: (id) => { ctx.layout.selectPanel(id) },
     setPinned: panelPins.setPinned,
+    trackEntryClick: (attributes) => { ctx.get('productAnalytics')?.track('sidebar_menu_click', attributes) },
     hooks: { panels, shortcuts: ctx.shortcuts.catalog, entryPins: panelPins.unpinned, entryActions },
   })
   ctx.slots.inject('sidebar', function* () {

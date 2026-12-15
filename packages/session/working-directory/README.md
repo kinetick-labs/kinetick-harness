@@ -5,6 +5,8 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-working-directory
 
+English | [中文](README.zh.md)
+
 ## Summary
 
 Change one Session’s working directory while existing processes retain theirs. The selected directory survives replay, and each change queues a notice for the model. A missing directory restores the original project when it remains available.
@@ -23,7 +25,7 @@ Change one Session’s working directory while existing processes retain theirs.
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount alongside `fs` and `sessionProjections`. `defaultDirectory` selects an absolute fallback for Sessions without an original directory; omission uses the launch directory. See the [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-working-directory). Mount [`kh-working-directory-context`](../../context/working-directory-context/README.md) beside it to name the directory in every model request.
+Mount alongside `fs` and `sessionProjections`. `defaultDirectory` selects an absolute fallback for Sessions without an original directory; omission uses the launch directory. See the [configuration catalog](../../../docs/config-catalog.md#deepseek-aikh-working-directory). Mount [`kh-working-directory-context`](../../context/working-directory-context/README.md) beside it to name the directory in every model request.
 
 ```yaml
 - name: '@kinetick-labs/kh-working-directory'

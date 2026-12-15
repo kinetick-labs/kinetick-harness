@@ -5,6 +5,7 @@ kind: "package-group"
 
 # connector/ — application plugins
 
+English | [中文](README.zh.md)
 
 ## Summary
 

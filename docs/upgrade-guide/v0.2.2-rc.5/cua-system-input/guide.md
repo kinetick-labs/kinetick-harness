@@ -5,6 +5,7 @@ description: "CUA system input replaces the system-pointer option and approval s
 
 # CUA system input
 
+English | [中文](guide.zh.md)
 
 ## Change
 

@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-09-24-shared-time-vocabulary.zh.md)
 
 ## Problem
 

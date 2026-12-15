@@ -1,4 +1,4 @@
-// Window and system-input policies accepted in the connection handshake.
+// Window and system-input policies accepted in the connection hankhake.
 using System.Text.Json;
 using Kinetick.Cua.Protocol;
 

@@ -22,6 +22,8 @@ flowchart LR
   cfg --> plugin_kh_base_deepseek_llm_api_extensions
   plugin_kh_base_session["session<br/>@kinetick-labs/kh-session-store"]
   cfg --> plugin_kh_base_session
+  plugin_kh_base_session_log_deepseek["session-log-deepseek<br/>@kinetick-labs/kh-session-log-deepseek"]
+  cfg --> plugin_kh_base_session_log_deepseek
   plugin_kh_base_typert["typert<br/>@kinetick-labs/kh-typert-registry"]
   cfg --> plugin_kh_base_typert
   plugin_kh_base_typert_loader["typert-loader<br/>@kinetick-labs/kh-typert-loader"]
@@ -38,6 +40,8 @@ flowchart LR
   cfg --> plugin_kh_base_user_questions
   plugin_kh_base_agent["agent<br/>@kinetick-labs/kh-agent"]
   cfg --> plugin_kh_base_agent
+  plugin_kh_base_plugin_package_inventory_deepseek["plugin-package-inventory-deepseek<br/>@kinetick-labs/kh-plugin-package-inventory-deepseek"]
+  cfg --> plugin_kh_base_plugin_package_inventory_deepseek
   plugin_kh_base_agent_default_model["agent-default-model<br/>@kinetick-labs/kh-agent-default-model"]
   cfg --> plugin_kh_base_agent_default_model
   plugin_kh_base_jobs["jobs<br/>@kinetick-labs/kh-jobs-local"]
@@ -68,6 +72,8 @@ flowchart LR
   cfg --> plugin_kh_base_session_query_sqlite
   plugin_kh_base_working_directory["working-directory<br/>@kinetick-labs/kh-working-directory"]
   cfg --> plugin_kh_base_working_directory
+  plugin_kh_base_working_directory_context["working-directory-context<br/>@kinetick-labs/kh-working-directory-context"]
+  cfg --> plugin_kh_base_working_directory_context
   plugin_kh_base_session_projection["session-projection<br/>@kinetick-labs/kh-session-projection"]
   cfg --> plugin_kh_base_session_projection
   plugin_kh_base_agent_preset_registry["agent-preset-registry<br/>@kinetick-labs/kh-agent-preset-registry"]
@@ -80,6 +86,10 @@ flowchart LR
   cfg --> plugin_kh_base_storage_domain
   plugin_kh_base_session_projection_cache["session-projection-cache<br/>@kinetick-labs/kh-session-projection-cache"]
   cfg --> plugin_kh_base_session_projection_cache
+  plugin_kh_base_otel["otel<br/>@kinetick-labs/kh-otel"]
+  cfg --> plugin_kh_base_otel
+  plugin_kh_base_session_telemetry_otel["session-telemetry-otel<br/>@kinetick-labs/kh-session-telemetry-otel"]
+  cfg --> plugin_kh_base_session_telemetry_otel
   plugin_kh_base_subprocess["subprocess<br/>@kinetick-labs/kh-subprocess-local"]
   cfg --> plugin_kh_base_subprocess
   plugin_kh_base_cli_account["cli-account<br/>@kinetick-labs/kh-cli-account"]
@@ -217,6 +227,7 @@ flowchart LR
 | `llm` | `@kinetick-labs/kh-llm` |
 | `deepseek-llm-api-extensions` | `@kinetick-labs/kh-deepseek-llm-api-extensions` |
 | `session` | `@kinetick-labs/kh-session-store` |
+| `session-log-deepseek` | `@kinetick-labs/kh-session-log-deepseek` |
 | `typert` | `@kinetick-labs/kh-typert-registry` |
 | `typert-loader` | `@kinetick-labs/kh-typert-loader` |
 | `typert-gateway` | `@kinetick-labs/kh-api-gateway` |
@@ -225,6 +236,7 @@ flowchart LR
 | `session-title-llm` | `@kinetick-labs/kh-session-title-first-prompt-llm` |
 | `user-questions` | `@kinetick-labs/kh-user-questions` |
 | `agent` | `@kinetick-labs/kh-agent` |
+| `plugin-package-inventory-deepseek` | `@kinetick-labs/kh-plugin-package-inventory-deepseek` |
 | `agent-default-model` | `@kinetick-labs/kh-agent-default-model` |
 | `jobs` | `@kinetick-labs/kh-jobs-local` |
 | `llm-retry` | `@kinetick-labs/kh-llm-retry` |
@@ -240,12 +252,15 @@ flowchart LR
 | `attachment-local` | `@kinetick-labs/kh-attachment-local` |
 | `session-query-sqlite` | `@kinetick-labs/kh-session-query-sqlite` |
 | `working-directory` | `@kinetick-labs/kh-working-directory` |
+| `working-directory-context` | `@kinetick-labs/kh-working-directory-context` |
 | `session-projection` | `@kinetick-labs/kh-session-projection` |
 | `agent-preset-registry` | `@kinetick-labs/kh-agent-preset-registry` |
 | `storage` | `@kinetick-labs/kh-storage` |
 | `storage-json` | `@kinetick-labs/kh-storage-json` |
 | `storage-domain` | `@kinetick-labs/kh-storage-domain` |
 | `session-projection-cache` | `@kinetick-labs/kh-session-projection-cache` |
+| `otel` | `@kinetick-labs/kh-otel` |
+| `session-telemetry-otel` | `@kinetick-labs/kh-session-telemetry-otel` |
 | `subprocess` | `@kinetick-labs/kh-subprocess-local` |
 | `cli-account` | `@kinetick-labs/kh-cli-account` |
 | `sandbox` | `@kinetick-labs/kh-sandbox-local` |

@@ -5,6 +5,7 @@ description: "A Session without a recorded agent preset now records one when it 
 
 # Sessions without a recorded preset record one on their first Web turn
 
+English | [中文](guide.zh.md)
 
 ## Change
 

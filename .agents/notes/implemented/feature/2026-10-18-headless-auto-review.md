@@ -2,6 +2,7 @@
 
 Status: implemented
 
+English | [中文](2026-10-18-headless-auto-review.zh.md)
 
 ## Problem
 

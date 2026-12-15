@@ -1,5 +1,5 @@
 /**
- * Account source of an import: ask the DeepSeek account service to export the
+ * Account source of an import: ask the Kinetick account service to export the
  * signed-in account's chat history, follow the export task until the server
  * finishes it, and download the ZIP into an unnamed file of the staging
  * directory.
@@ -85,9 +85,9 @@ export async function downloadAccountExport(
       answer = await call()
     } catch (error) {
       signal.throwIfAborted()
-      throw new ExportSourceError('account-request-failed', 'a request to the DeepSeek account API failed', { cause: error })
+      throw new ExportSourceError('account-request-failed', 'a request to the Kinetick account API failed', { cause: error })
     }
-    if (answer === null) throw new ExportSourceError('signed-out', 'no DeepSeek account is signed in, or the sign-in changed during the import')
+    if (answer === null) throw new ExportSourceError('signed-out', 'no Kinetick account is signed in, or the sign-in changed during the import')
     return answer
   }
   const deadline = performance.now() + request.waitTimeoutMs
@@ -96,13 +96,13 @@ export async function downloadAccountExport(
   let requested = await ask(() => access.request(signal))
   let requestedAgain = false
   for (;;) {
-    if (requested === 'no-chat-user') throw new ExportSourceError('no-chat-account', 'the account has no DeepSeek chat history')
+    if (requested === 'no-chat-user') throw new ExportSourceError('no-chat-account', 'the account has no Kinetick chat history')
     const task = await ask(() => access.read(signal))
     if (task.status === 'finished') {
       return { archive: await download(task.downloadUrl, request, signal), exportedAt: task.exportedAt, reused: requested === 'exists' }
     }
     const step = next(task)
-    if (step === 'no-chat-user') throw new ExportSourceError('no-chat-account', 'the account has no DeepSeek chat history')
+    if (step === 'no-chat-user') throw new ExportSourceError('no-chat-account', 'the account has no Kinetick chat history')
     if (step === 'request-again') {
       if (requestedAgain) throw new ExportSourceError('export-failed', `the server did not write the export: its task is ${task.status}`)
       requestedAgain = true
