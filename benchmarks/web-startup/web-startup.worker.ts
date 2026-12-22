@@ -87,7 +87,6 @@ async function launch(home: string): Promise<LaunchReport> {
   try {
     const env: NodeJS.ProcessEnv = {
       PATH: process.env.PATH, HOME: home, USERPROFILE: home, KH_HOME: home, KH_AGENTS_HOME: join(home, 'agents'),
-      KH_TELEMETRY_DISABLED: '1', DEEPSEEK_API_KEY: 'synthetic-benchmark-key', DEEPSEEK_BASE_URL: model.baseURL,
     }
     const started = performance.now()
     const child = spawn(process.execPath, [KH_BIN, '--profile', 'web', '--port', '0', '--no-open'], {
