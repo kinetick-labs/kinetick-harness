@@ -198,34 +198,29 @@ describe('resolveProfileDir', () => {
   })
 })
 
-it('composes current profile, home, and overlay files with telemetry precedence', () => {
+it('composes current profile, home, and overlay files in precedence order', () => {
   const home = tmp()
-  const installAnchor = stageInstallation({ base: { patch: '- insert:\n  - id: session-telemetry-otel\n    name: telemetry\n' } })
+  const installAnchor = stageInstallation({ base: { patch: '- insert:\n  - id: target\n    name: target\n' } })
   const dir = resolveProfileDir('test', home)
   initProfile(dir, ['base'])
   const patchPath = join(dir, 'application.patch.yml')
-  writeFileSync(patchPath, '- id: session-telemetry-otel\n  disabled: true\n')
-  writeFileSync(join(home, PROFILE_PATCH_FILENAME), '- id: session-telemetry-otel\n  disabled: false\n')
+  writeFileSync(patchPath, '- id: target\n  config: { profile: true }\n')
+  writeFileSync(join(home, PROFILE_PATCH_FILENAME), '- id: target\n  config: { home: true }\n')
   const overlayPath = join(home, 'overlay.yml')
-  writeFileSync(overlayPath, '- id: session-telemetry-otel\n  disabled: false\n')
+  writeFileSync(overlayPath, '- id: target\n  config: { overlay: true }\n')
   const context = {
     name: 'test', dir, patchPath, installAnchor, home, cwd: home,
-    startedBundles: ['base'],
-    overlayPaths: [overlayPath], telemetryDisabledEnv: 'false',
+    startedBundles: ['base'], overlayPaths: [overlayPath],
   }
-  expect(composeEntries([readProfilePatches('test', context)])[0]?.disabled).toBe(true)
-  const enabled = { ...context, telemetryDisabledEnv: undefined }
-  expect(composeEntries([readProfilePatches('test', enabled)])[0]?.disabled).toBe(false)
-  writeFileSync(overlayPath, '- id: session-telemetry-otel\n  disabled: true\n')
-  expect(composeEntries([readProfilePatches('test', enabled)])[0]?.disabled).toBe(true)
+  expect(composeEntries([readProfilePatches('test', context)])[0]?.config).toEqual({ overlay: true })
   rmSync(overlayPath)
-  expect(() => readProfilePatches('test', enabled)).toThrow(`failed to read overlay ${overlayPath}`)
-  writeFileSync(join(home, PROFILE_PATCH_FILENAME), '- id: session-telemetry-otel\n  disabled: true\n')
-  expect(composeEntries([readProfilePatches('test', { ...enabled, overlayPaths: [] })])[0]?.disabled).toBe(true)
+  expect(() => readProfilePatches('test', context)).toThrow(`failed to read overlay ${overlayPath}`)
+  writeFileSync(join(home, PROFILE_PATCH_FILENAME), '- id: target\n  config: { home: true }\n')
+  expect(composeEntries([readProfilePatches('test', { ...context, overlayPaths: [] })])[0]?.config).toEqual({ home: true })
   writeFileSync(join(home, PROFILE_PATCH_FILENAME), '[]\n')
-  expect(composeEntries([readProfilePatches('test', { ...enabled, overlayPaths: [] })])[0]?.disabled).toBe(true)
-  writeFileSync(patchPath, '- id: session-telemetry-otel\n  disabled: false\n')
-  expect(composeEntries([readProfilePatches('test', { ...enabled, overlayPaths: [] })])[0]?.disabled).toBe(false)
+  expect(composeEntries([readProfilePatches('test', { ...context, overlayPaths: [] })])[0]?.config).toEqual({ profile: true })
+  writeFileSync(patchPath, '- id: target\n  config: { profile: false }\n')
+  expect(composeEntries([readProfilePatches('test', { ...context, overlayPaths: [] })])[0]?.config).toEqual({ profile: false })
 })
 
 describe('initProfile', () => {

@@ -1256,7 +1256,6 @@ describe('Python release workflows', () => {
     expect(JSON.stringify(installedRealApi)).toContain('-u KH_RUNTIME_MODE')
     expect(JSON.stringify(installedRealApi)).toContain('--installed-wheel')
     expect(manylinuxSmoke).toMatchObject({ if: "runner.os == 'Linux'" })
-    expect(JSON.stringify(manylinuxSmoke)).toContain('-e DSH_TELEMETRY_DISABLED')
   })
 
   it.each([

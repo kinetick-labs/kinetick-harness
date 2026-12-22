@@ -65,7 +65,7 @@ afterEach(async () => {
 const profileContext = {
   name: 'cua-mcp', dir: '/profiles/cua-mcp', patchPath: '/profiles/cua-mcp/cordis.patch.yml',
   installAnchor: '/kh/package.json', cwd: '/launch', home: '/home/me/.kh',
-  startedBundles: ['@kinetick-labs/kh-cua-mcp'], overlays: [], telemetryDisabledEnv: undefined,
+  startedBundles: ['@kinetick-labs/kh-cua-mcp'], overlays: [],
 }
 
 async function boot(args: string[], config: Partial<frontend.Config> = {}) {

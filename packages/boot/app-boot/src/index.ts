@@ -20,7 +20,7 @@ import Include, { applyEntryPatches, parseEntryYaml, stringifyEntryYaml, type Pa
 import Group from '@deepseek-ai/cordis-plugin-group'
 import { khHomePath, khPath, resolveKhHome } from '@kinetick-labs/kh-home-paths'
 import { createLaunchEnvironmentSnapshot, type LaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
-export { readBundlePatches, readProfilePatches, resolveTelemetryPatch, type ProfileContext, type ProfilePnpmInvocation } from './profile-context.ts'
+export { readBundlePatches, readProfilePatches, type ProfileContext, type ProfilePnpmInvocation } from './profile-context.ts'
 export { sanitizeProfile } from './profile-sanitize.ts'
 export { getKhRuntimeVersion, evaluatePluginCompatibility, pluginCompatibilityWarning, type PluginCompatibility } from './plugin-compatibility.ts'
 export {

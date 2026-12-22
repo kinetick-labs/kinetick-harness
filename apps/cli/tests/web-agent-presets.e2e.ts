@@ -219,7 +219,7 @@ async function bootWeb(
     bootCtx.provide('profileContext', { name: surface, dir: profileDir, patchPath: profile.patchPath,
       installAnchor: INSTALL_ANCHOR, home, cwd: home,
       startedBundles: profileBundles ?? ['@kinetick-labs/kh-base', '@kinetick-labs/kh-web-app'],
-      overlayPaths: [], telemetryDisabledEnv: '1' })
+      overlayPaths: [] })
     await bootCtx.plugin(PluginPackages, { resolution })
     bootCtx.provide('connection', {
       fetch: { register: () => () => {} },
