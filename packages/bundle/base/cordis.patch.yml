@@ -484,6 +484,9 @@
     - id: web-fetch-http
       name: '@kinetick-labs/kh-web-fetch-http'
 
+    - id: web-rustxng
+      name: '@kinetick-labs/kh-web-rustxng'
+
     - id: tool-web
       name: '@kinetick-labs/kh-tool-web'
       config:

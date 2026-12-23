@@ -811,6 +811,7 @@
       "@kinetick-labs/kh-web-app": ["./packages/bundle/web-app/src"],
       "@kinetick-labs/kh-web-deepseek-api": ["./packages/web/web-deepseek-api/src"],
       "@kinetick-labs/kh-web-fetch-http": ["./packages/web/web-fetch-http/src"],
+      "@kinetick-labs/kh-web-rustxng": ["./packages/web/web-rustxng/src"],
       "@kinetick-labs/kh-web-search-deepseek": ["./packages/web/web-search-deepseek/src"],
       "@kinetick-labs/kh-webhook": ["./packages/experimental/webhook/src"],
       "@kinetick-labs/kh-webhook-github": ["./packages/experimental/webhook-github/src"],

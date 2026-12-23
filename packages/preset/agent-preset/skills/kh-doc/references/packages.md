@@ -592,6 +592,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-web` | yes | Abstract web access capability seam (ctx.web) for the Kinetick Harness — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy |
 | `@kinetick-labs/kh-web-deepseek-api` | yes | Kinetick Search and Fetch API providers for the Kinetick Harness web capability seam (ctx.web) |
 | `@kinetick-labs/kh-web-fetch-http` | yes | Anonymous HTTP(S) fetch provider for the Kinetick Harness web capability seam (ctx.web) |
+| `@kinetick-labs/kh-web-rustxng` | yes | RustXNG metasearch provider for the Kinetick Harness web capability seam (ctx.web) |
 | `@kinetick-labs/kh-web-search-deepseek` | yes | Kinetick-backed search provider (native web_search via the Anthropic-compatible API) for the Kinetick Harness web capability seam (ctx.web) |
 
 ## workflow
