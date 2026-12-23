@@ -133,6 +133,7 @@
     "@kinetick-labs/kh-web": "workspace:*",
     "@kinetick-labs/kh-web-deepseek-api": "workspace:*",
     "@kinetick-labs/kh-web-fetch-http": "workspace:*",
+    "@kinetick-labs/kh-web-rustxng": "workspace:*",
     "@kinetick-labs/kh-web-search-deepseek": "workspace:*",
     "@kinetick-labs/kh-workflow-ptc": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",

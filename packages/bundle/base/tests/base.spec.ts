@@ -36,6 +36,7 @@ describe('kh-base bundle', () => {
     expect(rows.find(row => row.id === 'web')?.config).toEqual({ fetchProvider: 'http' })
     expect(rows.find(row => row.id === 'web-deepseek-api')).toEqual({ id: 'web-deepseek-api', name: '@kinetick-labs/kh-web-deepseek-api' })
     expect(rows.find(row => row.id === 'web-fetch-http')).toBeDefined()
+    expect(rows.find(row => row.id === 'web-rustxng')).toEqual({ id: 'web-rustxng', name: '@kinetick-labs/kh-web-rustxng' })
     expect(rows.find(row => row.id === 'web-search-deepseek')).toMatchObject({
       name: '@kinetick-labs/kh-web-search-deepseek', config: { apiKeyEnv: 'DEEPSEEK_API_KEY' },
     })
@@ -43,6 +44,7 @@ describe('kh-base bundle', () => {
     expect(manifest.dependencies).not.toHaveProperty('@kinetick-labs/kh-subagent-codex')
     expect(manifest.dependencies).not.toHaveProperty('@kinetick-labs/kh-subagent-claude-code')
     expect(manifest.dependencies).toHaveProperty('@kinetick-labs/kh-web-fetch-http')
+    expect(manifest.dependencies).toHaveProperty('@kinetick-labs/kh-web-rustxng')
     expect(manifest.dependencies).toHaveProperty('@kinetick-labs/kh-web-deepseek-api')
     expect(manifest.dependencies).toHaveProperty('@kinetick-labs/kh-web-search-deepseek')
   })

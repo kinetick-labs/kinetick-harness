@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RustXNG",
+    "description": "Searches the web through a self-hosted RustXNG metasearch server."
+  }
+}

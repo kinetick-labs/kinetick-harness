@@ -6255,6 +6255,26 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-web-fetch-http -->
 
+<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web-rustxng -->
+<a id="kinetick-labskh-web-rustxng"></a>
+
+## `@kinetick-labs/kh-web-rustxng`
+
+- `inject`: `web`
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/web/web-rustxng/src/index.ts`](../packages/web/web-rustxng/src/index.ts)
+
+```ts config-catalog
+/** Plugin config: where the RustXNG server is and how long one search may take. */
+export interface Config {
+  /** RustXNG HTTP base URL without `/search`; invalid values make the provider unavailable. */
+  baseURL: Volatile<string>
+  /** Per-search HTTP timeout in milliseconds; invalid values make the provider unavailable. */
+  timeoutMs: Volatile<number>
+}
+```
+<!-- END GENERATED config-catalog:@kinetick-labs/kh-web-rustxng -->
+
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-web-search-deepseek -->
 <a id="kinetick-labskh-web-search-deepseek"></a>
 

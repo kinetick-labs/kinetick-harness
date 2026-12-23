@@ -167,9 +167,10 @@ At call time the service resolves the provider — configured id first, then for
 Read these pages when the package-level contract is not enough. They move from the shared vocabulary to the shipped backends, the model-facing tools, and the configuration catalog.
 
 - [Web subsystem](../../../docs/subsystems/web.md) — the exhaustive search/fetch requests and results, provider availability, and error codes.
-- [Web package map](../README.md) — the five-package family and each role.
+- [Web package map](../README.md) — the six-package family and each role.
 - [kh-tool-web](../tool-web/README.md) — the model-facing `web_search` and `web_fetch` tools over this service.
 - [kh-web-fetch-http](../web-fetch-http/README.md) — the shipped anonymous HTTP(S) fetch backend.
+- [kh-web-rustxng](../web-rustxng/README.md) — the shipped self-hosted RustXNG metasearch search backend.
 - [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web) — every accepted config field and its source declaration.
 
 -----

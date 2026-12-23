@@ -3249,6 +3249,9 @@ importers:
       '@kinetick-labs/kh-web-fetch-http':
         specifier: workspace:*
         version: link:../../web/web-fetch-http
+      '@kinetick-labs/kh-web-rustxng':
+        specifier: workspace:*
+        version: link:../../web/web-rustxng
       '@kinetick-labs/kh-web-search-deepseek':
         specifier: workspace:*
         version: link:../../web/web-search-deepseek
@@ -23799,6 +23802,25 @@ importers:
       '@kinetick-labs/kh-http-proxy':
         specifier: workspace:*
         version: link:../../util/http-proxy
+      '@kinetick-labs/kh-timeout':
+        specifier: workspace:*
+        version: link:../../util/timeout
+      '@kinetick-labs/kh-web':
+        specifier: workspace:*
+        version: link:../web
+
+  packages/web/web-rustxng:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-app-boot':
+        specifier: workspace:*
+        version: link:../../boot/app-boot
       '@kinetick-labs/kh-timeout':
         specifier: workspace:*
         version: link:../../util/timeout
