@@ -699,19 +699,54 @@ describe('exit semantics and failure classification', () => {
     expect(output.endsWith(PARTIAL_NOTE)).toBe(true)
   })
 
-  it('keeps an exit 2 search with no results a failure instead of reporting no matches', async () => {
+  it('reports an exit 2 search with no results and per-path diagnostics as a partial search', async () => {
     const { ctx, subprocess } = await setup()
+    const diag = 'rg: /opt/containerd: Permission denied (os error 13)'
     subprocess.handler = () => runResult(
       `${JSON.stringify({ type: 'summary', data: { stats: { searches: 0 } } })}\n`,
-      { exitCode: 2, stderr: { text: 'rg: ./nope: No such file or directory (os error 2)' } },
+      { exitCode: 2, stderr: { text: diag } },
     )
-    const grep = await call(ctx, 'grep', { pattern: 'x', path: 'nope' })
-    expect(grep.isError).toBe(true)
-    expect(grep.error).toMatchObject({ info: { name: 'SearchError', code: 'SEARCH_FAILED' } })
-    subprocess.handler = () => runResult('', { exitCode: 2, stderr: { text: 'rg: ./nope: No such file or directory (os error 2)' } })
+    const grep = await call(ctx, 'grep', { pattern: 'x', path: '/opt' })
+    expect(grep.isError).toBe(false)
+    expect(grep.value).toEqual({ matches: [], incomplete: diag })
+    expect(text(grep)).toBe(['No matches found', '', diag, '', PARTIAL_NOTE].join('\n'))
+    subprocess.handler = () => runResult('', { exitCode: 2, stderr: { text: diag } })
+    const glob = await call(ctx, 'glob', { pattern: '**/flutter', path: '/opt' })
+    expect(glob.isError).toBe(false)
+    expect(glob.value).toEqual({ root: '/opt', paths: [], incomplete: diag })
+    expect(text(glob)).toBe(['No files found', '', diag, '', PARTIAL_NOTE].join('\n'))
+  })
+
+  it('reports an exit 2 search with no results for a missing target as a partial search', async () => {
+    const { ctx, subprocess } = await setup()
+    const diag = 'rg: ./nope: IO error for operation on ./nope: No such file or directory (os error 2)'
+    subprocess.handler = () => runResult('', { exitCode: 2, stderr: { text: diag } })
     const glob = await call(ctx, 'glob', { pattern: '*', path: 'nope' })
+    expect(glob.isError).toBe(false)
+    expect(glob.value).toEqual({ root: 'nope', paths: [], incomplete: diag })
+  })
+
+  it('keeps an exit 2 search with no results fatal when a diagnostic is not per-path I/O', async () => {
+    const { ctx, subprocess } = await setup()
+    subprocess.handler = () => runResult('', { exitCode: 2, stderr: { text: 'rg: unrecognized flag --bogus' } })
+    const grep = await call(ctx, 'grep', { pattern: 'x' })
+    expect(grep.isError).toBe(true)
+    expect(grep.error).toMatchObject({ info: { code: 'SEARCH_FAILED' } })
+    subprocess.handler = () => runResult('', {
+      exitCode: 2,
+      stderr: { text: 'rg: ./locked: Permission denied (os error 13)\nrg: unrecognized flag --bogus' },
+    })
+    const glob = await call(ctx, 'glob', { pattern: '*' })
     expect(glob.isError).toBe(true)
-    expect(glob.error).toMatchObject({ info: { name: 'SearchError', code: 'SEARCH_FAILED' } })
+    expect(glob.error).toMatchObject({ info: { code: 'SEARCH_FAILED' } })
+  })
+
+  it('keeps an exit 2 search with no results and empty stderr fatal', async () => {
+    const { ctx, subprocess } = await setup()
+    subprocess.handler = () => runResult('', { exitCode: 2 })
+    const glob = await call(ctx, 'glob', { pattern: '*' })
+    expect(glob.isError).toBe(true)
+    expect(glob.error).toMatchObject({ info: { code: 'SEARCH_FAILED' } })
   })
 
   it('reports a partial search that produced no diagnostics as the note alone', async () => {
