@@ -395,7 +395,7 @@ describe('CI workflow', () => {
 
   it('restores Linux coverage timings on the shards and saves the merged timings only from the report job', () => {
     const ci = loadWorkflow('.github/workflows/ci.yml')
-    const prefix = "coverage-times-Linux-${{ runner.environment }}-${{ vars.DSH_CI_FAILOVER_LINUX || 'enterprise' }}-"
+    const prefix = "coverage-times-Linux-${{ runner.environment }}-${{ vars.KH_CI_FAILOVER_LINUX || 'enterprise' }}-"
     const stepsOf = (jobName: string): Record<string, unknown>[] => {
       const job = workflowJob(ci, jobName)
       if (!Array.isArray(job.steps)) throw new TypeError(`${jobName} must define steps`)
@@ -525,12 +525,12 @@ describe('CI workflow', () => {
   it('gates standalone keyless blacksmith jobs and benchmark tiers on the failover variables', () => {
     const expectedFilenames = workflowJob(loadWorkflow('.github/workflows/expected-filenames.yml'), 'expected-filenames')
     const sandbox = workflowJob(loadWorkflow('.github/workflows/sandbox.yml'), 'sandbox-e2e')
-    expect(expectedFilenames['runs-on']).toContain('DSH_CI_FAILOVER_LINUX')
+    expect(expectedFilenames['runs-on']).toContain('KH_CI_FAILOVER_LINUX')
     expect(expectedFilenames['runs-on']).toContain("== 'blacksmith'")
     expect(expectedFilenames['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
     expect(expectedFilenames['runs-on']).toContain("'ubuntu-latest'")
     expect(sandbox['runs-on']).toContain("matrix.runner == 'bwrap'")
-    expect(sandbox['runs-on']).toContain('DSH_CI_FAILOVER_LINUX')
+    expect(sandbox['runs-on']).toContain('KH_CI_FAILOVER_LINUX')
     expect(sandbox['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
     for (const name of ['larger-runner-benchmark', 'consolidated-runner-benchmark'] as const) {
       const benchmark = workflowJob(loadWorkflow('.github/workflows/ci-master.yml'), name)
@@ -538,8 +538,8 @@ describe('CI workflow', () => {
         throw new TypeError(`${name} must define a matrix include list`)
       }
       expect(benchmark['runs-on']).toContain('matrix.blacksmith')
-      expect(benchmark['runs-on']).toContain('DSH_CI_FAILOVER_LINUX')
-      expect(benchmark['runs-on']).toContain('DSH_CI_FAILOVER_WINDOWS')
+      expect(benchmark['runs-on']).toContain('KH_CI_FAILOVER_LINUX')
+      expect(benchmark['runs-on']).toContain('KH_CI_FAILOVER_WINDOWS')
       for (const row of benchmark.strategy.matrix.include as Array<Record<string, string>>) {
         expect(typeof row.blacksmith, `${name} ${row.cores}-core row must declare a blacksmith label`).toBe('string')
         if (row.cores === '64' || row.cores === '96') {
@@ -558,12 +558,12 @@ describe('CI workflow', () => {
 
     // The shared self-hosted pool is not an idle runner, so only the
     // Blacksmith leg moves the benchmarks off hosted Linux.
-    expect(evaluateRunsOn(benchmark['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: 'blacksmith' } }))
+    expect(evaluateRunsOn(benchmark['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: 'blacksmith' } }))
       .toBe('blacksmith-4vcpu-ubuntu-2404')
     for (const mode of ['', 'selfhosted', 'unexpected']) {
-      expect(evaluateRunsOn(benchmark['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: mode } })).toBe('ubuntu-24.04')
+      expect(evaluateRunsOn(benchmark['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } })).toBe('ubuntu-24.04')
     }
-    expect(JSON.stringify(benchmark.steps)).not.toContain('DSH_CI_FAILOVER_LINUX')
+    expect(JSON.stringify(benchmark.steps)).not.toContain('KH_CI_FAILOVER_LINUX')
     expect(benchmark.if).toBe("github.event_name == 'pull_request'")
     expect(benchmark.needs).toBe('node-24-build')
     expect(benchmark['continue-on-error']).toBeUndefined()
@@ -571,10 +571,10 @@ describe('CI workflow', () => {
 
     // The report job renders on a small hosted runner and installs nothing.
     const report = workflowJob(workflow, 'node-24-bench-report')
-    expect(evaluateRunsOn(report['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: 'blacksmith' } }))
+    expect(evaluateRunsOn(report['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: 'blacksmith' } }))
       .toBe('blacksmith-2vcpu-ubuntu-2404')
     for (const mode of ['', 'selfhosted', 'unexpected']) {
-      expect(evaluateRunsOn(report['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: mode } })).toBe('ubuntu-latest')
+      expect(evaluateRunsOn(report['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } })).toBe('ubuntu-latest')
     }
     expect(report.if).toBe("${{ !cancelled() && github.event_name == 'pull_request' }}")
     expect(JSON.stringify(report.steps)).not.toContain('pnpm install')
@@ -988,7 +988,7 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
       for (const ci of [false, true]) {
         for (const release of [false, true]) {
           for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-            const vars = { DSH_CI_FAILOVER_LINUX: mode, DSH_CI_FAILOVER_WINDOWS: 'blacksmith' }
+            const vars = { KH_CI_FAILOVER_LINUX: mode, KH_CI_FAILOVER_WINDOWS: 'blacksmith' }
             expect(evaluateRunsOn(build['runs-on'], { inputs: { ci, release }, vars, matrix: { target, runner } }), `${target} ci=${ci} release=${release} mode=${mode}`)
               .toBe(release ? releaseRunner : ci && mode === 'blacksmith' ? blacksmith : runner)
           }
@@ -1002,7 +1002,7 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
     for (const ci of [false, true]) {
       for (const release of [false, true]) {
         for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-          expect(evaluateRunsOn(job['runs-on'], { inputs: { ci, release }, vars: { DSH_CI_FAILOVER_LINUX: mode } }))
+          expect(evaluateRunsOn(job['runs-on'], { inputs: { ci, release }, vars: { KH_CI_FAILOVER_LINUX: mode } }))
             .toBe(ci && !release && mode === 'blacksmith' ? 'blacksmith-4vcpu-ubuntu-2404' : 'ubuntu-latest')
         }
       }
@@ -1036,7 +1036,7 @@ describe('bubblewrap preparation script', () => {
   // `ci-master.yml` prepares bubblewrap only on lanes that can select the
   // persistent runners, and the manual benchmark matrix includes their 64/96-core
   // rows, so neither carries cache steps.
-  const hostedOnly = "vars.DSH_CI_FAILOVER_LINUX != 'selfhosted' || github.event.pull_request.user.login == 'dependabot[bot]'"
+  const hostedOnly = "vars.KH_CI_FAILOVER_LINUX != 'selfhosted' || github.event.pull_request.user.login == 'dependabot[bot]'"
   const cachedJobs = new Map<string, string | undefined>([
     ['ci.yml:node-24-coverage', hostedOnly],
     ['ci.yml:node-24-consumers', hostedOnly],
@@ -1976,7 +1976,7 @@ describe('Plugin compatibility workflows', () => {
     })
     // The typecheck runs on the 8-vCPU Blacksmith runner or the 16-core hosted runner; the self-hosted pool is never selected.
     for (const [mode, runner] of [['blacksmith', 'blacksmith-8vcpu-ubuntu-2404'], ['selfhosted', 'kh-ubuntu-24-04-16core'], ['', 'kh-ubuntu-24-04-16core']] as const) {
-      expect(evaluateRunsOn(types['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: mode } }), `types runner for "${mode}"`).toBe(runner)
+      expect(evaluateRunsOn(types['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } }), `types runner for "${mode}"`).toBe(runner)
     }
     expect(onlyStep(analysis, 'types')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'declarations', 'side': '${{ matrix.side }}', 'node-version': NODE_VERSION } })
 
@@ -1984,7 +1984,7 @@ describe('Plugin compatibility workflows', () => {
     expect(analyze).toMatchObject({ 'needs': 'types', 'if': "${{ !cancelled() && needs.types.result != 'skipped' }}", 'timeout-minutes': 45 })
     // Each analysis worker needs more heap than the 8 GB hosted runner's default allows.
     for (const [mode, runner] of [['blacksmith', 'blacksmith-4vcpu-ubuntu-2404'], ['selfhosted', 'kh-ubuntu-24-04-16core'], ['', 'kh-ubuntu-24-04-16core']] as const) {
-      expect(evaluateRunsOn(analyze['runs-on'], { vars: { DSH_CI_FAILOVER_LINUX: mode } }), `analyze runner for "${mode}"`).toBe(runner)
+      expect(evaluateRunsOn(analyze['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } }), `analyze runner for "${mode}"`).toBe(runner)
     }
     expect(onlyStep(analysis, 'analyze')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'community', 'node-version': NODE_VERSION } })
   })
