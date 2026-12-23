@@ -146,17 +146,32 @@ function classifyRunFailure(toolName: string, exitCode: number, stderr: string):
 }
 
 /**
+ * True when stderr carries only ripgrep per-path I/O diagnostics: one line per
+ * unreadable path, each shaped `rg: <path>: <error> (os error <n>)` — for
+ * example `Permission denied (os error 13)` for an unreadable subtree or `No
+ * such file or directory (os error 2)` for a missing target. Invocation errors
+ * (`rg: unrecognized flag ...`), rejected patterns and multi-line parser
+ * errors have no such shape and return false.
+ */
+function isPerPathIoDiagnostics(stderr: string): boolean {
+  const lines = stderr.split('\n').map(line => line.trimEnd()).filter(line => line.length > 0)
+  return lines.length > 0 && lines.every(line => /^[^:\n]+: .+: .+\(os error \d+\)$/.test(line))
+}
+
+/**
  * Classify one finished run against the results the caller parsed from its
  * stdout.
  *
  * Exit 2 reports an error for part of the search — an unreadable directory or
  * file, a target the process may not open — while ripgrep still searches and
  * prints everything it could reach. Those results stand, and the run becomes a
- * partial search whose diagnostics say what could not be searched. Without any
- * result the run is a failure, because an empty result would otherwise read as
- * a complete search of a target that does not exist or of an unsearchable tree.
- * A rejected pattern or glob is a failure in every case, and any other exit
- * code is unclassified and therefore fatal.
+ * partial search whose diagnostics say what could not be searched. A run that
+ * found nothing becomes the same partial search when stderr holds only
+ * per-path I/O diagnostics ({@link isPerPathIoDiagnostics}): the caller
+ * returns the empty result with those diagnostics and the incomplete note, so
+ * it never reads as a complete "nothing found". An exit 2 run without results
+ * whose stderr is anything else (a rejected pattern or glob, an invocation
+ * error, or empty stderr) is a failure, as is any other exit code.
  *
  * @param toolName - `glob` or `grep`, used in error messages.
  * @param run - the finished run.
@@ -166,7 +181,10 @@ function classifyRunFailure(toolName: string, exitCode: number, stderr: string):
 export function classifySearchRun(toolName: string, run: RipgrepRun, found: number): SearchRunOutcome {
   if (run.exitCode === 0 || run.exitCode === 1) return { error: undefined, incomplete: undefined }
   const error = classifyRunFailure(toolName, run.exitCode, run.stderr)
-  if (run.exitCode !== 2 || found === 0 || error.code === 'SEARCH_INVALID_PATTERN') {
+  if (run.exitCode !== 2 || error.code === 'SEARCH_INVALID_PATTERN') {
+    return { error, incomplete: undefined }
+  }
+  if (found === 0 && !isPerPathIoDiagnostics(run.stderr)) {
     return { error, incomplete: undefined }
   }
   return { error: undefined, incomplete: run.stderr }

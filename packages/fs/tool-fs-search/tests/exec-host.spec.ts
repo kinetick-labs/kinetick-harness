@@ -281,11 +281,20 @@ describe.each(kinds)('exec-host search %s', (_label, execHosts) => {
     // ripgrep's default engine has no look-around.
     ['grep', { pattern: 'needle(?=s)' }, 'SEARCH_INVALID_PATTERN'],
     ['grep', { pattern: 'x', include: '[' }, 'SEARCH_INVALID_PATTERN'],
-    ['glob', { pattern: '*', path: 'missing' }, 'SEARCH_FAILED'],
-    ['grep', { pattern: 'x', path: 'missing' }, 'SEARCH_FAILED'],
   ])('fails %s %j like the local search', async (name, args, expected) => {
     const [local, execHostResult] = [await callLocal(ctx, name, args), await callOnExecHost(ctx, name, args)]
     expect([code(local), code(execHostResult)]).toEqual([expected, expected])
+    expect(text(execHostResult)).toBe(text(local))
+  })
+
+  it.each([
+    ['glob', { pattern: '*', path: 'missing' }],
+    ['grep', { pattern: 'x', path: 'missing' }],
+  ])('reports a missing target for %s %j as an empty partial result like the local search', async (name, args) => {
+    const [local, execHostResult] = [await callLocal(ctx, name, args), await callOnExecHost(ctx, name, args)]
+    expect(local.isError).toBe(false)
+    expect(execHostResult.isError).toBe(false)
+    expect(execHostResult.value).toEqual(local.value)
     expect(text(execHostResult)).toBe(text(local))
   })
 

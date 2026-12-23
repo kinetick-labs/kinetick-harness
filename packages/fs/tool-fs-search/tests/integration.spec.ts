@@ -258,10 +258,15 @@ describe('search tools over the real subprocess service + the packaged rg', () =
       expect(result.error).toMatchObject({ info: { code: 'SEARCH_INVALID_PATTERN' } })
     })
 
-    it('classifies a missing target as SEARCH_FAILED', async () => {
+    it('reports a missing target as an empty partial search with its diagnostic', async () => {
       const result = await call('grep', { pattern: 'x', path: 'no-such-dir' })
-      expect(result.isError).toBe(true)
-      expect(result.error).toMatchObject({ info: { code: 'SEARCH_FAILED' } })
+      expect(result.isError).toBe(false)
+      if (result.isError) throw new Error('expected a partial grep result')
+      expect(result.value).toMatchObject({ matches: [] })
+      const output = text(result)
+      expect(output.startsWith('No matches found\n\n')).toBe(true)
+      expect(output).toContain('no-such-dir')
+      expect(output.endsWith('(Incomplete result: ripgrep reported an error for part of this search, so some results are missing.)')).toBe(true)
     })
 
     it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
