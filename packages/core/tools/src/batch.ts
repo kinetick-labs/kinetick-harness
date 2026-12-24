@@ -59,18 +59,21 @@ export async function executeToolBatch(input: ToolBatchInput, pipeline: ToolExec
   const settlement = new BatchSettlement(input)
   try {
     // Inputs are distinct because tools/execute wrappers may replace `exec.signal`.
-    const planned: PlannedCall[] = toolCalls.map(block => ({
-      block,
-      exec: {
-        callId: block.id,
-        name: block.name,
-        arguments: parseArguments(block.arguments),
-        ...invalidArgumentsError(block) === undefined ? {} : { invalidArguments: invalidArgumentsError(block) },
-        ...agent === undefined ? {} : { agent },
-        ...toolStep === undefined ? {} : { toolStep },
-        signal,
-      },
-    }))
+    const planned: PlannedCall[] = toolCalls.map((block) => {
+      const invalidArguments = invalidArgumentsError(block)
+      return {
+        block,
+        exec: {
+          callId: block.id,
+          name: block.name,
+          arguments: parseArguments(block.arguments),
+          ...invalidArguments === undefined ? {} : { invalidArguments },
+          ...agent === undefined ? {} : { agent },
+          ...toolStep === undefined ? {} : { toolStep },
+          signal,
+        },
+      }
+    })
 
     let next = 0
     let concluded = false
