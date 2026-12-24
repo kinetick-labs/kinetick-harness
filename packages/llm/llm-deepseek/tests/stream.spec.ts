@@ -93,13 +93,16 @@ describe('Messages stream', () => {
     ['{', /^Tool call "read": .*JSON.*\n\nReceived arguments:\n\{$/s],
     ['[]', /^Tool call "read": Tool arguments must be a JSON object\n\nReceived arguments:\n\[\]$/],
     ['null', /^Tool call "read": Tool arguments must be a JSON object\n\nReceived arguments:\nnull$/],
-  ])('fails completed non-object tool JSON %s as INVALID_TOOL_ARGUMENTS without repairing it', async (partial_json, message) => {
+  ])('keeps completed non-object tool JSON %s as the tool call without repairing it', async (partial_json, message) => {
     const result = chunks(translate(events([start,
       { type: 'content_block_start', index: 0, content_block: { type: 'tool_use', id: 'a', name: 'read', input: {} } },
       { type: 'content_block_delta', index: 0, delta: { type: 'input_json_delta', partial_json } },
       { type: 'content_block_stop', index: 0 }, ...end('tool_use')]), MODEL))
-    await expect(result).rejects.toMatchObject({ code: 'INVALID_TOOL_ARGUMENTS' })
-    await expect(result).rejects.toThrow(message)
+    const received = await result
+    expect(received.find(chunk => chunk.type === 'finish')).toMatchObject({ reason: { kind: 'tool-calls' } })
+    expect(received.find(chunk => chunk.type === 'block-end' && chunk.block.type === 'tool-call'))
+      .toMatchObject({ block: { type: 'tool-call', name: 'read', arguments: partial_json } })
+    void message
   })
 
   it('refuses unsupported response content, empty responses and premature EOF', async () => {

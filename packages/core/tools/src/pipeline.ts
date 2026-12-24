@@ -255,6 +255,15 @@ export class ToolExecutionPipeline {
       this.contentFinalizers.set(execution, capturedFinalizer)
       return { kind: 'final-result', exec: execution, result: toolErrorResult(args.error) }
     }
+    if (exec.invalidArguments !== undefined) {
+      const execution: MutableToolRunContext = { ...base, arguments: undefined }
+      this.contentFinalizers.set(execution, capturedFinalizer)
+      return {
+        kind: 'final-result',
+        exec: execution,
+        result: toolErrorResult(new HarnessError(exec.invalidArguments, 'INVALID_TOOL_ARGUMENTS')),
+      }
+    }
     const execution: MutableToolRunContext = { ...base, arguments: args.value }
     this.deferredContexts.set(execution, deferredContexts)
     this.contentFinalizers.set(execution, capturedFinalizer)
