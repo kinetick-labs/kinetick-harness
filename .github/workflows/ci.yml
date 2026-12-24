@@ -340,8 +340,6 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     name: node 24 / lint
-    env:
-      # Shared hosts expose host CPUs, not an isolated allocation.
     steps:
       # Runner cleanup owns tool caches and fixtures, including cancelled runs.
       - name: Use runner-owned temporary storage
