@@ -65,6 +65,7 @@ export async function executeToolBatch(input: ToolBatchInput, pipeline: ToolExec
         callId: block.id,
         name: block.name,
         arguments: parseArguments(block.arguments),
+        ...invalidArgumentsError(block) === undefined ? {} : { invalidArguments: invalidArgumentsError(block) },
         ...agent === undefined ? {} : { agent },
         ...toolStep === undefined ? {} : { toolStep },
         signal,
@@ -93,6 +94,28 @@ export async function executeToolBatch(input: ToolBatchInput, pipeline: ToolExec
   } catch (error: unknown) {
     throw new ToolBatchExecutionError(error, settlement.result())
   }
+}
+
+/**
+ * Describe completed model arguments that are not one JSON object, so the call is
+ * answered with an error result instead of running the tool. Empty input means `{}`.
+ * @param block - the model tool call with its raw arguments text.
+ * @returns the model-facing error, or undefined when the arguments are a JSON object.
+ */
+function invalidArgumentsError(block: ToolCallBlock): string | undefined {
+  const raw = block.arguments
+  if (!raw.trim()) return undefined
+  let problem = 'Tool arguments must be a JSON object'
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) return undefined
+  } catch (error) {
+    problem = error instanceof Error ? error.message : String(error)
+  }
+  return `Invalid arguments for tool "${block.name}": ${problem}
+
+Received arguments:
+${raw}\n\nThe tool was not executed. Send the call again with arguments that are one valid JSON object.`
 }
 
 /** Parse model arguments, preserving invalid JSON as text and mapping empty input to `{}`. */

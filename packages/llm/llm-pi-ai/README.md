@@ -271,7 +271,7 @@ Later system messages supplied to the adapter stay out of the initial prompt, pr
 
 #### What the model sees
 
-pi-ai events become harness reasoning, text, tool-call, usage, and finish chunks. The adapter passes parsed tool arguments to the harness as raw JSON strings. If pi-ai reports invalid completed arguments, the attempt fails with `INVALID_TOOL_ARGUMENTS` before tool dispatch and publishes no successful replay state. The default normal retry policy retries this code; an explicit `retryableCodes` list still controls recovery.
+pi-ai events become harness reasoning, text, tool-call, usage, and finish chunks. The adapter passes parsed tool arguments to the harness as raw JSON strings. If pi-ai reports invalid completed arguments, the adapter keeps the call with the exact text the model sent instead of failing the attempt. Tool execution does not run that call and answers it with an error result (code `INVALID_TOOL_ARGUMENTS`) carrying the parse problem and the received text, so the model can correct the call on the next step instead of the same request being retried.
 
 #### Token effect
 
