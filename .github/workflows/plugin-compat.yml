@@ -31,9 +31,7 @@ jobs:
       !github.event.pull_request.draft
       && (github.event.action != 'edited' || github.event.changes.base.ref.from != null)
     # The repository typecheck is too slow for the 2-vCPU hosted runner.
-    runs-on: >-
-      ${{ vars.KH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-8vcpu-ubuntu-2404'
-          || 'kh-ubuntu-24-04-16core' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -52,9 +50,7 @@ jobs:
     # After a failed `types` job too, so the comment reports the failure.
     if: ${{ !cancelled() && needs.types.result != 'skipped' }}
     # An analysis worker needs more heap than V8's default on the 8 GB hosted runner.
-    runs-on: >-
-      ${{ vars.KH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
-          || 'kh-ubuntu-24-04-16core' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: kinetick-harness/kinetick-harness-check/plugin-compat@master

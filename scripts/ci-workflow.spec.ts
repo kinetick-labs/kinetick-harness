@@ -5,10 +5,6 @@ import { runInNewContext } from 'node:vm'
 import * as yaml from 'js-yaml'
 import { describe, expect, it } from 'vitest'
 
-function evaluateRunsOn(selector: unknown, context: Record<string, unknown>): unknown {
-  if (typeof selector !== 'string') throw new TypeError('Runner selector must be a string')
-  return runInNewContext(selector.trim().slice(3, -2), context, { timeout: 1000 })
-}
 
 const root = resolve(import.meta.dirname, '..')
 const runnerPrivatePnpmDestination = /^\$\{\{ runner\.temp \}\}\/setup-pnpm-\$\{\{ github\.run_id \}\}-\$\{\{ github\.run_attempt \}\}$/
@@ -69,8 +65,7 @@ describe('CI workflow', () => {
     expect(workflowJob(ci, 'node-24-coverage-report').needs).toBe('node-24-coverage')
     // The merge is CPU- and heap-bound; it runs on 8-vCPU pools.
     const reportRunner = String(workflowJob(ci, 'node-24-coverage-report')['runs-on'])
-    expect(reportRunner).toContain("'blacksmith-8vcpu-ubuntu-2404'")
-    expect(reportRunner).toContain("'kh-ubuntu-24-04-8core'")
+    expect(reportRunner).toBe('ubuntu-24.04')
     // The two benchmark phases run as one matrix; their report job renders after them.
     const bench = workflowJob(ci, 'node-24-bench')
     expect(bench.strategy).toEqual({
@@ -277,7 +272,7 @@ describe('CI workflow', () => {
     expect(isRecord(job.env) && 'KH_CI_PLAYWRIGHT_INSTALL' in job.env).toBe(false)
     const start: unknown = job.steps.find(step => isRecord(step) && step.name === 'Start Playwright browser install')
     if (!isRecord(start) || !isRecord(start.env)) throw new TypeError('the Playwright install step must define env')
-    expect(String(start.env.PLAYWRIGHT_INSTALL_MODE)).toContain("&& 'browsers' || 'with-deps'")
+    expect(String(start.env.PLAYWRIGHT_INSTALL_MODE)).toBe('with-deps')
     expect(String(start.run)).toContain('exec playwright install "${deps[@]}" chromium webkit')
   })
 
@@ -395,7 +390,7 @@ describe('CI workflow', () => {
 
   it('restores Linux coverage timings on the shards and saves the merged timings only from the report job', () => {
     const ci = loadWorkflow('.github/workflows/ci.yml')
-    const prefix = "coverage-times-Linux-${{ runner.environment }}-${{ vars.KH_CI_FAILOVER_LINUX || 'enterprise' }}-"
+    const prefix = 'coverage-times-Linux-${{ runner.environment }}-enterprise-'
     const stepsOf = (jobName: string): Record<string, unknown>[] => {
       const job = workflowJob(ci, jobName)
       if (!Array.isArray(job.steps)) throw new TypeError(`${jobName} must define steps`)
@@ -522,47 +517,24 @@ describe('CI workflow', () => {
       .toMatchObject({ KH_COVERAGE_TEST_TIMEOUT_MS: '90000' })
   })
 
-  it('gates standalone keyless blacksmith jobs and benchmark tiers on the failover variables', () => {
+  it('runs standalone keyless jobs on standard GitHub-hosted runners', () => {
     const expectedFilenames = workflowJob(loadWorkflow('.github/workflows/expected-filenames.yml'), 'expected-filenames')
     const sandbox = workflowJob(loadWorkflow('.github/workflows/sandbox.yml'), 'sandbox-e2e')
-    expect(expectedFilenames['runs-on']).toContain('KH_CI_FAILOVER_LINUX')
-    expect(expectedFilenames['runs-on']).toContain("== 'blacksmith'")
-    expect(expectedFilenames['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
-    expect(expectedFilenames['runs-on']).toContain("'ubuntu-latest'")
-    expect(sandbox['runs-on']).toContain("matrix.runner == 'bwrap'")
-    expect(sandbox['runs-on']).toContain('KH_CI_FAILOVER_LINUX')
-    expect(sandbox['runs-on']).toContain('blacksmith-4vcpu-ubuntu-2404')
-    for (const name of ['larger-runner-benchmark', 'consolidated-runner-benchmark'] as const) {
-      const benchmark = workflowJob(loadWorkflow('.github/workflows/ci-master.yml'), name)
-      if (!isRecord(benchmark.strategy) || !isRecord(benchmark.strategy.matrix) || !Array.isArray(benchmark.strategy.matrix.include)) {
-        throw new TypeError(`${name} must define a matrix include list`)
-      }
-      expect(benchmark['runs-on']).toContain('matrix.blacksmith')
-      expect(benchmark['runs-on']).toContain('KH_CI_FAILOVER_LINUX')
-      expect(benchmark['runs-on']).toContain('KH_CI_FAILOVER_WINDOWS')
-      for (const row of benchmark.strategy.matrix.include as Array<Record<string, string>>) {
-        expect(typeof row.blacksmith, `${name} ${row.cores}-core row must declare a blacksmith label`).toBe('string')
-        if (row.cores === '64' || row.cores === '96') {
-          expect(row.blacksmith, `${name} ${row.cores}-core row has no Blacksmith tier`).toBe('')
-        } else {
-          expect(row.blacksmith).toContain(`blacksmith-${row.cores}vcpu`)
-        }
-      }
+    expect(expectedFilenames['runs-on']).toBe('ubuntu-latest')
+    expect(sandbox['runs-on']).toBe('${{ matrix.os }}')
+    const master = loadWorkflow('.github/workflows/ci-master.yml')
+    if (!isRecord(master.jobs)) throw new TypeError('CI master must define jobs')
+    for (const name of ['larger-runner-benchmark', 'consolidated-runner-benchmark', 'serial-linux-selfhosted']) {
+      expect(master.jobs).not.toHaveProperty(name)
     }
   })
 
-  it('runs required benchmarks on a four-vCPU Blacksmith runner and falls back to hosted Linux', () => {
+  it('runs required benchmarks on standard GitHub-hosted Linux runners', () => {
     const workflow = loadWorkflow('.github/workflows/ci.yml')
     const benchmark = workflowJob(workflow, 'node-24-bench')
     const aggregate = workflowJob(workflow, 'all-checks-passed')
 
-    // The shared self-hosted pool is not an idle runner, so only the
-    // Blacksmith leg moves the benchmarks off hosted Linux.
-    expect(evaluateRunsOn(benchmark['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: 'blacksmith' } }))
-      .toBe('blacksmith-4vcpu-ubuntu-2404')
-    for (const mode of ['', 'selfhosted', 'unexpected']) {
-      expect(evaluateRunsOn(benchmark['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } })).toBe('ubuntu-24.04')
-    }
+    expect(benchmark['runs-on']).toBe('ubuntu-24.04')
     expect(JSON.stringify(benchmark.steps)).not.toContain('KH_CI_FAILOVER_LINUX')
     expect(benchmark.if).toBe("github.event_name == 'pull_request'")
     expect(benchmark.needs).toBe('node-24-build')
@@ -571,11 +543,7 @@ describe('CI workflow', () => {
 
     // The report job renders on a small hosted runner and installs nothing.
     const report = workflowJob(workflow, 'node-24-bench-report')
-    expect(evaluateRunsOn(report['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: 'blacksmith' } }))
-      .toBe('blacksmith-2vcpu-ubuntu-2404')
-    for (const mode of ['', 'selfhosted', 'unexpected']) {
-      expect(evaluateRunsOn(report['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } })).toBe('ubuntu-latest')
-    }
+    expect(report['runs-on']).toBe('ubuntu-latest')
     expect(report.if).toBe("${{ !cancelled() && github.event_name == 'pull_request' }}")
     expect(JSON.stringify(report.steps)).not.toContain('pnpm install')
   })
@@ -700,7 +668,7 @@ describe('CI workflow', () => {
       || !isRecord(master.on.workflow_dispatch.inputs) || !isRecord(master.on.workflow_dispatch.inputs.suite)
       || !isRecord(master.jobs)) throw new TypeError('CI master must define manual suites and jobs')
     expect(master.on.workflow_dispatch.inputs.suite.options).toEqual([
-      'larger-runner-benchmark', 'consolidated-runner-benchmark', 'ssh-helper', 'wine',
+      'ssh-helper', 'wine',
     ])
     const wine = workflowJob(master, 'windows')
     if (typeof wine.if !== 'string') throw new TypeError('Wine must define a trigger condition')
@@ -758,15 +726,6 @@ describe('CI workflow', () => {
     expect(pythonWorkflow.concurrency).toEqual(workflow.concurrency)
     expect(pythonWorkflow.env).toEqual(prWorkflow.env)
 
-    // Drills share the parent run’s supersession policy.
-    for (const name of ['serial-linux-selfhosted']) {
-      const job = workflow.jobs[name]
-      if (!isRecord(job)) throw new TypeError(`${name} must be defined`)
-      expect(job.concurrency).toBeUndefined()
-      // Standby drills remain post-merge work, but share run cancellation.
-      expect(job.if).toBe("github.event_name == 'push' && github.ref == 'refs/heads/master'")
-    }
-
     // Pin the post-merge runtime and standby inventory.
     const NOT_PUSH_REACHABLE = new Set([
       "github.event_name == 'workflow_dispatch' && inputs.suite == 'larger-runner-benchmark'",
@@ -783,22 +742,12 @@ describe('CI workflow', () => {
       })
       .map(([name]) => name)
       .sort()
-    expect(pushReachable).toEqual(['python-runtime', 'serial-linux-selfhosted', 'windows'])
+    expect(pushReachable).toEqual(['python-runtime', 'windows'])
 
-    // Manual benchmarks retain their bounded fan-out.
-    for (const name of ['larger-runner-benchmark', 'consolidated-runner-benchmark']) {
-      const job = workflow.jobs[name]
-      if (!isRecord(job) || !isRecord(job.strategy)) {
-        throw new TypeError(`${name} must define a matrix strategy`)
-      }
-      expect(job.strategy['max-parallel']).toBe(12)
-      expect(job['timeout-minutes']).toBe(15)
-    }
   })
 
   it('redirects the Node compile cache to the data-volume runner temp before the first pnpm call', () => {
     const prWorkflow = loadWorkflow('.github/workflows/ci.yml')
-    const masterWorkflow = loadWorkflow('.github/workflows/ci-master.yml')
     const redirectLanes = [
       [prWorkflow, 'node-24'],
       [prWorkflow, 'node-24-coverage'],
@@ -807,7 +756,6 @@ describe('CI workflow', () => {
       [prWorkflow, 'node-24-typecheck-cross-check'],
       [prWorkflow, 'node-24-consumers'],
       [prWorkflow, 'node-24-web-snapshot'],
-      [masterWorkflow, 'serial-linux-selfhosted'],
     ] as const
     for (const [workflow, jobKey] of redirectLanes) {
       const job = workflowJob(workflow, jobKey)
@@ -981,32 +929,12 @@ describe('Runtime and LLM e2e Blacksmith routing', () => {
   it('keeps native release and dispatch builders hosted while routing x64 CI by platform', () => {
     const workflow = loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml')
     const build = workflowJob(workflow, 'build')
-    for (const [target, runner, blacksmith, releaseRunner] of [
-      ['node24-linux-x64', 'ubuntu-latest', 'blacksmith-2vcpu-ubuntu-2404', 'ubuntu-latest'],
-      ['node24-linux-arm64', 'ubuntu-24.04-arm', 'ubuntu-24.04-arm', 'ubuntu-24.04-arm'],
-    ] as const) {
-      for (const ci of [false, true]) {
-        for (const release of [false, true]) {
-          for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-            const vars = { KH_CI_FAILOVER_LINUX: mode, KH_CI_FAILOVER_WINDOWS: 'blacksmith' }
-            expect(evaluateRunsOn(build['runs-on'], { inputs: { ci, release }, vars, matrix: { target, runner } }), `${target} ci=${ci} release=${release} mode=${mode}`)
-              .toBe(release ? releaseRunner : ci && mode === 'blacksmith' ? blacksmith : runner)
-          }
-        }
-      }
-    }
+    expect(build['runs-on']).toBe('${{ matrix.runner }}')
   })
 
   it.each(['plan', 'sdk-wheel'])('routes runtime %s only for non-release CI', (name) => {
     const job = workflowJob(loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml'), name)
-    for (const ci of [false, true]) {
-      for (const release of [false, true]) {
-        for (const mode of ['', 'selfhosted', 'unexpected', 'blacksmith']) {
-          expect(evaluateRunsOn(job['runs-on'], { inputs: { ci, release }, vars: { KH_CI_FAILOVER_LINUX: mode } }))
-            .toBe(ci && !release && mode === 'blacksmith' ? 'blacksmith-4vcpu-ubuntu-2404' : 'ubuntu-latest')
-        }
-      }
-    }
+    expect(job['runs-on']).toBe('ubuntu-latest')
   })
 })
 
@@ -1036,12 +964,11 @@ describe('bubblewrap preparation script', () => {
   // `ci-master.yml` prepares bubblewrap only on lanes that can select the
   // persistent runners, and the manual benchmark matrix includes their 64/96-core
   // rows, so neither carries cache steps.
-  const hostedOnly = "vars.KH_CI_FAILOVER_LINUX != 'selfhosted' || github.event.pull_request.user.login == 'dependabot[bot]'"
   const cachedJobs = new Map<string, string | undefined>([
-    ['ci.yml:node-24-coverage', hostedOnly],
-    ['ci.yml:node-24-consumers', hostedOnly],
-    ['ci.yml:node-24-web-snapshot', hostedOnly],
-    ['ci.yml:node-compat', hostedOnly],
+    ['ci.yml:node-24-coverage', undefined],
+    ['ci.yml:node-24-consumers', undefined],
+    ['ci.yml:node-24-web-snapshot', undefined],
+    ['ci.yml:node-compat', undefined],
   ])
 
   it.each(['ci.yml', 'ci-master.yml'])(
@@ -1088,7 +1015,7 @@ describe('bubblewrap preparation script', () => {
           with: cache,
         })
       }
-      expect(preparations).toBeGreaterThan(0)
+      if (name === 'ci.yml') expect(preparations).toBeGreaterThan(0)
     },
   )
 })
@@ -1975,17 +1902,13 @@ describe('Plugin compatibility workflows', () => {
       'strategy': { 'fail-fast': false, 'matrix': { side: ['before', 'after'] } },
     })
     // The typecheck runs on the 8-vCPU Blacksmith runner or the 16-core hosted runner; the self-hosted pool is never selected.
-    for (const [mode, runner] of [['blacksmith', 'blacksmith-8vcpu-ubuntu-2404'], ['selfhosted', 'kh-ubuntu-24-04-16core'], ['', 'kh-ubuntu-24-04-16core']] as const) {
-      expect(evaluateRunsOn(types['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } }), `types runner for "${mode}"`).toBe(runner)
-    }
+    expect(types['runs-on']).toBe('ubuntu-24.04')
     expect(onlyStep(analysis, 'types')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'declarations', 'side': '${{ matrix.side }}', 'node-version': NODE_VERSION } })
 
     const analyze = workflowJob(analysis, 'analyze')
     expect(analyze).toMatchObject({ 'needs': 'types', 'if': "${{ !cancelled() && needs.types.result != 'skipped' }}", 'timeout-minutes': 45 })
     // Each analysis worker needs more heap than the 8 GB hosted runner's default allows.
-    for (const [mode, runner] of [['blacksmith', 'blacksmith-4vcpu-ubuntu-2404'], ['selfhosted', 'kh-ubuntu-24-04-16core'], ['', 'kh-ubuntu-24-04-16core']] as const) {
-      expect(evaluateRunsOn(analyze['runs-on'], { vars: { KH_CI_FAILOVER_LINUX: mode } }), `analyze runner for "${mode}"`).toBe(runner)
-    }
+    expect(analyze['runs-on']).toBe('ubuntu-24.04')
     expect(onlyStep(analysis, 'analyze')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'community', 'node-version': NODE_VERSION } })
   })
 
@@ -2012,43 +1935,10 @@ describe('Plugin compatibility workflows', () => {
     })
     expect(onlyStep(publisher, 'publish')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'publish', 'node-version': NODE_VERSION } })
 
-    // The plugin index secrets live in a default-branch-only environment and reach only the internal job's action call.
-    const internal = workflowJob(publisher, 'internal')
-    expect(internal).toMatchObject({
-      'if': `false && ${ANALYZED_RUN}`,
-      'environment': 'plugin-compat-internal',
-      'permissions': { contents: 'read', actions: 'read' },
-      'runs-on': ['self-hosted', 'linux', 'x64', 'vm-backup'],
-      'timeout-minutes': 30,
-    })
-    expect(internal).not.toHaveProperty('concurrency')
-    expect(onlyStep(publisher, 'internal')).toEqual({
-      uses: CHECK_ACTION,
-      with: {
-        'command': 'internal',
-        'node-version': NODE_VERSION,
-        'plugin-index-url': '${{ secrets.PLUGIN_COMPAT_INDEX_URL }}',
-        'gitlab-host': '${{ secrets.PLUGIN_COMPAT_GITLAB_HOST }}',
-        'gitlab-token': '${{ secrets.PLUGIN_COMPAT_GITLAB_TOKEN }}',
-      },
-    })
-    expect(JSON.stringify(publisher).match(/secrets\./gu)).toHaveLength(3)
-
-    // A failed internal job is still published, so its comment reports the failure; the comment publishes in a group of its own.
-    const publishInternal = workflowJob(publisher, 'publish-internal')
-    expect(publishInternal).toMatchObject({
-      'needs': 'internal',
-      'if': "${{ !cancelled() && needs.internal.result != 'skipped' }}",
-      'permissions': publish.permissions,
-      'concurrency': { 'group': 'plugin-compat-publish-internal-${{ github.event.workflow_run.display_title }}', 'cancel-in-progress': false },
-      'runs-on': publish['runs-on'],
-      'timeout-minutes': publish['timeout-minutes'],
-    })
-    expect(publishInternal).not.toHaveProperty('environment')
-    expect(onlyStep(publisher, 'publish-internal')).toEqual({
-      uses: CHECK_ACTION,
-      with: { 'command': 'publish-internal', 'node-version': NODE_VERSION, 'internal-result': '${{ needs.internal.result }}' },
-    })
+    // The self-hosted internal plugin index jobs are removed; only hosted jobs remain.
+    if (!isRecord(publisher.jobs)) throw new TypeError('plugin-compat-publish workflow must define jobs')
+    expect(Object.keys(publisher.jobs)).toEqual(['publish', 'prune-previews'])
+    expect(JSON.stringify(publisher).match(/secrets\./gu)).toBeNull()
 
     // The daily run only deletes expired preview refs, with the contents token alone.
     const prune = workflowJob(publisher, 'prune-previews')
@@ -2202,7 +2092,7 @@ describe('npm release workflows', () => {
     expect(combined).toContain('wait "$dependencies_pid"')
     expect(commands).not.toContain('pnpm run verify-package-dependencies')
     expect(commands).not.toContain('pnpm run verify-npm-install-layout')
-    expect(String(dependencies['runs-on'])).toContain('blacksmith-4vcpu-ubuntu-2404')
+    expect(dependencies['runs-on']).toBe('ubuntu-24.04')
   })
 })
 

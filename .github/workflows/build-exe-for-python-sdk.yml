@@ -63,9 +63,7 @@ jobs:
   plan:
     name: plan targets
     if: inputs.ci || inputs.release || github.event_name == 'workflow_dispatch'
-    runs-on: >-
-      ${{ inputs.ci && !inputs.release && vars.KH_CI_FAILOVER_LINUX == 'blacksmith'
-          && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -120,9 +118,7 @@ jobs:
   sdk-wheel:
     needs: plan
     name: kinetick_harness_sdk-${{ needs.plan.outputs.version }}-py3-none-any.whl
-    runs-on: >-
-      ${{ inputs.ci && !inputs.release && vars.KH_CI_FAILOVER_LINUX == 'blacksmith'
-          && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
@@ -153,10 +149,7 @@ jobs:
   build:
     needs: [plan, sdk-wheel]
     name: ${{ matrix.target }}
-    runs-on: >-
-          || inputs.ci && !inputs.release && matrix.target == 'node24-linux-x64'
-          && vars.KH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-2vcpu-ubuntu-2404'
-          || matrix.runner }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
