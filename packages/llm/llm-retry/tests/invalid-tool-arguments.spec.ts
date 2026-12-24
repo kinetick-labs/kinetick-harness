@@ -1,4 +1,4 @@
-/** Invalid completed tool arguments from the Kinetick Messages adapter are retried under the default retry codes. */
+/** Invalid completed tool arguments from the Kinetick Messages adapter are returned to the model as a tool error instead of retried. */
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -55,7 +55,7 @@ async function messagesServer(responses: object[][]): Promise<{ url: string; req
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, requests }
 }
 
-it('retries invalid Kinetick tool arguments under the default retry codes and completes the turn', async () => {
+it('returns invalid Kinetick tool arguments to the model as a tool error instead of retrying', async () => {
   const server = await messagesServer([toolUse('{"tasks": [{"id": "probe"'), toolUse('{}'), text('counted once')])
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()
@@ -80,9 +80,13 @@ it('retries invalid Kinetick tool arguments under the default retry codes and co
   const events = agent.session.snapshotEvents()
   expect(server.requests).toHaveLength(3)
   expect(executions).toBe(1)
-  const failures = events.filter(event => event.type === 'llm/retry').map(event => event.data.failure)
-  expect(failures.map(failure => failure.code)).toEqual(['INVALID_TOOL_ARGUMENTS'])
-  expect(failures[0]?.message).toMatch(/^Tool call "count": .*JSON.*\n\nReceived arguments:\n\{"tasks": \[\{"id": "probe"$/s)
-  expect(events.filter(event => event.type === 'tool/result')).toHaveLength(1)
+  expect(events.filter(event => event.type === 'llm/retry')).toEqual([])
+  expect(events.filter(event => event.type === 'assistant/attempt')).toEqual([])
+  const [failed] = events.filter(event => event.type === 'tool/result')
+  expect(failed?.data.message.isError).toBe(true)
+  expect(failed?.data.error).toMatchObject({ code: 'INVALID_TOOL_ARGUMENTS' })
+  expect(JSON.stringify(failed)).toContain('Received arguments:')
+  expect(JSON.stringify(server.requests[1])).toContain('Received arguments:')
+  expect(events.filter(event => event.type === 'tool/result')).toHaveLength(2)
   expect(events.find(event => event.type === 'turn/end')).toMatchObject({ data: { reason: { kind: 'completed' } } })
 })

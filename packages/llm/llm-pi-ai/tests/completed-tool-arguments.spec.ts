@@ -1,4 +1,4 @@
-/** Completed provider arguments fail before a malformed call can enter successful history or dispatch. */
+/** Completed provider arguments that are not one JSON object stay in their tool call, which tool execution answers with an error result. */
 
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
@@ -95,38 +95,33 @@ describe('completed tool-call arguments through the public runtime', () => {
     ['anthropic-messages', anthropicEvents],
     ['openai-completions', completionsEvents],
     ['openai-responses', responsesEvents],
-  ] as const)('%s fails malformed completed arguments as INVALID_TOOL_ARGUMENTS without successful replay', async (api, events) => {
+  ] as const)('%s keeps malformed completed arguments as the tool call with the text the model sent', async (api, events) => {
     const raw = '{"value":"unfinished'
     const { chunks, assembler, server } = await collect(api, events(raw))
-    expect(assembler.finish).toMatchObject({ kind: 'error', failure: { code: 'INVALID_TOOL_ARGUMENTS' } })
-    expect(assembler.finish).toHaveProperty('failure.message', expect.stringContaining(raw))
-    expect(assembler.replayState).toBeUndefined()
+    expect(assembler.finish).toEqual({ kind: 'tool-calls' })
+    expect(assembler.blocks()).toContainEqual(expect.objectContaining({ type: 'tool-call', name: 'count', arguments: raw }))
     expect(chunks.filter(chunk => chunk.type === 'finish')).toHaveLength(1)
-    expect(chunks.some(chunk => chunk.type === 'block-end' && chunk.block.type === 'tool-call')).toBe(false)
     expect(server.requests).toHaveLength(1)
   })
 
-  it.each(['null', '[]', '42'])('rejects non-object completed arguments %s', async (raw) => {
+  it.each(['null', '[]', '42'])('keeps non-object completed arguments %s as the tool call', async (raw) => {
     const { assembler } = await collect('openai-completions', completionsEvents(raw))
-    expect(assembler.finish).toMatchObject({ kind: 'error', failure: { code: 'INVALID_TOOL_ARGUMENTS' } })
-    expect(assembler.replayState).toBeUndefined()
+    expect(assembler.finish).toEqual({ kind: 'tool-calls' })
+    expect(assembler.blocks()).toContainEqual(expect.objectContaining({ type: 'tool-call', name: 'count', arguments: raw }))
   })
 
   it('uses authoritative invalid Responses arguments after a valid streamed prefix', async () => {
     const raw = '{"value":"final-invalid'
     const { chunks, assembler } = await collect('openai-responses', responsesEvents(raw, '{"value":"valid-prefix"}'))
     expect(chunks).toContainEqual(expect.objectContaining({ type: 'tool-call-delta', argumentsDelta: '{"value":"valid-prefix"}' }))
-    expect(assembler.finish).toMatchObject({ kind: 'error', failure: { code: 'INVALID_TOOL_ARGUMENTS' } })
-    expect(assembler.finish).toHaveProperty('failure.message', expect.stringContaining(raw))
-    expect(assembler.replayState).toBeUndefined()
+    expect(assembler.finish).toEqual({ kind: 'tool-calls' })
+    expect(assembler.blocks()).toContainEqual(expect.objectContaining({ type: 'tool-call', arguments: raw }))
   })
 
-  it('retains the first completed-argument failure when several calls are invalid', async () => {
+  it('keeps every invalid call when several calls are invalid', async () => {
     const { assembler } = await collect('openai-responses', responsesEvents('[]', undefined, true, '[1]'))
-    expect(assembler.finish).toEqual({ kind: 'error', failure: {
-      code: 'INVALID_TOOL_ARGUMENTS', message: 'Tool call "count": Tool arguments must be a JSON object\n\nReceived arguments:\n[1]',
-    } })
-    expect(assembler.replayState).toBeUndefined()
+    expect(assembler.finish).toEqual({ kind: 'tool-calls' })
+    expect(assembler.blocks().filter(block => block.type === 'tool-call').map(block => block.arguments)).toEqual(['[1]', '[]'])
   })
 
   it('retains a native provider failure after malformed argument output', async () => {
@@ -166,9 +161,12 @@ describe('completed tool-call arguments through the public runtime', () => {
     expect(assembler.replayState?.response).toMatchObject({ stopReason: 'length' })
   })
 
-  it('does not dispatch an earlier valid parallel call when a later call is malformed', async () => {
+  it('runs an earlier valid parallel call and answers a later malformed call with an error result', async () => {
     const raw = '{"value":"unfinished'
-    const server = await mockServer([{ events: responsesEvents(raw, undefined, true) }])
+    const server = await mockServer([
+      { events: responsesEvents(raw, undefined, true) },
+      { events: responsesEvents('{}') },
+    ])
     const ctx = new Context()
     onTestFinished(() => ctx.fiber.dispose())
     await mountAgentLoopTestDependencies(ctx)
@@ -181,30 +179,23 @@ describe('completed tool-call arguments through the public runtime', () => {
       async execute() { executions++; return [{ type: 'text', text: 'counted' }] },
     })))
     const agent = await loop.create(brandString<SessionId>('malformed-parallel'), { provider: 'fixture', model: 'm' })
-    const idle = new Promise<void>((resolve) => {
-      const dispose = ctx.on('agent/status', ({ agent: subject, status }) => {
-        if (subject === agent && status === 'idle') { dispose(); resolve() }
-      })
-    })
     agent.followup(createUserMessage({ source: { kind: 'user' }, content: [{ type: 'text', text: 'count twice' }] }))
-    await idle
+    await agent.whenIdle()
     const events = agent.session.snapshotEvents()
-    expect(executions).toBe(0)
-    expect(events.filter(event => event.type === 'tool/call' || event.type === 'tool/result' || event.type === 'assistant/message')).toEqual([])
-    const attempts = events.filter(event => event.type === 'assistant/attempt')
-    expect(attempts).toHaveLength(1)
-    expect(JSON.stringify(attempts)).toContain('call_valid|item_valid')
-    expect(JSON.stringify(attempts)).toContain('INVALID_TOOL_ARGUMENTS')
-    expect(JSON.stringify(attempts)).not.toContain('replayState')
-    expect(events.find(event => event.type === 'turn/end')).toMatchObject({
-      data: { reason: { kind: 'error', error: { code: 'INVALID_TOOL_ARGUMENTS' } } },
-    })
-    expect(server.requests).toHaveLength(1)
+    expect(executions).toBe(2)
+    expect(JSON.stringify(events.filter(event => event.type === 'assistant/attempt'))).not.toContain('INVALID_TOOL_ARGUMENTS')
+    expect(events.filter(event => event.type === 'llm/retry')).toEqual([])
+    const results = events.filter(event => event.type === 'tool/result')
+    expect(results.length).toBeGreaterThanOrEqual(2)
+    expect(results.slice(0, 2).map(event => event.data.message.isError === true)).toEqual([false, true])
+    expect(JSON.stringify(results[1])).toContain('Received arguments')
+    expect(results[1]?.data.error).toMatchObject({ code: 'INVALID_TOOL_ARGUMENTS' })
   })
 
-  it('retries malformed completed arguments under the default retry codes and completes the turn', async () => {
+  it('returns malformed completed arguments to the model as a tool error instead of retrying the request', async () => {
+    const raw = '{"tasks": [{"id": "probe"'
     const server = await mockServer([
-      { events: completionsEvents('{"tasks": [{"id": "probe"') },
+      { events: completionsEvents(raw) },
       { events: completionsEvents('{}') },
       { events: [
         JSON.stringify({ choices: [{ index: 0, delta: { role: 'assistant', content: 'counted once' }, finish_reason: null }] }),
@@ -223,17 +214,79 @@ describe('completed tool-call arguments through the public runtime', () => {
       name: 'count', description: 'Count executions', parameters: {},
       async execute() { executions++; return [{ type: 'text', text: 'counted' }] },
     })))
-    const agent = await loop.create(brandString<SessionId>('malformed-retry'), { provider: 'fixture', model: 'm' })
+    const agent = await loop.create(brandString<SessionId>('malformed-feedback'), { provider: 'fixture', model: 'm' })
     agent.followup(createUserMessage({ source: { kind: 'user' }, content: [{ type: 'text', text: 'count once' }] }))
     await agent.whenIdle()
     const events = agent.session.snapshotEvents()
     expect(executions).toBe(1)
     expect(server.requests).toHaveLength(3)
-    const attempts = events.filter(event => event.type === 'assistant/attempt')
-    expect(attempts).toHaveLength(1)
-    expect(JSON.stringify(attempts)).toContain('INVALID_TOOL_ARGUMENTS')
-    expect(events.find(event => event.type === 'llm/retry')).toMatchObject({ data: { failure: { code: 'INVALID_TOOL_ARGUMENTS' } } })
-    expect(events.filter(event => event.type === 'tool/result')).toHaveLength(1)
+    expect(events.filter(event => event.type === 'assistant/attempt')).toEqual([])
+    expect(events.filter(event => event.type === 'llm/retry')).toEqual([])
+    const results = events.filter(event => event.type === 'tool/result')
+    expect(results).toHaveLength(2)
+    expect(results[0]?.data.message.isError).toBe(true)
+    const feedback = JSON.stringify(results[0])
+    expect(feedback).toContain('Received arguments')
+    expect(feedback).toContain(JSON.stringify(raw).slice(1, -1))
+    // The follow-up request carries the failed call and its error result.
+    const followUp = JSON.stringify(server.requests[1])
+    expect(followUp).toContain('Received arguments')
+    expect(followUp).toContain('call_invalid')
+    expect(events.find(event => event.type === 'turn/end')).toMatchObject({ data: { reason: { kind: 'completed' } } })
+  })
+
+  // Real malformed argument texts observed in kh web sessions (a greedy local backend repeated them on every blind retry).
+  it.each([
+    ['bash with an unquoted description value', 'bash',
+      '{"command": "gh run view 51398163570 --json status","description":Check KH runtime prefix job status"}'],
+    ['glob with a missing colon', 'glob',
+      '{"pattern "**/legacy-score/**", "path": "/home/jct-spark/kh-go/app/android/app/src/test"}'],
+    ['ask_user_question truncated before its closing brackets', 'ask_user_question',
+      '{"questions": [{"id": "companion_scope", "question": "Quel périmètre ?", "options": [{"label": "Tout", "description": "Tout supprimer."}]}'],
+  ])('reports the session failure shape %s to the model without executing the tool', async (_label, name, raw) => {
+    const call = (args: string): WireEvent[] => [
+      JSON.stringify({ choices: [{ index: 0, delta: {
+        role: 'assistant',
+        tool_calls: [{ index: 0, id: 'call_session', type: 'function', function: { name, arguments: args } }],
+      }, finish_reason: null }] }),
+      JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: 'tool_calls' }], usage: { prompt_tokens: 3, completion_tokens: 2 } }),
+      '[DONE]',
+    ]
+    const server = await mockServer([
+      { events: call(raw) },
+      { events: [
+        JSON.stringify({ choices: [{ index: 0, delta: { role: 'assistant', content: 'corrected' }, finish_reason: null }] }),
+        JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: 'stop' }], usage: { prompt_tokens: 3, completion_tokens: 2 } }),
+        '[DONE]',
+      ] },
+    ])
+    const ctx = new Context()
+    onTestFinished(() => ctx.fiber.dispose())
+    await mountAgentLoopTestDependencies(ctx)
+    await ctx.plugin(Retry)
+    registerAdapter(ctx, 'openai-completions', server.url)
+    const loop = await mountAgentLoopTestHarness(ctx)
+    let executions = 0
+    ctx.effect(() => ctx.tools.register(defineContentToolFixture({
+      name, description: 'Session tool', parameters: {},
+      async execute() { executions++; return [{ type: 'text', text: 'ran' }] },
+    })))
+    const agent = await loop.create(brandString<SessionId>('session-shape-' + name), { provider: 'fixture', model: 'm' })
+    agent.followup(createUserMessage({ source: { kind: 'user' }, content: [{ type: 'text', text: 'go' }] }))
+    await agent.whenIdle()
+    const events = agent.session.snapshotEvents()
+    expect(executions).toBe(0)
+    expect(server.requests).toHaveLength(2)
+    expect(events.filter(event => event.type === 'llm/retry')).toEqual([])
+    const results = events.filter(event => event.type === 'tool/result')
+    expect(results).toHaveLength(1)
+    expect(results[0]?.data.message.isError).toBe(true)
+    const feedback = JSON.stringify(results[0])
+    expect(feedback).toContain('Received arguments')
+    expect(feedback).toContain(JSON.stringify(raw).slice(1, -1))
+    const followUp = JSON.stringify(server.requests[1])
+    expect(followUp).toContain('call_session')
+    expect(followUp).toContain('Received arguments')
     expect(events.find(event => event.type === 'turn/end')).toMatchObject({ data: { reason: { kind: 'completed' } } })
   })
 })

@@ -242,9 +242,10 @@ export function mapStopReason(message: AssistantMessage, contextWindow?: number,
  * @param lastResponse - reads the last HTTP response pi-ai reported for this
  *   call when the stream ends in an error; see {@link mapStopReason}.
  * @returns the harness chunks, ending with `usage` then `finish`; throws
- *   `LlmError` (`STREAM_CLOSED`) if the source ends without a terminal event, or
- *   `INVALID_TOOL_ARGUMENTS` when completed tool arguments are invalid. Length-limited
- *   output retains its terminal reason so the assembler can discard incomplete calls.
+ *   `LlmError` (`STREAM_CLOSED`) if the source ends without a terminal event. Invalid
+ *   completed tool arguments are kept as the call with the text the model sent, so tool
+ *   execution can report them back to the model. Length-limited output retains its terminal reason so the
+ *   assembler can discard incomplete calls.
  */
 export async function* toStreamChunks(
   events: AsyncIterable<AssistantMessageEvent>,
@@ -257,7 +258,8 @@ export async function* toStreamChunks(
   // pi-ai contentIndex ↔ our block index map 1:1 (both count blocks from 0
   // in stream order), but we track ids per index for tool calls.
   const toolIds = new Map<number, { id: string; name: string }>()
-  let argumentsError: string | undefined
+  // Streamed argument text per content index, used only if pi-ai omits the received text.
+  const toolArguments = new Map<number, string>()
 
   for await (const event of events) {
     switch (event.type) {
@@ -299,11 +301,25 @@ export async function* toStreamChunks(
           ...known?.name !== undefined && known.name.length > 0 ? { name: known.name } : {},
           argumentsDelta: event.delta,
         }
+        toolArguments.set(event.contentIndex, (toolArguments.get(event.contentIndex) ?? '') + event.delta)
         break
       }
       case 'toolcall_end':
         if (event.toolCall.argumentsError !== undefined) {
-          argumentsError ??= `Tool call "${event.toolCall.name}": ${event.toolCall.argumentsError}`
+          // Keep the call with the exact text the model sent. It is committed as an
+          // assistant tool call, and tool execution answers it with an error result
+          // carrying the parse problem and that text, so the model can correct it.
+          yield {
+            type: 'block-end',
+            index: event.contentIndex,
+            block: {
+              type: 'tool-call',
+              id: brandString<ToolCallId>(event.toolCall.id),
+              name: event.toolCall.name,
+              arguments: receivedArguments(event.toolCall.argumentsError)
+                ?? toolArguments.get(event.contentIndex) ?? '',
+            },
+          }
           break
         }
         yield {
@@ -321,9 +337,6 @@ export async function* toStreamChunks(
         break
       case 'done':
         yield { type: 'usage', usage: mapUsage(event.message.usage) }
-        if (argumentsError !== undefined && event.message.stopReason !== 'length') {
-          throw new LlmError(argumentsError, 'INVALID_TOOL_ARGUMENTS')
-        }
         yield {
           type: 'finish',
           reason: mapStopReason(event.message, contextWindow),
@@ -349,4 +362,17 @@ export async function* toStreamChunks(
     }
   }
   throw new LlmError('pi-ai event stream ended without done/error', 'STREAM_CLOSED')
+}
+
+/**
+ * Read the exact arguments text pi-ai quotes in a completed-arguments error
+ * (`<problem>\n\nReceived arguments:\n<text>`). The quoted text is authoritative:
+ * for example, Responses may replace a streamed prefix with different final arguments.
+ * @param argumentsError - pi-ai's description of the rejected arguments.
+ * @returns the received text, or undefined when the error does not quote it.
+ */
+function receivedArguments(argumentsError: string): string | undefined {
+  const marker = '\n\nReceived arguments:\n'
+  const at = argumentsError.indexOf(marker)
+  return at === -1 ? undefined : argumentsError.slice(at + marker.length)
 }
