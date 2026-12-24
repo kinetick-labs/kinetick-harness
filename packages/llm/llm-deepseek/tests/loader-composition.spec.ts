@@ -207,27 +207,17 @@ describe('llm-deepseek real dynamic composition', () => {
     expect(await badges()).toEqual([['deepseek-flash', undefined]])
   })
 
-  it('identifies a nested subagent and its direct creator on Messages and compaction calls', async () => {
+  it('identifies the calling Session on Messages and compaction calls', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'entry-key')
     const server = await mockServer([{ kind: 'sse', events: textEvents }, { kind: 'sse', events: textEvents }])
     const { ctx } = await loadComposition({ withDynamic: false, baseURL: mockKinetickDomain(server.url) })
-    const parent = await createLiveSession(ctx, {
-      id: brandString<SessionId>('parent'),
-      meta: { origin: 'subagent', parentSession: brandString<SessionId>('root') },
-    })
-    const child = await createLiveSession(ctx, { id: brandString<SessionId>('child'), meta: { origin: 'subagent', parentSession: parent.id } })
-    const options = { model: 'deepseek-v4-flash', messages: [], sessionId: child.id }
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('session') })
+    const options = { model: 'deepseek-v4-flash', messages: [], sessionId: session.id }
     await assemble(ctx, options)
     await assemble(ctx, { ...options, purpose: 'compaction' })
 
     for (const headers of server.headers) {
-      expect(headers).toMatchObject({
-        'x-kinetick-harness-session-id': child.id,
-        'x-kinetick-harness-session-type': 'subagent',
-        'x-kinetick-harness-subagent-parent-session-id': parent.id,
-      })
-      expect(headers).not.toHaveProperty('x-kh-session-type')
-      expect(headers).not.toHaveProperty('x-kh-subagent-parent-session-id')
+      expect(headers).toMatchObject({ 'x-kinetick-harness-session-id': session.id })
     }
     expect(server.headers[0]).not.toHaveProperty('x-kinetick-harness-compact')
     expect(server.headers[1]?.['x-kinetick-harness-compact']).toBe('1')

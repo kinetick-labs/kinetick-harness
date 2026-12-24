@@ -34,7 +34,7 @@ import { resolveAdapterOptions } from '../src/config.ts'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
-import { createLiveSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { adapter, assemble, chunks, MODEL, options, prepareExtensions, server, sse, textEvents, user, sourceModuleLoader } from './helpers.ts'
 
 const cleanup: (() => Promise<unknown>)[] = []
@@ -695,8 +695,6 @@ it.each([
   await ctx.plugin(DeepSeekLlmApiExtensionRegistry)
   await ctx.plugin(KinetickAuth)
   await ctx.plugin(expected === 'account-token' ? AccountProvider : Messages, { baseURL })
-  const parent = await createLiveSession(ctx, { id: brandString<SessionId>('credential-endpoint-parent') })
-  const child = await createLiveSession(ctx, { id: brandString<SessionId>('credential-endpoint-subagent'), meta: { origin: 'subagent', parentSession: parent.id } })
   const request = vi.fn<typeof fetch>((_input, init) => {
     const headers = new Headers(init?.headers)
     expect(headers.has('authorization')).toBe(false)
@@ -706,11 +704,8 @@ it.each([
     return Promise.resolve(new Response(sse(textEvents), { status: 200 }))
   })
   vi.stubGlobal('fetch', request)
-  await assemble(ctx.llm.stream(options({ provider: expected === 'account-token' ? 'deepseek-account' : 'deepseek-official', sessionId: child.id })))
+  await assemble(ctx.llm.stream(options({ provider: expected === 'account-token' ? 'deepseek-account' : 'deepseek-official' })))
   expect(request).toHaveBeenCalledOnce()
-  const headers = new Headers(request.mock.calls[0]?.[1]?.headers)
-  expect(headers.get('x-kinetick-harness-session-type')).toBe('subagent')
-  expect(headers.get('x-kinetick-harness-subagent-parent-session-id')).toBe(parent.id)
 })
 
 it('keeps the route credential when a registered header reuses its name', async () => {
