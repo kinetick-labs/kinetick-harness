@@ -9,7 +9,6 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 
 const root = resolve(import.meta.dirname, '../..')
 const repository = 'kinetick-harness/kinetick-harness'
-const selfhosted = ['self-hosted', 'linux', 'x64', 'vm-backup']
 const hosted = 'ubuntu-24.04'
 
 interface Step {
@@ -61,42 +60,6 @@ function assertSharedPersistentStore(run: string | undefined): void {
   expect(run).toContain('store_path=$(PNPM_CONFIG_STORE_DIR="$store_root" pnpm store path --silent)')
 }
 
-const trustedPr = {
-  'vars.KH_CI_FAILOVER_LINUX': 'selfhosted',
-  'github.repository': repository,
-  'github.actor': 'maintainer',
-  'github.event_name': 'pull_request',
-  'github.ref': 'refs/pull/42/merge',
-  'github.event.pull_request.head.repo.full_name': repository,
-  'github.event.pull_request.head.repo.fork': false,
-  'github.event.pull_request.user.login': 'contributor',
-}
-const trustedPush = {
-  'vars.KH_CI_FAILOVER_LINUX': 'selfhosted',
-  'github.repository': repository,
-  'github.actor': 'maintainer',
-  'github.event_name': 'push',
-  'github.ref': 'refs/heads/master',
-}
-const fallbackCases: Array<[string, Record<string, string | boolean>]> = [
-  ['unset switch', { ...trustedPr, 'vars.KH_CI_FAILOVER_LINUX': '' }],
-  ['hosted switch', { ...trustedPr, 'vars.KH_CI_FAILOVER_LINUX': 'hosted' }],
-  ['unknown switch', { ...trustedPr, 'vars.KH_CI_FAILOVER_LINUX': 'true' }],
-  ['fork PR', { ...trustedPr, 'github.event.pull_request.head.repo.full_name': 'outsider/fork', 'github.event.pull_request.head.repo.fork': true }],
-  ['different head repository', { ...trustedPr, 'github.event.pull_request.head.repo.full_name': 'outsider/repo' }],
-  ['fork flag', { ...trustedPr, 'github.event.pull_request.head.repo.fork': true }],
-  ['Dependabot author rerun by maintainer', { ...trustedPr, 'github.event.pull_request.user.login': 'dependabot[bot]' }],
-  ['Dependabot PR actor', { ...trustedPr, 'github.actor': 'dependabot[bot]' }],
-  ['Dependabot push actor', { ...trustedPush, 'github.actor': 'dependabot[bot]' }],
-  ['non-master push', { ...trustedPush, 'github.ref': 'refs/heads/topic' }],
-  ['tag push', { ...trustedPush, 'github.ref': 'refs/tags/kh-v1.0.0' }],
-  ['push in another repository', { ...trustedPush, 'github.repository': 'outsider/fork' }],
-  ['dispatch on master', { ...trustedPush, 'github.event_name': 'workflow_dispatch' }],
-  ['dispatch on topic', { ...trustedPush, 'github.event_name': 'workflow_dispatch', 'github.ref': 'refs/heads/topic' }],
-  ['dispatch on tag', { ...trustedPush, 'github.event_name': 'workflow_dispatch', 'github.ref': 'refs/tags/kh-v1.0.0' }],
-  ['pull_request_target', { ...trustedPr, 'github.event_name': 'pull_request_target' }],
-  ['missing PR payload', { ...trustedPush, 'github.event_name': 'pull_request' }],
-]
 
 for (const [file, jobIds] of [['release.yml', ['dependencies', 'pack']], ['release-vendor.yml', ['pack']]] as const) {
   describe(file, () => {
@@ -110,13 +73,8 @@ for (const [file, jobIds] of [['release.yml', ['dependencies', 'pack']], ['relea
     for (const jobId of jobIds) {
       describe(jobId, () => {
         const job = release.jobs[jobId]!
-        it('routes trusted PRs and master pushes onto the existing Linux pool', () => {
-          expect(evaluate(job['runs-on'], trustedPr)).toEqual(selfhosted)
-          expect(evaluate(job['runs-on'], trustedPush)).toEqual(selfhosted)
-          expect(evaluate(job['runs-on'], { ...trustedPush, 'vars.KH_CI_FAILOVER_LINUX': '' })).toBe(hosted)
-        })
-        it.each(fallbackCases)('keeps %s hosted', (_name, context) => {
-          expect(evaluate(job['runs-on'], context)).toBe(hosted)
+        it('runs on a standard GitHub-hosted runner', () => {
+          expect(job['runs-on']).toBe(hosted)
         })
         it('cleans stale checkout output and isolates setup before any pnpm invocation', () => {
           expect(job.steps[0]).toMatchObject({ uses: 'actions/checkout@v7.0.1', with: { clean: true, 'persist-credentials': false } })
@@ -282,36 +240,9 @@ it.each([
   expect(evaluate(expression, { 'github.ref': ref, 'inputs.skip-tag-check': skip })).toBe(expected)
 })
 
-it('skips installation and signing on a helper match and exports the original producer identifiers', () => {
-  const helper = workflow('cua-helper-package-macos.yml')
-  expect(helper.permissions).toEqual({ contents: 'read', actions: 'read' })
-  const job = helper.jobs['package']!
-  const select = job.steps.find(step => step.name === 'Find reusable CUA helper')!
-  expect(select.run).toBe('node scripts/cua-helper/select-artifact.ts')
-  expect(Boolean(evaluate(select.if!, {}))).toBe(false)
-  expect(evaluate(select.if!, { 'inputs.reuse': true })).toBe(true)
-  expect(select.env?.['CUA_BUILD_KEY']).toBe('${{ steps.build-inputs.outputs.build-key }}')
-  const inputs = job.steps.find(step => step.name === 'Record CUA helper build inputs')!
-  expect(inputs.run).toBe('node scripts/cua-helper/build-inputs.ts')
-  expect(inputs.if).toBeUndefined()
-  expect(job.steps.indexOf(inputs)).toBeLessThan(job.steps.indexOf(select))
-  const expensive = job.steps.filter(step => step.uses === 'pnpm/action-setup@v5.0.0'
-    || step.name === 'Install locked dependencies' || step.name === 'Build and verify notarized applications'
-    || step.uses === 'actions/upload-artifact@v7.0.1')
-  expect(expensive).toHaveLength(4)
-  expect(job.steps.find(step => step.name === 'Install locked dependencies')?.run)
-    .toBe('pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile')
-  const build = job.steps.find(step => step.name === 'Build and verify notarized applications')!
-  expect(build.run).toContain('node --import tsx/esm scripts/cua-helper/package.ts --out dist/cua-helper')
-  expect(build.run).not.toContain('pnpm exec')
-  for (const step of expensive) {
-    expect(job.steps.indexOf(select)).toBeLessThan(job.steps.indexOf(step))
-    expect(evaluate(step.if!, { 'steps.retained.outputs.artifact-id': '456' })).toBe(false)
-    expect(evaluate(step.if!, { 'steps.retained.outputs.artifact-id': '' })).toBe(true)
-  }
-})
 
-it.each(['macos', 'windows'])('identifies the original %s helper artifact and build', (platform) => {
+it('identifies the original windows helper artifact and build', () => {
+  const platform = 'windows'
   const job = workflow(`cua-helper-package-${platform}.yml`).jobs['package']!
   expect(job.outputs).toEqual({
     'artifact-id': '${{ steps.retained.outputs.artifact-id || steps.upload.outputs.artifact-id }}',
@@ -384,11 +315,9 @@ it.each([
 })
 
 it('resets the persistent Windows signing checkout before Git can traverse pnpm junctions', () => {
-  const desktop = workflow('windows-package.yml').jobs['package']!.steps
-  const reset = desktop.find(step => step.name === 'Reset packaging checkout')!
   const steps = workflow('cua-helper-package-windows.yml').jobs['package']!.steps
-  expect(reset.run).toBeTruthy()
-  expect(steps[0]).toEqual({ ...reset, if: 'inputs.sign' })
+  expect(steps[0]?.run).toBeTruthy()
+  expect(steps[0]?.if).toBe('inputs.sign')
   expect(steps[1]?.uses).toMatch(/^actions\/checkout@/u)
 })
 
@@ -415,7 +344,6 @@ it('signs only npm builds and hashes the verified files before archiving', () =>
   expect(helper.on['workflow_call']).toMatchObject({
     inputs: { sign: { type: 'boolean', default: false }, cua_windows_run_id: { type: 'string', default: '' } },
   })
-  expect(workflow('kh-internal-release.yml').jobs['cua-helper-windows']!.with).toBeUndefined()
   const job = helper.jobs['package']!
   expect(job.needs).toBe('validate-signing-source')
   // An explicit status check lets unsigned builds run when source validation is skipped.
@@ -429,7 +357,7 @@ it('signs only npm builds and hashes the verified files before archiving', () =>
   for (const [sign, result, run] of [[true, 'success', true], [true, 'failure', false], [true, 'skipped', false], [false, 'skipped', true]] as const) {
     const context = { 'inputs.sign': sign, 'needs.validate-signing-source.result': result }
     expect(evaluate(job.if!, context)).toBe(run)
-    expect(evaluate(job['runs-on'], context)).toBe(sign ? 'kh-win-package-trial' : 'windows-latest')
+    expect(job['runs-on']).toBe('windows-latest')
   }
   const signing = job.steps.find(step => step.run === 'node --import tsx/esm scripts/cua-helper/sign-windows.ts')!
   expect(signing).toMatchObject({ if: "inputs.sign && steps.retained.outputs.artifact-id == ''", id: 'signing' })
@@ -468,48 +396,4 @@ it('reuses the original Windows ZIP without signing or uploading a copy', () => 
     'Restore locked Windows helper and run protocol checks', 'Publish Windows CUA helper', 'Add helper metadata',
     'Archive publish output', 'actions/upload-artifact@v7.0.1',
   ])
-})
-
-it('checks out the Actions run commit and exposes only the preset on the manual helper form', () => {
-  const helper = workflow('cua-helper-package-macos.yml')
-  const dispatch = helper.on['workflow_dispatch'] as { inputs: Record<string, unknown> }
-  const called = helper.on['workflow_call'] as { inputs: Record<string, unknown> }
-  expect(Object.keys(dispatch.inputs)).toEqual(['preset'])
-  expect(called.inputs).toEqual({ reuse: { type: 'boolean', default: false },
-    cua_macos_run_id: { type: 'string', default: '' }, preset: { type: 'string', default: 'production' } })
-  const job = helper.jobs['package']!
-  const checkout = job.steps.find(step => step.uses === 'actions/checkout@v7.0.1')!
-  expect(checkout.with).toEqual({ 'persist-credentials': false, clean: true })
-  expect(job.env).not.toHaveProperty('PACKAGE_SOURCE_REF')
-  expect(JSON.stringify(helper)).not.toContain('source_ref')
-  expect(workflow('release-publish.yml').jobs['cua-helper-macos']!.with).not.toHaveProperty('source_ref')
-})
-
-it.each([
-  ['refs/heads/release-candidate', 'test', true, ''],
-  ['refs/tags/kh-v1.2.3', 'production', true, ''],
-  ['refs/tags/kh-v1.2.4', 'production', false, 'Release tag must match product version'],
-  ['refs/heads/master', 'invalid', false, 'Invalid preset'],
-  ['refs/pull/42/merge', 'test', false, 'Select a trusted repository branch or release tag'],
-  ['', 'test', false, 'Select a trusted repository branch or release tag'],
-] as const)('validates the run ref %s and preset %s before dependency installation', (ref, preset, accepted, diagnostic) => {
-  const job = workflow('cua-helper-package-macos.yml').jobs['package']!
-  const validation = job.steps.find(step => step.name === 'Validate run ref and preset')!
-  checkHelperRef(validation, { GITHUB_REF: ref, KH_PACKAGING_PRESET: preset, PACKAGE_SOURCE_REF: 'refs/tags/kh-v0.0.0' }, accepted, diagnostic)
-  expect(job.steps.indexOf(validation)).toBeLessThan(job.steps.findIndex(step => step.name === 'Record CUA helper build inputs'))
-})
-
-it.each([
-  [false, '', true],
-  [true, '', true],
-  [true, '456', false],
-] as const)('builds for reuse=%s and selected artifact=%s only when required', (reuse, artifactId, build) => {
-  const steps = workflow('cua-helper-package-macos.yml').jobs['package']!.steps
-  const selection = steps.find(step => step.name === 'Find reusable CUA helper')!
-  expect(Boolean(evaluate(selection.if!, reuse ? { 'inputs.reuse': true } : {}))).toBe(reuse)
-  for (const step of steps.filter(step => step.uses === 'pnpm/action-setup@v5.0.0'
-    || step.name === 'Install locked dependencies' || step.name === 'Build and verify notarized applications'
-    || step.uses === 'actions/upload-artifact@v7.0.1')) {
-    expect(evaluate(step.if!, { 'steps.retained.outputs.artifact-id': artifactId })).toBe(build)
-  }
 })

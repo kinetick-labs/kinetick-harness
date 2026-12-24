@@ -51,7 +51,7 @@ jobs:
   package:
     needs: validate-signing-source
     if: ${{ !cancelled() && (!inputs.sign || needs.validate-signing-source.result == 'success') }}
-    runs-on: ${{ inputs.sign && 'kh-win-package-trial' || 'windows-latest' }}
+    runs-on: windows-latest
     concurrency:
       group: ${{ inputs.sign && 'ci4web-package' || format('cua-windows-{0}-{1}', github.run_id, github.run_attempt) }}
       queue: max
