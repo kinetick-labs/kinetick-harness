@@ -169,6 +169,10 @@
     - id: working-directory
       name: '@kinetick-labs/kh-working-directory'
 
+    # Required runtime context naming the Session's working directory.
+    - id: working-directory-context
+      name: '@kinetick-labs/kh-working-directory-context'
+
     - id: session-projection
       name: '@kinetick-labs/kh-session-projection'
 
