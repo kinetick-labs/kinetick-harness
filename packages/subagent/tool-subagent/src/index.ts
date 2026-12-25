@@ -89,17 +89,12 @@ export const Config: z<Config> = z.object({
   modelSelection: z.boolean().default(false),
   modelDiscovery: z.boolean().default(false),
   // Prevent Schemastery from materializing omitted agentOptions as `{}`.
-  agentOptions: z.object({
+  agentOptions: (z.object({
     provider: z.string(),
     model: z.string(),
     reasoningEffort: z.string().min(1) as z<ReasoningEffortId | undefined>,
     maxTokens: z.number().step(1).min(1).max(Number.MAX_SAFE_INTEGER),
-  }).default(undefined as unknown as {
-    provider: string
-    model: string
-    reasoningEffort: ReasoningEffortId
-    maxTokens: number
-  }),
+  }) as z<AgentOptions>).default(undefined as unknown as AgentOptions),
   agentPreset: z.string().min(1),
   allowedAgentPresets: (z.array(z.string().min(1)).min(1) as z<string[] | undefined>).default(undefined),
   maxDepth: z.union([z.natural().max(Number.MAX_SAFE_INTEGER), z.const('provider-managed' as const)]),

@@ -57,7 +57,7 @@ it('omits unknown directories and follows metadata, locale and applications with
   expect(menu.source.getSnapshot()[0]?.children?.map(row => row.label)).toEqual(['Finder', 'Cursor'])
   b.controller.choose('cursor')
   expect(menu.source.getSnapshot()[0]?.children?.map(row => row.label)).toEqual(['Finder', 'Cursor'])
-  b.locale.setLocale('zh')
+  if (!b.locale.getLocale().locales.some(l => l.id === 'zh')) b.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); b.locale.setLocale('zh')
   expect(menu.source.getSnapshot()[0]?.label).toBe('在应用中打开')
   expect(header.source.getSnapshot()[0]?.children?.[1]?.label).toBe('Cursor')
   b.controller.apps.set(['cursor', 'unknown', 'finder'])

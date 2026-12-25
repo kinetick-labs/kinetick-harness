@@ -21,6 +21,7 @@ import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { Modal } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsRenderFactories, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import { SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { apply, inject } from '@kinetick-labs/kh-client-ui-workspace/client'
 
@@ -85,6 +86,7 @@ async function bench(): Promise<SlotTestRuntime> {
   // to be there for ui-workspace's inject to settle.
   runtime.remote.provideNamespaces({ directoryPicker: {} })
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   // Startup restoration opens a blank in the seeded Workspace; the picker

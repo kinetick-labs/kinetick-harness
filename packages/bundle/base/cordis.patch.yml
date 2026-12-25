@@ -79,13 +79,10 @@
     - id: agent
       name: '@kinetick-labs/kh-agent'
 
-    # The transport-independent default for Agents created by entry points.
-    # Settings may supply a saved selection; consumers read it at creation time.
+    # Shipped profiles configure no default: currentSelection() stays undefined,
+    # and headless refuses to start a task until a patch sets one.
     - id: agent-default-model
       name: '@kinetick-labs/kh-agent-default-model'
-      config:
-        provider: deepseek-official
-        model: deepseek-flash
 
     - id: jobs
       name: '@kinetick-labs/kh-jobs-local'
@@ -479,6 +476,7 @@
 
     - id: web-search-deepseek
       name: '@kinetick-labs/kh-web-search-deepseek'
+      disabled: true
       config:
         apiKeyEnv: DEEPSEEK_API_KEY
 

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 /** Viewer-owned lineage markers alongside the shared Session menu. */
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { Context } from '@deepseek-ai/cordis'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
@@ -29,6 +30,7 @@ async function bench() {
     'sidebar.session.row.leading': { kind: 'list', scope: 'root' },
   } } as never, () => null)
   const locale = new LocaleRuntime(ctx)
+  addZhTestLocale(locale)
   locale.setLocale('zh')
   ctx.provide('locale', locale)
   locale.register(NS, { zh, en })

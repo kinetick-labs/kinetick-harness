@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 /**
@@ -48,6 +49,7 @@ async function createRuntime(): Promise<SlotTestRuntime> {
   const directoryPicker = {}
   runtime.remote.provideNamespaces({ directoryPicker })
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   await runtime.mount({ inject: [...injectMenus], apply: applyMenus }, syncedConfig({ resolutionTimeoutMs: 1000 }))

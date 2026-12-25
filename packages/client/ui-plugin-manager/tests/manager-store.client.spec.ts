@@ -740,7 +740,7 @@ describe('PluginManagerController', () => {
     let enabled = false
     const shipped: BundleInfo = { ...BUNDLE, name: '@acme/shipped-exploration', installed: false, official: true,
       availability: 'installation', optional: true, removable: false, listedByDefault: false }
-    const { plugins, face, state, controller, track } = bench({
+    const { plugins, face, state, controller } = bench({
       listBundles: vi.fn(() => Promise.resolve(ok([{ ...shipped, enabled }]))),
       setBundleEnabled: vi.fn(() => { enabled = true; return Promise.resolve(ok(APPLIED)) }),
     })
@@ -753,7 +753,6 @@ describe('PluginManagerController', () => {
     expect(plugins.setBundleEnabled).not.toHaveBeenCalled()
     face.closeInstall()
     expect(enabled).toBe(false)
-    expect(track).toHaveBeenCalledWith('install_plugin_result', expect.objectContaining({ error_reason: 'user_cancelled' }))
     face.openInstall()
     face.editInstallSpec(shipped.name)
     face.runInstall()
@@ -765,7 +764,6 @@ describe('PluginManagerController', () => {
     expect(state().highlight).toBe(shipped.name)
     expect(plugins.inspect).not.toHaveBeenCalled()
     expect(plugins.installBundle).not.toHaveBeenCalled()
-    expect(track).toHaveBeenCalledWith('install_plugin_result', expect.objectContaining({ is_success: true, plugin_name: shipped.name }))
     // The same name cannot start another activation after it is enabled.
     face.openInstall()
     face.editInstallSpec(shipped.name)
@@ -2028,14 +2026,14 @@ it('installs an absent Official entry directly at the host target and enables it
   expect(state().install.subject).toMatchObject({ selection: true, saveExact: true, version: '2.0.0' })
 })
 
-it.each(['before', 'after'] as const)('reports one Official toggle when inventory refresh finishes %s installation', async (order) => {
+it.each(['before', 'after'] as const)('completes an Official toggle once when inventory refresh finishes %s installation', async (order) => {
   const installing = deferred<ReturnType<typeof ok<ChangeResult>>>()
   const refreshing = deferred<ReturnType<typeof ok<BundleInfo[]>>>()
   const installed: BundleInfo = { ...CATALOG, availability: 'profile', installed: true, enabled: true, removable: true, version: '2.0.0' }
   const result = ok({ ...APPLIED, bundle: CATALOG.name })
   const listBundles = vi.fn().mockResolvedValue(ok([installed]))
     .mockResolvedValueOnce(ok([CATALOG])).mockReturnValueOnce(refreshing.promise)
-  const { controller, face, state, started, track } = bench({ listBundles, installBundle: vi.fn(() => installing.promise) })
+  const { controller, face, state, started, plugins } = bench({ listBundles, installBundle: vi.fn(() => installing.promise) })
   const reads: Promise<void>[] = []
   onTestFinished(async () => { installing.resolve(result); refreshing.resolve(ok([installed])); await Promise.all(reads) })
   await controller.load()
@@ -2051,13 +2049,10 @@ it.each(['before', 'after'] as const)('reports one Official toggle when inventor
   }
   installing.resolve(result)
   await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-  expect(track.mock.calls.filter(([event]) => event === 'plugin_toggle')).toEqual([['plugin_toggle', {
-    plugin_name: CATALOG.name, plugin_type: 'bundle', is_enabled: true, is_builtin: false,
-  }]])
   refreshing.resolve(ok([installed]))
   await refresh
   await controller.load()
-  expect(track.mock.calls.filter(([event]) => event === 'plugin_toggle')).toHaveLength(1)
+  expect(plugins.installBundle).toHaveBeenCalledOnce()
 })
 
 it.each([true, false])('updates an Official entry with enabled=%s by removing it, then using the same exact installer', async (enabled) => {

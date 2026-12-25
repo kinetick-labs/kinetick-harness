@@ -6,6 +6,7 @@ import type { DirectoryListing } from '@kinetick-labs/kh-api-remotes/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { DirectoryFlowOwnerProps } from '@kinetick-labs/kh-client-ui-workspace/client'
 import { apply, inject } from '../src/client/index.ts'
 import { BrowseDirectoryFlow, DirectoryBrowserDialog } from '../src/client/flow.ts'
@@ -33,7 +34,9 @@ const homeListing: DirectoryListing = {
 async function bench() {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
-  ctx.provide('locale', new LocaleRuntime(ctx))
+  const locale = new LocaleRuntime(ctx)
+  addZhTestLocale(locale)
+  ctx.provide('locale', locale)
   const listDirectory = vi.fn(async (): Promise<DirectoryListing> => homeListing)
   const createDirectory = vi.fn(async (path: string, name: string) => `${path}/${name}`)
   ctx.provide('uiWorkspace', { listDirectory, createDirectory } as never)
@@ -44,7 +47,9 @@ async function bench() {
 async function runtimeBench() {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
-  runtime.ctx.provide('locale', new LocaleRuntime(runtime.ctx))
+  const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
+  runtime.ctx.provide('locale', locale)
   const listDirectory = vi.fn(async (): Promise<DirectoryListing> => homeListing)
   const createDirectory = vi.fn(async (path: string, name: string) => `${path}/${name}`)
   runtime.ctx.provide('uiWorkspace', { listDirectory, createDirectory } as never)

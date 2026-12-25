@@ -3,7 +3,7 @@
 
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, fireEvent } from '@testing-library/react'
-import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale, SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-experimental-inspector/client'
@@ -41,6 +41,7 @@ async function createRuntime(): Promise<{ runtime: SlotTestRuntime; locale: Loca
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
@@ -241,6 +242,7 @@ it('sorts Factory roots and Slot children lexicographically', async () => {
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
@@ -277,6 +279,7 @@ it('expands React-derived identity and render props for an occurrence', async ()
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')

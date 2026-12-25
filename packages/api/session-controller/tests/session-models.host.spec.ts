@@ -130,9 +130,9 @@ async function harness(logged?: {
   }
   const projection = await ctx.sessionProjections.register(modelSelectionProjectionDefinition)
   const options = {
-    get provider() { return ctx.agentDefaultModel.currentSelection().provider },
-    get model() { return ctx.agentDefaultModel.currentSelection().model },
-    get reasoningEffort() { return ctx.agentDefaultModel.currentSelection().reasoningEffort },
+    get provider() { return ctx.agentDefaultModel.currentSelection()?.provider },
+    get model() { return ctx.agentDefaultModel.currentSelection()?.model },
+    get reasoningEffort() { return ctx.agentDefaultModel.currentSelection()?.reasoningEffort },
   }
   const agent = {
     id: session.id,
@@ -613,7 +613,8 @@ describe('Web session model selection', () => {
     expect(admitted).toMatchObject({ ok: true, value: { accepted: true } })
     expect(followup).toHaveBeenCalledOnce()
     const saved = currentSelection(ctx, sessionId)
-    expect(await ctx.llm.isModelInCatalog(saved.provider, saved.model)).toBe(false)
+    expect(saved).toBeDefined()
+    expect(await ctx.llm.isModelInCatalog(saved!.provider, saved!.model)).toBe(false)
 
     expect(await remote.selectModel(request({
       sessionId, provider: 'deepseek-official', model: 'unlisted-but-served',

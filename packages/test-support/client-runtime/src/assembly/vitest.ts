@@ -4,6 +4,7 @@ import { RemoteMock, type MockedRemote } from '@kinetick-labs/kh-remote-mock'
 import type { AssemblyPlan } from './roster.ts'
 import { remoteDefaultResponses } from './remote-default-responses.ts'
 import { TestClient, type TestClientOptions } from './test-client.ts'
+import { addZhTestLocale } from '../locale-test-zh.ts'
 
 /** Per-test controls; configure the mock before awaiting `start()`. */
 export interface ClientTestFixtures {
@@ -42,7 +43,13 @@ export function createClientTest(plan: AssemblyPlan, options: TestClientOptions 
       const start = (): Promise<TestClient> => {
         if (closed) return Promise.reject(new Error('client-test-runtime: start() called after its test fixture closed'))
         if (pending === undefined) {
-          pending = TestClient.start(plan, mock, options)
+          pending = TestClient.start(plan, mock, options).then((client) => {
+            const locale = client.ctx.get('locale')
+            if (locale !== undefined && typeof (locale as { addLanguage?: unknown }).addLanguage === 'function') {
+              addZhTestLocale(locale)
+            }
+            return client
+          })
           // Startup belongs to the caller; keep a rejection handler attached until teardown can await it.
           void pending.catch(() => undefined)
         }

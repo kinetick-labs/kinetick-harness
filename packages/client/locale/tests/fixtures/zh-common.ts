@@ -1,4 +1,4 @@
-/** zh base dictionary for the common namespace: cross-feature standard words. */
+/** Test-only Chinese common dictionary fixture for localized layout specs. */
 export const zh = {
   'ok': '确定',
   'cancel': '取消',

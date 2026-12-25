@@ -2,6 +2,7 @@
 /** Session Inspector's Sidebar page follows slot and plugin lifetimes. */
 
 import { Context } from '@deepseek-ai/cordis'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { SidebarRightTabRegistry } from '@kinetick-labs/kh-client-ui-sidebar-right/src/client/tab-registry.ts'
@@ -23,7 +24,9 @@ import { en, zh } from '../src/client/locales.ts'
 async function fixture(services?: { sessions: object; uiConversation: object; uiSession: object }) {
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose() })
-  ctx.provide('locale', new LocaleRuntime(ctx))
+  const locale = new LocaleRuntime(ctx)
+  addZhTestLocale(locale)
+  ctx.provide('locale', locale)
   ctx.provide('sessions', services?.sessions ?? {})
   ctx.provide('uiConversation', services?.uiConversation ?? {})
   ctx.provide('uiSession', services?.uiSession ?? {})

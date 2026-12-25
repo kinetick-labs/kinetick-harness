@@ -1,7 +1,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { RemoteError, TestRemote } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale, RemoteError, TestRemote } from '@kinetick-labs/kh-client-test-runtime'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { TeamModePane, TeamModeToggle, type TeamModePaneInjected } from '../src/client/TeamModeToggle.tsx'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
@@ -17,7 +17,9 @@ import { brandString } from '@kinetick-labs/kh-brand'
 async function bench() {
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
-  ctx.provide('locale', new LocaleRuntime(ctx))
+  const localeRuntime = new LocaleRuntime(ctx)
+  addZhTestLocale(localeRuntime)
+  ctx.provide('locale', localeRuntime)
   await ctx.plugin(SlotRegistry).await()
   const collapseHeader = ctx.slots.register({
     name: 'root',
@@ -84,7 +86,7 @@ describe('task-board browser plugin', () => {
     expect(initial).toHaveLength(1)
     expect(initial[0]).toMatchObject({ id: 'task-1', status: 'running', text: 'Build', action: { kind: 'expand' } })
     expect(snapshot.getSnapshot()).toBe(initial)
-    b.ctx.locale.setLocale('zh')
+    if (!b.ctx.locale.getLocale().locales.some(l => l.id === 'zh')) b.ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); b.ctx.locale.setLocale('zh')
     expect(onChange).toHaveBeenCalledTimes(1)
     expect(activity.title()).toBe('共享任务')
     off()

@@ -1,9 +1,8 @@
-import { SHIPPED_LOCALE_IDS } from '../../../../scripts/shipped-locales.ts'
 /** locale apply wiring: service + dictionaries provision, declaration-aware
  * Language row registration, snapshot projection into the row store, and
  * recovery after an HMR collapse of the declaring entry. */
 import { Context } from '@deepseek-ai/cordis'
-import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { apply as settingsApply, inject as settingsInject } from '@kinetick-labs/kh-client-ui-settings/client'
 import { TestRemote } from '@kinetick-labs/kh-client-test-runtime'
@@ -95,11 +94,14 @@ describe('locale apply', () => {
     const fiber = b.ctx.plugin({ inject: [...inject], apply })
     try {
       expect(b.ctx.get('locale')).toBeUndefined()
-      ready.resolve({ languages: ['en-US'], preference: 'zh' })
+      ready.resolve({ languages: ['en-US'], preference: 'en' })
       await fiber.await()
       const locale = b.ctx.get('locale') as LocaleRuntime
-      expect(locale.getSnapshot().active).toBe('zh')
-      expect(onChange).toHaveBeenLastCalledWith('zh')
+      expect(locale.getSnapshot().active).toBe('en')
+      expect(onChange).toHaveBeenLastCalledWith('en')
+      locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      locale.setLocale('ja')
+      expect(onChange).toHaveBeenLastCalledWith('ja')
       locale.setLocale('en')
       expect(onChange).toHaveBeenLastCalledWith('en')
       await fiber.dispose()
@@ -127,12 +129,10 @@ describe('locale apply', () => {
     await before.ctx.plugin({ inject: [...inject], apply }).await()
     const locale = before.ctx.get('locale') as LocaleRuntime
     // Base dictionaries are registered: the (ns, locale) seats are occupied.
-    expect(() => locale.register('common', 'zh', {})).toThrow('already has locale')
     expect(() => locale.register('common', 'en', {})).toThrow('already has locale')
     // The lane has no jsdom `window`, so detection never runs and a fresh
-    // service opens on FALLBACK_LOCALE (en); read the zh side explicitly.
-    locale.setLocale('zh')
-    expect(locale.bind(SETTINGS_NS)('language.title')).toBe('语言')
+    // service opens on FALLBACK_LOCALE (en).
+    expect(locale.bind(SETTINGS_NS)('language.title')).toBe('Language')
     const entry = before.slots.entries(SLOT).find(e => e.component === LanguageRow)!
     expect(entry.options).toMatchObject({ id: 'language', order: 0 })
 
@@ -156,15 +156,15 @@ describe('locale apply', () => {
     const { entry, instance, face } = faceOf(b.slots)
     // The inject-time re-sync sealed the init window: the mirror is current.
     expect(instance.getSnapshot().active).toBe('en')
-    expect(instance.getSnapshot().options.map(o => o.id).sort()).toEqual([...SHIPPED_LOCALE_IDS].sort())
+    expect(instance.getSnapshot().options.map(o => o.id)).toEqual(['en'])
     // Copy rides the standard locale seat: the entry declares the namespace.
     expect(entry.locale).toBe(SETTINGS_NS)
     expect(locale.bind(SETTINGS_NS)('language.title')).toBe('Language')
 
-    face.setLocale('zh')
-    expect(locale.getLocale().active).toBe('zh')
-    expect(instance.getSnapshot().active).toBe('zh')
-    expect(locale.bind(SETTINGS_NS)('language.title')).toBe('语言')
+    face.setLocale('en')
+    expect(locale.getLocale().active).toBe('en')
+    expect(instance.getSnapshot().active).toBe('en')
+    expect(locale.bind(SETTINGS_NS)('language.title')).toBe('Language')
     await vi.waitFor(() => { expect(b.mutate).toHaveBeenCalledTimes(2) })
   })
 
@@ -177,56 +177,18 @@ describe('locale apply', () => {
     const languagePack = b.ctx.plugin({
       inject: ['locale'],
       apply: packCtx => packCtx.effect(
-        () => packCtx.locale.addLanguage({ id: 'it', label: 'Italiano', fallback: 'en' }),
+        () => packCtx.locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' }),
         'test language pack registration',
       ),
     })
     await languagePack.await()
     expect(instance.getSnapshot().options).toEqual([
-      { id: 'zh', label: '中文' },
       { id: 'en', label: 'English' },
       { id: 'ja', label: '日本語' },
-      { id: 'es', label: 'Español' },
-      { id: 'fr', label: 'Français' },
-      { id: 'de', label: 'Deutsch' },
-      { id: 'ru', label: 'Русский' },
-      { id: 'pt', label: 'Português' },
-      { id: 'it', label: 'Italiano' },
     ])
 
     await languagePack.dispose()
-    expect(instance.getSnapshot().options.map(option => option.id)).toEqual(['zh', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'])
-  })
-
-  it.each([
-    ['ja', '日本語', '言語', 'キャンセル'],
-    ['es', 'Español', 'Idioma', 'Cancelar'],
-    ['fr', 'Français', 'Langue', 'Annuler'],
-    ['de', 'Deutsch', 'Sprache', 'Abbrechen'],
-    ['ru', 'Русский', 'Язык', 'Отмена'],
-    ['pt', 'Português', 'Idioma', 'Cancelar'],
-  ])('restores %s from the Host and releases its language and dictionaries on unload', async (id, label, languageTitle, cancel) => {
-    const b = await bench(id)
-    onTestFinished(() => b.ctx.fiber.dispose())
-    declareItems(b.slots)
-    const fiber = b.ctx.plugin({ inject: [...inject], apply })
-    await fiber.await()
-    const locale = b.ctx.get('locale') as LocaleRuntime
-    const { instance, face } = faceOf(b.slots)
-    expect(instance.getSnapshot().active).toBe(id)
-    expect(locale.bind(SETTINGS_NS)('language.title')).toBe(languageTitle)
-    expect(locale.bind('common')('cancel')).toBe(cancel)
-    face.setLocale('en')
-    face.setLocale(id)
-    await vi.waitFor(() => { expect(b.mutate).toHaveBeenCalledTimes(2) })
-    expect(b.mutate.mock.calls.at(-1)?.[1]).toEqual([{ op: 'set', path: ['preference'], value: id }])
-    await fiber.dispose()
-    expect(locale.getSnapshot().locales.map(option => option.id)).toEqual(['zh', 'en'])
-    expect(() => { locale.setLocale(id) }).toThrow('not registered')
-    const remove = locale.addLanguage({ id, label, fallback: 'en' })
-    locale.setLocale(id)
-    expect(locale.bind('common')('cancel')).toBe('cancel')
-    remove()
+    expect(instance.getSnapshot().options.map(option => option.id)).toEqual(['en'])
   })
 
   it('loads and refreshes the explicit Host preference after nonblocking activation', async () => {
@@ -235,21 +197,22 @@ describe('locale apply', () => {
     // through the document invalidation, exactly as production announces one.
     // Preference must differ from the provisional locale (FALLBACK_LOCALE = en
     // with no window), or clearing it below would be unobservable.
-    b.setHostPreference('zh')
-    b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])
     declareItems(b.slots)
     await b.ctx.plugin({ inject: [...inject], apply }).await()
     const locale = b.ctx.get('locale') as LocaleRuntime
-    await vi.waitFor(() => { expect(locale.getLocale().active).toBe('zh') })
+    locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+    b.setHostPreference('ja')
+    b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])
+    await vi.waitFor(() => { expect(locale.getLocale().active).toBe('ja') })
     // Cleared preference falls back to the provisional locale.
     b.setHostPreference(undefined)
     b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])
     await vi.waitFor(() => { expect(locale.getLocale().active).toBe('en') })
-    // Re-selecting zh after the clear is an explicit pick of the provisional
+    // Re-selecting en after the clear is an explicit pick of the provisional
     // value and must persist as a written preference.
-    b.setHostPreference('zh')
+    b.setHostPreference('en')
     b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])
-    await vi.waitFor(() => { expect(locale.getLocale().active).toBe('zh') })
+    await vi.waitFor(() => { expect(locale.getLocale().active).toBe('en') })
     expect(b.describe).toHaveBeenCalledTimes(4)
   })
 

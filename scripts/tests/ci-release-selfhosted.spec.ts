@@ -143,29 +143,14 @@ it('keeps vendor publication manual and entirely hosted', () => {
   expect(Object.keys(publish.on)).toEqual(['workflow_dispatch'])
   for (const job of Object.values(publish.jobs)) expect(job['runs-on']).toBe(hosted)
 })
-it('keeps KH publication manual, selects the macOS and signed Windows helpers', () => {
+it('keeps KH publication manual and hosted on Linux only', () => {
   const publish = workflow('release-publish.yml')
   expect(Object.keys(publish.on)).toEqual(['workflow_dispatch'])
-  const helper = publish.jobs['cua-helper-macos']!
-  expect(helper).toEqual({
-    if: "startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check",
-    uses: './.github/workflows/cua-helper-package-macos.yml',
-    with: { reuse: true, preset: 'production', cua_macos_run_id: '${{ inputs.cua_macos_run_id }}' },
-  })
-  expect(publish.jobs['cua-helper-windows']).toEqual({
-    if: helper.if, uses: './.github/workflows/cua-helper-package-windows.yml',
-    with: { sign: true, cua_windows_run_id: '${{ inputs.cua_windows_run_id }}' },
-  })
-  expect(publish.on['workflow_dispatch']).toMatchObject({ inputs: { cua_windows_run_id: { type: 'string', default: '' } } })
-  for (const [name, job] of Object.entries(publish.jobs)) {
-    if (name !== 'cua-helper-macos' && name !== 'cua-helper-windows') expect(job['runs-on']).toBe(hosted)
-  }
-  expect(JSON.stringify(publish)).not.toContain('cua_run_attempt')
-  expect(publish.on['workflow_dispatch']).toMatchObject({ inputs: { 'skip-tag-check': {
-    description: 'Skip release tag validation for the selected ref; other publication checks still apply.',
-  } } })
-  expect(publish.jobs['pack']!.needs).toEqual(['cua-helper-macos', 'cua-helper-windows'])
-  expect(publish.jobs['pack']!.if).toBeUndefined()
+  expect(Object.keys(publish.jobs)).toEqual(['dispatch-python', 'dispatch-docs', 'pack', 'publish'])
+  for (const job of Object.values(publish.jobs)) expect(job['runs-on']).toBe(hosted)
+  expect(Object.keys((publish.on['workflow_dispatch'] as { inputs: Record<string, unknown> }).inputs)).toEqual(['skip-tag-check', 'publish-python', 'deploy-docs'])
+  expect(JSON.stringify(publish)).not.toMatch(/cua-helper|cua_macos_run_id|cua_windows_run_id/)
+  expect(publish.jobs['pack']!.needs).toBeUndefined()
   expect(publish.jobs['publish']!.needs).toBe('pack')
 })
 
@@ -231,16 +216,6 @@ it.skipIf(process.platform === 'win32').each(companions)(
   },
 )
 
-it.each([
-  ['refs/tags/kh-v0.2.1-rc.4', false, true],
-  ['refs/heads/master', false, false],
-  ['refs/heads/master', true, true],
-] as const)('gates helper selection for ref %s, skip=%s', (ref, skip, expected) => {
-  const expression = workflow('release-publish.yml').jobs['cua-helper-macos']!.if!
-  expect(evaluate(expression, { 'github.ref': ref, 'inputs.skip-tag-check': skip })).toBe(expected)
-})
-
-
 it('identifies the original windows helper artifact and build', () => {
   const platform = 'windows'
   const job = workflow(`cua-helper-package-${platform}.yml`).jobs['package']!
@@ -254,36 +229,15 @@ it('identifies the original windows helper artifact and build', () => {
   expect(upload?.with?.name).toBe(name)
 })
 
-it.each([
-  ['macos', 'dist/cua-helper', 'Stage verified macOS helper applications'],
-  ['windows', 'dist/cua-helper-windows', 'Stage Windows CUA helper'],
-])('stages the selected %s artifact after building and before packing', (platform, path, stageName) => {
+it('packs the kh tarballs on hosted Linux without CUA helper staging', () => {
   const publish = workflow('release-publish.yml')
-  expect(publish.permissions).toEqual({ contents: 'read', actions: 'read' })
+  expect(publish.permissions).toEqual({ contents: 'read' })
   const pack = publish.jobs['pack']!
-  expect(pack.permissions).toEqual({ contents: 'read', actions: 'read' })
-  const download = pack.steps.find(step => step.with?.path === path)!
-  const producer = 'needs.cua-helper-' + platform + '.outputs'
-  expect(download.uses).toBe('actions/download-artifact@v8.0.1')
-  expect(download.with).toEqual({
-    'artifact-ids': '${{ ' + producer + '.artifact-id }}', 'run-id': '${{ ' + producer + '.run-id }}',
-    'github-token': '${{ github.token }}', path,
-  })
-  expect(download.if).toBeUndefined()
-  const stage = pack.steps.find(step => step.name === stageName)!
-  expect(stage.if).toBeUndefined()
-  if (platform === 'macos') {
-    expect(stage.env).toEqual({ CUA_EXPECTED_BUILD_KEY: '${{ needs.cua-helper-macos.outputs.build-key }}' })
-    expect(stage.run).toContain('scripts/cua-helper/stage.ts --from dist/cua-helper/extracted')
-  } else {
-    expect(stage.env).toEqual({ CUA_BUILD_KEY: '${{ needs.cua-helper-windows.outputs.build-key }}' })
-    expect(stage.run).toContain('.signing == "authenticode" and .commit == env.GITHUB_SHA and .buildKey == env.CUA_BUILD_KEY')
-    expect(stage.run).toContain('dest=packages/computer-use/cua-windows/native/bin/win-x64')
-    expect(stage.run).toContain('unzip -q dist/cua-helper-windows/cua-helper-win-x64.zip -d "$dest"')
-  }
-  expect(pack.steps.indexOf(stage)).toBeGreaterThan(pack.steps.indexOf(download))
-  expect(pack.steps.indexOf(stage)).toBeGreaterThan(pack.steps.findIndex(step => step.name === 'Build'))
-  expect(pack.steps.indexOf(stage)).toBeLessThan(pack.steps.findIndex(step => step.name === 'Pack release tarballs'))
+  expect(pack.permissions).toEqual({ contents: 'read' })
+  expect(JSON.stringify(pack)).not.toMatch(/cua-helper|Stage verified|cua-windows/)
+  expect(pack.steps.map(step => step.name ?? step.uses)).toEqual(expect.arrayContaining([
+    'Build', 'Pack release tarballs', 'Verify packed install',
+  ]))
 })
 
 function checkHelperRef(step: Step, env: NodeJS.ProcessEnv, allowed: boolean, diagnostic: string): void {

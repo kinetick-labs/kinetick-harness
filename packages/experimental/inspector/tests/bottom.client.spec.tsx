@@ -2,7 +2,7 @@
 /** Inspector bottom-panel tabs, lifetime, and shortcuts through the production slot renderer. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { act } from '@testing-library/react'
-import { SlotTestRuntime, syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale, SlotTestRuntime, syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { InjectFace } from '@kinetick-labs/kh-client-ui-slots/client'
 import ShortcutsService from '@kinetick-labs/kh-client-shortcuts/client'
@@ -47,6 +47,7 @@ async function setup() {
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
@@ -396,7 +397,6 @@ it('removes the command and frame on unload and starts a fresh closed panel on r
 it('uses Japanese panel and shortcut labels through the production registration', async () => {
   const { runtime, locale, body } = await setup()
   act(() => {
-    locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
     locale.setLocale('ja')
   })
   press()

@@ -75,7 +75,7 @@ it('pins the calling device and lists other devices by most recent sign-in', () 
   expect(rows[0]!.querySelector('time')?.dateTime).toBe(new Date(phone.lastLoginAt!).toISOString())
   expect(within(rows[2]!).getByText('Connection unknown')).toBeTruthy()
   expect(within(rows[2]!).queryByText('Last sign-in')).toBeNull()
-  act(() => { locale.setLocale('zh') })
+  act(() => { if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh') })
   expect(screen.getByRole('listitem', { name: 'macOS 上的 Safari' })).toBeTruthy()
 })
 
@@ -167,7 +167,7 @@ it.each([
 
 it('shows a pairing applicant without a sign-out action until its login is admitted', () => {
   const { locale, setFrame, logoutDevice } = setup()
-  act(() => { locale.setLocale('zh') })
+  act(() => { if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh') })
   const row = within(screen.getByRole('listitem', { name: 'Pixel 8' }))
   const setPresence = (states: DeviceInfo['states']) => {
     setFrame('live', { ...list, devices: list.devices.map(device => device.id === phoneId ? { ...device, states } : device) })

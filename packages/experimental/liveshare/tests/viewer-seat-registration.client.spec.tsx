@@ -10,6 +10,7 @@
  * keeps rendering.
  */
 
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import { Context } from '@deepseek-ai/cordis'
 import type { SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
@@ -58,6 +59,7 @@ async function bench(options: { readonly catalogReadable?: boolean } = {}) {
   onTestFinished(() => runtime.dispose())
   let catalogReads = 0
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   locale.register(NS, { en, zh })
   locale.setLocale('zh')
   runtime.ctx.provide('locale', locale)

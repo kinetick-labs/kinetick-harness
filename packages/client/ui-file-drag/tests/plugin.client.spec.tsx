@@ -4,6 +4,7 @@ import { File as NodeFile } from 'node:buffer'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { DraggableImage } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { FILE_DRAG_TOKEN_TYPE, type DesktopFileDrag, type FileDragHandle } from '@kinetick-labs/kh-util-file-drag'
@@ -30,6 +31,7 @@ async function bench(language: 'zh' | 'en' | 'ja' = 'zh') {
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
   onTestFinished(locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' }))
+  addZhTestLocale(locale)
   locale.setLocale(language)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)

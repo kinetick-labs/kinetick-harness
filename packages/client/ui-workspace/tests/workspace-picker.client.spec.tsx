@@ -9,7 +9,7 @@ import type {
 } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type {} from '@kinetick-labs/kh-client-locale/client'
 import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
 import type { SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { DirectoryFlowOwnerProps, WorkspacePickerProps } from '../src/client/contract/slots.ts'
 import { WorkspacePicker } from '../src/client/WorkspacePicker.tsx'
@@ -254,7 +254,7 @@ describe('WorkspacePicker', () => {
     ])
     const search = screen.getByRole('searchbox', { name: '搜索工作区' })
     expect(screen.queryByRole('button', { name: '清除搜索' })).toBeNull()
-    fireEvent.change(search, { target: { value: 'ＤＳＨ' } })
+    fireEvent.change(search, { target: { value: 'ＫＨ' } })
     expect(screen.getAllByRole('menuitem').map(entry => entry.textContent))
       .toEqual(['KH release', 'Team KH', 'kinetick-harness', 'Archive', '添加工作区…'])
     fireEvent.keyDown(search, { key: 'Enter' })

@@ -129,7 +129,7 @@ declare module '@kinetick-labs/kh-typert-protocol' {
     'session/observation-ended': Record<string, never>
     /** No state arrived before the deadline; a timeout after a state returns its value instead. */
     'session/wait-timeout': Record<string, never>
-    'session/model-unavailable': { readonly provider: string; readonly model: string }
+    'session/model-unavailable': { readonly provider?: string; readonly model?: string }
     'session/conflict': {
       readonly sessionId: SessionId
       readonly requestedCwd: string

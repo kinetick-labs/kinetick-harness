@@ -2,7 +2,7 @@
 /** Floating Host CPU capture launcher through the production slot renderer. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
-import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale, SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { registerInspectorLauncher } from '../src/client/launcher/launcher.tsx'
 import { inspectorId } from '../src/shared/identity.ts'
@@ -88,6 +88,7 @@ async function setup() {
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')

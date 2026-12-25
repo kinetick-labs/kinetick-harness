@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { RemoteConnectionSection, type RemoteConnectionSectionProps } from '../src/client/RemoteConnectionSection.tsx'
 import type { RemoteConnectionState } from '../src/client/remote-connection-controller.ts'
@@ -30,6 +31,7 @@ function panel(overrides: Partial<RemoteConnectionState> = {}, language: 'en' | 
   const ctx = new Context()
   onTestFinished(() => ctx.fiber.dispose())
   const locale = new LocaleRuntime(ctx)
+  addZhTestLocale(locale)
   locale.register('remoteConnection', { en, zh })
   locale.setLocale(language)
   const t = locale.bind('remoteConnection')
