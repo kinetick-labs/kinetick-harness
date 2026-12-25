@@ -193,9 +193,9 @@ type AssistantStreamFrame =
  */
 interface AgentOptions {
   /** Provider route (must have a registered adapter at call time). */
-  provider?: string
+  provider?: string | undefined
   /** Model id interpreted by the selected provider adapter. */
-  model?: string
+  model?: string | undefined
   /** Adapter-owned reasoning effort for the selected provider/model route. */
   reasoningEffort?: ReasoningEffortId | undefined
   /** Maximum output tokens for each conversation-model request. */
@@ -506,9 +506,10 @@ Owns the default model selection independently of any Host or transport. Each op
 ```ts cordis-catalog
 /**
  * Read the current default model selection.
- * @returns a detached provider, model, and optional reasoning selection.
+ * @returns a detached provider, model, and optional reasoning selection, or
+ * undefined when provider or model is omitted or blank.
  */
-currentSelection(): ModelSelection
+currentSelection(): ModelSelection | undefined
 
 /**
  * Save the complete default model selection. A deployment without a configuration

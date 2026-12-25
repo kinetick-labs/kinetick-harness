@@ -12,7 +12,7 @@ import { bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-te
 import type { PlanProjection } from '@kinetick-labs/kh-plan-mode/client'
 import { PlanChip, type PlanChipProps } from '../src/client/PlanModeControl.tsx'
 import css from '../src/client/PlanModeControl.module.css'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
 import { zh } from '../src/client/locales.ts'
 
 afterEach(cleanup)

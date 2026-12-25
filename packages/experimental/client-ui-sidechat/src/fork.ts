@@ -214,9 +214,9 @@ export async function forkSideConversation(
         ...(composition.agentPreset === undefined ? {} : { agentPreset: composition.agentPreset }),
       },
       agentOptions: {
-        get provider() { return defaults.currentSelection().provider },
-        get model() { return defaults.currentSelection().model },
-        get reasoningEffort() { return defaults.currentSelection().reasoningEffort },
+        get provider() { return defaults.currentSelection()?.provider },
+        get model() { return defaults.currentSelection()?.model },
+        get reasoningEffort() { return defaults.currentSelection()?.reasoningEffort },
       },
       setup: composition.setup,
     })

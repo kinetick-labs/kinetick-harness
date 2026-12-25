@@ -9,6 +9,7 @@
  * Relay-asserted author.
  */
 
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import { cleanup, render } from '@testing-library/react'
@@ -141,6 +142,7 @@ async function renderBench() {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   locale.setLocale('zh')
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)

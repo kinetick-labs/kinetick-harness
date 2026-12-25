@@ -6,6 +6,7 @@ import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-libra
 import type { ComponentProps } from 'react'
 import { useState } from 'react'
 import { makeTranslate, SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { Menu } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
@@ -159,6 +160,7 @@ async function bench(
     inject: ['slots'],
     apply(ctx: Context) {
       const locale = new LocaleRuntime(ctx)
+      addZhTestLocale(locale)
       locale.setLocale(language)
       ctx.provide('locale', locale)
       ctx.slots.installLocale(locale)

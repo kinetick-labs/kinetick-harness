@@ -9,6 +9,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ConnectionState } from '@kinetick-labs/kh-client-connection/client'
@@ -70,6 +71,7 @@ export function provideViewerConnection(ctx: Context): SnapshotStore<ConnectionS
  */
 export function provideViewerLocale(ctx: Context, language: 'zh' | 'en' = 'zh'): LocaleRuntime {
   const locale = new LocaleRuntime(ctx)
+  addZhTestLocale(locale)
   ctx.provide('locale', locale)
   locale.register(NS, { zh, en })
   locale.setLocale(language)

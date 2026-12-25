@@ -21,7 +21,7 @@ async function bench(served?: string[]) {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
   const locale = new LocaleRuntime(ctx)
-  locale.setLocale('zh')
+  if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh')
   ctx.provide('locale', locale)
   const describeCredentials = vi.fn(() => Promise.resolve({
     ok: false, error: new RemoteError('gateway/internal', 'no provider', {}),

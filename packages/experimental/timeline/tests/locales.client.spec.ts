@@ -12,7 +12,7 @@ describe('Timeline labels', () => {
       const before = locale.getSnapshot().locales.map(item => item.id)
       const off = locale.register('timeline', dictionaries)
       expect(locale.getSnapshot().locales.map(item => item.id)).toEqual(before)
-      expect(before).toEqual(['zh', 'en'])
+      expect(before).toEqual(['en'])
       expect(locale.bind('timeline')('title')).toBe(en.title)
       off()
       expect(locale.bind('timeline')('title')).toBe('title')
@@ -25,7 +25,7 @@ describe('Timeline labels', () => {
     const locale = new LocaleRuntime(ctx, undefined, { languages: ['en'], preference: null })
     try {
       const stop = locale.register('timeline', dictionaries)
-      for (const id of ['ja', 'es', 'fr', 'de', 'ru', 'pt'])
+      for (const id of ['zh', 'ja', 'es', 'fr', 'de', 'ru', 'pt'])
         locale.addLanguage({ id, label: id, fallback: 'en' })
       for (const [id, dictionary] of Object.entries(dictionaries)) {
         expect(Object.keys(dictionary).sort()).toEqual(Object.keys(en).sort())

@@ -10,7 +10,7 @@ import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
 import {
   isSpilledShellCall, localizeTerminalCardModel, terminalCardModel, terminalFailed, terminalExitLabel,
 } from '../src/client/tool/models/terminal-card-model.ts'

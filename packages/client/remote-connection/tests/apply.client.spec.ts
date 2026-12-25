@@ -124,7 +124,7 @@ async function bench(call: ConnectionHandle['rpc']['call'], beforeMount?: (ctx: 
   }, Root)
   onTestFinished(disposeRoot)
   const locale = new LocaleRuntime(ctx)
-  locale.setLocale('zh')
+  if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh')
   ctx.provide('locale', locale)
   slots.installLocale(locale)
   await beforeMount?.(ctx)

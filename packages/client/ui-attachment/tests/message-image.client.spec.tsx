@@ -343,7 +343,7 @@ describe('ImageGallery', () => {
     onTestFinished(() => runtime.dispose())
     const locale = new LocaleRuntime(runtime.ctx)
     locale.register('conversation', { en, zh })
-    locale.setLocale('zh')
+    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh')
     runtime.ctx.provide('locale', locale)
     new UiConversation(runtime.ctx, runtime.sessions)
     runtime.slots.installLocale(locale)

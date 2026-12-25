@@ -5,6 +5,7 @@ import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { UiConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { resolveSlotLabel, type HostObservable, type StoredEntry } from '@kinetick-labs/kh-client-ui-slots/client'
 import { StaticRemoteAccess, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyLocale, inject as localeInject } from '@kinetick-labs/kh-client-locale/client'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as applyNode } from '../src/index.ts'
@@ -429,6 +430,7 @@ describe('ui-schedule browser half', () => {
       expect(Object.keys(managerLocales).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'])
       for (const [language, dictionary] of Object.entries(managerLocales)) {
         expect(dictionary['host.createPrompt']).not.toContain('\n')
+        addZhTestLocale(ctx.locale)
         ctx.locale.setLocale(language)
         panel.onNewTask()
         expect(startSession).toHaveBeenLastCalledWith(undefined, {
@@ -569,7 +571,7 @@ describe('ui-schedule browser half', () => {
     expect(panel.options.id).toBe('schedules')
     ctx.locale.setLocale('en')
     expect(resolveSlotLabel(panel.options.label)).toBe('Automation tasks')
-    ctx.locale.setLocale('zh')
+    if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); ctx.locale.setLocale('zh')
     expect(resolveSlotLabel(panel.options.label)).toBe('自动化任务')
     const face = injectedFace(entry, undefined as never) as TaskManagerInjected
     const dispose = face.hooks.catalog.subscribe(vi.fn())
@@ -741,7 +743,7 @@ describe('ui-schedule browser half', () => {
   it('registers both dictionaries and releases them with its fiber', async () => {
     const ctx = await baseContext()
     declareHeader(ctx)
-    ctx.locale.setLocale('zh')
+    if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); ctx.locale.setLocale('zh')
     const fiber = ctx.plugin({ inject: [...inject], apply })
     await fiber.await()
     const translate = ctx.locale.bind(NS)

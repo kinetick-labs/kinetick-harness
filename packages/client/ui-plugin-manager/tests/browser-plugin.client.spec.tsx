@@ -10,6 +10,7 @@ import type { ILayout, PanelInfo } from '@kinetick-labs/kh-client-ui-layout/clie
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
 import { allowAllAccess, StaticRemoteAccess, TestRemote, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import * as settings from '@kinetick-labs/kh-client-ui-settings/client'
 import { apply, inject, NS, PANEL_ID } from '../src/client/index.ts'
 import { PluginManagerPage } from '../src/client/PluginManagerPage.tsx'
@@ -71,6 +72,7 @@ async function bench(allows: ((action: string) => boolean) | 'switchable' = () =
   const access = allows === 'switchable' ? new SwitchableAccess(ctx) : undefined
   if (allows !== 'switchable') new StaticRemoteAccess(ctx, allows)
   const locale = new LocaleRuntime(ctx)
+  addZhTestLocale(locale)
   ctx.provide('locale', locale)
   class LocaleHolder extends Service {
     constructor(serviceCtx: Context) {
@@ -306,7 +308,7 @@ describe('ui-plugin-manager browser plugin', () => {
     expect(face.resolveText(text)).toBe('本地工具')
     b.locale.setLocale('en')
     expect(face.resolveText(text)).toBe('Local tools')
-    b.locale.setLocale('zh')
+    if (!b.locale.getLocale().locales.some(l => l.id === 'zh')) b.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); b.locale.setLocale('zh')
     expect(face.hooks.configLedger.getSnapshot()).toEqual({ items: [], bundles: new Set(), rows: new Set(), sections: [] })
     // A Host change before the first render is not a reason to read.
     b.remote.emit('plugin-manager/changed', [{ reason: 'install' }])

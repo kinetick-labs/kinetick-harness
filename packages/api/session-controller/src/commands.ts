@@ -297,8 +297,16 @@ export class SessionCommandController {
     }
     const childId = brandString<SessionId>(`session-${randomUUID()}`)
     const composition = await this.agents.composeAgent(this.agents.presetForObservation(source))
+    const selected = this.ctx.agentDefaultModel.currentSelection()
+    if (selected === undefined) {
+      throw new RemoteError(
+        'session/model-unavailable',
+        'Select an available model before forking a session.',
+        {},
+      )
+    }
+    const { provider, model } = selected
     try {
-      const { provider, model } = this.ctx.agentDefaultModel.currentSelection()
       const agents = this.ctx.agents
       const child = await source.data.fork(childId, {
         at: boundary,

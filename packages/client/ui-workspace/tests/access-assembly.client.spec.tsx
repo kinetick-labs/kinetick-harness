@@ -19,6 +19,7 @@ import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { allowAllAccessPlugin, SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { apply, inject } from '@kinetick-labs/kh-client-ui-workspace/client'
 import { SECTION_HOOK_CONTEXT, SECTION_INJECT } from './section-scroller.client.ts'
@@ -62,6 +63,7 @@ async function bench(access: ClientAccessState, options: { ungroupedSession?: Se
   runtime.releaseWorkspaceSource()
   runtime.remote.provideNamespaces({ directoryPicker: {} })
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   if (options.ungroupedSession !== undefined) {

@@ -9,6 +9,7 @@
  * shipped brand keeps rendering.
  */
 
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
@@ -37,6 +38,7 @@ async function bench() {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
+  addZhTestLocale(locale)
   locale.register(NS, { en, zh })
   locale.setLocale('zh')
   runtime.ctx.provide('locale', locale)

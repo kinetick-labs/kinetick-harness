@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { TeamProjection, TeamTaskId, TeamTaskView as TeamTask } from '@kinetick-labs/kh-agent-team/client'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
 import {
   teamActivities, TeamTaskContent,
   type TeamTaskContentProps,

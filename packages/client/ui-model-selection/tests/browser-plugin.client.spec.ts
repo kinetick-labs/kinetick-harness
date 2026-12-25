@@ -16,6 +16,7 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { RemoteError, TestRemote } from '@kinetick-labs/kh-client-test-runtime'
+import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { ModelSelection } from '@kinetick-labs/kh-agent/types'
 import type { SessionSelectModelRequest } from '@kinetick-labs/kh-api-session-controller/types'
 import type { ModelSelectionProjection } from '@kinetick-labs/kh-agent/types'
@@ -159,6 +160,7 @@ async function bench(locale: 'zh' | 'en' = 'zh') {
     },
   })
   const localeRuntime = new LocaleRuntime(ctx)
+  addZhTestLocale(localeRuntime)
   // There is no jsdom `window` in this lane, so browser-language detection
   // never runs. Each bench states the locale its assertions require.
   localeRuntime.setLocale(locale)

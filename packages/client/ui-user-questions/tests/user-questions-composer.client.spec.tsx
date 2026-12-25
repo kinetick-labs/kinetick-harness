@@ -14,7 +14,7 @@ import { createQuestionDraftStore } from '../src/client/draft-store.ts'
 import { QuestionComposer as Composer, parseRecommendedLabel } from '../src/client/QuestionComposer.tsx'
 import { en, zh } from '../src/client/locales.ts'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
 
 // Every session-scope fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']
@@ -250,7 +250,7 @@ describe('QuestionComposer', () => {
   it('starts every recommended choice of a multi-select question selected', () => {
     const { carrier, answer } = wait([{
       id: 'checks', question: 'Which checks?', multiSelect: true,
-      options: [{ label: 'Unit (Recommended)' }, { label: 'Lint' }, { label: 'Types（推荐）' }],
+      options: [{ label: 'Unit (Recommended)' }, { label: 'Lint' }, { label: 'Types (Recommended)' }],
     }])
     render(<QuestionComposer matched={carrier} {...kit} />)
     expect(screen.getByRole('checkbox', { name: 'Unit' }).getAttribute('aria-checked')).toBe('true')
@@ -302,7 +302,7 @@ describe('QuestionComposer', () => {
   it('keeps the suffix when another option already uses the bare label', () => {
     const { carrier, answer } = wait([{
       id: 'channel', question: 'Which channel?', multiSelect: true,
-      options: [{ label: 'Beta (Recommended)' }, { label: 'Beta' }, { label: 'Stable（推荐）' }],
+      options: [{ label: 'Beta (Recommended)' }, { label: 'Beta' }, { label: 'Stable (Recommended)' }],
     }])
     render(<QuestionComposer matched={carrier} {...kit} />)
     fireEvent.click(screen.getAllByRole('checkbox', { name: 'Beta' })[1] as HTMLElement)
@@ -887,10 +887,8 @@ describe('PendingQuestion domain face', () => {
 })
 
 describe('parseRecommendedLabel', () => {
-  it('recognizes English and Chinese suffixes without changing ordinary labels', () => {
+  it('recognizes the recommendation suffix without changing ordinary labels', () => {
     expect(parseRecommendedLabel('Fast (Recommended)')).toEqual({ label: 'Fast', recommended: true })
-    expect(parseRecommendedLabel('稳妥（推荐）')).toEqual({ label: '稳妥', recommended: true })
-    expect(parseRecommendedLabel('稳妥 (推荐)')).toEqual({ label: '稳妥', recommended: true })
     expect(parseRecommendedLabel('Plain')).toEqual({ label: 'Plain', recommended: false })
   })
 })

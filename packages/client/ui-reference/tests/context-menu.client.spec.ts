@@ -190,7 +190,7 @@ it('refreshes open labels and failure feedback when the locale changes', async (
   const unavailable = await b.menu({ sessionId: 'absent' as SessionId })
   expect(menu.source.getSnapshot()[0]?.label).toBe(en['menu.addToChat'])
   expect(unavailable.source.getSnapshot()[0]?.label).toBe(en['menu.addToChat'])
-  b.locale.setLocale('zh')
+  if (!b.locale.getLocale().locales.some(l => l.id === 'zh')) b.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); b.locale.setLocale('zh')
   expect(menu.source.getSnapshot()[0]?.label).toBe(zh['menu.addToChat'])
   expect(unavailable.source.getSnapshot()[0]?.label).toBe(zh['menu.addToChat'])
   vi.spyOn(b.shell, 'addReferences').mockReturnValue(false)

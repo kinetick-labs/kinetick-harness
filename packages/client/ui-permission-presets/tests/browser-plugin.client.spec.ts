@@ -223,7 +223,7 @@ describe('ui-permission browser plugin', () => {
         confirmLabel: 'Enable Auto review',
       },
     })
-    b.locale.setLocale('zh')
+    if (!b.locale.getLocale().locales.some(l => l.id === 'zh')) b.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); b.locale.setLocale('zh')
     const localized = await b.popup().options(proj, new AbortController().signal)
     expect(localized.map(option => option.label)).toEqual(['仅可查看', '工作区内修改', '完全权限', '自动审查'])
     expect(localized.find(option => option.id === 'danger-full-access')?.confirmation).toEqual({
@@ -304,7 +304,7 @@ describe('ui-permission browser plugin', () => {
 
   it('localizes the Auto description instead of displaying host English copy', async () => {
     const b = await bench()
-    b.ctx.locale.setLocale('zh')
+    if (!b.ctx.locale.getLocale().locales.some(l => l.id === 'zh')) b.ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); b.ctx.locale.setLocale('zh')
     const proj = { sessionId: sid('s1') }
     b.values.set(sid('s1'), { currentValue: 'workspace-write' })
     const options = await b.popup().options(proj, new AbortController().signal)
