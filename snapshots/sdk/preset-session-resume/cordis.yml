@@ -3,16 +3,16 @@
 # and agents homes hold no skill, so default skill discovery finds none.
 
 - id: llm-deepseek
-  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  name: '@kinetick-labs/kh-llm-deepseek-api-key'
   config:
     thinking: enabled
     reasoningEffort: max
 
 - id: session-persistence-jsonl
-  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  name: '@kinetick-labs/kh-session-persistence-jsonl'
   config:
-    root: !!js dshHomePath('sessions')
-    compression: !!js "process.env.DSH_SNAPSHOT === undefined ? 'zstd' : 'none'"
+    root: !!js khHomePath('sessions')
+    compression: !!js "process.env.KH_SNAPSHOT === undefined ? 'zstd' : 'none'"
 
 # The process-local clock is deterministic; native timers remain live.
 - insert:
