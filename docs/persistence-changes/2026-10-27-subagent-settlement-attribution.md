@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-10-13-liveshare-share-viewer-principal"
-    after: "ddce54a3873dc57113b0cd38ad9b23b3c259186139e8847e5e5f415d86f52482"
+    after: "3ee6144359334c6e6d7b3861570d5a47be7d4a25c364972690bb3f5c6b1ecbe8"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-10-13-liveshare-share-viewer-principal"
-    after: "70ea8e7943c5e2d76905bcc2e694e8c3d5b138aaae3609f3e261b8d369a6e35a"
+    after: "1c3d25a5d99039ad3fdd88edc2af91ab12ecd86bbd6df1bad87cca8901151ebc"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-10-13-liveshare-share-viewer-principal"
-    after: "d95c624eddecdacf1ee74356196c09d2f3fcd625714be5e852a6b643fa12a7ca"
+    after: "a315daac47d508e1524b6df5324cce12401823cd668ff0ec50b993f6dcbb27e6"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-10-13-liveshare-share-viewer-principal"
-    after: "dcb07e04496586d2664d72dab0e94312917da56927b2a0dc3ee53d6a33e32450"
+    after: "f2096907a405209304be664ea6970de2758f86949c8960fe76886b2e8228882e"
     decision: same-version
 ```
 

@@ -27,7 +27,7 @@ baseline: false
 changes:
   - root: "event:action-cards/decision"
     previous: null
-    after: "492fa1aa4c50b0476e236570fe9865de7959d2a4eeffc044ec47dcedf02909ec"
+    after: "cafa365cb0caef22799218f82eb9b93820ee8f946c7c6a468f1caccd3c60a4c0"
     decision: same-version
 ```
 

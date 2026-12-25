@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-10-25-skill-catalog-incomplete"
-    after: "cdf988172b589b230f2bce868489def1bb575eb0501076ac757a8f369ac5c64e"
+    after: "399880dab136af8ea1425f0e64aba87476291ebd113a220d57981420cc09b02d"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-10-25-skill-catalog-incomplete"
-    after: "70d2acdec1ebcfea56d02f7233ebb9ec0f7f494447fb952884c22c3afdc01d6f"
+    after: "a3cb244a2fa6eead1c743b77ac28e17e00dfb7c04cb205817ca0a8ec5f1f7827"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-10-25-skill-catalog-incomplete"
-    after: "2e505098f9209e52eebd577f1a6f9d4e773ec4d78987aff28a7c786442b9f54c"
+    after: "ca06265c1f40f29ea0e4484561cc0b43a1a26757ba64766b61292f2f33f193f8"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-10-25-skill-catalog-incomplete"
-    after: "5bb231bc5afdb532a6898a20604e76bf0c1db438bfcdc17d4847dceaddc02451"
+    after: "f2b20c58ca6d5187d6c38743ed0f644894a58ff6561d124f9188cc7a59dfffde"
     decision: same-version
 ```
 

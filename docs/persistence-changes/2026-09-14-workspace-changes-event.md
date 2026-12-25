@@ -26,7 +26,7 @@ baseline: false
 changes:
   - root: "event:workspace/changes"
     previous: null
-    after: "e308ccf867a5398e316e0af8cb6ce238a8d33a63b9b384c8250a686786285f72"
+    after: "97730ab3a759dfe3ff1e69be4182c56d41761e0e4383c83474391426bbcb4a4a"
     decision: same-version
 ```
 

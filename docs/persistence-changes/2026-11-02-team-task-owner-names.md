@@ -27,7 +27,7 @@ baseline: false
 changes:
   - root: "event:team/task"
     previous: "2026-09-11-initial"
-    after: "bca0f9cb63d8620b6954bb045b07bb07cb557513a7f0e2e177f5e87f704e7ba7"
+    after: "77c4d27951e3efd0f6bcecf469c2089ad3a19b9243c6afe6ec7c25c401441e48"
     decision: same-version
 ```
 

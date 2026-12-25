@@ -48,41 +48,41 @@ previous: kh-v0.1.3-alpha.2
 sessionFormatVersion: 3
 changes:
   - root: SessionEventEnvelope
-    before: 04184edc061905410cc7e3db8d5c7cf393d739c89eb523ba8bad3831fb23ba95
-    after: 5776e5553ff2dfe3f5bc202dbb1e7c9f93e35a531aebb7764c23b2b6153b2ccc
+    before: 3343803c048176270bda5aa3cc608d0eb71194a00959b3d065766f6e06001dea
+    after: 13dcd1157f87e518a360a42c884dbc2f4db61907f05b0e533336b8a96a193431
   - root: SessionHeader
-    before: 15918d785bdccedf0dba204622c75591bfb833bbf107ae0894bbc44cfbd73c1d
-    after: 2a8b114637e66faab5fae1c6e2fba65320db6224c80f5f36c5bf32f937154d03
+    before: 9caf255e269339e0d5039de845c72712ed22cecfa87ba87e14a6dd59235c7aea
+    after: 6ec100a1008e5ff2a848cd664ab1e9654414721fa439a86a336ebf6fa910321c
   - root: event:assistant/message
-    before: 83f26c7a856f772e6ffd9a5a144e5aaccf771ac54cef41948f99eed99e1a25a7
-    after: a58ca1bed502d425a8b65cac02f59717498cd296de9513c6f81b83b791c20e9b
+    before: 1363a58b4c681eb6cd58742dbe54256f23c03585c2aad6c18ea2d39c9a71547e
+    after: 4a2034a44484813b52fa5aec302301510d1591346ccb89db01810a9011b6aba0
   - root: event:request/context
-    before: f6b733e38d46dde3f8ab1ade2be3362abb6642eb97982a98ee64a57ff60d0c28
-    after: 37cbc9cf06d494cfe5c67f078af1605eacb8e4c2c853e9e26455b73de0ee7ccf
+    before: a358347fa21f2f6d436875ed70b09e7cd77c4f97d2ec980eaa83bcb5017d2d79
+    after: ebbfdde9c3f091802eaceefb891a6c754a374f763c1bf1d76b7fa2ccb2823c5f
   - root: event:request/header
-    before: 1de6c9c8764045ea9a1357bae6ccbbd57c19f6f337f8f25697c919c7cc9abf16
-    after: 8ea13bcd983eab596dbfd41c5c2b62a0b318b71cd2a987a6fd752c6ced7e4489
+    before: 68f046fea499321b92cc1e87a0c214484555b8aca442a3222a331105ab8cc654
+    after: a75e5a20fb60d236c6f5d3705b798e6ef61cda90ee1d0ce07532d78ae6a2d637
   - root: event:system/message
     before: null
-    after: 0ae7ccdc1cc5d9d43772ebd5c7357ff509011c3a6ba188d9c274d33df2542c42
+    after: e20aaa965291bf8d7efc9bf8259a6307d6397bf9b0ba58e737dc49cf3ba4a507
   - root: event:tool/code-dispatch
-    before: f8dc5624cd0c942a069063ae0d90a61d821b4fddd1d967dcded91cf17933e708
+    before: 621127a350c43e53e55d568f2423f10e34ec95804692331695c7f74755150220
     after: null
   - root: event:tool/code-dispatch-start
-    before: 9eb21c10fc675e1fa4184e5eecc9697aa87054ffd836d49428174897f0e64b62
+    before: 83fa09f28c32e84fac5ffb21eddba373ec90fd98c44ee134503e9a927558d57a
     after: null
   - root: event:tool/ptc-dispatch
     before: null
-    after: da807583a19f4ebe2bc9115c9686016e1521e405bdfaced296ae652b91e8e5f6
+    after: 14a28c6ffe700dfeb9f3bbbe3f56e81509df585541d4f10e7d4bb1e21eb2f385
   - root: event:tool/ptc-dispatch-start
     before: null
-    after: ec38b5949af8eacaf00df002f4acbe344f934f8a061e9cdc65a52a48e5f6dd93
+    after: 1d5e87160cf074ecdf2049e42861a97796a25aaa868288c6d3a6f7a5b7f36f73
   - root: event:tool/result
-    before: eacefd48000720582725ccfc6ff7a0ac02755a1a3c57a8f9754125f99aab6c1b
-    after: cc3e270ab982cbafff602b753647b6f056decb7fe4fd523afd2f157a65c3d622
+    before: 8a19e85f6352f0f869a66aedcbf725c38521e0fc70093046cbf8029898d57745
+    after: 8d5db77abebca04098b1e2c4d0d584db8086edee1b9982fb824b1596a216ccbb
   - root: event:user/message
-    before: a57a77f18de7b37b724293830a57064696895d69f2afcd2c0264f41cd13ba980
-    after: 2e49ede7fb3a592cce8919ebe982f6ca1c1f67abe4def359ffc028c85e6d1ad8
+    before: 4609ed9cb2983c4fa266c6b912fb0e9eecf283ac8f2e875e775027f353a799d9
+    after: 47f4b4e7bec71dec4fc931a00952f0ce681c90f79d572e625d4d774da9121656
 ```
 
 <a id="changes"></a>

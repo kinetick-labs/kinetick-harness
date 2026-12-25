@@ -48,8 +48,8 @@ previous: kh-v0.1.0-rc.8
 sessionFormatVersion: 0
 changes:
   - root: event:permission/preset
-    before: 5c45bf4c544a7211dcd8ba6ba7e5f1bc39b49e7a9df9d5cbdc8e87c22771b37b
-    after: 7271e4b771406aaf06014c2269edd6cb68055bb8b8686571730813ce0ababc22
+    before: f4e9bbe010cd17d7e4e088a692263c8a089321fbb93791697b248b290450d440
+    after: 7b46b9f61f38decb5304a4cc1d40f85747c3446e1e8ad6af6dbc05d7dd44b2c2
 ```
 
 <a id="changes"></a>

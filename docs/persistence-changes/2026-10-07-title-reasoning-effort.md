@@ -27,7 +27,7 @@ baseline: false
 changes:
   - root: "event:session/title-llm-request"
     previous: "2026-10-05-working-directory-attribution"
-    after: "b33545b3244861bcbf73b407d24b53402710f5acacab7ae939537e5504a68dc6"
+    after: "f096463203541b11b0e6600a60b5b8c3af23176a2f4238c96594e185d432b7d8"
     decision: same-version
 ```
 

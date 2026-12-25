@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-11-19-cua-input-notices"
-    after: "7b3076b2edd39cbc65d59ccdbdbdf586cd543e9aa894b70fb6cfdbc172aed01d"
+    after: "00752ae5fd4c98f19234594327e7cfe373a3ab44d56ae699152e1f36314aae09"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-11-19-cua-input-notices"
-    after: "02cfeb91a193ce6642c8dfbf892b2bfce40999842fc8c8d1a8c34852f95dd833"
+    after: "5c97489b13b4483853693dbb18a68dcc2862b390808057f680d0ef3f1139f773"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-11-19-cua-input-notices"
-    after: "5c7929f7efc45376cf32cfdb8414f89bd5db63003cafb901c54271cca8eb6dc1"
+    after: "495da9163527849f850e2f8d36083f044a7f8d7eb64ade515f4bcd992c3163f9"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-11-19-cua-input-notices"
-    after: "7995e48c2ead64c21ad85aee5dc56a248529229b33a7b4b29649b9c68c2cba36"
+    after: "8cad19dd9758f961a85e21b9f2ca6fffd28a0902293f87ddaa2e85d8826ef335"
     decision: same-version
 ```
 

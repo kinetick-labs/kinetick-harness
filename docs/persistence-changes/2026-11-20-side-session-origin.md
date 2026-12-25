@@ -27,11 +27,11 @@ baseline: false
 changes:
   - root: "JsonlHeaderLine"
     previous: "2026-09-11-initial"
-    after: "80182de7c81ace88aba710f01dd7c66e10412a5e42645fe11d647c8eb237f3b2"
+    after: "1e3ac3a7c101d9dfe93fcf24d83b5255bf64d609a0f64669de049a9cbd3397f7"
     decision: same-version
   - root: "SessionHeader"
     previous: "2026-09-16-session-format-v4"
-    after: "5bd0c9671b79261f42e5a47a308f7e5c7e15926a80e4a6e137a8bc66e70db09c"
+    after: "9a5740302806f79fec47959a6d8a44762639ec12f6c9095b87a2090a73a94f13"
     decision: same-version
 ```
 
