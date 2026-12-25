@@ -113,13 +113,15 @@ function truncate(text: string, maxChars: number): string {
 function errorDetail(body: string): string {
   const trimmed = body.trim()
   if (trimmed.length === 0) return ''
+  let decoded: unknown
   try {
-    const decoded: unknown = JSON.parse(trimmed)
-    if (isRecord(decoded) && typeof decoded.error === 'string' && decoded.error.length > 0) {
-      return `: ${truncate(decoded.error, ERROR_DETAIL_MAX_CHARS)}`
-    }
+    decoded = JSON.parse(trimmed)
   } catch {
-    // Not JSON; fall through to the raw text.
+    // Not JSON; report the raw text.
+    return `: ${truncate(trimmed, ERROR_DETAIL_MAX_CHARS)}`
+  }
+  if (isRecord(decoded) && typeof decoded.error === 'string' && decoded.error.length > 0) {
+    return `: ${truncate(decoded.error, ERROR_DETAIL_MAX_CHARS)}`
   }
   return `: ${truncate(trimmed, ERROR_DETAIL_MAX_CHARS)}`
 }

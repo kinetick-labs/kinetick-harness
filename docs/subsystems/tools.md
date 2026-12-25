@@ -401,6 +401,12 @@ interface ToolExecutionInput {
   readonly schema?: ToolSchema
   /** Losslessly JSON-serializable parsed arguments (tools validate their own schema). */
   readonly arguments: unknown
+  /**
+   * Set by the model-call batch when the completed arguments text is not one JSON
+   * object. Preparation settles the call with this error result before policy or
+   * dispatch, so the tool never runs and the model sees the parse problem and text.
+   */
+  readonly invalidArguments?: string
   /** The agent on whose behalf the call runs (set by the agent loop). */
   readonly agent?: Agent
   /**

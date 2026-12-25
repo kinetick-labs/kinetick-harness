@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-11-05-timeline-priority-notice"
-    after: "5509e694e7b11c54a7b7b1730ad09fd46986a1aeaa45a713a69b9247f5861efb"
+    after: "b5cd92696efed173f18cbac79251161e719ca62a286041b48eea6b6203f15eb9"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-11-05-timeline-priority-notice"
-    after: "53538b9e2b974a81f1248a4505482f8ab5c91bdf59b24cb3bd8e908bf8dd278e"
+    after: "a8ccc6514ccae1033d94ecf8982e01800f35831a5193fd78a0a599ecb9c794d6"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-11-05-timeline-priority-notice"
-    after: "5d8b5283839b93371885639068f7df86ab6d3134faf186456bdd4f4bdcb42260"
+    after: "fdbef1b6aaa35c8fdbf7c21f8d38014df30e0efd7c8caec0a6eced94c39bc448"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-11-05-timeline-priority-notice"
-    after: "3a34ff4c0c404f4b674b06d4d567953b4dee24c35dd72b03ee5b89553326bb3a"
+    after: "b7416ab49844126714df3ae175cbb894753612093059a8b252710a73fdab11b7"
     decision: same-version
 ```
 

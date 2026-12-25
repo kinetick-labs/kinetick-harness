@@ -26,7 +26,7 @@ baseline: false
 changes:
   - root: "event:subagent/catalog"
     previous: "2026-09-11-initial"
-    after: "3abae7324356f155cb42450c00b806d134ec93bd6439d2063b8d724162d58604"
+    after: "07c2aa018ef5948f9af07f1dc945845694ca35b4594b8e5f6dda75280ec371c0"
     decision: same-version
 ```
 

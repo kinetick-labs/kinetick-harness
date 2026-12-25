@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-10-05-working-directory-attribution"
-    after: "0755b7d1128319ba2e389619cbbf2c961ad648882b4e91da7f3e9582cc8a2034"
+    after: "a16410d862bbd81c95cdfac70eac1124f747a87d7bcfd2aa9820becd8a3c57ea"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-10-05-working-directory-attribution"
-    after: "97e0162f983c27456ec71269fb4976b1851588b8c1aeac5d071d43e11f95e03c"
+    after: "956c99b0b428211e223d7bc236ee5bcfb4f18c1188234497b54b88b861477d76"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-10-07-title-reasoning-effort"
-    after: "79a4c87f8bfb4d6d05cd9952b99210d6a7db3b478c4a01d94b4c50602308c056"
+    after: "8436587103b41d305ad5245b93dbf02000ae0a00f57d0f0c0538a585771829ec"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-10-05-working-directory-attribution"
-    after: "2ae8594a998c9862a597129e782277bcc518266712a703b5c3161bdf552d13b8"
+    after: "cab76e757df61c281a6991a27bc05abc4876ab794cfd92a7a2d4078cd3390546"
     decision: same-version
 ```
 

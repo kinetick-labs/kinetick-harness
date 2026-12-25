@@ -27,23 +27,23 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-11-09-sdk-prompt-time-zone"
-    after: "2719cd69e8ef5794adcb6ff3df522c33eff0b2677a122a0568d207a8e0147498"
+    after: "ce2a2d32c0f93255df4ff888fbe665bde37a773a19dbc3f8d72b020005ba21ae"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-11-09-sdk-prompt-time-zone"
-    after: "ce9404e050df94628d8c18d9dbae6e26503a072a7a3ddcff0a43e87f0ec8b6f4"
+    after: "12220c492daba13ae9216bb0babb9c748578be413470ee7b55a03563e8747c2a"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-11-09-sdk-prompt-time-zone"
-    after: "1127571148780ee147ee31292fb43e0637b8e035e88f8759036458dfaae06545"
+    after: "d641e6176acf01efdedd6cbfe488c5a5840f5f93ca855bdc184e656d96954179"
     decision: same-version
   - root: "event:system/message"
     previous: "2026-09-16-session-format-v4"
-    after: "ed3b0ee800e0ef9ab6ddd10cb18ac8ea2e866f624e599a5201ff7ddc74780c5d"
+    after: "2c7c7b3b8ecf8f5bd562dad82a70cd6e3ecf4e5c795cc41bc227dc3c99bb6822"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-11-09-sdk-prompt-time-zone"
-    after: "8fc8f70451996be0a0d33a548f23562ccb258fd7fed18c8e51b380e8d6777950"
+    after: "c3a16de89751445176e856eae0a922451feb74171a7a7712c8b113c63725e46c"
     decision: same-version
 ```
 

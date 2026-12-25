@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
     "playwright": "^1.49.0",
     "@jridgewell/trace-mapping": "^0.3.31",
     "@xterm/headless": "^6.0.0",

@@ -1,30 +1,30 @@
 {
   "formatVersion": 1,
   "roots": [
-    {"key":"event:schedule/change","kind":"event","event":"schedule/change","surface":false,"digest":"a0a2e5c42e1c929445ecd1cd70f49be6b66441894ec72c08e8ae332821d4a3cb"}
+    {"key":"event:schedule/change","kind":"event","event":"schedule/change","surface":false,"digest":"a03547181bc5fa76914bcf48d4bbb42933b2485b96d0d5bf316cc65a50576cae"}
   ],
   "types": [],
   "nodes": {
-    "0657d3ca5ac4e7bf": {"kind":"primitive","type":"number"},
-    "0e7b2a97f54f1afd": {"kind":"literal","value":"schedule/change"},
-    "17aae616ef020b8b": {"kind":"literal","value":"at"},
-    "18dc21f12bbac8ad": {"kind":"object","properties":[{"name":"id","type":"4cd48f3e5108bd6e","optional":false},{"name":"operation","type":"d0fbb0ca1bbba059","optional":false},{"name":"version","type":"f88f1b7b6bb733f6","optional":false}],"indices":[]},
-    "26c879bdd130e8b8": {"kind":"literal","value":"dispatch"},
-    "2e3523541e942ef6": {"kind":"union","types":["18dc21f12bbac8ad","8e8e91646a5cae3f","e6063d0451dc0202","eea687d437880bd5"]},
-    "3fdf9582c3b5597d": {"kind":"object","properties":[{"name":"afterSeconds","type":"0657d3ca5ac4e7bf","optional":false},{"name":"id","type":"4cd48f3e5108bd6e","optional":false},{"name":"kind","type":"5b232a9b9bfcc0fc","optional":false},{"name":"prompt","type":"4cd48f3e5108bd6e","optional":false},{"name":"scheduledAt","type":"4cd48f3e5108bd6e","optional":false},{"name":"title","type":"4cd48f3e5108bd6e","optional":true}],"indices":[]},
-    "4b1e632e05776982": {"kind":"union","types":["3fdf9582c3b5597d","a926dc71814edd01","b63b089a00b3b935"]},
-    "4cd48f3e5108bd6e": {"kind":"primitive","type":"string"},
-    "5b232a9b9bfcc0fc": {"kind":"literal","value":"after"},
-    "7624ca28c61ca0ea": {"kind":"literal","value":"create"},
-    "8e8e91646a5cae3f": {"kind":"object","properties":[{"name":"id","type":"4cd48f3e5108bd6e","optional":false},{"name":"operation","type":"26c879bdd130e8b8","optional":false},{"name":"version","type":"f88f1b7b6bb733f6","optional":false}],"indices":[]},
-    "a0a2e5c42e1c9294": {"kind":"object","properties":[{"name":"data","type":"2e3523541e942ef6","optional":false},{"name":"ignorable","type":"dacf3d5f3e4ff619","optional":true},{"name":"seq","type":"0657d3ca5ac4e7bf","optional":false},{"name":"time","type":"0657d3ca5ac4e7bf","optional":false},{"name":"type","type":"0e7b2a97f54f1afd","optional":false}],"indices":[]},
-    "a926dc71814edd01": {"kind":"object","properties":[{"name":"everySeconds","type":"0657d3ca5ac4e7bf","optional":false},{"name":"id","type":"4cd48f3e5108bd6e","optional":false},{"name":"kind","type":"e42b0f40b5d0b628","optional":false},{"name":"prompt","type":"4cd48f3e5108bd6e","optional":false},{"name":"scheduledAt","type":"4cd48f3e5108bd6e","optional":false},{"name":"title","type":"4cd48f3e5108bd6e","optional":true}],"indices":[]},
-    "b63b089a00b3b935": {"kind":"object","properties":[{"name":"id","type":"4cd48f3e5108bd6e","optional":false},{"name":"kind","type":"17aae616ef020b8b","optional":false},{"name":"prompt","type":"4cd48f3e5108bd6e","optional":false},{"name":"scheduledAt","type":"4cd48f3e5108bd6e","optional":false},{"name":"title","type":"4cd48f3e5108bd6e","optional":true}],"indices":[]},
-    "d0fbb0ca1bbba059": {"kind":"literal","value":"delete"},
-    "dacf3d5f3e4ff619": {"kind":"literal","value":true},
-    "e42b0f40b5d0b628": {"kind":"literal","value":"every"},
-    "e6063d0451dc0202": {"kind":"object","properties":[{"name":"acceptedAt","type":"4cd48f3e5108bd6e","optional":false},{"name":"id","type":"4cd48f3e5108bd6e","optional":false},{"name":"operation","type":"26c879bdd130e8b8","optional":false},{"name":"version","type":"f88f1b7b6bb733f6","optional":false}],"indices":[]},
-    "eea687d437880bd5": {"kind":"object","properties":[{"name":"operation","type":"7624ca28c61ca0ea","optional":false},{"name":"schedule","type":"4b1e632e05776982","optional":false},{"name":"version","type":"f88f1b7b6bb733f6","optional":false}],"indices":[]},
-    "f88f1b7b6bb733f6": {"kind":"literal","value":1}
+    "03c6d6ca1aa99610": {"kind":"literal","value":"schedule/change"},
+    "0b4aa392e9e81cf3": {"kind":"object","properties":[{"name":"id","type":"cc232972e55d156d","optional":false},{"name":"operation","type":"b8e20eaf242fb183","optional":false},{"name":"version","type":"b2e2497f3d5d7abb","optional":false}],"indices":[]},
+    "0fae2b473026b437": {"kind":"object","properties":[{"name":"everySeconds","type":"d1f65e980fa7f6a5","optional":false},{"name":"id","type":"cc232972e55d156d","optional":false},{"name":"kind","type":"fd8ffc9ebee1f925","optional":false},{"name":"prompt","type":"cc232972e55d156d","optional":false},{"name":"scheduledAt","type":"cc232972e55d156d","optional":false},{"name":"title","type":"cc232972e55d156d","optional":true}],"indices":[]},
+    "15eb704c6cac1ece": {"kind":"union","types":["0fae2b473026b437","388344589420694e","d09d76c7a77058a1"]},
+    "280df3bd6b3819b3": {"kind":"object","properties":[{"name":"operation","type":"9dcf15b93ac76fa0","optional":false},{"name":"schedule","type":"15eb704c6cac1ece","optional":false},{"name":"version","type":"b2e2497f3d5d7abb","optional":false}],"indices":[]},
+    "388344589420694e": {"kind":"object","properties":[{"name":"afterSeconds","type":"d1f65e980fa7f6a5","optional":false},{"name":"id","type":"cc232972e55d156d","optional":false},{"name":"kind","type":"c97569bd6f867250","optional":false},{"name":"prompt","type":"cc232972e55d156d","optional":false},{"name":"scheduledAt","type":"cc232972e55d156d","optional":false},{"name":"title","type":"cc232972e55d156d","optional":true}],"indices":[]},
+    "4070ccaf81a71ace": {"kind":"union","types":["0b4aa392e9e81cf3","280df3bd6b3819b3","7971db0554642459","ee7bdd2a508692a1"]},
+    "7971db0554642459": {"kind":"object","properties":[{"name":"acceptedAt","type":"cc232972e55d156d","optional":false},{"name":"id","type":"cc232972e55d156d","optional":false},{"name":"operation","type":"b8e20eaf242fb183","optional":false},{"name":"version","type":"b2e2497f3d5d7abb","optional":false}],"indices":[]},
+    "7dfee1fd7df36f18": {"kind":"literal","value":"delete"},
+    "9dcf15b93ac76fa0": {"kind":"literal","value":"create"},
+    "a03547181bc5fa76": {"kind":"object","properties":[{"name":"data","type":"4070ccaf81a71ace","optional":false},{"name":"ignorable","type":"fc8286a33b4ef905","optional":true},{"name":"seq","type":"d1f65e980fa7f6a5","optional":false},{"name":"time","type":"d1f65e980fa7f6a5","optional":false},{"name":"type","type":"03c6d6ca1aa99610","optional":false}],"indices":[]},
+    "b2e2497f3d5d7abb": {"kind":"literal","value":1},
+    "b8e20eaf242fb183": {"kind":"literal","value":"dispatch"},
+    "c97569bd6f867250": {"kind":"literal","value":"after"},
+    "cc232972e55d156d": {"kind":"primitive","type":"string"},
+    "d09d76c7a77058a1": {"kind":"object","properties":[{"name":"id","type":"cc232972e55d156d","optional":false},{"name":"kind","type":"f04e926697214c05","optional":false},{"name":"prompt","type":"cc232972e55d156d","optional":false},{"name":"scheduledAt","type":"cc232972e55d156d","optional":false},{"name":"title","type":"cc232972e55d156d","optional":true}],"indices":[]},
+    "d1f65e980fa7f6a5": {"kind":"primitive","type":"number"},
+    "ee7bdd2a508692a1": {"kind":"object","properties":[{"name":"id","type":"cc232972e55d156d","optional":false},{"name":"operation","type":"7dfee1fd7df36f18","optional":false},{"name":"version","type":"b2e2497f3d5d7abb","optional":false}],"indices":[]},
+    "f04e926697214c05": {"kind":"literal","value":"at"},
+    "fc8286a33b4ef905": {"kind":"literal","value":true},
+    "fd8ffc9ebee1f925": {"kind":"literal","value":"every"}
   }
 }

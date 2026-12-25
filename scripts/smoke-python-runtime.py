@@ -1965,7 +1965,7 @@ def smoke_sdk_v3_resume(base_url: str, executable: Path) -> None:
             return KinetickHarness(
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
                 kh_bin=str(executable), kh_home=str(root / "home"), patches=(str(patch),),
-                env={{}}, api_key="sk-keyless-smoke", base_url=base_url,
+                env={}, api_key="sk-keyless-smoke", base_url=base_url,
                 request_timeout_seconds=60,
             )
 

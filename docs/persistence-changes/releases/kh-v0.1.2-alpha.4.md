@@ -48,17 +48,17 @@ previous: kh-v0.1.2-alpha.3
 sessionFormatVersion: 0
 changes:
   - root: SessionHeader
-    before: a50373168c4935222b1681223d919a56d095ce37ad45c5ba2c20d75235adf937
-    after: 001ed6f66d67fac9cb9594b55f13557db94174fe5d5954789bb5a2d6d5927226
+    before: f7180faa27d3cbcfe3f490ad3f78a38aaac2a7ae8a89fc00aeec648209da8c17
+    after: 20b3b1b0e944c358c8b46fccff3c9ddf76be6960d05eb9bcddcfa2837fba7ba8
   - root: event:agent/inbox/spliced
-    before: ee796690277eafbcda4437478de7a8f01d983424d6238fe472df9b3b0d97a89f
-    after: 15cdff6391d58ea00d7e2fe113b663d5479cbb3fd1af26717ad933c770bca081
+    before: 7e104bd1c04b174ef76ed6c450883de43e2b6b088f185a0cb877650fc8ecc478
+    after: b49dd7342f842a8aa3ab87e504224d244344c7672ed4f7ef85660511ae3a7bb1
   - root: event:session/title-llm-request
-    before: 61651f4ca07ab9ebef773d82fafbcb74d39190a255c69ecc36084046123a9cb4
-    after: 2cfb71f7819bc88a6bccbffa8b7ae5664233af6f6e1dfb068db25e2e17ddd8c7
+    before: a2f0a62e377c9482e281574fdb8e122c5191a2c7e3fae0b4384532ef0b8d6d55
+    after: 0162f47afcd02e3ae7c5bd6bffc54bd3a7f39dcb9b1e9b94b84a0374297657e0
   - root: event:user/message
-    before: e23368db1646a9ac10d2bd4629084fdff583a1db2c83ffaa3f2f201d0c45f3e4
-    after: e950c87ba49bd8175b8a670b319a599d5ed14cde996540d5ba91a141fad68781
+    before: 930504c6a0d732a557e3af66f63a175fde0865447eee801ea9ed7d124720579b
+    after: eefdc82175e708436439e1899c92b626a2d73a7cbe1fb006678b0de193dcdf03
 ```
 
 <a id="changes"></a>

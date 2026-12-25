@@ -48,41 +48,41 @@ previous: kh-v0.0.1-rc.2
 sessionFormatVersion: 0
 changes:
   - root: event:agent/inbox/spliced
-    before: 6a24f4c3e283ee14edf231b00a97c2f63fb29817712b905064fd37cae26b0add
-    after: dea3a1d5640e0306a486f92b725a01b57e69439277978ca09dc246fb40016b90
+    before: 7b640b263e29db2fbb4da69af7e1f8d578a2bc841f0d54529a0304cc58ffb1e1
+    after: 5e4f940c9adac76216cec87e98f1e4e24531f88ed6ce2e8e4817601295597725
   - root: event:compact/end
-    before: 1b08daf19c0c24537507a3375957706b8d065c5e669ba73715ce3a5fc40325af
+    before: 8dd205a6dfa19a9b76443342a69b73f715db4576f0c4e64030c977b8dcbb4120
     after: null
   - root: event:compact/prune
-    before: 575b3d1a943e68b3f44385ea73535e8552f2e277ca1bb5ba1a9d75c0df27ba1c
+    before: c84005b17ab8fa324283f0159cf190169857501088a73bb63ab0484e944f0af6
     after: null
   - root: event:compact/start
-    before: e7062526876479d0cc598f76ddcf211bc58219bb9f54533a05019e214d2ecb60
+    before: f1c010c8443c87268afc637a18fecaa302145852e0746281f0271dbd2747232b
     after: null
   - root: event:compact/summary
-    before: 0ff91204e65f029011e2bf7d4a5760147910ef4177082d958a85edef0c92b3e4
+    before: 6f10f2b700054d9564941c794815f75759859a339320980e4e758895f1f35ade
     after: null
   - root: event:compaction/end
     before: null
-    after: b0127044ab31a702bddfd785d345f5abd7a70876746e895ce443afa3e60ddf2d
+    after: 6df5c7107bf2e056724289d38c17f975b16ce64c7a4a9e105a21ee4e2058c605
   - root: event:compaction/prune
     before: null
-    after: 7f7fd5a6b0064f597534b29ff62ef26e786dffccf5e14f654a7d4fcea2c35f04
+    after: 4ce634b84b50b9646f40084e7c04f161e7c8ca9bec99301a28eddc1d915e44d1
   - root: event:compaction/start
     before: null
-    after: db874d463b0fdec77e9da1c4568f37cb70bd6596781eb93800db44fb8a116965
+    after: e6516dbfaaeb1dbb48c0e0ec8f2d3c446496b73c2ab8c50e9783b5b5395bfd45
   - root: event:compaction/summary
     before: null
-    after: 67c53a0cdc70f8330a84b9a16481bc6cc45e23d1ae8041485a0b0453c11fc9aa
+    after: 32600694da6d6f29ba4ad3cf4fb7d0f06a2d6e38cf762cc71d6f0d9d3d740b99
   - root: event:hook/invoked
-    before: 2a37e489dbb3ec4dab76480cf507469b41d3ddcd106aa904b085ee8f8109e3bd
-    after: 8a6e1ec9e8db346b0e02f027db73c07a94f067a26d40c1aef1abd09c47ce7ba0
+    before: 315e86254c7be5d477af8257627c26628df9b232d3851f0036bbe4d53f3c1ca8
+    after: 9e36096adc4f5748e5e0097fd9a7dfb2de5135cd22e941f6e7c28813c523d067
   - root: event:session/title-llm-request
-    before: cfb1df08b25e372be1b8625c7015f2a2afbab64a15c9a75bd44b52f464c51c38
-    after: 796a77af2c1452392f0cc62b99fba2d404d1c9eb10a8a2510a808fba6053cf24
+    before: f6c57249b76d7a70efa89bc71b389b4388f6641103b20e55b3a2d421c3b4d181
+    after: 5fb8d0f98f5ee967f51bf57ddf442c193fc5663598a18872daf236b262e1efb3
   - root: event:user/message
-    before: e127c29aaca0a742665d4ea9c4d2c241e632552139d06107fb7996c25af7bcdd
-    after: 18c8d77777545808f232cd8d7730ce270cb1b737edd3eaa45e0da9436fd37a13
+    before: 7cddd5d862b8da8fef93a6f78a96436146721fb9973c73b99049b32c9327775e
+    after: 8a2cbcaa642d0139524836f785b954be9790315ab6dfde389b284cdc8bd81475
 ```
 
 <a id="changes"></a>

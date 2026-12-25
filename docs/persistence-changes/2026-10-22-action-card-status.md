@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-10-13-user-rpc-principal"
-    after: "b36fd842cd004b532ce96fd5d6f5be28e017eda043131aa3cf5e69edc436108e"
+    after: "2dd6753d606c7d96d3f47de76e0c4731c1edc953bf10ef44dfab886db9508e07"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-10-13-user-rpc-principal"
-    after: "5ef58f2a1bdc576c1f12fa1f4da1920ece020b13c0f991a578cddcbeb28bc5be"
+    after: "bcbec8b8ead5547446781e202cc336746d30089cff6bb691845e9fc7e5a96b8a"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-10-13-user-rpc-principal"
-    after: "efa1a091017ce533e38b0ef3e14d11a5c102ff1793229b18dad719a4268d9adc"
+    after: "03e9e7b0e7d1cc13fa288f458c53406e9b9c15967cf87e17c0931a44e4cc3487"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-10-13-user-rpc-principal"
-    after: "58b122df513aeaf7ddc5783dbb1fd844e2979bb273964e30ae351a8db6510019"
+    after: "22d0a4ef534e2b7afbef3f1553c817baf11d7ef137a887183ae6024be5292bf3"
     decision: same-version
 ```
 

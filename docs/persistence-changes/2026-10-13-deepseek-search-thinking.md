@@ -27,7 +27,7 @@ baseline: false
 changes:
   - root: "event:web/deepseek-search-llm-request"
     previous: "2026-09-11-initial"
-    after: "0c556c9b9f2a96238a6b9bbb99e748206cbff2ed6203041c9571f04ae5802f52"
+    after: "56d29aea2461c668197a60c766f8f8f06f7e65911a6206990d5d69b68c85aff5"
     decision: same-version
 ```
 

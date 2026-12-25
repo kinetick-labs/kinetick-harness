@@ -27,7 +27,7 @@ baseline: false
 changes:
   - root: "event:workspace-root/change"
     previous: "2026-11-27-workspace-root-change-environment"
-    after: "69b86a5b3408653d362631ec0e491e4047e8021d15725144721be907e8c320c2"
+    after: "e81d992cdd4d4a3babe7151a52604f430366764353a99469cb337922c193b590"
     decision: same-version
 ```
 

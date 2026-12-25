@@ -5,8 +5,8 @@ kh: boot a KinetickHarness profile — an ordered stack of plugin-bundle patch
 layers under your own overrides.
 
 Arguments:
-  args                           arguments for the booted profile's app (see:
-                                 kh --profile <name> --help)
+  args                           arguments for the booted profile's app (see: kh
+                                 --profile <name> --help)
 
 Options:
   -V, --version                  output the version number

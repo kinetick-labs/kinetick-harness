@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
     previous: "2026-10-28-im-message-source"
-    after: "ede7c9c353068b1f761f75715f6f841f4a34493debeb54b79f5848b06a3a744d"
+    after: "3f597f2a28d7df87f2683683122f0600e40f7a87a7760f446e5d427cae84b49d"
     decision: same-version
   - root: "event:developer/message"
     previous: "2026-10-28-im-message-source"
-    after: "cf503956dd1c5565f479a550432145645a7254976433dbd9a908e03db71e1772"
+    after: "2a3061fb8084af486a4542b7012b76aa8e3bc64e4f39b3bbe4bdd72a08fe3035"
     decision: same-version
   - root: "event:session/title-llm-request"
     previous: "2026-10-28-im-message-source"
-    after: "34354693fcf6237a2c5c308a36e81a4b9eb3d4fca4f868b84007dc5fc006e43a"
+    after: "242ff94adec651c19e514e1f7dc12466a2c45eed8acecabe785d8c4269082f68"
     decision: same-version
   - root: "event:user/message"
     previous: "2026-10-28-im-message-source"
-    after: "c03b621ad0efe814b17f12908d209eba79c250c03b0ceabea0a706496553b564"
+    after: "7075edce909dac25fe57c17a76cd960b0f8a7572bdea7e7c03c590edae55552a"
     decision: same-version
 ```
 

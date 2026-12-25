@@ -48,8 +48,8 @@ previous: kh-v0.1.0-rc.6
 sessionFormatVersion: 0
 changes:
   - root: event:assistant/chunk
-    before: 7fd942b2189b8dbf6e1a2c7b026e9ddd1e7dba3fbe5645708a76f4cddabb281d
-    after: de04e4ae000cc4422a15fb86dce7c398c8a9970ac963b6f7f785e2276a939e62
+    before: d00015bc1c357718a601a17809c78622edf0f1a737f803bd265704c944b195ff
+    after: bdc36f0c10b7007478163a8cbd9a8557c0d439fbbf8da446360146ad60b86f23
 ```
 
 <a id="changes"></a>

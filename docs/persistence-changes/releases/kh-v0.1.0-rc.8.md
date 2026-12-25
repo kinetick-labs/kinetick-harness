@@ -48,29 +48,29 @@ previous: kh-v0.1.0-rc.7
 sessionFormatVersion: 0
 changes:
   - root: event:agent/inbox/spliced
-    before: dea3a1d5640e0306a486f92b725a01b57e69439277978ca09dc246fb40016b90
-    after: 7a0b347ba6a465a7813490036bde98bdc658609c6de9545ba58be26c372c5030
+    before: 5e4f940c9adac76216cec87e98f1e4e24531f88ed6ce2e8e4817601295597725
+    after: 42aa528bb60321352035e9092d5dcef3476850801b980fbea9406a3b3b18be29
   - root: event:assistant/message
-    before: 390aeb83383643633a1935f09f84fe19d2aee8d4f500a8de70f88d388562cc50
-    after: fb7d974e1945b4c8e72ee540daf64eb9e81984030ff52e1a97a4e1f71b9dd2f9
+    before: 322721bc3858339928e3278e13d08e53f19ab015cbb4e25b218a2b94fbbcfd11
+    after: 7e75731597103e81ed79227bc9ca43409fced72ffdf73ddd0681a0ae66148ca0
   - root: event:session/title-llm-request
-    before: 796a77af2c1452392f0cc62b99fba2d404d1c9eb10a8a2510a808fba6053cf24
-    after: ee6c879669bb83325e4cd3011227f238bf51765744990fc4bb12089d6dd6563a
+    before: 5fb8d0f98f5ee967f51bf57ddf442c193fc5663598a18872daf236b262e1efb3
+    after: 9c7b8590ed23986c3cb70f696fca13fd9969641fe1485cb938d12b574ba183b7
   - root: event:team/member
     before: null
-    after: 31d13edbb5fe2f8b7a38056320a8a06275ee4426e0abf12d4741818beda5a9c9
+    after: 536e3da0e708d04fb1991cbf3a713438283bd2db986ccd1ad54d0b243c516940
   - root: event:team/message/delivered
     before: null
-    after: c53bff743470c8bf11be698ced047072744ef088cce663a774b456d7a8982516
+    after: 73839f454cbe698229ec3ebdc78cbe32b8b88c14eb999f0758c272f7c5dbcf60
   - root: event:team/message/queued
     before: null
-    after: 577054184d5f038bd96d6db70b76983a2bb62a8eea8eeed8ca3b0d47af0f462a
+    after: 2669a21a27949bd2270f902b6b4ee5b1ea78cd1562d1481aee22eaede2c5e215
   - root: event:team/task
     before: null
-    after: 1688a2451eef9da19eaf45f12c8a27df07b1a6e56fa57ba603118f5201bb435b
+    after: 60b0d8e80b253993397ac27515b2fe5f25c17d246bcae24a90a364be8ee4b0b7
   - root: event:user/message
-    before: 18c8d77777545808f232cd8d7730ce270cb1b737edd3eaa45e0da9436fd37a13
-    after: e7eec68e39f9f44b2e53d799e5d5dd08f559558a27e93eb2a272782f040be50a
+    before: 8a2cbcaa642d0139524836f785b954be9790315ab6dfde389b284cdc8bd81475
+    after: e358f77b2b77829b36ee459942b1f1ba4cb2b81bbf0ffdfdf046d44a43fa5be6
 ```
 
 <a id="changes"></a>

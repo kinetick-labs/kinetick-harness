@@ -1289,6 +1289,9 @@ importers:
 
   benchmarks:
     devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../vendor/cordis
       '@jridgewell/trace-mapping':
         specifier: ^0.3.31
         version: 0.3.31
