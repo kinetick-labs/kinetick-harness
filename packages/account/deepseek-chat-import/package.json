@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-deepseek-chat-import",
   "description": "Import Kinetick chat exports as stored Sessions in a chosen Workspace",
-  "version": "0.2.3-alpha.5",
+  "version": "0.2.3-alpha.6",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
