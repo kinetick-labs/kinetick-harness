@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-util-ripgrep",
   "description": "Packaged ripgrep resolution and subprocess streaming helpers",
-  "version": "0.2.3-alpha.5",
+  "version": "0.2.3-alpha.6",
   "publishConfig": {
     "access": "public"
   },

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-exec-host",
   "description": "Runs tool-owned functions in provider-managed execution processes, with calls back to host handlers",
-  "version": "0.2.3-alpha.5",
+  "version": "0.2.3-alpha.6",
   "publishConfig": {
     "access": "public"
   },

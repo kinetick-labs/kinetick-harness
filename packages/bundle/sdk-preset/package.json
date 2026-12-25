@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-preset",
   "description": "The kh SDK preset profile bundle: the Web agent presets over the SDK application",
-  "version": "0.2.3-alpha.5",
+  "version": "0.2.3-alpha.6",
   "publishConfig": {
     "access": "public"
   },

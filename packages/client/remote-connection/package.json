@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-remote-connection",
   "description": "QR login, private login links, and owner-approved browser pairing",
-  "version": "0.2.3-alpha.5",
+  "version": "0.2.3-alpha.6",
   "publishConfig": {
     "access": "public"
   },

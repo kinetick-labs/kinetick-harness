@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-working-directory",
   "description": "Session working directories with durable changes and change notices",
-  "version": "0.2.3-alpha.5",
+  "version": "0.2.3-alpha.6",
   "publishConfig": {
     "access": "public"
   },
