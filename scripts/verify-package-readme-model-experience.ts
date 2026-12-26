@@ -73,7 +73,6 @@ const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/experimental/client-ui-exec-host': { kind: 'indirect', reason: 'The bundle mounts exec-host-policy, which routes supported tool calls to the execution host of the Session\'s workspace.' },
   'packages/computer-use/cua-animations': { kind: 'none', reason: 'Borders and pointers are drawn on the desktop for the person watching; the plugin contributes no model context, tools or Session events.' },
   'packages/shared-texture/frame-forwarding': { kind: 'none', reason: 'Native frame transport between Host plugins and the Desktop renderer; it contributes no model context or Session events.' },
-  'packages/computer-use/cua-animations': { kind: 'none', reason: 'Borders and pointers are drawn on the desktop for the person watching; the plugin contributes no model context, tools or Session events.' },
   'packages/experimental/client-ui-office-frame-forwarding': { kind: 'none', reason: 'Office document interaction remains in Desktop UI and does not contribute model context or Session events.' },
   'packages/experimental/cot-translation-bundle': { kind: 'indirect', reason: 'The GUI consumer delegates paid query prompts to the translator and normal activation context to the Session preset.' },
   'packages/experimental/speech-to-text': { kind: 'none', reason: 'Routes transient recognition without adding model requests or Session events.' },

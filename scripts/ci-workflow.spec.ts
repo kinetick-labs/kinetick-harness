@@ -1,8 +1,14 @@
+import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import * as yaml from 'js-yaml'
 import { describe, expect, it, vi } from 'vitest'
+
+function evaluateRunsOn(selector: unknown, context: Record<string, unknown>): unknown {
+  if (typeof selector !== 'string') throw new TypeError('Runner selector must be a string')
+  return runInNewContext(selector.trim().slice(3, -2), context, { timeout: 1000 })
+}
 
 
 const root = resolve(import.meta.dirname, '..')
@@ -26,10 +32,12 @@ function expectCoverageShardTimingRestore(lanes: Record<string, unknown>[], pref
 describe('CI workflow', () => {
   it('keeps at most twenty-one worker jobs active across PR workflows while Python runtime targets follow the SDK suite', () => {
     const ci = loadWorkflow('.github/workflows/ci.yml')
+    const ciWindows = loadWorkflow('.github/workflows/ci-windows.yml')
     const ciPython = loadWorkflow('.github/workflows/ci-python.yml')
     const compatibility = workflowJob(ci, 'node-compat')
     const runtime = workflowJob(ciPython, 'python-runtime')
     if (!isRecord(ci.jobs)
+      || !isRecord(ciWindows.jobs)
       || !isRecord(ciPython.jobs)
       || !isRecord(compatibility.strategy)
       || !isRecord(runtime.with)) {
@@ -136,6 +144,12 @@ describe('CI workflow', () => {
     const whileBuilding = besideBuild + 1 + coverageLanes + publisherLanes
     const onBuildOutput = besideBuild + afterBuild + webSnapshotShards + coverageLanes + benchPhases + publisherLanes
     const linuxActive = Math.max(whileBuilding, onBuildOutput)
+    const windowsCoverage = workflowJob(ciWindows, 'windows-coverage')
+    const windowsCoverageLanes = isRecord(windowsCoverage.strategy) && isRecord(windowsCoverage.strategy.matrix)
+      && Array.isArray(windowsCoverage.strategy.matrix.shard) ? windowsCoverage.strategy.matrix.shard.length : 0
+    const windowsJobs = Object.entries(ciWindows.jobs)
+      .filter(([name]) => !['windows-checks-passed', 'windows-publisher', 'windows-coverage', 'windows-coverage-report'].includes(name))
+    const windowsActive = windowsJobs.length + windowsCoverageLanes + 1
     const beforeSdk = linuxActive + compatibilityLimit + windowsActive + 1
     const afterSdk = linuxActive + compatibilityLimit + windowsActive + Math.max(1, pullRequestTargets.split(',').length)
     expect(beforeSdk).toBeLessThanOrEqual(21)
@@ -1390,12 +1404,12 @@ describe('bubblewrap preparation script', () => {
   // in-house `vm-backup` pool keeps `~/.cache` on a different, persistent
   // layout, so lanes that can select it must not restore or save this cache.
   // Standby drills and manual benchmark matrices can both use persistent runners.
-  const _hostedOnly = "vars.KH_CI_FAILOVER_LINUX != 'selfhosted' || github.event.pull_request.user.login == 'dependabot[bot]'"
+  const hostedOnly = "vars.KH_CI_FAILOVER_LINUX != 'selfhosted' || github.event.pull_request.user.login == 'dependabot[bot]'"
   const cachedJobs = new Map<string, string | undefined>([
-    ['ci.yml:node-24-coverage', undefined],
-    ['ci.yml:node-24-consumers', undefined],
-    ['ci.yml:node-24-web-snapshot', undefined],
-    ['ci.yml:node-compat', undefined],
+    ['ci.yml:node-24-coverage', hostedOnly],
+    ['ci.yml:node-24-consumers', hostedOnly],
+    ['ci.yml:node-24-web-snapshot', hostedOnly],
+    ['ci.yml:node-compat', hostedOnly],
   ])
 
   it.each(['ci.yml', 'ci-master.yml', 'ci-standby.yml', 'e2e.yml'])(

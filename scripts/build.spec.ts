@@ -59,7 +59,7 @@ describe('repository build CLI', () => {
   })
 
   it('selects the complete build by default and one step set by scope', () => {
-    const defaults = { profile: undefined, serial: false, stageDshDocs: false, crossCheck: false }
+    const defaults = { profile: undefined, serial: false, stageKhDocs: false, crossCheck: false }
     expect(parseBuildArguments([])).toEqual({ ...defaults, scope: 'complete' })
     expect(parseBuildArguments(['--scope', 'artifacts', '--profile', 'official'])).toEqual({ ...defaults, scope: 'artifacts', profile: 'official' })
     expect(parseBuildArguments(['--scope', 'check'])).toEqual({ ...defaults, scope: 'check' })
@@ -122,17 +122,17 @@ describe('repository build CLI', () => {
 describe('repository build steps', () => {
   it('parses the explicit serial build option', () => {
     expect(parseBuildArguments(['--profile', 'official', '--serial']))
-      .toEqual({ scope: 'complete', profile: 'official', serial: true, stageDshDocs: false, crossCheck: false })
+      .toEqual({ scope: 'complete', profile: 'official', serial: true, stageKhDocs: false, crossCheck: false })
   })
 
   it('stages the published documentation only for the build and build:official scripts', () => {
     const scripts = packageScripts('package.json')
-    expect(parseBuildArguments(['--profile', 'official', '--stage-kh-docs'])).toMatchObject({ scope: 'complete', profile: 'official', stageDshDocs: true })
-    expect(parseBuildArguments(['--scope', 'artifacts', '--stage-kh-docs'])).toMatchObject({ scope: 'artifacts', stageDshDocs: true })
+    expect(parseBuildArguments(['--profile', 'official', '--stage-kh-docs'])).toMatchObject({ scope: 'complete', profile: 'official', stageKhDocs: true })
+    expect(parseBuildArguments(['--scope', 'artifacts', '--stage-kh-docs'])).toMatchObject({ scope: 'artifacts', stageKhDocs: true })
     const staging = (name: string): boolean => {
       const args = scripts[name]?.trim().split(/\s+/u).slice(2)
       if (args === undefined) throw new TypeError(`package.json declares no ${name} script`)
-      return parseBuildArguments(args).stageDshDocs
+      return parseBuildArguments(args).stageKhDocs
     }
     expect(staging('build')).toBe(true)
     expect(staging('build:official')).toBe(true)
