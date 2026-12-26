@@ -24,6 +24,8 @@ import { createWorkspaceShortcutControls } from '../src/client/shortcuts.ts'
 import { createWorkspaceViewStore, FLAT_SESSION_ORDER_KEY } from '../src/client/stores.ts'
 import { UNGROUPED_KEY } from '../src/client/tree.ts'
 import { WorkspaceBrowser } from '../src/client/rows/WorkspaceBrowser.tsx'
+import { EditProjectDialog } from '../src/client/EditProjectDialog.tsx'
+import type { EditProjectDialogProps } from '../src/client/contract/slots.ts'
 import { renderMenuButton } from './menu-button.tsx'
 import { de, en, es, fr, pt, ru } from '../src/client/locales.ts'
 
@@ -193,6 +195,27 @@ function mount(overrides: Partial<WorkspaceBrowserProps> = {}) {
   } }
 }
 
+function mountEditProjectDialog(overrides: Partial<EditProjectDialogProps> = {}) {
+  const request = createSnapshotStore<WorkspaceId | null>(null)
+  const props = {
+    useEditProjectRequest: bindSnapshotSelector(request),
+    useWorkspaces: hook(workspaceState([])),
+    useEnvironments: hook([]),
+    useHostInfo: selector => selector({ home: undefined, isLoopback: true }),
+    useDirectoryFlow: bindSnapshotSelector({ getSnapshot: () => false, subscribe: () => () => {} }),
+    useUnavailableDirectories: hook(new Set<string>()),
+    ...allowAllAccess,
+    renderSlot: renderDirectoryFlowOnly,
+    saveProject: vi.fn(async () => {}),
+    settleEditProject: () => { request.set(null) },
+    checkFolders: vi.fn(),
+    t,
+    ...overrides,
+  } as EditProjectDialogProps
+  const view = render(<EditProjectDialog {...props} />)
+  return { view, props, open: (workspaceId: WorkspaceId) => { act(() => { request.set(workspaceId) }) } }
+}
+
 /** Re-render with (possibly) changed props — WorkspaceBrowser has no side channel. */
 function rerender(b: ReturnType<typeof mount>, overrides: Partial<WorkspaceBrowserProps>) {
   Object.assign(b.props, overrides)
@@ -350,7 +373,7 @@ describe('WorkspaceBrowser', () => {
     const current = screen.getByText('current').closest('[role="treeitem"]')
     expect(current?.getAttribute('aria-selected')).toBe('false')
     fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-    const input = screen.getByPlaceholderText('Search session names')
+    const input = screen.getByPlaceholderText('Search sessions')
     expect(document.activeElement).toBe(input)
     fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
     const add = screen.getByRole('button', { name: 'Add workspace' })
@@ -1351,7 +1374,7 @@ describe('WorkspaceBrowser', () => {
     })
     act(() => { b.store.actions.setArchivedFilter('show') })
     fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-    const input = screen.getByPlaceholderText('Search session names')
+    const input = screen.getByPlaceholderText('Search sessions')
     fireEvent.change(input, { target: { value: 'gone' } })
     await act(async () => { await Promise.resolve() })
     const row = within(screen.getByRole('tree', { name: 'Search results' })).getByRole('treeitem')
@@ -1372,11 +1395,11 @@ describe('WorkspaceBrowser', () => {
     fireEvent.click(screen.getByRole('button', { name: 'View options' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'All conversations (show archived)' }))
     fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-    fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'e' } })
+    fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'e' } })
     await act(async () => { await Promise.resolve() })
     const tree = screen.getByRole('tree', { name: 'Search results' })
-    expect(within(tree).getByText('alive')).toBeTruthy()
-    expect(within(tree).getByText('gone')).toBeTruthy()
+    expect(within(tree).getByText(shown('alive'))).toBeTruthy()
+    expect(within(tree).getByText(shown('gone'))).toBeTruthy()
     const unarchive = within(tree).getAllByRole('button', { name: 'Unarchive session' })
     expect(unarchive).toHaveLength(1)
     fireEvent.click(unarchive[0]!)
@@ -1463,9 +1486,9 @@ describe('WorkspaceBrowser', () => {
     expect(screen.getAllByText('New Session')).toHaveLength(1)
     // Search excludes blank rows entirely — neither the canonical stored
     // title nor the localized display label participates in matching.
-    fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'new session' } })
+    fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'new session' } })
     expect(screen.queryByText('New Session')).toBeNull()
-    fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'New Session' } })
+    fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'New Session' } })
     expect(screen.queryByText('New Session')).toBeNull()
   })
 
@@ -1547,10 +1570,10 @@ describe('WorkspaceBrowser', () => {
         useWorkspaces: hook(workspaceState([workspace('alpha', ['needle-row', 'other-row'])])),
       })
       fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-      const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+      const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
       fireEvent.change(input, { target: { value: 'needle' } })
       const resultTree = screen.getByRole('tree', { name: 'Search results' })
-      expect(screen.getByText('Needle row')).toBeTruthy()
+      expect(screen.getByText(shown('Needle row'))).toBeTruthy()
       expect(screen.queryByText('Other row')).toBeNull()
       const status = screen.getByRole('status')
       expect(status.getAttribute('aria-label')).toBe('Searching session history…')
@@ -1581,7 +1604,7 @@ describe('WorkspaceBrowser', () => {
     expect(search.getAttribute('aria-expanded')).toBe('false')
 
     fireEvent.click(search)
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: '   ' } })
     fireEvent.click(document.body)
     expect(search.getAttribute('aria-expanded')).toBe('false')
@@ -1760,7 +1783,7 @@ describe('WorkspaceBrowser', () => {
         open,
         searchSessions,
       })
-      const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+      const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
       fireEvent.change(input, { target: { value: 'waterfall token' } })
       expect(screen.getByRole('status', { name: 'Searching session history…' })).toBeTruthy()
       expect(screen.queryByText('Research notes')).toBeNull()
@@ -1769,9 +1792,10 @@ describe('WorkspaceBrowser', () => {
 
       expect(searchSessions).toHaveBeenCalledWith({ query: 'waterfall token', archived: 'exclude' }, expect.any(AbortSignal))
       expect(screen.getByText('Research notes')).toBeTruthy()
-      expect(screen.getByText('Research Workspace')).toBeTruthy()
-      expect(screen.getByText('…the waterfall token appears here…')).toBeTruthy()
-      expect(screen.getByText('Showing the first 20 results. Narrow your search.')).toBeTruthy()
+      expect(screen.queryByText('Research Workspace')).toBeNull()
+      expect(screen.getByText('waterfall token', { selector: 'mark' }).parentElement?.textContent)
+        .toBe('…the waterfall token appears here…')
+      expect(screen.getByRole('button', { name: 'More' }).textContent).toBe('')
       fireEvent.click(screen.getByRole('treeitem'))
       expect(open).toHaveBeenCalledWith(sid('body-hit'))
       expect(input.value).toBe('')
@@ -1799,7 +1823,7 @@ describe('WorkspaceBrowser', () => {
     ])
     const pending = { ...workspaceState([]), phase: 'pending' as const, state: 'loading' as const }
     const b = mount({ useSessions: hook(sessions), useWorkspaces: hook(pending) })
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: 'needle' } })
     fireEvent.click(screen.getByRole('treeitem'))
 
@@ -1834,7 +1858,7 @@ describe('WorkspaceBrowser', () => {
       state: 'loading' as const,
     }
     const b = mount({ useSessions: hook(sessions), useWorkspaces: hook(reconnecting) })
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: 'needle' } })
     fireEvent.click(screen.getByRole('treeitem'))
 
@@ -1859,7 +1883,7 @@ describe('WorkspaceBrowser', () => {
       useSessions: hook(sessionState(items)),
       useWorkspaces: hook(workspaceState([workspace('alpha', items.map(item => item.id))])),
     })
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: 'session-11' } })
     fireEvent.click(screen.getByRole('treeitem'))
 
@@ -1882,7 +1906,7 @@ describe('WorkspaceBrowser', () => {
       useSessions: hook(sessionState(items)),
       useWorkspaces: hook(workspaceState([workspace('alpha', items.map(item => item.id))])),
     })
-    fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'session-58' } })
+    fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'session-58' } })
     fireEvent.click(screen.getByRole('treeitem'))
     expect(screen.getByText('session-58')).toBeTruthy()
     expect(screen.queryByText('session-59')).toBeNull()
@@ -1902,7 +1926,7 @@ describe('WorkspaceBrowser', () => {
       useSessions: hook(sessions),
       useWorkspaces: hook(workspaceState([workspace('research', [...sessions.ids])])),
     })
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: 'needle' } })
     fireEvent.click(screen.getByRole('treeitem'))
 
@@ -1916,7 +1940,7 @@ describe('WorkspaceBrowser', () => {
     const sessions = sessionState([summary('target', 1, { displayTitle: 'Needle session' })])
     const pending = { ...workspaceState([]), phase: 'pending' as const, state: 'loading' as const }
     const b = mount({ useSessions: hook(sessions), useWorkspaces: hook(pending) })
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: 'needle' } })
     fireEvent.click(screen.getByRole('treeitem'))
 
@@ -1940,7 +1964,7 @@ describe('WorkspaceBrowser', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: 'View options' }))
     fireEvent.click(screen.getByRole('menuitem', { name: 'In one list' }))
-    const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+    const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
     fireEvent.change(input, { target: { value: 'needle' } })
     fireEvent.click(screen.getByRole('treeitem'))
 
@@ -1959,7 +1983,7 @@ describe('WorkspaceBrowser', () => {
     try {
       const searchSessions = vi.fn(() => searchStream())
       mount({ searchSessions })
-      const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+      const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
       expect(input.maxLength).toBe(500)
       fireEvent.change(input, { target: { value: 'y'.repeat(501) } })
       expect(input.value).toBe('y'.repeat(500))
@@ -1995,7 +2019,7 @@ describe('WorkspaceBrowser', () => {
         expect(screen.getByRole('status', { name: 'Searching session history…' })).toBeTruthy()
         await act(async () => { await vi.advanceTimersByTimeAsync(150) })
         expect(screen.queryByRole('status')).toBeNull()
-        expect(screen.queryByText('Search session titles, workspaces, and session IDs only') !== null).toBe(query === 'absent')
+        expect(screen.queryByText(en['search.metadataOnly']) !== null).toBe(query === 'absent')
         expect(screen.queryByText('No matching sessions')).toBeNull()
         expect(screen.queryByRole('treeitem') !== null).toBe(query === 'needle')
       }
@@ -2016,12 +2040,16 @@ describe('WorkspaceBrowser', () => {
         useWorkspaces: hook(workspaceState([workspace('alpha', ['local-hit'])])),
         searchSessions,
       })
-      fireEvent.change(screen.getByPlaceholderText('Search session names'), {
+      fireEvent.change(screen.getByPlaceholderText('Search sessions'), {
         target: { value: 'needle' },
       })
-      expect(screen.getByText('Needle title')).toBeTruthy()
-      await act(async () => { await vi.advanceTimersByTimeAsync(250) })
-      expect(screen.getByText('Needle title')).toBeTruthy()
+      expect(screen.getByText(shown('Needle title'))).toBeTruthy()
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(250)
+        held.fail(new Error('index unavailable'))
+        await vi.advanceTimersByTimeAsync(0)
+      })
+      expect(screen.getByText(shown('Needle title'))).toBeTruthy()
       expect(screen.queryByText('Content search is unavailable; matching display names only.')).toBeNull()
       expect(screen.queryByText('No matching sessions')).toBeNull()
     } finally {
@@ -2061,7 +2089,7 @@ describe('WorkspaceBrowser', () => {
         ])),
         searchSessions,
       })
-      const input = screen.getByPlaceholderText('Search session names')
+      const input = screen.getByPlaceholderText('Search sessions')
       fireEvent.change(input, { target: { value: 'first' } })
       await act(async () => { await vi.advanceTimersByTimeAsync(250) })
       const firstSignal = searchSessions.mock.calls[0]?.[1] as AbortSignal
@@ -2092,7 +2120,7 @@ describe('WorkspaceBrowser', () => {
       const first = heldSearchStream()
       const searchSessions = vi.fn((request: { query: string }) => request.query === 'first' ? first.stream : searchStream())
       mount({ searchSessions })
-      const input = screen.getByPlaceholderText('Search session names')
+      const input = screen.getByPlaceholderText('Search sessions')
       fireEvent.change(input, { target: { value: 'first' } })
       await act(async () => { await vi.advanceTimersByTimeAsync(250) })
 
@@ -2326,7 +2354,7 @@ describe('WorkspaceBrowser', () => {
       b.store.actions.setGroupBy('flat')
       rerender(b, {})
       expect(screen.getByText('No sessions yet')).toBeTruthy()
-      fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'x' } })
+      fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'x' } })
       // No matches yet, so the empty list shows two skeleton rows.
       expect(screen.getByRole('status', { name: 'Searching session history…' }).childElementCount).toBe(2)
       await act(async () => { await vi.advanceTimersByTimeAsync(250) })
@@ -2351,7 +2379,7 @@ describe('WorkspaceBrowser', () => {
       expect(motionEnabled()).toBe(false)
       rerender(b, { wide: true })
       expect(motionEnabled()).toBe(false)
-      const input = screen.getByPlaceholderText<HTMLInputElement>('Search session names')
+      const input = screen.getByPlaceholderText<HTMLInputElement>('Search sessions')
       if (dismissal === 'clear') {
         fireEvent.change(input, { target: { value: 'query' } })
         fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
@@ -2369,7 +2397,7 @@ describe('WorkspaceBrowser', () => {
       rerender(b, { wide: true })
       expect(motionEnabled()).toBe(false)
       act(() => { vi.advanceTimersByTime(300) })
-      expect(document.activeElement).toBe(screen.getByPlaceholderText('Search session names'))
+      expect(document.activeElement).toBe(screen.getByPlaceholderText('Search sessions'))
       expect(screen.getByRole('button', { name: 'Add workspace' })).toBe(add)
     } finally {
       vi.useRealTimers()
@@ -2398,12 +2426,12 @@ describe('WorkspaceBrowser', () => {
     }
     b.view.rerender(<Profiler id="rail-search" onRender={() => {
       // The shell's external-store update can commit before state queued by a passive effect.
-      if (screen.queryByPlaceholderText('Search session names') === null) return
+      if (screen.queryByPlaceholderText('Search sessions') === null) return
       committedSearchStates.push(screen.getByRole('button', { name: 'Search sessions' }).getAttribute('aria-expanded') === 'true')
     }}><Shell /></Profiler>)
     if (usedSearch) {
       fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-      fireEvent.keyDown(screen.getByPlaceholderText('Search session names'), { key: 'Escape' })
+      fireEvent.keyDown(screen.getByPlaceholderText('Search sessions'), { key: 'Escape' })
       act(() => { layout.set({ wide: false }) })
     }
     committedSearchStates.length = 0
@@ -2416,7 +2444,7 @@ describe('WorkspaceBrowser', () => {
   it('treats a new shortcut source with no request as idle', () => {
     const b = mount()
     fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-    fireEvent.keyDown(screen.getByPlaceholderText('Search session names'), { key: 'Escape' })
+    fireEvent.keyDown(screen.getByPlaceholderText('Search sessions'), { key: 'Escape' })
     const controls = createWorkspaceShortcutControls()
     rerender(b, { useWorkspaceShortcuts: bindSnapshotSelector(controls.state), requestSearch: controls.search })
     expect(screen.getByRole('button', { name: 'Search sessions' }).getAttribute('aria-expanded')).toBe('false')
@@ -2433,7 +2461,7 @@ describe('WorkspaceBrowser', () => {
       act(() => { b.controls.search() })
       expect(expandSidebar).toHaveBeenCalledOnce()
       act(() => { vi.advanceTimersByTime(300) })
-      expect(document.activeElement).toBe(screen.getByPlaceholderText('Search session names'))
+      expect(document.activeElement).toBe(screen.getByPlaceholderText('Search sessions'))
     } finally {
       vi.useRealTimers()
     }
@@ -2446,15 +2474,17 @@ describe('WorkspaceBrowser', () => {
       const b = mount({ wide: false, expandSidebar })
       // No wide chrome in rail state.
       expect(screen.queryByText('Workspaces')).toBeNull()
-      expect(screen.queryByPlaceholderText('Search session names')).toBeNull()
+      expect(screen.queryByPlaceholderText('Search sessions')).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
       expect(expandSidebar).toHaveBeenCalledTimes(1)
       // The input accepts typing during the slide and does not reclaim focus afterward.
       rerender(b, { wide: true })
-      const input = screen.getByPlaceholderText('Search session names')
-      expect(document.activeElement).not.toBe(input)
-      act(() => { vi.advanceTimersByTime(300) })
+      const input = screen.getByPlaceholderText('Search sessions')
       expect(document.activeElement).toBe(input)
+      const clear = screen.getByRole('button', { name: 'Clear search' })
+      clear.focus()
+      act(() => { vi.advanceTimersByTime(300) })
+      expect(document.activeElement).toBe(clear)
       // Wide search button is decorative (tabIndex -1, no expand call).
       fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
       expect(expandSidebar).toHaveBeenCalledTimes(1)
@@ -2463,26 +2493,13 @@ describe('WorkspaceBrowser', () => {
     }
   })
 
-  it('keeps the rail-opened search expanded when the initiating click reaches document', () => {
-    vi.useFakeTimers()
-    try {
-      const b = mount({ wide: false })
-      fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
-      rerender(b, { wide: true })
-      // In the browser the rail click keeps bubbling to document after the
-      // wide flip mounted the outside-click listener, with the unmounted rail
-      // button as its target — outside searchRoot. It must not dismiss the
-      // search it just opened.
-      fireEvent.click(document.body)
-      expect(screen.getByRole('button', { name: 'Search sessions' }).getAttribute('aria-expanded')).toBe('true')
-      act(() => { vi.advanceTimersByTime(300) })
-      expect(document.activeElement).toBe(screen.getByPlaceholderText('Search session names'))
-      // The gesture has settled: outside clicks dismiss the search again.
-      fireEvent.click(document.body)
-      expect(screen.getByRole('button', { name: 'Search sessions' }).getAttribute('aria-expanded')).toBe('false')
-    } finally {
-      vi.useRealTimers()
-    }
+  it('dismisses a rail-opened search on the next outside click without a timer', () => {
+    const b = mount({ wide: false })
+    fireEvent.click(screen.getByRole('button', { name: 'Search sessions' }))
+    rerender(b, { wide: true })
+    expect(document.activeElement).toBe(screen.getByPlaceholderText('Search sessions'))
+    fireEvent.click(document.body)
+    expect(screen.getByRole('button', { name: 'Search sessions' }).getAttribute('aria-expanded')).toBe('false')
   })
 
   it('rail add-workspace raises the directory flow in place, with no menu and no expansion', () => {
@@ -2911,51 +2928,49 @@ describe('WorkspaceBrowser', () => {
     expect(b.store.getSnapshot().sessionOrderByAccount[FLAT_SESSION_ORDER_KEY]).toBeUndefined()
   })
 
-  it('labels an unrenamed default Workspace in the reader’s language and every other title verbatim', () => {
-    const renameWorkspace = vi.fn()
-    const browser = mount({
-      useWorkspaces: hook(workspaceState([
-        workspace('alpha', [], 'default-workspace'),
-        workspace('beta', [], 'default-workspace backup'),
-      ])),
-      requestSessionRename: renameWorkspace,
+  it('keeps an untouched localized default Workspace title without writing it', () => {
+    const saveProject = vi.fn(async () => {})
+    const workspaces = hook(workspaceState([
+      workspace('alpha', [], 'default-workspace'),
+      workspace('beta', [], 'default-workspace backup'),
+    ]))
+    mount({ useWorkspaces: workspaces })
+    const editor = mountEditProjectDialog({
+      useWorkspaces: workspaces,
+      saveProject,
     })
     expect(screen.getByRole('button', { name: 'Workspace actions for Default workspace' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Workspace actions for default-workspace backup' })).toBeTruthy()
-    // The dialog edits the text on screen, and the stored title — not that
-    // text — decides whether confirming saves. So confirming the untouched
-    // prefill pins the localized name and the row stops following the language.
-    browser.controls.rename(sid('alpha'), 'Default workspace')
+    editor.open(wid('alpha'))
     expect(screen.getByLabelText<HTMLInputElement>('Workspace name').value).toBe('Default workspace')
     expect(screen.queryByRole('alert')).toBeNull()
-    const confirm = screen.getByRole<HTMLButtonElement>('button', { name: 'Rename' })
+    const confirm = screen.getByRole<HTMLButtonElement>('button', { name: 'Save' })
     expect(confirm.disabled).toBe(false)
     fireEvent.click(confirm)
-    expect(renameWorkspace).toHaveBeenCalledWith(wid('alpha'), 'Default workspace')
+    expect(saveProject).not.toHaveBeenCalled()
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  it('renames a workspace through the row menu dialog', async () => {
+  it('renames a workspace through the edit dialog', async () => {
     let resolveRename!: () => void
-    const renameWorkspace = vi.fn(() => new Promise<void>((resolve) => { resolveRename = resolve }))
-    const browser = mount({
+    const saveProject = vi.fn(() => new Promise<void>((resolve) => { resolveRename = resolve }))
+    const browser = mountEditProjectDialog({
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha'), workspace('beta', [], 'Beta')])),
-      requestSessionRename: renameWorkspace,
+      saveProject,
     })
-    browser.controls.rename(sid('alpha'), 'Alpha')
+    browser.open(wid('alpha'))
     const input = screen.getByLabelText<HTMLInputElement>('Workspace name')
     expect(input.value).toBe('Alpha')
-    // Unchanged and blank names stay blocked.
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Rename' }).disabled).toBe(true)
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Save' }).disabled).toBe(false)
     fireEvent.change(input, { target: { value: '   ' } })
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Rename' }).disabled).toBe(true)
-    // A duplicate of another workspace's title shows the inline conflict.
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Save' }).disabled).toBe(true)
+    // Workspaces are distinguished by id, so a duplicate title is saveable.
     fireEvent.change(input, { target: { value: ' Beta ' } })
-    expect(screen.getByRole('alert').textContent).toBe('A workspace named “Beta” already exists.')
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Rename' }).disabled).toBe(true)
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Save' }).disabled).toBe(false)
     fireEvent.change(input, { target: { value: 'Gamma' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Rename' }))
-    expect(renameWorkspace).toHaveBeenCalledWith(wid('alpha'), 'Gamma')
-    // While renaming: input disabled, close blocked, Enter ignored.
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(saveProject).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: wid('alpha') }), { title: 'Gamma' })
     expect(input.disabled).toBe(true)
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.getByRole('dialog')).toBeTruthy()
@@ -2963,43 +2978,42 @@ describe('WorkspaceBrowser', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  it('rename via Enter, failure surfaces the error, Cancel closes', async () => {
-    const renameWorkspace = vi.fn(async () => { throw new Error('rename conflict') })
-    const browser = mount({
+  it('saves on Enter, shows the localized failure, and closes on Cancel', async () => {
+    const saveProject = vi.fn(async () => { throw new Error('rename conflict') })
+    const browser = mountEditProjectDialog({
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha')])),
-      requestSessionRename: renameWorkspace,
+      saveProject,
     })
-    browser.controls.rename(sid('alpha'), 'Alpha')
+    browser.open(wid('alpha'))
     const input = screen.getByLabelText<HTMLInputElement>('Workspace name')
-    // Enter with a blocked draft (unchanged) does nothing.
+    fireEvent.focus(input)
+    fireEvent.change(input, { target: { value: ' ' } })
     fireEvent.keyDown(input, { key: 'Enter' })
-    expect(renameWorkspace).not.toHaveBeenCalled()
     fireEvent.change(input, { target: { value: 'Renamed' } })
     fireEvent.keyDown(input, { key: 'a' })
     fireEvent.compositionStart(input)
     fireEvent.keyDown(input, { key: 'Enter' })
-    expect(renameWorkspace).not.toHaveBeenCalled()
+    expect(saveProject).not.toHaveBeenCalled()
     fireEvent.compositionEnd(input)
     fireEvent.keyDown(input, { key: 'Enter' })
-    expect(renameWorkspace).toHaveBeenCalledWith(wid('alpha'), 'Renamed')
-    await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe('rename conflict') })
-    // The dialog stays for retry; typing clears the error; Cancel closes.
+    expect(saveProject).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: wid('alpha') }), { title: 'Renamed' })
+    await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe(en['project.error.saveFailed']) })
     fireEvent.change(input, { target: { value: 'Renamed2' } })
     expect(screen.queryByRole('alert')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  it('reports non-Error rename failures as text', async () => {
-    const renameWorkspace = vi.fn(async () => { throw 'denied' })
-    const browser = mount({
+  it('reports non-Error save failures through the localized error', async () => {
+    const saveProject = vi.fn(async () => { throw 'denied' })
+    const browser = mountEditProjectDialog({
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha')])),
-      requestSessionRename: renameWorkspace,
+      saveProject,
     })
-    browser.controls.rename(sid('alpha'), 'Alpha')
+    browser.open(wid('alpha'))
     fireEvent.change(screen.getByLabelText('Workspace name'), { target: { value: 'Other' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Rename' }))
-    await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe('denied') })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe(en['project.error.saveFailed']) })
   })
 
   it('confirms Workspace deletion, explains retention, and blocks duplicate submission', async () => {
@@ -3015,7 +3029,7 @@ describe('WorkspaceBrowser', () => {
     expect(dialog.textContent).toContain('The folder and session logs will be kept')
     expect(dialog.textContent).toContain('Its sessions will appear under Ungrouped')
 
-    const confirm = screen.getByRole<HTMLButtonElement>('button', { name: 'Delete workspace' })
+    const confirm = screen.getByRole<HTMLButtonElement>('button', { name: 'Delete' })
     fireEvent.click(confirm)
     fireEvent.click(confirm)
     expect(deleteWorkspace).toHaveBeenCalledOnce()
@@ -3044,10 +3058,10 @@ describe('WorkspaceBrowser', () => {
       deleteWorkspace,
     })
     browser.openDeleteDialog(wid('alpha'), 'Alpha')
-    fireEvent.click(screen.getByRole('button', { name: 'Delete workspace' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
     await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe('storage unavailable') })
     expect(screen.getByRole('dialog', { name: 'Delete workspace' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Delete workspace' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
     await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe('denied') })
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(screen.queryByRole('dialog', { name: 'Delete workspace' })).toBeNull()
@@ -3078,8 +3092,8 @@ describe('WorkspaceBrowser', () => {
       useSessions: hook(sessions),
       useWorkspaces: hook(workspaceState([workspace('alpha', ['needle-a'])])),
     })
-    fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'needle' } })
-    const row = screen.getByText('Needle A').closest('[role="treeitem"]') as HTMLElement
+    fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'needle' } })
+    const row = screen.getByText(shown('Needle A')).closest('[role="treeitem"]') as HTMLElement
     expect(row.hasAttribute('draggable')).toBe(false)
   })
 })
@@ -3258,7 +3272,7 @@ describe('Workspace tree grouping', () => {
       useWorkspaces: hook(workspaceState([root, team, child])),
       useSessions: hook(sessionState([summary('child-session', 1)])),
     })
-    fireEvent.change(screen.getByPlaceholderText('Search session names'), { target: { value: 'child-session' } })
+    fireEvent.change(screen.getByPlaceholderText('Search sessions'), { target: { value: 'child-session' } })
     fireEvent.click(screen.getByRole('treeitem'))
     expect(b.store.getSnapshot().groupExpansion).toEqual({ child: true })
     expect(screen.getByText('child-session')).toBeTruthy()
@@ -3467,7 +3481,7 @@ describe('Sidebar header actions', () => {
     })
     fireEvent.click(slots.action())
     await waitFor(() => { expect(slots.outcomes).toEqual([false]) })
-    const dialog = screen.getByRole('dialog', { name: 'Cannot open folder' })
+    const dialog = screen.getByRole('dialog', { name: 'Couldn’t open folder' })
     expect(within(dialog).getByRole('alert').textContent).toBe('the directory is gone')
     expect(within(dialog).queryByRole('button', { name: 'Choose again' })).toBeNull()
     expect(b.props.startSession).not.toHaveBeenCalled()

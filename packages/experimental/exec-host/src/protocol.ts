@@ -126,7 +126,7 @@ export const MIN_LIMIT_BYTES = 1024
  * Bounds a daemon applies to a connection until its `auth` request sets the host's limits:
  * one small outstanding request.
  */
-export const HANKHAKE_LIMITS: RpcLimits = { maxFrameBytes: 64 * 1024, maxMessageBytes: 64 * 1024, maxPending: 1, cancelGraceMs: 10_000 }
+export const HANDSHAKE_LIMITS: RpcLimits = { maxFrameBytes: 64 * 1024, maxMessageBytes: 64 * 1024, maxPending: 1, cancelGraceMs: 10_000 }
 
 /** What a `run` request names by hash and a daemon keeps per connection: a function source and its origin method names. */
 export interface RunDefinition {

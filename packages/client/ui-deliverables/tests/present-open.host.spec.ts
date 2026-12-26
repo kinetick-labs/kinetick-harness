@@ -251,7 +251,7 @@ it('opens a viewed child Session without activating an Agent', async () => {
 it('refuses a presented file whose Session is neither live nor stored once its event was read', async () => {
   const { session, readEvent, live, open, opener } = await fixture()
   readEvent.mockResolvedValueOnce({ session, target: { type: 'deliverables/presented', data: { turn: 1, callId: 'gone', files: [{ path: 'SunRecord template.docx' }] } } as SessionEvent })
-  live.mockReturnValueOnce(undefined as never)
+  live.mockReturnValueOnce(undefined)
   expect((await open('?sessionId=gone&seq=7&index=0')).status).toBe(404)
   expect(opener).not.toHaveBeenCalled()
 })

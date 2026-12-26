@@ -1392,7 +1392,6 @@ export class PluginManagerController {
 
   private async settleInstall(result: ChangeResult, request: InstallRequest): Promise<void> {
     if (result.application === 'cancelled') {
-      this.finishAnalytics('cancelled', undefined, result.bundle)
       this.offerSpecAgain({ kind: 'cancelled', seq: ++this.noticeSeq })
       void this.load()
       return
@@ -1404,7 +1403,6 @@ export class PluginManagerController {
       await this.load()
       if (this.disposed) return
     }
-    this.finishAnalytics(result.application === 'failed' ? 'failed' : 'success', result.application === 'failed' ? result.error?.code : undefined, result.bundle)
     const { runs, attempts } = this.getSnapshot().install
     this.request = undefined
     // The Host's answer names every registry it asked, whether or not each attempt's announcement arrived.
@@ -1470,7 +1468,6 @@ export class PluginManagerController {
     const request = this.request
     if (install.phase === 'checking' || install.phase === 'failed' || install.phase === 'unknown'
       || (install.phase === 'starting' && request === undefined)) {
-      if (install.phase === 'checking' || install.phase === 'starting') this.finishAnalytics('cancelled')
       this.abortInspect()
       this.offerSpecAgain()
       return

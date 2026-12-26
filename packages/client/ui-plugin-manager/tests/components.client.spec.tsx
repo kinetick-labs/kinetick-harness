@@ -2469,6 +2469,7 @@ describe('PluginManagerPage', () => {
       registry: { kind: 'custom', url: 'https://npm.corp.example/' },
     }
     const enter = (field: HTMLElement) => {
+      // oxlint-disable-next-line typescript/no-deprecated -- Exercise native Enter's legacy keyCode in the IME regression.
       const event = new KeyboardEvent('keydown', { key: 'Enter', isComposing: false, keyCode: 13, bubbles: true, cancelable: true })
       fireEvent(field, event)
       expect(event.defaultPrevented).toBe(false)
@@ -2541,6 +2542,7 @@ describe('PluginManagerPage', () => {
       const field = screen.getByRole('textbox', { name: input === 'package' ? en.installSpecLabel : en.registryCustom })
       fireEvent.compositionStart(field)
       if (!isComposing) fireEvent.compositionEnd(field)
+      // oxlint-disable-next-line typescript/no-deprecated -- Exercise the legacy IME signal when isComposing is false.
       const confirm = new KeyboardEvent('keydown', { key: 'Enter', isComposing, keyCode, bubbles: true, cancelable: true })
       fireEvent(field, confirm)
       expect(actions.runInstall).not.toHaveBeenCalled()

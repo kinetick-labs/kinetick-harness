@@ -24,7 +24,7 @@ interface ResponseInFlight {
   identity: ResponseIdentity
 }
 
-/** DeepSeek provider using Messages content and native thinking replay. */
+/** Kinetick provider using Messages content and native thinking replay. */
 export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapter {
   private readonly files: DeepSeekFileStore
   private readonly imageAccess: ImageAttachmentAccessResolver = (ref) => {
@@ -37,7 +37,7 @@ export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapt
     this.files = dependencies.resolveFiles?.() ?? new DeepSeekFileStore()
   }
 
-  override providerInfo(provider: string) { return { id: provider, name: this.dependencies.providerName ?? 'DeepSeek' } }
+  override providerInfo(provider: string) { return { id: provider, name: this.dependencies.providerName ?? 'Kinetick' } }
   override providerRetryPolicy(_provider: string) { return this.dependencies.options().retryPolicy }
   override async listModels(provider: string) {
     return this.dependencies.discoverModels?.(provider) ?? []
@@ -50,7 +50,7 @@ export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapt
   }
   override imageRequestTarget(_provider: string, model: string, image: ImageAttachmentRef) {
     const entry = this.dependencies.options().models.find(entry => entry.id === model)
-    if (entry === undefined) throw new LlmError(`DeepSeek model "${model}" has no declared image projection`, 'UNKNOWN_MODEL')
+    if (entry === undefined) throw new LlmError(`Kinetick model "${model}" has no declared image projection`, 'UNKNOWN_MODEL')
     return resolveRequestImageTarget(entry, image)
   }
   override async prepareCall(provider: string, model: string, signal?: AbortSignal): Promise<PreparedAdapterCall> {
@@ -88,9 +88,9 @@ export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapt
     } catch (error) {
       const { identity } = reading
       const facts = { cause: error, ...identity }
-      if (timeoutOf(watchdog.signal, 'MESSAGES_IDLE') !== undefined) throw new LlmError('DeepSeek Messages stream idle timeout', 'TIMEOUT', facts)
-      if (options.signal?.aborted) throw new LlmError('DeepSeek Messages request aborted', 'ABORTED', facts)
-      if (!(error instanceof LlmError)) throw new LlmError('DeepSeek Messages transport failed', 'TRANSPORT', facts)
+      if (timeoutOf(watchdog.signal, 'MESSAGES_IDLE') !== undefined) throw new LlmError('Kinetick Messages stream idle timeout', 'TIMEOUT', facts)
+      if (options.signal?.aborted) throw new LlmError('Kinetick Messages request aborted', 'ABORTED', facts)
+      if (!(error instanceof LlmError)) throw new LlmError('Kinetick Messages transport failed', 'TRANSPORT', facts)
       const failure = { ...identity, ...error.failure }
       if (failure.requestId === error.failure.requestId && failure.traceId === error.failure.traceId) throw error
       throw LlmError.fromFailure(failure, { cause: error })
@@ -190,7 +190,7 @@ export class DeepSeekAdapter<C extends Connection = Connection> extends LlmAdapt
           throw LlmError.fromFailure({ ...failure.failure, message }, { cause: new Error(text) })
         }
         await extensions.accept()
-        if (response.body === null) throw new LlmError('DeepSeek Messages returned no response body', 'EMPTY_RESPONSE')
+        if (response.body === null) throw new LlmError('Kinetick Messages returned no response body', 'EMPTY_RESPONSE')
         yield* translate(parseSse(response.body, activity), options.model, identity)
         return
       }

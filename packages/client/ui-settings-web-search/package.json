@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-web-search",
-  "description": "Settings page for web search and fetch on the kh web client's Plugins page: the Search and Fetch provider menus, the DeepSeek Search API result count, DeepSeek Search and Fetch API billing, and legacy Messages search settings",
+  "description": "Settings page for web search and fetch on the kh web client's Plugins page: the Search and Fetch provider menus, the Kinetick Search API result count, Kinetick Search and Fetch API billing, and legacy Messages search settings",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"

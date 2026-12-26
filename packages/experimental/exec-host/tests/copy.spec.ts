@@ -73,6 +73,7 @@ function lengthPrefix(size: number): Buffer {
 
 function failedInput(cause: string): AsyncIterable<never> {
   return {
+    // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- a transport iterator may reject with text.
     [Symbol.asyncIterator]() { return { next: () => Promise.reject(cause) } },
   }
 }

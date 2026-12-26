@@ -64,6 +64,7 @@ import * as ToolFsSearch from '@kinetick-labs/kh-tool-fs-search'
 import * as ToolStrReplaceEditor from '@kinetick-labs/kh-tool-str-replace-editor'
 import TerminalSessionService from '@kinetick-labs/kh-terminal'
 import * as ToolPty from '@kinetick-labs/kh-tool-terminal'
+import * as ToolExecHost from '@kinetick-labs/kh-tool-exec-host'
 import * as ExecHostPolicy from '@kinetick-labs/kh-exec-host-policy'
 import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
 import * as TerminalPanel from '@kinetick-labs/kh-terminal-panel'
@@ -499,6 +500,21 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ExecHostPolicy, ExecHostPolicy.Config({}))
     },
     note: 'The switch style registers `list_host` and `change_host`, and offers them only to an Agent whose Session may use more than one machine; a Host plugin records those machines through `ctx.execHostPolicy`. The `parameter` and `prefix` styles register neither tool and add a host parameter or prefixed copies to the tools that support execution hosts.',
+  },
+  {
+    pkg: '@kinetick-labs/kh-tool-exec-host',
+    dir: 'tool-exec-host',
+    source: {
+      change_host: 'packages/experimental/tool-exec-host/src/change-host.ts',
+      list_host: 'packages/experimental/tool-exec-host/src/list-host.ts',
+    },
+    requires: ['ctx.tools', 'ctx.execHosts', 'ctx.sessionProjections', 'ctx.systemPrompt', 'ctx.workingDirectory', 'a calling Agent (change_host)'],
+    writes: ['tool/call', 'workspace-root/change', 'tool/result'],
+    async mount(ctx) {
+      await ctx.plugin(ExecHostRegistry)
+      await ctx.plugin(ToolExecHost, ToolExecHost.Config({ allowHostSwitch: true }))
+    },
+    note: 'In the switch style, `allowHostSwitch: true` registers `list_host` and `change_host`; the catalog opts in. With the flag off, the switch-style mount registers neither tool, but Host plugins can still select a host through `ctx.toolExecHosts`. The `parameter` and `prefix` styles register neither tool and add a host parameter or prefixed copies to the tools that support execution hosts.',
   },
   {
     pkg: '@kinetick-labs/kh-tool-terminal',

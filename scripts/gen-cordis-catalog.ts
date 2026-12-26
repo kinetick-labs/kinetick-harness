@@ -138,6 +138,7 @@ export const SERVICE_PAGE: Record<string, string> = {
   worktreeUi: 'worktrees.md',
   execHosts: 'exec-host.md',
   execHostPolicy: 'tools.md',
+  toolExecHosts: 'tools.md',
   execHostOption: 'tools.md',
   forge: 'forge.md',
   'forge:status': 'forge.md',
@@ -153,7 +154,6 @@ export const SERVICE_PAGE: Record<string, string> = {
   sessionStatus: 'web-client.md',
   sessionSkillCatalog: 'skills.md',
   sessions: 'session.md',
-  sessionLogDeepSeek: 'session.md',
   settings: 'settings.md',
   sessionTitle: 'session-title.md',
   skills: 'skills.md',
@@ -615,6 +615,9 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   DeepSeekLlmApiHeaderMap: 'llm-streaming.md',
   DeepSeekLlmApiHeaderProvider: 'llm-streaming.md',
   DeepSeekLlmApiHeaderRequest: 'llm-streaming.md',
+  KinetickLlmApiHeaderMap: 'llm-streaming.md',
+  KinetickLlmApiHeaderProvider: 'llm-streaming.md',
+  KinetickLlmApiHeaderRequest: 'llm-streaming.md',
   LlmCallConfig: 'llm-streaming.md',
   PiAiRequestHeaderContext: 'llm-streaming.md',
   PiAiProviderProfile: 'llm-streaming.md',
@@ -1360,6 +1363,8 @@ export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
   ActionCardKind: 'packages/interaction/action-cards/README.md',
   ActionCardResult: 'packages/interaction/action-cards/README.md',
   ActionCardView: 'packages/interaction/action-cards/README.md',
+  ToolExecHost: 'packages/experimental/tool-exec-host/README.md',
+  ToolExecHostSelection: 'packages/experimental/tool-exec-host/README.md',
   AllowedHost: 'packages/experimental/exec-host-policy/README.md',
   WorkingDirectoryHost: 'execution host fields of the workingDirectoryHost projection are owned by packages/session/working-directory/README.md',
   RecommendationDetails: 'packages/extensions/plugin-recommendations/README.md',
@@ -1395,6 +1400,8 @@ export const TYPE_LINK_EXEMPTIONS: Readonly<Record<string, string>> = {
   ImportPick: 'previewed server to import is owned by packages/experimental/client-ui-connectors/README.md',
   ImportResult: 'outcome of one imported server is owned by packages/experimental/client-ui-connectors/README.md',
   ExecHostOptionListing: 'the execution-host directory listing the add-workspace dialog browses is owned by packages/experimental/client-ui-exec-host/README.md',
+  ExecHostOptionState: 'the New Session execution-host option contract is owned by packages/experimental/client-ui-exec-host/README.md',
+  ExecHostOptionSelection: 'the recorded execution host and directory are owned by packages/experimental/client-ui-exec-host/README.md',
   ExecHostOptionConnectProgress: 'the connection progress the add-workspace flow streams is owned by packages/experimental/client-ui-exec-host/README.md',
   ExecHostOptionHost: 'the execution host a workspace can name is owned by packages/experimental/client-ui-exec-host/README.md',
   ExecHostOptionWorkspace: 'the local workspace directory of a folder on an execution host is owned by packages/experimental/client-ui-exec-host/README.md',
@@ -1771,7 +1778,8 @@ export function computeOutputs(): [string, string][] {
       events.filter(e => EVENT_SCOPE_PAGE[e.scope] === page),
       CORDIS_CATALOG_POLICY,
     )
-    for (const side of [page, page.replace(/\.md$/, '.zh.md')]) {
+    // Chinese locales were dropped from the fork: English side only.
+    for (const side of [page]) {
       const rel = `${SUBSYSTEMS_DIR}/${side}`
       const localizedRegion = localizePageRegion(region, rel)
       let current: string

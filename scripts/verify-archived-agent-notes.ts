@@ -1,11 +1,10 @@
 /** Verify and append-seal the frozen Agent Note archive. */
 
-import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { AGENT_NOTE_CLASSES, agentNoteRoot } from './agent-note-tree.ts'
-import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, retireChineseArchiveProse, validateArchiveArtifacts, validateArchiveManifestExtension, type ArchiveManifest } from './archived-agent-notes.ts'
+import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, validateArchiveArtifacts, validateArchiveManifestExtension, type ArchiveManifest } from './archived-agent-notes.ts'
 
 const args = process.argv.slice(2)
 const writeMode = args.length === 1 && args[0] === '--write'
@@ -59,6 +58,18 @@ function runGit(args: string[]): string {
   return result.stdout
 }
 
+// Disable rename detection so a move also appears as an addition at its destination.
+function* additionsOutsideArchive(ref: string): Generator<Buffer> {
+  const paths = ['--', ':(exclude).agents/notes/archived/**']
+  const tracked = runGit(['diff', '-z', '--no-renames', '--name-only', '--diff-filter=A', ref, ...paths])
+  const untracked = runGit(['ls-files', '-z', '--others', '--exclude-standard', ...paths])
+  for (const name of (tracked + untracked).split('\0')) {
+    if (!name) continue
+    const path = resolve(repoRoot, name)
+    if (lstatSync(path).isFile()) yield readFileSync(path)
+  }
+}
+
 function readBaselineManifest(ref: string): ArchiveManifest {
   runGit(['cat-file', '-e', `${ref}^{commit}`])
   const manifestEntry = runGit(['ls-tree', '--name-only', ref, '--', manifestRepoPath]).trim()
@@ -79,28 +90,9 @@ if (existsSync(manifestPath)) {
 
 // CI supplies its trusted pre-change commit; local writes compare with committed HEAD.
 const baselineRef = process.env.KH_ARCHIVE_BASE_REF ?? 'HEAD'
-function allowedRetiredProseUpdates(baseline: ArchiveManifest): Map<string, string> {
-  const allowed = new Map<string, string>()
-  for (const [path, expected] of Object.entries(baseline.files)) {
-    const actual = manifest.files[path]
-    if (actual === undefined || actual === expected) continue
-    if (!path.endsWith('.md') || path.endsWith('.zh.md')) continue
-    let original: string
-    try {
-      original = runGit(['show', `${baselineRef}:.agents/notes/archived/${path}`])
-    } catch {
-      continue
-    }
-    const retired = retireChineseArchiveProse(original)
-    if (retired === original) continue
-    const hash = `sha256:${createHash('sha256').update(retired).digest('hex')}`
-    if (hash === actual) allowed.set(path, hash)
-  }
-  return allowed
-}
 try {
   const baseline = readBaselineManifest(baselineRef)
-  errors.push(...validateArchiveManifestExtension(baseline, manifest, allowedRetiredProseUpdates(baseline)))
+  errors.push(...validateArchiveManifestExtension(baseline, manifest, artifacts, additionsOutsideArchive(baselineRef)))
 } catch (error: unknown) {
   errors.push(`archived/manifest.json: cannot read baseline ${JSON.stringify(baselineRef)}: ${error instanceof Error ? error.message : String(error)}`)
 }

@@ -26,7 +26,7 @@ Auxiliary requests can send user content to a different provider and incur charg
 <a id="use-this-package"></a>
 ## Use this package
 
-Set `model`, `reasoningEffort` and `candidates` directly in the [shared configuration](../../../docs/config-catalog.md#deepseek-aidsh-auxiliary-model) on the `auxiliary-model` row. Each operation reads the current settings once at the start.
+Set `model`, `reasoningEffort` and `candidates` directly in the [shared configuration](../../../docs/config-catalog.md#kinetick-labskh-auxiliary-model) on the `auxiliary-model` row. Each operation reads the current settings once at the start.
 
 The base bundle keeps a separate `auxiliary-model-<task>` preference row for each built-in task, even while its plugin is disabled. The task names are `session-title`, `timeline-report`, `translation` and `auto-review`. A later patch replaces the target row’s entire `config`. Set the task’s `model` to `primary` for the current conversation’s model, `auxiliary` for the shared model or a provider and model pair for a fixed choice. Omit it to follow the task’s declared default. Tasks cannot reference other tasks.
 

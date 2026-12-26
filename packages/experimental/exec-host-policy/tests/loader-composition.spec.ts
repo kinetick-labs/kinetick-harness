@@ -11,7 +11,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
-import { createDetachedSession, unsupportedInbox, unsupportedModel, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createDetachedSession, registerScopedAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
 import * as LocalExecHost from '@kinetick-labs/kh-exec-host-local'
@@ -36,6 +36,7 @@ import * as ToolJobs from '@kinetick-labs/kh-tool-jobs'
 import ToolRuntime, { defineTool } from '@kinetick-labs/kh-tools'
 import WorkingDirectory from '@kinetick-labs/kh-working-directory'
 import * as ToolExecHost from '../src/index.ts'
+import type { AllowedHost } from '../src/index.ts'
 
 const daemon = fileURLToPath(import.meta.resolve('@kinetick-labs/kh-exec-host/src/daemon-entry.ts'))
 
@@ -168,18 +169,10 @@ async function boot(): Promise<Booted> {
   return { ctx, local, remote }
 }
 
-async function agent(ctx: Context): Promise<Agent> {
-  const id = brandString<SessionId>('tool-exec-host-loader')
-  const value: Agent = {
-    id, options: { provider: 'visual', model: 'vision-model' }, session: await createDetachedSession(ctx, { id }), model: unsupportedModel(), inbox: unsupportedInbox(),
-    status: 'idle', ctx: ctx.plugin(() => {}).ctx,
-    followup: () => {}, steer: () => {}, inject: () => {}, send: () => {}, cancel() {},
-    runMaintenance: task => task(new AbortController().signal),
-    whenIdle: () => Promise.resolve(),
-    wake: () => {},
-  }
-  await registerTestAgent(ctx, value)
-  return value
+async function agent(ctx: Context, remote: string, hosts?: readonly AllowedHost[]): Promise<Agent> {
+  const session = await createDetachedSession(ctx, { id: brandString<SessionId>('exec-host-policy-loader') })
+  ctx.execHostPolicy.setAllowedHosts(session, hosts ?? [{ kind: 'local' }, { kind: 'exec-host', id: 'build', cwd: remote }])
+  return await registerScopedAgent(ctx, session, { provider: 'visual', model: 'vision-model' })
 }
 
 let nextCall = 0
@@ -242,7 +235,7 @@ async function fixtures(local: string, remote: string): Promise<void> {
 describe('tool execution hosts through real Loader composition', () => {
   it('runs read, write and edit on the selected host, refuses other tools there, and returns to this machine', async () => {
     const { ctx, local, remote } = await boot()
-    const owner = await agent(ctx)
+    const owner = await agent(ctx, remote)
     expect(ctx.tools.getAll().map(tool => tool.name)).toEqual(expect.arrayContaining(['read', 'write', 'edit', 'list_host', 'change_host', 'local_only']))
 
     const listed = await run(ctx, owner, 'list_host', {})
@@ -250,7 +243,7 @@ describe('tool execution hosts through real Loader composition', () => {
     const selected = await run(ctx, owner, 'change_host', { host: 'build' })
     expect(selected.text).toBe(`Tool calls now run on "build" (Build box) in ${JSON.stringify(remote)}.`)
     const prompt = await ctx.systemPrompt.assemble({ agent: owner, scope: owner, session: owner.session })
-    expect(prompt.contexts.find(entry => entry.name === 'tool-exec-host:current')?.text).toContain(`on host "build" (Build box) in directory ${JSON.stringify(remote)}`)
+    expect(prompt.contexts.find(entry => entry.name === 'exec-host-policy:current')?.text).toContain(`on host "build" (Build box) in directory ${JSON.stringify(remote)}`)
 
     const written = await run(ctx, owner, 'write', { file_path: 'note.txt', content: 'one\ntwo\n' })
     expect(written.result.isError).toBe(false)
@@ -283,7 +276,7 @@ describe('tool execution hosts through real Loader composition', () => {
 
   it('runs a background command on the selected host and stops it there after the Session switched back', async () => {
     const { ctx, local, remote } = await boot()
-    const owner = await agent(ctx)
+    const owner = await agent(ctx, remote)
     expect((await run(ctx, owner, 'change_host', { host: 'build' })).result.isError).toBe(false)
 
     const exited = await run(ctx, owner, 'bash', {
@@ -316,7 +309,7 @@ describe('tool execution hosts through real Loader composition', () => {
 
   it('keeps calls on the selected host across a reload of the root plugin, and refuses calls while it is unloaded', async () => {
     const { ctx, local, remote } = await boot()
-    const owner = await agent(ctx)
+    const owner = await agent(ctx, remote)
     const rootRow = [...ctx.loader.entries()].find(entry => entry.options.name === 'cordis:tool-registry-native')!
     await rootRow.update({ disabled: true })
     // Without its base root the scope is unavailable; calls never fall back to local tools.
@@ -335,7 +328,7 @@ describe('tool execution hosts through real Loader composition', () => {
     const { ctx, local, remote } = await boot()
     await fixtures(local, remote)
     const before = await snapshot(local)
-    const owner = await agent(ctx)
+    const owner = await agent(ctx, remote)
     expect((await run(ctx, owner, 'change_host', { host: 'build' })).result.isError).toBe(false)
 
     expect((await run(ctx, owner, 'read', { file_path: 'note.txt' })).text).toContain('remote note')

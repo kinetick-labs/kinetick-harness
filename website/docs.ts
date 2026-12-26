@@ -12,9 +12,6 @@ export type DocsLocale = 'root' | 'en'
 
 /** Sidebar collection rendered for one locale and top-level module. */
 export type DocsSidebar =
-  | 'zh-guide'
-  | 'zh-develop'
-  | 'zh-reference'
   | 'en-guide'
   | 'en-develop'
   | 'en-reference'
@@ -24,7 +21,7 @@ export interface DocsPage {
   /** VitePress locale whose route tree owns this projection. */
   locale: DocsLocale
   /** Language of the canonical source currently projected at this route. */
-  contentLocale: 'zh-CN' | 'en-US'
+  contentLocale: 'en-US'
   /** Repository-relative canonical Markdown source. */
   source: string
   /** VitePress route, including the `.md` suffix. */
@@ -90,15 +87,14 @@ function mirroredPages(pages: MirroredPage[]): DocsPage[] {
 
 function pairedPages(pages: PairedPage[]): DocsPage[] {
   return mirroredPages(pages.map((page) => {
-    const chineseSource = page.source.replace(/\.md$/, '.zh.md')
     const sharedAliases = page.sourceAliases ?? []
     return {
       ...page,
-      source: { root: chineseSource, en: page.source },
+      source: { root: page.source, en: page.source },
       contentLocale: { root: 'en-US', en: 'en-US' },
       sourceAliases: {
-        root: [...sharedAliases, page.source],
-        en: [...sharedAliases, chineseSource],
+        root: sharedAliases,
+        en: sharedAliases,
       },
     }
   }))
@@ -366,7 +362,6 @@ const subsystemGroups = [
     ['session-projection.md', 'Session projections', 'Session projections'],
     ['persistence.md', 'Session persistence', 'Session persistence'],
     ['spill.md', 'Spill storage', 'Spill storage'],
-    ['session-telemetry.md', 'SessionTelemetryBackend', 'SessionTelemetryBackend'],
   ]],
   ['Model and context', 'Model and context', [
     ['llm-streaming.md', 'LLM streaming', 'LLM streaming'],
@@ -516,7 +511,7 @@ const reference = [
  * sequence, so a new collection lands in both surfaces together.
  */
 export const localeCollections = {
-  root: ['zh-guide', 'zh-develop', 'zh-reference'],
+  root: ['en-guide', 'en-develop', 'en-reference'],
   en: ['en-guide', 'en-develop', 'en-reference'],
 } as const satisfies Record<DocsLocale, readonly DocsSidebar[]>
 
@@ -534,7 +529,7 @@ export interface DocsSection {
  * The subsystem groups collapse because together they outnumber the rest of the
  * reference sidebar; expanded, they push every other group below the fold.
  */
-const englishSections = [
+const englishSections: readonly DocsSection[] = [
   { label: 'Guide' }, { label: 'SDK' }, { label: 'Automation' }, { label: 'Integrations' },
   { label: 'Basics' }, { label: 'Framework' }, { label: 'Practice' }, { label: 'Cordis framework tutorial' },
   { label: 'Concepts' }, { label: 'Generated reference' }, { label: 'Cordis Core API' }, { label: 'Cookbook' },

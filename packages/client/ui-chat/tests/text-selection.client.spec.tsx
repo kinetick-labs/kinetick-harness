@@ -1,9 +1,14 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { MarkdownText } from '@kinetick-labs/kh-client-ui-primitives/client'
-import { rangeToMarkdown } from '@kinetick-labs/kh-client-ui-primitives/src/client/markdown/range-to-markdown.ts'
 import { readTextSelection, selectedText, type ReadMarkdown } from '../src/client/chat/text-selection.ts'
+import * as primitives from '@kinetick-labs/kh-client-ui-primitives/client'
+
+const selectionRef: NonNullable<primitives.MarkdownDelegateProviderProps['selectionRef']> = { current: null }
+
+beforeEach(() => {
+  render(<primitives.MarkdownDelegateProvider selectionRef={selectionRef}>{null}</primitives.MarkdownDelegateProvider>)
+})
 
 function readSelection(root: HTMLElement, selection: Selection | null) {
   const result = readTextSelection(root, selection, readMarkdown)
@@ -14,7 +19,7 @@ const markdownLabels = {
   code: { copyLabel: 'Copy', copiedLabel: 'Copied' },
   footnotes: 'Footnotes',
 }
-const readMarkdown: ReadMarkdown = rangeToMarkdown
+const readMarkdown: ReadMarkdown = (source, range) => selectionRef.current!.readText(source, range)
 
 afterEach(() => {
   cleanup()
@@ -118,7 +123,7 @@ describe('quote selection', () => {
     selection.addRange(range)
     const candidate = readSelection(root, selection)
     expect(candidate).toMatchObject({
-      text: 'first\nsecond',
+      text: 'first\\\nsecond',
     })
   })
 
@@ -161,7 +166,7 @@ describe('quote selection', () => {
     const selection = window.getSelection()!
     selection.removeAllRanges()
     selection.addRange(range)
-    expect(readSelection(root, selection)).toMatchObject({ text: 'const x = 1\nreturn x' })
+    expect(readSelection(root, selection)).toMatchObject({ text: '```\nconst x = 1\nreturn x\n```' })
   })
 
   it('uses one synthetic newline when a hard break has no text-node newline', () => {
@@ -182,7 +187,7 @@ describe('quote selection', () => {
     selection.addRange(range)
     const candidate = readSelection(root, selection)
     expect(candidate).toMatchObject({
-      text: 'first\nsecond',
+      text: 'first\\\nsecond',
     })
   })
 
@@ -204,7 +209,7 @@ describe('quote selection', () => {
     selection.addRange(range)
     const candidate = readSelection(root, selection)
     expect(candidate).toMatchObject({
-      text: 'first\nsecond',
+      text: 'first\n\nsecond',
     })
   })
 
@@ -212,7 +217,7 @@ describe('quote selection', () => {
     const view = render(
       <div data-chat-flow="">
         <div data-text-interaction-source="">
-          <MarkdownText text={'first\n\nsecond'} labels={markdownLabels} />
+          <primitives.MarkdownText text={'first\n\nsecond'} labels={markdownLabels} />
         </div>
       </div>,
     )
@@ -229,7 +234,7 @@ describe('quote selection', () => {
     const selection = window.getSelection()!
     selection.removeAllRanges()
     selection.addRange(range)
-    expect(readSelection(root, selection)).toMatchObject({ text: 'first\nsecond' })
+    expect(readSelection(root, selection)).toMatchObject({ text: 'first\n\nsecond' })
   })
 
   it('maps visible KaTeX text while omitting its duplicate MathML branch', () => {
@@ -270,7 +275,7 @@ describe('text source boundaries', () => {
 
   it('preserves table cells, existing tabs, and inline code reference buttons', () => {
     const fixture = source('<table><tbody><tr><td>one</td><td>two</td></tr><tr><td style="white-space:pre">three\t</td><td>four</td></tr><tr><td>five</td><td style="white-space:pre">\tsix</td></tr></tbody></table><code><button>reference</button></code>')
-    expect(selectedText(fixture, readMarkdown)).toBe('one\ttwo\nthree\tfour\nfive\tsix\nreference')
+    expect(selectedText(fixture, readMarkdown)).toBe('| one | two |\n| - | - |\n| three | four |\n| five | six |\n\n`reference`')
   })
 
   it('omits hidden content, comments, and empty text nodes', () => {
@@ -329,7 +334,7 @@ describe('text source boundaries', () => {
       const selection = page.getSelection()!
       selection.removeAllRanges()
       selection.addRange(range)
-      expect(readSelection(root, selection)).toEqual({ text: 'one\ntwo\nthree' })
+      expect(readSelection(root, selection)).toEqual({ text: 'one\n\ntwo\\\nthree' })
     } finally { frame.remove() }
   })
 })

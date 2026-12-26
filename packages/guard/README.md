@@ -36,7 +36,7 @@ Two small plugins cover the two patterns; each README below explains when to kee
 Start with the tools subsystem reference for the tool-call pipeline, then the reminder's configuration and the timeout library behind the policy.
 
 - [Tools subsystem reference](../../docs/subsystems/tools.md) — the tool-call pipeline and decisions both guards build on.
-- [Generated configuration catalog](../../docs/config-catalog.md#deepseek-aidsh-repeat-tool-reminder) — every accepted field of the repeat-call reminder.
+- [Generated configuration catalog](../../docs/config-catalog.md#kinetick-labskh-repeat-tool-reminder) — every accepted field of the repeat-call reminder.
 - [kh-timeout](../util/timeout/README.md) — the shared timeout library and timing/termination split `timeout-policy` enforces.
 
 <a id="dev-note"></a>

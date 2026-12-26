@@ -169,10 +169,10 @@ describe('anonymous translator', () => {
   })
 
   it('enforces response-byte limits on multibyte text at and below the exact limit', async () => {
-    const payload = [[['中']]]
+    const payload = [[['€']]]
     const bytes = Buffer.byteLength(JSON.stringify(payload))
     const exact = await fixture((_req, res) => { json(res, payload) }, { maxResponseBytes: bytes })
-    expect(await exact.translator.translate(exact.translator.resolve({ text: 'hello', targetLanguage: 'zh', provider: 'google' }))).toBe('中')
+    expect(await exact.translator.translate(exact.translator.resolve({ text: 'hello', targetLanguage: 'zh', provider: 'google' }))).toBe('€')
     const short = await fixture((_req, res) => { json(res, payload) }, { maxResponseBytes: bytes - 1 })
     await expect(short.translator.translate(short.translator.resolve({ text: 'hello', targetLanguage: 'zh', provider: 'google' })))
       .rejects.toThrow(expect.objectContaining({ code: 'TRANSLATION_RESPONSE_LIMIT' }))

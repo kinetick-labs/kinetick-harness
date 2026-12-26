@@ -1584,7 +1584,7 @@ describe('protocol 1.0 between this host and its daemon', () => {
       .toMatchObject({ sandbox: { runners: ['bwrap'], enforcement: 'full' } })
     const allowed = join(root!, 'inside.txt')
     // The workspace's parent exists inside the runner's profile and stays read-only, so writing there is a denial.
-    const denied = join(root!, '..', `${basename(root!)}-denied.txt`)
+    const denied = join(root!, '..', '..', `${basename(root!)}-denied.txt`)
     const command = ctx.execHosts.define(async (paths: { allowed: string; denied: string }, env) => {
       const written = await env.exec(['sh', '-c', 'echo confined > "$0"', paths.allowed])
       const refused = await env.exec(['sh', '-c', 'echo x > "$0"', paths.denied])

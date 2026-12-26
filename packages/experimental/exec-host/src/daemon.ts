@@ -14,7 +14,7 @@ import type { Readable, Writable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import { Worker } from 'node:worker_threads'
 import { z } from 'zod'
-import { asError, definitionHash, HANKHAKE_LIMITS, EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_UNSUPPORTED, EXEC_HOST_PROTOCOL_VERSION, MIN_LIMIT_BYTES, RpcPeer, missingCapabilities, protocolUnsupportedMessage, type ExecHostDaemonIdentity, type RunDefinition, type ThrownFields } from './protocol.ts'
+import { asError, definitionHash, HANDSHAKE_LIMITS, EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_UNSUPPORTED, EXEC_HOST_PROTOCOL_VERSION, MIN_LIMIT_BYTES, RpcPeer, missingCapabilities, protocolUnsupportedMessage, type ExecHostDaemonIdentity, type RunDefinition, type ThrownFields } from './protocol.ts'
 import { confinedExec, daemonCapability, execFacts, runSandbox, runnerFailure, spawnFailure, type RunSandbox } from './sandbox.ts'
 import type { SandboxExecutionPolicy } from '@kinetick-labs/kh-sandbox'
 import type { ExecHostAuthMechanism, ExecHostExecResult, ExecHostSandboxCapability } from './types.ts'
@@ -354,7 +354,7 @@ export function serveConnection(options: ConnectionOptions): Promise<Error> {
   }
 
   const copies = new Set<Promise<void>>()
-  const peer: RpcPeer = new RpcPeer(options.input, options.output, HANKHAKE_LIMITS, async (method, params, signal) => {
+  const peer: RpcPeer = new RpcPeer(options.input, options.output, HANDSHAKE_LIMITS, async (method, params, signal) => {
     if (method === 'auth') {
       if (session !== undefined) throw new Error('Execution host connection is already authenticated')
       const request = authRequestSchema.parse(params)

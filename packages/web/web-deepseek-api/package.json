@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-web-deepseek-api",
-  "description": "DeepSeek Search and Fetch API providers for the Kinetick Harness web capability seam (ctx.web)",
+  "description": "Kinetick Search and Fetch API providers for the Kinetick Harness web capability seam (ctx.web)",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"

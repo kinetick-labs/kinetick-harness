@@ -309,6 +309,7 @@ export class ExecHostOptionService extends TypertRemoteService {
    * @returns the execution hosts and the selection.
   */
   @Remote
+  // oxlint-disable-next-line typescript/require-await -- async keeps a refused or cancelled request a rejection, as Remote callers expect
   async state(session: Session, signal: AbortSignal): Promise<ExecHostOptionState> {
     signal.throwIfAborted()
     const service = this.host.get('toolExecHosts')

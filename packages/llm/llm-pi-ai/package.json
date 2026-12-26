@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-llm-pi-ai",
-  "description": "pi-ai-backed DeepSeek adapter for the Kinetick Harness LLM seam (design-verification twin of kh-llm-deepseek)",
+  "description": "pi-ai-backed Kinetick adapter for the Kinetick Harness LLM seam (design-verification twin of kh-llm-deepseek)",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"

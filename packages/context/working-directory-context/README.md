@@ -24,7 +24,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this plugin in a composition with `@kinetick-labs/kh-working-directory` and `@kinetick-labs/kh-system-prompt`, the two services it injects. The [`required` setting](../../../docs/config-catalog.md#deepseek-aidsh-working-directory-context) defaults to `true`.
+Mount this plugin in a composition with `@kinetick-labs/kh-working-directory` and `@kinetick-labs/kh-system-prompt`, the two services it injects. The [`required` setting](../../../docs/config-catalog.md#kinetick-labskh-working-directory-context) defaults to `true`.
 
 ```yaml
 - name: '@kinetick-labs/kh-working-directory-context'

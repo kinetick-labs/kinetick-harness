@@ -144,7 +144,7 @@ describe('Messages Files requests', () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValueOnce(stale).mockRejectedValueOnce(new TypeError('network down'))
     vi.stubGlobal('fetch', fetchImpl)
     const h = harness()
-    await expect(chunks(h.adapter.stream(request()))).rejects.toHaveProperty('failure', { message: 'DeepSeek Messages transport failed', code: 'TRANSPORT' })
+    await expect(chunks(h.adapter.stream(request()))).rejects.toHaveProperty('failure', { message: 'Kinetick Messages transport failed', code: 'TRANSPORT' })
     expect(fetchImpl).toHaveBeenCalledTimes(2)
   })
 

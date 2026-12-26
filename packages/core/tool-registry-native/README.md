@@ -30,7 +30,7 @@ Add this row to a composition with `kh-tools` mounted. The plugin installs a nat
 - name: '@kinetick-labs/kh-tool-registry-native'
 ```
 
-Set [`config.allow`](../../../docs/config-catalog.md#deepseek-aidsh-tool-registry-native) to limit declarations and calls to the listed names, including tools registered directly on an Agent. An empty list offers no tools. A listed tool becomes callable only while its provider offers it to the Agent. Calls to unlisted names fail with `UNKNOWN_TOOL`.
+Set [`config.allow`](../../../docs/config-catalog.md#kinetick-labskh-tool-registry-native) to limit declarations and calls to the listed names, including tools registered directly on an Agent. An empty list offers no tools. A listed tool becomes callable only while its provider offers it to the Agent. Calls to unlisted names fail with `UNKNOWN_TOOL`.
 
 Configure [agent-loop concurrency](../agent-loop/README.md) for Agent steps; the loop reads the limit once per batch, and `ctx.tools.execute()` runs a batch without a limit at `DEFAULT_MAX_PARALLEL_TOOL_CALLS` (10). Limits must be positive integers; `1` selects serial execution. A plugin that installs its own native root constructs `NativeToolRegistry`, whose only argument is a label for diagnostics, and passes it to `ctx.tools.setRoot()`, which gives it the registrations. A root must not include `ctx.tools`: the inclusion would read the root back, so `setRoot()` rejects such a root with `INVALID_TOOL_COMPOSITION`.
 

@@ -78,7 +78,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [File-reference provider](../file-reference-local/README.md) — lists candidates from the local workspace or from the Session's selected execution host through `ctx.execHosts`.
 - [Session-reference subsystem](../../../docs/subsystems/session-reference.md) — the shared file-reference and session-reference contracts behind host UIs.
 - [Context group map](../README.md) — sibling request-context packages.
-- [Filesystem tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-tool-fs) — the `read` tool that referenced paths are meant for.
+- [Filesystem tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-fs) — the `read` tool that referenced paths are meant for.
 
 -----
 

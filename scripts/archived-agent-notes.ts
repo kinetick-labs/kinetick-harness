@@ -96,15 +96,24 @@ export function retireChineseArchiveProse(content: string): string {
 export function validateArchiveManifestExtension(
   baseline: ArchiveManifest,
   current: ArchiveManifest,
-  allowedHashUpdates: ReadonlyMap<string, string> = new Map(),
+  artifacts: ReadonlyMap<string, Buffer>,
+  outsideAdditions: Iterable<Buffer> = [],
 ): string[] {
   const errors: string[] = []
+  const addedHashes = new Set<string>()
+  for (const [path, content] of artifacts) {
+    if (baseline.files[path] === undefined) addedHashes.add(archiveContentHash(content))
+  }
+  if (Object.keys(baseline.files).some(path => current.files[path] === undefined)) {
+    for (const content of outsideAdditions) addedHashes.add(archiveContentHash(content))
+  }
   for (const [path, expected] of Object.entries(baseline.files)) {
     const actual = current.files[path]
     if (actual === undefined) {
-      if (!isRetiredChineseArchivePath(path)) errors.push(`${path}: sealed manifest entry is missing`)
+      // validateArchiveArtifacts already rejects partial triplets.
+      if (artifacts.has(path)) errors.push(`${path}: sealed manifest entry is missing`)
+      else if (addedHashes.has(expected)) errors.push(`${path}: sealed artifact moved`)
     } else if (actual !== expected
-      && actual !== allowedHashUpdates.get(path)
       && !figmaLinkRemovals.some(change =>
         change.path === path && change.before === expected && change.after === actual,
       )) errors.push(`${path}: sealed manifest hash changed`)

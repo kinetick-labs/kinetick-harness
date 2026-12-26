@@ -179,7 +179,7 @@ Source: [`packages/account/deepseek-account/src/index.ts`](../../packages/accoun
 
 ### `ctx.deepseekAuth` — `KinetickAuth`
 
-`ctx.deepseekAuth`: the two Kinetick credential kinds behind one request-authorization operation.
+`ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation.
 
 ```ts cordis-catalog
 /**

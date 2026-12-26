@@ -6,4 +6,4 @@ head:
       content: 0; url=./guide/quickstart
 ---
 
-# KinetickHarness
+# Kinetick Harness

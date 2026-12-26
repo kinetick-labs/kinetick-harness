@@ -30,10 +30,10 @@ type T = WebSearchCardProps['t']
 
 /** Dictionary names of the official providers; any other provider shows its registered title or id. */
 const PROVIDER_LABELS: Record<string, WebSearchSettingsLocaleKey> = {
-  [PROVIDER_IDS.apiSearch]: 'providerDeepSeek',
+  [PROVIDER_IDS.apiSearch]: 'providerKinetick',
   [PROVIDER_IDS.legacySearch]: 'providerLegacy',
   [PROVIDER_IDS.localFetch]: 'providerLocal',
-  [PROVIDER_IDS.apiFetch]: 'providerDeepSeekFetch',
+  [PROVIDER_IDS.apiFetch]: 'providerKinetickFetch',
 }
 
 /**

@@ -60,7 +60,7 @@ You can verify success by watching the conversation continue past the point wher
 
 ### Tuning when condensation starts
 
-All settings are optional. With context window `W` and headroom `B`, the default trigger is `floor(min(W × 0.9, W − B))`, where `B = 32,768` tokens: condensation starts when the free part of the window falls to a tenth of it or to 32,768 tokens, whichever is larger. The effective request output cap `O` does not move the trigger; a request whose input leaves less room than `O` is sent with a lower cap, as “When a reply does not fit” describes. A checkpoint quotes recent dialogue up to `min(32,768, floor(W × 0.16))` tokens; with `retainTail: true` the newest 16% of `W − O` instead stays after the checkpoint as original messages. The table below lists every setting; the generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-compaction-basic) also includes their types.
+All settings are optional. With context window `W` and headroom `B`, the default trigger is `floor(min(W × 0.9, W − B))`, where `B = 32,768` tokens: condensation starts when the free part of the window falls to a tenth of it or to 32,768 tokens, whichever is larger. The effective request output cap `O` does not move the trigger; a request whose input leaves less room than `O` is sent with a lower cap, as “When a reply does not fit” describes. A checkpoint quotes recent dialogue up to `min(32,768, floor(W × 0.16))` tokens; with `retainTail: true` the newest 16% of `W − O` instead stays after the checkpoint as original messages. The table below lists every setting; the generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-compaction-basic) also includes their types.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -200,7 +200,7 @@ Read these pages when the package-level contract is not enough; they move from t
 - [Tool-result pruner](../compaction-tool-result-pruner/README.md) — the optional companion that trims oversized tool outputs during overflow recovery.
 - [Human /compact command](../command-compact/README.md) — on-demand condensation without waiting for pressure.
 - [Token meter](../../llm/token-meter/README.md) — the measurement service that decides when to condense.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-compaction-basic) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-compaction-basic) — every accepted config field and its source declaration.
 
 -----
 

@@ -807,7 +807,7 @@ describe('execution host sandbox', () => {
     }
     const allowed = join(directory, 'inside.txt')
     // The workspace's parent exists inside the profile and stays read-only, so writing there is a policy denial.
-    const readOnly = join(directory, '..', 'kh-exec-host-denied.txt')
+    const readOnly = join(directory, '..', '..', 'kh-exec-host-denied.txt')
     await expect(peer.request('run', {
       run: 7, ...shipped(source.toString(), []), args: { denied: readOnly, allowed, temp: join(outside, 'outside.txt') },
       sandbox: { mode: 'workspace-write', workspaceRoot: directory },

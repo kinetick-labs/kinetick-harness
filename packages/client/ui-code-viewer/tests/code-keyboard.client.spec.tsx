@@ -16,7 +16,7 @@ import type { PropsRenderFactories } from '@kinetick-labs/kh-client-ui-slots/cli
 import type { ThemeRuntime } from '@kinetick-labs/kh-client-ui-theme/client'
 import type { ShortcutCommandId, ShortcutFixedInput, ShortcutGesture } from '@kinetick-labs/kh-client-shortcuts/client'
 import { initialShortcutConfig, type ShortcutConfigSnapshot, type ShortcutRevision } from '@kinetick-labs/kh-client-shortcuts/protocol'
-import ShortcutsService from '@kinetick-labs/kh-client-shortcuts/src/client/index.ts'
+import ShortcutsService from '@kinetick-labs/kh-client-shortcuts/client'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as hostApply } from '../src/index.ts'
 import type { CodeViewerInput } from '../src/client/index.ts'

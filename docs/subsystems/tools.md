@@ -790,6 +790,31 @@ Serves remote workspaces. The hosts it offers are the registered execution hosts
 @Remote async listDirectories(handle: string, path: string | undefined, signal: AbortSignal): Promise<ExecHostOptionListing>
 
 /**
+ * Read the execution hosts and selection of one Session for the fork's New Session option.
+ * @param session - Session whose tool execution the option describes.
+ * @param signal - request cancellation.
+ * @returns the execution hosts and the selection.
+*/
+@Remote // oxlint-disable-next-line typescript/require-await -- async keeps a refused or cancelled request a rejection, as Remote callers expect async state(session: Session, signal: AbortSignal): Promise<ExecHostOptionState>
+
+/**
+ * Record the execution host and directory one Session's following tool calls run on.
+ * @param session - Session whose tool calls move.
+ * @param handle - execution host handle from {@link ExecHostOptionState.hosts}.
+ * @param cwd - absolute directory on that execution host.
+ * @param signal - request cancellation.
+ * @returns the committed selection.
+ */
+@Remote async setSelection(session: Session, handle: string, cwd: string, signal: AbortSignal): Promise<ExecHostOptionSelection>
+
+/**
+ * Return one Session's following tool calls to the local machine.
+ * @param session - Session whose tool calls return to the local machine.
+ * @param signal - request cancellation.
+ */
+@Remote async clearSelection(session: Session, signal: AbortSignal): Promise<void>
+
+/**
  * Create the workspace directory of one directory on an execution host, or find the one created before. The
  * directory is checked on the host first, without listing it. The returned local directory is empty and stands for
  * the remote one: a caller registers it with the workspace registry like any folder, and each new Session started
@@ -808,6 +833,8 @@ Serves remote workspaces. The hosts it offers are the registered execution hosts
  */
 @Remote async createWorkspace(handle: string, cwd: string, signal: AbortSignal): Promise<ExecHostOptionWorkspace>
 ```
+
+Types: [Session](session.md)
 
 Source: [`packages/experimental/client-ui-exec-host/src/index.ts`](../../packages/experimental/client-ui-exec-host/src/index.ts)
 
@@ -882,6 +909,46 @@ async setCurrentHost(agent: Agent, host: AllowedHost, signal?: AbortSignal): Pro
 Types: [Agent](core.md) · [Session](session.md)
 
 Source: [`packages/experimental/exec-host-policy/src/service.ts`](../../packages/experimental/exec-host-policy/src/service.ts)
+
+<a id="ctxtoolexechosts--toolexechostservice"></a>
+
+### `ctx.toolExecHosts` — `ToolExecHostService`
+
+Reads and records the host a Session's tool calls run on, and reports whether the model can switch hosts.
+
+```ts cordis-catalog
+/**
+ * List the hosts a Session's tool calls can run on, as configured right now.
+ * @returns the local host first, then the registered execution hosts in registration order.
+ * @throws ExecHostAliasConflictError when a registered execution host handle equals the local alias.
+ */
+hosts(): readonly ToolExecHost[]
+
+/**
+ * Read the host one Session's following tool calls run on.
+ * @param session - Session whose selection is read.
+ * @returns the selected host and directory, or undefined while the local host is selected.
+ */
+selectionOf(session: Session): ToolExecHostSelection | undefined
+
+/**
+ * Record the host one Session's following tool calls run on. The switch style reads it for every call prepared
+ * afterwards, so a Host plugin can select a host for a new Session; the Session's local working directory is kept.
+ * @param session - Session whose selection changes.
+ * @param target - host and absolute directory in it, or undefined to select the local host.
+ * @returns the committed selection, or undefined for the local host.
+ * @throws WorktreeSessionError when the Session has used the worktree plugin, whose checkouts are local directories.
+ * @throws ToolExecHostSelectionError when the host is the local one, the directory is not absolute, or the
+ *   host reports no such directory.
+ * @throws ExecHostAliasConflictError when a registered execution host handle equals the local alias.
+ * @throws the caller's abort reason.
+ */
+async set(session: Session, target: ToolExecHostSelection | undefined): Promise<ToolExecHostSelection | undefined>
+```
+
+Types: [Session](session.md)
+
+Source: [`packages/experimental/tool-exec-host/src/service.ts`](../../packages/experimental/tool-exec-host/src/service.ts)
 
 <a id="ctxtools--toolsservice"></a>
 

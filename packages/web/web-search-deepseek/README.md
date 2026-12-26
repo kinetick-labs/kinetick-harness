@@ -53,7 +53,7 @@ Load the web service, DeepSeek authentication, and the provider; the key resolve
 | `maxTokens` | `4096` | Positive-integer upper bound on generated tokens for the Messages request |
 | `maxUses` | `5` | Positive-integer maximum `web_search` server-tool uses per request |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-web-search-deepseek) lists every accepted field. Each search captures options from the live Config references.
+The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web-search-deepseek) lists every accepted field. Each search captures options from the live Config references.
 
 <a id="authentication"></a>
 ### Authentication
@@ -120,7 +120,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Web package map](../README.md) — the web package family and each role.
 - [kh-web](../web/README.md) — the web service this provider registers into.
 - [kh-tool-web](../tool-web/README.md) — the model-facing `web_search` tool that renders this provider's sources.
-- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-web-search-deepseek) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web-search-deepseek) — every accepted config field and its source declaration.
 
 -----
 
