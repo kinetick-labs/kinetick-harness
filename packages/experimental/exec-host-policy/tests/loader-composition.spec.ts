@@ -176,6 +176,7 @@ async function agent(ctx: Context): Promise<Agent> {
     followup: () => {}, steer: () => {}, inject: () => {}, send: () => {}, cancel() {},
     runMaintenance: task => task(new AbortController().signal),
     whenIdle: () => Promise.resolve(),
+    wake: () => {},
   }
   await registerTestAgent(ctx, value)
   return value

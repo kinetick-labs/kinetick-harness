@@ -3,8 +3,11 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
+import { contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
+import { brandString } from '@kinetick-labs/kh-brand'
 import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
+import type { PaneId } from '@kinetick-labs/kh-client-ui-dockkit/client'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { PdfDocument } from '../src/client/pdf/document.ts'
 import type { renderPdfPage } from '../src/client/pdf/document.ts'
 import type { openPdf } from '../src/client/pdf/runtime.ts'
@@ -20,7 +23,7 @@ import { createPdfStore, type PdfState } from '../src/client/pdf/store.ts'
 import { en } from '../src/client/pdf/locales.ts'
 import { LoadingIndicator } from '../src/client/LoadingIndicator.tsx'
 import { PdfWorkerFailure } from '../src/client/pdf/errors.ts'
-import { ZoomViewport, zoomSurfaceClass } from '../src/client/zoom/ZoomViewport.tsx'
+import { ZoomViewport } from '../src/client/zoom/ZoomViewport.tsx'
 
 const loads: Array<{
   deferred: ReturnType<typeof Promise.withResolvers<PdfDocument>>
@@ -90,13 +93,37 @@ function harness() {
     const bytes = useMemo(() => new TextEncoder().encode(data), [data])
     // The PDF body reads these standard seats; the remaining framework seats are unused here.
     const props = {
+      ...responsiveHooks(), ...themeHooks(),
       resourceAddress: 'kh-resource://file/session/s/report.pdf',
+      sessionId: brandString<SessionId>('session-1'),
+      useSession: vi.fn(), useProjection: vi.fn(), useAccess: vi.fn(),
+      useRemoteAccess: vi.fn(), useSessionAccess: vi.fn(), useWorkspaceAccess: vi.fn(),
+      usePanelInfo: vi.fn(), useContextMenu: contextMenuHook(), useResource: vi.fn(),
+      useWorkspaces: vi.fn(), useSessionStatus: vi.fn(), useSessions: vi.fn(), useSessionRetainInfo: vi.fn(),
+      useConversation: vi.fn(), useInput: vi.fn(), useChat: vi.fn(), useTrajectory: vi.fn(),
+      inputActions: {
+        insertQuote: vi.fn(() => true), captureInsertion: vi.fn(() => ({ start: 0, end: 0, draftRev: 0 })),
+        insertText: vi.fn(() => true), setDraft: vi.fn(), persistDraft: vi.fn(),
+        addAttachments: vi.fn(() => true), removeAttachment: vi.fn(), pruneAttachments: vi.fn(), submit: vi.fn(),
+      },
       content: kind === 'bytes' ? { kind, data: bytes } : { kind, text: '', pages: [], eof: true }, wrap: false,
-      useTabInfo: () => ({ tab: { id: tabId, signal: controller.signal } }),
-      useStore, actions: instance.actions, retainTab: vi.fn(), t: makeTranslate(en),
-    } as unknown as PdfBodyProps
+      addResource: vi.fn(), setResources: vi.fn(), scrollportRef: vi.fn(),
+      useTabInfo: () => ({
+        sidebar: { expanded: true, fullscreen: false },
+        panel: { id: brandString<PaneId>('main'), isFloating: false },
+        tab: {
+          id: tabId, kind: 'pdf', contentId: 'report.pdf', title: 'Report', visible: true,
+          navigation: { revision: 0, address: 'kh-resource://file/session/s/report.pdf', params: {} },
+          signal: controller.signal,
+          actions: {
+            bindCommands: vi.fn(() => () => {}), openResource: vi.fn(), openTab: vi.fn(), close: vi.fn(),
+          },
+        },
+      }),
+      useStore, actions: instance.actions, retainTab: vi.fn(), t: makeTranslate(en), ZoomViewport,
+    } satisfies PdfBodyProps
     return <PdfBody {...props} loading={<LoadingIndicator label={en.loading} />} scrollportRef={scrollportRef}
-      ZoomViewport={ZoomViewport} zoomSurfaceClass={zoomSurfaceClass} />
+    />
   }
   return { instance, controller, tabId, scrollportRef, View }
 }
@@ -373,7 +400,7 @@ describe('PDF body', () => {
     expect(engine.render.mock.calls.map(([, page]) => page)).toEqual([1])
     await act(async () => { observer.intersect(second, true) })
     expect(engine.render.mock.calls.map(([, page]) => page)).toEqual([1, 2])
-    expect(h.instance.getSnapshot().byTab[h.tabId]?.page).toBe(2)
+    expect(h.instance.getSnapshot().byTab[h.tabId]?.position.page).toBe(2)
     expect(screen.getByRole('img', { name: 'PDF page 2' })).toBeTruthy()
     view.unmount()
     expect(IntersectionObserverStub.instances.every(instance => instance.disconnected)).toBe(true)

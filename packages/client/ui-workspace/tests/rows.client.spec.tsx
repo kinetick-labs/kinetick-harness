@@ -1647,7 +1647,8 @@ it.each([['Untitled', t], ['Untitled', tEn]])('labels unnamed history as %s', (l
 
 it.each([['Untitled', t], ['Untitled', tEn]])('labels unnamed search results as %s', (label, translate) => {
   const result: SearchResultNode = { id: sid('unnamed-search'), title: '', workspace: 'Project',
-    running: false, runningSubagentCount: 0, completed: false, failed: false, archived: false }
+    running: false, runningSubagentCount: 0, completed: false, failed: false, archived: false,
+    blank: false, pinned: false, updatedAt: 0 }
   const onOpen = vi.fn()
   render(<SearchResultItem result={result} query="" currentId={undefined} onOpen={onOpen}
     onUnarchive={vi.fn()} useSessionAccess={allowAllAccess.useSessionAccess} t={translate} />)

@@ -12,7 +12,7 @@ import type { ActionCardFields, ActionCardResult } from '@kinetick-labs/kh-actio
 import type { RecommendationDetails } from '@kinetick-labs/kh-plugin-recommendations/types'
 import * as plugins from '@kinetick-labs/kh-client-ui-plugin-manager/src/client/locales.ts'
 import { PluginCardBody, type CatalogDetails, type PluginCardProps } from '../src/client/Card.tsx'
-import { de, en, es, fr, ja, pt, ru } from '../src/client/locales.ts'
+import { de, en, es, fr, pt, ru } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 const cardId = brandString<ActionCardId>('call-plugin-1')
@@ -25,12 +25,13 @@ const available: RecommendationDetails = {
 const proposal = { cardId, turn: 1, action: ACTION, title: 'Search old sessions', brief: 'Help you find last week’s discussion of the plan', details: { name: 'official-search' } as ActionCardFields }
 /** An installed official connector that is on, whose account the user connects on its page. */
 const connector: RecommendationDetails = {
-  status: 'available', title: { en: 'Feishu', zh: 'Feishu' }, description: { en: 'Use Feishu documents' }, enabled: true, connector: true,
+  status: 'available', title: { en: 'Feishu' }, description: { en: 'Use Feishu documents' }, enabled: true, connector: true,
 }
 /** An official connector the profile does not hold, with the text the Host copies from its package. */
-const installable: RecommendationDetails = {
-  status: 'installable', title: { en: 'Feishu', zh: 'Feishu' },
-  description: { en: 'Use Feishu documents, messages, and other authorized features in conversations.', zh: 'Use Feishu documents, messages, and other authorized features in conversations.' },
+const installable: Extract<RecommendationDetails, { readonly status: 'installable' }> = {
+  status: 'installable', title: { en: 'Feishu' },
+  description: { en: 'Use Feishu documents, messages, and other authorized features in conversations.' },
+  icon: 'data:image/svg+xml,%3Csvg/%3E',
 }
 const BUILDS = ['@larksuite/cli@1.0.97']
 
@@ -71,12 +72,12 @@ function buttonLabels() {
 }
 
 it('keeps every dictionary aligned', () => {
-  for (const dictionary of [ja, es, fr, de, ru, pt]) expect(Object.keys(dictionary).sort()).toEqual(Object.keys(en).sort())
+  for (const dictionary of [es, fr, de, ru, pt]) expect(Object.keys(dictionary).sort()).toEqual(Object.keys(en).sort())
 })
 
 it('asks for install-script permission in the words the Plugins page uses in every language', () => {
   for (const [dictionary, page, separator] of [
-    [en, plugins.en, ' '], [ja, plugins.ja, ''], [es, plugins.es, ' '], [fr, plugins.fr, ' '],
+    [en, plugins.en, ' '], [en, plugins.en, ''], [es, plugins.es, ' '], [fr, plugins.fr, ' '],
     [de, plugins.de, ' '], [ru, plugins.ru, ' '], [pt, plugins.pt, ' '],
   ] as const) {
     expect(dictionary['builds-blocked']).toBe(
@@ -154,9 +155,9 @@ it('names no status for a phase it does not know, and offers no action', async (
 
 it.each([
   [{ phase: 'failed' }, undefined, undefined],
-  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, undefined, zh['version-error']],
+  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, undefined, en['version-error']],
   [{ phase: 'failed', data: { errorCode: 'operation-error' } }, undefined, undefined],
-  [{ phase: 'unconfirmed' }, zh.unconfirmed, undefined],
+  [{ phase: 'unconfirmed' }, en.unconfirmed, undefined],
 ] as const)('offers a retry after %j', async (decision, status, alert) => {
   const value = props(decision)
   await shown(value)
@@ -192,7 +193,10 @@ it.each([
   ['offline', en['lookup-failed']],
 ] as const)('offers Not now and a retry of the lookup, but not Enable, after the lookup answers %j', async (answer, message) => {
   const value = props()
-  value.describe.mockResolvedValueOnce(answer)
+  value.describe.mockImplementationOnce(async () => {
+    if (answer === 'offline') throw new Error('offline')
+    return answer
+  })
   await shown(value)
   expect(screen.getByRole('alert').textContent).toBe(message)
   const details = screen.getByRole('button', { name: 'View details: Search old sessions' })
@@ -227,7 +231,7 @@ it('holds the description and action lines while the first catalog lookup is pen
   expect(within(details).getByText('Search old sessions')).toBeTruthy()
   expect(description(details)).toBeUndefined()
   expect(details.querySelector('span[id] > span')?.textContent).toBe('')
-  for (const name of [zh.dismiss, zh.enable]) expect(screen.getByRole('button', { name }).hasAttribute('disabled')).toBe(true)
+  for (const name of [en.dismiss, en.enable]) expect(screen.getByRole('button', { name }).hasAttribute('disabled')).toBe(true)
   await act(async () => { lookup.resolve(available) })
   expect(body!.hasAttribute('aria-busy')).toBe(false)
   expect(within(screen.getByRole('button', { name: 'View details: Session search' })).getByText('Search past conversations')).toBeTruthy()
@@ -274,9 +278,9 @@ it.each([undefined, 'enabled', 'dismissed'])('keeps only safe connector navigati
   value.describe.mockResolvedValue(undefined)
   await shown(value)
   expect(screen.getByText('Use Feishu Docs')).toBeTruthy()
-  expect(buttonLabels()).toEqual(phase === 'dismissed' ? ['View details: Feishu'] : ['View details: Feishu', zh.connect])
+  expect(buttonLabels()).toEqual(phase === 'dismissed' ? ['View details: Feishu'] : ['View details: Feishu', en.connect])
   if (phase !== 'dismissed') {
-    fireEvent.click(screen.getByRole('button', { name: zh.connect }))
+    fireEvent.click(screen.getByRole('button', { name: en.connect }))
     expect(value.openDetails).toHaveBeenCalledOnce()
   }
   expect(value.act).not.toHaveBeenCalled()
@@ -284,9 +288,9 @@ it.each([undefined, 'enabled', 'dismissed'])('keeps only safe connector navigati
 
 it('keeps an unconfirmed action visible when the follow-up lookup is refused during reload', async () => {
   await shown(props({ phase: 'unconfirmed' }, { status: 'refused', reason: 'closing' }))
-  expect(screen.getByRole('alert').textContent).toBe(zh.unconfirmed)
-  expect(screen.queryByText(zh.closing)).toBeNull()
-  expect(screen.getByRole('button', { name: zh.retryLookup })).toBeTruthy()
+  expect(screen.getByRole('alert').textContent).toBe(en.unconfirmed)
+  expect(screen.queryByText(en.closing)).toBeNull()
+  expect(screen.getByRole('button', { name: en.retryLookup })).toBeTruthy()
 })
 
 it.each([true, false])('shows only the proposal identity without a cached lookup or a reply (throws: %s)', async (throws) => {
@@ -295,25 +299,27 @@ it.each([true, false])('shows only the proposal identity without a cached lookup
   else value.describe.mockResolvedValue(undefined)
   await shown(value)
   expect(screen.getByText(proposal.title)).toBeTruthy()
-  expect(screen.getByText(zh.official)).toBeTruthy()
+  expect(screen.getByText(en.official)).toBeTruthy()
   expect(screen.queryByRole('alert')).toBeNull()
   expect(screen.queryByRole('button')).toBeNull()
 })
 
 it.each([
-  [zh.install, 'installFailedToast'],
-  [zh.approveBuilds, 'installFailedToast'],
-  [zh.dismiss, 'dismissFailedToast'],
-  [zh.enable, 'enableFailedToast'],
-  [zh.retry, 'enableFailedToast'],
+  [en.install, 'installFailedToast'],
+  [en.approveBuilds, 'installFailedToast'],
+  [en.dismiss, 'dismissFailedToast'],
+  [en.enable, 'enableFailedToast'],
+  [en.retry, 'enableFailedToast'],
 ] as const)('preserves %s offline and reports a click without sending it', async (label, key) => {
-  const details = label === zh.enable || label === zh.retry ? available : installable
-  const retry = label === zh.retry ? { phase: 'failed' } : undefined
-  const decision = label === zh.approveBuilds ? { phase: 'failed', data: { pendingBuilds: BUILDS } } : retry
+  const details = label === en.enable || label === en.retry ? available : installable
+  const retry = label === en.retry ? { phase: 'failed' } : undefined
+  const decision = label === en.approveBuilds ? { phase: 'failed', data: { pendingBuilds: BUILDS } } : retry
   const value = props(decision, details)
   value.connected.mockReturnValue(false)
   value.describe.mockResolvedValue(undefined)
-  value.catalog.set({ [value.proposal.details.name]: details })
+  const name = value.proposal.details.name
+  if (name === undefined) throw new Error('proposal details must name a package')
+  value.catalog.set({ [String(name)]: details })
   await shown(value)
   const before = buttonLabels()
   fireEvent.click(screen.getByRole('button', { name: label }))
@@ -321,7 +327,7 @@ it.each([
   expect(value.act).not.toHaveBeenCalled()
   expect(buttonLabels()).toEqual(before)
   expect(screen.queryByRole('alert')).toBeNull()
-  if (label === zh.approveBuilds) expect(screen.getByRole('listitem').textContent).toBe(BUILDS[0])
+  if (label === en.approveBuilds) expect(screen.getByRole('listitem').textContent).toBe(BUILDS[0])
 })
 
 it('keeps installable artwork and actions after a lost read', async () => {
@@ -332,7 +338,7 @@ it('keeps installable artwork and actions after a lost read', async () => {
   value.describe.mockResolvedValue(undefined)
   await shown(value)
   expect(screen.getByText('Use Feishu Docs, messages, and other authorized features in the conversation.')).toBeTruthy()
-  expect(buttonLabels()).toEqual([zh.dismiss, zh.install])
+  expect(buttonLabels()).toEqual([en.dismiss, en.install])
 })
 
 it('shows only the frame fallback when the card names no plugin', () => {
@@ -345,9 +351,9 @@ it('shows only the frame fallback when the card names no plugin', () => {
 })
 
 it.each([
-  [{ status: 'refused', reason: 'access-denied' }, zh['access-denied']],
-  [{ status: 'refused', reason: 'read-only' }, zh.unavailable],
-  [{ status: 'unconfirmed', reason: 'closing' }, zh.unconfirmed],
+  [{ status: 'refused', reason: 'access-denied' }, en['access-denied']],
+  [{ status: 'refused', reason: 'read-only' }, en.unavailable],
+  [{ status: 'unconfirmed', reason: 'closing' }, en.unconfirmed],
 ] as const)('explains an unsuccessful click: %j', async (result, message) => {
   const value = props()
   value.act = vi.fn<Act>(async () => result)
@@ -362,16 +368,16 @@ it('clears a local refusal only after a successful reconnect lookup without repl
   value.act.mockResolvedValue({ status: 'refused', reason: 'access-denied' })
   await shown({ ...value, subscribeReset })
   const reset = subscribeReset.mock.calls[0]![0]
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh.enable })) })
-  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.enable })) })
+  expect(screen.getByRole('alert').textContent).toBe(en['access-denied'])
   value.describe.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ status: 'refused', reason: 'closing' })
   await act(async () => { reset() })
-  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  expect(screen.getByRole('alert').textContent).toBe(en['access-denied'])
   await act(async () => { reset() })
-  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  expect(screen.getByRole('alert').textContent).toBe(en['access-denied'])
   await act(async () => { reset() })
   expect(screen.queryByRole('alert')).toBeNull()
-  expect(screen.getByRole('button', { name: zh.enable }).hasAttribute('disabled')).toBe(false)
+  expect(screen.getByRole('button', { name: en.enable }).hasAttribute('disabled')).toBe(false)
   expect(value.describe).toHaveBeenCalledTimes(5)
   expect(value.act).toHaveBeenCalledTimes(1)
 })
@@ -382,9 +388,9 @@ it.each([true, false])('keeps a repeated refusal across reconnect (lookup finish
   const lookup = Promise.withResolvers<RecommendationDetails>()
   await shown({ ...value, subscribeReset })
   value.act.mockResolvedValue({ status: 'refused', reason: 'access-denied' })
-  const enable = screen.getByRole('button', { name: zh.enable })
+  const enable = screen.getByRole('button', { name: en.enable })
   await act(async () => { fireEvent.click(enable) })
-  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  expect(screen.getByRole('alert').textContent).toBe(en['access-denied'])
   value.describe.mockReturnValueOnce(lookup.promise)
   await act(async () => { subscribeReset.mock.calls[0]![0]() })
   const action = Promise.withResolvers<ActionCardResult>()
@@ -395,7 +401,7 @@ it.each([true, false])('keeps a repeated refusal across reconnect (lookup finish
     action.resolve({ status: 'refused', reason: 'access-denied' })
     if (!lookupFirst) lookup.resolve(available)
   })
-  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  expect(screen.getByRole('alert').textContent).toBe(en['access-denied'])
 })
 
 it.each([
@@ -405,12 +411,12 @@ it.each([
   const value = props({ phase: 'failed', data: { errorCode: 'incompatible-version' } })
   value.act.mockResolvedValue(result)
   await shown(value)
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh.retry })) })
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en.retry })) })
   expect(value.reportFailure).toHaveBeenCalledExactlyOnceWith(key)
-  expect(screen.getByRole('alert').textContent).toBe(zh['version-error'])
+  expect(screen.getByRole('alert').textContent).toBe(en['version-error'])
 })
 
-it.each([[zh.enable, true], [zh.enable, false], [zh.dismiss, false]] as const)('reads once after a reload refusal without replaying %s (recovered: %s)', async (label, recovered) => {
+it.each([[en.enable, true], [en.enable, false], [en.dismiss, false]] as const)('reads once after a reload refusal without replaying %s (recovered: %s)', async (label, recovered) => {
   const value = props(undefined, { ...connector, enabled: false })
   value.act.mockResolvedValue({ status: 'refused', reason: 'closing' })
   await shown(value)
@@ -419,12 +425,12 @@ it.each([[zh.enable, true], [zh.enable, false], [zh.dismiss, false]] as const)('
   vi.useFakeTimers()
   try {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: label })) })
-    expect(screen.getByRole('button', { name: zh.enable }).hasAttribute('disabled')).toBe(true)
+    expect(screen.getByRole('button', { name: en.enable }).hasAttribute('disabled')).toBe(true)
     await act(async () => { lookup.resolve(recovered ? connector : undefined) })
     await act(async () => { await vi.runAllTimersAsync() })
     expect(value.describe).toHaveBeenCalledTimes(2)
     expect(screen.queryByRole('alert')).toBeNull()
-    expect(buttonLabels()).toContain(recovered ? zh.connect : zh.enable)
+    expect(buttonLabels()).toContain(recovered ? en.connect : en.enable)
     expect(value.act).toHaveBeenCalledTimes(1)
     expect(value.reportFailure).toHaveBeenCalledExactlyOnceWith('closing')
   } finally {
@@ -481,9 +487,9 @@ it('lists the install scripts a failed installation reported and allows them on 
 })
 
 it.each([
-  [{ phase: 'failed', data: { errorCode: 'unexpected-package' } }, zh['install-failed'], undefined],
-  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, undefined, zh['version-error']],
-  [{ phase: 'unconfirmed' }, zh.unconfirmed, undefined],
+  [{ phase: 'failed', data: { errorCode: 'unexpected-package' } }, en['install-failed'], undefined],
+  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, undefined, en['version-error']],
+  [{ phase: 'unconfirmed' }, en.unconfirmed, undefined],
 ] as const)('offers to install again after %j', async (decision, status, alert) => {
   const value = props(decision, installable)
   await shown(value)

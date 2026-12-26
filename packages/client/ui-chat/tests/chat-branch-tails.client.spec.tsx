@@ -5,6 +5,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { en } from '../src/client/locale.ts'
 import type {
   ChatConversationViewNode, ConversationNode,
 } from '@kinetick-labs/kh-client-ui-chat/client'

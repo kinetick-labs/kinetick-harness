@@ -12,11 +12,11 @@ import { describe, expect, it, vi } from 'vitest'
 import { createScope, scopeOf } from '@kinetick-labs/kh-api-session-controller/client'
 import type { LocaleSnapshot } from '@kinetick-labs/kh-client-locale/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { InputTriggerController, InputTriggerService } from '@kinetick-labs/kh-client-ui-input-trigger/client'
+import { InputTriggerController, InputTriggerService } from '@kinetick-labs/kh-client-input-trigger/client'
 import type {
   BeginCommandRequest, ClientSessionContext, CommandClaim, InsertReferenceRequest, PickOutcome,
   ReferenceInsert, InputTriggerCandidate, InputTriggerPick, InputTriggerSource, SourceRoster, TriggerChar,
-} from '@kinetick-labs/kh-client-ui-input-trigger/client'
+} from '@kinetick-labs/kh-client-input-trigger/client'
 
 const sid = (k: string): SessionId => k as SessionId
 
@@ -258,8 +258,8 @@ describe('sessionOf', () => {
       groups: [{ source: 'command', status: 'ready', items: [{ name: 'compact', description: 'en' }] }],
     })
 
-    locale = 'zh'
-    root.emit('locale/change', { active: 'zh', locales: [], revision: 1 } as LocaleSnapshot)
+    locale = 'en'
+    root.emit('locale/change', { active: 'en', locales: [], revision: 1 } as LocaleSnapshot)
     expect(first.menu.getSnapshot().open).toBe(true)
     expect(second.menu.getSnapshot().open).toBe(true)
     await tick()
@@ -267,9 +267,9 @@ describe('sessionOf', () => {
     expect(first.menu.getSnapshot()).toMatchObject({
       open: true,
       hit: { query: 'c' },
-      groups: [{ source: 'command', status: 'ready', items: [{ name: 'compact', description: 'zh' }] }],
+      groups: [{ source: 'command', status: 'ready', items: [{ name: 'compact', description: 'en' }] }],
     })
-    expect(second.menu.getSnapshot().groups[0]!.items).toEqual([{ name: 'compact', description: 'zh' }])
+    expect(second.menu.getSnapshot().groups[0]!.items).toEqual([{ name: 'compact', description: 'en' }])
     expect(closed.menu.getSnapshot().open).toBe(false)
   })
 })

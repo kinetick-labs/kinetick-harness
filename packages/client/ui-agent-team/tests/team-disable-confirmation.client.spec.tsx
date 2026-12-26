@@ -99,10 +99,10 @@ it('disables the originating Session once and blocks cancellation until success'
 })
 
 it('replaces the confirmation with a warning when only the default could not be saved', async () => {
-  const warning = zh['mode.defaultFailed']
+  const warning = en['mode.defaultFailed']
   const input = props({ sessionId: ORIGINAL }, vi.fn(async () => warning))
   const view = render(<TeamDisableConfirmation {...input.props} />)
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh['disable.confirm'] })) })
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en['disable.confirm'] })) })
   expect(input.cancelDisable).toHaveBeenCalledExactlyOnceWith(ORIGINAL, warning)
   vi.useFakeTimers()
   onTestFinished(() => { vi.useRealTimers() })
@@ -120,7 +120,7 @@ it.each(['error', 'string'] as const)('keeps a %s failure visible and allows ret
     .mockImplementationOnce(() => result.promise)
   const input = props({ sessionId: ORIGINAL }, disableTeam)
   const view = render(<TeamDisableConfirmation {...input.props} />)
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh['disable.confirm'] })) })
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: en['disable.confirm'] })) })
   const message = input.props.t('mode.failed', { message: 'offline' })
   expect(screen.getByRole('alert').textContent).toBe(message)
   expect(input.cancelDisable).not.toHaveBeenCalled()
@@ -128,7 +128,7 @@ it.each(['error', 'string'] as const)('keeps a %s failure visible and allows ret
   expect(screen.getByRole('button', { name: en['disable.confirm'] }).hasAttribute('disabled')).toBe(false)
   view.rerender(<TeamDisableConfirmation {...input.props} useDisableRequest={select => select({ sessionId: ORIGINAL })} />)
   expect(screen.getByRole('alert').textContent).toBe(message)
-  fireEvent.click(screen.getByRole('button', { name: zh['disable.confirm'] }))
+  fireEvent.click(screen.getByRole('button', { name: en['disable.confirm'] }))
   expect(disableTeam.mock.calls).toEqual([[ORIGINAL], [ORIGINAL]])
   expect(screen.queryByRole('alert')).toBeNull()
   expect(screen.getByRole('button', { name: en['disable.confirm'] }).hasAttribute('disabled')).toBe(true)

@@ -18,13 +18,12 @@ import type { SessionInspectorInjected } from '../src/client/views/View.tsx'
 import { chatNodeWithLocation } from './chat-node-fixture.client.ts'
 import { apply, inject } from '../src/client/index.ts'
 import * as discovery from '../src/index.ts'
-import { en, ja } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 
 async function fixture(services?: { sessions: object; uiConversation: object; uiSession: object }) {
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose() })
   const locale = new LocaleRuntime(ctx)
-  locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
   ctx.provide('locale', locale)
   ctx.provide('sessions', services?.sessions ?? {})
   ctx.provide('uiConversation', services?.uiConversation ?? {})
@@ -75,9 +74,9 @@ describe('Session Inspector Sidebar tab', () => {
       .toEqual([{ kind: KIND, title: en['tab.title'] }])
     expect(tabs.guide()[0]?.description?.()).toBe(en['tab.description'])
     expect(tabs.get('nodejs-inspector')).toBeUndefined()
-    ctx.locale.setLocale('ja')
-    expect(tabs.get(KIND)?.title('')).toBe(ja['tab.title'])
-    expect(tabs.guide()[0]?.description?.()).toBe(ja['tab.description'])
+    ctx.locale.setLocale('en')
+    expect(tabs.get(KIND)?.title('')).toBe(en['tab.title'])
+    expect(tabs.guide()[0]?.description?.()).toBe(en['tab.description'])
     await fiber.dispose()
     expect(entries()).toEqual([])
     expect(tabs.get(KIND)).toBeUndefined()

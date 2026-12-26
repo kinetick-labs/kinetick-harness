@@ -209,7 +209,7 @@ describe('PluginManagerController', () => {
   })
 
   it('keeps local package and row metadata in the loaded view without changing technical identities', async () => {
-    const meta = { title: { en: 'Sidebar' }, description: 'Local package', error: 'locale/zh.json: invalid title' }
+    const meta = { title: { en: 'Sidebar' }, description: 'Local package', error: 'locale/en.json: invalid title' }
     const rowMeta = { title: { en: 'Theme' }, description: { en: 'Display options' } }
     const bundle: BundleInfo = {
       ...BUNDLE,
@@ -2059,7 +2059,7 @@ it.each(['before', 'after'] as const)('completes an Official toggle once when in
   const result = ok({ ...APPLIED, bundle: CATALOG.name })
   const listBundles = vi.fn().mockResolvedValue(ok([installed]))
     .mockResolvedValueOnce(ok([CATALOG])).mockReturnValueOnce(refreshing.promise)
-  const { controller, face, state, started, plugins } = bench({ listBundles, installBundle: vi.fn(() => installing.promise) })
+  const { controller, face, state, started, plugins, track } = bench({ listBundles, installBundle: vi.fn(() => installing.promise) })
   const reads: Promise<void>[] = []
   onTestFinished(async () => { installing.resolve(result); refreshing.resolve(ok([installed])); await Promise.all(reads) })
   await controller.load()

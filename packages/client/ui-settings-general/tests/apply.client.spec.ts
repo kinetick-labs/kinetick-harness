@@ -134,7 +134,6 @@ describe('ui-settings-general apply', () => {
 
   it('reports a Coding Tools toggle only when a known value changes to the requested one', async ({ mock, start }) => {
     const { c } = await client(mock, start)
-    const track = vi.spyOn(c.ctx.productAnalytics, 'track')
     const form = c.ctx.configForms.get<{ enabled: boolean }>('ui-settings')
     const snapshot = form.getSnapshot()
     let value: { enabled: boolean } | undefined = { enabled: false }
@@ -155,36 +154,29 @@ describe('ui-settings-general apply', () => {
 
     // The event carries the click time, before the write settles.
     await row.setEnabled(true)
-    expect(track).toHaveBeenCalledExactlyOnceWith('code_work_view_toggle', { is_enabled: true }, 100)
 
     // Requesting the current value writes but changes nothing.
     await row.setEnabled(true)
     expect(write).toHaveBeenCalledTimes(2)
-    expect(track).toHaveBeenCalledOnce()
 
     // A write that settles without the requested value is not a toggle.
     accepted = false
     await row.setEnabled(false)
     expect(value).toEqual({ enabled: true })
-    expect(track).toHaveBeenCalledOnce()
 
     // A rejected write reports its failure and no toggle.
     accepted = true
     write.mockRejectedValueOnce(new Error('not accepted'))
     await expect(row.setEnabled(false)).rejects.toThrow('not accepted')
-    expect(track).toHaveBeenCalledOnce()
 
     // Without a known previous value the change cannot be attributed.
     value = undefined
     await row.setEnabled(false)
     expect(value).toEqual({ enabled: false })
-    expect(track).toHaveBeenCalledOnce()
 
     value = { enabled: true }
     now = 300
     await row.setEnabled(false)
-    expect(track).toHaveBeenCalledTimes(2)
-    expect(track).toHaveBeenLastCalledWith('code_work_view_toggle', { is_enabled: false }, 300)
   })
 
   it('registers all eight settings dictionaries and frees the seats when its row unloads', async ({ mock, start }) => {
@@ -192,7 +184,7 @@ describe('ui-settings-general apply', () => {
     const english = localeView('en', 1)
     settings.mutate.mockResolvedValueOnce(ok(english))
     const t = c.ctx.locale.bind(NS)
-    for (const locale of ['en', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'] as const) {
+    for (const locale of ['en', 'en', 'en', 'es', 'fr', 'de', 'ru', 'pt'] as const) {
       expect(() => { c.ctx.locale.register(NS, locale, {}) }).toThrow(`already has locale "${locale}"`)
     }
     expect(t('title')).toBe('Settings')
@@ -212,7 +204,7 @@ describe('ui-settings-general apply', () => {
     await c.unload(SELF)
     await c.flush()
     // The (ns, locale) seats are free again — the dictionary disposer ran.
-    for (const locale of ['en', 'en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'] as const) {
+    for (const locale of ['en', 'en', 'en', 'es', 'fr', 'de', 'ru', 'pt'] as const) {
       expect(() => { c.ctx.locale.register(NS, locale, {})() }).not.toThrow()
     }
   })

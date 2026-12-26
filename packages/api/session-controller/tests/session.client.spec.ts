@@ -575,7 +575,7 @@ describe('paging', () => {
   it('reports a discontinuous older page without claiming history exhaustion', async ({ mock, start }) => {
     const session = await sessionBench(mock, start, SID)
     mock.stream(FOLLOW, followScript(history(plainTurn(SessionSeq(10), 1, 'new', 'Page'), true)))
-    mock.remote.session.page.mockImplementation(pageRule(history(plainTurn(SessionSeq(0), 0, 'break', 'Layer'), true))) // tail seq 5, but baseSeq is 10 → hole
+    mock.remote.session.events.mockImplementation(pageRule(history(plainTurn(SessionSeq(0), 0, 'break', 'Layer'), true))) // tail seq 5, but baseSeq is 10 → hole
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     try {
       await session.open()
@@ -1293,7 +1293,7 @@ describe('remaining branches', () => {
     mock.stream(FOLLOW, followScript(history(plainTurn(SessionSeq(0), 0, 'a', 'b'))))
     await session.open()
     const gate = Promise.withResolvers<RemoteResult<SessionEventsPage>>()
-    mock.remote.session.page.mockImplementation(pageRule(gate.promise))
+    mock.remote.session.events.mockImplementation(pageRule(gate.promise))
     await pushEvent(mock, ev.user(SessionSeq(9), 'vulnerabilityMon'))
     await pushEvent(mock, ev.user(SessionSeq(10), 'vulnerabilityTue'))
     await vi.waitFor(() => { expect(mock.log.requests(PAGE)).toHaveLength(1) })
@@ -1332,7 +1332,7 @@ describe('remaining branches', () => {
     mock.stream(FOLLOW, followScript(history(plainTurn(SessionSeq(0), 0, 'a', 'b'))))
     await session.open()
     const repairPull = Promise.withResolvers<RemoteResult<SessionEventsPage>>()
-    mock.remote.session.page.mockImplementation(pageRule(repairPull.promise))
+    mock.remote.session.events.mockImplementation(pageRule(repairPull.promise))
     await pushEvent(mock, ev.user(SessionSeq(9), 'vulnerability'))
     await vi.waitFor(() => { expect(mock.log.requests(PAGE)).toHaveLength(1) })
     mock.stream(FOLLOW, followScript(history(plainTurn(SessionSeq(6), 1, 'c', 'd'))))
@@ -1380,7 +1380,7 @@ describe('resync', () => {
       stream.push(frame(ev.user(SessionSeq(17), 'arrive afterHighposition')))
       stream.push(frame(ev.user(SessionSeq(16), 'arrive afterLowposition')))
     })
-    mock.remote.session.page.mockImplementation(pageRule(history([
+    mock.remote.session.events.mockImplementation(pageRule(history([
       ...plainTurn(SessionSeq(10), 2, 'End', 'Page'),
       ev.user(SessionSeq(16), 'arrive afterLowposition'),
       ev.user(SessionSeq(17), 'arrive afterHighposition'),

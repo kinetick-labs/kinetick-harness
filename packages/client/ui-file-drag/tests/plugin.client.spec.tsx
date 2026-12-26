@@ -9,7 +9,7 @@ import { DraggableImage } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { FILE_DRAG_TOKEN_TYPE, type DesktopFileDrag, type FileDragHandle } from '@kinetick-labs/kh-util-file-drag'
 import * as plugin from '../src/client/index.ts'
 import { apply as applyHost } from '../src/index.ts'
-import { de, en, ja } from '../src/client/locales.ts'
+import { de, en } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers() })
 const revokeUrl = vi.fn<(url: string) => void>()
@@ -23,14 +23,13 @@ function transfer(token = ''): DataTransfer {
   })
 }
 
-async function bench(language: 'en' | 'ja' | 'de' = 'en') {
+async function bench(language: 'en' | 'de' = 'en') {
   revokeUrl.mockReset()
   vi.stubGlobal('File', NodeFile)
   vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:transfer'), revokeObjectURL: revokeUrl }))
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
-  onTestFinished(locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' }))
   onTestFinished(locale.addLanguage({ id: 'de', label: 'Deutsch', fallback: 'en' }))
   locale.setLocale(language)
   runtime.ctx.provide('locale', locale)
@@ -69,7 +68,6 @@ it('retains bytes after source unmount and releases on the detached node dragend
 
 it.each([
   ['en', en.failed],
-  ['ja', ja.failed],
   ['de', de.failed],
 ] as const)('reports a late native failure after source unmount in %s', async (language, message) => {
   const pending = Promise.withResolvers<boolean>()

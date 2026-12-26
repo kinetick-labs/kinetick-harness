@@ -11,7 +11,7 @@ import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.t
 import type { StartedToolCall, ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { de, en, es, fr, ja, pt, ru } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
+import { de, en, es, fr, pt, ru } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import type { AttachmentId, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -158,7 +158,6 @@ describe('OfficeRow', () => {
 
 it.each([
   ['en', en, ['Render document', 'Convert document', 'Recalculate workbook']],
-  ['ja', ja, ['文書を描画', '文書を変換', 'ブックを再計算']],
   ['es', es, ['Representar documento', 'Convertir documento', 'Recalcular libro']],
   ['fr', fr, ['Afficher le document', 'Convertir le document', 'Recalculer le classeur']],
   ['de', de, ['Dokument rendern', 'Dokument konvertieren', 'Arbeitsmappe neu berechnen']],

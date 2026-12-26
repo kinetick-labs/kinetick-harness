@@ -18,7 +18,6 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { allowAllAccessPlugin, SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
@@ -70,7 +69,7 @@ async function bench(access: ClientAccessState, options: { ungroupedSession?: Se
   runtime.remote.provideNamespaces({ directoryPicker: {} })
   const locale = new LocaleRuntime(runtime.ctx)
   // The locale plugin's apply registers the shared vocabulary the dialogs read.
-  locale.register('common', { zh: commonZh, en: commonEn })
+  locale.register('common', { en: commonEn })
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   if (options.ungroupedSession !== undefined) {

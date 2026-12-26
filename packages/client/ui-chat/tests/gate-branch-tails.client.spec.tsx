@@ -9,6 +9,8 @@ import { unusedImageLoader } from './reasoning-component-fixture.tsx'
 import { useDisclosure } from '../src/client/chat/use-disclosure.ts'
 import { useSearchableHidden } from '../src/client/chat/searchable-hidden.ts'
 import { ActivityPill, UsagePill, type StatPillProps } from '../src/client/chat/StatsPills.tsx'
+import { en } from '../src/client/locale.ts'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 const t: AssistantMarkdownProps['t'] = makeTranslate(en, commonEn)
 
 afterEach(() => {

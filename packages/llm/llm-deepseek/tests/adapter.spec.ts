@@ -33,6 +33,7 @@ import { DeepSeekFileStore } from '../src/file-store.ts'
 import { resolveAdapterOptions } from '../src/config.ts'
 import * as Messages from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { createTestAgent, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { adapter, assemble, chunks, MODEL, options, prepareExtensions, server, sse, textEvents, user, sourceModuleLoader } from './helpers.ts'
 const cleanup: (() => Promise<unknown>)[] = []

@@ -11,6 +11,7 @@ import type { OwnerOf } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect as ModelSelectSlot } from '../src/client/ModelSelect.tsx'
 import { en } from '../src/client/locales.ts'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createDocumentPortal } from '@kinetick-labs/kh-client-ui-renderer/src/client/document-portal.tsx'/** The renderer's portal into this test document, as a mounted Slot receives it. */
 const Portal = createDocumentPortal(document)

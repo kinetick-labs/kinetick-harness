@@ -10,7 +10,7 @@ import { tags } from '@lezer/highlight'
 import { LazyCodeViewer } from '../src/client/LazyCodeViewer.tsx'
 import type { CodeViewerProps } from '../src/client/LazyCodeViewer.tsx'
 import { LAZY_GRAMMARS } from '../src/client/grammar.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 import { installCodeMirrorGeometry } from './codemirror-geometry.ts'
 
 let restoreGeometry: () => void
@@ -164,7 +164,7 @@ describe('LazyCodeViewer', () => {
     document.body.append(externalTrigger)
     externalTrigger.focus()
     expect(document.activeElement).toBe(externalTrigger)
-    view.rerender(<LazyCodeViewer {...initial} t={translate(zh)} />)
+    view.rerender(<LazyCodeViewer {...initial} t={translate(en)} />)
     expect(document.activeElement).toBe(externalTrigger)
     expect(view.getByRole('textbox', { name: 'Find' }).getAttribute('placeholder')).toBe('Find')
     expect(view.getByRole('button', { name: 'Next' })).toBeTruthy()

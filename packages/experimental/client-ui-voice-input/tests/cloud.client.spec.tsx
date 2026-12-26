@@ -26,11 +26,11 @@ const signedOut: SpeechPreparationState = { phase: 'unavailable', reason: 'sign-
 
 function catalog(options: { cloud?: SpeechPreparationState; local?: SpeechPreparationState; mode?: 'auto' | 'explicit'; selected?: SpeechProviderId; language?: string }): SpeechCatalog {
   const providers: SpeechProviderView[] = []
-  if (options.local) providers.push({ id: LOCAL, name: 'SenseVoiceSmall (INT8)', location: 'host-local', languages: ['auto', 'zh', 'en', 'yue', 'ja', 'ko'], preparation: options.local,
+  if (options.local) providers.push({ id: LOCAL, name: 'SenseVoiceSmall (INT8)', location: 'host-local', languages: ['auto', 'en', 'en', 'yue', 'en', 'ko'], preparation: options.local,
     setupEstimate: { recommendedDiskBytes: 1e9, expectedMemoryBytes: 1e9, minimumMinutes: 1, maximumMinutes: 10 } })
   if (options.cloud) providers.push({ id: CLOUD, name: 'Kinetick', location: 'cloud', languages: ['auto'], preparation: options.cloud })
   return { providers, maxAudioBytes: 1000, maxDurationSeconds: 120,
-    selection: { mode: options.mode ?? 'auto', providerId: options.selected ?? CLOUD, language: options.language ?? 'zh' } }
+    selection: { mode: options.mode ?? 'auto', providerId: options.selected ?? CLOUD, language: options.language ?? 'en' } }
 }
 
 describe('guidance', () => {
@@ -49,8 +49,8 @@ describe('guidance', () => {
   it('labels providers by processing location and offers every listed language in menu order', () => {
     const both = catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' } })
     expect(both.providers.map(row => providerLabel(row, t))).toEqual(['SenseVoiceSmall (INT8) local recognition', 'Kinetick cloud recognition'])
-    expect(offeredLanguages(both, ['auto', 'zh', 'en', 'ja', 'es'])).toEqual(['auto', 'zh', 'en', 'ja', 'yue', 'ko'])
-    expect(offeredLanguages(catalog({ local: { phase: 'ready' }, selected: LOCAL }), ['auto', 'es', 'zh'])).toEqual(['auto', 'zh', 'en', 'yue', 'ja', 'ko'])
+    expect(offeredLanguages(both, ['auto', 'en', 'en', 'en', 'es'])).toEqual(['auto', 'en', 'en', 'en', 'yue', 'ko'])
+    expect(offeredLanguages(catalog({ local: { phase: 'ready' }, selected: LOCAL }), ['auto', 'es', 'en'])).toEqual(['auto', 'en', 'en', 'yue', 'en', 'ko'])
     expect(offeredLanguages(null, ['auto'])).toEqual([])
   })
 })
@@ -94,7 +94,7 @@ describe('composer', () => {
     expect(screen.getByText(en.transcribingCloud)).toBeTruthy()
     const [sent] = b.transcribe.mock.calls[0]!
     expect(Object.keys(sent).sort()).toEqual(['audioBase64', 'language', 'providerId'])
-    expect([sent.providerId, sent.language]).toEqual([CLOUD, 'zh'])
+    expect([sent.providerId, sent.language]).toEqual([CLOUD, 'en'])
     act(() => { b.settle.resolve({ ok: true, value: { text: 'Hello!!', audioSeconds: 1, inferenceSeconds: 1 } }) })
     await waitFor(() => { expect(b.inputActions.insertText).toHaveBeenCalledWith('Hello!!', { start: 0, end: 0, draftRev: 1 }) })
   })
@@ -252,18 +252,18 @@ describe('preferences', () => {
   })
 
   it('offers the languages some provider lists and notes that cloud recognition detects the language', async () => {
-    const b = preferences(catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' }, language: 'zh' }))
+    const b = preferences(catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' }, language: 'en' }))
     const language = screen.getByLabelText<HTMLSelectElement>(en.language)
     expect(language.disabled).toBe(false)
-    expect(language.value).toBe('zh')
-    expect(within(language).getAllByRole('option').map(option => option.getAttribute('value'))).toEqual(['auto', 'en', 'ja', 'yue', 'ko', 'zh'])
-    expect(within(language).getAllByRole('option').map(option => option.textContent).slice(0, 3)).toEqual([en.auto, en.en, en.ja])
+    expect(language.value).toBe('en')
+    expect(within(language).getAllByRole('option').map(option => option.getAttribute('value'))).toEqual(['auto', 'en', 'yue', 'ko'])
+    expect(within(language).getAllByRole('option').map(option => option.textContent).slice(0, 3)).toEqual([en.auto, en.en, en.yue])
     expect(screen.getByText(en['languageFallback.cloud'])).toBeTruthy()
     fireEvent.change(language, { target: { value: 'en' } })
     await waitFor(() => { expect(b.props.configure).toHaveBeenCalledWith({ language: 'en' }) })
     expect(cardIds()).toEqual([CLOUD, LOCAL])
     expect(screen.getByText(en.cloudReady)).toBeTruthy()
-    act(() => { b.store.set({ connected: true, error: null, catalog: catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' }, mode: 'explicit', selected: LOCAL, language: 'zh' }) }) })
+    act(() => { b.store.set({ connected: true, error: null, catalog: catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' }, mode: 'explicit', selected: LOCAL, language: 'en' }) }) })
     expect(screen.queryByText(en['languageFallback.cloud'])).toBeNull()
     expect(screen.queryByText(en.cloudBilling)).toBeNull()
     expect(cardIds()).toEqual([LOCAL])

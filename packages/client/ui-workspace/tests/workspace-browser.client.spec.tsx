@@ -16,7 +16,7 @@ import type { SessionStatus, SessionStatusSnapshot } from '@kinetick-labs/kh-cli
 import type { SessionPendingInteraction } from '@kinetick-labs/kh-client-ui-session/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { MainPanelId } from '@kinetick-labs/kh-client-ui-layout/client'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type {
   DirectoryFlowOwnerProps, WorkspaceActionRequest, WorkspaceBrowserProps, WorkspaceHeaderActionOwnerProps,
 } from '../src/client/contract/slots.ts'
@@ -25,7 +25,7 @@ import { createWorkspaceViewStore, FLAT_SESSION_ORDER_KEY } from '../src/client/
 import { UNGROUPED_KEY } from '../src/client/tree.ts'
 import { WorkspaceBrowser } from '../src/client/rows/WorkspaceBrowser.tsx'
 import { renderMenuButton } from './menu-button.tsx'
-import { de, en, es, fr, ja, pt, ru, zh } from '../src/client/locales.ts'
+import { de, en, es, fr, pt, ru } from '../src/client/locales.ts'
 
 // Every fixture carries the resource hook the resources plugin merges into GlobalStandardProps.
 const useResource = (() => ({ status: 'none' as const, value: undefined, failure: undefined, reload: () => {} })) as GlobalStandardProps['useResource']
@@ -1593,11 +1593,11 @@ describe('WorkspaceBrowser', () => {
     expect(input.value).toBe('kept')
   })
 
-  it.each(Object.entries({ zh, en, ja, es, fr, de, ru, pt }))('announces pending search without visible footer text in %s', async (_, dictionary) => {
+  it.each(Object.entries({ en, es, fr, de, ru, pt }))('announces pending search without visible footer text in %s', async (_, dictionary) => {
     vi.useFakeTimers()
     try {
       mount({
-        t: makeTranslate(dictionary, commonZh),
+        t: makeTranslate(dictionary, commonEn),
         useSessions: hook(sessionState([summary('one', 1)])),
         searchSessions: async function* (): AsyncGenerator<SessionSearchFrame> {
           yield { type: 'matches', items: [contentHit('one', 'needle')] }
@@ -2912,18 +2912,20 @@ describe('WorkspaceBrowser', () => {
   })
 
   it('labels an unrenamed default Workspace in the reader’s language and every other title verbatim', () => {
-    mount({
+    const renameWorkspace = vi.fn()
+    const browser = mount({
       useWorkspaces: hook(workspaceState([
         workspace('alpha', [], 'default-workspace'),
         workspace('beta', [], 'default-workspace backup'),
       ])),
+      requestSessionRename: renameWorkspace,
     })
     expect(screen.getByRole('button', { name: 'Workspace actions for Default workspace' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Workspace actions for default-workspace backup' })).toBeTruthy()
     // The dialog edits the text on screen, and the stored title — not that
     // text — decides whether confirming saves. So confirming the untouched
     // prefill pins the localized name and the row stops following the language.
-    browser.openDialog(wid('alpha'), 'Default workspace', 'rename')
+    browser.controls.rename(sid('alpha'), 'Default workspace')
     expect(screen.getByLabelText<HTMLInputElement>('Workspace name').value).toBe('Default workspace')
     expect(screen.queryByRole('alert')).toBeNull()
     const confirm = screen.getByRole<HTMLButtonElement>('button', { name: 'Rename' })
@@ -2937,9 +2939,9 @@ describe('WorkspaceBrowser', () => {
     const renameWorkspace = vi.fn(() => new Promise<void>((resolve) => { resolveRename = resolve }))
     const browser = mount({
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha'), workspace('beta', [], 'Beta')])),
-      renameWorkspace,
+      requestSessionRename: renameWorkspace,
     })
-    browser.openDialog(wid('alpha'), 'Alpha', 'rename')
+    browser.controls.rename(sid('alpha'), 'Alpha')
     const input = screen.getByLabelText<HTMLInputElement>('Workspace name')
     expect(input.value).toBe('Alpha')
     // Unchanged and blank names stay blocked.
@@ -2965,9 +2967,9 @@ describe('WorkspaceBrowser', () => {
     const renameWorkspace = vi.fn(async () => { throw new Error('rename conflict') })
     const browser = mount({
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha')])),
-      renameWorkspace,
+      requestSessionRename: renameWorkspace,
     })
-    browser.openDialog(wid('alpha'), 'Alpha', 'rename')
+    browser.controls.rename(sid('alpha'), 'Alpha')
     const input = screen.getByLabelText<HTMLInputElement>('Workspace name')
     // Enter with a blocked draft (unchanged) does nothing.
     fireEvent.keyDown(input, { key: 'Enter' })
@@ -2992,9 +2994,9 @@ describe('WorkspaceBrowser', () => {
     const renameWorkspace = vi.fn(async () => { throw 'denied' })
     const browser = mount({
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha')])),
-      renameWorkspace,
+      requestSessionRename: renameWorkspace,
     })
-    browser.openDialog(wid('alpha'), 'Alpha', 'rename')
+    browser.controls.rename(sid('alpha'), 'Alpha')
     fireEvent.change(screen.getByLabelText('Workspace name'), { target: { value: 'Other' } })
     fireEvent.click(screen.getByRole('button', { name: 'Rename' }))
     await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe('denied') })
@@ -3007,7 +3009,7 @@ describe('WorkspaceBrowser', () => {
       useWorkspaces: hook(workspaceState([workspace('alpha', ['session'], 'Alpha')])),
       deleteWorkspace,
     })
-    browser.openDialog(wid('alpha'), 'Alpha', 'delete')
+    browser.openDeleteDialog(wid('alpha'), 'Alpha')
     const dialog = screen.getByRole('dialog', { name: 'Delete workspace' })
     expect(dialog.textContent).toContain('This removes “Alpha” from the workspace list')
     expect(dialog.textContent).toContain('The folder and session logs will be kept')
@@ -3041,7 +3043,7 @@ describe('WorkspaceBrowser', () => {
       useWorkspaces: hook(workspaceState([workspace('alpha', [], 'Alpha')])),
       deleteWorkspace,
     })
-    browser.openDialog(wid('alpha'), 'Alpha', 'delete')
+    browser.openDeleteDialog(wid('alpha'), 'Alpha')
     fireEvent.click(screen.getByRole('button', { name: 'Delete workspace' }))
     await waitFor(() => { expect(screen.getByRole('alert').textContent).toBe('storage unavailable') })
     expect(screen.getByRole('dialog', { name: 'Delete workspace' })).toBeTruthy()

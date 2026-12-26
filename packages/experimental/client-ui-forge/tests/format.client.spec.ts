@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { formatAgo, formatDuration, formatShortAgo } from '../src/client/format.ts'
-import { en, ja } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 
 const t = makeTranslate(en)
 
@@ -23,7 +23,7 @@ describe('formatDuration', () => {
   })
 
   it('uses the dictionary of the current language', () => {
-    expect(formatDuration(65_000, makeTranslate(ja))).toBe('1分 5秒')
+    expect(formatDuration(65_000, makeTranslate(en))).toBe('1分 5秒')
   })
 })
 

@@ -298,7 +298,7 @@ describe('viewer session plugin', () => {
       admitted = true
       window.dispatchEvent(new Event('focus'))
       await vi.waitFor(() => { expect(viewerStatus.getSnapshot()).toBe('ready') })
-      expect(page.blocks.get(SHARED)?.reason).toBe(zh['viewer.driveUnavailableNote'])
+      expect(page.blocks.get(SHARED)?.reason).toBe(en['viewer.driveUnavailableNote'])
       expect(document.getElementById('liveshare-viewer-status')?.style.display).toBe('none')
     } finally { await page.fiber.dispose() }
   })
@@ -422,7 +422,7 @@ describe('viewer session plugin', () => {
       publishViewerCapabilities({
         capabilities: { sessionMode: 'view', sessionModeReason: 'fork-not-implemented' },
       })
-      expect(page.blocks.get(SHARED)?.reason).toBe(zh['viewer.driveUnavailableNote'])
+      expect(page.blocks.get(SHARED)?.reason).toBe(en['viewer.driveUnavailableNote'])
     } finally {
       await page.fiber.dispose()
     }

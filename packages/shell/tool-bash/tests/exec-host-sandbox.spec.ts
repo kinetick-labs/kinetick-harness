@@ -39,7 +39,7 @@ import { executeDefinitionFixture, executeToolFixture } from '@kinetick-labs/kh-
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import * as ToolJobs from '@kinetick-labs/kh-tool-jobs'
 import ApprovalService, { type ApprovalOutcome } from '@kinetick-labs/kh-user-approval'
-import { createLiveSession, MemorySessionDataService, provideWorkingDirectoryFixture } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, MemorySessionDataService, provideWorkingDirectoryFixture, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import { withEscalationHint } from '../src/exec-host.ts'
 
@@ -300,7 +300,7 @@ async function callingAgent(context: Context): Promise<Agent> {
   const session = await createLiveSession(sessionHost, { id })
   session.append('turn/start', { turn: 1 })
   const agent = { id, ctx: context.plugin(() => {}).ctx, session } as Agent
-  if (context.get('agents') !== undefined) await context.agents.register(agent)
+  if (context.get('agents') !== undefined) await registerTestAgent(context, agent)
   return agent
 }
 

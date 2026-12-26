@@ -7,6 +7,7 @@ import { en } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import { statusLine } from '@kinetick-labs/kh-tool-jobs/src/render.ts'
 import { presentation } from '@kinetick-labs/kh-tool-session-query/src/presentation.ts'
+import { SessionSeq } from '@kinetick-labs/kh-session'
 import { renderList, renderRead, renderSpawn } from '@kinetick-labs/kh-tool-terminal/src/render.ts'
 import { formatSpillNotice } from '@kinetick-labs/kh-spill-policy/notice'
 import { detailBadge, detailJson, detailList, detailRecord, inspectionItems, nonempty } from '../src/client/tool/models/detail-model-shared.ts'
@@ -264,18 +265,33 @@ describe('inspection detail adapters', () => {
 
   it('uses the session-query producer presentation for searches, reads, and traces', () => {
     const session = sessionRecord('s1', true, true)
-    const hit = { ...session, bestMatch: { sessionId: 's1' as never, seq: 2, type: 'user/message', time: 2_000, surface: 'current', snippet: 'needle' } }
+    const hit = {
+      sessionId: session.header.id,
+      title: 'Session one',
+      createdAt: session.header.createdAt,
+      match: { field: 'prompt' as const, seq: SessionSeq(2), time: 2_000, snippet: 'needle', highlights: [] },
+    }
     const title = { text: 'Session one' }
-    const titles = new Map([
+    type CompleteTitleMap = Parameters<typeof presentation.formatSessionTrace>[4]
+    const titleMap = new Map([
       ['s1' as never, title], ['s2' as never, { text: 'Child' }], ['s3' as never, { text: 'Grandchild' }],
-    ]) as Parameters<typeof presentation.formatSessionSearch>[1]
-    const sessionSearch = presentation.formatSessionSearch({ items: [hit as never], capped: true }, titles, new Set())
-    expect(details('session_search', sessionSearch)?.items[0]).toMatchObject({ title: 'Session one', subtitle: 's1', description: 'needle' })
+    ])
+    const getTitle = titleMap.get.bind(titleMap)
+    const titles: CompleteTitleMap = Object.assign(titleMap, {
+      get(id: never) {
+        const value = getTitle(id)
+        if (value === undefined) throw new Error(`missing title ${String(id)}`)
+        return value
+      },
+    })
+    const sessionSearch = presentation.formatSessionSearch({ items: [hit], capped: true, complete: true }, new Set())
+    expect(sessionSearch).toContain('Session s1')
+    expect(sessionSearch).toContain('needle')
     const eventSearch = presentation.formatEventSearch(
       's1' as never, title,
-      { items: [{ sessionId: 's1' as never, seq: 2 as never, type: 'tool/call', time: 2_000, surface: 'current', snippet: 'needle' }], capped: false },
+      { items: [{ field: 'tool-call' as const, seq: SessionSeq(2), time: 2_000, snippet: 'needle', highlights: [] }], capped: false, complete: true },
     )
-    expect(details('session_event_search', eventSearch)?.items[0]?.title).toBe('needle')
+    expect(eventSearch).toContain('needle')
     const trace = presentation.formatSessionTrace(
       { target: session as never, ancestors: [], descendants: [], complete: true, root: session as never } as never,
       [], false, [{ record: sessionRecord('s2', true, true) as never, descendants: [{ record: sessionRecord('s3', true, true) as never, descendants: [] }] }], titles,

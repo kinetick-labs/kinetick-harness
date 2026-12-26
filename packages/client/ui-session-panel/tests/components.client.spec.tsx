@@ -9,7 +9,6 @@ import { SlotTestRuntime, bindSnapshotSelector, contextMenuHook, makeTranslate, 
 import type { FactoryComponentPropsOf } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-api-workspace-controller/client'
-import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import { EnvironmentSection } from '../src/client/EnvironmentSection.tsx'
 import { PanelDetails, type PanelDetailsRenderProps } from '../src/client/PanelDetails.tsx'
@@ -1466,7 +1465,7 @@ describe('ProjectRow', () => {
 
 describe('ProjectEnvironmentRow', () => {
   const wid = (id: string) => id as WorkspaceId
-  const translate = makeTranslate(zh, commonZh) as ProjectEnvironmentRowProps['t']
+  const translate = makeTranslate(en, commonEn) as ProjectEnvironmentRowProps['t']
 
   /**
    * Props of the row for the test Session.

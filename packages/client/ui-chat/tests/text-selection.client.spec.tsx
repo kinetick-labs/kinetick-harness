@@ -2,17 +2,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { MarkdownText } from '@kinetick-labs/kh-client-ui-primitives/client'
-import { readTextSelection, selectedText } from '../src/client/chat/text-selection.ts'
+import { rangeToMarkdown } from '@kinetick-labs/kh-client-ui-primitives/src/client/markdown/range-to-markdown.ts'
+import { readTextSelection, selectedText, type ReadMarkdown } from '../src/client/chat/text-selection.ts'
 
 function readSelection(root: HTMLElement, selection: Selection | null) {
-  const result = readTextSelection(root, selection)
-  return result === null ? null : { text: selectedText(result) }
+  const result = readTextSelection(root, selection, readMarkdown)
+  return result === null ? null : { text: selectedText(result, readMarkdown) }
 }
 
 const markdownLabels = {
   code: { copyLabel: 'Copy', copiedLabel: 'Copied' },
   footnotes: 'Footnotes',
 }
+const readMarkdown: ReadMarkdown = rangeToMarkdown
 
 afterEach(() => {
   cleanup()
@@ -79,9 +81,9 @@ describe('quote selection', () => {
     const selection = window.getSelection()!
     selection.removeAllRanges()
     selection.addRange(range)
-    const result = readTextSelection(root, selection)!
+    const result = readTextSelection(root, selection, readMarkdown)!
     expect(result.range.endContainer).toBe(sourceRoot)
-    expect(selectedText(result)).toBe('last line.')
+    expect(selectedText(result, readMarkdown)).toBe('last line.')
 
     range.setEnd(view.container.querySelector('button')!.firstChild!, 4)
     expect(readSelection(root, selection)).toBeNull()
@@ -268,35 +270,35 @@ describe('text source boundaries', () => {
 
   it('preserves table cells, existing tabs, and inline code reference buttons', () => {
     const fixture = source('<table><tbody><tr><td>one</td><td>two</td></tr><tr><td style="white-space:pre">three\t</td><td>four</td></tr><tr><td>five</td><td style="white-space:pre">\tsix</td></tr></tbody></table><code><button>reference</button></code>')
-    expect(selectedText(fixture)).toBe('one\ttwo\nthree\tfour\nfive\tsix\nreference')
+    expect(selectedText(fixture, readMarkdown)).toBe('one\ttwo\nthree\tfour\nfive\tsix\nreference')
   })
 
   it('omits hidden content, comments, and empty text nodes', () => {
     const fixture = source('<!-- renderer --><span aria-hidden="true">decoration</span><span hidden>hidden</span><span class="sr-only">spoken</span><span>visible</span>')
     fixture.source.append(document.createTextNode(''))
     fixture.range.selectNodeContents(fixture.source)
-    expect(selectedText(fixture)).toBe('visible')
+    expect(selectedText(fixture, readMarkdown)).toBe('visible')
     const hidden = fixture.source.querySelector('span')!
     fixture.range.selectNodeContents(hidden)
-    expect(selectedText(fixture)).toBeNull()
+    expect(selectedText(fixture, readMarkdown)).toBeNull()
     fixture.range.setStart(hidden.firstChild!, 0)
     fixture.range.setEnd(hidden.firstChild!, 4)
-    expect(selectedText(fixture)).toBeNull()
+    expect(selectedText(fixture, readMarkdown)).toBeNull()
   })
 
   it('rejects whitespace-only and detached sources outside the area', () => {
     const fixture = source('   ')
-    expect(selectedText(fixture)).toBeNull()
+    expect(selectedText(fixture, readMarkdown)).toBeNull()
     const selection = window.getSelection()!
     selection.removeAllRanges()
-    expect(readTextSelection(fixture.root, null)).toBeNull()
-    expect(readTextSelection(fixture.root, selection)).toBeNull()
+    expect(readTextSelection(fixture.root, null, readMarkdown)).toBeNull()
+    expect(readTextSelection(fixture.root, selection, readMarkdown)).toBeNull()
     document.body.append(fixture.root)
     try {
       selection.addRange(fixture.range)
-      expect(readTextSelection(document.createElement('div'), selection)).toBeNull()
+      expect(readTextSelection(document.createElement('div'), selection, readMarkdown)).toBeNull()
       fixture.source.hidden = true
-      expect(readTextSelection(fixture.root, selection)).toBeNull()
+      expect(readTextSelection(fixture.root, selection, readMarkdown)).toBeNull()
     } finally { fixture.root.remove(); selection.removeAllRanges() }
   })
 
@@ -306,7 +308,7 @@ describe('text source boundaries', () => {
     source.textContent = 'hello\nworld'
     const range = doc.createRange()
     range.selectNodeContents(source)
-    expect(selectedText({ source, range })).toBe('hello world')
+    expect(selectedText({ source, range }, readMarkdown)).toBe('hello world')
   })
 
   it('reads and projects a selection on a page of another window', () => {

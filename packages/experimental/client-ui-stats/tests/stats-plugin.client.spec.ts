@@ -20,7 +20,7 @@ import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { StoredEntry } from '@kinetick-labs/kh-client-ui-slots/client'
-import { de, en, es, fr, ja, NS, pt, ru } from '../src/client/locales.ts'
+import { de, en, es, fr, NS, pt, ru } from '../src/client/locales.ts'
 import type {
   StatsCall, StatsContribution, StatsSnapshot, StatsStepMetrics, StatsStepState, StatsViewNode,
 } from '../src/client/stats-contract.ts'
@@ -433,7 +433,7 @@ function locatedUpdate(event: SessionEventLike, location: ConversationLocation):
 describe('browser plugin registration', () => {
   it('registers the performance tab, dictionaries, Definitions, and view target', async () => {
     const bench = await mountPlugin()
-    expect(bench.localeRegister).toHaveBeenCalledWith(NS, { en, ja, de, es, fr, pt, ru })
+    expect(bench.localeRegister).toHaveBeenCalledWith(NS, { en, de, es, fr, pt, ru })
     expect(bench.events.map(definition => definition.kind)).toEqual([
       'stats-step', 'stats-prompt', 'stats-turn-end', 'stats-code-mode', 'stats-compaction', 'stats-event',
     ])

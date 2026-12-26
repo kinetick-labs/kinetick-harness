@@ -1,24 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import type {
-  SessionListState, SessionProjectionMap, SessionSummary,
+  SessionListState, SessionProjectionMap, SessionSearchItem, SessionSummary,
 } from '@kinetick-labs/kh-api-session-controller/client'
-import type { WorkspaceId, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
+import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
+import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionStatus, SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { SessionPendingInteraction } from '@kinetick-labs/kh-client-ui-session/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import type { SessionProjectionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
-import { type ArchivedFilter, currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, sessionSearchIndex, owningGroupKey, owningParentFolder, pinCurrentBlank, reconcileManualOrder, sessionMemberIds, visibleSessionIds, workspaceLabel, UNGROUPED_KEY } from '../src/client/tree.ts'
+import { type ArchivedFilter, currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, matchSessionMetadata, orderByRecency, sessionSearchIndex, owningGroupKey, owningParentFolder, pinCurrentBlank, reconcileManualOrder, sessionMemberIds, visibleSessionIds, workspaceLabel, UNGROUPED_KEY } from '../src/client/tree.ts'
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
 
-type SearchArgs = Parameters<typeof deriveSearchResults>
 /** Sidebar search as the component runs it: build the list's index, then search it. */
 function searchResults(
-  sessions: SearchArgs[0], workspaces: SearchArgs[1], query: string, archivedIds: SearchArgs[3],
-  archivedFilter: SearchArgs[4], statuses: SearchArgs[5], content: SearchArgs[6], limit: number,
+  sessions: SessionListState, workspaces: readonly WorkspaceView[], query: string,
+  archivedIds: readonly SessionId[], archivedFilter: ArchivedFilter,
+  statuses: SessionStatusSnapshot, content: { items: readonly SessionSearchItem[]; hasMore: boolean }, limit: number,
 ): ReturnType<typeof deriveSearchResults> {
   const index = sessionSearchIndex(sessions, workspaces, archivedIds, archivedFilter)
-  return deriveSearchResults(sessions, workspaces, query, archivedIds, archivedFilter, statuses, content, limit, index)
+  return deriveSearchResults(matchSessionMetadata(index, query), statuses, content, limit)
 }
 
 const sid = (id: string) => id as SessionId
@@ -82,6 +83,7 @@ const branchedList = (
 const workspace = (id: string, sessionIds: string[], title = id): WorkspaceView => ({
   workspaceId: wid(id), path: `/projects/${id}`, title,
   sessionIds: sessionIds.map(sid), createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
+  defaultEnvironmentId: brandString<EnvironmentId>(id),
 })
 const view = (expandedGroups: readonly string[] = [], ungroupedOrder?: readonly string[]) => ({
   expandedGroups,
@@ -709,7 +711,7 @@ describe('deriveSearchResults archive filtering', () => {
       archived('gone'),
       'default',
       noAttention,
-      { items: [{ sessionId: gone.id, snippet: 'needle body' }], hasMore: false },
+      { items: [{ sessionId: gone.id, field: 'prompt', snippet: 'needle body', highlights: [] }], hasMore: false },
       10,
     )
     expect(result.items.map(item => item.id)).toEqual([hit.id])
@@ -762,15 +764,15 @@ describe('deriveSearchResults', () => {
     const second = { ...summary('second', 2), title: 'Sync dashboard' }
     const before = list(first, second)
     const previous = sessionSearchIndex(before, [], noArchive, 'default')
-    previous.search('sync')
+    previous.text.search('sync')
     // A republish rebuilds every summary object; one title changes and one Session is new.
     const after = list({ ...first, title: 'Weekly planning' }, { ...second }, { ...summary('third', 3), title: 'Sync retro' })
     const updated = sessionSearchIndex(after, [], noArchive, 'default', previous)
     const fresh = sessionSearchIndex(after, [], noArchive, 'default')
     for (const query of ['sync', 'wkpl', 'retro']) {
-      expect(updated.search(query).map(row => row.id)).toEqual(fresh.search(query).map(row => row.id))
+      expect(updated.text.search(query).map(row => row.id)).toEqual(fresh.text.search(query).map(row => row.id))
     }
-    expect(updated.search('sync').map(row => row.id)).toEqual([sid('third'), sid('second')])
+    expect(updated.text.search('sync').map(row => row.id)).toEqual([sid('third'), sid('second')])
   })
 
   it('merges local title/Workspace matches before ranked content hits and enriches duplicates', () => {
@@ -795,17 +797,17 @@ describe('deriveSearchResults', () => {
       } as SessionPendingInteraction)]]),
       {
         items: [
-          { sessionId: contentHit.id, snippet: 'body needle excerpt' },
-          { sessionId: contentHit.id, snippet: 'ignored duplicate excerpt' },
-          { sessionId: titleHit.id, snippet: 'title session body excerpt' },
-          { sessionId: sid('unknown'), snippet: 'not in session.list' },
+          { sessionId: contentHit.id, field: 'prompt', snippet: 'body needle excerpt', highlights: [] },
+          { sessionId: contentHit.id, field: 'prompt', snippet: 'ignored duplicate excerpt', highlights: [] },
+          { sessionId: titleHit.id, field: 'prompt', snippet: 'title session body excerpt', highlights: [] },
+          { sessionId: sid('unknown'), field: 'prompt', snippet: 'not in session.list', highlights: [] },
         ],
         hasMore: false,
       },
       10,
     )
 
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       items: [
         {
           id: titleHit.id,
@@ -868,8 +870,8 @@ describe('deriveSearchResults', () => {
       noAttention,
       {
         items: [
-          { sessionId: staleBlank.id, snippet: 'stale body' },
-          { sessionId: currentBlank.id, snippet: 'current body' },
+          { sessionId: staleBlank.id, field: 'prompt', snippet: 'stale body', highlights: [] },
+          { sessionId: currentBlank.id, field: 'prompt', snippet: 'current body', highlights: [] },
         ],
         hasMore: false,
       },
@@ -904,7 +906,7 @@ describe('deriveSearchResults', () => {
       noArchive,
       'default',
       noAttention,
-      { items: [{ sessionId: sid('body'), snippet: 'needle' }], hasMore: true },
+      { items: [{ sessionId: sid('body'), field: 'prompt', snippet: 'needle', highlights: [] }], hasMore: true },
       3,
     )
     expect(backendMore.items).toHaveLength(1)

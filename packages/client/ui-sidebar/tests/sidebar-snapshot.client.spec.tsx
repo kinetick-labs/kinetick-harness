@@ -15,7 +15,7 @@ import { SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-cl
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import { apply, inject } from '@kinetick-labs/kh-client-ui-sidebar/client'
-import { ja } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 
 // The service reads its initial locale from the browser; these specs assert
 // the shipped Chinese copy, so they state the browser they assume.
@@ -34,7 +34,7 @@ afterEach(() => {
 
 /**
  * Boot the package over the slot test runtime. The default bench stays on
- * the service's default locale (zh — the fallback chain's base), pinning
+ * the service's default locale (en — the fallback chain's base), pinning
  * what an untouched client shows; `locale: 'en'` pins the en copy instead.
  * The installed face backs the entry's standard `t` seat either way.
  */
@@ -54,7 +54,7 @@ async function bench(options: { locale?: 'en' } = {}) {
 }
 
 describe('sidebar shell snapshots', () => {
-  it('renders the expanded column in the default locale (zh, no setLocale)', async () => {
+  it('renders the expanded column in the default locale (en, no setLocale)', async () => {
     const { runtime } = await bench()
     const slot = runtime.renderSlot('sidebar', { collapsed: false, width: 300, drawer: false, animating: false })
     // Wordmark + capsule both start a session in the expanded state.
@@ -105,9 +105,8 @@ describe('sidebar shell snapshots', () => {
     const slot = runtime.renderSlot('sidebar', { collapsed: false, width: 300, drawer: false, animating: false })
     expect(slot.view.getAllByRole('button', { name: 'New session' })).toHaveLength(2)
     // Same fiber, same registration: setLocale alone re-renders the outlet.
-    locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
-    act(() => { locale.setLocale('ja') })
-    expect(slot.view.getAllByRole('button', { name: ja['session.new.label'] })).toHaveLength(2)
+    act(() => { locale.setLocale('en') })
+    expect(slot.view.getAllByRole('button', { name: en['session.new.label'] })).toHaveLength(2)
     expect(slot.view.queryByRole('button', { name: 'New session' })).toBeNull()
     await runtime.dispose()
   })

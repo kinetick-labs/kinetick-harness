@@ -137,7 +137,7 @@ describe('jobActivities', () => {
     expect(rows[1]).toMatchObject({
       id: 'plain',
       text: 'pnpm run test',
-      details: { title: zh['hover.title.bash'] },
+      details: { title: en['hover.title.bash'] },
     })
   })
 })

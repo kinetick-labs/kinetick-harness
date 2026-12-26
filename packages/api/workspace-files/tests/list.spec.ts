@@ -42,7 +42,7 @@ describe('workspaceFiles.list — the happy path', () => {
   it('reports a nested directory as its `/`-joined path relative to the root, decoded', async () => {
     await mkdir(join(workspace, 'src', 'my dir', 'ChildDirectory'), { recursive: true })
     await writeFile(join(workspace, 'src', 'my dir', 'ChildDirectory', 'a.ts'), '', 'utf8')
-    const listing = await endpoint().list(harness.scope, 'src/my dir/ChildDirectory', signal())
+    const listing = await endpoint().list(harness.scope, { path: 'src/my dir/ChildDirectory' }, signal())
     expect(listing.path).toBe('src/my dir/ChildDirectory')
     expect(listing.entries.map(entry => entry.name)).toEqual(['a.ts'])
   })

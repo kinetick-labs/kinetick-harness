@@ -24,7 +24,7 @@ import type { PluginTab } from '../src/client/tab-ledger.ts'
 import type { ConfigLedger } from '../src/client/config-ledger.ts'
 import type { ContributedSection } from '../src/client/section-ledger.ts'
 import { rowKey, type InstallState, type PackageRow, type PackageView, type PluginManagerState, type UpdateState, type VersionCheck } from '../src/client/manager-store.ts'
-import { INSTALL_GIT_EXAMPLE, INSTALL_PATH_EXAMPLE, en, ja, type PluginManagerLocaleKey } from '../src/client/locales.ts'
+import { INSTALL_GIT_EXAMPLE, INSTALL_PATH_EXAMPLE, en, type PluginManagerLocaleKey } from '../src/client/locales.ts'
 import type { PluginActivationOwnerProps, PluginAddActionsProps, PluginDetailProps, PluginTabProps, PluginsSubject } from '../src/client/slot-contract.ts'
 
 /** The renderer's portal into this test document, as a mounted Slot receives it. */
@@ -117,7 +117,6 @@ function renderTab(
   const ctx = new Context()
   onTestFinished(async () => { await ctx.fiber.dispose() })
   const locale = new LocaleRuntime(ctx)
-  locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
   locale.setLocale('en')
   const resolveText: PluginManagerPageProps['resolveText'] = text => locale.resolveText(text)
   const store = createSnapshotStore<PluginManagerState>({ ...READY, ...state })
@@ -262,7 +261,7 @@ function renderTab(
     setClientSync: (next: ClientEntryState) => { act(() => { clientSync.set(next) }) },
     retryClient,
     setLanguage: (dict: typeof en) => {
-      locale.setLocale(dict === ja ? 'ja' : 'en')
+      locale.setLocale('en')
       currentT = translate(dict)
       rerender(contents())
     },
@@ -277,7 +276,7 @@ function uninstallMenu(detail: HTMLElement, dict = en): HTMLElement {
 }
 
 describe('PluginManagerPage', () => {
-  for (const dictionary of [en, zh]) {
+  for (const dictionary of [en]) {
     for (const enabled of [false, true]) {
       it.each(['incompatible-version', 'unsupported-platform', 'not-bundle', 'operation-error'] as const)(
         `offers direct uninstall for an external %s package with saved selection ${enabled}`, (code) => {
@@ -304,7 +303,7 @@ describe('PluginManagerPage', () => {
     }
   }
 
-  it.each([en, zh])('shows an incompatible protected package without removal advice or a removal entry', (dictionary) => {
+  it.each([en])('shows an incompatible protected package without removal advice or a removal entry', (dictionary) => {
     const name = 'protected-bundle'
     const { setLanguage } = renderTab({ packages: [pkg({ name, removable: false, enabled: false,
       readOnlyReason: 'management-required', error: { code: 'incompatible-version', incompatible: [INCOMPATIBLE] } })] })
@@ -750,7 +749,7 @@ describe('PluginManagerPage', () => {
 
   it('renders official convention hero previews synchronously without an enlargement modal and never lifts third-party images into the hero', () => {
     vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', {
-      '@kinetick-labs/kh-experimental-forge-bundle': { default: true, zh: true },
+      '@kinetick-labs/kh-experimental-forge-bundle': { default: true, en: true },
     })
     try {
       const official = pkg({ name: '@kinetick-labs/kh-experimental-forge-bundle', official: true, installed: false })
@@ -811,7 +810,7 @@ describe('PluginManagerPage', () => {
       ['@kinetick-labs/kh-tencent-docs', 'Tencent Docs'],
       ['@kinetick-labs/kh-linear', 'Linear'],
     ] as const)('shows %s above settings without reclassifying its installed identity', (name, title) => {
-      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
+      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true, en: true } })
       try {
         const icon = 'data:image/svg+xml;base64,PHN2Zy8+'
         const connector = pkg({ name, official: false, installed: true, meta: { title, icon } })
@@ -920,7 +919,7 @@ describe('PluginManagerPage', () => {
     const name = '@kinetick-labs/kh-experimental-forge-bundle'
     const key = bundleDetailKey(name, '0.16.0', 'en')
     const openPreview = () => {
-      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
+      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true, en: true } })
       const fixture = renderTab({ packages: [pkg({ name, official: true, installed: false })] })
       fireEvent.click(screen.getByRole('button', { name }))
       return fixture
@@ -1067,11 +1066,11 @@ describe('PluginManagerPage', () => {
     expect(b.actions.loadDetail).toHaveBeenLastCalledWith('kh-missing', undefined, 'en', true)
   })
 
-  it.each([en, zh])('keeps the package identity in source information for an installation-provided bundle', (dictionary) => {
+  it.each([en])('keeps the package identity in source information for an installation-provided bundle', (dictionary) => {
     const name = '@acme/long-package-name-for-the-reader-bundle'
     const b = renderTab({ packages: [pkg({
       name, installed: false, availability: 'installation', optional: true, removable: false,
-      meta: { title: { en: 'Reader', zh: 'Read aloud' } },
+      meta: { title: { en: 'Reader' } },
     })] })
     b.setLanguage(dictionary)
     act(() => { b.navigation.actions.setView({ kind: 'package', name }) })
@@ -1241,7 +1240,7 @@ describe('PluginManagerPage', () => {
     const { set, setLanguage } = renderTab({ packages: [pkg()] })
     if (view === 'detail') fireEvent.click(screen.getByRole('button', { name: 'kh-better-sidebar' }))
     const content = document.querySelector(view === 'detail' ? '[data-plugin-detail]' : '[data-plugin-package]')
-    for (const dict of [en, en]) {
+    for (const dict of [en]) {
       setLanguage(dict)
       set({ status: 'ready', refreshStatus: 'idle', notice: { kind: 'refresh-failed', seq: 1 } })
       expect(screen.getAllByRole('alert')).toHaveLength(1)
@@ -1265,7 +1264,7 @@ describe('PluginManagerPage', () => {
       { items: [{ id: 'bash', label: 'Shell' }] },
     )
     if (view === 'configuration detail') fireEvent.click(screen.getByRole('button', { name: 'Shell' }))
-    for (const dict of [en, zh]) {
+    for (const dict of [en]) {
       setLanguage(dict)
       set({ status: 'error', refreshStatus: 'idle', notice: { kind: 'refresh-failed', seq: 1 } })
       expect(screen.getByText(dict.refreshError).closest('[role="alert"]')?.parentElement).toBe(document.body)
@@ -1587,7 +1586,7 @@ describe('PluginManagerPage', () => {
     expect(within(detail).getByText('native preparation unavailable')).toBeTruthy()
   })
 
-  it.each([en, en])('marks a selected bundle the Host skipped as not running with its reason, keeping its switch on', (dict) => {
+  it.each([en])('marks a selected bundle the Host skipped as not running with its reason, keeping its switch on', (dict) => {
     const name = 'kh-late'
     const { actions, setLanguage } = renderTab({ packages: [pkg({ name, error: { code: 'incompatible-version', incompatible: [INCOMPATIBLE] } })] })
     setLanguage(dict)
@@ -1662,14 +1661,14 @@ describe('PluginManagerPage', () => {
       expect(uninstallMenu(detail(), dict)).toBeTruthy()
     }
     assertLocalized(en)
-    assertLocalized(zh)
-    fireEvent.click(within(detail()).getByRole('switch', { name: zh.enableToggle.replace('{name}', title(zh)) }))
+    assertLocalized(en)
+    fireEvent.click(within(detail()).getByRole('switch', { name: en.enableToggle.replace('{name}', title(en)) }))
     expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith(name, false)
     setLanguage(en)
     fireEvent.click(uninstallMenu(detail(), en))
     expect(actions.uninstall).toHaveBeenCalledExactlyOnceWith(name)
     set({ confirm: { action: 'uninstall', packageName: name } })
-    for (const dict of [en, en]) {
+    for (const dict of [en]) {
       setLanguage(dict)
       expect(screen.getByRole('dialog', { name: dict.confirmUninstallTitle.replace('{name}', title(dict)) })).toBeTruthy()
     }
@@ -1730,8 +1729,8 @@ describe('PluginManagerPage', () => {
     fireEvent.click(uninstall)
     expect(actions.uninstall).toHaveBeenCalledExactlyOnceWith('kh-better-sidebar')
 
-    setLanguage(zh)
-    expect(within(detail()).getByText(zh.metadataError.replace('{error}', error))).toBeTruthy()
+    setLanguage(en)
+    expect(within(detail()).getByText(en.metadataError.replace('{error}', error))).toBeTruthy()
     set({ packages: [pkg({ meta: { title: 'Literal title', description: { en: 'English fallback.' } } })] })
     expect(within(detail()).getByRole('heading', { level: 3 }).textContent).toBe('Literal title')
     expect(within(detail()).getByText('English fallback.')).toBeTruthy()
@@ -1814,7 +1813,7 @@ describe('PluginManagerPage', () => {
   it('shows a row id only once when it is the localized title in lists and configuration pages', () => {
     const moduleName = '@acme/kh-sidebar/navigation'
     const { setLanguage } = renderTab(
-      { packages: [pkg({ rows: [row({ moduleName, meta: { title: { en: 'Sidebar component', ja: 'sidebar' } } })] })] },
+      { packages: [pkg({ rows: [row({ moduleName, meta: { title: { en: 'Sidebar component' } } })] })] },
       { rows: new Set(['kh-better-sidebar#sidebar']) },
       { 'plugins.row.config:kh-better-sidebar#sidebar': view => view === 'page' ? <form aria-label="sidebar settings" /> : null },
     )
@@ -1822,12 +1821,12 @@ describe('PluginManagerPage', () => {
     const listed = document.querySelector('[data-plugin-row="include:sidebar"]') as HTMLElement
     expect(within(listed).getByText('Sidebar component')).toBeTruthy()
     expect(within(listed).getByText('sidebar', { selector: 'code' })).toBeTruthy()
-    setLanguage(ja)
+    setLanguage(en)
     expect(within(listed).getAllByText('sidebar')).toHaveLength(1)
     expect(within(listed).queryByText('sidebar', { selector: 'code' })).toBeNull()
     expect(within(listed).getByText(moduleName, { selector: 'code' })).toBeTruthy()
 
-    fireEvent.click(within(listed).getByRole('button', { name: ja.configureRow.replace('{name}', 'sidebar') }))
+    fireEvent.click(within(listed).getByRole('button', { name: en.configureRow.replace('{name}', 'sidebar') }))
     const detail = document.querySelector('[data-plugin-row-detail="kh-better-sidebar#sidebar"]') as HTMLElement
     expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe('sidebar')
     expect(within(detail).getAllByText('sidebar')).toHaveLength(1)
@@ -2073,7 +2072,7 @@ describe('PluginManagerPage', () => {
       const other = pkg({ name: '@kinetick-labs/kh-experimental-voice-input-bundle', installed: false, optional: true, enabled: false })
       const { actions, set, setLanguage } = renderTab({ packages: [other, entry] })
       const row = () => document.querySelector(`[data-plugin-package="${name}"]`)
-      for (const dict of [en, zh]) {
+      for (const dict of [en]) {
         setLanguage(dict)
         expect(row()).toBeNull()
       }
@@ -2281,7 +2280,7 @@ describe('PluginManagerPage', () => {
   it('preserves the full package name and description for a third-party scope', () => {
     const name = '@acme/kh-experimental-agent-team-profile'
     const { setLanguage } = renderTab({ packages: [pkg({ name, meta: { description: { en: 'Third-party description.' } } })] })
-    setLanguage(zh)
+    setLanguage(en)
     fireEvent.click(screen.getByRole('button', { name }))
     expect(screen.getByRole('heading', { level: 3 }).textContent).toBe(name)
     expect(screen.getByText('Third-party description.')).toBeTruthy()
@@ -2470,7 +2469,6 @@ describe('PluginManagerPage', () => {
       registry: { kind: 'custom', url: 'https://npm.corp.example/' },
     }
     const enter = (field: HTMLElement) => {
-      // oxlint-disable-next-line typescript/no-deprecated -- Exercise native Enter's legacy keyCode in the IME regression.
       const event = new KeyboardEvent('keydown', { key: 'Enter', isComposing: false, keyCode: 13, bubbles: true, cancelable: true })
       fireEvent(field, event)
       expect(event.defaultPrevented).toBe(false)
@@ -2543,7 +2541,6 @@ describe('PluginManagerPage', () => {
       const field = screen.getByRole('textbox', { name: input === 'package' ? en.installSpecLabel : en.registryCustom })
       fireEvent.compositionStart(field)
       if (!isComposing) fireEvent.compositionEnd(field)
-      // oxlint-disable-next-line typescript/no-deprecated -- Exercise the legacy IME signal when isComposing is false.
       const confirm = new KeyboardEvent('keydown', { key: 'Enter', isComposing, keyCode, bubbles: true, cancelable: true })
       fireEvent(field, confirm)
       expect(actions.runInstall).not.toHaveBeenCalled()
@@ -2740,7 +2737,7 @@ describe('PluginManagerPage', () => {
     expect(actions.enableInstalled).not.toHaveBeenCalled()
   })
 
-  it.each([en, zh])('offers an existing bundled plugin without claiming a download or installation', (dict) => {
+  it.each([en])('offers an existing bundled plugin without claiming a download or installation', (dict) => {
     const name = '@acme/shipped-exploration'
     const { actions, setLanguage } = renderTab({ install: {
       ...IDLE_INSTALL, open: true, spec: name, phase: 'done', installed: name, installedVersion: '1.0.0',
@@ -3397,7 +3394,7 @@ describe('PluginManagerPage', () => {
 
   it('distinguishes lost results, pending acceptance, and unknown outcomes in both languages', () => {
     const { actions, set, setLanguage } = renderTab()
-    for (const dict of [en, en]) {
+    for (const dict of [en]) {
       setLanguage(dict)
       set({ install: { ...IDLE_INSTALL, open: true, phase: 'unconfirmed', failure: { reason: 'offline', uncertainty: 'result' } } })
       expect(screen.getByRole('alert').textContent).toBe(dict.installResultUnconfirmed.replace('{reason}', 'offline'))
@@ -3475,7 +3472,7 @@ it.each([false, true])('shows progress only for the changing bundle and clears i
   fireEvent.click(toggle)
   expect(actions.setEnabled).toHaveBeenCalledExactlyOnceWith(name, !enabled)
   set({ busy: [name] })
-  for (const dict of [en, en]) {
+  for (const dict of [en]) {
     setLanguage(dict)
     expect(status.textContent).toBe(dict.applyingChange.replace('{name}', name))
     expect(status.querySelector('[data-state="ongoing"]')).not.toBeNull()
@@ -3796,7 +3793,7 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     expect(artwork?.getAttribute('data-color-scheme')).toBe('light')
     b.setColorScheme('dark')
     expect(artwork?.getAttribute('data-color-scheme')).toBe('dark')
-    b.setLanguage(zh)
+    b.setLanguage(en)
     expect(screen.getByText('Manage and configure your plugins')).toBeTruthy()
     expect(screen.getByText('Configure official plugins here and install and manage other plugins')).toBeTruthy()
     b.setLanguage(en)

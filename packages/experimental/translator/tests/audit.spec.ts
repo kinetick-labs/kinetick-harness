@@ -42,7 +42,7 @@ function historicalEvents(): SessionEvent[] {
 describe('common paid translation persistence', () => {
   it('reads legacy Flash results offline only with the same provider, explicit off effort and token cap', async () => {
     const b = await paidFixture(cleanups), session = b.session!
-    const fragment = { text: 'Source', sourceLanguage: 'auto', targetLanguage: 'zh' }
+    const fragment = { text: 'Source', sourceLanguage: 'auto', targetLanguage: 'en' }
     const requestSeq = appendPluginRecord(session, 'plugin:translator/request', {
       ...fragment, provider: 'deepseek-official', recipe: '["deepseek-flash","literal-fragment-v1","off",8192]',
     })
@@ -111,7 +111,8 @@ describe('common paid translation persistence', () => {
   it.each(providers.flatMap(provider => ['credentials', 'native-owner'].map(unavailable => ({ provider, unavailable }))))(
     'reuses $provider after a complete restart with unavailable $unavailable and zero new HTTP', async ({ provider, unavailable }) => {
       const b = await paidFixture(cleanups), id = b.session!.id, oldContext = b.ctx
-      const specification = () => b.ctx.translator.resolve({ provider, text: 'Original paragraph', targetLanguage: 'zh', sessionId: id })
+      await b.select({ provider, model: 'deepseek-flash' })
+      const specification = () => b.ctx.translator.resolve({ provider: 'llm', text: 'Original paragraph', targetLanguage: 'en', sessionId: id })
       expect(await b.ctx.translator.translate(specification())).toBe('TranslateResult')
       const committed = await b.readEvents(id)
       expect(requests(committed)).toHaveLength(1)
@@ -122,11 +123,11 @@ describe('common paid translation persistence', () => {
       await b.restart({ withNativeOwners: unavailable !== 'native-owner' })
       expect(b.ctx).not.toBe(oldContext)
       expect(b.ctx.sessions.list()).toEqual([])
-      expect(await b.ctx.translator.availableProviders()).toEqual(['bing', 'google'])
+      expect(await b.ctx.translator.availableProviders()).toEqual(['bing', 'google', 'llm'])
       expect(await b.ctx.translator.translate(specification())).toBe('TranslateResult')
       expect(await b.readEvents(id)).toEqual(committed)
       expect(b.requests).toHaveLength(1)
-      await expect(b.ctx.translator.translate(b.ctx.translator.resolve({ provider: 'llm', text: 'Uncached fragment', targetLanguage: 'zh', sessionId: id })))
+      await expect(b.ctx.translator.translate(b.ctx.translator.resolve({ provider: 'llm', text: 'Uncached fragment', targetLanguage: 'en', sessionId: id })))
         .rejects.toMatchObject({ code: 'TRANSLATION_SESSION_INACTIVE' })
       expect(await b.readEvents(id)).toEqual(committed)
       expect(b.requests).toHaveLength(1)
@@ -142,7 +143,7 @@ describe('common paid translation persistence', () => {
     expect(observation.source).toBe('prepared')
     expect(b.ctx.sessions.get(id)).toBeUndefined()
     await b.select({ provider, model: 'deepseek-flash' })
-    const spec = b.ctx.translator.resolve({ provider: 'llm', text: 'Original paragraph', targetLanguage: 'zh', sessionId: id })
+    const spec = b.ctx.translator.resolve({ provider: 'llm', text: 'Original paragraph', targetLanguage: 'en', sessionId: id })
     const prepare = vi.spyOn(b.ctx.llm, 'prepareCall')
     await expect(b.ctx.translator.translate(spec)).rejects.toMatchObject({ code: 'TRANSLATION_SESSION_INACTIVE' })
     expect(prepare).not.toHaveBeenCalled()
@@ -157,7 +158,7 @@ describe('common paid translation persistence', () => {
     const wire = b.requests[0]!
     expect(wire.audit.slice(0, resumed.length)).toEqual(resumed)
     expect(wire.audit).toHaveLength(resumed.length + 1)
-    expect(requests(wire.audit)[0]).toMatchObject({ ignorable: true, data: { provider, text: 'Original paragraph', sourceLanguage: 'auto', targetLanguage: 'zh',
+    expect(requests(wire.audit)[0]).toMatchObject({ ignorable: true, data: { provider, text: 'Original paragraph', sourceLanguage: 'auto', targetLanguage: 'en',
       metadata: { modelRequest: { config: { provider, model: 'deepseek-flash', reasoningEffort: 'off', maxTokens: 8192 },
         system: wire.body.system, messages: wire.body.messages } } } })
     expect(wire.body.messages).toEqual([{ role: 'user', content: [{ type: 'text', text: 'Original paragraph' }] }])
@@ -180,7 +181,7 @@ describe('common paid translation persistence', () => {
   it('refuses a missing historical Session before paid dispatch', async () => {
     const b = await paidFixture(cleanups, { withSession: false })
     await expect(b.ctx.translator.translate(b.ctx.translator.resolve({ provider: 'llm', text: 'source',
-      targetLanguage: 'zh', sessionId: brandString<SessionId>('missing-historical') })))
+      targetLanguage: 'en', sessionId: brandString<SessionId>('missing-historical') })))
       .rejects.toMatchObject({ code: 'TRANSLATION_SESSION_REQUIRED' })
     expect(b.requests).toEqual([])
     expect(b.ctx.sessions.list()).toEqual([])
@@ -190,7 +191,7 @@ describe('common paid translation persistence', () => {
     const b = await paidFixture(cleanups, { withSession: false }), original = await b.createHistorical(brandString<SessionId>('owned-history'), historicalEvents())
     await using writer = await b.ctx.sessionPersistence.open(original.id, 'write')
     await expect(b.ctx.translator.translate(b.ctx.translator.resolve({ provider: 'llm', text: 'source',
-      targetLanguage: 'zh', sessionId: original.id })))
+      targetLanguage: 'en', sessionId: original.id })))
       .rejects.toMatchObject({ code: 'TRANSLATION_SESSION_INACTIVE' })
     expect((await writer.read()).events).toEqual(original.events)
     expect(await readFile(original.file)).toEqual(original.bytes)
@@ -206,7 +207,7 @@ describe('common paid translation persistence', () => {
       return flush(value)
     })
     await expect(b.ctx.translator.translate(b.ctx.translator.resolve({ provider: 'llm', text: 'Original paragraph',
-      targetLanguage: 'zh', sessionId: session.id })))
+      targetLanguage: 'en', sessionId: session.id })))
       .rejects.toMatchObject({ code: 'TRANSLATION_STORAGE_ERROR' })
     expect(b.requests).toHaveLength(1)
     expect(requests(b.requests[0]!.audit)).toHaveLength(1)
@@ -217,9 +218,9 @@ describe('common paid translation persistence', () => {
 
   it('does not reuse a saved paid result when the configured output-token cap changes', async () => {
     const b = await paidFixture(cleanups), id = b.session!.id
-    const spec = () => b.ctx.translator.resolve({ provider: 'deepseek-official', text: 'Original paragraph', targetLanguage: 'zh', sessionId: id })
+    const spec = () => b.ctx.translator.resolve({ provider: 'llm', text: 'Original paragraph', targetLanguage: 'en', sessionId: id })
     expect(await b.ctx.translator.translate(spec())).toBe('TranslateResult')
-    await b.restart({ translator: { deepseekMaxOutputTokens: 16 } })
+    await b.restart({ translator: { llmMaxOutputTokens: 16 } })
     await expect(b.ctx.translator.translate(spec())).rejects.toMatchObject({ code: 'TRANSLATION_SESSION_INACTIVE' })
     expect(b.requests).toHaveLength(1)
     await b.activate(id)

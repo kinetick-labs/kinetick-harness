@@ -333,7 +333,7 @@ describe('all-messages LLM title provider', () => {
   })
 
   it('preserves an accepted title unchanged when the model returns it verbatim', async () => {
-    const { ctx, adapter } = await harness(LLM_CONFIG, [
+    const { ctx, adapter } = await harness(false, [
       { type: 'text-delta', index: 0, text: 'Growing Tomatoes and Basil on the Balcony' },
       { type: 'finish', reason: { kind: 'stop' } },
     ])

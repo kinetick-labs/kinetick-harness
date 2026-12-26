@@ -45,7 +45,7 @@ it.each(['allow', 'reject', 'rememberAllow', 'rememberReject'] as const)('return
   pending.attachWaterfall(request.channel)
   const factory = vi.fn((_name: string, _input: ApprovalCardInput) => null)
   render(<ApplicationApproval {...{ ...questionProps(pending), renderFactorySlot: factory,
-    t: makeTranslate(zh), resolveText: text => text.zh ?? text.en } as ApplicationApprovalProps} />)
+    t: makeTranslate(en), resolveText: text => text.en ?? text.en } as ApplicationApprovalProps} />)
   const [name, card] = factory.mock.calls[0]!
   expect(name).toBe('conversation.approval.card')
   expect(card).toMatchObject({ title: 'Allow?', description: 'Scope', subject: { name: 'Calculator' } })
@@ -104,13 +104,13 @@ it('shows the mouse interruption and expiry with only session approval and refus
   const display = {
     question: { en: 'Move pointer?' },
     detail: { en: 'Until restart' },
-    approve: { en: 'Allow for this session', zh: 'Allow for this session' },
+    approve: { en: 'Allow for this session' },
   }
   const pending = new PendingQuestion('s1' as SessionId, [{ id: 'cua-system-input', question: display.question.en,
     detail: display.detail.en, intent: { kind: 'approval', approve: display.approve.en, reject: 'Deny', display } }])
   const factory = vi.fn((_name: string, _input: ApprovalCardInput) => null)
   render(<ApplicationApproval {...{ ...questionProps(pending), renderFactorySlot: factory,
-    t: makeTranslate(zh), resolveText: text => text.zh } as ApplicationApprovalProps} />)
+    t: makeTranslate(en), resolveText: text => text.en } as ApplicationApprovalProps} />)
   const card = factory.mock.calls[0]![1]
   expect(card).toMatchObject({ title: display.question.en, description: display.detail.en, allowLabel: display.approve.en })
   expect(card.remember).toBeUndefined()

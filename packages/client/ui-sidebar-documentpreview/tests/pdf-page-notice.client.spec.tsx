@@ -8,7 +8,7 @@ import { createDocumentPortal } from '@kinetick-labs/kh-client-ui-renderer/src/c
 import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 import { PdfPageNoticeAction, type PdfPageNoticeActionProps } from '../src/client/pdf/PageNotice.tsx'
 import { createPdfStore, type PdfState } from '../src/client/pdf/store.ts'
-import { en as pdfEn, zh as pdfZh } from '../src/client/pdf/locales.ts'
+import { en as pdfEn, en as pdfZh } from '../src/client/pdf/locales.ts'
 import { OfficeFontAction, type OfficeFontActionProps } from '../src/client/office/OfficeFontAction.tsx'
 import { createOfficeStore, type OfficeState } from '../src/client/office/store.ts'
 import { en as officeEn } from '../src/client/office/locales.ts'

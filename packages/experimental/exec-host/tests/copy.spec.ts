@@ -11,7 +11,7 @@ import ExecHostRegistry, {
   type Config, type ExecHostAuthMechanism, type ExecHostChannel, type ExecHostTransport,
 } from '../src/index.ts'
 import { serveConnection } from '../src/daemon.ts'
-import { asError, HANKHAKE_LIMITS, RpcPeer, type RpcCopyHandler } from '../src/protocol.ts'
+import { asError, HANDSHAKE_LIMITS, RpcPeer, type RpcCopyHandler } from '../src/protocol.ts'
 import { authReply, authRequest } from './fixtures/auth.ts'
 import { frame } from './fixtures/frames.ts'
 
@@ -61,7 +61,7 @@ function replyChannel(chunks: Iterable<Buffer | string> | AsyncIterable<never>, 
 function scriptedChannel(copy: RpcCopyHandler, reply = authReply()): ExecHostChannel {
   const input = new PassThrough()
   const output = new PassThrough()
-  const peer = new RpcPeer(output, input, HANKHAKE_LIMITS, async () => reply, { copyHandler: copy })
+  const peer = new RpcPeer(output, input, HANDSHAKE_LIMITS, async () => reply, { copyHandler: copy })
   return { input, output, security: { kind: 'authenticated-transport' }, ended: peer.closed, close: () => { output.end() } }
 }
 
@@ -73,7 +73,6 @@ function lengthPrefix(size: number): Buffer {
 
 function failedInput(cause: string): AsyncIterable<never> {
   return {
-    // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- a transport iterator may reject with text.
     [Symbol.asyncIterator]() { return { next: () => Promise.reject(cause) } },
   }
 }
@@ -297,7 +296,7 @@ describe('host file copy', () => {
   it('closes a connection that requests a copy before it authenticates', async () => {
     const { request } = await fixture()
     const channel = daemonChannel()
-    const client = new RpcPeer(channel.input, channel.output, HANKHAKE_LIMITS)
+    const client = new RpcPeer(channel.input, channel.output, HANDSHAKE_LIMITS)
     await expect(client.copy('upload', request.remotePath, {}, stream => stream.sender!.send(Buffer.of(1)))).rejects.toThrow()
     expect((await channel.ended).message).toBe('Execution host peer sent a copy frame before completing the auth handshake')
     await expect(stat(request.remotePath)).rejects.toMatchObject({ code: 'ENOENT' })
@@ -335,7 +334,7 @@ describe('host file copy', () => {
   it('serves concurrent copies on one authenticated connection', async () => {
     const { request } = await fixture()
     const channel = daemonChannel()
-    const limits = { ...HANKHAKE_LIMITS, maxPending: 2 }
+    const limits = { ...HANDSHAKE_LIMITS, maxPending: 2 }
     const client = new RpcPeer(channel.input, channel.output, limits)
     onTestFinished(async () => { channel.close(); await channel.ended })
     await client.request('auth', authRequest({ ...limits, killGraceMs: 2000 }))

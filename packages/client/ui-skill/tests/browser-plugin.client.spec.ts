@@ -28,7 +28,7 @@ import { apply, inject } from '../src/client/index.ts'
 import { SkillRow as SkillToolRow } from '../src/client/SkillRow.tsx'
 import { SkillReference, type SkillReferenceInjected } from '../src/client/SkillReference.tsx'
 import { UserTextRegistry } from '../../ui-conversation/src/client/conversation/user-text-registry.ts'
-import { en, ja, es, fr, de, ru, pt } from '../src/client/locales.ts'
+import { en, es, fr, de, ru, pt } from '../src/client/locales.ts'
 
 type SkillRow = { name: string; description: string; whenToUse?: string; path?: string; modelInvocable?: boolean }
 type ListResult =
@@ -64,7 +64,7 @@ function providePresentation(ctx: Context): PresentationCapture {
       capture.dictionaries.push({ namespace, dictionaries })
       return () => { capture.localeDisposed = true }
     },
-    // Minimal bound-translate fake: zh dictionary lookup, key passthrough on miss.
+    // Minimal bound-translate fake: en dictionary lookup, key passthrough on miss.
     bind: () => (key: string) => key === 'menu.userOnly' ? 'user-only' : key,
   })
   return capture
@@ -142,7 +142,7 @@ describe('apply', () => {
     expect(entry?.component).toBe(SkillToolRow)
     expect(presentation.dictionaries).toEqual([{
       namespace: 'skill',
-      dictionaries: { en, ja, es, fr, de, ru, pt },
+      dictionaries: { en, es, fr, de, ru, pt },
     }])
   })
 

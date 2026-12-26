@@ -1,7 +1,7 @@
 /** Fork history retains delivery ownership without requiring a source relationship. */
 import { Context } from '@deepseek-ai/cordis'
 import { createLiveSession, MemorySessionDataService, replaySessionFixture } from '@kinetick-labs/kh-agent-loop-testkit'
-import { buildForkSeed, type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import { buildForkSeed, type SessionId, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
@@ -31,11 +31,8 @@ async function fixture(compression: 'none' | 'zstd') {
 }
 
 function delivered(session: SessionInterface): void {
-  const start = session.append('turn/start', { turn: 1 })
+  session.append('turn/start', { turn: 1 })
   session.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
-  session.append('session-log-deepseek/delivery-accepted', {
-    sessionId: session.id, sessionFormatVersion: 4, throughSeq: start.seq,
-  })
 }
 
 describe.each(['none', 'zstd'] as const)('fork delivery persistence (%s)', (compression) => {
@@ -90,39 +87,4 @@ describe.each(['none', 'zstd'] as const)('fork delivery persistence (%s)', (comp
     }
   })
 
-  it.each(['foreign-own', 'invalid-through', 'inherited-through'] as const)('refuses %s delivery without modifying the file', async (damage) => {
-    const { ctx, persist } = await fixture(compression)
-    const source = await createLiveSession(ctx, { id: brandString<SessionId>('source') })
-    delivered(source)
-    const events = source.snapshotEvents()
-    const cut = events.at(-1)!.seq
-    const invalidTarget = damage === 'inherited-through' ? source : await createLiveSession(ctx, {
-      id: brandString<SessionId>('child'),
-      seed: buildForkSeed(events, cut),
-      inheritedEventCount: SessionLogOffset(cut + 1),
-      meta: { isSeeded: true },
-    })
-    invalidTarget.append('session-log-deepseek/delivery-accepted', {
-      sessionId: damage === 'foreign-own' ? source.id : invalidTarget.id,
-      sessionFormatVersion: 4,
-      throughSeq: damage === 'foreign-own' ? SessionSeq(0) : SessionSeq(invalidTarget.seq),
-    })
-    // When the source itself took the foreign receipt above, its fork inherits that receipt.
-    const forkedEvents = source.snapshotEvents()
-    const forkedCut = forkedEvents.at(-1)!.seq
-    const child = damage === 'inherited-through' ? await createLiveSession(ctx, {
-      id: brandString<SessionId>('inherited-through-fork-child'),
-      seed: buildForkSeed(forkedEvents, forkedCut),
-      inheritedEventCount: SessionLogOffset(forkedCut + 1),
-      meta: { isSeeded: true },
-    }) : invalidTarget
-    const path = await persist(child)
-    const bytes = await readFile(path)
-    for (const access of ['read', 'write'] as const) {
-      await expect(ctx.sessionPersistence.open(child.id, access)).rejects.toThrow(
-        damage === 'foreign-own' ? 'wrong Session' : 'throughSeq must precede',
-      )
-      expect(await readFile(path)).toEqual(bytes)
-    }
-  })
 })

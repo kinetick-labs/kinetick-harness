@@ -47,7 +47,7 @@ describe('prepareProfile', () => {
       readProfilePatches: (binName, context, _initial, warn) => appBoot.readProfilePatches(binName, context, loaded, warn),
       loadLayeredEnv: () => ({}),
       reportSkippedBundles: () => {},
-    }, { writeFileSync: (path, data) => { writeFileSync(path, data) } }, manifest, root, {})
+    }, { writeFileSync: (path, data) => { writeFileSync(path, data) } }, manifest, root)
 
     // The Worker joins virtual paths with POSIX separators on every host.
     const overlay = virtualJoin(dir, 'webworker.overlay.patch.yml')
