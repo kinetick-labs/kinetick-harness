@@ -8,7 +8,6 @@
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
 
-- id: plugin-package-inventory-deepseek
   disabled: true
 
 - id: agent-default-model

@@ -427,9 +427,9 @@ const SERVICE_ROLES: ServiceRole[] = [
     pkg: 'deepseek-llm-api-extensions',
     title: 'Official Kinetick request extensions',
     mode: 'seam',
-    implementations: ['session-log-deepseek', 'plugin-package-inventory-deepseek'],
+    implementations: [],
     consumers: ['llm-deepseek'],
-    note: 'Plugins prepare independent top-level fields; the official adapter merges them and commits their delivery state after HTTP acceptance.',
+    note: 'No session-log or plugin-inventory implementations are shipped; the official adapter does not merge telemetry fields.',
   },
   {
     key: 'piAiProviders',

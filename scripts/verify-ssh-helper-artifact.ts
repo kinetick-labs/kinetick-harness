@@ -135,7 +135,7 @@ export async function verifySshHelper(argv: string[]): Promise<void> {
     const helperHash = await fileDigest(executable)
     const environment = {
       HOME: home, PATH: process.env.PATH, KH_HOME: join(home, 'kh'),
-      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'), DSH_TELEMETRY_DISABLED: '1',
+      TSX_TSCONFIG_PATH: join(root, 'tsconfig.base.json'),
       ...(values.backend === undefined ? {} : { KH_EXPECT_SANDBOX_RUNNER: values.backend }),
     }
     // Exercise two concurrent scoped-repl consumers sharing a fresh native cache.

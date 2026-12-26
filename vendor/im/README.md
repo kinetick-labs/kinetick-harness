@@ -58,3 +58,5 @@ The upstream is a moving PR line (#416), and there is no copy-over sync because 
 - **I17 · Comment spelling**: no behavioural divergence from the pin; restores the upstream words `handshake` and `spreadsheetml` in source comments and the Lark upload MIME table that an earlier rebranding sweep had corrupted. Retire: never; delete once a sync carries the correct upstream wording.
 
 - **I18 · Upstream IM sync through 2026-12-26**: ported the Thread-as-Chat, unified `im/resolve-chat`, and outbound markdown/publish pipeline changes (#10437), QQ media `file_name` uploads (#9673), resumable edit streams and disposal-abort handling (#9189), and QQ `/v2/media-images` plus keyboard-button updates. The KH-owned protocol contracts in I1–I17 remain intact. Retire when the next Satori sync includes these changes.
+
+- **I19 · English-only vendored comment cleanup**: restored the fork's English wording in `adapter-qq/src/prepare.ts` and its keyboard/prepare tests during the upstream sync; no runtime behavior change. Retire when the next Satori sync provides English comments.

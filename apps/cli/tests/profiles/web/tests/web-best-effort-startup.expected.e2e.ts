@@ -339,7 +339,6 @@ describe.skipIf(!builtArtifactsExist)('kh Web profile best-effort startup', () =
           DEEPSEEK_API_KEY: 'keyless-web-credentials-no-call',
           KH_AGENTS_HOME: join(root, '.agents'),
           KH_HOME: home,
-          DSH_TELEMETRY_DISABLED: '1',
           NODE_NO_WARNINGS: '1',
         },
         input: '',

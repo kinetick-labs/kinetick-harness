@@ -13,7 +13,6 @@
     root: !!js khHomePath('sessions')
     compression: none
 
-- id: session-log-deepseek
   config:
     enabled: false
 
