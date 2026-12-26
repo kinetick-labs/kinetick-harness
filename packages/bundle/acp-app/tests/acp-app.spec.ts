@@ -24,9 +24,9 @@ describe('kh-acp-app bundle', () => {
     expect(patches.find(patch => patch.id === 'session-title-llm')).toMatchObject({ disabled: true })
     const rows = patches.flatMap(patch => patch.insert ?? [])
     expect(rows.find(row => row.id === 'acp-app-startup')?.name).toBe('@kinetick-labs/kh-acp-app')
-    expect(rows.find(row => row.id === 'acp')).toMatchObject({
-      inject: ['acpAppStartup'],
-      config: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
-    })
+    const acp = rows.find(row => row.id === 'acp')
+    expect(acp?.inject).toEqual(['acpAppStartup'])
+    expect(acp?.config?.provider).toBeUndefined()
+    expect(acp?.config?.model).toBeUndefined()
   })
 })
