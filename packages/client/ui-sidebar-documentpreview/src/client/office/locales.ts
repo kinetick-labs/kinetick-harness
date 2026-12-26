@@ -3,6 +3,7 @@
 /** Office preview locale keys. */
 export type OfficePreviewKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   title: 'Office document',
   loading: 'Rendering document...',

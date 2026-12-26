@@ -3,6 +3,7 @@
 /** Text-preview dictionary key union. */
 export type SidebarDocumentPreviewKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   loading: 'Rendering document...',
   loadMore: 'Load more',

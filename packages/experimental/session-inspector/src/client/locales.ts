@@ -13,6 +13,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
   }
 }
 
+/** English copy. */
 export const en = {
   'tab.title': 'Session log',
   'tab.description': 'Analyze raw logs and grouped chat messages for the current session in the sidebar.',

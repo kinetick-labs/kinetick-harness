@@ -3,6 +3,7 @@ import { zoomEn, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt } from '../zoom/locales.
 /** Image renderer dictionary keys. */
 export type ImagePreviewKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   ...zoomEn,
   title: 'Image',

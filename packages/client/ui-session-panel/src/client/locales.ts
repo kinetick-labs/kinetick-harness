@@ -7,6 +7,7 @@ export const NS = 'sessionPanel'
 /** Every key of the `sessionPanel` namespace. */
 export type SessionPanelKey = keyof typeof en
 
+/** English copy. */
 export const en= {
   'panel.name': 'Session panel',
   'toggle.show': 'Show session panel',

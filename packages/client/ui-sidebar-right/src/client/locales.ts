@@ -3,6 +3,7 @@
 /** Right-Sidebar dictionary key union. */
 export type SidebarRightKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   'menu.close': 'Close',
   'menu.closeOthers': 'Close Other Tabs',

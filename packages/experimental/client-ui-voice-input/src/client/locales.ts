@@ -8,7 +8,7 @@ export const NS = 'voice-input'
 export type VoiceKey = keyof typeof en
 
 /** English dictionary with the same complete key set. */
-export const en= {
+export const en = {
   dictate: 'Dictate',
   'setupPrompt.title': 'Set up voice input before recording',
   'setupPrompt.body': 'Voice input is enabled. First use requires downloading and preparing local recognition models. Open the plugin details to review disk space, memory and time estimates before starting setup.',
@@ -94,7 +94,7 @@ export const en= {
   inputLevel: 'Microphone input level',
   deviceUnavailable: 'Unavailable',
   deviceMissing: 'Microphone unavailable. Choose another input device.',
-  auto: 'Detect automatically', en: 'Chinese',  yue: 'Cantonese',  es: 'Spanish', fr: 'French', de: 'German', ru: 'Russian', pt: 'Portuguese', ko: 'Korean',
+  auto: 'Detect automatically', en: 'English', yue: 'Cantonese', es: 'Spanish', fr: 'French', de: 'German', ru: 'Russian', pt: 'Portuguese', ko: 'Korean',
   start: 'Start recording', stop: 'Stop and transcribe', cancel: 'Cancel', insert: 'Insert text',
   loading: 'Loading recognition services…', requesting: 'Allow microphone access to continue…', recording: 'Recording…',
   interrupted: 'Recording was interrupted. Please try again.',

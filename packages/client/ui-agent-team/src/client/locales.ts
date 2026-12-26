@@ -7,6 +7,7 @@ export const NS = 'agent-team'
 /** Agent teamwork locale key union. */
 export type TeamKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   'command.title': 'Agent teamwork',
   'command.running': 'Running',

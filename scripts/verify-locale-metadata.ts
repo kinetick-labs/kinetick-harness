@@ -3,7 +3,7 @@ import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, posix, join, resolve } from 'node:path'
 import { detailPath } from '../packages/util/plugin-detail/src/document.ts'
 import { PRODUCT_PACKAGE_POLICY } from './product-package-policy.ts'
-import { SHIPPED_LOCALE_IDS, hasInvisibleLocaleCharacters } from './shipped-locales.ts'
+import { PACKAGE_LOCALE_IDS, hasInvisibleLocaleCharacters } from './shipped-locales.ts'
 import { collectConfigCatalog } from './gen-config-catalog.ts'
 
 /** Flatten metadata strings and reject values that cannot be translated. */
@@ -21,7 +21,7 @@ function strings(value: unknown, key = ''): Record<string, string> {
 export function localeMetadataProblems(root: string): string[] {
   const directories = new Set(globSync('packages/**/locale/**/*.json', {
     cwd: root, exclude: ['packages/**/node_modules/**', 'packages/**/lib/**', 'packages/**/tests/**'],
-  }).map(file => file.replaceAll('\\', '/')).filter(file => SHIPPED_LOCALE_IDS.some(language => basename(file) === `${language}.json`)).map(file => posix.dirname(file)))
+  }).map(file => file.replaceAll('\\', '/')).filter(file => PACKAGE_LOCALE_IDS.some(language => basename(file) === `${language}.json`)).map(file => posix.dirname(file)))
   for (const entry of collectConfigCatalog(root)) {
     const dir = entry.dir.replaceAll('\\', '/')
     if (PRODUCT_PACKAGE_POLICY[dir]?.category === 'test') continue
@@ -50,7 +50,7 @@ export function localeMetadataProblems(root: string): string[] {
       const description = en['meta.description']
       if (description !== undefined && !/[.!?]$/u.test(description)) problems.push(`${directory}/en.json: meta.description must end with sentence punctuation`)
       for (const file of readdirSync(join(root, directory)).sort()) {
-        if (file.endsWith('.json') && !SHIPPED_LOCALE_IDS.some(id => file === `${id}.json`)) {
+        if (file.endsWith('.json') && !PACKAGE_LOCALE_IDS.some(id => file === `${id}.json`)) {
           problems.push(`${directory}/${file}: unsupported locale, the shipped UI is English only`)
         }
       }

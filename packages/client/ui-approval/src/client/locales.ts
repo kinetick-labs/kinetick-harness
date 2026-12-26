@@ -4,6 +4,7 @@
 /** Approval dictionary key union. */
 export type ApprovalKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   waiting: 'Waiting for approval',
   'detail.aria': 'Approval details',

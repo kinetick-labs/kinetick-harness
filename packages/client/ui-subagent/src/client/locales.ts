@@ -3,6 +3,7 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'subagent'
 
+/** English copy. */
 export const en = {
   'section.title': 'Subagents',
   'duration.seconds': '{seconds}s',

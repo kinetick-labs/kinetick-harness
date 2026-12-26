@@ -37,6 +37,7 @@ const PRODUCT_NAMES = {
   'app.konsole': 'Konsole',
 } as const
 
+/** English copy. */
 export const en = {
   'menu.openIn': 'Open in',
   'menu.openInSidebar': 'Open in sidebar',

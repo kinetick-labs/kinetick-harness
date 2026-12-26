@@ -3,6 +3,7 @@
 /** HTML renderer dictionary keys. */
 export type HtmlPreviewKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   title: 'HTML',
   frame: 'HTML document preview',

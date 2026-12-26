@@ -3,6 +3,7 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'job'
 
+/** English copy. */
 export const en = {
   'list.aria': 'Background jobs',
   'hover.title.bash': 'Bash job',

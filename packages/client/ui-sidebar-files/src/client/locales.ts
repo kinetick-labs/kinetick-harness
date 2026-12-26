@@ -21,6 +21,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 /** Files dictionary key union. */
 export type SidebarFilesKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   'shortcut.noSession': 'Select a session first',
   'type.label': 'Files',

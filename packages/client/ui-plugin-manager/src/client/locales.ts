@@ -9,6 +9,7 @@ export const INSTALL_PATH_EXAMPLE = '/Users/name/my-plugin'
 /** Plugin manager locale key union. */
 export type PluginManagerLocaleKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   packageErrorVersion: 'This plugin is incompatible with the current KH version',
   packageErrorBundle: 'This plugin declares no manageable bundle and cannot be used',
@@ -152,7 +153,7 @@ export const en = {
   versionsInstalledTag: 'Installed',
   versionsPrereleaseTag: 'Prerelease',
   versionsDeprecatedTag: 'Deprecated',
-  versionsNeedsDsh: 'Needs {peers}',
+  versionsNeedsKh: 'Needs {peers}',
   versionsNotBundle: 'This version declares no bundle and cannot be installed',
   versionsUpdateLabel: 'Update to {version}',
   versionsRegistry: 'Registry',
@@ -495,7 +496,7 @@ export const es = {
   versionsInstalledTag: 'Instalado',
   versionsPrereleaseTag: 'Presentación',
   versionsDeprecatedTag: 'En desuso',
-  versionsNeedsDsh: 'Necesita {peers}',
+  versionsNeedsKh: 'Necesita {peers}',
   versionsNotBundle: 'Esta versión no declara ningún paquete y no se puede instalar.',
   versionsUpdateLabel: 'Actualización a {version}',
   versionsRegistry: 'Registro',
@@ -828,7 +829,7 @@ export const fr = {
   versionsInstalledTag: 'Installé',
   versionsPrereleaseTag: 'Avant-première',
   versionsDeprecatedTag: 'Obsolète',
-  versionsNeedsDsh: 'Besoins {peers}',
+  versionsNeedsKh: 'Besoins {peers}',
   versionsNotBundle: 'Cette version ne déclare aucun bundle et ne peut pas être installée',
   versionsUpdateLabel: 'Mise à jour vers {version}',
   versionsRegistry: 'Registre',
@@ -1161,7 +1162,7 @@ export const de = {
   versionsInstalledTag: 'Installiert',
   versionsPrereleaseTag: 'Vorabversion',
   versionsDeprecatedTag: 'Veraltet',
-  versionsNeedsDsh: 'Benötigt {peers}',
+  versionsNeedsKh: 'Benötigt {peers}',
   versionsNotBundle: 'Diese Version deklariert kein Bundle und kann nicht installiert werden',
   versionsUpdateLabel: 'Update auf {version}',
   versionsRegistry: 'Registrierung',
@@ -1494,7 +1495,7 @@ export const ru = {
   versionsInstalledTag: 'Установлено',
   versionsPrereleaseTag: 'Пререлиз',
   versionsDeprecatedTag: 'Устарело',
-  versionsNeedsDsh: 'Требуется {peers}',
+  versionsNeedsKh: 'Требуется {peers}',
   versionsNotBundle: 'В этой версии не объявлен набор плагинов, поэтому ее нельзя установить',
   versionsUpdateLabel: 'Обновить до {version}',
   versionsRegistry: 'Реестр',
@@ -1827,7 +1828,7 @@ export const pt = {
   versionsInstalledTag: 'Instalado',
   versionsPrereleaseTag: 'Pré-lançamento',
   versionsDeprecatedTag: 'Obsoleto',
-  versionsNeedsDsh: 'Precisa de {peers}',
+  versionsNeedsKh: 'Precisa de {peers}',
   versionsNotBundle: 'Esta versão não declara nenhum pacote e não pode ser instalada',
   versionsUpdateLabel: 'Atualizar para {version}',
   versionsRegistry: 'Registro',

@@ -17,6 +17,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 export type TrajectoryTranslate =
   import('@kinetick-labs/kh-client-ui-slots/client').TranslateNS<typeof NS>
 
+/** English copy. */
 export const en = {
   'view.trajectory': 'Trajectory',
   'toolbar.aria': 'Trajectory toolbar',

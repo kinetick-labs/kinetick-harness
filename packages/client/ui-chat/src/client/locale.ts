@@ -7,6 +7,7 @@ export const NS = 'chat'
 /** Chat dictionary key union. */
 export type ChatKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   'message.stepProcess.thinking': 'Analyzing the request',
   'message.stepProcess.thinkingNext': '{title}, thinking about the next step',

@@ -2,6 +2,7 @@
 
 export const NS = 'slotInspector' as const
 
+/** English copy. */
 export const en = {
   'tab.title': 'Slots',
   'tree.label': 'Slot tree',

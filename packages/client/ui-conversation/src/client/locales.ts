@@ -254,6 +254,7 @@ export const en = {
   'detail.field.agent': 'Agent ID',
   'detail.field.agentName': 'Agent name',
   'detail.field.agentDescription': 'Agent task description',
+  'detail.field.agents': 'Agents started',
   'detail.field.job': 'Job ID',
   'detail.field.task': 'Task',
   'detail.field.processGroup': 'Process group',
@@ -289,6 +290,11 @@ export const en = {
   'detail.output.truncated': 'Output truncated',
   'detail.providers.count': '{count} inspect providers',
   'detail.plugins.count': '{count} dynamic plugins',
+  'detail.workflow.script': 'Workflow script',
+  'detail.ralph.reportedComplete': 'Worker reported completion',
+  'detail.ralph.reportedBlocker': 'Worker reported a blocker',
+  'detail.ralph.limit': 'Round limit reached',
+  'detail.report.nextSteps': 'Remaining work',
   'detail.trace.replacedBy': 'Replaced by',
   'detail.trace.replacementChain': 'Replacement chain',
   'detail.trace.replaces': 'Replaced events',
@@ -851,6 +857,12 @@ export const es = {
   'detail.schedule.active': 'Habilitado',
   'detail.schedule.paused': 'Pausada',
   'detail.schedule.ended': 'Finalizada',
+  'detail.field.agents': 'Los agentes comenzaron',
+  'detail.workflow.script': 'Guión de flujo de trabajo',
+  'detail.ralph.reportedComplete': 'finalización reportada por el trabajador',
+  'detail.ralph.reportedBlocker': 'Trabajador reportó un bloqueador',
+  'detail.ralph.limit': 'Límite de ronda alcanzado',
+  'detail.report.nextSteps': 'Trabajo restante',
 } satisfies Record<keyof typeof en, string>
 
 /** French dictionary, checked against the English keys. */
@@ -1272,6 +1284,12 @@ export const fr = {
   'detail.schedule.active': 'Activé',
   'detail.schedule.paused': 'Suspendue',
   'detail.schedule.ended': 'Terminée',
+  'detail.field.agents': 'Les agents ont commencé',
+  'detail.workflow.script': 'Script de flux de travail',
+  'detail.ralph.reportedComplete': "Le travailleur a signalé l'achèvement",
+  'detail.ralph.reportedBlocker': 'Le travailleur a signalé un bloqueur',
+  'detail.ralph.limit': 'Limite de tours atteinte',
+  'detail.report.nextSteps': 'Travail restant',
 } satisfies Record<keyof typeof en, string>
 
 /** German dictionary, checked against the English keys. */
@@ -1693,6 +1711,12 @@ export const de = {
   'detail.schedule.active': 'Aktiviert',
   'detail.schedule.paused': 'Pausiert',
   'detail.schedule.ended': 'Beendet',
+  'detail.field.agents': 'Agenten begannen',
+  'detail.workflow.script': 'Workflow-Skript',
+  'detail.ralph.reportedComplete': 'Der Arbeiter hat die Fertigstellung gemeldet',
+  'detail.ralph.reportedBlocker': 'Der Arbeiter hat einen Blocker gemeldet',
+  'detail.ralph.limit': 'Rundenlimit erreicht',
+  'detail.report.nextSteps': 'Verbleibende Arbeit',
 } satisfies Record<keyof typeof en, string>
 
 /** Russian dictionary, checked against the English keys. */
@@ -2114,6 +2138,12 @@ export const ru = {
   'detail.schedule.active': 'Включена',
   'detail.schedule.paused': 'Приостановлена',
   'detail.schedule.ended': 'Завершена',
+  'detail.field.agents': 'Агенты запущены',
+  'detail.workflow.script': 'Сценарий рабочего процесса',
+  'detail.ralph.reportedComplete': 'Работник сообщил о завершении',
+  'detail.ralph.reportedBlocker': 'Работник сообщил о блокировщике',
+  'detail.ralph.limit': 'Достигнут лимит раундов',
+  'detail.report.nextSteps': 'Оставшаяся работа',
 } satisfies Record<keyof typeof en, string>
 
 /** Portuguese dictionary, checked against the English keys. */
@@ -2535,4 +2565,10 @@ export const pt = {
   'detail.schedule.active': 'Habilitado',
   'detail.schedule.paused': 'Pausada',
   'detail.schedule.ended': 'Concluída',
+  'detail.field.agents': 'Agentes iniciados',
+  'detail.workflow.script': 'Roteiro de fluxo de trabalho',
+  'detail.ralph.reportedComplete': 'Conclusão relatada pelo trabalhador',
+  'detail.ralph.reportedBlocker': 'Trabalhador relatou um bloqueador',
+  'detail.ralph.limit': 'Limite de rodadas atingido',
+  'detail.report.nextSteps': 'Trabalho restante',
 } satisfies Record<keyof typeof en, string>

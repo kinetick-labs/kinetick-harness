@@ -7,6 +7,7 @@ import { frequencyEn, frequencyEs, frequencyFr, frequencyDe, frequencyRu, freque
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'schedule.catalog'
 
+/** English copy. */
 export const en = {
   'trigger.label': 'Automation tasks',
   'list.loading': 'Loading automation tasks…',

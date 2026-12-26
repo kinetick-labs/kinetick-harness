@@ -1,4 +1,4 @@
-/** English-only locale metadata verification through the same checker used by CI. */
+/** Package locale metadata verification through the same checker used by CI. */
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -21,10 +21,16 @@ it('accepts complete English metadata', () => {
   expect(localeMetadataProblems(fixture())).toEqual([])
 })
 
-it.each(['zh', 'ja', 'es', 'fr', 'de', 'ru', 'pt'])('rejects unsupported %s locale resources', (language) => {
+it.each(['zh', 'ja'])('rejects unsupported %s locale resources', (language) => {
   const root = fixture()
   writeFileSync(join(root, `packages/demo/plugin/locale/${language}.json`), JSON.stringify({ meta: { title: 'Name {name}', description: 'Traduction.' } }))
   expect(localeMetadataProblems(root).join('\n')).toContain(`${language}.json: unsupported locale`)
+})
+
+it.each(['es', 'fr', 'de', 'ru', 'pt'])('accepts retained %s locale resources', (language) => {
+  const root = fixture()
+  writeFileSync(join(root, `packages/demo/plugin/locale/${language}.json`), JSON.stringify({ meta: { title: 'Name {name}', description: 'Traduction.' } }))
+  expect(localeMetadataProblems(root)).toEqual([])
 })
 
 it.each([
@@ -74,7 +80,9 @@ it('checks nested subpath locale resources', () => {
   writeFileSync(join(directory, 'en.json'), JSON.stringify({ meta: { title: 'Tools' } }))
   expect(localeMetadataProblems(root)).toEqual([])
   writeFileSync(join(directory, 'de.json'), JSON.stringify({ meta: { title: 'Werkzeuge' } }))
-  expect(localeMetadataProblems(root).join('\n')).toContain('de.json: unsupported locale')
+  expect(localeMetadataProblems(root)).toEqual([])
+  writeFileSync(join(directory, 'zh.json'), JSON.stringify({ meta: { title: 'Werkzeuge' } }))
+  expect(localeMetadataProblems(root).join('\n')).toContain('zh.json: unsupported locale')
 })
 
 it('does not mistake package.json in the locale service package for a translation', () => {

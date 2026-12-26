@@ -6,6 +6,7 @@ export const NS = 'claude-code-mods'
 /** Mods band locale key union. */
 export type ModsBandKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   band: 'Claude Code mods',
   pressing: 'Working…',

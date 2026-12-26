@@ -3,6 +3,7 @@
 /** Markdown namespace keys. */
 export type MarkdownPreviewKey = keyof typeof en
 
+/** English copy. */
 export const en = {
   'viewer.label': 'Markdown',
   'summary.title': 'Context summary',

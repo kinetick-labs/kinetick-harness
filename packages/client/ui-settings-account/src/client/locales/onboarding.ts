@@ -1,4 +1,5 @@
 
+/** English copy. */
 export const onboardingEn = {
   onboardingArtworkLocale: 'en',
   onboardingWelcome: 'Welcome to',

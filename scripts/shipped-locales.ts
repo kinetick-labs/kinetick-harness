@@ -1,6 +1,9 @@
 /** Languages whose UI dictionaries and package metadata ship with Harness. */
 export const SHIPPED_LOCALE_IDS = ['en'] as const
 
+/** Package dictionaries retained for compatibility; Desktop remains English-only. */
+export const PACKAGE_LOCALE_IDS = ['en', 'es', 'fr', 'de', 'ru', 'pt'] as const
+
 /** Locale id required by repository translation checks. */
 export type ShippedLocaleId = typeof SHIPPED_LOCALE_IDS[number]
 

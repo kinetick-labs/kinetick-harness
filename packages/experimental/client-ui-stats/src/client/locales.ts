@@ -16,6 +16,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 /** Namespace-bound translator threaded through the Statistics table. */
 export type StatsTranslate = import('@kinetick-labs/kh-client-ui-slots/client').TranslateNS<typeof NS>
 
+/** English copy. */
 export const en = {
   'view.stats': 'Statistics',
   'column.scope': 'Turn / step',
