@@ -3,10 +3,10 @@
  * The direct imports make historical readability independent of mounted plugins.
  */
 
-import {KNOWN_SESSION_EVENT_TYPES} from '@kinetick-labs/kh-session'
-import {createSessionFormatCatalog} from '@kinetick-labs/kh-session-format'
+import { KNOWN_SESSION_EVENT_TYPES } from '@kinetick-labs/kh-session'
+import { createSessionFormatCatalog } from '@kinetick-labs/kh-session-format'
 import type { SessionFormatCatalogOptions } from '@kinetick-labs/kh-session-format'
-import {validateInstalledCurrentSessionArtifact, validateInstalledCurrentSessionHeader} from './current.ts'
+import { validateInstalledCurrentSessionArtifact, validateInstalledCurrentSessionHeader } from './current.ts'
 import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@kinetick-labs/kh-session-format-v0-to-v1'
 import { releasedV2SessionFormatCodec, sessionFormatV1ToV2 } from '@kinetick-labs/kh-session-format-v1-to-v2'
 import { releasedV3SessionFormatCodec, sessionFormatV2ToV3 } from '@kinetick-labs/kh-session-format-v2-to-v3'

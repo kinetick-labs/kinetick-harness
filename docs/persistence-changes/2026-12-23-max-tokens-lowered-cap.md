@@ -27,11 +27,11 @@ baseline: false
 changes:
   - root: "event:assistant/attempt"
     previous: "2026-12-21-response-identifiers"
-    after: "da51ffeeb2a2483f3e24ff6726ae23944b3a69b347a1da59f607531e50977b6d"
+    after: "83f56c831ff284e3874fbca99b3647da3d575a608d6bb55d39ee189eabcceef7"
     decision: same-version
   - root: "event:assistant/message"
     previous: "2026-12-21-response-identifiers"
-    after: "774afd28977b7a34f1e7265a0b110bf8dd287e8b699d05109e6552e11ed378e3"
+    after: "bac4275f8613c7e310ebf26afbced2474376b28249be0a4b1d15f4340c487c96"
     decision: same-version
 ```
 

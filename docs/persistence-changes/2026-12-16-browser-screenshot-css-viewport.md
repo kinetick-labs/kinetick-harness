@@ -26,55 +26,59 @@ id: 2026-12-16-browser-screenshot-css-viewport
 baseline: false
 changes:
   - root: "event:agent/inbox/spliced"
-    previous: "2026-11-25-latest-reminder-source"
-    after: "064abf4a542493ad90cdd42f52ed034337eea53d31e0fc9e5f07199f5151b409"
+    previous: "2026-12-24-latest-reminder-source"
+    after: "1cffcb6c7887302d216fc2438fdf7b0f9969923a755c99150012b343a5a5eb77"
     decision: same-version
   - root: "event:assistant/attempt"
     previous: "2026-12-23-max-tokens-lowered-cap"
-    after: "d21d617b54a3e5e7fa3bfd44b17bdca34e7c39f50204755af55b7e99a471b828"
+    after: "8818a3d40c20e1d123582c547fe0c0bef7e4349e7d2f6e3dbf7149f41f512b0f"
     decision: same-version
   - root: "event:assistant/message"
     previous: "2026-12-23-max-tokens-lowered-cap"
-    after: "a45a01321b7adfd7ee48b35a7de5cd6a569b79e0470754f3e86560a0b3dcf3b8"
+    after: "18625e3cd4475132cd9b1097e676ca54f5398c27c889be68513dcf20089044bf"
     decision: same-version
   - root: "event:compaction/summary"
     previous: "2026-12-13-compaction-summary-request-omissions"
-    after: "f151c803f717d852766ce71c23ad0b9ecf42c752ac529d240f31d36998055674"
+    after: "6c731580d17a6c812a3499902360674f5d7af075ab733e69f2e986502c6466dc"
     decision: same-version
   - root: "event:developer/message"
-    previous: "2026-11-25-latest-reminder-source"
-    after: "2e8625ba2484145038031ef1e70c05298574d4ecd35b80b2974d5ea4888df597"
+    previous: "2026-12-24-latest-reminder-source"
+    after: "e645fcc087a8375c8809752754f05517cb1633127035813ba65032295ce007ab"
+    decision: same-version
+  - root: "event:session-log-deepseek/delivery-accepted"
+    previous: "2026-09-11-initial"
+    after: null
     decision: same-version
   - root: "event:session/title-llm-request"
-    previous: "2026-11-25-latest-reminder-source"
-    after: "934873e3036cb8354cc0677f821b6b61f2bc5d83fb56154bd7a3027a9118986a"
+    previous: "2026-12-24-latest-reminder-source"
+    after: "a947ab67366f0d25607bc8aa8ac95b832bd060a0418f273321f09081f34b5099"
     decision: same-version
   - root: "event:system/message"
     previous: "2026-10-21-system-section-admissions"
-    after: "59f8cd636e82054bd420ffc7c763a3e2211c57eed9cc2c5b45131fc4a15462fc"
+    after: "c7b278db432a6e4153905954a2b97fa8191dced3e9c9127a1f9cdb8125193810"
     decision: same-version
   - root: "event:team/message/queued"
     previous: "2026-09-16-session-format-v4"
-    after: "9119de827b0684d4d6bbc0ca7fcd1f5410fde211b9ddb28bb245694d21729e14"
+    after: "29551a3b0540d70e9d3ec68f565861b6464305e646feee1818f4b3d73b44f8ae"
     decision: same-version
   - root: "event:tool/ptc-dispatch"
     previous: "2026-10-05-ptc-operation-metadata"
-    after: "ea9f50a8b7fc4f004c0c0146e62cd3a22a4200664712a41d6f9617af3afc1ec2"
+    after: "14ec7a2d2384331b05d81058f11d5e37d9feded0cb31e3ae324186755a7265df"
     decision: same-version
   - root: "event:tool/result"
     previous: "2026-09-16-session-format-v4"
-    after: "17192b50dbce4e099357665050a752401e2e8a24524215e39349bab8ac9b5d05"
+    after: "f63d23f0f6fa5326b300b393be57285dd4a70dbc42c0d2f107750df0374115b7"
     decision: same-version
   - root: "event:user/message"
-    previous: "2026-11-25-latest-reminder-source"
-    after: "41f33aa1ade0e3abfbe9faf9651c900ee02162a549b4d8e9cfaa07835cfd3cec"
+    previous: "2026-12-24-latest-reminder-source"
+    after: "6fa49d06582fc25a15139357992bda76c7f7d56e8506f27ce938aeef14680edb"
     decision: same-version
 ```
 
 <a id="compatibility"></a>
 ## Compatibility
 
-Older readers can ignore the optional `coordinateSpace` field and display the same image. New readers omit the conversion notice for references without this field. Image identity and stored bytes are unchanged.
+Older readers can ignore the optional `coordinateSpace` field and display the same image. New readers omit the conversion notice for references without this field. Image identity and stored bytes are unchanged. The retired telemetry event is absent from the current event map and generated catalog; historical migration packages retain their existing compatibility handling.
 
 <a id="verification"></a>
 ## Verification

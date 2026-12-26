@@ -27,7 +27,7 @@ baseline: false
 changes:
   - root: "event:compaction/summary"
     previous: "2026-09-16-session-format-v4"
-    after: "4dcb5686a97c97b6461e7d1b0cace2672beffa19829779b2d1712b0cb54409b1"
+    after: "c72b239de1348f54e2d0f75c7a52dc03b9a7511c92b02f54c3c2ae84ea41aa23"
     decision: same-version
 ```
 

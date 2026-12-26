@@ -27,19 +27,19 @@ baseline: false
 changes:
   - root: "event:assistant/attempt"
     previous: "2026-09-16-session-format-v4"
-    after: "23d537089d6cc315bd5ee0ee532a99072cb6a4f8728a7d4abead9e0e7e4880c1"
+    after: "679348048b783ffa883f81339eed1cff8063cf87f5b58a09c6be104cb22cca8b"
     decision: same-version
   - root: "event:assistant/message"
     previous: "2026-09-16-session-format-v4"
-    after: "a764f7e0d1ec4f5976d823f10586589b3333a58106895baab7b2df00a562b318"
+    after: "030c8eb36e33d08e80b6abaa5968f7ef8778932f75b77994960f5835e051697a"
     decision: same-version
   - root: "event:llm/retry"
     previous: "2026-09-14-image-offload"
-    after: "1855eaeee43a00e9b1a410e91a535e7ec29109ff18326a790afb60054effdfb1"
+    after: "28d1d2a3b3d661c894b559e8a8f7b9d7966912ac4fdacced35500f776794f220"
     decision: same-version
   - root: "event:turn/end"
     previous: "2026-09-16-session-format-v4"
-    after: "ef3b6ebfc589a99b177cb7f396e4c71ebcb7387afb773699f65301713507e191"
+    after: "b43e6bbdb395692c000e8a0700aacf03c98d712304df966aae757276cbdf45f1"
     decision: same-version
 ```
 
