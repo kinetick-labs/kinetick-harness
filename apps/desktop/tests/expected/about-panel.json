@@ -1,34 +1,13 @@
 {
   "darwin:en-US": {
     "menu": [
-      { "label": "About Kinetick Harness", "role": "about" },
-      { "type": "separator" }
-    ],
-    "options": {
-      "applicationName": "Kinetick Harness",
-      "applicationVersion": "1.0.0",
-      "version": "",
-      "copyright": "",
-      "iconPath": "<app icon>"
-    }
-  },
-  "darwin:zh-CN": {
-    "menu": [
-      { "label": "About Kinetick Harness", "role": "about" },
-      { "type": "separator" }
-    ],
-    "options": {
-      "applicationName": "Kinetick Harness",
-      "applicationVersion": "1.0.0",
-      "version": "",
-      "copyright": "",
-      "iconPath": "<app icon>"
-    }
-  },
-  "win32:zh-CN": {
-    "menu": [
-      { "label": "About Kinetick Harness" },
-      { "type": "separator" }
+      {
+        "label": "About Kinetick Harness",
+        "role": "about"
+      },
+      {
+        "type": "separator"
+      }
     ],
     "options": {
       "applicationName": "Kinetick Harness",
@@ -40,8 +19,12 @@
   },
   "win32:en-US": {
     "menu": [
-      { "label": "About Kinetick Harness" },
-      { "type": "separator" }
+      {
+        "label": "About Kinetick Harness"
+      },
+      {
+        "type": "separator"
+      }
     ],
     "options": {
       "applicationName": "Kinetick Harness",
