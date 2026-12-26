@@ -69,6 +69,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
@@ -81,6 +82,7 @@
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",

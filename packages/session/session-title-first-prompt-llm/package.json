@@ -45,6 +45,7 @@
   "devDependencies": {
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",

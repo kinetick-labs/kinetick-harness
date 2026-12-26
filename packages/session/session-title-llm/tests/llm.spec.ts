@@ -215,7 +215,6 @@ describe('executeSessionTitleLlm', () => {
     const preparedRequest = prepared(ctx, providerRequest, {
       system: 'Provider-owned system instruction',
       input: 'Provider-owned user payload with theTueA question',
-      selectReasoningEffort: FLOOR_SELECTOR,
     })
 
     const result = await executeSessionTitleLlm(
