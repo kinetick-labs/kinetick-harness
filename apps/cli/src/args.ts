@@ -1,17 +1,7 @@
 /**
- * Commander adapter for the `kh` command line.
- *
- * The launcher parses only what it owns — which profile to boot, which extra
- * patch overlays to apply, and the config dumps — and hands **everything after
- * its own flags** to the booted tree verbatim, where injected app plugins parse
- * their own flag families and print their own `--help` (see
- * `@kinetick-labs/kh-cmdline`). Launcher flags therefore come first: the first
- * token this parser does not recognize starts the inner arguments, so
- * `kh --profile tui --resume abc` boots the tui profile with `--resume abc`,
- * and `kh --profile web -h` prints the web app's help, not this one's.
- *
- * `kh <name>` abbreviates `kh --profile <name>`; `plugin` manages a profile's
- * plugin dependencies by forwarding to pnpm.
+ * Parses launcher flags only up to the first unrecognized token. Forward the remainder verbatim so the
+ * selected app owns its flags, help text and parse errors.
+ * @see [App arguments](../README.md#app-arguments)
  * @module @kinetick-labs/kh/args
  */
 
@@ -58,7 +48,7 @@ interface PluginInvocation {
 }
 
 /**
- * {@link parseKhArgs} has already printed help, the version, or usage
+ * {@link parseDshArgs} has already printed help, the version, or usage
  * diagnostics. The caller sets `process.exitCode` and returns so Node drains
  * V8 background tasks instead of blocking in `process.exit`.
  */
@@ -153,7 +143,7 @@ function resolveBoot(program: Command, profile: string, options: BootOptions, ar
  * @param manageDesktopProfile - permit Desktop's installed carrier to manage its reserved profile's plugins.
  * @returns the resolved invocation.
  */
-export function parseKhArgs(argv: readonly string[], version: string, manageDesktopProfile = false): KhInvocation {
+export function parseDshArgs(argv: readonly string[], version: string, manageDesktopProfile = false): KhInvocation {
   const first = argv[0]
   let resolved: KhInvocation | undefined
   // Annotated, not inferred: the actions below call back into `program`, and an
@@ -163,7 +153,7 @@ export function parseKhArgs(argv: readonly string[], version: string, manageDesk
     .name('kh')
     .version(version, '-V, --version', 'output the version number')
     .usage('[--profile] <name> [options] [app-args...]\n       kh plugin --profile <name> <pnpm-args...>')
-    .description('kh: boot a KinetickHarness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
+    .description('kh: boot a Kinetick Harness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
     .addHelpText('after', HELP_EXAMPLES)
     .exitOverride()
     // The launcher's flags come first and end at the first token it does not

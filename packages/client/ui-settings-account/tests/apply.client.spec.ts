@@ -11,7 +11,7 @@ import type { QuotaNoticeOwnerProps } from '@kinetick-labs/kh-client-ui-chat/cli
 import type { ThemeRuntime } from '@kinetick-labs/kh-client-ui-theme/client'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
-import { Config as OnboardingConfig } from '../src/index.ts'
+import { Config as OnboardingConfig } from '../src/config.ts'
 import { ChatSettingsSchema as ChatConfig } from '../../ui-chat/src/chat-settings.ts'
 import { DeveloperToolsSettingsSchema as SettingsConfig } from '../../ui-settings/src/developer-tools-settings.ts'
 import type { DesktopOnboardingInjected } from '../src/client/DesktopOnboardingEntry.tsx'
@@ -384,7 +384,7 @@ it('navigates the preopened browser tab to the themed authorization page', async
 it('uses the Desktop stream origin and exposes the native platform bridge', async ({ start, mock }) => {
   vi.stubGlobal('khDesktop', {})
   const c = await start()
-  vi.stubGlobal('__KH_TRANSPORT__', { streamBaseUrl: 'http://localhost:9876/stream' })
+  vi.stubGlobal('__DSH_TRANSPORT__', { streamBaseUrl: 'http://localhost:9876/stream' })
   const platform = { open: vi.fn(), setBounds: vi.fn(), close: vi.fn() }
   vi.stubGlobal('khPlatform', platform)
   await c.reload(SELF)
@@ -460,8 +460,12 @@ it('re-reads profile and balance but no bonus for the onboarding recharge return
   vi.stubGlobal('khPlatform', { open: vi.fn(), setBounds: vi.fn(), close: vi.fn() })
   await c.reload(SELF)
   const actions = operations(c)
+  const track = vi.spyOn(c.ctx.productAnalytics, 'track')
+  expect(actions).not.toHaveProperty('track')
   const onboarding = injectedOf(c.ctx.slots.entries('shell.overlay')
     .find(entry => entry.options.id === 'desktop-onboarding')!) as DesktopOnboardingInjected
+  onboarding.track?.('onboarding_page_view', { page_name: 'onboarding_recharge' })
+  expect(track).toHaveBeenCalledWith('onboarding_page_view', { page_name: 'onboarding_recharge' })
   const host = injectedOf(platformHostEntry(c)!) as AccountPlatformHostInjected
   c.mock.remote.account.getProfile.mockResolvedValue(ok(profile))
   c.mock.remote.account.getBalance.mockResolvedValue(ok(null))

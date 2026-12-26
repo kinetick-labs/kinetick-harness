@@ -4,7 +4,7 @@ import { act, cleanup, createEvent, fireEvent, render, within } from '@testing-l
 import { useSyncExternalStore } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionListState, SessionSummary } from '@kinetick-labs/kh-api-session-controller/client'
-import type { WorkspaceId, WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
+import type { EnvironmentId, WorkspaceId, WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type { GlobalStandardProps, PropsRenderFactories } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspacePickerInput } from '@kinetick-labs/kh-client-ui-workspace/client'
@@ -28,7 +28,7 @@ function hook<T>(snapshot: T) {
 }
 
 const view = (id: string, title: string, sessionIds: SessionId[]) => ({
-  workspaceId: id as WorkspaceId, title, path: `/home/a/${title}`, sessionIds,
+  workspaceId: id as WorkspaceId, defaultEnvironmentId: `env-${id}` as EnvironmentId, title, path: `/home/a/${title}`, sessionIds,
   createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
 })
 const workspaces: WorkspaceSnapshot = {
@@ -187,7 +187,7 @@ describe('ImportSessionsRow', () => {
   it('shows the title, the description, and the action that opens the dialog', async () => {
     const { view, readHostLimits } = bench()
     expect(view.getByText('Import DeepSeek chats')).toBeTruthy()
-    expect(view.getByText('Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in DeepSeek Harness.')).toBeTruthy()
+    expect(view.getByText('Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in Kinetick Harness.')).toBeTruthy()
     expect(view.queryByRole('dialog')).toBeNull()
     // Rendering the row sends the Host nothing; opening the import asks once.
     expect(readHostLimits).not.toHaveBeenCalled()

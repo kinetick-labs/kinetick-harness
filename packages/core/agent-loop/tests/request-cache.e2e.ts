@@ -1,3 +1,4 @@
+import { createTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -14,12 +15,12 @@ import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 /**
  * With-key proof that log-derived requests translate into real provider cache hits: a
- * multi-step tool turn (plus a follow-up turn) against the live Kinetick API must report
+ * multi-step tool turn (plus a follow-up turn) against the live DeepSeek API must report
  * `cacheReadTokens > 0` on every request after the first — the adapter maps the provider's
  * `prompt_cache_hit_tokens`, and the per-step usage recorded on `assistant/message` events is
  * the production observable for cache behavior (the reconstructability Agent Note's measurement
@@ -55,7 +56,7 @@ async function loopHarness(): Promise<Context> {
   await created.plugin(NativeToolRegistry)
   await created.plugin(AgentRegistry)
   await created.plugin(AgentLoop, {})
-  await created.plugin(KinetickAuth)
+  await created.plugin(DeepSeekAuth)
   await created.plugin(LlmDeepSeek)
   created.tools.register(defineContentToolFixture({
     name: 'lookup',
@@ -82,7 +83,7 @@ function waitForIdle(context: Context, agent: Agent): Promise<void> {
 describe.skipIf(!process.env.DEEPSEEK_API_KEY)('log-derived request cache hits (real API)', () => {
   it('every request after the first hits the provider prefix cache', async () => {
     ctx = await loopHarness()
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('cache-e2e'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('cache-e2e'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' })
 
     // Turn 1: forces a tool call → at least two steps (two model requests).
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'Look up the key "deploy-color" with the lookup tool and tell me the value.' }], source: { kind: 'user' } }))

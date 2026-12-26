@@ -1,7 +1,35 @@
-
+/** Locale-owned Browser tab copy. */
+export const zh = {
+  'type.label': '浏览器',
+  'guide.title': '浏览器',
+  'guide.description': '浏览网页',
+  'shortcut.noSession': '请先打开一个会话',
+  'address.placeholder': '输入 HTTP(S) 地址',
+  'address.changed': 'URL 已变化',
+  back: '后退',
+  forward: '前进',
+  reload: '刷新',
+  go: '前往',
+  external: '在系统浏览器中打开',
+  'sandbox.disable': '关闭沙箱限制',
+  'sandbox.enable': '恢复沙箱限制',
+  'sandbox.warning': '沙箱限制已关闭；页面可以导航顶层应用，并使用下载、模态对话框与输入锁定。',
+  start: '输入 HTTP(S) 地址开始浏览',
+  loading: '正在打开…',
+  'restore.previous': '上次打开',
+  'restore.action': '恢复页面',
+  'error.empty': '请输入地址。',
+  'error.invalid': '这个地址无效或过长。',
+  'error.protocol': '只支持 HTTP 和 HTTPS 地址；本地文件请使用文档预览。',
+  'error.credentials': '地址不能包含用户名或密码。',
+  'error.application-origin': '不能在嵌入浏览器中打开 KH 应用自身。',
+  'load.failed': '页面加载失败；请刷新重试或在系统浏览器中打开。',
+  'load.failed.detail': '页面加载失败 ({code}): {description}',
+  'address.unknown': '页面已跳转；当前载体无法读取新的 URL。',
+} satisfies Record<string, string>
 
 /** Browser dictionary key union. */
-export type SidebarBrowserKey = keyof typeof en
+export type SidebarBrowserKey = keyof typeof zh
 
 /** English dictionary with the same keys. */
 export const en = {
@@ -31,7 +59,7 @@ export const en = {
   'load.failed': 'The page could not load; reload or open it in the system browser.',
   'load.failed.detail': 'Page load failed ({code}): {description}',
   'address.unknown': 'The page navigated; this carrier cannot read its new URL.',
-}
+} satisfies Record<SidebarBrowserKey, string>
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -39,7 +67,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
     sidebarBrowser: SidebarBrowserKey
   }
 }
-
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -65,12 +92,11 @@ export const ja = {
   'error.invalid': 'アドレスが無効か、長すぎます。',
   'error.protocol': 'サポートされるのはHTTPとHTTPSのアドレスのみです。ローカルファイルにはドキュメントプレビューを使用してください。',
   'error.credentials': 'アドレスにユーザー名やパスワードを含めることはできません。',
-  'error.application-origin': '埋め込みブラウザはKHアプリ自体を開けません。',
+  'error.application-origin': '埋め込みブラウザはDSHアプリ自体を開けません。',
   'load.failed': 'ページを読み込めませんでした。再読み込みするか、システムブラウザで開いてください。',
   'load.failed.detail': 'ページの読み込みに失敗しました（{code}）: {description}',
   'address.unknown': 'ページが遷移しました。このキャリアは新しいURLを読み取れません。',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
@@ -102,7 +128,6 @@ export const es = {
   'address.unknown': 'La página navegó; este operador no puede leer su nueva URL.',
 } satisfies Record<keyof typeof en, string>
 
-
 /** French dictionary, checked against the English keys. */
 export const fr = {
   'type.label': 'Navigateur',
@@ -132,7 +157,6 @@ export const fr = {
   'load.failed.detail': 'Échec du chargement de la page ({code}) : {description}',
   'address.unknown': 'La page parcourue ; cet opérateur ne peut pas lire sa nouvelle URL.',
 } satisfies Record<keyof typeof en, string>
-
 
 /** German dictionary, checked against the English keys. */
 export const de = {
@@ -164,37 +188,35 @@ export const de = {
   'address.unknown': 'Die Seite wurde navigiert; Dieser Netzbetreiber kann seine neue URL nicht lesen.',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'type.label': 'Браузер',
   'guide.title': 'Браузер',
   'guide.description': 'Просмотр веб-страниц',
-  'shortcut.noSession': 'Сначала откройте сеанс',
+  'shortcut.noSession': 'Сначала откройте сессию',
   'address.placeholder': 'Введите адрес HTTP(S)',
   'address.changed': 'URL-адрес изменен',
   back: 'Назад',
   forward: 'Вперед',
-  reload: 'Перезагрузить',
-  go: 'Иди',
+  reload: 'Обновить',
+  go: 'Перейти',
   external: 'Открыть в системном браузере',
   'sandbox.disable': 'Отключить ограничения песочницы',
   'sandbox.enable': 'Восстановить ограничения песочницы',
-  'sandbox.warning': 'Ограничения песочницы отключены; страница может перемещаться по приложению верхнего уровня и использовать загрузки, модальные диалоговые окна и блокировки ввода.',
-  start: 'Введите адрес HTTP(S), чтобы начать просмотр.',
+  'sandbox.warning': 'Ограничения песочницы отключены; страница может управлять навигацией приложения верхнего уровня, скачивать файлы, открывать модальные диалоговые окна и захватывать ввод.',
+  start: 'Введите адрес HTTP(S), чтобы начать просмотр',
   loading: 'Открытие…',
   'restore.previous': 'Ранее открыто',
   'restore.action': 'Восстановить страницу',
   'error.empty': 'Введите адрес.',
-  'error.invalid': 'Этот адрес недействителен или слишком длинный.',
-  'error.protocol': 'Поддерживаются только адреса HTTP и HTTPS; используйте предварительный просмотр документа для локальных файлов.',
+  'error.invalid': 'Этот адрес недействителен или слишком длинен.',
+  'error.protocol': 'Поддерживаются только адреса HTTP и HTTPS; для локальных файлов используйте предпросмотр документов.',
   'error.credentials': 'Адреса не могут содержать имя пользователя или пароль.',
   'error.application-origin': 'Встроенный браузер не может открыть само приложение KH.',
-  'load.failed': 'Страница не может загрузиться; перезагрузите или откройте его в системном браузере.',
+  'load.failed': 'Не удалось загрузить страницу; обновите ее или откройте в системном браузере.',
   'load.failed.detail': 'Ошибка загрузки страницы ({code}): {description}',
-  'address.unknown': 'Страница перемещалась; этот оператор связи не может прочитать свой новый URL-адрес.',
+  'address.unknown': 'Страница перешла на другой адрес; встроенный браузер не может прочитать ее новый URL-адрес.',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

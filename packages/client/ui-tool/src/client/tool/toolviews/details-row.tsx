@@ -1,7 +1,11 @@
 /** Keyed recorded-result rows sharing the compact detail body. */
 import { useMemo } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
-import { IconAgentPresetOutlineRegular, IconAgentsOutlineRegular, IconBranchOutlineRegular, IconChecklistOutlineRegular, IconClockOutlineRegular, IconCodeOutlineRegular, IconCordisPluginOutlineRegular, IconGoalOutlineRegular, IconSearchOutlineRegular, IconTerminalOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  IconAgentPresetOutlineRegular, IconAgentsOutlineRegular, IconChecklistOutlineRegular,
+  IconClockOutlineRegular, IconCodeOutlineRegular, IconCordisPluginOutlineRegular, IconGoalOutlineRegular,
+  IconSearchOutlineRegular, IconTerminalOutlineRegular,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { CONVERSATION_NS as NS } from '../../locale.ts'
@@ -31,7 +35,6 @@ function detailIcon(toolName: string) {
   if (toolName.startsWith('session_') || toolName === 'lsp') return <IconSearchOutlineRegular size={14} />
   if (toolName.startsWith('job_')) return <IconTerminalOutlineRegular size={14} />
   if (toolName.startsWith('team_task_')) return <IconChecklistOutlineRegular />
-  if (toolName === 'workflow' || toolName === 'ralph') return <IconBranchOutlineRegular size={14} />
   return <IconAgentPresetOutlineRegular size={14} />
 }
 
@@ -104,8 +107,6 @@ export const detailsToolview = {
       yield ctx.slots.register({ name: 'tool.call.toolview', key: 'cordis_inspect_list', locale: NS }, DetailsRow)
       yield ctx.slots.register({ name: 'tool.call.toolview', key: 'cordis_inspect_query', locale: NS }, DetailsRow)
       yield ctx.slots.register({ name: 'tool.call.toolview', key: 'cordis_inspect_self', locale: NS }, DetailsRow)
-      yield ctx.slots.register({ name: 'tool.call.toolview', key: 'workflow', locale: NS }, DetailsRow)
-      yield ctx.slots.register({ name: 'tool.call.toolview', key: 'ralph', locale: NS }, DetailsRow)
       yield ctx.slots.register({ name: 'tool.call.toolview', key: 'session_event_read', locale: NS }, DetailsRow)
       yield ctx.slots.register({ name: 'tool.call.toolview', key: 'session_event_search', locale: NS }, DetailsRow)
       yield ctx.slots.register({ name: 'tool.call.toolview', key: 'session_event_trace', locale: NS }, DetailsRow)

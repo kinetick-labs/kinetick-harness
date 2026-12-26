@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-session-query",
   "description": "Workspace-authorized model-facing session history search, trace, and event read tools",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -39,7 +39,8 @@
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
-    "@kinetick-labs/kh-tools": "workspace:*"
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-session-search": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",
@@ -65,6 +66,8 @@
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
-    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-session-search": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*"
   }
 }

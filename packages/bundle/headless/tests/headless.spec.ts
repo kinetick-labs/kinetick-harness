@@ -8,10 +8,8 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import type {
   Agent,
-  AgentHandle,
+  AgentStartRequest,
   AssistantStreamFrame,
-  CreateAgentOptions,
-  ResumeAgentOptions,
 } from '@kinetick-labs/kh-agent'
 import AgentDefaultModelConfig from '@kinetick-labs/kh-agent-default-model'
 import AgentPresets, { agentPresetProjectionDefinition } from '@kinetick-labs/kh-agent-preset-registry'
@@ -24,7 +22,10 @@ import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@kineti
 import type { Session, SessionId, UserMessage } from '@kinetick-labs/kh-session'
 import { SessionQueryError } from '@kinetick-labs/kh-session-query'
 import { AgentModel, modelSelectionProjectionDefinition } from '@kinetick-labs/kh-agent'
-import { MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import {
+  MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture,
+  registerTestAgent,
+} from '@kinetick-labs/kh-agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import { internals } from '../src/runner-internals.ts'
@@ -175,12 +176,12 @@ async function bench(script: Script, options: BenchOptions = {}): Promise<{
   const mount = async (
     ownerCtx: Context,
     session: Session,
-    createOptions: CreateAgentOptions | ResumeAgentOptions,
+    request: AgentStartRequest,
   ): Promise<Agent> => {
     const inbox = createInboxStub()
     let idle = Promise.resolve()
     let running = false
-    const agentOptions = createOptions.agentOptions ?? {}
+    const agentOptions = request.agentOptions ?? {}
     const projection = await ownerCtx.sessionProjections.register(modelSelectionProjectionDefinition)
     const agent: Agent = {
       id: session.id,
@@ -191,6 +192,7 @@ async function bench(script: Script, options: BenchOptions = {}): Promise<{
       get status() { return running ? 'running' : 'idle' },
       ctx: ownerCtx,
       cancel: () => {},
+      wake: () => {},
       runMaintenance: () => Promise.reject(new Error('not used')),
       send: () => {},
       followup: (message: UserMessage) => {
@@ -207,7 +209,7 @@ async function bench(script: Script, options: BenchOptions = {}): Promise<{
         options.afterIdle?.()
       },
     }
-    await createOptions.setup?.(ownerCtx, agent)
+    await request.setup?.(ownerCtx, agent)
     await registerTestAgent(ctx, agent)
     return agent
   }
@@ -222,22 +224,22 @@ async function bench(script: Script, options: BenchOptions = {}): Promise<{
     await ctx.plugin(AgentPresets, {})
   }
   ctx.agents.setFactory({
-    async createAgent(ownerCtx: Context, createOptions: CreateAgentOptions): Promise<AgentHandle> {
-      const session = await createLiveSession(ctx, {
-        id: createOptions.sessionId,
-        ...createOptions.meta === undefined ? {} : { meta: createOptions.meta },
-      })
-      script.before?.(session)
-      const agent = await mount(ownerCtx, session, createOptions)
+    async start(ownerCtx, request) {
+      if (request.kind === 'data') throw new Error('unexpected createFromData')
+      let session: Session | undefined
+      if (request.kind === 'resume') {
+        session = ctx.sessions.get(request.sessionId)
+        if (session === undefined) throw new Error(`no attached Session ${request.sessionId}`)
+      } else {
+        session = await createLiveSession(ctx, {
+          id: request.sessionId,
+          ...request.meta === undefined ? {} : { meta: request.meta },
+        })
+        script.before?.(session)
+      }
+      const agent = await mount(ownerCtx, session, request)
       return { agent, dispose: () => Promise.resolve() }
     },
-    async resume(ownerCtx: Context, resumeOptions: ResumeAgentOptions): Promise<AgentHandle> {
-      const session = ctx.sessions.get(resumeOptions.resumeSessionId)
-      if (session === undefined) throw new Error(`no attached Session ${resumeOptions.resumeSessionId}`)
-      const agent = await mount(ownerCtx, session, resumeOptions)
-      return { agent, dispose: () => Promise.resolve() }
-    },
-    createFromData: () => Promise.reject(new Error('unexpected createFromData')),
   })
   if (options.omitSessionQuery !== true && (options.sessionId !== undefined || options.observe !== undefined)) {
     const observe = options.observe ?? (() => Promise.reject(new SessionQueryError('missing', 'SESSION_QUERY_SESSION_NOT_FOUND')))
@@ -419,7 +421,7 @@ describe('headless runner', () => {
     await test.ctx.plugin(SubagentRuntime)
     test.ctx.subagents.registerProvider({
       name: 'external', inheritsParentContext: false,
-      capabilities: { agentOptions: false, agentPreset: false, outputSchema: false, depthLimit: false },
+      capabilities: { agentOptions: false, agentPreset: false, depthLimit: false },
       start: async () => ({
         id: brandString<SessionId>('settlement-child'),
         result: Promise.resolve({ output: [{ type: 'text' as const, text: 'child answer' }], stopReason: 'completed' as const }),
@@ -749,7 +751,7 @@ describe('headless runner', () => {
     expect(await test.run()).toMatchObject({
       code: 1,
       out: '\n',
-      err: 'kh: reasoning:\ntrying recovery\nkh: SERVER: provider unavailable\n',
+      err: 'kh: reasoning:\ntrying recovery\ndsh: SERVER: provider unavailable\n',
     })
     await test.ctx.fiber.dispose()
   })
@@ -1288,23 +1290,6 @@ describe('headless runner', () => {
     expect(JSON.parse(result.out.trim())).toMatchObject({ type: 'error' })
     expect(result.err).toContain('a task is required')
     await test.ctx.fiber.dispose()
-  })
-
-  it('refuses a task when no default model is configured', async () => {
-    const ctx = new Context()
-    let err = ''
-    internals.stdout = { write: () => true }
-    internals.stderr = { write: (chunk: string) => { err += chunk; return true } }
-    const exited = new Promise<number>((resolve) => {
-      ctx.provide('appExit', resolve)
-    })
-    ctx.provide('agentDefaultModel', { currentSelection: () => undefined } as never)
-    ctx.provide('sessions', { flush: () => Promise.resolve(true) } as never)
-    ctx.provide('agents', { create: () => Promise.reject(new Error('should not create')) } as never)
-    apply(ctx, { task: 't' })
-    expect(await exited).toBe(1)
-    expect(err).toContain('no default model is configured')
-    await ctx.fiber.dispose()
   })
 
   it('reports a direct Agent creation failure', async () => {

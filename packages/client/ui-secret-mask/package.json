@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-secret-mask",
   "description": "Web display masking for recognized credentials in sent user text",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -51,7 +51,8 @@
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
-    "react": "^19.3.1"
+    "react": "^19.3.1",
+    "@kinetick-labs/kh-util-text-secrets": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -38,6 +38,7 @@ try {
     status: 'idle',
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => {},
     inject: () => { throw new Error('kh-badge snapshot must receive the catalog at the step boundary') },
     cancel: () => {},

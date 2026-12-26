@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-permission-presets",
   "description": "Permission surfaces: a new-session default in General settings and a current-session /permission popup over the permissions projection",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -32,7 +32,7 @@
         "@kinetick-labs/kh-api-session-controller",
         "@kinetick-labs/kh-client-connection",
         "@kinetick-labs/kh-client-locale",
-        "@kinetick-labs/kh-client-ui-commands",
+        "@kinetick-labs/kh-client-commands",
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-api-remotes",
         "@kinetick-labs/kh-client-ui-settings"
@@ -61,7 +61,7 @@
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings": "workspace:*",
-    "@kinetick-labs/kh-client-ui-input-trigger": "workspace:*",
+    "@kinetick-labs/kh-client-input-trigger": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-permission-presets": "workspace:*",
     "clsx": "^2.0.0",

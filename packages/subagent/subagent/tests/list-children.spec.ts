@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { buildForkSeed, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import type { Session, SessionEvent } from '@kinetick-labs/kh-session'
@@ -59,13 +59,7 @@ async function setup(
   await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
   await ctx.plugin(SubagentFork, { providerName: 'fork' })
   ctx.llm.registerAdapter(['mock'], new MockAdapter(script))
-  const loop = ctx.get('agentLoop')
-  const parent = loop === undefined
-    ? await (async () => {
-      const session = await createLiveSession(ctx, { id: brandString<SessionId>('parent') })
-      return { id: session.id, session } as Awaited<ReturnType<Context['agentLoop']['create']>>
-    })()
-    : await loop.create(brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
+  const parent = await createTestAgent(ctx, brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
   return { ctx, parent, root }
 }
 
@@ -317,6 +311,7 @@ describe('direct-child catalog reader', () => {
       code: 'SUBAGENT_CONTROL_QUERY_UNAVAILABLE',
     })
   })
+
 
 })
 

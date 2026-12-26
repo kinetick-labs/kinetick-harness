@@ -3,18 +3,15 @@
  * `frameForwarding` Remote.
  */
 import type { SharedTextureClientExport, SharedTextureLease } from '@kinetick-labs/kh-shared-texture/client'
-import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
+import type { TypertClientRemote } from '@kinetick-labs/kh-typert-protocol'
+// Merges the generated `frameForwarding` namespace into the Remote face.
+import type {} from '@kinetick-labs/kh-frame-forwarding/remote'
 import { assertNever } from '@kinetick-labs/kh-util-values'
-import type {
-  FrameChannelSnapshot, FrameConnectionId, FrameForwardingFrameMetadata, FrameForwardingViewport, FrameRxId,
-  FrameViewportResult,
-} from '../types.ts'
+import type { FrameChannelSnapshot, FrameConnectionId, FrameForwardingFrameMetadata, FrameRxId } from '../types.ts'
 import type { FrameChannelReceiver, FrameForwardingBridge, FrameRxEvent } from './api.ts'
 
-/** The `frameForwarding` Remote operation the bridge needs. */
-export interface FrameForwardingRemote {
-  viewport(rx: FrameRxId, viewport: FrameForwardingViewport): Promise<RemoteResult<FrameViewportResult>>
-}
+/** The `frameForwarding` Remote operation the bridge needs, as the generated namespace declares it. */
+export type FrameForwardingRemote = Pick<TypertClientRemote['frameForwarding'], 'viewport'>
 
 function natural(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0

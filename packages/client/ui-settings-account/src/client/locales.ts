@@ -1,5 +1,5 @@
 /** Account settings copy, owned by the account feature. */
-import { onboardingEn, onboardingJa, onboardingEs, onboardingFr, onboardingDe, onboardingRu, onboardingPt } from './locales/onboarding.ts'
+import { onboardingZh, onboardingEn, onboardingJa, onboardingEs, onboardingFr, onboardingDe, onboardingRu, onboardingPt } from './locales/onboarding.ts'
 
 /** English account dictionary. */
 export const en = {
@@ -7,7 +7,7 @@ export const en = {
   sessionExpired: 'You have signed out of your account, please log in again.',
   ...onboardingEn,
   close: 'Close', addApiKey: 'Add API Key', retry: 'Sign in again',
-  loginTitle: 'Get started', loginDescription: 'Sign in to your Kinetick account or add an API Key to get started. Your projects and files are stored locally.',
+  loginTitle: 'Get started', loginDescription: 'Sign in to your DeepSeek account or add an API Key to get started. Your projects and files are stored locally.',
   browserTitle: 'Waiting for sign in', browserPrompt: 'Page did not open automatically? ', copyLink: 'Copy sign-in link', copiedLink: 'Link copied', copyFailed: 'Copy failed',
   browserDescription: ', then open it in your browser to finish signing in.',
   timeoutTitle: 'Sign in timed out', timeoutDescription: 'Sign in again to continue.',
@@ -15,7 +15,7 @@ export const en = {
   platformFailed: 'Could not complete the operation. Try again.', platformRetry: 'Retry',
   loading: 'Loading…', backToHarness: 'Back to Kinetick Harness',
   settings: 'Settings', contactUs: 'Feedback', menu: 'Account menu',
-  nav: 'Account', signedIn: 'Signed in to Kinetick', signedOut: 'Not signed in',
+  nav: 'Account', signedIn: 'Signed in to DeepSeek', signedOut: 'Not signed in',
   signIn: 'Sign in', signOut: 'Sign out',
   signOutUnknownDescription: 'Could not check running tasks. Signing out may interrupt tasks using this account. Sign out now?',
   signOutDescription: 'Signing out will not delete any data. You can sign in to this account again.',
@@ -26,7 +26,7 @@ export const en = {
   noResponse: 'Something went wrong. Please check your network connection and try again.',
   settingsSignedOutTitle: 'You are not signed in to Kinetick Harness',
   settingsSignedOutDescription: 'Sign in to Kinetick Harness to get your dedicated API Key',
-  signInDescription: 'Use your Kinetick account to get started.',
+  signInDescription: 'Use your DeepSeek account to get started.',
   profileUnavailable: 'Account details are not available yet.',
   balance: 'Topped-up balance', bonusBalance: 'Granted balance', balanceUnavailable: 'View on Platform', balanceSignedOut: 'Sign in to view',
   accountInfo: 'More account information', more: 'More', usage: 'View usage', topUp: 'Top up',
@@ -42,7 +42,45 @@ export const en = {
 } as const
 /** Account locale keys. */
 export type AccountKey = keyof typeof en
-
+/** Chinese account settings copy. */
+export const zh: Record<AccountKey, string> = {
+  modelSignInRequired: '当前模型暂不可用，请登录后再试',
+  sessionExpired: '登录信息已失效，请重新登录',
+  ...onboardingZh,
+  close: '关闭', addApiKey: '添加 API Key', retry: '重新登录',
+  loginTitle: '开始使用', loginDescription: '登录 DeepSeek 账号，或添加 API Key，即可开始使用。你的项目和文件保存在本地。',
+  browserTitle: '等待登录', browserPrompt: '没有自动打开新页面？', copyLink: '复制登录链接', copiedLink: '链接已复制', copyFailed: '复制失败',
+  browserDescription: '，手动打开登录页完成登录。',
+  timeoutTitle: '登录已超时', timeoutDescription: '请重新登录后继续操作。',
+  failureTitle: '登录失败',
+  platformFailed: '操作未完成，请重试', platformRetry: '重试',
+  loading: '加载中…', backToHarness: '返回 Kinetick Harness',
+  settings: '设置', contactUs: '意见反馈', menu: '账号菜单',
+  nav: '账号与余额', signedIn: '已登录 DeepSeek', signedOut: '尚未登录',
+  signIn: '登录', signOut: '退出登录',
+  signOutUnknownDescription: '暂时无法确认任务状态。退出登录可能会中断使用此账号的任务，是否继续？',
+  signOutDescription: '退出登录不会丢失任何数据，你仍可以登录此账号。',
+  signOutRunningDescription: '当前有进程正在执行中，点击“退出登录”，将会打断进程，是否即刻退出登录？', cancel: '取消', open: '打开浏览器',
+  initializing: '正在发起登录…', waiting: '请在浏览器中继续',
+  completing: '正在完成登录…', expired: '登录已过期，请重试。',
+  failed: '操作未完成，请重试。',
+  noResponse: '操作未完成，可能是网络异常，请检查你的网络状况后重试',
+  settingsSignedOutTitle: '当前未登录 Kinetick Harness 账号',
+  settingsSignedOutDescription: '登录 Kinetick Harness 账号获取专属 API Key',
+  signInDescription: '登录 DeepSeek 账号以开始使用',
+  profileUnavailable: '账号资料暂不可用',
+  balance: '充值余额', bonusBalance: '赠金余额', balanceUnavailable: '前往开放平台查看', balanceSignedOut: '登录后查看',
+  accountInfo: '更多账号信息', more: '更多', usage: '查询用量', topUp: '充值',
+  quotaTitle: '当前无可用余额',
+  quotaDescription: '没有可用额度时，Kinetick Harness 无法开始新的任务，是否前往充值？或者可以稍后前往 设置 → 账号与余额 进行充值。',
+  quotaTopUp: '去充值',
+  greetingMorning: '早上好，带着好奇心出发吧',
+  greetingCreateToday: '今天想创造什么？',
+  greetingDeepDive: '开始深度求索吧',
+  greetingWelcomeBack: '欢迎回来，有新想法了吗？',
+  greetingEvening: '一起探索智能的边界',
+  greetingLateNight: '夜深了，在想什么？',
+}
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -53,7 +91,7 @@ export const ja = {
   'addApiKey': 'API Key を追加',
   'retry': '再ログイン',
   'loginTitle': 'はじめに',
-  'loginDescription': 'Kinetick アカウントにログインするか、API Key を追加して開始します。プロジェクトとファイルはローカルに保存されます。',
+  'loginDescription': 'DeepSeek アカウントにログインするか、API Key を追加して開始します。プロジェクトとファイルはローカルに保存されます。',
   'browserTitle': 'ログインを待機中',
   'browserPrompt': 'ページが自動で開きませんでしたか？ ',
   'copyLink': 'ログインリンクをコピー',
@@ -71,7 +109,7 @@ export const ja = {
   'contactUs': 'フィードバック',
   'menu': 'アカウントメニュー',
   'nav': 'アカウント',
-  'signedIn': 'Kinetick にログイン済み',
+  'signedIn': 'DeepSeek にログイン済み',
   'signedOut': '未ログイン',
   'signIn': 'ログイン',
   'signOut': 'ログアウト',
@@ -88,7 +126,7 @@ export const ja = {
   'noResponse': '問題が発生しました。ネットワーク接続を確認して、もう一度お試しください。',
   'settingsSignedOutTitle': 'Kinetick Harness にログインしていません',
   'settingsSignedOutDescription': 'Kinetick Harness にログインして専用の API Key を取得してください',
-  'signInDescription': 'Kinetick アカウントで始めましょう。',
+  'signInDescription': 'DeepSeek アカウントで始めましょう。',
   'profileUnavailable': 'アカウント情報はまだ利用できません。',
   'balance': 'チャージ残高',
   'bonusBalance': '付与残高',
@@ -109,14 +147,13 @@ export const ja = {
   'greetingLateNight': '今夜は何を考えていますか？',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   modelSignInRequired: 'Modelo no disponible. Por favor inicia sesión y vuelve a intentarlo.',
   sessionExpired: 'Has cerrado sesión en tu cuenta, inicia sesión nuevamente.',
   ...onboardingEs,
   close: 'Cerrar', addApiKey: 'Agregar clave API', retry: 'Iniciar sesión nuevamente',
-  loginTitle: 'empezar', loginDescription: 'Inicie sesión en su cuenta Kinetick o agregue una clave API para comenzar. Sus proyectos y archivos se almacenan localmente.',
+  loginTitle: 'empezar', loginDescription: 'Inicie sesión en su cuenta DeepSeek o agregue una clave API para comenzar. Sus proyectos y archivos se almacenan localmente.',
   browserTitle: 'Esperando iniciar sesión', browserPrompt: '¿La página no se abrió automáticamente? ', copyLink: 'Copiar enlace de inicio de sesión', copiedLink: 'Enlace copiado', copyFailed: 'Copia fallida',
   browserDescription: ', luego ábrelo en tu navegador para terminar de iniciar sesión.',
   timeoutTitle: 'Se agotó el tiempo de inicio de sesión', timeoutDescription: 'Inicia sesión nuevamente para continuar.',
@@ -124,7 +161,7 @@ export const es = {
   platformFailed: 'No se pudo completar la operación. Intentar otra vez.', platformRetry: 'Reintentar',
   loading: 'Cargando…', backToHarness: 'Volver a Kinetick Harness',
   settings: 'Configuración', contactUs: 'Comentarios', menu: 'Menú de cuenta',
-  nav: 'Cuenta', signedIn: 'Iniciado sesión en Kinetick', signedOut: 'No iniciado sesión',
+  nav: 'Cuenta', signedIn: 'Iniciado sesión en DeepSeek', signedOut: 'No iniciado sesión',
   signIn: 'Iniciar sesión', signOut: 'Cerrar sesión',
   signOutUnknownDescription: 'No se pudieron verificar las tareas en ejecución. Cerrar sesión puede interrumpir las tareas que utilizan esta cuenta. ¿Cerrar sesión ahora?',
   signOutDescription: 'Cerrar sesión no eliminará ningún dato. Puede iniciar sesión en esta cuenta nuevamente.',
@@ -135,7 +172,7 @@ export const es = {
   noResponse: 'Algo salió mal. Verifique su conexión de red e inténtelo nuevamente.',
   settingsSignedOutTitle: 'No has iniciado sesión en Kinetick Harness',
   settingsSignedOutDescription: 'Inicie sesión en Kinetick Harness para obtener su clave API dedicada',
-  signInDescription: 'Utilice su cuenta Kinetick para comenzar.',
+  signInDescription: 'Utilice su cuenta DeepSeek para comenzar.',
   profileUnavailable: 'Los detalles de la cuenta aún no están disponibles.',
   balance: 'Saldo recargado', bonusBalance: 'Saldo concedido', balanceUnavailable: 'Ver en plataforma', balanceSignedOut: 'Inicia sesión para ver',
   accountInfo: 'Más información de la cuenta', more: 'Más', usage: 'Ver uso', topUp: 'Recargar',
@@ -150,14 +187,13 @@ export const es = {
   greetingLateNight: '¿Qué tienes en mente esta noche?',
 } satisfies Record<keyof typeof en, string>
 
-
 /** French dictionary, checked against the English keys. */
 export const fr = {
   modelSignInRequired: 'Modèle indisponible. Veuillez vous connecter et réessayer.',
   sessionExpired: 'Vous vous êtes déconnecté de votre compte, veuillez vous reconnecter.',
   ...onboardingFr,
   close: 'Fermer', addApiKey: 'Ajouter une clé API', retry: 'Connectez-vous à nouveau',
-  loginTitle: 'Commencez', loginDescription: 'Connectez-vous à votre compte Kinetick ou ajoutez une clé API pour commencer. Vos projets et fichiers sont stockés localement.',
+  loginTitle: 'Commencez', loginDescription: 'Connectez-vous à votre compte DeepSeek ou ajoutez une clé API pour commencer. Vos projets et fichiers sont stockés localement.',
   browserTitle: 'En attente de connexion', browserPrompt: "La page ne s'est pas ouverte automatiquement ? ", copyLink: 'Copier le lien de connexion', copiedLink: 'Lien copié', copyFailed: 'Échec de la copie',
   browserDescription: ', puis ouvrez-le dans votre navigateur pour terminer la connexion.',
   timeoutTitle: 'La connexion a expiré', timeoutDescription: 'Connectez-vous à nouveau pour continuer.',
@@ -165,7 +201,7 @@ export const fr = {
   platformFailed: "Impossible de terminer l'opération. Essayer à nouveau.", platformRetry: 'Réessayer',
   loading: 'Chargement…', backToHarness: 'Retour à Kinetick Harness',
   settings: 'Paramètres', contactUs: 'Commentaires', menu: 'Menu du compte',
-  nav: 'Compte', signedIn: 'Connecté à Kinetick', signedOut: 'Non connecté',
+  nav: 'Compte', signedIn: 'Connecté à DeepSeek', signedOut: 'Non connecté',
   signIn: 'Connectez-vous', signOut: 'Se déconnecter',
   signOutUnknownDescription: "Impossible de vérifier les tâches en cours d'exécution. La déconnexion peut interrompre les tâches utilisant ce compte. Se déconnecter maintenant ?",
   signOutDescription: 'La déconnexion ne supprimera aucune donnée. Vous pouvez vous reconnecter à ce compte.',
@@ -176,7 +212,7 @@ export const fr = {
   noResponse: "Quelque chose s'est mal passé. Veuillez vérifier votre connexion réseau et réessayer.",
   settingsSignedOutTitle: "Vous n'êtes pas connecté à Kinetick Harness",
   settingsSignedOutDescription: 'Connectez-vous à Kinetick Harness pour obtenir votre clé API dédiée',
-  signInDescription: 'Utilisez votre compte Kinetick pour commencer.',
+  signInDescription: 'Utilisez votre compte DeepSeek pour commencer.',
   profileUnavailable: 'Les détails du compte ne sont pas encore disponibles.',
   balance: 'Solde rechargé', bonusBalance: 'Solde accordé', balanceUnavailable: 'Afficher sur la plateforme', balanceSignedOut: 'Connectez-vous pour voir',
   accountInfo: "Plus d'informations sur le compte", more: 'Plus', usage: "Afficher l'utilisation", topUp: 'Recharger',
@@ -191,14 +227,13 @@ export const fr = {
   greetingLateNight: 'À quoi pensez-vous cette nuit\u00A0?',
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
   modelSignInRequired: 'Modell nicht verfügbar. Bitte melden Sie sich an und versuchen Sie es erneut.',
   sessionExpired: 'Sie haben sich von Ihrem Konto abgemeldet. Bitte melden Sie sich erneut an.',
   ...onboardingDe,
   close: 'Schließen', addApiKey: 'Fügen Sie den API-Schlüssel hinzu', retry: 'Melden Sie sich erneut an',
-  loginTitle: 'Fangen Sie an', loginDescription: 'Melden Sie sich bei Ihrem Kinetick-Konto an oder fügen Sie einen API-Schlüssel hinzu, um loszulegen. Ihre Projekte und Dateien werden lokal gespeichert.',
+  loginTitle: 'Fangen Sie an', loginDescription: 'Melden Sie sich bei Ihrem DeepSeek-Konto an oder fügen Sie einen API-Schlüssel hinzu, um loszulegen. Ihre Projekte und Dateien werden lokal gespeichert.',
   browserTitle: 'Warten auf die Anmeldung', browserPrompt: 'Seite wurde nicht automatisch geöffnet? ', copyLink: 'Anmeldelink kopieren', copiedLink: 'Link kopiert', copyFailed: 'Das Kopieren ist fehlgeschlagen',
   browserDescription: ', und öffnen Sie es dann in Ihrem Browser, um die Anmeldung abzuschließen.',
   timeoutTitle: 'Zeitüberschreitung bei der Anmeldung', timeoutDescription: 'Melden Sie sich erneut an, um fortzufahren.',
@@ -206,7 +241,7 @@ export const de = {
   platformFailed: 'Der Vorgang konnte nicht abgeschlossen werden. Versuchen Sie es erneut.', platformRetry: 'Erneut versuchen',
   loading: 'Laden…', backToHarness: 'Zurück zu Kinetick Harness',
   settings: 'Einstellungen', contactUs: 'Rückmeldung', menu: 'Kontomenü',
-  nav: 'Konto', signedIn: 'Angemeldet bei Kinetick', signedOut: 'Nicht angemeldet',
+  nav: 'Konto', signedIn: 'Angemeldet bei DeepSeek', signedOut: 'Nicht angemeldet',
   signIn: 'Melden Sie sich an', signOut: 'Abmelden',
   signOutUnknownDescription: 'Laufende Aufgaben konnten nicht überprüft werden. Durch das Abmelden werden möglicherweise Aufgaben mit diesem Konto unterbrochen. Jetzt abmelden?',
   signOutDescription: 'Durch das Abmelden werden keine Daten gelöscht. Sie können sich erneut bei diesem Konto anmelden.',
@@ -217,7 +252,7 @@ export const de = {
   noResponse: 'Etwas ist schief gelaufen. Bitte überprüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut.',
   settingsSignedOutTitle: 'Sie sind nicht bei Kinetick Harness angemeldet',
   settingsSignedOutDescription: 'Melden Sie sich bei Kinetick Harness an, um Ihren dedizierten API-Schlüssel zu erhalten',
-  signInDescription: 'Verwenden Sie Ihr Kinetick-Konto, um loszulegen.',
+  signInDescription: 'Verwenden Sie Ihr DeepSeek-Konto, um loszulegen.',
   profileUnavailable: 'Kontodaten sind noch nicht verfügbar.',
   balance: 'Aufgeladenes Guthaben', bonusBalance: 'Gewährte Balance', balanceUnavailable: 'Auf der Plattform ansehen', balanceSignedOut: 'Melden Sie sich an, um es anzuzeigen',
   accountInfo: 'Weitere Kontoinformationen', more: 'Mehr', usage: 'Nutzung anzeigen', topUp: 'Auffüllen',
@@ -232,38 +267,37 @@ export const de = {
   greetingLateNight: 'Was beschäftigt Sie heute Nacht?',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   modelSignInRequired: 'Модель недоступна. Пожалуйста, войдите в систему и повторите попытку.',
-  sessionExpired: 'Вы вышли из своей учетной записи, пожалуйста, войдите снова.',
+  sessionExpired: 'Срок действия входа истек. Пожалуйста, войдите снова.',
   ...onboardingRu,
-  close: 'Закрыть', addApiKey: 'Добавить ключ API', retry: 'Войдите снова',
-  loginTitle: 'Начать', loginDescription: 'Войдите в свою учетную запись Kinetick или добавьте ключ API, чтобы начать. Ваши проекты и файлы хранятся локально.',
-  browserTitle: 'Ожидание входа в систему', browserPrompt: 'Страница не открылась автоматически? ', copyLink: 'Скопировать ссылку для входа', copiedLink: 'Ссылка скопирована', copyFailed: 'Не удалось скопировать',
-  browserDescription: ', затем откройте его в браузере, чтобы завершить вход.',
+  close: 'Закрыть', addApiKey: 'Добавить ключ API', retry: 'Войти снова',
+  loginTitle: 'Начало работы', loginDescription: 'Войдите в свой аккаунт DeepSeek или добавьте ключ API, чтобы начать работу. Ваши проекты и файлы хранятся локально.',
+  browserTitle: 'Ожидание входа в систему', browserPrompt: 'Страница не открылась автоматически? ', copyLink: 'Скопируйте ссылку для входа', copiedLink: 'Ссылка скопирована', copyFailed: 'Не удалось скопировать',
+  browserDescription: ', затем откройте ее в браузере, чтобы завершить вход.',
   timeoutTitle: 'Время входа в систему истекло', timeoutDescription: 'Войдите еще раз, чтобы продолжить.',
   failureTitle: 'Не удалось войти в систему',
   platformFailed: 'Не удалось завершить операцию. Попробуйте еще раз.', platformRetry: 'Повторить',
   loading: 'Загрузка…', backToHarness: 'Вернуться к Kinetick Harness',
   settings: 'Настройки', contactUs: 'Обратная связь', menu: 'Меню аккаунта',
-  nav: 'Аккаунт', signedIn: 'Вошёл в Kinetick', signedOut: 'Не авторизован',
+  nav: 'Аккаунт', signedIn: 'Выполнен вход в DeepSeek', signedOut: 'Вход не выполнен',
   signIn: 'Войти', signOut: 'Выйти',
-  signOutUnknownDescription: 'Не удалось проверить запущенные задачи. Выход из системы может прервать выполнение задач с использованием этой учетной записи. Выйти сейчас?',
-  signOutDescription: 'Выход из системы не приведет к удалению данных. Вы можете снова войти в эту учетную запись.',
+  signOutUnknownDescription: 'Не удалось проверить запущенные задачи. Выход из системы может прервать задачи, использующие этот аккаунт. Выйти сейчас?',
+  signOutDescription: 'Выход из системы не приведет к удалению данных. Вы сможете снова войти в этот аккаунт.',
   signOutRunningDescription: 'Задачи в настоящее время выполняются. Выход из системы прервет их. Выйти сейчас?', cancel: 'Отмена', open: 'Открыть браузер',
-  initializing: 'Начинаем вход…', waiting: 'Продолжить в браузере',
+  initializing: 'Запуск входа…', waiting: 'Продолжите в браузере',
   completing: 'Завершение входа…', expired: 'Срок действия входа истек. Попробуйте еще раз.',
   failed: 'Не удалось завершить операцию. Попробуйте еще раз.',
   noResponse: 'Что-то пошло не так. Пожалуйста, проверьте сетевое соединение и повторите попытку.',
-  settingsSignedOutTitle: 'Вы не вошли в Kinetick Harness.',
-  settingsSignedOutDescription: 'Войдите в Kinetick Harness, чтобы получить специальный ключ API.',
-  signInDescription: 'Используйте свою учетную запись Kinetick, чтобы начать.',
-  profileUnavailable: 'Детали аккаунта пока недоступны.',
-  balance: 'Пополненный баланс', bonusBalance: 'Предоставленный баланс', balanceUnavailable: 'Посмотреть на платформе', balanceSignedOut: 'Войдите, чтобы просмотреть',
+  settingsSignedOutTitle: 'Вы не вошли в Kinetick Harness',
+  settingsSignedOutDescription: 'Войдите в Kinetick Harness, чтобы получить персональный ключ API',
+  signInDescription: 'Используйте свой аккаунт DeepSeek, чтобы начать работу.',
+  profileUnavailable: 'Сведения об аккаунте пока недоступны.',
+  balance: 'Пополненный баланс', bonusBalance: 'Бонусный баланс', balanceUnavailable: 'Посмотреть на платформе', balanceSignedOut: 'Войдите, чтобы просмотреть',
   accountInfo: 'Дополнительная информация об аккаунте', more: 'Ещё', usage: 'Посмотреть использование', topUp: 'Пополнить',
   quotaTitle: 'Нет доступного баланса',
-  quotaDescription: 'Kinetick Harness не может запустить новую задачу с этой учетной записью, если на ней нет баланса. Хотите пополнить счет? Вы также можете пополнить счет позже в «Настройки» → «Аккаунт».',
+  quotaDescription: 'Kinetick Harness не может запустить новую задачу с этим аккаунтом, если на нем нет доступного баланса. Хотите пополнить баланс? Вы также можете сделать это позже в разделе «Настройки» → «Аккаунт».',
   quotaTopUp: 'Пополнить',
   greetingMorning: 'Доброе утро, пусть вас ведёт любопытство',
   greetingCreateToday: 'Что вы хотите создать сегодня?',
@@ -273,14 +307,13 @@ export const ru = {
   greetingLateNight: 'О чём вы думаете этой ночью?',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
   modelSignInRequired: 'Modelo indisponível. Faça login e tente novamente.',
   sessionExpired: 'Você saiu da sua conta, faça login novamente.',
   ...onboardingPt,
   close: 'Fechar', addApiKey: 'Adicionar chave API', retry: 'Faça login novamente',
-  loginTitle: 'Comece', loginDescription: 'Faça login em sua conta Kinetick ou adicione uma chave API para começar. Seus projetos e arquivos são armazenados localmente.',
+  loginTitle: 'Comece', loginDescription: 'Faça login em sua conta DeepSeek ou adicione uma chave API para começar. Seus projetos e arquivos são armazenados localmente.',
   browserTitle: 'Aguardando login', browserPrompt: 'A página não abriu automaticamente? ', copyLink: 'Copiar link de login', copiedLink: 'Link copiado', copyFailed: 'Falha na cópia',
   browserDescription: 'e abra-o no navegador para concluir o login.',
   timeoutTitle: 'O tempo limite de login expirou', timeoutDescription: 'Faça login novamente para continuar.',
@@ -288,7 +321,7 @@ export const pt = {
   platformFailed: 'Não foi possível concluir a operação. Tente novamente.', platformRetry: 'Tentar novamente',
   loading: 'Carregando…', backToHarness: 'Voltar para Kinetick Harness',
   settings: 'Configurações', contactUs: 'Comentários', menu: 'Menu da conta',
-  nav: 'Conta', signedIn: 'Conectado em Kinetick', signedOut: 'Não conectado',
+  nav: 'Conta', signedIn: 'Conectado em DeepSeek', signedOut: 'Não conectado',
   signIn: 'Faça login', signOut: 'Sair',
   signOutUnknownDescription: 'Não foi possível verificar as tarefas em execução. Sair pode interromper tarefas usando esta conta. Sair agora?',
   signOutDescription: 'Sair não excluirá nenhum dado. Você pode fazer login nesta conta novamente.',
@@ -299,7 +332,7 @@ export const pt = {
   noResponse: 'Algo deu errado. Verifique sua conexão de rede e tente novamente.',
   settingsSignedOutTitle: 'Você não está conectado a Kinetick Harness',
   settingsSignedOutDescription: 'Faça login em Kinetick Harness para obter sua chave API dedicada',
-  signInDescription: 'Use sua conta Kinetick para começar.',
+  signInDescription: 'Use sua conta DeepSeek para começar.',
   profileUnavailable: 'Os detalhes da conta ainda não estão disponíveis.',
   balance: 'Saldo reabastecido', bonusBalance: 'Saldo concedido', balanceUnavailable: 'Ver na plataforma', balanceSignedOut: 'Faça login para ver',
   accountInfo: 'Mais informações da conta', more: 'Mais', usage: 'Ver uso', topUp: 'Recarregar',

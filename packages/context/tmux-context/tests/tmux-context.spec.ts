@@ -10,7 +10,7 @@ import { ShellExecutor } from '@kinetick-labs/kh-shell'
 import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellRunResult } from '@kinetick-labs/kh-shell'
 import * as tmuxContext from '@kinetick-labs/kh-tmux-context'
 import type { Config } from '@kinetick-labs/kh-tmux-context'
-import { MemorySessionDataService, createUnpublishedSession, unsupportedModel, mountAgentLoopTestDependencies, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, MemorySessionDataService, createUnpublishedSession, unsupportedModel, mountAgentLoopTestDependencies, unsupportedInbox } from '@kinetick-labs/kh-agent-loop-testkit'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -121,6 +121,7 @@ function sessionAgent(session: Session, id = 'agent'): Agent {
     ctx: new Context(),
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => {},
     inject: () => { throw new Error('tmux-context must append directly to the open step') },
     cancel() {},
@@ -188,7 +189,7 @@ describe('tmux-context injection', () => {
     const bash = ctx.shell as FakeBash
     const adapter = new MockAdapter([textResponse('ready')])
     ctx.llm.registerAdapter(['mock'], adapter)
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('initial-tmux'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('initial-tmux'), { provider: 'mock', model: 'mock' })
     const register = ctx.sessionProjections.register.bind(ctx.sessionProjections)
     vi.spyOn(ctx.sessionProjections, 'register').mockImplementation(async (definition) => {
       const handle = await register(definition)

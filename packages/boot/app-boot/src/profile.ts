@@ -1,23 +1,8 @@
 /**
- * Profile discovery, initialization, and patch-layer composition for the
- * `kh --profile` launcher family.
- *
- * A profile is a directory under `$KH_HOME/profiles/<name>` holding a
- * `package.json` (out-of-tree plugin dependencies plus the profile manifest
- * `kh.profile` with its ordered `bundles` list) and a `cordis.patch.yml`
- * (the user's own patch layer, applied after every bundle layer). Bundles are
- * npm packages whose manifest declares
- * `"kh": { "bundle": { "patch": "./cordis.patch.yml" } }` (one file, or an
- * ordered list of files); the tree is composed by applying each bundle's patch
- * lists in `kh.profile.bundles` order over an empty entry list, then the
- * profile's own patches, then any launcher layers (`--patch` files and
- * flag-derived patches).
- *
- * Module resolution is two-anchor by construction: a bundle name resolves
- * first from the kh installation (the launcher's own package), then from the
- * profile directory. Pnpm-managed entries in the profile's `node_modules`
- * resolve first. The runtime resolution supplies packages carried by the
- * installation and selected bundles to Node's ESM and CommonJS resolvers.
+ * Composes ordered bundle patches, then profile patches, then launcher overrides. Bundle lookup starts at
+ * the installation and falls back to the profile. Preserve the profile's pnpm-managed entries during
+ * runtime resolution.
+ * @see [Profiles](../README.md#profiles)
  * @module @kinetick-labs/kh-app-boot/profile
  */
 
@@ -26,7 +11,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpat
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import { applyEntryPatches, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { resolveKhHome } from '@kinetick-labs/kh-home-paths'
+import { resolveDshHome } from '@kinetick-labs/kh-home-paths'
 import type { KhBundleManifest, KhPackageManifest } from '@kinetick-labs/kh-package-manifest'
 import { INSTALLATION_OWNED_PROFILE_TUPLES, PROFILE_TEMPLATES, RETIRED_BUNDLES } from '@kinetick-labs/kh-official-bundles'
 import { migrateCuaBundle } from './migrate-cua.ts'
@@ -189,10 +174,10 @@ export interface RuntimeResolution {
 /**
  * Resolve a profile's directory under the Harness home.
  * @param name - the profile name (`kh --profile <name>`).
- * @param home - the Harness home; defaults to {@link resolveKhHome}.
+ * @param home - the Harness home; defaults to {@link resolveDshHome}.
  * @returns the absolute profile directory (which may not exist yet).
  */
-export function resolveProfileDir(name: string, home: string = resolveKhHome()): string {
+export function resolveProfileDir(name: string, home: string = resolveDshHome()): string {
   if (name === '' || name.includes('/') || name.includes('\\') || name === '.' || name === '..'
     // Node reserves this name for dependency lookup.
     || name === 'node_modules') {
@@ -404,7 +389,7 @@ export interface RuntimeResolutionOptions {
   installAnchor: string
   /** Loaded profile whose selected bundles may carry profile-local plugins. */
   profile?: Profile
-  /** Harness home; defaults to {@link resolveKhHome}. */
+  /** Harness home; defaults to {@link resolveDshHome}. */
   home?: string
 }
 
@@ -416,7 +401,7 @@ export interface RuntimeResolutionOptions {
 export async function createRuntimeResolution(
   options: RuntimeResolutionOptions,
 ): Promise<ProfileRuntimeResolution> {
-  const { installAnchor, profile, home = resolveKhHome() } = options
+  const { installAnchor, profile, home = resolveDshHome() } = options
   const profilesDir = join(home, PROFILES_DIR)
   const manifest = readOptionalProfileManifest(profile)
   const { packageNames, packageDirs, declarers, versions } = collectInstallationScopePackages(
@@ -698,7 +683,9 @@ function withBundles(manifest: ProfileManifest, bundles: readonly string[]): Pro
  */
 function normalizeShippedProfile(name: string, dir: string, manifest: ProfileManifest): ProfileManifest {
   const installationOwned = INSTALLATION_OWNED_PROFILE_TUPLES[name]
-  const template = PROFILE_TEMPLATES[name]
+  const template = Object.hasOwn(PROFILE_TEMPLATES, name)
+    ? PROFILE_TEMPLATES[name as keyof typeof PROFILE_TEMPLATES]
+    : undefined
   const bundles = manifest.kh?.profile?.bundles
   if (template === undefined || bundles === undefined) return manifest
   const isRetiredTuple = installationOwned !== undefined && sameBundles(bundles, installationOwned)
@@ -823,19 +810,21 @@ export function loadProfileDirectory(
  * @param binName - the diagnostic prefix on thrown errors.
  * @param name - the profile name.
  * @param installAnchor - absolute path of the kh app's package.json (first resolution anchor).
- * @param home - the Harness home; defaults to {@link resolveKhHome}.
+ * @param home - the Harness home; defaults to {@link resolveDshHome}.
  * @param options - `userLayer: false` skips reading `cordis.patch.yml`, so a
  * bundles-only consumer (`--dump-default-config`, a recovery diagnostic)
  * cannot fail on a broken user layer.
  * @returns the loaded profile (empty `patches` when the user layer is skipped).
  */
 export function loadProfile(
-  binName: string, name: string, installAnchor: string, home: string = resolveKhHome(),
+  binName: string, name: string, installAnchor: string, home: string = resolveDshHome(),
   options: { userLayer?: boolean } = {},
 ): Profile {
   const dir = resolveProfileDir(name, home)
   if (!existsSync(join(dir, 'package.json'))) {
-    const template = PROFILE_TEMPLATES[name]
+    const template = Object.hasOwn(PROFILE_TEMPLATES, name)
+      ? PROFILE_TEMPLATES[name as keyof typeof PROFILE_TEMPLATES]
+      : undefined
     if (template === undefined) {
       throw new Error(
         `${binName}: profile ${JSON.stringify(name)} does not exist; create it with 'kh plugin --profile ${name} add <package>'`,

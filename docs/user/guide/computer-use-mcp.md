@@ -1,8 +1,9 @@
 # Computer use MCP
 
+
 Apps such as Claude Code, Cursor, or VS Code can use Kinetick Harness's built-in Computer Use MCP server (`@kinetick-labs/kh-cua-mcp`). The client communicates with KH over `stdio`, and when the model calls a tool, KH runs the desktop action on your computer and returns the results.
 
-If you already use computer use directly inside KH, see [Computer use](./computer-use.md) instead. The third-party client examples below are provided for interoperability only and do not imply endorsement or support by Kinetick.
+If you already use computer use directly inside KH, see [Computer use](./computer-use.md) instead. The third-party client examples below are provided for interoperability only and do not imply endorsement or support by DeepSeek.
 
 ## Table of Contents
 
@@ -35,34 +36,34 @@ If you installed only the `kh` npm CLI, run `kh web` in a terminal first, follow
 <a id="connect-your-mcp-client"></a>
 ## Connect your MCP client
 
-By default, `KH_CUA_CONSENT` is `elicit`, so the client asks you to approve access to each app. For unattended runs such as `claude -p`, set `KH_CUA_CONSENT` to `allow` only if you want to approve **all app access requests** automatically for that connection.
+By default, `KH_CUA_CONSENT` is `elicit`. The MCP client asks for permission to access an app and asks separately the first time the agent requests control of the system mouse or keyboard. For unattended runs such as `claude -p`, use `allow` only if you want KH to **automatically approve both kinds of requests** for this connection.
 
 ### Claude Code
 
 **macOS** — Replace `/absolute/path/to/kh` with the path from `which kh`, then run:
 
 ```sh
-claude mcp add-json kh_cua '{"type":"stdio","command":"/absolute/path/to/kh","args":["--profile","cua-mcp"],"env":{"KH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
+claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/kh","args":["--profile","cua-mcp"],"env":{"KH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
 **Windows** — Run this command in Command Prompt (`cmd.exe`):
 
 ```bat
-claude mcp add-json kh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"kh\",\"--profile\",\"cua-mcp\"],\"env\":{\"KH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
+claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"kh\",\"--profile\",\"cua-mcp\"],\"env\":{\"KH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
 ```
 
-By default, this applies only to the current project. Add `--scope user` after `add-json` to use it across all your projects. Run `claude mcp list` and check that `kh_cua` is connected.
+By default, this applies only to the current project. Add `--scope user` after `add-json` to use it across all your projects. Run `claude mcp list` and check that `dsh_cua` is connected.
 
 ### Other MCP clients
 
-For clients such as Cursor that use `mcpServers`, add the `kh_cua` entry to your configuration. In [VS Code's `.vscode/mcp.json`](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), use `servers` as the top-level key.
+For clients such as Cursor that use `mcpServers`, add the `dsh_cua` entry to your configuration. In [VS Code's `.vscode/mcp.json`](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), use `servers` as the top-level key.
 
 ::: code-group
 
 ```json [macOS]
 {
   "mcpServers": {
-    "kh_cua": {
+    "dsh_cua": {
       "type": "stdio",
       "command": "/absolute/path/to/kh",
       "args": ["--profile", "cua-mcp"],
@@ -75,7 +76,7 @@ For clients such as Cursor that use `mcpServers`, add the `kh_cua` entry to your
 ```json [Windows]
 {
   "mcpServers": {
-    "kh_cua": {
+    "dsh_cua": {
       "type": "stdio",
       "command": "cmd",
       "args": ["/c", "kh", "--profile", "cua-mcp"],
@@ -114,7 +115,7 @@ Set these optional variables in the `env` object of your MCP client's server con
 | Variable | Default | Description |
 | --- | --- | --- |
 | `KH_HOME` | `~/.kh` on macOS, `%USERPROFILE%\.kh` on Windows | Stores profiles, session logs, and screenshots. |
-| `KH_CUA_CONSENT` | `elicit` | With `elicit`, the client asks for approval. With `allow`, KH automatically approves all app and pointer access requests for the connection. |
+| `KH_CUA_CONSENT` | `elicit` | `elicit` asks the client to confirm app access and system mouse or keyboard control. `allow` approves both automatically for the connection. |
 | `KH_CUA_WORKSPACE` | `$KH_HOME/cua-mcp/workspace` | Working directory for programs. Specify an absolute path. |
 | `KH_PERMISSION_MODE` | `workspace-write` | Controls program file access: `workspace-write` limits writes to the workspace, `read-only` prevents writes, and `danger-full-access` removes file access restrictions. |
 

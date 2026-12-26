@@ -1,13 +1,7 @@
 /**
- * Out-of-process SDK subagent backend. Each child is a complete Kinetick
- * Harness runtime in its own process — own named profile and patch composition,
- * session, model route, and tools — driven over stdio JSON-RPC through the
- * TypeScript SDK client, so it shares no Cordis context. It accepts the
- * provider/model/reasoning/maxTokens subset of `agentOptions`; other start
- * features remain unsupported. The child retains its parent's origin directory
- * while starting in the directory selected by the subagent service. This plugin uses named
- * exports only; a default would hide its loader metadata (see
- * `docs/postmortem/0001-acp-default-export-drops-inject.md`).
+ * Runs each child in a separate process over SDK stdio JSON-RPC. Only provider, model, reasoning and
+ * maxTokens overrides are supported. Keep named exports so the Loader sees the plugin metadata.
+ * @see [Process boundary](../README.md#process-boundary)
  * @module @kinetick-labs/kh-subagent-kh-sdk
  */
 
@@ -18,7 +12,14 @@ import z from '@deepseek-ai/schemastery'
 import type { AgentOptions } from '@kinetick-labs/kh-agent'
 import type { SubagentCapabilities, SubagentProvider, ResolvedSubagentStartRequest } from '@kinetick-labs/kh-subagent'
 import { assertPositiveFinite, NO_START_CAPABILITIES, assertUsableCwd } from '@kinetick-labs/kh-subagent'
-import { DEFAULT_DISPOSE_EOF_GRACE_MS, DEFAULT_DISPOSE_GRACE_MS, DEFAULT_SHUTDOWN_TIMEOUT_MS, sdkConfigurationFailure, startSdkRun, type SdkRunSpec } from './run.ts'
+import {
+  DEFAULT_DISPOSE_EOF_GRACE_MS,
+  DEFAULT_DISPOSE_GRACE_MS,
+  DEFAULT_SHUTDOWN_TIMEOUT_MS,
+  sdkConfigurationFailure,
+  startSdkRun,
+  type SdkRunSpec,
+} from './run.ts'
 
 export const name = 'subagent-kh-sdk'
 export const inject = ['subagents']

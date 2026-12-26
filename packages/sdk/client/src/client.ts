@@ -1,24 +1,29 @@
 /**
- * Low-level JSON-RPC client for a Kinetick Harness SDK runtime subprocess.
- * {@link HarnessClient} owns the child process: it spawns the runtime, speaks
- * the `@kinetick-labs/kh-sdk-protocol` wire over the child's stdio, fans
- * server notifications out to subscriptions, and tears the child down to
- * quiescence through a private EOF → SIGTERM → SIGKILL ladder. The design
- * twin is the Python SDK's `HarnessClient` (`python/sdk`); both drive the
- * same runtime protocol. This client runs OUTSIDE any harness context, so it
- * spawns directly rather than through the `kh-subprocess` service — the
- * seam's documented exception for SDK-managed transports.
- *
+ * Owns the SDK subprocess outside Cordis, including stdio JSON-RPC notifications and shutdown. Wait for
+ * exit, escalating from EOF to SIGTERM and then SIGKILL when needed.
+ * @see [Lower-level control with HarnessClient](../README.md#lower-level-control-with-harnessclient)
  * @module @kinetick-labs/kh-sdk-client/client
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
-import { JsonRpcLineTransport, JsonRpcResponseError, type CommandExecution, type InitializeParams, type InitializeResult, type SessionPromptParams, type SessionResumeParams, type SessionQueryParams, type SessionQueryResult, type SdkPromptContentBlock, type SdkUserQuestionRequest } from '@kinetick-labs/kh-sdk-protocol'
+import {
+  JsonRpcLineTransport,
+  JsonRpcResponseError,
+  type CommandExecution,
+  type InitializeParams,
+  type InitializeResult,
+  type SessionPromptParams,
+  type SessionResumeParams,
+  type SessionQueryParams,
+  type SessionQueryResult,
+  type SdkPromptContentBlock,
+  type SdkUserQuestionRequest,
+} from '@kinetick-labs/kh-sdk-protocol'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import { disposeRuntimeProcess } from './dispose.ts'
-import { resolveKhLaunch, type RuntimeProcessOptions } from './launch.ts'
+import { resolveDshLaunch, type RuntimeProcessOptions } from './launch.ts'
 import type { HarnessClientOptions, HarnessNotification, NotificationFilter } from './types.ts'
 
 /** Retained stderr lines used to diagnose an unexpected runtime death. */
@@ -200,7 +205,7 @@ export class HarnessClient {
   constructor(options?: HarnessClientOptions)
   constructor(options: HarnessClientOptions = {}, runtime?: RuntimeProcessOptions) {
     this.options = options
-    this.runtime = runtime ?? resolveKhLaunch(options)
+    this.runtime = runtime ?? resolveDshLaunch(options)
   }
 
   /**

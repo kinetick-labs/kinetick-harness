@@ -1,12 +1,12 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
-import type { WorkspaceId, WorkspaceSnapshot, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
+import type { EnvironmentId, WorkspaceId, WorkspaceSnapshot, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { browserWorkspace } from '../src/client/electron/workspace.ts'
 
 const SESSION = 'session' as SessionId
 const workspace = (id: string, path: string, sessionIds: readonly SessionId[]): WorkspaceView => ({
-  workspaceId: id as WorkspaceId, path, title: path, sessionIds, createdAt: '', updatedAt: '',
+  workspaceId: id as WorkspaceId, defaultEnvironmentId: `env-${id}` as EnvironmentId, path, title: path, sessionIds, createdAt: '', updatedAt: '',
 })
 const snapshot = (phase: WorkspaceSnapshot['phase'], items: readonly WorkspaceView[] = []): WorkspaceSnapshot => ({
   phase, items, state: 'idle', error: null, archivedSessionIds: [], pinnedSessionIds: [],

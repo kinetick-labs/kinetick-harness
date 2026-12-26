@@ -1,31 +1,8 @@
 /**
- * Service Definition for the subagent capability seam (`ctx.subagents`): a named-provider registry plus a
- * capability-validating asynchronous start API. Providers establish a
- * child before returning its run, so fulfillment is the single publication and
- * ownership-transfer boundary.
- *
- * Multiple providers coexist: each registers under a unique name and callers
- * select one by name.
- *
- * This package owns the Service Definition role of the capability seam. Service Providers
- * (`@kinetick-labs/kh-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
- * consumer (`@kinetick-labs/kh-tool-subagent`) are separate packages.
- *
- * `startActivation` establishes every child under the activation manager, which
- * owns execution, result delivery, and resource release. Local providers declare
- * continuable children and the manager seeds those that inherit parent context;
- * external providers return a single execution handle.
- * `sendMessage` steers between local Agents in one subagent tree without exposing
- * whether a child is resident. Discovery combines real child Sessions with
- * parent-owned records for external executions.
- * Direct discovery reads parent catalogs; descendants recursively read reachable
- * child catalogs. External entries are leaves without local Sessions.
- *
- * Same-process providers are trusted typed collaborators. Requests, provider
- * descriptors, results, and lifecycle payloads are borrowed immutable values;
- * serialization and hostile-input validation belong at real process, worker,
- * persistence, and model boundaries.
- *
+ * Registers named providers and validates child capabilities. A provider transfers ownership only when
+ * start fulfills. The activation manager owns execution, result delivery and cleanup. Treat in-process
+ * descriptors, requests and results as borrowed immutable values.
+ * @see [Subagent](../../../../docs/subsystems/subagent.md)
  * @module @kinetick-labs/kh-subagent
  */
 import type { Volatile } from '@deepseek-ai/cordis'
@@ -37,13 +14,14 @@ import type {} from '@kinetick-labs/kh-attachment'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { scopeTarget } from '@kinetick-labs/kh-scope'
 import type { Scoped } from '@kinetick-labs/kh-scope'
-import { assertObjectJsonSchema } from '@kinetick-labs/kh-tools'
 import type { ContentBlock, MessageId, ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import type { Agent, ModelSelection } from '@kinetick-labs/kh-agent'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { canonicalClientTimeZone } from '@kinetick-labs/kh-util-time'
 import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@kinetick-labs/kh-typert-protocol'
-import { rejectModelSelection, rejectPrompt, validateControlRequest } from './control.ts'
+import {
+  rejectModelSelection, rejectPrompt, validateControlRequest,
+} from './control.ts'
 import type {
   SubagentInterruptReceipt,
   SubagentPromptReceipt,
@@ -109,7 +87,6 @@ export type {
   OneShotSubagentDescriptorData,
   SubagentDescriptorData,
 } from './descriptor.ts'
-export { STRUCTURED_OUTPUT_TOOL } from './structured.ts'
 export { SubagentError, type SubagentErrorCode } from './error.ts'
 export { assertSubagentMaxDepth, delegationDepthOf } from './depth.ts'
 export {
@@ -117,7 +94,6 @@ export {
   applyChildComposition,
   captureDelegatedPolicyOverrides,
   childSessionMeta,
-  parentAgentOptionsForDelegation,
   resolveChildAgentOptions,
   resolveChildDepth,
   SubagentDepthError,
@@ -281,7 +257,6 @@ export class SubagentRuntime extends TypertRemoteService {
     if (this.ctx.get('agents')?.get(spec.parent.id) !== spec.parent) {
       throw new SubagentError('subagent creation requires the exact live parent agent', 'UNAUTHORIZED')
     }
-    if (spec.outputSchema !== undefined) assertObjectJsonSchema(spec.outputSchema)
     if (provider.continuable === true) {
       return manager.startLocal(spec, () => {
         this.assertProviderCurrent(provider)
@@ -662,7 +637,6 @@ export class SubagentRuntime extends TypertRemoteService {
     }
     const needs: { when: boolean; cap: keyof SubagentCapabilities }[] = [
       { when: request.agentOptions !== undefined, cap: 'agentOptions' },
-      { when: request.outputSchema !== undefined, cap: 'outputSchema' },
       { when: request.maxDepth !== undefined, cap: 'depthLimit' },
     ]
     for (const { when, cap } of needs) {

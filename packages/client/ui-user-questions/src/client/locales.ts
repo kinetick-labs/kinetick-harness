@@ -1,7 +1,43 @@
+/** `question` namespace dictionaries. */
 
+/** Simplified Chinese dictionary (the key-set source of truth). */
+export const zh = {
+  'error.incomplete': '请先完成这道问题。',
+  'error.unanswered': '请选择一个选项或填写自定义答案。',
+  'error.unavailable': '当前无法提交，请稍候再试。',
+  'error.resubmit': '回答未送达，工作已继续，请再提交一次。',
+  'status.sent': '回答已发送；面板未能关闭。',
+  'wait.takeTime': '慢慢回答',
+  'wait.countdown': '{seconds} 秒后继续工作',
+  'wait.rejectCountdown': '{seconds} 秒后超时拒绝',
+  'wait.paused': '已暂停 · 剩余 {seconds} 秒',
+  'wait.held': '会一直等你回答',
+  'wait.continued': '已继续工作，仍可回答',
+  'review.status': '已回答',
+  'review.skipped': '这道问题当时被跳过。',
+  'reply.label': '问题与回答',
+  'reply.answerLabel': '回答：',
+  'reply.skipped': '已跳过',
+  'nav.prev': '上一题',
+  'nav.next': '下一题',
+  'nav.minimize': '收起问题卡片',
+  'nav.maximize': '展开问题卡片',
+  'nav.cancel': '放弃整组问题',
+  'nav.close': '收起问题面板，可从工具调用重新打开',
+  'text.expand': '展开',
+  'text.collapse': '收起',
+  'option.recommended': '推荐',
+  'custom.placeholder': '输入你的答案',
+  'action.skip': '跳过',
+  'action.next': '下一题',
+  'plan.header': '计划待审',
+  'plan.approve': '同意执行',
+  'plan.decline': '拒绝',
+  'plan.discuss': '要求修改',
+} satisfies Record<string, string>
 
 /** The question namespace key union. */
-export type QuestionKey = keyof typeof en
+export type QuestionKey = keyof typeof zh
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -12,6 +48,7 @@ export const en = {
   'status.sent': 'Reply sent; the panel could not close.',
   'wait.takeTime': 'Take time',
   'wait.countdown': 'Continuing in {seconds}s',
+  'wait.rejectCountdown': 'Rejecting in {seconds}s',
   'wait.paused': 'Paused · {seconds}s remaining',
   'wait.held': 'Waiting until you answer',
   'wait.continued': 'Work continued — you can still answer',
@@ -36,8 +73,7 @@ export const en = {
   'plan.approve': 'Approve',
   'plan.decline': 'Refuse',
   'plan.discuss': 'Request changes',
-}
-
+} satisfies Record<QuestionKey, string>
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -48,6 +84,7 @@ export const ja = {
   'status.sent': '返信は送信されましたが、パネルを閉じられませんでした。',
   'wait.takeTime': '時間をかける',
   'wait.countdown': '{seconds}秒後に続行',
+  'wait.rejectCountdown': '{seconds}秒後に拒否',
   'wait.paused': '一時停止中 · 残り{seconds}秒',
   'wait.held': '回答するまで待機中',
   'wait.continued': '作業は続行されました — まだ回答できます',
@@ -74,7 +111,6 @@ export const ja = {
   'plan.discuss': '変更を依頼',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'error.incomplete': 'Por favor complete esta pregunta primero.',
@@ -84,6 +120,7 @@ export const es = {
   'status.sent': 'Respuesta enviada; el panel no pudo cerrarse.',
   'wait.takeTime': 'tómate el tiempo',
   'wait.countdown': 'Continuando en {seconds}s',
+  'wait.rejectCountdown': 'Rechazando en {seconds}s',
   'wait.paused': 'En pausa · {seconds} restantes',
   'wait.held': 'Esperando hasta que respondas',
   'wait.continued': 'El trabajo continúa; aún puedes responder',
@@ -110,7 +147,6 @@ export const es = {
   'plan.discuss': 'Solicitar cambios',
 } satisfies Record<keyof typeof en, string>
 
-
 /** French dictionary, checked against the English keys. */
 export const fr = {
   'error.incomplete': "Veuillez d'abord répondre à cette question.",
@@ -120,6 +156,7 @@ export const fr = {
   'status.sent': "Réponse envoyée ; le panneau n'a pas pu se fermer.",
   'wait.takeTime': 'Prends le temps',
   'wait.countdown': 'Poursuite dans {seconds} s',
+  'wait.rejectCountdown': 'Refus dans {seconds} s',
   'wait.paused': 'En pause · {seconds} restants',
   'wait.held': 'En attente de votre réponse',
   'wait.continued': "Le travail s'est poursuivi — vous pouvez toujours répondre",
@@ -146,7 +183,6 @@ export const fr = {
   'plan.discuss': 'Demander des modifications',
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
   'error.incomplete': 'Bitte füllen Sie zunächst diese Frage aus.',
@@ -156,6 +192,7 @@ export const de = {
   'status.sent': 'Antwort gesendet; Das Panel konnte nicht geschlossen werden.',
   'wait.takeTime': 'Nehmen Sie sich Zeit',
   'wait.countdown': 'Fortsetzung in {seconds}s',
+  'wait.rejectCountdown': 'Ablehnung in {seconds}s',
   'wait.paused': 'Angehalten · Verbleibende {seconds}s',
   'wait.held': 'Ich warte, bis du antwortest',
   'wait.continued': 'Die Arbeit ging weiter – Sie können immer noch antworten',
@@ -182,20 +219,20 @@ export const de = {
   'plan.discuss': 'Fordern Sie Änderungen an',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'error.incomplete': 'Пожалуйста, сначала ответьте на этот вопрос.',
   'error.unanswered': 'Пожалуйста, выберите вариант или введите собственный ответ.',
-  'error.unavailable': 'Невозможно отправить прямо сейчас; попробуйте еще раз через минуту.',
-  'error.resubmit': 'Ответ не пришел до продолжения работы; отправьте его еще раз.',
-  'status.sent': 'Ответ отправлен; панель не могла закрыться.',
-  'wait.takeTime': 'Найдите время',
-  'wait.countdown': 'Продолжение в {seconds}s',
-  'wait.paused': 'Приостановлено · Осталось {seconds}',
-  'wait.held': 'Жду, пока ты ответишь',
-  'wait.continued': 'Работа продолжается — вы еще можете ответить',
-  'review.status': 'Ответил',
+  'error.unavailable': 'Невозможно отправить прямо сейчас; повторите попытку чуть позже.',
+  'error.resubmit': 'Ответ не был доставлен до продолжения работы; отправьте его еще раз.',
+  'status.sent': 'Ответ отправлен; не удалось закрыть панель.',
+  'wait.takeTime': 'Не торопиться',
+  'wait.countdown': 'Продолжение через {seconds} с',
+  'wait.rejectCountdown': 'Отклонение через {seconds} с',
+  'wait.paused': 'Приостановлено · осталось {seconds} с',
+  'wait.held': 'Ожидание вашего ответа',
+  'wait.continued': 'Работа продолжена — вы еще можете ответить',
+  'review.status': 'Отвечено',
   'review.skipped': 'Этот вопрос был пропущен.',
   'reply.label': 'Вопросы и ответы',
   'reply.answerLabel': 'Ответ: ',
@@ -205,19 +242,18 @@ export const ru = {
   'nav.minimize': 'Свернуть карточку с вопросом',
   'nav.maximize': 'Развернуть карточку с вопросом',
   'nav.cancel': 'Отклонить все вопросы',
-  'nav.close': 'Закрыть панель — открыть ее снова из вызова инструмента',
+  'nav.close': 'Закрыть панель — ее можно снова открыть из вызова инструмента',
   'text.expand': 'Развернуть',
   'text.collapse': 'Свернуть',
   'option.recommended': 'Рекомендуется',
   'custom.placeholder': 'Введите ответ',
   'action.skip': 'Пропустить',
   'action.next': 'Далее',
-  'plan.header': 'Обзор плана',
-  'plan.approve': 'Утвердить',
-  'plan.decline': 'Отказаться',
+  'plan.header': 'Проверка плана',
+  'plan.approve': 'Одобрить',
+  'plan.decline': 'Отклонить',
   'plan.discuss': 'Запросить изменения',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
@@ -228,6 +264,7 @@ export const pt = {
   'status.sent': 'Resposta enviada; o painel não pôde fechar.',
   'wait.takeTime': 'Reserve um tempo',
   'wait.countdown': 'Continuando em {seconds}s',
+  'wait.rejectCountdown': 'Recusando em {seconds}s',
   'wait.paused': 'Pausado · {seconds}s restantes',
   'wait.held': 'Esperando até você responder',
   'wait.continued': 'O trabalho continuou – você ainda pode responder',

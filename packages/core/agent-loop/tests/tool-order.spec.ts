@@ -5,6 +5,7 @@
  * happened to register in. Registration order is a concurrent loading artifact
  * and must not leak downstream.
  */
+import { createTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 
@@ -15,7 +16,6 @@ import type { EpochHeader, SessionEvent, SessionId } from '@kinetick-labs/kh-ses
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionStore, { canonicalHeader } from '@kinetick-labs/kh-session-store'
 import SystemPrompt, { TOOL_ORDER_REST } from '@kinetick-labs/kh-system-prompt'
-import type { Config as SystemPromptConfig } from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
@@ -25,7 +25,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
-async function harness(adapter: MockAdapter, toolOrder?: SystemPromptConfig['toolOrder']) {
+async function harness(adapter: MockAdapter, toolOrder?: string[]) {
   const ctx = new Context()
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(SessionStore)
@@ -63,11 +63,11 @@ function registerNamed(ctx: Context, name: string) {
 }
 
 /** Run one text-only turn and return the harness context + agent. */
-async function runTurn(registrationOrder: string[], toolOrder?: SystemPromptConfig['toolOrder']) {
+async function runTurn(registrationOrder: string[], toolOrder?: string[]) {
   const adapter = new MockAdapter([textResponse('done')])
   const ctx = await harness(adapter, toolOrder)
   for (const name of registrationOrder) registerNamed(ctx, name)
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('a1'), { provider: 'mock', model: 'mock' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('a1'), { provider: 'mock', model: 'mock' })
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'go' }], source: { kind: 'user' } }))
   await waitForIdle(ctx, agent)
   return { ctx, agent, adapter }
@@ -115,7 +115,7 @@ describe('loop-level canonical tool order', () => {
     const adapter = new MockAdapter([textResponse('never sent')])
     const ctx = await harness(adapter, ['ghost', TOOL_ORDER_REST])
     registerNamed(ctx, 'alpha')
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('a1'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('a1'), { provider: 'mock', model: 'mock' })
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'go' }], source: { kind: 'user' } }))
     await waitForIdle(ctx, agent)
     expect(adapter.requests).toHaveLength(0)

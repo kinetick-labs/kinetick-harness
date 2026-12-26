@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-im",
   "description": "Platform-neutral IM host: intake, message store, im/message waterfall, hosted sessions, send funnel and output renderers",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -84,6 +84,7 @@
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
   },
   "dependencies": {
+    "@deepseek-ai/cordis-plugin-im-markdown": "workspace:~",
     "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"

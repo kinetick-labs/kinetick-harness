@@ -4,7 +4,7 @@ import type { SyntheticEvent } from 'react'
 import { Toast } from '@kinetick-labs/kh-client-ui-primitives/src/client/Toast.tsx'
 import { StateDot } from '@kinetick-labs/kh-client-ui-primitives/src/client/StateDot.tsx'
 import type { AccountView } from '@kinetick-labs/kh-deepseek-account/types'
-import type { WelcomeApi } from '../welcome-api.ts'
+import type { WelcomeApi, WelcomeNotice } from '../welcome-api.ts'
 
 type Page = 'entry' | 'key' | 'account'
 
@@ -16,7 +16,7 @@ type Page = 'entry' | 'key' | 'account'
  */
 export function Welcome({ api }: { api: WelcomeApi }) {
   const { messages: m } = api
-  const [expiryNotice, setExpiryNotice] = useState(false)
+  const [notice, setNotice] = useState<WelcomeNotice>()
   const [page, setPage] = useState<Page>('entry')
   const pageRef = useRef<Page>('entry')
   const visiblePage = useRef<Page>('entry')
@@ -55,7 +55,7 @@ export function Welcome({ api }: { api: WelcomeApi }) {
     document.title = m.welcomeTitle
     const takeNotice = (): void => {
       void api.takeNotice().then((notice) => {
-        if (mounted.current && notice === 'session-expired') setExpiryNotice(true)
+        if (mounted.current && notice !== undefined) setNotice(notice)
       }).catch((_closedChannel: unknown) => {
         // A closed Welcome IPC channel must not interrupt the sign-in page.
       })
@@ -70,6 +70,7 @@ export function Welcome({ api }: { api: WelcomeApi }) {
   }, [api, m.welcomeTitle])
 
   useEffect(() => {
+    if (page === 'entry' && visiblePage.current !== 'entry') void api.analytics?.('auth_page_view', {})
     visiblePage.current = page
     if (page === 'key') input.current?.focus()
     else if (page === 'entry' && focusEntry.current) {
@@ -87,6 +88,7 @@ export function Welcome({ api }: { api: WelcomeApi }) {
   async function saveKey(event: SyntheticEvent) {
     event.preventDefault()
     if (busyRef.current) return
+    void api.analytics?.('api_key_save_click', {})
     const value = draft.trim()
     if (!/^[\x21-\x7e]+$/.test(value) || /^[A-Z][A-Z0-9_]*=[^=]/.test(value)
       || ((value.startsWith('"') || value.startsWith("'") || value.charCodeAt(0) === 96) && value.at(-1) === value[0])) {
@@ -169,10 +171,10 @@ export function Welcome({ api }: { api: WelcomeApi }) {
     : waiting ? m.welcomeAuthWaiting : phase === 'expired' ? m.welcomeAuthExpired
       : phase === 'failed' ? m.welcomeAuthFailed : m.welcomeAuthExchanging
   const heading = page === 'entry' ? 'welcome-heading' : page === 'key' ? 'key-title' : 'auth-status'
-  const dismissExpiry = useCallback((): void => { setExpiryNotice(false) }, [])
+  const dismissNotice = useCallback((): void => { setNotice(undefined) }, [])
 
   return <>
-    {expiryNotice && <Toast text={m.welcomeSessionExpired} onDone={dismissExpiry} />}
+    {notice !== undefined && <Toast text={notice === 'session-expired' ? m.welcomeSessionExpired : m.welcomeCredentialsReset} onDone={dismissNotice} />}
     <div className="titlebar" aria-hidden="true" />
     <main className="welcome" aria-labelledby={heading}>
       <img className="brand" src="assets/welcome-brand.svg" alt={m.welcomeBrand} width="472" height="40" />
@@ -202,15 +204,15 @@ export function Welcome({ api }: { api: WelcomeApi }) {
         <button id="auth-loading" className="primary" type="button" hidden={failed} disabled aria-label={m.welcomeAuthExchanging}>
           <StateDot state="ongoing" size={16} className="welcome-loading" />
         </button>
-        <button id="auth-retry" className="primary" type="button" hidden={!failed} onClick={() => { void start() }}>{m.welcomeAuthRetry}</button>
-        <button id="auth-api-key" className="secondary" type="button" hidden={!failed} onClick={() => { navigate('key') }}>{m.welcomeApiKey}</button>
+        <button id="auth-retry" className="primary" type="button" hidden={!failed} onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'sign_in' }); void start() }}>{m.welcomeAuthRetry}</button>
+        <button id="auth-api-key" className="secondary" type="button" hidden={!failed} onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'api-key' }); navigate('key') }}>{m.welcomeApiKey}</button>
         <button id="auth-cancel" className="secondary" type="button" hidden={failed}
           disabled={cancelling || phase === 'committing' || phase === 'succeeded' || (phase === 'initializing' && !attempt?.id)}
           onClick={() => { void cancel() }}>{m.welcomeAuthCancel}</button>
       </div>
       <div id="entry-actions" className="actions" hidden={page !== 'entry'}>
-        <button id="sign-in" className="primary" type="button" onClick={() => { void start() }}>{m.welcomeSignIn}</button>
-        <button ref={keyButton} id="api-key" className="secondary" type="button" onClick={() => { navigate('key') }}>{m.welcomeApiKey}</button>
+        <button id="sign-in" className="primary" type="button" onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'sign_in' }); void start() }}>{m.welcomeSignIn}</button>
+        <button ref={keyButton} id="api-key" className="secondary" type="button" onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'api-key' }); navigate('key') }}>{m.welcomeApiKey}</button>
       </div>
       <div id="key-actions" className="actions" hidden={page !== 'key'}>
         <button id="save-key" className="primary" type="submit" form="key-form" disabled={busy || draft.trim() === ''}>{m.welcomeKeySave}</button>

@@ -1563,7 +1563,6 @@ describe('kh-subagent-acp', () => {
     expect(provider.capabilities).toEqual({
       agentOptions: false,
       agentPreset: false,
-      outputSchema: false,
       depthLimit: false,
     })
   })

@@ -4,7 +4,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type LlmRuntime from '@kinetick-labs/kh-llm'
 import type { LlmProviderInfo } from '@kinetick-labs/kh-llm'
 import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@kinetick-labs/kh-tools'
-import { parentAgentOptionsForDelegation, SubagentError } from '@kinetick-labs/kh-subagent'
+import { SubagentError } from '@kinetick-labs/kh-subagent'
 import type { ToolRunContext } from '@kinetick-labs/kh-tools'
 import type { ModelSelectionPolicy } from './model-selection.ts'
 import type {} from './model-selection-settings.ts'
@@ -47,11 +47,11 @@ async function listSubagentModels(
   let policy = routes === undefined ? undefined : { routes }
   const selectionEnabled = policy !== undefined
   if (policy === undefined) {
-    const { provider, model } = parentAgentOptionsForDelegation(exec.agent)
-    if (provider === undefined || model === undefined) {
+    const selection = exec.agent.model.current()
+    if (selection === undefined) {
       throw new ToolContextUnavailableError('cannot discover child LLM routes without a parent provider and model')
     }
-    policy = { routes: [{ provider, model }] }
+    policy = { routes: [selection] }
   }
   const { signal } = exec
   const llm = ctx.get('llm')

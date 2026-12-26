@@ -1,5 +1,5 @@
 /**
- * Provider-side request-image pricing for Kinetick routes: prices every
+ * Provider-side request-image pricing for DeepSeek routes: prices every
  * retained surface occurrence at its per-model request target with
  * the published vision-token accounting, and every occurrence the surface
  * marks offloaded as its placeholder text. Consumed synchronously by the
@@ -14,15 +14,15 @@ import { offloadedImageText, requestImageHandleText, textOnlyImageText } from '@
 import type { ImageAttachmentAccessResolver, ImageBlock, LlmImageRequestPrice, LlmImageRequestPricing } from '@kinetick-labs/kh-llm'
 import { longEdgeDimensions, requestImageDimensions } from '@kinetick-labs/kh-attachment'
 import type { ImageAttachmentRef, ImageRequestTarget } from '@kinetick-labs/kh-attachment'
-import { deepSeekImageTokens, deepSeekRequestImageDimensions } from './image-tokens.ts'
+import { MIN_IMAGE_PIXELS, deepSeekImageTokens, deepSeekRequestImageDimensions } from './image-tokens.ts'
 import type { DeepSeekCatalogModel, DeepSeekConnectionOptions } from './types.ts'
 
 /** Default bound on accumulated file-referenced image bytes per request. */
 export const DEFAULT_MAX_REQUEST_FILES_BYTES = 128 * 1024 * 1024
 /** Provider request image-count limit. */
 export const DEFAULT_MAX_IMAGES_PER_REQUEST = 600
-/** Total-pixel budget matching provider low-detail image input. */
-export const DEFAULT_LOW_DETAIL_IMAGE_PIXEL_BUDGET = 512 * 512
+/** Total-pixel budget matching the provider's 544-by-544 scale-up floor. */
+export const DEFAULT_LOW_DETAIL_IMAGE_PIXEL_BUDGET = MIN_IMAGE_PIXELS
 /** Encoded-byte target for one deterministic model-request image; the smallest quality-ladder output is used when no quality fits. */
 export const DEFAULT_REQUEST_IMAGE_TARGET_BYTES = 2 * 1024 * 1024
 /**
@@ -32,7 +32,7 @@ export const DEFAULT_REQUEST_IMAGE_TARGET_BYTES = 2 * 1024 * 1024
 export const REQUEST_IMAGE_MAX_DIMENSION = 4096
 
 /**
- * Resolve the encoded-byte target one Kinetick model route applies to every request image.
+ * Resolve the encoded-byte target one DeepSeek model route applies to every request image.
  * @param model - Advertised model route and its optional image overrides.
  * @returns the route's encoded-byte target.
  * @internal
@@ -74,7 +74,7 @@ function textOnlyPrice(block: ImageBlock): LlmImageRequestPrice {
 }
 
 /**
- * Build the request-image pricing for one Kinetick route from a validated
+ * Build the request-image pricing for one DeepSeek route from a validated
  * connection snapshot. Uncatalogued and text-only models price every
  * occurrence as its deterministic text substitution; image-capable models
  * price an offloaded occurrence as its placeholder text and a retained one by

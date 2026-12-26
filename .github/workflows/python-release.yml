@@ -22,15 +22,15 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).
+  KH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.KH_LEGACY_TYPESCRIPT_COMPILER }}
 
 jobs:
   build:
-    name: Build Linux wheels
+    name: Build six wheels
     uses: ./.github/workflows/build-exe-for-python-sdk.yml
     with:
-      targets: node24-linux-x64,node24-linux-arm64
+      targets: node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64
       release: true
 
   python-compat:

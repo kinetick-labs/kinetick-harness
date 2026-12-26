@@ -3,8 +3,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { getKhRuntimeVersion, initProfile, readProfileVersionExemptions } from '@kinetick-labs/kh-app-boot'
-import { PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
+import { getDshRuntimeVersion, initProfile, readProfileManifest, readProfileVersionExemptions } from '@kinetick-labs/kh-app-boot'
+import { DEFAULT_PROFILE_BUNDLES, PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import { runPluginCommand, runProfilePnpm } from '@kinetick-labs/kh-plugin-manager/operations'
 import { runPlugin } from '../src/plugin.ts'
 
@@ -32,7 +32,7 @@ function fixture() {
 
 it('requires explicit acknowledgement, grants only the exact pair, lists and revokes it without pnpm', async () => {
   const { dir, stdout, stderr } = fixture()
-  const runtime = getKhRuntimeVersion()
+  const runtime = getDshRuntimeVersion()
   expect(await runPlugin('test', ['allow-version', '@example/plugin@1.2.3', '--kh-version', runtime, '--accept-risk'])).toBe(0)
   expect(stderr.mock.calls.map(call => call[0]).join('')).toMatchInlineSnapshot(`
     "kh: warning: allowing incompatible plugin versions can break the application or corrupt data. Approval applies only to the exact package and KH versions.
@@ -59,16 +59,20 @@ it.each([
   ['version-exemptions', 'extra'],
 ])('rejects malformed or unacknowledged exemption command %j', async (...arguments_) => {
   const { dir, stderr } = fixture()
-  const args = arguments_.map(value => value === 'CURRENT' ? getKhRuntimeVersion() : value)
+  const args = arguments_.map(value => value === 'CURRENT' ? getDshRuntimeVersion() : value)
   expect(await runPlugin('test', args)).toBe(1)
   expect(stderr).toHaveBeenCalled()
   expect(existsSync(join(dir, 'compatibility.json'))).toBe(false)
   expect(runPluginCommand).not.toHaveBeenCalled()
 })
 
-it('uses shipped profile defaults when listing a missing profile', async () => {
-  fixture()
-  expect(await runPlugin('web', ['version-exemptions'])).toBe(0)
+it.each([
+  ['web', PROFILE_TEMPLATES.web.bundles],
+  ['custom', DEFAULT_PROFILE_BUNDLES],
+] as const)('initializes the expected bundles when listing exemptions for %s', async (profile, bundles) => {
+  const { home } = fixture()
+  expect(await runPlugin(profile, ['version-exemptions'])).toBe(0)
+  expect(readProfileManifest(profile, join(home, 'profiles', profile)).kh?.profile?.bundles).toEqual(bundles)
   expect(runPluginCommand).not.toHaveBeenCalled()
 })
 
@@ -128,10 +132,10 @@ it.each([
   ['revoke-version', 'example-plugin@1.2.3', '--kh-version', 'CURRENT'],
 ])('requires Desktop initialization before %j without creating a profile', async (...arguments_) => {
   const { home, stderr } = fixture()
-  const args = arguments_.map(value => value === 'CURRENT' ? getKhRuntimeVersion() : value)
+  const args = arguments_.map(value => value === 'CURRENT' ? getDshRuntimeVersion() : value)
   expect(await runPlugin('desktop', args)).toBe(1)
   expect(stderr.mock.calls.map(call => call[0]).join('')).toMatchInlineSnapshot(`
-    "kh: Error: Open KinetickHarness Desktop once to initialize its profile, then fully quit it before running kh plugin --profile desktop.
+    "kh: Error: Open Kinetick Harness Desktop once to initialize its profile, then fully quit it before running kh plugin --profile desktop.
     "
   `)
   expect(existsSync(join(home, 'profiles', 'desktop'))).toBe(false)
@@ -142,7 +146,7 @@ it.each([
 it('runs Desktop package operations under the shared writer lock with bundled pnpm', async () => {
   const { home } = fixture()
   const dir = join(home, 'profiles', 'desktop')
-  initProfile(dir, PROFILE_TEMPLATES.web!.bundles)
+  initProfile(dir, PROFILE_TEMPLATES.web.bundles)
   const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
   const packageManager = { command: '/installation/electron', args: ['/installation/pnpm.mjs'], env: { ELECTRON_RUN_AS_NODE: '1' } }
   vi.mocked(runProfilePnpm).mockImplementation(async (context, args, options) => {
@@ -163,9 +167,9 @@ it('runs Desktop package operations under the shared writer lock with bundled pn
 it('applies version approvals to the existing Desktop profile without replacing its bundle selection', async () => {
   const { home } = fixture()
   const dir = join(home, 'profiles', 'desktop')
-  initProfile(dir, PROFILE_TEMPLATES.web!.bundles)
+  initProfile(dir, PROFILE_TEMPLATES.web.bundles)
   const manifest = readFileSync(join(dir, 'package.json'), 'utf8')
-  const runtime = getKhRuntimeVersion()
+  const runtime = getDshRuntimeVersion()
   expect(await runPlugin('desktop', ['allow-version', 'example-plugin@1.2.3', '--kh-version', runtime, '--accept-risk'])).toBe(0)
   expect(readProfileVersionExemptions(dir)).toEqual({ 'example-plugin@1.2.3': [runtime] })
   expect(await runPlugin('desktop', ['version-exemptions'])).toBe(0)

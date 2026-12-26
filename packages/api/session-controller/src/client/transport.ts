@@ -12,6 +12,7 @@ import type {
   SessionPage,
   SessionPageRequest,
   SessionProjectionBaseline,
+  SessionWireHeader,
 } from '../types.ts'
 import { tailPageStart } from './sessions/buffered-pages.ts'
 import { historyEntries, historyRecordFirstSeq, historyRecordLastSeq, historyRecords } from './sessions/history-records.ts'
@@ -21,7 +22,6 @@ import { assertSessionWireEvent } from './session-wire-event.ts'
 
 export {
   SESSION_SEARCH_RESULT_LIMIT,
-  SESSION_SEARCH_SNIPPET_MAX_CODE_POINTS,
 } from '../types.ts'
 
 /** Pagination fields bound to an already-addressed Session journal. */
@@ -32,6 +32,7 @@ export type SessionRemote = ClientRemote['session']
 
 /** Opening metadata carried only by a follow snapshot, never by loadOlder pages. */
 interface SessionJournalPage extends SessionPage {
+  readonly header?: SessionWireHeader
   readonly projections?: SessionProjectionBaseline
   readonly assistantStream?: SessionAssistantStreamBaseline
 }
@@ -217,6 +218,7 @@ export class SessionEventStream extends RemoteJournalStream<
           type: 'opened',
           cursor: frame.cursor,
           page: {
+            header: frame.header,
             records: frame.records,
             hasMore: frame.hasMore,
             projections: frame.projections,
@@ -254,7 +256,7 @@ export class SessionEventStream extends RemoteJournalStream<
       this.buffered.records = buffered.slice(0, start)
       return { records: buffered.slice(start), hasMore: start > 0 || this.buffered.hostHasMore }
     }
-    const result = await this.remote.session.page(
+    const result = await this.remote.session.events(
       { address: this.address, throughSeq, ...request },
       signal,
     )

@@ -6,7 +6,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, createUnpublishedSession, MemorySessionDataService, replaySessionFixture } from '@kinetick-labs/kh-agent-loop-testkit'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SessionStore from '@kinetick-labs/kh-session-store'
@@ -161,7 +161,7 @@ describe('loop-owned request freezing', () => {
 
   it('retries freezing an identity whose previous traversal failed', async () => {
     const { ctx } = await harness(new MockAdapter([textResponse('done')]))
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('freeze-failure'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('freeze-failure'), { provider: 'mock', model: 'mock' })
     const message = agent.session.append('user/message', createUserMessage({
       content: [{ type: 'text', text: 'history' }], source: { kind: 'user' },
     }), { surfaceOp: 'append' }).data
@@ -212,7 +212,7 @@ describe('loop-owned request freezing', () => {
       requests.push(request)
       return registered ? next() : (async function* () { yield* textResponse('virtual') })()
     })
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('headers'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('headers'), { provider: 'mock', model: 'mock' })
     await send(agent, 'first')
     await send(agent, 'second')
     expect(errors).toEqual([])
@@ -230,7 +230,7 @@ describe('loop-owned request freezing', () => {
 
   it('keeps the live request signal mutable and observes cancellation after dispatch', async () => {
     const { ctx } = await harness(new MockAdapter(['hang']))
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('cancel-freeze'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('cancel-freeze'), { provider: 'mock', model: 'mock' })
     const started = Promise.withResolvers<GenerateOptions>()
     ctx.on('llm/stream', (request, next) => { started.resolve(request); return next() })
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'go' }], source: { kind: 'user' } }))

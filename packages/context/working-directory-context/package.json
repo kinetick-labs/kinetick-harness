@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-working-directory-context",
-  "description": "Required runtime context naming the Session's current working directory",
-  "version": "0.2.3-alpha.6",
+  "description": "Session working directory validation and runtime context",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -34,8 +34,12 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -47,12 +51,12 @@
     "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
-    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
     "@kinetick-labs/kh-tool-registry-native": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*"

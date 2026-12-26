@@ -27,7 +27,7 @@ async function fixture() {
     const agent: Agent = {
       id: session.id, session, ctx: fiber.ctx, options: {}, status: 'idle',
       model: unsupportedModel(),
-      inbox: unsupportedInbox(), send() {}, followup() {}, inject() {}, cancel() {},
+      inbox: unsupportedInbox(), send() {}, followup() {}, inject() {}, wake() {}, cancel() {},
       steer: () => ({ outcome: Promise.resolve({ status: 'rejected' as const }) }),
       runMaintenance: task => task(new AbortController().signal),
       whenIdle: () => Promise.resolve(undefined),
@@ -342,6 +342,7 @@ describe('Session browser resource ownership', () => {
     await expect(resources.get(b.agent)).rejects.toMatchObject(browserError('BROWSER_OWNER_NOT_LIVE', 'not a live browser owner'))
   })
 })
+
 
 it('reports early disposal cleanup failure while retaining the owned resource', async () => {
   const { ctx, owner } = await fixture()

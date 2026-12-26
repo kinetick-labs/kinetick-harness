@@ -15,7 +15,10 @@ import { SessionAlreadyOwnedError } from '@kinetick-labs/kh-session-persistence'
 import type { SessionObservation } from '@kinetick-labs/kh-session-query'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiSessionAgentController, ApiSessionCwdConflict } from '../src/agent.ts'
+import {
+  ApiSessionAgentController,
+  ApiSessionCwdConflict,
+} from '../src/agent.ts'
 import { attachStoredSession, installSessionReadTestServices, mountTestPersistence, storeSession } from './test-remote.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

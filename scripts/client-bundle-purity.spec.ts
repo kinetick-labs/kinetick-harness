@@ -219,7 +219,7 @@ describe('static Client dependency delivery', () => {
 
   it('leaves third-party imports and lazy imports external for the final shell build', async () => {
     const root = fixture([
-      'import {marker} from "ordinary-library"',
+      'import { marker } from "ordinary-library"',
       'export { marker }',
       'export const load = () => import("ordinary-library/lazy")',
     ].join('\n'))
@@ -468,6 +468,7 @@ describe('client bundle purity gate', () => {
     expect(resolveId('@kinetick-labs/kh-util-time')).toBeNull()
     expect(resolveId('@kinetick-labs/kh-util-values')).toBeNull()
     expect(resolveId('@kinetick-labs/kh-util-code-language')).toBeNull()
+    expect(resolveId('@kinetick-labs/kh-util-text-secrets')).toBeNull()
     expect(resolveId('@kinetick-labs/kh-token-meter/client')).toBeNull()
     expect(() => resolveId('@kinetick-labs/kh-token-meter')).toThrow(/purity/)
     expect(() => resolveId('@kinetick-labs/kh-token-meter/client/internal')).toThrow(/purity/)
@@ -477,8 +478,9 @@ describe('client bundle purity gate', () => {
     expect(() => resolveId('@kinetick-labs/kh-host-open-in-app')).toThrow(/purity/)
     expect(resolveId('@kinetick-labs/kh-plugin-manager/registry')).toBeNull()
     expect(resolveId('@kinetick-labs/kh-plugin-manager/grammar')).toBeNull()
+    expect(resolveId('@kinetick-labs/kh-plugin-manager/catalog')).toBeNull()
     expect(() => resolveId('@kinetick-labs/kh-plugin-manager/grammar/internal')).toThrow(/purity/)
-    expect(resolveId('@kinetick-labs/kh-api-session-controller/client/directories')).toBeNull()
+    expect(() => resolveId('@kinetick-labs/kh-api-session-controller/client/directories')).toThrow(/purity/)
     expect(() => resolveId('@kinetick-labs/kh-api-session-controller/client')).toThrow(/purity/)
     expect(() => resolveId('@kinetick-labs/kh-plugin-manager')).toThrow(/purity/)
     expect(() => resolveId('@kinetick-labs/kh-plugin-manager/registry/internal')).toThrow(/purity/)

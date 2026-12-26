@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-subagent-control",
   "description": "Shared messaging, interruption, and child discovery tools for subagents",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -54,6 +54,7 @@
     "@kinetick-labs/kh-agent-loop": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",

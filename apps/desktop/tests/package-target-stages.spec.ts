@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -27,8 +27,8 @@ vi.mock('../scripts/native-package-builds.mjs', () => ({
   nativeBuildEnvironment: vi.fn((arch: string, environment: NodeJS.ProcessEnv) => ({ ...environment, VSCMD_ARG_TGT_ARCH: arch })),
 }))
 
-const buildHelper = '--dir packages/computer-use/cua-windows run build:native:x64'
-const buildCaptureHelper = '--dir packages/computer-use/app-cast run build:native --arch x64'
+const buildHelper = (arch: string) => `--dir packages/computer-use/cua-windows run build:native:${arch}`
+const buildCaptureHelper = (arch: string) => `--dir packages/computer-use/app-cast run build:native --arch ${arch} --output-directory ../cua-windows/native/bin/win-${arch}`
 
 // Keep the real orchestration and manifest reads; this suite owns no release directories or subprocesses.
 vi.mock('node:fs', async importOriginal => ({
@@ -66,32 +66,41 @@ it.each([false, true])('smokes the local Linux payload after packaging with dir=
   expect(writeFileSync).not.toHaveBeenCalled()
 })
 
-it('builds the official Linux AppImage and smokes it without publishing an update feed', async () => {
+it('builds the official Linux AppImage and records its selected feed after smoke', async () => {
   const { run, stages } = supervisor()
   await packageTarget(parseDesktopPackageInvocation([], 'linux', 'x64'), { ...environment, KH_DESKTOP_UPDATE_CHANNEL: 'develop' }, run)
   expect(stages[0]).toBe('run build:official')
   expect(stages.at(-1)).toBe('exec tsx scripts/smoke-packaged-runtime.ts')
-  expect(writeFileSync).not.toHaveBeenCalled()
+  expect(writeFileSync).toHaveBeenCalledWith(expect.stringContaining('linux-x64-release.json.tmp'),
+    expect.stringContaining('feeds/linux-x64/'))
 })
 
-it.each(['mac-arm64', 'mac-x64', 'win-x64'] as const)('builds %s native addons before package and runtime preparation in every signing mode', async (target) => {
+it.each([
+  ['mac-arm64', 'darwin', 'arm64', 'arm64'], ['mac-x64', 'darwin', 'arm64', 'x64'],
+  ['win-x64', 'win32', 'x64', 'x64'], ['win-arm64', 'win32', 'x64', 'arm64'],
+] as const)('builds %s native addons before package and runtime preparation in every signing mode', async (target, platform, host, arch) => {
   for (const mode of [undefined, '--unsigned', '--prepare-only']) {
     const { run, stages } = supervisor()
-    const invocation = parseDesktopPackageInvocation([target, ...(mode === undefined ? [] : [mode])],
-      target === 'win-x64' ? 'win32' : 'darwin', target === 'win-x64' ? 'x64' : 'arm64')
+    const invocation = parseDesktopPackageInvocation([target, ...(mode === undefined ? [] : [mode])], platform, host)
     await packageTarget(invocation, environment, run)
-    const native = `run build:native --arch ${invocation.target.arch}`
-    expect(stages.filter(stage => stage.startsWith('run build'))).toEqual([
-      mode === '--unsigned' ? 'run build --profile local' : 'run build:official', native,
-    ])
+    const native = `run build:native --arch ${arch}`
+    const workspace = mode === '--unsigned' ? 'run build --profile local' : 'run build:official'
+    expect(stages.filter(stage => stage.startsWith('run build'))).toEqual([workspace, native])
+    expect(run.run.mock.calls.filter(([, , , options]) => options.env.KH_SKIP_CUA_HELPER_BUILD === '1')
+      .map(([stage]) => stage)).toEqual([workspace])
     const pack = mode === '--unsigned' ? 'exec tsx apps/desktop/scripts/pack-local-packages.ts' : 'run release:pack'
     const packIndex = stages.findIndex(stage => stage.startsWith(pack))
     expect(stages.indexOf(native)).toBeLessThan(packIndex)
-    if (target === 'win-x64') {
-      expect(stages.slice(0, packIndex)).toEqual(expect.arrayContaining([buildHelper, buildCaptureHelper]))
-      const capture = run.run.mock.calls.find(([stage]) => stage === buildCaptureHelper)!
-      expect(capture[3].env).toMatchObject({ VSCMD_ARG_TGT_ARCH: 'x64' })
+    if (platform === 'win32') {
+      const captureStage = buildCaptureHelper(arch)
+      expect(stages.slice(0, packIndex)).toEqual(expect.arrayContaining([buildHelper(arch), captureStage]))
+      const capture = run.run.mock.calls.find(([stage]) => stage === captureStage)!
+      expect(capture[3].env).toMatchObject({ VSCMD_ARG_TGT_ARCH: arch })
       expect(capture[3].env).not.toHaveProperty('KH_DESKTOP_WINDOWS_TOKEN_PIN')
+      // Helpers built earlier for the other CPU must not reach this package.
+      for (const provider of ['cua-windows', 'app-cast']) {
+        expect(rmSync).toHaveBeenCalledWith(resolve(import.meta.dirname, '../../../packages/computer-use', provider, 'native/bin'), { recursive: true, force: true })
+      }
     } else {
       expect(stages.some(stage => stage.startsWith('--dir packages/experimental/'))).toBe(false)
     }
@@ -239,7 +248,7 @@ it('initializes shared storage only after acquiring the preflight stage lock', a
   await packageTarget(parseDesktopPackageInvocation(['win-x64'], 'win32', 'x64'), environment, run)
 })
 
-it.each(['preflight:windows-signing', 'run build:official', 'run build:native --arch x64', buildHelper, buildCaptureHelper, 'run sign:primary-runtime', 'run prepare:kh --defer-runtime-smoke', 'run sign:primary-runtime --kh',
+it.each(['preflight:windows-signing', 'run build:official', 'run build:native --arch x64', buildHelper('x64'), buildCaptureHelper('x64'), 'run sign:primary-runtime', 'run prepare:kh --defer-runtime-smoke', 'run sign:primary-runtime --kh',
   'exec tsx scripts/smoke-packaged-runtime.ts',
   'exec electron-builder --config electron-builder.config.mjs --win --x64 --publish never'])
 ('never continues or records a release after %s fails', async (failure) => {

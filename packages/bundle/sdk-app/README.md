@@ -5,6 +5,7 @@ kind: "package-bundle"
 
 # `@kinetick-labs/kh-sdk-app`
 
+
 ## Summary
 
 The SDK stdio application as a `kh` profile bundle over [`kh-base`](../base/README.md). It inherits the base's disabled module-HMR policy; its patch mounts an app-owned zero-option command provider, and starts [`kh-sdk-jsonrpc-server`](../../sdk/server/README.md) only after that provider accepts the invocation. `kh --profile sdk --help` therefore writes help and exits without claiming stdin or stdout. The standalone [`sdk-minimal`](../sdk-minimal/README.md) bundle reuses the same startup provider with its own profile name.
@@ -54,7 +55,7 @@ The profile inherits the base system prompt, including the `You are an AI agent 
 
 #### Token effect
 
-The profile adds a coding-persona sentence, the mounted tool definitions and guidance, and logged runtime-context and time messages. The `plugin_manager` description and parameter schema add input tokens even when an operation cannot be approved; an embedding that does not use plugin management can disable its row. The `cordis_inspect` schema adds one tool definition; query results enter the transcript only when the model calls it. The `kh-doc` catalog entry adds about 125 heuristic tokens to the first request; its instructions and references enter context only when the model loads the skill. Each managed MCP server adds its tool definitions and instructions.
+The SDK profile mounts [progress-updates](../../context/progress-updates/README.md) to request brief updates before work begins and at natural checkpoints. The profile adds the coding-persona sentence, the progress-update instructions, the mounted tool definitions and guidance, and logged runtime-context and time messages. The `plugin_manager` description and parameter schema add input tokens even when an operation cannot be approved; an embedding that does not use plugin management can disable its row. The `cordis_inspect` schema adds one tool definition; query results enter the transcript only when the model calls it. The `kh-doc` catalog entry adds about 125 heuristic tokens to the first request; its instructions and references enter context only when the model loads the skill. Each managed MCP server adds its tool definitions and instructions.
 
 #### KV Cache effect
 
@@ -74,6 +75,7 @@ Enabling `plugin_manager` changes the tool-schema prefix from earlier SDK versio
 - **Configuration changes require restart** — the `sdk-app` bundle disables HMR in YAML so one stdio connection never observes a replacement server or Agent dependency. The [`sdk-preset` profile](../sdk-preset/README.md) switches HMR back on.
 - **MCP servers can miss the first prompt** — the profile sets `sdk-jsonrpc-server.startupWaitMs` to 5000, so `initialize` waits at most 5 seconds for managed servers in their first connection attempt; a profile patch can change it, and `0` skips the wait. A server still connecting after that, or added later, joins the tool list when it connects, so earlier requests reach the model without its tools.
 - **No OAuth authorization in the SDK** — starting an authorization requires a Web server; authorize the server in Desktop with the same KH home, or configure a header template instead.
+
 
 <a id="dev-note"></a>
 ### Dev Note

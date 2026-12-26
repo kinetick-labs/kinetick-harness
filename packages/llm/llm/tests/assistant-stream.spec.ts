@@ -1,7 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
-import { AssistantStreamAccumulator, BlockAssembler, type ToolCallId, assembleAssistantStream, assistantStreamChunks, assistantStreamFirstTokenTime, assistantStreamHasVisibleContent, assistantStreamHasVisibleText, chunkHasVisibleText, expandAssistantStream, isTokenDelta, isVisibleChunk, joinAssistantStreamText, lastAssistantStreamChunk, runFirstTokenTime, runFirstVisibleTime } from '@kinetick-labs/kh-llm'
-import type { AssistantStreamRecord, AssistantStreamRun, StreamChunk, TimedStreamChunk } from '@kinetick-labs/kh-llm'
+import {
+  AssistantStreamAccumulator,
+  BlockAssembler,
+  type ToolCallId,
+  assembleAssistantStream,
+  assistantStreamChunks,
+  assistantStreamFirstTokenTime,
+  assistantStreamHasVisibleContent,
+  assistantStreamHasVisibleText,
+  chunkHasVisibleText,
+  expandAssistantStream,
+  isTokenDelta,
+  isVisibleChunk,
+  joinAssistantStreamText,
+  lastAssistantStreamChunk,
+  runFirstTokenTime,
+  runFirstVisibleTime,
+} from '@kinetick-labs/kh-llm'
+import type { AssistantStreamRecord, AssistantStreamRun, ProviderRequestId, ProviderTraceId, StreamChunk, TimedStreamChunk } from '@kinetick-labs/kh-llm'
 
 describe('AssistantStreamAccumulator', () => {
   it('keeps delta boundaries and timestamps while compacting one attempt', () => {
@@ -67,6 +84,21 @@ describe('AssistantStreamAccumulator', () => {
     expect(expandAssistantStream(second)).toHaveLength(3)
     expect(Object.isFrozen(first)).toBe(true)
     expect(Object.isFrozen((first[0] as { texts: readonly string[] }).texts)).toBe(true)
+  })
+
+  it('keeps the response identifiers of a finish chunk through the durable record', () => {
+    const finish: TimedStreamChunk = {
+      time: 20,
+      chunk: {
+        type: 'finish', reason: { kind: 'stop' },
+        requestId: brandString<ProviderRequestId>('request-1'), traceId: brandString<ProviderTraceId>('trace-1'),
+      },
+    }
+    const accumulator = new AssistantStreamAccumulator()
+    accumulator.push(finish)
+
+    expect(accumulator.snapshot()).toStrictEqual([{ type: 'chunk', ...finish }])
+    expect(expandAssistantStream(accumulator.snapshot())).toStrictEqual([finish])
   })
 
   it('detaches raw records while expanding durable input', () => {

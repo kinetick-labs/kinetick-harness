@@ -1,4 +1,4 @@
-/** Signed out with empty local caches, enabling voice input offers Kinetick sign-in or local setup without starting installation. */
+/** Signed out with empty local caches, enabling voice input offers DeepSeek sign-in or local setup without starting installation. */
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
@@ -20,7 +20,9 @@ it('offers sign-in or local setup when a signed-out user enables the voice plugi
   const page = await newEnglishPage(browser), tripwire = watchConsole(page)
   await page.goto(scaffold.authenticatedUrl)
   await page.getByRole('button', { name: 'Plugins', exact: true }).click()
-  const toggle = page.getByRole('switch', { name: 'Enable Voice input', exact: true })
+  await page.getByRole('button', { name: 'Voice input', exact: true }).click()
+  const detail = page.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-voice-input-bundle"]')
+  const toggle = detail.getByRole('switch', { name: 'Enable Voice input', exact: true })
   await toggle.waitFor()
   expect(await toggle.getAttribute('aria-checked')).toBe('false')
   const dialog = page.getByRole('dialog', { name: 'Prepare speech recognition', exact: true })
@@ -32,9 +34,9 @@ it('offers sign-in or local setup when a signed-out user enables the voice plugi
   await dialog.waitFor({ state: 'hidden' })
   expect(await toggle.getAttribute('aria-checked')).toBe('true')
   const card = page.locator('[data-plugin-package="@kinetick-labs/kh-experimental-voice-input-bundle"]')
-  expect(await card.getByRole('status').textContent()).toBe('')
+  expect(await card.getAttribute('data-enabled')).toBe('true')
   await toggle.click()
-  await page.getByRole('switch', { name: 'Enable Voice input', exact: true, checked: false }).click()
+  await detail.getByRole('switch', { name: 'Enable Voice input', exact: true, checked: false }).click()
   await dialog.getByRole('button', { name: 'Download local model', exact: true }).click()
   await page.getByRole('button', { name: 'Download and prepare', exact: true }).waitFor()
   expect(await dialog.count()).toBe(0)
@@ -42,7 +44,7 @@ it('offers sign-in or local setup when a signed-out user enables the voice plugi
   expect(await page.getByText('Audio is recognized on the machine running KH. If models need downloading, that machine must be able to reach the selected source and its file services. Configure a proxy on that machine if needed.', { exact: true }).count()).toBe(1)
   const source = page.getByLabel('Model download source', { exact: true })
   expect(await source.inputValue()).toBe('')
-  expect(await source.getByRole('option').allTextContents()).toEqual(['Automatic (recommended)', 'Hugging Face', 'HF-Mirror'])
+  expect(await source.getByRole('option').allTextContents()).toEqual(['Automatic (recommended)', 'Hugging Face', 'HF-Mirror (China mirror)'])
   await compareOrRefreshGolden(fileURLToPath(new URL('./expected/voice-source-auto.expected.md', import.meta.url)),
     await captureStableAria(page, '[data-speech-provider="sensevoice-local"]', scaffold.workspaceCwd), webSnapshotMode())
   await source.selectOption('https://hf-mirror.com')

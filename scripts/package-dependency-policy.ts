@@ -63,7 +63,9 @@ const DUPLICATE_SAFE_PACKAGES: readonly string[] = [
   '@kinetick-labs/kh-typert-protocol',
   '@kinetick-labs/kh-util-code-language',
   '@kinetick-labs/kh-util-crypto',
+  '@kinetick-labs/kh-util-text-detection',
   '@kinetick-labs/kh-util-text-search',
+  '@kinetick-labs/kh-util-text-secrets',
   '@kinetick-labs/kh-util-values',
 ]
 
@@ -83,6 +85,7 @@ const SAFE_HOST_DEPENDENCY_EXPORTS = {
   // Builds a dispatcher from the resolved proxy policy; the caller owns and closes it.
   '@kinetick-labs/kh-http-proxy': ['createRouteDispatcher'],
   // Stateless host metadata reads over node:os and fixed system commands; each call owns its child processes.
+  '@kinetick-labs/kh-host-environment': ['collectEnvironment'],
   // Only read the caller's Context or make structural calls on the caller's launch snapshot; the fallback creates a
   // plain object on the spot, and neither function checks class identity or keeps module state.
   '@kinetick-labs/kh-launch-environment': ['launchEnvironmentOf', 'launchedThroughSsh'],
@@ -110,16 +113,15 @@ const SAFE_HOST_DEPENDENCY_EXPORTS = {
 const PEER_REQUIRED_HOST_EXPORTS = {
   // A native group registers its children in the running Loader’s entry tree.
   '@deepseek-ai/cordis-plugin-loader': ['Group'],
-  // Agent notifications must use the installed Agent and scope dispatch implementation; a side conversation's
-  // setup installs model selection into the installed Agent scope.
-  '@kinetick-labs/kh-agent': ['emitAgentEvent', 'installModelSelection'],
+  // Agent notifications must use the installed Agent and scope dispatch implementation.
+  '@kinetick-labs/kh-agent': ['emitAgentEvent'],
+  // Task declarations and selection use the profile's installed auxiliary service.
+  '@kinetick-labs/kh-auxiliary-model': ['AuxiliaryModel'],
   // File queries and launches use the Host's installed desktop integration.
   '@kinetick-labs/kh-native-command': [
     'canOpenNativePath', 'nativeFileManager', 'nativeFileApplications', 'openNativeFileApplication',
     'openNativeAssociatedPath', 'revealNativePath',
   ],
-  // Profile settings must match the installed Node provider's configuration schema.
-  '@kinetick-labs/kh-ptc-runtime-node/configuration': ['resolvePersistentExecution'],
   // CUA mounts the installed provider and shares registry error classes with PTC.
   '@kinetick-labs/kh-ptc-runtime-node': ['default'],
   '@kinetick-labs/kh-tool-registry-ptc': ['PtcToolRegistry'],
@@ -133,11 +135,12 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   '@kinetick-labs/kh-credentials': ['credentialKey'],
   // The two login issuers share the directory's display fields and requested browser hints.
   '@kinetick-labs/kh-device-hub/identity': ['newDeviceId', 'readBrowserDeviceDetails', 'BROWSER_DEVICE_HINTS'],
-  // `instanceof` checks need the translator's own class instance.
-  '@kinetick-labs/kh-experimental-translator': ['TranslationError'],
-  // Stateless; a safe classification would turn the forge panel's forge and worktree peers into dependencies.
+  // The controller shares the installed translator's error identity and provider migration rules.
+  '@kinetick-labs/kh-experimental-translator': ['default', 'TranslationError'],
+  // Stateless; a safe classification would turn the forge panel's forge peer into a dependency.
   '@kinetick-labs/kh-experimental-forge': ['changeRequestKey'],
-  '@kinetick-labs/kh-experimental-worktree': ['generatedWorktreeName', 'CREATED_RECORD', 'createdWorktreeSchema'],
+  // `instanceof` checks need the worktree service's own class instance.
+  '@kinetick-labs/kh-experimental-worktree': ['WorktreeError'],
   // Stateless; the injected WebServer remains a peer. The adaptive directory picker's boot resolution hands only a
   // scalar address text to isLoopbackHost, a pure predicate; it shares no WebServer instance through it.
   '@kinetick-labs/kh-host-webserver': ['isLoopbackHost', 'normalizeBindAddress'],
@@ -150,16 +153,16 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   // The forge panel matches ctx.fs failures with `instanceof FsError`.
   '@kinetick-labs/kh-fs': ['FsError'],
   '@kinetick-labs/kh-scope': ['carrierKeyOf', 'createScope', 'scopeChainOf', 'scopeOf', 'scopeTarget'],
-  // The Kinetick chat importer writes its seed header with the installed Session format version.
-  // The side conversation's fork seed and offsets follow the installed Session log's event validation.
+  // The DeepSeek chat importer writes its seed header with the installed Session format version.
+  // The side conversation's log offsets follow the installed Session log's event validation.
   // The Session Store declares the definition package as a peer: it checks, folds, and forks logs with the installed copy.
   '@kinetick-labs/kh-session': [
-    'SESSION_FORMAT_VERSION', 'SessionLogOffset', 'buildForkSeed',
+    'SESSION_FORMAT_VERSION', 'SessionLogOffset',
     'MESSAGE_PROJECTION_EVENT_TYPES', 'SessionSeq', 'assertSourceEventReferences', 'checkSessionLog',
     'deriveEventMessage', 'needsInheritedSeedMarker', 'validateSessionEventData', 'validateSurfaceMetadata',
   ],
   // appendPluginRecord writes through the Session class's private log; pluginRecordOf is stateless.
-  // The Kinetick chat importer validates its seed with the installed Session log validation before storing it.
+  // The DeepSeek chat importer validates its seed with the installed Session log validation before storing it.
   '@kinetick-labs/kh-session-store': ['appendPluginRecord', 'pluginRecordOf', 'validateSessionLog'],
   '@kinetick-labs/kh-session-persistence': ['SessionPersistenceNotFoundError'],
   // The side conversation's fork matches a missing source with `instanceof` against the installed query's error class.

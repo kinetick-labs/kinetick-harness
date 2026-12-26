@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import SubagentRuntime, { NO_START_CAPABILITIES, type SubagentResult } from '@kinetick-labs/kh-subagent'
@@ -72,7 +72,7 @@ async function setupWith(adapter: MockAdapter | GatedAdapter) {
   await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
   await ctx.plugin(tool)
   ctx.llm.registerAdapter(['mock'], adapter)
-  const parent = await ctx.agentLoop.create(brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
+  const parent = await createTestAgent(ctx, brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
   parkParent(ctx, parent)
   return { ctx, parent, adapter }
 }

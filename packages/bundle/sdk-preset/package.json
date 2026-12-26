@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-preset",
   "description": "The kh SDK preset profile bundle: the Web agent presets over the SDK application",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -77,6 +77,7 @@
     "@kinetick-labs/kh-tool-present": "workspace:*",
     "@kinetick-labs/kh-tool-pwsh": "workspace:*",
     "@kinetick-labs/kh-tool-pwsh-persistent": "workspace:*",
+    "@kinetick-labs/kh-tool-registry-native": "workspace:*",
     "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
     "@kinetick-labs/kh-tool-schedule": "workspace:*",
     "@kinetick-labs/kh-tool-skill": "workspace:*",
@@ -84,8 +85,7 @@
     "@kinetick-labs/kh-tool-subagent-control": "workspace:*",
     "@kinetick-labs/kh-tool-todo": "workspace:*",
     "@kinetick-labs/kh-tool-web": "workspace:*",
-    "@kinetick-labs/kh-tool-workflow": "workspace:*",
-    "@kinetick-labs/kh-workflow-ptc": "workspace:*"
+    "@kinetick-labs/kh-working-directory-context": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

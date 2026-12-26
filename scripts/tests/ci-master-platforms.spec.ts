@@ -17,7 +17,6 @@ interface Job {
   with?: Record<string, unknown>
   secrets?: Record<string, string>
   steps?: Array<{ name?: string; run?: string; if?: string; uses?: string; with?: Record<string, unknown> }>
-  env?: Record<string, unknown>
   'runs-on'?: string | string[]
   'continue-on-error'?: boolean
 }
@@ -25,7 +24,6 @@ interface Job {
 interface Workflow {
   on: Record<string, unknown>
   jobs: Record<string, Job>
-  concurrency?: Record<string, unknown>
 }
 
 function workflow(name: string): Workflow {
@@ -38,7 +36,7 @@ function commands(job: Job): string[] {
 
 // These boolean/string cases share Actions and JavaScript semantics. GitHub
 // supplies status functions; this probe is not a general Actions interpreter.
-function evaluateCondition(expression: string, cancelled: boolean, results: string[], event = 'pull_request'): boolean {
+function evaluateCondition(expression: string, cancelled: boolean, results: string[], event = 'pull_request', ref = 'refs/pull/42/merge'): boolean {
   const source = expression.trim().replace(/^[$][{][{]|[}][}]$/g, '')
     .replaceAll('needs.*.result', 'results')
   return runInNewContext(source, {
@@ -46,11 +44,11 @@ function evaluateCondition(expression: string, cancelled: boolean, results: stri
     always: () => true,
     contains: (values: string[], value: string) => values.includes(value),
     results,
-    github: { event_name: event },
+    github: { event_name: event, ref },
   }, { timeout: 1000 }) as boolean
 }
 
-const verdicts = [['ci.yml', 'all-checks-passed'], ['ci-python.yml', 'python-checks-passed']] as const
+const verdicts = [['ci.yml', 'all-checks-passed'], ['ci-windows.yml', 'windows-checks-passed'], ['ci-python.yml', 'python-checks-passed']] as const
 
 describe('master-only platform scheduling', () => {
   it.each(verdicts.flatMap(([file, job]) => ['success', 'failure', 'skipped', 'cancelled'].map(result => [file, job, result] as const)))(
@@ -63,7 +61,8 @@ describe('master-only platform scheduling', () => {
       expect(condition).toContain('!cancelled()')
       expect(evaluateCondition(condition, false, results)).toBe(true)
       expect(evaluateCondition(condition, true, results)).toBe(false)
-      expect(evaluateCondition(condition, false, results, 'push')).toBe(false)
+      expect(evaluateCondition(condition, false, results, 'push', 'refs/heads/master')).toBe(true)
+      expect(evaluateCondition(condition, false, results, 'push', 'refs/heads/topic')).toBe(false)
       const failureStep = aggregate.steps!.find(step => step.name === 'Fail if any needed job did not succeed')!
       expect(evaluateCondition(failureStep.if!, false, results)).toBe(result !== 'success')
       expect(failureStep.run).toContain('exit 1')
@@ -75,48 +74,57 @@ describe('master-only platform scheduling', () => {
     expect(evaluateCondition(workflow('ci.yml').jobs['all-checks-passed']!.if as string, true, ['success'])).toBe(false)
   })
 
-  it('keeps the required Python PR verdict and its Linux x64 target in CI Python', () => {
+  it('keeps the required Python verdict on pull requests and master pushes in CI Python', () => {
     const pr = workflow('ci-python.yml')
-    expect(Object.keys(pr.on)).toEqual(['pull_request'])
+    expect(Object.keys(pr.on).sort()).toEqual(['pull_request', 'workflow_call'])
     expect(pr.jobs['python-runtime']).toMatchObject({
-      if: "github.event_name == 'pull_request'",
+      if: "github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')",
       uses: runtimeBuilder,
-      with: { ci: true, targets: 'node24-linux-x64' },
+      with: { ci: true },
     })
+    const targets = pr.jobs['python-runtime']!.with!.targets as string
+    const selectTargets = (event: string, ref = 'refs/pull/42/merge'): unknown => runInNewContext(
+      targets.trim().replace(/^[$][{][{]|[}][}]$/g, ''),
+      { github: { event_name: event, ref } },
+      { timeout: 1000 },
+    )
+    expect(selectTargets('pull_request')).toBe('node24-linux-x64,node24-win-x64')
+    expect(selectTargets('push', 'refs/heads/master')).toBe('node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64')
     expect(pr.jobs.windows).toBeUndefined()
     expect(JSON.stringify(pr.jobs)).not.toMatch(/wine-windows-gates|check:windows-wine/)
     const aggregate = pr.jobs['python-checks-passed']!
     expect(aggregate.needs).toContain('python-runtime')
     expect(aggregate.needs).not.toContain('windows')
     expect(aggregate.needs!.every(id => id in pr.jobs)).toBe(true)
-    expect(aggregate.if).toBe("${{ !cancelled() && github.event_name == 'pull_request' }}")
+    expect(aggregate.if).toBe("${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')) }}")
     expect(aggregate.steps).toContainEqual(expect.objectContaining({
       if: "contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')",
     }))
-    expect(workflow('ci.yml').jobs['python-runtime']).toBeUndefined()
+    for (const file of ['ci.yml', 'ci-windows.yml']) {
+      expect(workflow(file).jobs['python-runtime']).toBeUndefined()
+    }
   })
 
-  it('runs the deferred Python carrier on master pushes with fail-loud API credentials', () => {
+  it('reuses CI Python on master pushes with the full five-target runtime matrix and API credentials', () => {
     const master = workflow('ci-master.yml')
     expect(master.on.push).toEqual({ branches: ['master'] })
     expect(Object.keys(master.on).sort()).toEqual(['push', 'workflow_dispatch'])
-    const runtime = master.jobs['python-runtime']!
-    expect(runtime).toMatchObject({
+    const python = master.jobs['python']!
+    expect(python).toMatchObject({
       if: masterPush,
-      uses: runtimeBuilder,
-      with: { ci: true, targets: 'node24-linux-arm64' },
+      uses: './.github/workflows/ci-python.yml',
       secrets: { DEEPSEEK_API_KEY_EXTERNAL: '${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}' },
     })
-    expect(runtime.needs).toBeUndefined()
-    expect(runtime['continue-on-error']).toBeUndefined()
+    expect(master.jobs['python-runtime']).toBeUndefined()
+    expect(python.needs).toBeUndefined()
+    expect(python['continue-on-error']).toBeUndefined()
+    const pr = workflow('ci-python.yml')
+    expect(pr.on.workflow_call).toBeDefined()
+    expect((pr.on.workflow_call as { secrets?: Record<string, unknown> }).secrets)
+      .toHaveProperty('DEEPSEEK_API_KEY_EXTERNAL')
     const builder = workflow('build-exe-for-python-sdk.yml')
-    expect(builder.concurrency?.['cancel-in-progress']).toBe(
-      '${{ !inputs.release }}',
-    )
     const build = builder.jobs.build!
-    expect(build.env).toEqual({ REAL_API_KEY_CONFIGURED: "${{ secrets.DEEPSEEK_API_KEY_EXTERNAL != '' }}" })
-    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test')!
-    expect(preflight.if).toContain("env.REAL_API_KEY_CONFIGURED == 'true'")
+    const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test (POSIX)')!
     expect(preflight.if).toContain('inputs.ci')
     expect(preflight.if).toContain("github.event_name != 'pull_request'")
     expect(preflight.if).toContain('github.event.pull_request.head.repo.fork')
@@ -124,7 +132,7 @@ describe('master-only platform scheduling', () => {
     expect(preflight.run).toContain('exit 1')
   })
 
-  it('keeps the master carrier inventory Linux-only and Wine-free', () => {
+  it('runs Wine once on hosted master CI and seeds its own apt cache', () => {
     const master = workflow('ci-master.yml')
     const wine = master.jobs.windows!
     expect(wine).toMatchObject({
@@ -155,13 +163,13 @@ describe('master-only platform scheduling', () => {
     expect(process.env.npm_execpath).toBe(previous)
   })
 
-  it('retains the Linux release matrix independently of CI scheduling', () => {
+  it('retains the complete release matrix independently of CI scheduling', () => {
     const release = workflow('python-release.yml')
     const calls = Object.values(release.jobs).filter(job => job.uses === runtimeBuilder)
     expect(calls).toHaveLength(1)
     expect(calls[0]!.with).toMatchObject({
       release: true,
-      targets: 'node24-linux-x64,node24-linux-arm64',
+      targets: 'node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64',
     })
   })
 })

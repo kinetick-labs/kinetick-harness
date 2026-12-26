@@ -3,12 +3,12 @@ import { Context } from '@deepseek-ai/cordis'
 import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import { agentEvents } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { GoalId } from '@kinetick-labs/kh-goal/types'
 import GoalService from '@kinetick-labs/kh-goal'
 import type { GoalView } from '@kinetick-labs/kh-goal'
-import { createUserMessage, LlmAdapter, LlmError } from '@kinetick-labs/kh-llm'
+import { createUserMessage, LlmAdapter, LlmError  } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, StreamChunk } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
@@ -104,7 +104,7 @@ async function harness(script: ScriptEntry[]): Promise<Harness> {
   await ctx.plugin(AgentLoop, {})
   const adapter = new ScriptedAdapter(script)
   ctx.llm.registerAdapter(['mock'], adapter)
-  const agent = await ctx.agentLoop.create(brandString<SessionId>(`goal-session-${Math.random()}`), {
+  const agent = await createTestAgent(ctx, brandString<SessionId>(`goal-session-${Math.random()}`), {
     provider: 'mock',
     model: 'mock',
   })
@@ -234,7 +234,7 @@ describe('same-session goal driving', () => {
     await ctx.plugin(AgentLoop, {})
     const adapter = new ScriptedAdapter([textResponse('after resume')])
     ctx.llm.registerAdapter(['mock'], adapter)
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('goal-session-hot-load'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('goal-session-hot-load'), { provider: 'mock', model: 'mock' })
     const created = ctx.goals.create(agent, { objective: 'wait for a human', maxGoalRounds: 1 })
 
     await ctx.plugin(goalSession)
@@ -643,7 +643,7 @@ describe('same-session goal driving', () => {
     ])
     // The llm-retry shape: schedule one retry for the failed goal-round request.
     let retried = false
-    test.ctx.on('agent/request-error', async (_payload) => {
+    test.ctx.on('agent/request-finish', async (_payload) => {
       if (!retried) {
         retried = true
         return { kind: 'retry' }
@@ -713,7 +713,7 @@ describe('same-session goal driving', () => {
       textResponse('goal round ran'),
     ])
     let retried = false
-    test.ctx.on('agent/request-error', async (_payload) => {
+    test.ctx.on('agent/request-finish', async (_payload) => {
       if (!retried) {
         retried = true
         return { kind: 'retry' }

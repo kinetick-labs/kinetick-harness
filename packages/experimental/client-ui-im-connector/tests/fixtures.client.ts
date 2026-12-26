@@ -6,7 +6,7 @@ import { vi, type Mock } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
-import type { WorkspaceId, WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
+import type { EnvironmentId, WorkspaceId, WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type { DispatchChoiceReaders, ImBotsStream, ImBotsStreamOpener, ImConnectorRemote } from '../src/client/model.ts'
 import type {
   ImBotId, ImBotReadinessView, ImBotView, ImConnectorSnapshot, ImProvisionFrame, ImProvisionStart,
@@ -76,7 +76,7 @@ export function fakeRemote(): FakeRemote {
   const provision = vi.fn((_request: ImProvisionStart, _signal?: AbortSignal) => streamOf<ImProvisionFrame>([{ kind: 'created', bot }]))
   const face: ImConnectorRemote = { watch, create, update, setSecret, removeBot: remove, check, provision }
   const presets = vi.fn<DispatchChoiceReaders['presets']>(async () => [{ id: 'im', name: 'IM' }])
-  const providers = vi.fn<DispatchChoiceReaders['providers']>(async () => [{ id: 'deepseek', name: 'Kinetick', models: [{ id: 'v4', name: 'V4' }] }])
+  const providers = vi.fn<DispatchChoiceReaders['providers']>(async () => [{ id: 'deepseek', name: 'DeepSeek', models: [{ id: 'v4', name: 'V4' }] }])
   const choices: DispatchChoiceReaders = { presets, providers }
   return { face, choices, presets, providers, watch, create, update, setSecret, remove, check, provision }
 }
@@ -146,7 +146,7 @@ export function fakeHost(initial: ImConnectorSnapshot = snapshot) {
 export function workspaceStore(items: readonly { path: string; title: string }[] = [{ path: '/repo', title: 'Repo' }]) {
   const snapshot: WorkspaceSnapshot = {
     items: items.map((item, index) => ({
-      workspaceId: brandString<WorkspaceId>(`ws-${String(index)}`), path: item.path, title: item.title, sessionIds: [],
+      workspaceId: brandString<WorkspaceId>(`ws-${String(index)}`), defaultEnvironmentId: brandString<EnvironmentId>(`env-${String(index)}`), path: item.path, title: item.title, sessionIds: [],
       createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
     })),
     archivedSessionIds: [], pinnedSessionIds: [], state: 'idle', phase: 'ready', error: null,

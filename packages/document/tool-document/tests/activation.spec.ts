@@ -14,7 +14,7 @@ import { type EpochHeader, type SessionId, SessionLogOffset } from '@kinetick-la
 import * as JsonlPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import SkillRegistry from '@kinetick-labs/kh-skill'
 import * as ToolSkill from '@kinetick-labs/kh-tool-skill'
-import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
+import { executeToolFixture, stepToolNames } from '@kinetick-labs/kh-tool-testkit'
 import { projectToolSchema } from '@kinetick-labs/kh-tools'
 import { ToolStep } from '@kinetick-labs/kh-tools/pipeline'
 import * as ToolDocument from '../src/index.ts'
@@ -104,8 +104,7 @@ function admitted(ctx: Context, agent: Agent): string[] {
 /** Office tools an Agent's next step can call: its native entries, or the bindings a PTC step declares in its SDK. */
 async function callable(ctx: Context, agent: Agent): Promise<string[]> {
   const assembly = await ctx.systemPrompt.assemble({ scope: agent, agent, toolStep: ToolStep.capture(ctx.tools, agent) })
-  const sdk = assembly.sections.find(section => section.name === 'tools:sdk')?.text ?? ''
-  return NAMES.filter(name => assembly.tools.some(tool => tool.name === name) || new RegExp(`^ {2}${name}: `, 'mu').test(sdk)).sort()
+  return stepToolNames(assembly).filter(name => NAMES.includes(name))
 }
 
 describe('Office skill admission', () => {
@@ -267,8 +266,12 @@ describe('Office skill admission', () => {
     const resumed = (await next.ctx.agents.resume({ resumeSessionId: sessionId })).agent
     expect(await callable(next.ctx, resumed)).toEqual(ptc ? [] : NAMES)
     await turn(resumed)
-    const forked = await next.ctx.agents.create({ sessionId: brandString<SessionId>('office-fork'), seed,
-      inheritedEventCount: SessionLogOffset(seed.length), meta: { isSeeded: true, parentSession: sessionId } })
+    const data = await next.ctx.sessionData.create(
+      brandString<SessionId>('office-fork'),
+      { isSeeded: true, parentSession: sessionId },
+      { seed, inheritedEventCount: SessionLogOffset(seed.length) },
+    )
+    const forked = await next.ctx.agents.createFromData(data)
     expect(forked.agent.session.requestHeader()?.tools).toEqual(first.agent.session.requestHeader()?.tools)
     expect(await callable(next.ctx, forked.agent)).toEqual(ptc ? [] : NAMES)
     await turn(forked.agent)

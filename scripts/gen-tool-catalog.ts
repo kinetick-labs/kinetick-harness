@@ -41,8 +41,8 @@ import type { ImageAttachmentLimits, ImageAttachmentRef, SaveImageAttachment, St
 import UserQuestionService from '@kinetick-labs/kh-user-questions'
 import PlanModeController from '@kinetick-labs/kh-plan-mode'
 import WebRuntime from '@kinetick-labs/kh-web'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
-import * as WebKinetickApi from '@kinetick-labs/kh-web-deepseek-api'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import * as WebDeepSeekApi from '@kinetick-labs/kh-web-deepseek-api'
 import * as WebFetchLocal from '@kinetick-labs/kh-web-fetch-http'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import type { SubagentProvider } from '@kinetick-labs/kh-subagent'
@@ -64,7 +64,7 @@ import * as ToolFsSearch from '@kinetick-labs/kh-tool-fs-search'
 import * as ToolStrReplaceEditor from '@kinetick-labs/kh-tool-str-replace-editor'
 import TerminalSessionService from '@kinetick-labs/kh-terminal'
 import * as ToolPty from '@kinetick-labs/kh-tool-terminal'
-import * as ToolExecHost from '@kinetick-labs/kh-tool-exec-host'
+import * as ExecHostPolicy from '@kinetick-labs/kh-exec-host-policy'
 import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
 import * as TerminalPanel from '@kinetick-labs/kh-terminal-panel'
 import * as ToolGoal from '@kinetick-labs/kh-tool-goal'
@@ -94,10 +94,6 @@ import McpResources from '@kinetick-labs/kh-mcp-resources'
 import * as ToolSubagent from '@kinetick-labs/kh-tool-subagent'
 import * as ToolSubagentOar from '@kinetick-labs/kh-experimental-tool-subagent-oar'
 import * as ToolWeb from '@kinetick-labs/kh-tool-web'
-import WorkflowEngine from '@kinetick-labs/kh-workflow'
-import type { WorkflowRun, WorkflowStartRequest } from '@kinetick-labs/kh-workflow'
-import * as ToolRalph from '@kinetick-labs/kh-tool-ralph'
-import * as ToolWorkflow from '@kinetick-labs/kh-tool-workflow'
 import * as ToolWorkspaceDependencies from '@kinetick-labs/kh-tool-workspace-dependencies'
 import { githubSlug } from './verify-md-links.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -130,13 +126,6 @@ class CatalogAttachmentStore extends AttachmentStore {
 const root = resolve(import.meta.dirname, '..')
 const OUT = 'docs/tool-catalog.md'
 
-/** Workflow tools expose their schemas without executing a program. */
-class CatalogWorkflowEngine extends WorkflowEngine {
-  start(_request: WorkflowStartRequest): WorkflowRun {
-    throw new Error('gen-tool-catalog: workflow execution is unavailable during schema harvest')
-  }
-}
-
 /** Schema collection needs the persistence service but must never access stored Sessions. */
 class CatalogSessionPersistence extends SessionPersistence {
   create = unavailableCatalogPersistence
@@ -144,6 +133,8 @@ class CatalogSessionPersistence extends SessionPersistence {
   flush = unavailableCatalogPersistence
   stat = unavailableCatalogPersistence
   list = unavailableCatalogPersistence
+  capabilities = unavailableCatalogPersistence
+  reserveDeletion = unavailableCatalogPersistence
 }
 
 /** Schema collection does not read Workspace records or open their durable domain. */
@@ -167,7 +158,7 @@ function unavailableCatalogPersistence(): never {
 function registerCatalogSubagentProvider(ctx: Context, name: string): void {
   const provider: SubagentProvider = {
     name,
-    capabilities: { agentOptions: true, agentPreset: true, outputSchema: true, depthLimit: true },
+    capabilities: { agentOptions: true, agentPreset: true, depthLimit: true },
     inheritsParentContext: false,
     start: () => Promise.reject(new Error('tool-catalog provider cannot start a child')),
     // Declared so consumers configured for continuable background mode mount.
@@ -495,19 +486,19 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'glob and grep are unconditional discovery tools that spawn the packaged ripgrep binary (`@vscode/ripgrep`) through ctx.subprocess as ordinary foreground calls (never background jobs) — no host `rg` install and no shell layer. The catalog uses `sampleOverCapGlobResults: true`; deployments must choose that behavior explicitly. Capped results save the complete formatted list through the optional ctx.spillStore backend; returned locators are follow-up-readable/searchable when the backend exposes local paths in co-located deployments.',
   },
   {
-    pkg: '@kinetick-labs/kh-tool-exec-host',
-    dir: 'tool-exec-host',
+    pkg: '@kinetick-labs/kh-exec-host-policy',
+    dir: 'exec-host-policy',
     source: {
-      change_host: 'packages/experimental/tool-exec-host/src/change-host.ts',
-      list_host: 'packages/experimental/tool-exec-host/src/list-host.ts',
+      change_host: 'packages/experimental/exec-host-policy/src/change-host.ts',
+      list_host: 'packages/experimental/exec-host-policy/src/list-host.ts',
     },
-    requires: ['ctx.tools', 'ctx.execHosts', 'ctx.sessionProjections', 'ctx.systemPrompt', 'ctx.workingDirectory', 'a calling Agent (change_host)'],
+    requires: ['ctx.tools', 'ctx.execHosts', 'ctx.sessionProjections', 'ctx.systemPrompt', 'ctx.workingDirectory', 'ctx.fs', 'a calling Agent (change_host)'],
     writes: ['tool/call', 'workspace-root/change', 'tool/result'],
     async mount(ctx) {
       await ctx.plugin(ExecHostRegistry)
-      await ctx.plugin(ToolExecHost, ToolExecHost.Config({ allowHostSwitch: true }))
+      await ctx.plugin(ExecHostPolicy, ExecHostPolicy.Config({}))
     },
-    note: 'In the switch style, `allowHostSwitch: true` registers `list_host` and `change_host`; the catalog opts in. With the flag off, the switch-style mount registers neither tool, but Host plugins can still select a host through `ctx.toolExecHosts`. The `parameter` and `prefix` styles register neither tool and add a host parameter or prefixed copies to the tools that support execution hosts.',
+    note: 'The switch style registers `list_host` and `change_host`, and offers them only to an Agent whose Session may use more than one machine; a Host plugin records those machines through `ctx.execHostPolicy`. The `parameter` and `prefix` styles register neither tool and add a host parameter or prefixed copies to the tools that support execution hosts.',
   },
   {
     pkg: '@kinetick-labs/kh-tool-terminal',
@@ -587,21 +578,6 @@ const TOOL_PACKAGES: ToolPackage[] = [
       'The lsp tool keeps provider selection and language-server subprocesses behind ctx.lsp, so its model-visible schema stays stable across providers. Requires a registered provider (e.g. `@kinetick-labs/kh-lsp-stdio`) at runtime; without one, a query returns the structured `LSP_UNAVAILABLE` error rather than changing the schema.',
   },
   {
-    pkg: '@kinetick-labs/kh-tool-ralph',
-    dir: 'tool-ralph',
-    source: 'packages/experimental/tool-ralph/src/index.ts',
-    requires: ['ctx.tools', 'ctx.workflowEngine', 'ctx.subagents', 'ctx.systemPrompt', 'a calling Agent (exec.agent parents every fresh round)'],
-    writes: ['tool/call', 'tool/result', 'workflow and child session events during execution'],
-    async mount(ctx) {
-      await ctx.plugin(SubagentRuntime)
-      registerCatalogSubagentProvider(ctx, 'mock')
-      await ctx.plugin(CatalogWorkflowEngine)
-      await ctx.plugin(ToolRalph, { subagentProvider: 'mock' })
-    },
-    note:
-      'A fixed foreground workflow starts one fresh structured child per round; the model selects only the immutable objective and an optional round cap.',
-  },
-  {
     pkg: '@kinetick-labs/kh-tool-skill',
     dir: 'tool-skill',
     source: 'packages/skill/tool-skill/src/index.ts',
@@ -635,7 +611,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
     pkg: '@kinetick-labs/kh-tool-session-query',
     dir: 'tool-session-query',
     source: 'packages/experimental/tool-session-query/src/index.ts',
-    requires: ['ctx.tools', 'ctx.systemPrompt', 'ctx.sessionQuery', 'ctx.agents', 'a calling Agent for workspace authority'],
+    requires: ['ctx.tools', 'ctx.systemPrompt', 'ctx.sessionQuery', 'ctx.sessionSearch', 'ctx.agents', 'a calling Agent for workspace authority'],
     writes: ['tool/call', 'tool/result'],
     async mount(ctx) {
       await ctx.plugin(SessionStore)
@@ -644,7 +620,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolSessionQuery)
     },
     note:
-      'The five read-only tools hide provider cursors and authorize every result from the immutable calling agent session. The package is opt-in; compositions that need enforced deadlines or bounded inline output also mount the generic timeout or spill policies.',
+      'The two search tools call ctx.sessionSearch and the three trace and read tools call ctx.sessionQuery; all five authorize every result from the immutable calling agent session. The package is opt-in; compositions that need enforced deadlines or bounded inline output also mount the generic timeout or spill policies.',
   },
   {
     pkg: '@kinetick-labs/kh-experimental-tool-subagent-oar',
@@ -790,19 +766,6 @@ const TOOL_PACKAGES: ToolPackage[] = [
     note: 'Enabled through the Change requests & worktrees bundle on Web and Desktop; other profiles can select the standalone bundle. `enter_worktree` moves the Session into the worktree a name selects in the pool of the checkout it works in, creating a new branch and checkout from a pinned local commit under existing write permissions when none has that name. `exit_worktree` returns the Session to the checkout it came from; the branch and checkout remain.',
   },
   {
-    pkg: '@kinetick-labs/kh-tool-workflow',
-    dir: 'tool-workflow',
-    source: 'packages/workflow/tool-workflow/src/index.ts',
-    requires: ['ctx.tools', 'ctx.workflowEngine', 'ctx.systemPrompt', 'a calling Agent (exec.agent parents the script children)'],
-    writes: ['tool/call', 'tool/result'],
-    async mount(ctx) {
-      await ctx.plugin(SubagentRuntime)
-      registerCatalogSubagentProvider(ctx, 'mock')
-      await ctx.plugin(CatalogWorkflowEngine)
-      await ctx.plugin(ToolWorkflow)
-    },
-  },
-  {
     pkg: '@kinetick-labs/kh-tool-workspace-dependencies',
     dir: 'tool-workspace-dependencies',
     source: 'packages/skill/tool-workspace-dependencies/src/index.ts',
@@ -821,12 +784,12 @@ const TOOL_PACKAGES: ToolPackage[] = [
     writes: ['tool/call', 'tool/result'],
     async mount(ctx) {
       // Mount search and fetch providers so both tools register. Their schemas
-      // do not depend on provider identity or availability. The Kinetick
+      // do not depend on provider identity or availability. The DeepSeek
       // provider starts only beside the authentication service.
       await ctx.plugin(AgentRegistry)
       await ctx.plugin(WebRuntime)
-      await ctx.plugin(KinetickAuth)
-      await ctx.plugin(WebKinetickApi)
+      await ctx.plugin(DeepSeekAuth)
+      await ctx.plugin(WebDeepSeekApi)
       await ctx.plugin(WebFetchLocal)
       await ctx.plugin(ToolWeb)
     },

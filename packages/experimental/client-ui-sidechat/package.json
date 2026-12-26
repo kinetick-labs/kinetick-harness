@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-client-ui-sidechat",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "description": "Branch the conversation at its current point into a side conversation that opens in the right Sidebar",
   "type": "module",
   "repository": {
@@ -61,7 +61,7 @@
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-resources",
         "@kinetick-labs/kh-client-shortcuts",
-        "@kinetick-labs/kh-client-ui-commands",
+        "@kinetick-labs/kh-client-commands",
         "@kinetick-labs/kh-client-ui-chat",
         "@kinetick-labs/kh-client-ui-context-menu",
         "@kinetick-labs/kh-client-ui-conversation",
@@ -82,7 +82,6 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*"
@@ -107,7 +106,6 @@
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
-    "@kinetick-labs/kh-client-ui-commands": "workspace:*",
     "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",

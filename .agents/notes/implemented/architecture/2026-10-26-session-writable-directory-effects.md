@@ -2,6 +2,9 @@
 
 Status: implemented
 
+
+The rejection of invalid extra paths below covers the directories a caller registers. [`kh-session-environment`](2026-12-07-session-environment-profiles.md) registers only those directories of a saved environment that exist under their own physical path and names the same ones to the model, so it requests no invalid grant. The decisions below stay active.
+
 ## Problem
 
 Memory plugins need agent writes outside the workspace without granting every Session the same directory. Deployment-wide roots cannot express a plugin enabled for only one Session or a grant that ends when that plugin unloads.

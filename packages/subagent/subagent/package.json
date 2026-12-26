@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-subagent",
   "description": "Abstract subagent seam (ctx.subagents): named-provider registry for delegating to child agents",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -66,6 +66,7 @@
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
@@ -115,12 +116,12 @@
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
-    "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-user-approval": "workspace:*",
@@ -134,6 +135,7 @@
     "@kinetick-labs/kh-fs-sandbox": "workspace:*",
     "@kinetick-labs/kh-tool-fs": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
+    "@kinetick-labs/kh-exec-host": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*"
   }

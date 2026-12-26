@@ -123,7 +123,6 @@
     "@kinetick-labs/kh-tool-subagent-control": "workspace:*",
     "@kinetick-labs/kh-tool-todo": "workspace:*",
     "@kinetick-labs/kh-tool-web": "workspace:*",
-    "@kinetick-labs/kh-tool-workflow": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-typert-loader": "workspace:*",
     "@kinetick-labs/kh-typert-registry": "workspace:*",
@@ -135,7 +134,6 @@
     "@kinetick-labs/kh-web-fetch-http": "workspace:*",
     "@kinetick-labs/kh-web-rustxng": "workspace:*",
     "@kinetick-labs/kh-web-search-deepseek": "workspace:*",
-    "@kinetick-labs/kh-workflow-ptc": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-working-directory-context": "workspace:*"
   },

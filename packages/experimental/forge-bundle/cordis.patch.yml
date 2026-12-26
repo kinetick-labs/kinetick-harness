@@ -3,6 +3,8 @@
       name: '@kinetick-labs/kh-experimental-worktree'
     - id: tool-worktree
       name: '@kinetick-labs/kh-experimental-tool-worktree'
+    - id: worktree-ui
+      name: '@kinetick-labs/kh-client-ui-worktree'
     - id: forge
       name: '@kinetick-labs/kh-experimental-forge'
     - id: forge-github

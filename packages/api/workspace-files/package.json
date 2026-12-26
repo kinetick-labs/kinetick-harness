@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-workspace-files",
   "description": "Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace, plus verified native desktop opening over desktopFiles",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -54,10 +54,11 @@
   "license": "MIT",
   "dependencies": {
     "@kinetick-labs/kh-deque": "workspace:*",
+    "@kinetick-labs/kh-fs-exec-host": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@kinetick-labs/kh-util-ripgrep": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",
-    "zod": "4.6.6",
-    "@kinetick-labs/kh-util-ripgrep": "workspace:*"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -82,9 +83,11 @@
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-subprocess-local": "workspace:*",
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-exec-host": "workspace:*",
+    "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
-    "@kinetick-labs/kh-working-directory": "workspace:*",
-    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+    "@kinetick-labs/kh-working-directory": "workspace:*"
   },
   "files": [
     "locale/*.json",

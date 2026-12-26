@@ -9,7 +9,12 @@ import SessionStore from '@kinetick-labs/kh-session-store'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createSessionTestController, installSessionReadTestServices, mountTestPersistence, storeSession } from './test-remote.ts'
+import {
+  createSessionTestController,
+  installSessionReadTestServices,
+  mountTestPersistence,
+  storeSession,
+} from './test-remote.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const defaults = {

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-skill",
   "description": "Web skill references and the dedicated skill tool row",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -34,7 +34,7 @@
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-renderer",
         "@kinetick-labs/kh-client-ui-tool",
-        "@kinetick-labs/kh-client-ui-input-trigger",
+        "@kinetick-labs/kh-client-input-trigger",
         "@kinetick-labs/kh-api-remotes",
         "@kinetick-labs/kh-client-ui-sidebar-right"
       ],
@@ -57,7 +57,7 @@
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
-    "@kinetick-labs/kh-client-ui-input-trigger": "workspace:*",
+    "@kinetick-labs/kh-client-input-trigger": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-client-ui-tool": "workspace:*",
@@ -70,6 +70,7 @@
     "@kinetick-labs/kh-client-ui-sidebar-right": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-util-text-search": "workspace:*"
   },
   "files": [

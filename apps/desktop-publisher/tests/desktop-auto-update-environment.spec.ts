@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { desktopBuildRecordFilename, desktopWebsiteInstallerUrl, desktopUpdateMetadataFilename, resolveDesktopAutoUpdateConfig, resolveDesktopAutoUpdateEnvironment, resolveDesktopAutoUpdateTarget, resolveDesktopUploadConfig } from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
+import {
+  desktopBuildRecordFilename,
+  desktopWebsiteInstallerUrl,
+  desktopUpdateMetadataFilename,
+  resolveDesktopAutoUpdateConfig,
+  resolveDesktopAutoUpdateEnvironment,
+  resolveDesktopAutoUpdateTarget,
+  resolveDesktopUploadConfig,
+} from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
 
 const RELEASE_ID = '0123456789abcdef0123456789abcdef'
 
@@ -17,7 +25,7 @@ describe('desktop auto-update environment', () => {
     expect(() => resolveDesktopAutoUpdateConfig(environment, 'darwin', 'arm64')).toThrow(/DOWNLOAD_TEST_RELEASE_ID/u)
   })
 
-  it.each([['darwin', 'arm64', 'mac-arm64'], ['darwin', 'x64', 'mac-x64'], ['win32', 'x64', 'win-x64']] as const)
+  it.each([['darwin', 'arm64', 'mac-arm64'], ['darwin', 'x64', 'mac-x64'], ['win32', 'x64', 'win-x64'], ['win32', 'arm64', 'win-arm64']] as const)
   ('uses one test release directory for %s %s feeds and binaries', (platform, arch, target) => {
     expect(resolveDesktopAutoUpdateConfig({ DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com',
       DOWNLOAD_TEST_RELEASE_ID: RELEASE_ID }, platform, arch)).toMatchObject({
@@ -103,7 +111,8 @@ describe('desktop auto-update environment', () => {
       KH_DESKTOP_AUTO_UPDATE_ENV: 'staging',
     })).toThrow(/test.*production/u)
     expect(resolveDesktopAutoUpdateTarget('linux', 'x64')).toBe('linux-x64')
-    expect(() => resolveDesktopUploadConfig({ KH_DESKTOP_AUTO_UPDATE_ENV: 'production' }, 'linux', 'x64')).toThrow(/unsupported target/u)
+    expect(() => resolveDesktopAutoUpdateTarget('linux', 'arm64')).toThrow()
+    expect(desktopWebsiteInstallerUrl('linux-x64')).toBe('https://download.deepseek.com/desktop/kh-latest-linux-x64.AppImage')
     expect(desktopBuildRecordFilename('linux-x64')).toBe('linux-x64-release.json')
   })
 
@@ -131,11 +140,12 @@ it.each([
   ['mac-arm64', 'kh-latest-macos-arm64.dmg'],
   ['mac-x64', 'kh-latest-macos-x64.dmg'],
   ['win-x64', 'kh-latest-windows-x64.exe'],
+  ['win-arm64', 'kh-latest-windows-arm64.exe'],
 ] as const)('uses the production origin for website target %s', (target, filename) => {
   expect(desktopWebsiteInstallerUrl(target)).toBe(`https://download.deepseek.com/desktop/${filename}`)
 })
 
-it.each([['darwin', 'arm64', 'mac-arm64', 'stable-mac.yml'], ['darwin', 'x64', 'mac-x64', 'stable-mac.yml'], ['win32', 'x64', 'win-x64', 'stable.yml']] as const)
+it.each([['darwin', 'arm64', 'mac-arm64', 'stable-mac.yml'], ['darwin', 'x64', 'mac-x64', 'stable-mac.yml'], ['win32', 'x64', 'win-x64', 'stable.yml'], ['win32', 'arm64', 'win-arm64', 'stable.yml']] as const)
 ('routes stable metadata and binaries separately for %s %s', (platform, arch, target, filename) => {
   const config = resolveDesktopAutoUpdateConfig({ KH_DESKTOP_AUTO_UPDATE_ENV: 'production', KH_DESKTOP_UPDATE_CHANNEL: 'stable' }, platform, arch)
   expect(config.channel).toBe('stable')
@@ -147,7 +157,7 @@ it.each([['darwin', 'arm64', 'mac-arm64', 'stable-mac.yml'], ['darwin', 'x64', '
 
 
 it.each(['stable', 'develop', 'nightly'] as const)('isolates %s binaries while preserving feed paths', (channel) => {
-  for (const [platform, arch, target] of [['darwin', 'arm64', 'mac-arm64'], ['win32', 'x64', 'win-x64']] as const) {
+  for (const [platform, arch, target] of [['darwin', 'arm64', 'mac-arm64'], ['win32', 'x64', 'win-x64'], ['win32', 'arm64', 'win-arm64']] as const) {
     const config = resolveDesktopAutoUpdateConfig({ KH_DESKTOP_AUTO_UPDATE_ENV: 'production',
       KH_DESKTOP_UPDATE_CHANNEL: channel }, platform, arch)
     expect(config.keyPrefix).toBe(`kh-desk/feeds/${target}`)

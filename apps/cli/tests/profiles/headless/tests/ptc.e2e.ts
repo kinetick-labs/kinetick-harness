@@ -14,14 +14,14 @@ import type { ToolExecutionResult } from '@kinetick-labs/kh-tools'
 import type { Agent } from '@kinetick-labs/kh-agent'
 
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { LocalBashExecutor } from '@kinetick-labs/kh-bash-local'
 import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import NodeRuntime, { type Config as NodeRuntimeConfig } from '@kinetick-labs/kh-ptc-runtime-node'
 import Sandbox from '@kinetick-labs/kh-sandbox-local'
 import SandboxPolicy from '@kinetick-labs/kh-sandbox-policy'
@@ -44,13 +44,8 @@ const PERSONA = 'You are a coding agent. You work by writing TypeScript programs
 const WORKSPACE_PROBE = 'dragonfruit-8675309'
 
 /** Node runtime program formats the keyless cases run under; their programs end with inspect, so both formats accept them unchanged. */
-const PTC_MODES = [
-  { mode: 'per-call', config: { executionMode: 'per-call' } },
-  { mode: 'scoped REPL', config: { executionMode: 'persistent-in-memory', replScoped: true } },
-] as const satisfies readonly { mode: string; config: NodeRuntimeConfig }[]
-type PtcMode = typeof PTC_MODES[number]
-/** The with-key model cases keep function-body programs. */
-const PER_CALL: PtcMode = PTC_MODES[0]
+const SCOPED_REPL = { mode: 'scoped REPL', config: {} } as const satisfies { mode: string; config: NodeRuntimeConfig }
+type PtcMode = typeof SCOPED_REPL
 
 let ctx: Context | undefined
 let workdir: string | undefined
@@ -73,13 +68,13 @@ async function ptcModeHarness(cwd: string): Promise<Context> {
     tools: { mode: 'ptc' },
   })
   await harness.plugin(AgentLoop, {})
-  await harness.plugin(KinetickAuth)
+  await harness.plugin(DeepSeekAuth)
   await harness.plugin(LlmDeepSeek)
   if (harness.get('subprocess') === undefined) await harness.plugin(LocalSubprocessRuntime)
   await harness.plugin(BashEnvPlugin)
   await harness.plugin(LocalBashExecutor, { cwd, timeoutMs: 30_000 })
   await harness.plugin(ToolBash)
-  await mountRuntime(harness, PER_CALL)
+  await mountRuntime(harness, SCOPED_REPL)
   return harness
 }
 
@@ -94,9 +89,9 @@ async function workspacePtcModeHarness(): Promise<Context> {
   await harness.plugin(ToolFs)
   await harness.plugin(AgentInstructions, { maxBytes: 65536 })
   await harness.plugin(AgentLoop, {})
-  await harness.plugin(KinetickAuth)
+  await harness.plugin(DeepSeekAuth)
   await harness.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })
-  await mountRuntime(harness, PER_CALL)
+  await mountRuntime(harness, SCOPED_REPL)
   return harness
 }
 
@@ -171,7 +166,8 @@ async function backgroundPtcModeHarness(mode: PtcMode, cwd: string): Promise<Con
   return harness
 }
 
-describe.each(PTC_MODES)('PTC mode typed values ($mode): keyless real-process contracts', (mode) => {
+describe('PTC mode typed values (scoped REPL): keyless real-process contracts', () => {
+  const mode = SCOPED_REPL
   it('returns formatted read content from inspect through the real outer run_code result', async () => {
     workdir = await realpath(await mkdtemp(join(tmpdir(), 'kh-ptc-inspect-read-')))
     const path = join(workdir, 'a.txt')
@@ -398,7 +394,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('PTC mode: real model writes a pr
   it('collapses the wire tool list to [run_code], bridges sub-calls, and returns curated output', async () => {
     workdir = await mkdtemp(join(tmpdir(), 'kh-ptc-e2e-'))
     ctx = await ptcModeHarness(workdir)
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('e2e-ptc'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' }, { cwd: workdir })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('e2e-ptc'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' }, { cwd: workdir })
 
     agent.followup(createUserMessage({
       content: [{

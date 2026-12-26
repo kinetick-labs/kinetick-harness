@@ -1,10 +1,13 @@
+import { AuxiliaryModel } from '@kinetick-labs/kh-auxiliary-model'
+import * as ModelSlot from '@kinetick-labs/kh-auxiliary-model/slot'
+import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import SessionTitleService from '@kinetick-labs/kh-session-title'
@@ -20,12 +23,12 @@ afterEach(async () => {
   await Promise.all(contexts.splice(0).map(ctx => ctx.fiber.dispose()))
 })
 
-describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with real Kinetick API', () => {
+describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with real DeepSeek API', () => {
   it('replaces the fallback with a short model title', async () => {
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(KinetickAuth)
+    await ctx.plugin(DeepSeekAuth)
     await ctx.plugin(LlmDeepSeek, { thinking: 'disabled' })
     await ctx.plugin(SessionStore)
     await ctx.plugin(PersistedSessionDataService)
@@ -42,8 +45,10 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with
       maxInputBytes: 4_096,
       maxOutputTokens: 64,
       timeoutMs: 60_000,
-      provider: 'deepseek-official',
-      model: 'deepseek-v4-flash',
+    })
+    await ctx.plugin(AuxiliaryModel)
+    await liveConfig(ctx, { ...ModelSlot, name: 'auxiliary-model-session-title' }, {
+      model: { provider: 'deepseek-official', model: 'deepseek-v4-flash' },
     })
     const session = await createLiveSession(ctx, { id: brandString<SessionId>('real-title-provider') })
     session.append('turn/start', {

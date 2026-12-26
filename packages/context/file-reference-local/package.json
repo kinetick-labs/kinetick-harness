@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-file-reference-local",
-  "description": "Local-filesystem ctx.fileReferences provider with bounded fuzzy indexes",
-  "version": "0.2.3-alpha.6",
+  "description": "ctx.fileReferences provider with bounded fuzzy indexes over the local filesystem or the selected execution host",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -32,14 +32,16 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@deepseek-ai/schemastery": "workspace:~",
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-file-reference": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
-    "@kinetick-labs/kh-working-directory": "workspace:*"
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*"
   },
   "devDependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",
@@ -55,6 +57,8 @@
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
-    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-error": "workspace:*",
+    "@kinetick-labs/kh-exec-host": "workspace:*"
   }
 }

@@ -5,13 +5,13 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
     "playwright": "^1.49.0",
     "@jridgewell/trace-mapping": "^0.3.31",
     "@xterm/headless": "^6.0.0",
     "@kinetick-labs/kh-terminal": "workspace:*",
     "@kinetick-labs/kh-subprocess": "workspace:*",
     "@kinetick-labs/kh-llm-replay": "workspace:*",
+    "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-loop": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
@@ -51,10 +51,13 @@
     "@kinetick-labs/kh-token-meter": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-util-crypto": "workspace:*",
+    "@kinetick-labs/kh-util-text-secrets": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
+    "@kinetick-labs/kh-util-workspace-path": "workspace:*",
     "@kinetick-labs/kh-workspace": "workspace:*",
     "zod": "4.6.6"
   },
   "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~"
   }
 }

@@ -1,29 +1,8 @@
 /**
- * Node half of the client module system (`kh.client` dual-face package): scans
- * the host Loader's entries for packages declaring `kh.client`, composes the
- * `window.__KH_BOOT__` entry graph (wire single source: {@link WebBootEntry}
- * in `./client/manifest.ts`) in module-graph order, serves one-or-more-plugin
- * combo scripts plus their source maps, package-local chunks, and the
- * content-revisioned `./assets/*` exports of active client packages,
- * contributes the registration facade, application preloads, bootstrap scripts,
- * and graph to the webserver's index injection table, and provides the
- * `clientModules` service (the HMR node half's registration/notification
- * face).
- *
- * Package reconciliation is incremental by Loader entry name.
- * Every cordis `internal/plugin` emission (fiber construction/disposal) marks
- * the fiber's entry name dirty; a microtask flush reconciles each dirty name
- * against the Loader entries indexed at the start of that flush. Synchronous
- * package resolution must not add or remove Loader entries during reconciliation.
- * The activation pass seeds the same pending names and flushes synchronously,
- * so initial activation and steady state share one implementation. Each
- * reconciliation reads the package manifest and the bundle metadata again,
- * so an entry that restarts after its package was reinstalled or moved
- * publishes them as they are now; an unchanged result publishes nothing and
- * does not read the bundle. The manifest package name identifies the browser
- * module; distinct active Loader sources for that package are a composition
- * error. Bundle rebuilds outside
- * an entry restart reach the graph through {@link ClientModuleRegistry.rebuilt}.
+ * Serves active client bundles and publishes their module graph. Reconcile dirty Loader names against a
+ * fixed entry snapshot. Synchronous package resolution must leave that snapshot valid. Rebuilds outside
+ * entry restarts arrive through {@link ClientModuleRegistry.rebuilt}.
+ * @see [Incremental composition](../README.md#incremental-composition)
  * @module @kinetick-labs/kh-client-modules
  */
 
@@ -42,16 +21,16 @@ import type { IndexInjection } from '@kinetick-labs/kh-host-webserver'
 import type { Principal } from '@kinetick-labs/kh-typert-protocol'
 import { PACKAGE_ASSET_SEGMENT, packageAssetMediaType } from './assets.ts'
 import { CLIENT_CHUNK_FILE } from './chunks.ts'
-import { exactPackageSpecifier, parseClientIsolation, parseKhClient, stripClientSuffix } from './client/manifest.ts'
+import { exactPackageSpecifier, parseClientIsolation, parseDshClient, stripClientSuffix } from './protocol.ts'
 import { SyncedConfigPublisher } from './config-sync.ts'
 import type {
   ClientIsolation, ClientIsolationFlags, WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph, WebBootRelease,
-} from './client/manifest.ts'
+} from './protocol.ts'
 
-export { stripClientSuffix } from './client/manifest.ts'
+export { stripClientSuffix } from './protocol.ts'
 export type {
   BootManifest, BootModuleRow, BootPluginRow, ClientIsolation, WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph, WebBootRelease,
-} from './client/manifest.ts'
+} from './protocol.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -650,7 +629,7 @@ window.__ModuleLoader__={
   for (const batch of bootstrap) {
     rows.push({ kind: 'script-src', placement: 'head', src: batch.url })
   }
-  rows.push({ kind: 'global', name: '__KH_BOOT__', value: graph })
+  rows.push({ kind: 'global', name: '__DSH_BOOT__', value: graph })
   return rows
 }
 
@@ -740,7 +719,7 @@ export class ClientModuleRegistry extends Service {
 
   /**
    * Current composed entry graph (stable object between changes), carrying the configured synced values.
-   * @returns the graph served as the owner's `window.__KH_BOOT__`.
+   * @returns the graph served as the owner's `window.__DSH_BOOT__`.
    */
   graph(): WebBootGraph {
     return this.composed
@@ -937,7 +916,7 @@ export class ClientModuleRegistry extends Service {
     const { packageName, path: pkgPath } = located
     const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as Record<string, unknown>
     const kh = pkg.kh
-    const decl = parseKhClient(
+    const decl = parseDshClient(
       packageName,
       kh !== null && typeof kh === 'object' ? (kh as Record<string, unknown>).client : undefined,
     )

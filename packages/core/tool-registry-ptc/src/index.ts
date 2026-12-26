@@ -3,12 +3,12 @@ import type { Agent } from '@kinetick-labs/kh-agent'
 import type { Context } from '@deepseek-ai/cordis'
 import type { PtcRuntime } from '@kinetick-labs/kh-ptc-runtime'
 import type { ScopeKey } from '@kinetick-labs/kh-scope'
-import { RUN_CODE_NAME, projectToolSchema } from '@kinetick-labs/kh-tools'
+import { RUN_CODE_NAME } from '@kinetick-labs/kh-tools'
 import type { ToolDefinition, ToolHostMode, ToolRegistry, ToolStep } from '@kinetick-labs/kh-tools'
 import { ToolEntries, ToolExecutionPipeline } from '@kinetick-labs/kh-tools/pipeline'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import { createRunCodeTransport, requirePtcRuntime, requireRuntimeLanguage } from './ptc.ts'
-import { renderToolsSdk } from './ts-types.ts'
+import { projectBindingSchema, renderToolsSdk } from './ts-types.ts'
 import { Config } from './config.ts'
 import { PtcCalls } from './ptc-calls.ts'
 import { CodeResetFailedError } from './errors.ts'
@@ -132,14 +132,18 @@ export class PtcToolRegistry implements ToolRegistry {
 
   /**
    * Render TypeScript declarations for the bindings a step's programs call.
+   * When the active runtime supports confinement, canonical per-call escalation
+   * parameters are omitted from inner tool declarations so escalation happens
+   * once on the outer `run_code` call.
    * @param toolStep - model step that declares this registry's entry.
    * @returns the SDK section text.
    * @throws ToolContextUnavailableError when no TypeScript runtime is available.
    */
   renderSdk(toolStep: ToolStep): string {
     const runtime = this.options.runtime ?? requirePtcRuntime(this.ctx)
+    const confine = runtime.sandboxMode !== undefined
     return renderToolsSdk(this.bindings(toolStep.agent, toolStep).map(definition => ({
-      ...projectToolSchema(definition, false),
+      ...projectBindingSchema(definition, false, confine),
       output: definition.output.schema,
     })), runtime.programFormat)
   }

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-cua-macos",
   "description": "macOS native provider for shared Computer Use application and window objects",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -29,7 +29,7 @@
     "cua-helper.json",
     "native/Package.swift",
     "native/Info.plist",
-    "native/KHComputerUse.icns",
+    "native/DSHComputerUse.icns",
     "native/build_app.py",
     "native/Sources",
     "native/tests/swift",

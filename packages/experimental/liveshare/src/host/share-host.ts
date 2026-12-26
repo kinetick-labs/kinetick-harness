@@ -6,9 +6,13 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-api-remote-access'
 import type {} from '@kinetick-labs/kh-api-session-controller'
 import type {} from '@kinetick-labs/kh-client-connection'
+import type {} from '@kinetick-labs/kh-plugin-manager'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type {} from '@kinetick-labs/kh-workspace'
-import { loadOwnerState, writeOwnerState } from './owner-persistence.ts'
+import {
+  loadOwnerState,
+  writeOwnerState,
+} from './owner-persistence.ts'
 import { normalizeRelayUrl } from './relay-url.ts'
 import { createRelayAuthority } from './relay-authority.ts'
 import { createOwnerShareOperations } from './owner-share-operations.ts'
@@ -19,23 +23,41 @@ import { activateSession, createSourceAccess, type SourceAccess } from './source
 import { LiveshareShares } from './share-remote.ts'
 import type { OwnerRelayState } from '../share-api-types.ts'
 import type { OwnerShare } from './owner-types.ts'
-import { createViewerReadService, type ViewerReadGateway, type ViewerReadService } from './viewer-read.ts'
+import {
+  createViewerReadService,
+  type ViewerReadGateway,
+  type ViewerReadService,
+} from './viewer-read.ts'
 import { createViewerAccessPolicy, readerWriteRefusal, type ViewerAccessFacts } from './viewer-access-policy.ts'
+import { channelPluginLookup } from './rpc-channel-plugin.ts'
 import { bundleTitlesOf, type BundleTitleEntry, type BundleTitleSource } from './bundle-titles.ts'
 import { createRelayTransport, processRelayEnvironment } from './relay-fetch.ts'
-import { EndpointOfferCache, readPluginMetadata, shareableViewerCatalog, type PluginGroupingReader } from './shareable-catalog.ts'
+import {
+  EndpointOfferCache,
+  readPluginMetadata,
+  shareableViewerCatalog,
+  type PluginGroupingReader,
+} from './shareable-catalog.ts'
 import type { ShareableEndpointOffer, ShareablePluginCatalog } from './viewer-capability-types.ts'
 import { shareViewerOf } from './viewer-principal.ts'
 import { loadOwnerCredential } from './owner-credential-file.ts'
 import { ForkRegistry } from './fork-registry.ts'
 import { OwnerAuthorizations } from './owner-authorization.ts'
-import { installHostForkEnforcement, type ForkEnforcementFailure, type ForkEnforcementHost, preflightForkChild } from './fork-enforcement.ts'
+import {
+  installHostForkEnforcement,
+  type ForkEnforcementHost,
+  preflightForkChild,
+} from './fork-enforcement.ts'
 import { readViewerAsset } from './viewer-assets.ts'
 import { createViewerImageReader } from './viewer-image.ts'
+import { createViewerUploadSink } from './viewer-upload.ts'
 import type { ForkShareState } from './fork-policy.ts'
 import type { ForkToolExecution } from './fork-tool-guard.ts'
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import { identityKeyOf, type IdentityActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import {
+  identityKeyOf,
+  type IdentityActor,
+} from '@kinetick-labs/kh-experimental-liveshare-protocol'
 
 export const name = 'liveshare-share-host'
 export const inject = ['connection']
@@ -402,6 +424,7 @@ export async function apply(ctx: Context, config: Config): Promise<() => Promise
   const viewerRead: ViewerReadService = createViewerReadService({
     connection,
     ...(gateway === undefined ? {} : { gateway }),
+    pluginNameOfChannel: channelPluginLookup(ctx),
     sharedSessionIds: shareId => ownerShares.get(shareId)?.sessionIds,
     forks,
     // The Relay admitted this viewer before the request reached this host, so admission is a fact
@@ -419,22 +442,18 @@ export async function apply(ctx: Context, config: Config): Promise<() => Promise
     refreshAdmission: (shareId, signal) => relay.refreshRelayAccess(shareId, signal),
     readAsset: (path, peer) => readViewerAsset(ctx, path, peer),
     readImage: createViewerImageReader(ctx),
+    upload: createViewerUploadSink(ctx),
     writeRefusal: (viewer, action, sessionId, concrete) => readerWriteRefusal(accessFacts, viewer, action, sessionId, concrete),
     accessChanged,
     // The same record the confinement answer reads, so a refusal can say why the layer is missing.
-    sourceRefusal: (shareId, sessionId) => {
-      const share = ownerShares.get(shareId)
-      /* v8 ignore next -- the refusal is only read for a share this host still publishes. */
-      if (share === undefined) return undefined
-      return sourceAccess.refusalOf(shareId, sessionId)
-    },
+    sourceRefusal: (shareId, sessionId) => sourceAccess.confinementRefusal(shareId, sessionId),
     prepareSource: sessionId => sourceAccess.prepareSourceSession(sessionId, 'prompt'),
     prepareSourceForReader: (shareId) => { sourceAccess.prepareSourceForReader(shareId) },
     // Real child enforcement: it looks up the child's own scoped context, the workspace that child was
     // granted, and the host's filesystem, and refuses to install anything while one is missing — the
     // record it writes is what opens the child's prompt gate.
-    // A write-tier share's child gets this host's bounded write; a host that cannot install it refuses
-    // the child rather than exposing the deployment's path-based tool under a wider ceiling.
+    // A write-tier share's child gets this host's bounded write when the deployment defines it; a
+    // missing or refused replacement stays unavailable behind the guard.
     enforceChild: async (childSessionId, options) =>
       installHostForkEnforcement(ctx, childSessionId, forkEnforcementHost(childSessionId, options?.write === true)),
     debug: process.env.LIVESHARE_VIEWER_DEBUG === '1',
@@ -449,19 +468,9 @@ export async function apply(ctx: Context, config: Config): Promise<() => Promise
       /* v8 ignore next -- the prompt gate reaches this only while the limit is not yet installed. */
       if (forks.enforcementInstalled(childSessionId)) return
       const record = forks.find(childSessionId)
-      // A scope that refuses a registration is a fail-closed refusal, not a throw; this carries the error
-      // it raised into the refusal the viewer reads.
-      const failure: ForkEnforcementFailure = {}
       const dispose = await installHostForkEnforcement(ctx, childSessionId,
-        forkEnforcementHost(childSessionId, record !== undefined && relay.drivableModeOf(record.shareId) === 'write'),
-        failure)
-      if (dispose === undefined) {
-        const registration = failure.registration
-        throw registration === undefined
-          ? new Error('fork execution limits are unavailable')
-          : new Error(`fork execution limits are unavailable: ${describeError(registration.error)}`,
-            { cause: registration.error })
-      }
+        forkEnforcementHost(childSessionId, record !== undefined && relay.drivableModeOf(record.shareId) === 'write'))
+      if (dispose === undefined) throw new Error('fork execution limits are unavailable')
       ctx.get('agents')?.get(childSessionId as SessionId)?.ctx.effect(() => dispose)
     },
   })
@@ -664,7 +673,7 @@ export async function apply(ctx: Context, config: Config): Promise<() => Promise
     // host's worker is still stopping its registrations, and the handshake it is finishing would
     // then overwrite the successor's registration.
     try {
-      await tunnel.dispose(() => { viewerRead.close() })
+      await tunnel.dispose(() => viewerRead.close())
       await relayTransport.close()
     } finally {
       claimReleasedByTeardown = true

@@ -9,11 +9,18 @@ import { SessionSeq, type SessionId } from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import type { SessionPersistence } from '@kinetick-labs/kh-session-persistence'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
-import { generationLogPath, logPath, scanLog, sessionDir, toHeaderLine, type JsonlCompression } from '../src/format.ts'
-import { compressZstdFrame, createZstdFrameDecoder, decompressZstdFrame, decompressZstdPrefix, scanZstdFrames, type ZstdFrameDecoder } from '../src/zstd.ts'
+import {
+  generationLogPath, logPath, scanLog, sessionDir, toHeaderLine, type JsonlCompression,
+} from '../src/format.ts'
+import {
+  compressZstdFrame, createZstdFrameDecoder, decompressZstdFrame, decompressZstdPrefix, scanZstdFrames,
+  type ZstdFrameDecoder,
+} from '../src/zstd.ts'
 import { NodePrivateZstdFrameDecoder } from '../src/zstd-private-decoder.ts'
 import { PublicZstdFrameDecoder } from '../src/zstd-public-decoder.ts'
-import { runPersistenceContract, meta, oneTurnLog, releasedV1OneTurnLog } from '../../session-persistence/tests/contract.ts'
+import {
+  runPersistenceContract, meta, oneTurnLog, releasedV1OneTurnLog,
+} from '../../session-persistence/tests/contract.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const MAGIC = Buffer.from([0x28, 0xB5, 0x2F, 0xFD])
@@ -152,16 +159,18 @@ afterEach(async () => {
 
 runPersistenceContract('jsonl-zstd', async () => {
   const root = await mkdtemp(join(tmpdir(), 'kh-jsonl-zstd-contract-'))
-  const instance = async (): Promise<{ persistence: SessionPersistence; dispose: () => Promise<void> }> => {
+  const instance = async (): Promise<{ context: Context; persistence: SessionPersistence; dispose: () => Promise<void> }> => {
     const ctx = new Context()
     const fiber = await ctx.plugin(JsonlSessionPersistence, { root })
     return {
+      context: ctx,
       persistence: ctx.sessionPersistence,
       dispose: async () => { await fiber.dispose() },
     }
   }
   const primary = await instance()
   return {
+    context: primary.context,
     persistence: primary.persistence,
     dispose: async () => {
       await primary.dispose()
@@ -447,6 +456,7 @@ describe('JsonlSessionPersistence: default Zstandard encoding', () => {
     expect(await readFile(sourcePath)).toEqual(source)
     await expect(readFile(currentPath)).rejects.toMatchObject({ code: 'ENOENT' })
   })
+
 
   it('a read rejects a present zstd artifact that carries no frame', async () => {
     const root = await freshRoot()

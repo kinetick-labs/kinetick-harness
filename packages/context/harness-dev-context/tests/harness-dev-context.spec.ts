@@ -4,10 +4,13 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
-import { createUserMessage, createMessage, LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type SystemPromptUpdate, type SystemMessage } from '@kinetick-labs/kh-llm'
+import {
+  createUserMessage, createMessage, LlmAdapter,
+  type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type SystemPromptUpdate, type SystemMessage,
+} from '@kinetick-labs/kh-llm'
 import type { SessionId, Session } from '@kinetick-labs/kh-session'
 import { renderContextSnapshot, renderPrompt } from '@kinetick-labs/kh-system-prompt'
-import type { ToolExecHostService } from '@kinetick-labs/kh-tool-exec-host'
+import type { ExecHostPolicyService } from '@kinetick-labs/kh-exec-host-policy'
 import type { WorkingDirectoryService } from '@kinetick-labs/kh-working-directory'
 import * as HarnessDevContext from '../src/index.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -19,7 +22,7 @@ const WEB_GUIDANCE = 'When the user refers to "this page", "this GUI", or "this 
   + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
   + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
   + 'Starting another server does not update this GUI. '
-  + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__KH_BOOT__. '
+  + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__DSH_BOOT__. '
   + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.'
 const WEB_PROMPT = `You are interacting with the user through the Kinetick Harness Web GUI whose URL the runtime context names. ${WEB_GUIDANCE}`
 
@@ -33,7 +36,7 @@ const LEGACY_WEB = 'You are interacting with the user through the Kinetick Harne
   + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
   + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
   + 'Starting another server does not update this GUI. '
-  + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__KH_BOOT__. '
+  + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__DSH_BOOT__. '
   + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.'
 
 /** Records every request and answers each with one short text reply. */
@@ -82,10 +85,11 @@ async function promptLoop(systemPromptUpdate: SystemPromptUpdate | undefined) {
   ctx.llm.registerAdapter([ROUTE.provider], adapter)
   await ctx.plugin(HarnessDevContext)
   const harness = await mountAgentLoopTestHarness(ctx)
-  /** Resume the Session's complete log under a new Agent, as a restarted process does. */
-  const resume = async (session: Session, id: string): Promise<Agent> => (await ctx.agents.create({
-    sessionId: brandString<SessionId>(id), agentOptions: ROUTE, seed: [...session.snapshotEvents()],
-  })).agent
+  /** Import the Session's complete log under a new Agent. */
+  const resume = async (session: Session, id: string): Promise<Agent> => {
+    const data = await ctx.sessionData.create(brandString<SessionId>(id), undefined, { seed: session.snapshotEvents() })
+    return (await ctx.agents.createFromData(data, { agentOptions: ROUTE })).agent
+  }
   /** One turn under an earlier release: the given paragraphs and no value contexts. */
   const earlierSession = async (source = LEGACY_SOURCE, web = LEGACY_WEB): Promise<Agent> => {
     const earlierRelease = ctx.on('system-prompt/assemble', async (_assembly, _context, next) => {
@@ -156,15 +160,15 @@ describe('harness-dev-context', () => {
   it.each([
     ['the model cannot switch hosts', false, []],
     ['the model can switch hosts', true, ['harness:source', 'app:web-surface']],
-    ['no tool-exec-host service reports the mode', undefined, ['harness:source', 'app:web-surface']],
-  ] as const)('reports the checkout and Web GUI URL to an Agent on a selected execution host unless that host is its only machine (%s)', async (_name, allowHostSwitch, names) => {
+    ['no exec-host-policy service reports the mode', undefined, ['harness:source', 'app:web-surface']],
+  ] as const)('reports the checkout and Web GUI URL to an Agent on a selected execution host unless that host is its only machine (%s)', async (_name, canSwitch, names) => {
     const { ctx, harness } = await promptLoop(undefined)
     const selected = new Set<object>()
-    if (allowHostSwitch !== undefined) ctx.provide('toolExecHosts', { allowHostSwitch } satisfies Pick<ToolExecHostService, 'allowHostSwitch'>)
+    if (canSwitch !== undefined) ctx.provide('execHostPolicy', { canSwitchHosts: () => canSwitch } satisfies Pick<ExecHostPolicyService, 'canSwitchHosts'>)
     ctx.provide('workingDirectory', {
       host: (session: object) => selected.has(session) ? { id: 'build', cwd: '/srv/app' } : undefined,
     } satisfies Pick<WorkingDirectoryService, 'host'>)
-    const agent = await harness.create(brandString<SessionId>(`exec-host-${String(allowHostSwitch)}`), ROUTE)
+    const agent = await harness.create(brandString<SessionId>(`exec-host-${String(canSwitch)}`), ROUTE)
     const contextNames = async () => (await ctx.systemPrompt.assemble({ agent })).contexts
       .filter(entry => entry.name === 'harness:source' || entry.name === 'app:web-surface')
       .filter(entry => entry.text.length > 0).map(entry => entry.name)

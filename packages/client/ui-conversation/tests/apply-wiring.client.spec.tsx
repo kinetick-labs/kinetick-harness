@@ -2,11 +2,15 @@
 import { syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { describe, expect, it, vi } from 'vitest'
-import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
+import {
+  SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages,
+} from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { createSnapshotStore, type ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { apply, inject, type ConversationShellInjected, type ViewTab } from '@kinetick-labs/kh-client-ui-conversation/client'
+import {
+  apply, inject, type ConversationInjected, type ConversationShellInjected, type ViewTab,
+} from '@kinetick-labs/kh-client-ui-conversation/client'
 
 usePinnedBrowserLanguages('zh-CN')
 
@@ -155,16 +159,51 @@ describe('target-neutral Conversation apply wiring', () => {
       label: () => b.runtime.ctx.locale.getSnapshot().active,
     }, (() => null) as never)
     await vi.waitFor(() => {
-      expect(source?.getSnapshot()).toEqual([{ id: 'probe', label: 'en' }])
+      expect(source?.getSnapshot()).toEqual([{ id: 'probe', label: 'zh' }])
     })
     const chinese = source?.getSnapshot()
 
     b.runtime.ctx.locale.setLocale('en')
     expect(source?.getSnapshot()).toEqual([{ id: 'probe', label: 'en' }])
-    expect(source?.getSnapshot()).toBe(chinese)
+    expect(source?.getSnapshot()).not.toBe(chinese)
 
     disposeView()
     await vi.waitFor(() => { expect(source?.getSnapshot()).toEqual([]) })
+    await b.runtime.dispose()
+  })
+
+  it('declares the workspace control\'s mark list and tells the control whether a mark is registered', async () => {
+    const b = await bench()
+    expect(b.runtime.slots.spec('conversation.hero.workspace.mark')).toEqual({ kind: 'list', scope: 'session', inline: true })
+    const injected = b.runtime.factoryOf('conversation.content').inject as (sessionId: SessionId | undefined) => Record<string, unknown>
+    const source = (sessionId: SessionId | undefined) => (injected(sessionId).hooks as ConversationInjected['hooks']).workspaceMark
+    // One source for every occurrence and Session: the hook the renderer binds is cached by source identity.
+    const marked = source(SID)
+    expect(source(undefined)).toBe(marked)
+    expect(marked.getSnapshot()).toBe(false)
+    const changes = vi.fn()
+    const unsubscribe = marked.subscribe(changes)
+
+    // A plugin's mark, registered from its own fiber as a feature package registers one.
+    const occupant = await b.runtime.mount({
+      inject: ['slots'],
+      apply: (ctx: typeof b.runtime.ctx) => {
+        ctx.slots.inject('conversation.hero.workspace.mark', () => ctx.slots.register({
+          name: 'conversation.hero.workspace.mark', id: 'probe',
+        }, () => null))
+      },
+    })
+    expect(marked.getSnapshot()).toBe(true)
+    expect(changes).toHaveBeenCalled()
+    expect(b.runtime.slots.entries('conversation.hero.workspace.mark').map(entry => entry.options.id)).toEqual(['probe'])
+
+    // Disposing the occupant's fiber withdraws its mark, and the control hears of it.
+    changes.mockClear()
+    await occupant.dispose()
+    expect(b.runtime.slots.entries('conversation.hero.workspace.mark')).toEqual([])
+    expect(marked.getSnapshot()).toBe(false)
+    expect(changes).toHaveBeenCalled()
+    unsubscribe()
     await b.runtime.dispose()
   })
 
@@ -177,6 +216,7 @@ describe('target-neutral Conversation apply wiring', () => {
     expect(b.runtime.slots.entries('main.conversation')).toHaveLength(0)
     expect(b.runtime.slots.spec('main.conversation')).toBeUndefined()
     expect(b.runtime.slots.spec('conversation.view')).toBeUndefined()
+    expect(b.runtime.slots.spec('conversation.hero.workspace.mark')).toBeUndefined()
     await b.runtime.dispose()
   })
 })

@@ -1,13 +1,13 @@
-/** Invalid completed tool arguments from the Kinetick Messages adapter are returned to the model as a tool error instead of retried. */
+/** Invalid completed tool arguments from the DeepSeek Messages adapter are retried under the default retry codes. */
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -55,13 +55,13 @@ async function messagesServer(responses: object[][]): Promise<{ url: string; req
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, requests }
 }
 
-it('returns invalid Kinetick tool arguments to the model as a tool error instead of retrying', async () => {
+it('retries invalid DeepSeek tool arguments under the default retry codes and completes the turn', async () => {
   const server = await messagesServer([toolUse('{"tasks": [{"id": "probe"'), toolUse('{}'), text('counted once')])
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()
   cleanups.push(() => ctx.fiber.dispose())
   await mountAgentLoopTestDependencies(ctx)
-  await ctx.plugin(KinetickAuth)
+  await ctx.plugin(DeepSeekAuth)
   await ctx.plugin(LlmDeepSeek, {
     baseURL: server.url,
     retryPolicy: { mode: 'normal', backoff: { initialDelayMs: 1, maxDelayMs: 1, jitterRatio: 0 } },
@@ -73,20 +73,16 @@ it('returns invalid Kinetick tool arguments to the model as a tool error instead
     name: 'count', description: 'Count executions', parameters: {},
     async execute() { executions++; return [{ type: 'text', text: 'counted' }] },
   })))
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('invalid-tool-arguments'), { provider: 'deepseek-official', model: 'deepseek-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('invalid-tool-arguments'), { provider: 'deepseek-official', model: 'deepseek-flash' })
   agent.followup(createUserMessage({ source: { kind: 'user' }, content: [{ type: 'text', text: 'count once' }] }))
   await agent.whenIdle()
 
   const events = agent.session.snapshotEvents()
   expect(server.requests).toHaveLength(3)
   expect(executions).toBe(1)
-  expect(events.filter(event => event.type === 'llm/retry')).toEqual([])
-  expect(events.filter(event => event.type === 'assistant/attempt')).toEqual([])
-  const [failed] = events.filter(event => event.type === 'tool/result')
-  expect(failed?.data.message.isError).toBe(true)
-  expect(failed?.data.error).toMatchObject({ code: 'INVALID_TOOL_ARGUMENTS' })
-  expect(JSON.stringify(failed)).toContain('Received arguments:')
-  expect(JSON.stringify(server.requests[1])).toContain('Received arguments:')
-  expect(events.filter(event => event.type === 'tool/result')).toHaveLength(2)
+  const failures = events.filter(event => event.type === 'llm/retry').map(event => event.data.failure)
+  expect(failures.map(failure => failure.code)).toEqual(['INVALID_TOOL_ARGUMENTS'])
+  expect(failures[0]?.message).toMatch(/^Tool call "count": .*JSON.*\n\nReceived arguments:\n\{"tasks": \[\{"id": "probe"$/s)
+  expect(events.filter(event => event.type === 'tool/result')).toHaveLength(1)
   expect(events.find(event => event.type === 'turn/end')).toMatchObject({ data: { reason: { kind: 'completed' } } })
 })

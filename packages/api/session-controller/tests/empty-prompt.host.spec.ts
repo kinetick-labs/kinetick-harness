@@ -1,7 +1,7 @@
 /** Empty prompt admission over the real AgentLoop and the Session Remote owner. */
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createUserMessage, LlmError } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { expect, it, onTestFinished } from 'vitest'
@@ -19,7 +19,7 @@ async function setup() {
   const adapter = new MockAdapter([fail, fail, textResponse('done')])
   ctx.effect(() => ctx.llm.registerAdapter(['mock'], adapter))
   const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'mock', model: 'mock' }), cwd: '/workspace' })
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('empty-prompt'), { provider: 'mock', model: 'mock' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('empty-prompt'), { provider: 'mock', model: 'mock' })
   const request = (id: string, mode: SessionPromptRequest['mode'] = 'queue'): SessionPromptRequest => ({
     sessionId: agent.id, requestId: id as SessionRequestId, content: [], mode,
   })

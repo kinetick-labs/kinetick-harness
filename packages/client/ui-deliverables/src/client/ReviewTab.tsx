@@ -1,15 +1,18 @@
 /**
  * The review tab: one turn's changed files behind a file selector, with the
  * selected file's turn-start and turn-end comparison drawn unified or side by
- * side, wrapped or scrolling, and controls to open the file itself.
+ * side, wrapped or scrolling, and file-opening controls for local Sessions.
  */
-import { selectSessionDirectory } from '@kinetick-labs/kh-api-session-controller/client/directories'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { IconChevronDownOutlineRegular, IconCompareSplitOutlineRegular, IconInspectOutlineRegular, IconNowrapFillRegular, IconWrapFillRegular, Menu, PathLabel, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  IconChevronDownOutlineRegular, IconCompareSplitOutlineRegular, IconInspectOutlineRegular,
+  IconNowrapFillRegular, IconWrapFillRegular, Menu, PathLabel, Tooltip,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
-import { fileAddressFor, resolveWorkspacePath } from '@kinetick-labs/kh-util-workspace-path'
+import { fileAddressFor, resolveWorkingDirectory, resolveWorkspacePath } from '@kinetick-labs/kh-util-workspace-path'
+import type {} from '@kinetick-labs/kh-working-directory/types'
 import type { WorkspaceChangedFile } from '@kinetick-labs/kh-workspace-changes/types'
 import { changedFileUrl, changesDiffUrl, changesSummaryUrl, parseChangesReviewAddress } from '../changes.ts'
 import type { ChangesDiffStore } from './changes-diff.ts'
@@ -64,15 +67,16 @@ function Counts({ file, t }: { file: WorkspaceChangedFile } & PropsLocale<typeof
  * @returns the selected file's comparison behind the file selector, or the state that stands in for it.
  */
 export function ReviewTab({
-  useTabInfo, sessionId, useSessions, useStore, actions, useChangesSummary, useChangesDiff, usePresentedOpen, usePresentedHost,
-  loadChangesSummary, loadChangesDiff, reloadPresentedHost, openChanged, t, renderSlot,
+  useTabInfo, sessionId, useSession, useProjection, useStore, actions, useChangesSummary, useChangesDiff,
+  usePresentedOpen, usePresentedHost, loadChangesSummary, loadChangesDiff, reloadPresentedHost, openChanged, t, renderSlot,
 }: ReviewTabProps): ReactNode {
   const { tab } = useTabInfo()
   const { navigation, signal } = tab
   const coordinates = useMemo(() => parseChangesReviewAddress(tab.contentId), [tab.contentId])
   if (coordinates === undefined) throw new Error(`ui-deliverables: not a review address "${tab.contentId}"`)
   const { seq } = coordinates
-  const cwd = useSessions(sessions => selectSessionDirectory(sessions, sessionId))
+  const cwd = resolveWorkingDirectory(useProjection('workingDirectory'), useSession(s => s.cwd))
+  const hostId = useProjection('workingDirectoryHost')?.id
   const summary = useChangesSummary(value => value[changesSummaryUrl(sessionId, seq)])
   const state = useStore(store => store.byTab[tab.id])
   const host = usePresentedHost(value => value)
@@ -106,7 +110,7 @@ export function ReviewTab({
   const [menuOpen, setMenuOpen] = useState(false)
   const split = state?.split === true
   const wrap = state?.wrap === true
-  const native = host !== null && host !== 'error' && host.available && phase !== 'nativeUnavailable'
+  const native = hostId === undefined && host !== null && host !== 'error' && host.available && phase !== 'nativeUnavailable'
   const summaryState = summary === undefined || summary === 'loading' ? 'loading' : summary === 'missing' ? 'missing' : 'ready'
   const closeMenu = useCallback((): void => { setMenuOpen(false) }, [])
   const selectFile = useCallback((id: string): void => {
@@ -146,7 +150,7 @@ export function ReviewTab({
               {wrap ? <IconNowrapFillRegular /> : <IconWrapFillRegular />}
             </button>
           </Tooltip>
-          {file !== undefined && <Tooltip label={t('review.openFile')} side="bottom" delayMs={500}>
+          {file !== undefined && hostId === undefined && <Tooltip label={t('review.openFile')} side="bottom" delayMs={500}>
             <button type="button" className={css.tool} aria-label={t('review.openFileAria', { name: file.display })} data-review-tool="open-file"
               onClick={() => { tab.actions.openResource(fileAddressFor(sessionId, cwd, resolveWorkspacePath(turnCwd, file.path))) }}>
               <IconInspectOutlineRegular />

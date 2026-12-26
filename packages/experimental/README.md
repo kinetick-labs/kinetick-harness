@@ -5,6 +5,7 @@ kind: "package-group"
 
 # packages/experimental
 
+
 ## Summary
 
 Install and compose experimental capabilities explicitly, without a product-support commitment. Package naming and publication follow the [experimental package policy](../../scripts/experimental-package-policy.ts). The [optional-bundle rule](../../.agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md) determines which capabilities ship switched off with the installation for explicit selection in the GUI plugin manager’s Official group; the Liveshare owner bundle and its shared protocol package are among them. The [plugin manager page](../client/ui-plugin-manager/README.md#use-this-package) owns which bundles appear by default and how to enable hidden ones.
@@ -39,7 +40,6 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`tool-session-query`](tool-session-query/README.md) | Workspace-authorized model session search, trace, and event reads | — |
 | [`session-search`](session-search/README.md) | Optional experimental global session search tools | — |
 | [`session-auto-resume`](session-auto-resume/README.md) | Optional resumption of the Sessions a Host restart interrupted, with a Web recovery card | `ctx.sessionAutoResume` |
-| [`ralph-bundle`](ralph-bundle/README.md) | Optional repeated delegation with an isolated workflow engine | — |
 | [`terminal-bundle`](terminal-bundle/README.md) | Optional global persistent terminal tools | — |
 | [`badge-skill-bundle`](badge-skill-bundle/README.md) | Optional powered-by-kh badge skill | — |
 | [`session-titles-bundle`](session-titles-bundle/README.md) | Optional titles following human prompts in a conversation | — |
@@ -52,14 +52,13 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`llm-mock`](llm-mock/README.md) | Keyless mock model route with a fixed reply | — |
 | [`tool-terminal`](tool-terminal/README.md) | Persistent terminal tools | — |
 | [`terminal-panel`](terminal-panel/README.md) | Agent terminals in the Web sidebar and read-only user terminal tools | — |
-| [`tool-ralph`](tool-ralph/README.md) | Bounded repeated delegated tasks | — |
 | [`skill-badge`](skill-badge/README.md) | The powered-by-kh badge skill | — |
 | [`translator`](translator/README.md) | Anonymous Google and Bing text translation | `ctx.translator` |
 | [`client-ui-cot-translation`](client-ui-cot-translation/README.md) | Expanded reasoning translation and original-text controls | `ctx.cotTranslation` |
 | [`cot-translation-bundle`](cot-translation-bundle/README.md) | Default-disabled reasoning translation composition | — |
 | [`speech-to-text`](speech-to-text/README.md) | Named speech recognition providers | `ctx.speechToText` |
 | [`speech-to-text-sensevoice`](speech-to-text-sensevoice/README.md) | Managed local SenseVoice inference | — |
-| [`speech-to-text-deepseek`](speech-to-text-deepseek/README.md) | Kinetick cloud speech recognition through `/v1/tools/asr` | — |
+| [`speech-to-text-deepseek`](speech-to-text-deepseek/README.md) | DeepSeek cloud speech recognition through `/v1/tools/asr` | — |
 | [`api-speech-to-text`](api-speech-to-text/README.md) | Authenticated transient transcription Remote | `ctx.speechController` |
 | [`client-ui-voice-input`](client-ui-voice-input/README.md) | Microphone capture and guarded draft insertion | — |
 | [`client-ui-connectors`](client-ui-connectors/README.md) | Default-disabled Connectors tab of the Plugins page: lists, installs, and opens the official connectors and manages custom MCP servers | — |
@@ -68,7 +67,7 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`liveshare-protocol`](liveshare-protocol/README.md) | Wire frames and the identity contract shared by the owner bundle and the Relay | library and protocol — no ctx key |
 | [`voice-input-bundle`](voice-input-bundle/README.md) | Default-disabled optional voice input composition | — |
 | [`text-to-speech`](text-to-speech/README.md) | Named speech synthesis providers | `ctx.textToSpeech` |
-| [`text-to-speech-deepseek`](text-to-speech-deepseek/README.md) | Kinetick cloud speech synthesis | — |
+| [`text-to-speech-deepseek`](text-to-speech-deepseek/README.md) | DeepSeek cloud speech synthesis | — |
 | [`read-aloud`](read-aloud/README.md) | Segment planning and paced synthesis Remote for assistant replies | `ctx.readAloud` |
 | [`client-ui-read-aloud`](client-ui-read-aloud/README.md) | Read aloud control in the message action row | — |
 | [`read-aloud-bundle`](read-aloud-bundle/README.md) | Default-disabled optional read-aloud composition | — |
@@ -101,14 +100,15 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`tool-worktree`](tool-worktree/README.md) | Optional bundle and model tool for creating and entering worktrees | `ctx.tools` |
 | [`webworker-packer`](webworker-packer/README.md) | Builds the gzip-compressed VFS image consumed by the browser worker preview | library and CLI — no ctx key |
 | [`webworker-runtime`](webworker-runtime/README.md) | Runs the harness plugin tree inside a dedicated browser worker | library and worker entry — no ctx key |
-| [`worktree`](worktree/README.md) | Creates a named Git worktree and changes the calling Session directory | `ctx.worktrees` |
+| [`worktree`](worktree/README.md) | Creates Git worktrees for Sessions, starts a new Session in a requested worktree, and restores a removed one | `ctx.worktrees` |
+| [`client-ui-worktree`](client-ui-worktree/README.md) | New Session worktree option, creation card, and worktree settings | `ctx.worktreeUi` |
 | [`sandbox-policy-git`](sandbox-policy-git/README.md) | Grants a Session in a linked worktree write access to its repository's Git directory | — |
 | [`exec-host-local`](exec-host-local/README.md) | Contributes a managed local execution process | registers on `ctx.execHosts` |
 | [`exec-host-ssh-config`](exec-host-ssh-config/README.md) | Contributes concrete OpenSSH aliases through the SSH provider | registers on `ctx.execHosts` |
 | [`exec-host`](exec-host/README.md) | Runs tool-owned functions in a daemon on another machine, with calls back to host handlers | `ctx.execHosts` |
 | [`exec-host-ssh`](exec-host-ssh/README.md) | Reaches the execution host daemon over OpenSSH with strict host-key checking | registers on `ctx.execHosts` |
-| [`tool-exec-host`](tool-exec-host/README.md) | Lets the model switch the host that tool calls run on among registered execution hosts | `ctx.toolExecHosts` |
-| [`client-ui-exec-host`](client-ui-exec-host/README.md) | Optional bundle adding a New Session option that chooses the execution host and directory for tool calls | `ctx.execHostOption` |
+| [`exec-host-policy`](exec-host-policy/README.md) | Limits the tool calls of a Session to the execution hosts added for it and lets the model switch among them | `ctx.execHostPolicy` |
+| [`client-ui-exec-host`](client-ui-exec-host/README.md) | Optional bundle adding folders on execution hosts as workspaces whose Sessions run their tool calls there | `ctx.execHostOption` |
 | [`forge`](forge/README.md) | Code host provider registry with shared change request polling | `ctx.forge` |
 | [`forge-github`](forge-github/README.md) | GitHub provider that reads pull requests through the host GitHub CLI | registers a provider on `ctx.forge` |
 | [`forge-gitlab`](forge-gitlab/README.md) | GitLab provider that reads and writes merge requests through the host GitLab CLI | registers a provider on `ctx.forge` |

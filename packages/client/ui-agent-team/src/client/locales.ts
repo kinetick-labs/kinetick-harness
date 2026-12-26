@@ -3,8 +3,38 @@
 /** Locale namespace owned by the Agent teamwork Web UI. */
 export const NS = 'agent-team'
 
+/** Simplified Chinese dictionary and key source. */
+export const zh = {
+  'command.title': '智能体团队协作',
+  'command.running': '执行中',
+  'command.done': '已完成',
+  'command.failed': '执行失败',
+  'command.failedReason': '执行失败：{reason}',
+  'mode.label': '开启智能体团队协作',
+  'mode.on': '开启',
+  'mode.off': '关闭',
+  'mode.description': '通过共享任务板协调多个智能体的分工与进度，复杂任务表现更佳，token 开销也相应更高。',
+  'mode.failed': '无法确认智能体团队协作设置已保存，请重试：{message}',
+  'mode.defaultFailed': '本次会话已切换，无法确认新会话的默认值是否已保存',
+  'disable.title': '确认关闭智能体团队协作？',
+  'disable.description': '对话过程中关闭智能体团队协作，将停止共享任务工具和团队协调指令。',
+  'disable.warning': '关闭后可能影响缓存复用、增加后续 token 用量与开销，并影响当前任务的协作效果。',
+  'disable.cancel': '取消',
+  'disable.confirm': '确认关闭',
+  'disable.close': '关闭',
+  failure: '任务记录无效：{message}',
+  tasks: '共享任务',
+  owner: '负责人',
+  unowned: '未分配',
+  'hover.owner': '负责人：{name}',
+  blocked: '被依赖阻塞',
+  'status.pending': '待处理',
+  'status.in_progress': '进行中',
+  'status.completed': '已完成',
+} satisfies Record<string, string>
+
 /** Agent teamwork locale key union. */
-export type TeamKey = keyof typeof en
+export type TeamKey = keyof typeof zh
 
 /** English dictionary checked against the Chinese key set. */
 export const en = {
@@ -18,6 +48,7 @@ export const en = {
   'mode.off': 'Off',
   'mode.description': 'Coordinate work and progress across agents with a shared task board for better results on complex tasks, with correspondingly higher token costs.',
   'mode.failed': 'Could not confirm the agent teamwork setting was saved. Try again: {message}',
+  'mode.defaultFailed': 'Team mode changed for this session. Could not confirm the default was saved for new sessions.',
   'disable.title': 'Disable agent teamwork?',
   'disable.description': 'Disabling agent teamwork during a conversation stops the use of shared task tools and team coordination instructions.',
   'disable.warning': 'Disabling it may affect cache reuse, increase subsequent token usage and costs, and affect collaboration on the current task.',
@@ -33,8 +64,7 @@ export const en = {
   'status.pending': 'Pending',
   'status.in_progress': 'In progress',
   'status.completed': 'Completed',
-}
-
+} satisfies Record<TeamKey, string>
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -48,6 +78,7 @@ export const ja = {
   'mode.off': 'オフ',
   'mode.description': '共有タスクボードで複数のエージェントの分担と進捗を調整します。複雑なタスクでより良い結果が得られますが、その分トークンのコストも高くなります。',
   'mode.failed': 'エージェント連携の設定が保存されたことを確認できませんでした。再試行してください: {message}',
+  'mode.defaultFailed': 'このセッションの設定は変更されました。新しいセッションの既定値が保存されたか確認できません。',
   'disable.title': 'エージェント連携を無効にしますか？',
   'disable.description': '会話中にエージェント連携を無効にすると、共有タスクツールとチーム調整用の指示の使用が停止されます。',
   'disable.warning': '無効にすると、キャッシュの再利用に影響し、その後のトークン使用量や費用が増加する可能性があります。また、現在のタスクでの連携に影響する可能性があります。',
@@ -65,7 +96,6 @@ export const ja = {
   'status.completed': '完了',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'command.title': 'Colaboración entre agentes',
@@ -78,6 +108,7 @@ export const es = {
   'mode.off': 'Desactivada',
   'mode.description': 'Coordina el trabajo y el progreso de varios agentes mediante un tablero de tareas compartido, con mejores resultados en tareas complejas y un coste de tokens proporcionalmente mayor.',
   'mode.failed': 'No se pudo confirmar que se guardó la configuración de colaboración entre agentes. Inténtalo de nuevo: {message}',
+  'mode.defaultFailed': 'El modo cambió en esta sesión. No se pudo confirmar si se guardó el valor predeterminado para las nuevas sesiones.',
   'disable.title': '¿Desactivar la colaboración entre agentes?',
   'disable.description': 'Desactivar la colaboración entre agentes durante una conversación detiene el uso de las herramientas de tareas compartidas y las instrucciones de coordinación del equipo.',
   'disable.warning': 'La desactivación puede afectar a la reutilización de la caché, aumentar el consumo posterior de tokens y los costes, y afectar a la colaboración en la tarea actual.',
@@ -95,7 +126,6 @@ export const es = {
   'status.completed': 'Completado',
 } satisfies Record<keyof typeof en, string>
 
-
 /** French dictionary, checked against the English keys. */
 export const fr = {
   'command.title': 'Collaboration entre agents',
@@ -108,6 +138,7 @@ export const fr = {
   'mode.off': 'Désactivée',
   'mode.description': 'Coordonnez la répartition du travail et la progression de plusieurs agents via un tableau de tâches partagé, pour de meilleurs résultats sur les tâches complexes, avec un coût en tokens plus élevé en contrepartie.',
   'mode.failed': 'Impossible de confirmer l’enregistrement du réglage de collaboration entre agents. Réessayez : {message}',
+  'mode.defaultFailed': 'Le mode a changé pour cette session. Impossible de confirmer l’enregistrement du réglage par défaut des nouvelles sessions.',
   'disable.title': 'Désactiver la collaboration entre agents ?',
   'disable.description': 'Désactiver la collaboration entre agents pendant une conversation arrête l’utilisation des outils de tâches partagées et des instructions de coordination de l’équipe.',
   'disable.warning': 'La désactivation peut affecter la réutilisation du cache, augmenter la consommation ultérieure de tokens et les coûts, et affecter la collaboration sur la tâche en cours.',
@@ -125,7 +156,6 @@ export const fr = {
   'status.completed': 'Terminé',
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
   'command.title': 'Agentenzusammenarbeit',
@@ -138,6 +168,7 @@ export const de = {
   'mode.off': 'Aus',
   'mode.description': 'Koordiniert die Arbeitsteilung und den Fortschritt mehrerer Agenten über eine gemeinsame Aufgabenübersicht. Erzielt bessere Ergebnisse bei komplexen Aufgaben, bei entsprechend höheren Tokenkosten.',
   'mode.failed': 'Das Speichern der Einstellung zur Agentenzusammenarbeit konnte nicht bestätigt werden. Erneut versuchen: {message}',
+  'mode.defaultFailed': 'Der Modus für diese Sitzung wurde geändert. Ob die Voreinstellung für neue Sitzungen gespeichert wurde, ist unklar.',
   'disable.title': 'Agentenzusammenarbeit deaktivieren?',
   'disable.description': 'Wenn Sie die Agentenzusammenarbeit während eines Gesprächs deaktivieren, werden die Werkzeuge für gemeinsame Aufgaben und die Anweisungen zur Teamkoordination nicht mehr verwendet.',
   'disable.warning': 'Die Deaktivierung kann die Wiederverwendung des Caches beeinträchtigen, den späteren Tokenverbrauch und die Kosten erhöhen und die Zusammenarbeit bei der aktuellen Aufgabe beeinträchtigen.',
@@ -155,7 +186,6 @@ export const de = {
   'status.completed': 'Abgeschlossen',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'command.title': 'Совместная работа агентов',
@@ -166,25 +196,25 @@ export const ru = {
   'mode.label': 'Включить совместную работу агентов',
   'mode.on': 'Вкл.',
   'mode.off': 'Выкл.',
-  'mode.description': 'Координируйте распределение работы и прогресс нескольких агентов с помощью общей доски задач: лучшие результаты в сложных задачах при соответственно более высоких затратах на токены.',
+  'mode.description': 'Координирует распределение работы и прогресс нескольких агентов с помощью общей доски задач: лучшие результаты в сложных задачах при соответственно более высоких затратах на токены.',
   'mode.failed': 'Не удалось подтвердить сохранение настройки совместной работы агентов. Повторите попытку: {message}',
+  'mode.defaultFailed': 'Режим текущего сеанса изменён. Не удалось подтвердить сохранение настройки по умолчанию для новых сеансов.',
   'disable.title': 'Отключить совместную работу агентов?',
-  'disable.description': 'Отключение совместной работы агентов во время разговора прекращает использование инструментов общих задач и инструкций по координации команды.',
+  'disable.description': 'Отключение совместной работы агентов во время диалога прекращает использование инструментов общих задач и инструкций по координации команды.',
   'disable.warning': 'Отключение может повлиять на повторное использование кэша, увеличить последующий расход токенов и затраты, а также повлиять на совместную работу над текущей задачей.',
   'disable.cancel': 'Отмена',
   'disable.confirm': 'Подтвердить отключение',
   'disable.close': 'Закрыть',
   failure: 'Недопустимая сохранённая запись задачи: {message}',
   tasks: 'Общие задачи',
-  owner: 'Владелец',
-  unowned: 'Невладеющий',
+  owner: 'Ответственный',
+  unowned: 'Не назначен',
   'hover.owner': 'Ответственный: {name}',
   blocked: 'Заблокировано зависимостями',
-  'status.pending': 'Ожидается',
+  'status.pending': 'В ожидании',
   'status.in_progress': 'В процессе',
   'status.completed': 'Завершено',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
@@ -198,6 +228,7 @@ export const pt = {
   'mode.off': 'Desativada',
   'mode.description': 'Coordene a divisão do trabalho e o progresso de vários agentes com um quadro de tarefas compartilhado, para melhores resultados em tarefas complexas, com custos de tokens proporcionalmente maiores.',
   'mode.failed': 'Não foi possível confirmar que a configuração de colaboração entre agentes foi salva. Tente novamente: {message}',
+  'mode.defaultFailed': 'O modo mudou nesta sessão. Não foi possível confirmar se o padrão para novas sessões foi salvo.',
   'disable.title': 'Desativar a colaboração entre agentes?',
   'disable.description': 'Desativar a colaboração entre agentes durante uma conversa interrompe o uso das ferramentas de tarefas compartilhadas e das instruções de coordenação da equipe.',
   'disable.warning': 'A desativação pode afetar a reutilização do cache, aumentar o consumo posterior de tokens e os custos, e afetar a colaboração na tarefa atual.',

@@ -9,7 +9,7 @@ import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
 import type z from '@deepseek-ai/schemastery'
 import type { SyncedConfigValues } from '@kinetick-labs/kh-client-config/types'
 import type { Principal } from '@kinetick-labs/kh-typert-protocol'
-import type { WebBootEntry, WebBootGraph } from './client/manifest.ts'
+import type { WebBootEntry, WebBootGraph } from './protocol.ts'
 import { hasSyncedFields, syncedValues } from './config-projection.ts'
 
 /** Synced values per graph row, owned by the client module registry. */

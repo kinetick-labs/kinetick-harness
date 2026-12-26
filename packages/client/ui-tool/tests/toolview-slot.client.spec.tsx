@@ -8,10 +8,12 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import type { ISession } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
-import { apply as applyChat, inject as injectChat, type ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
+import {
+  apply as applyChat, inject as injectChat, type ToolResultNode,
+} from '@kinetick-labs/kh-client-ui-chat/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { SlotTestRuntime, contextMenuHook, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
-import { toolFileInject } from '../src/client/tool/file-menu.ts'
+import { toolFileInject, toolFileTarget } from '../src/client/tool/file-menu.ts'
 import { ReadRow } from '../src/client/tool/toolviews/read-row.tsx'
 import { WebRow } from '../src/client/tool/toolviews/web-row.tsx'
 import { useDisclosure } from '@kinetick-labs/kh-client-ui-chat/src/client/chat/use-disclosure.ts'
@@ -149,6 +151,12 @@ describe('keyed toolview hole through the real machinery', () => {
       expect(view.container.querySelector('[aria-expanded="true"]')).toBeNull()
       const absent = toolFileInject(b.runtime.ctx)('missing' as SessionId)
       expect(absent.resolveFilePath('file.ts')).toBe('file.ts')
+      expect(absent.resolveFileHost?.()).toBeUndefined()
+      const bound = toolFileInject(b.runtime.ctx)(SID)
+      await b.runtime.sessions.setProjection(SID, 'workingDirectoryHost', { id: 'build', cwd: '/remote' })
+      expect(toolFileTarget(SID, 'file.ts', bound.resolveFilePath, bound.resolveFileHost)).toEqual({
+        kind: 'file', value: { sessionId: SID, path: '/remote/file.ts', hostId: 'build' },
+      })
     } finally {
       await b.runtime.dispose()
     }

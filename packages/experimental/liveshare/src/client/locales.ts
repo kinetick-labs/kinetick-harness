@@ -3,8 +3,246 @@ import type { Translate } from '@kinetick-labs/kh-client-ui-slots/client'
 /** Locale namespace owned by the Liveshare owner-side browser plugin. */
 export const NS = 'liveshare'
 
+/** Simplified-Chinese Liveshare owner copy. */
+export const zh = {
+  'header.action': '分享',
+  'inputOrigin.sharedSession': '来自会话分享【{subjectId}】',
+  'dialog.title': '分享会话',
+  'dialog.done': '完成',
+  'dialog.shareLink': '分享链接',
+  'dialog.sessionMode': '会话权限',
+  'dialog.sessionMode.view': '仅可查看',
+  'dialog.sessionMode.write': '工作区内修改',
+  'dialog.sessionMode.hint.view': '仅可查看：观看者可以读取工作区内的文件与会话记录，也能向这个会话发消息；所有工具都在只读沙箱中运行，不能写文件。',
+  'dialog.sessionMode.hint.write': '工作区内修改：观看者在可写沙箱里工作——可以在工作区内修改文件，写入受可写上限约束；工作区之外的读写都会被拒绝，你的全局设置、凭据与其它会话仍不开放。',
+  'dialog.ptcSandboxWarning': '注意：LiveShare 的 PTC 沙箱尚不完善——被分享者可能通过 run_code 读写分享工作区之外的文件，请只分享给可信任的人。',
+  'dialog.allowsFork': '允许观看者分叉会话',
+  'dialog.allowsForkHint': '观看者分叉出的会话与源会话权限相同。',
+  'dialog.sessionMode.notGranted': '此 Harness 未回读会话权限：所有者端版本过旧时请先升级，再重新创建分享。',
+  'dialog.permissions': '分享权限',
+  'dialog.permissions.save': '保存修改',
+  'dialog.permissions.saving': '保存中…',
+  'dialog.permissions.saved': '已保存分享权限与插件端点。',
+  'dialog.permissions.failed': '分享权限未保存，请重试。',
+  'dialog.permissions.partial': '会话权限已更新，但插件端点未保存，请重试。',
+  'dialog.permissions.modeUnsupported': '此 Harness 未回读会话权限，不能在这里修改。',
+  'dialog.permissions.unsaved': '有未保存的改动。',
+  'dialog.permissions.discard': '有未保存的改动；再次点击「完成」将丢弃它们。',
+  'dialog.capabilities': '插件端点',
+  'dialog.capabilities.global': '插件权限',
+  'dialog.capabilities.global.none': '拒绝全部',
+  'dialog.capabilities.global.all': '允许全部',
+  'dialog.capabilities.global.custom': '自定义',
+  'dialog.capabilities.tier.none': '不可用',
+  'dialog.capabilities.tier.all': '全部方法',
+  'dialog.capabilities.partial': '部分',
+  'dialog.capabilities.empty': '当前没有插件声明可分享端点。',
+  'dialog.capabilities.createFailed': '分享已创建，但插件端点未保存；请到分享权限中重试。',
+  'dialog.linkHelp': '关闭此面板不会停止分享。',
+  'dialog.copyFailed': '未能复制链接。请选中分享链接后手动复制。',
+  'dialog.diagnostics': '连接诊断',
+  'dialog.accessUnavailable': '此分享的访问范围详情暂不可用，已有权限不变。',
+  'dialog.selectedCount': '分享服务已确认 {count} 位所选人员。',
+  'dialog.deploymentAccess': '部署还配置了 {count} 个可访问身份；访问范围不只由此处选择决定。',
+  'dialog.selectedRetired': '这是旧版“指定同事可看”的分享：范围保持不变，新建分享只能选择上面两种方式。',
+  'dialog.description': '创建一个只读 Liveshare 链接：{title}',
+  'dialog.relay': '分享服务地址',
+
+
+  'dialog.relaySaved': '已保存，新的分享将使用该地址。',
+  'dialog.relayInvalid': '请输入以 http:// 或 https:// 开头的完整地址。',
+  'dialog.relayCurrent': '当前生效地址',
+  'dialog.relayUnset': '未设置地址',
+  'dialog.relaySource.unset': '未设置',
+  'dialog.relaySource.saved': '已保存地址',
+  'dialog.relayVerified': '已在该地址验证',
+  'dialog.relayUnverified': '该地址未验证',
+  'dialog.relayReverify': '地址已更换，请在新地址重新登录。',
+  'dialog.relayUnsavedHint': '这个地址尚未保存；保存后才会生效。',
+  'dialog.identity.expired': '登录已过期，请重新登录后再创建分享。',
+  'dialog.identity.unverified': '尚未登录，无法创建分享。',
+  'dialog.identity.relayChanged': '当前登录属于另一个 Relay 地址，请在本地址重新登录。',
+  'dialog.identity.unknown': '登录状态暂时不可用，请稍后重试；登录前不会创建分享。',
+  'dialog.identity.retry': '重试',
+  'dialog.identity.verify': '登录',
+  'dialog.identity.reverify': '重新登录',
+  'dialog.identity.verifyBlocked': '请先保存地址并确认可连接，再登录。',
+  'dialog.identity.loginOpening': '正在发起登录…',
+  'dialog.identity.loginWaiting': '请在打开的浏览器中完成登录。',
+  'dialog.identity.loginDone': '登录已完成，正在读取状态。',
+  'dialog.identity.loginExpired': '这次登录已过期，请重新发起。',
+  'dialog.identity.loginMismatch': '登录回答不属于本次请求，已忽略。',
+  'dialog.identity.loginReplayed': '这次登录已被使用过，请重新发起。',
+  'dialog.identity.loginUnavailable': '无法发起登录：Relay 不可用或该地址尚不支持。',
+  'dialog.identity.loginLink': '登录链接',
+  'dialog.identity.loginManual': '可以在任意浏览器中打开上面的链接完成登录；登录结果会自动回到 Kinetick Harness。',
+  'dialog.identity.loginFailed': '登录未完成，请重试。',
+  'dialog.identity.expires': '有效期至 {time}',
+  'dialog.identity.renewed': '已在有效授权内自动续期。',
+  'dialog.identity.relayUnsupported': '当前 Relay 地址还不支持身份认证，请先升级 Relay 后再创建分享；不会创建匿名分享。',
+  'dialog.expiry': '有效期',
+  'dialog.expiry.never': '永不过期',
+  'dialog.expiry.hour': '1 小时',
+  'dialog.expiry.day': '24 小时',
+  'dialog.expiry.week': '7 天',
+  'dialog.expiry.until': '至 {time}',
+  'dialog.linkSharing': '链接分享',
+  'dialog.help': '只分享这个会话；对方能做什么由“会话权限”决定，随时可以在“管理分享”里停止。',
+  'dialog.mode.open': '组织内任何持链接的人可查看',
+  'dialog.mode.selected': '指定同事可看',
+  'dialog.expiry.clear': '改为永不过期',
+  'dialog.create': '创建分享',
+  'dialog.creating': '创建中…',
+  'dialog.cancel': '取消',
+  'dialog.copy': '复制链接',
+  'dialog.copied': '已复制',
+  'dialog.manage': '管理分享',
+  'dialog.hostUnavailable': '无法连接 KH Liveshare 分享服务。',
+  'dialog.testing': '正在连接分享服务…',
+  'dialog.testOk': 'Relay 连接正常',
+  'dialog.testWarn': 'Relay HTTP 可访问，但注册未完成（服务端未给出原因）；仍可创建，网关会自动重试。',
+  'dialog.testFail': 'Relay 连接失败（服务端未给出原因）。',
+
+
+
+
+  'dialog.addressHint': '请先保存分享服务地址。',
+
+  'dialog.connectivityChecking': '正在测试分享服务地址连通性…',
+
+  'dialog.permissionChecking': '正在校验本机能否在该地址发布分享…',
+  'dialog.permissionOk': '已登录，本机可以发布分享。',
+  'dialog.permissionPending': '需要先校验权限，才能创建分享。',
+  'dialog.permissionFailed': '权限校验未完成（Host 未给出原因）。',
+  'dialog.outgoing': '我分享出去的会话',
+  'dialog.noOutgoing': '还没有分享出去的会话',
+  'dialog.share.online': '在线',
+  'dialog.share.offline': '离线',
+  'dialog.open': '打开',
+  'dialog.stop': '停止分享',
+  'dialog.stopFailed': '停止分享失败，请稍后重试。',
+  'dialog.ownerStateHeld': '分享状态由另一个 KH 进程持有；请在那个进程里管理分享，或先退出它。',
+  'manage.title': '分享管理',
+  'manage.open': '管理',
+  'manage.reconnect': '立即重连',
+  'manage.reconnecting': '正在重连…',
+  'manage.reconnectStopped': '自动重连已停止',
+  'manage.reconnectFailed': '无法重新连接，请重试',
+  'manage.cancelShare': '取消分享',
+  'manage.description': '查看每个分享的在线状态与访问范围。',
+  'manage.stop.title': '停止分享？',
+  'manage.stop.description': '已发布的链接会立即失效，正在查看的人将无法继续访问。',
+  'manage.stop.acknowledge': '我明白已发布的链接会立即失效',
+  'manage.identityExpired': '登录凭据已过期：只影响新建分享。下列已发布分享不受影响，链接仍可复制、仍可管理。',
+  'manage.loading': '正在加载分享…',
+  'manage.empty': '还没有分享出去的会话。',
+  'manage.unavailable': '无法获取分享列表，显示的是最后一次已知状态。',
+  'manage.refresh': '重新加载',
+  'manage.history': '历史记录',
+  'manage.historyLoading': '正在加载历史记录…',
+  'manage.historyFailed': '历史记录读取失败，请重试。',
+  'manage.expiresAt': '{time} 过期',
+  'manage.expiredAt': '已于 {time} 过期',
+  'manage.sessionMode': '会话权限',
+  'manage.sessionModeSwitch': '设置「{title}」的会话权限',
+  'manage.allowsForkSwitch': '设置「{title}」是否允许观看者分叉会话',
+  'manage.sessionModeUnsupported': '此 Harness 未回读会话权限，无法在这里设置。',
+  'manage.sessionModeFailed': '会话权限未保存，请重试。',
+  'manage.capabilities': '插件端点',
+  'manage.audit.shareCreate': '创建分享',
+  'manage.audit.accessRequest': '收到查看申请',
+  'manage.audit.accessApproved': '审批通过',
+  'manage.audit.accessGrant': '授予查看权限',
+  'manage.audit.accessRevoke': '撤销查看权限',
+  'manage.audit.shareStop': '停止分享',
+  'manage.done': '完成',
+  'viewer.title': 'Liveshare 只读会话',
+  'viewer.pluginUnsupported': '插件 {plugin} 未适配当前分享，部分功能不可用。',
+  'viewer.dismiss': '关闭',
+  'viewer.sharedBy': '由 {owner} 分享 · {title}',
+  'viewer.readonlyNote': '仅可查看：可以驱动这个会话，但只能在工作区内读取文件，不能修改内容。',
+  'viewer.driveUnavailableNote': '这个共享会话当前无法发送消息；请刷新页面重试，若持续失败请联系分享者',
+  'viewer.model.title': '这个会话正在使用的模型，由分享者决定',
+  'viewer.model.locked': '观看者不能切换模型',
+  'viewer.permission.title': '这份分享的会话权限，由分享者决定',
+  'viewer.permission.locked': '观看者不能自行更改',
+  'viewer.permission.unconfirmed': '尚未确认',
+  'viewer.transcriptLabel': '会话内容（只读）',
+  'viewer.role.user': '用户',
+  'viewer.role.assistant': '助手',
+  'viewer.role.tool': '工具',
+  'viewer.loading': '正在连接会话…',
+  'viewer.empty': '这个会话还没有可显示的内容。',
+  'viewer.reconnecting': '连接中断，正在重试…',
+  'viewer.offline': '分享暂时离线，稍后会自动重连。',
+  'viewer.retry': '立即重试',
+  'viewer.expired': '该分享已过期，不再提供访问。请联系分享者重新分享。',
+  'viewer.revoked': '分享者已停止或撤销你的访问。',
+  'viewer.reauthenticate': '登录状态已失效，请重新登录。',
+  'viewer.reauthenticateAction': '重新登录',
+  'viewer.status.connecting': '正在连接分享…',
+  'viewer.status.invalid': '链接无效，或这条分享已被删除。',
+  'viewer.status.invalidHint': '请检查链接是否完整；也可以找分享者要一条新链接。',
+  'viewer.status.offline': '分享者当前不在线，会自动重连。',
+  'viewer.status.offlineHint': '稍等片刻或点「重试」；长时间仍然离线请联系分享者。',
+  'viewer.status.stopped': '分享者已停止这条分享。',
+  'viewer.status.stoppedHint': '如需继续访问，请联系分享者重新开启。',
+  'viewer.status.expired': '这条分享已过期。',
+  'viewer.status.expiredHint': '请联系分享者重新分享。',
+  'viewer.status.reauthenticate': '登录已过期。',
+  'viewer.status.unavailable': '服务暂时不可用，正在重试。',
+  'viewer.status.unavailableHint': '请稍后重试；持续不可用请联系分享者或稍后再来。',
+  'viewer.action.reload': '刷新',
+  'viewer.action.retry': '重试',
+  'viewer.action.signIn': '重新登录',
+  'viewer.action.directory': '回到分享列表',
+  'viewer.expiresAt': '有效期至 {time}',
+  'viewer.picker.ownerUnknown': '未知分享者',
+  'viewer.picker.version': 'KH',
+  'viewer.picker.groupCount': '{count} 个分享',
+  'viewer.picker.online': '在线',
+  'viewer.picker.offline': '离线',
+  'viewer.picker.subjectLabel': '主体 …{label}',
+  'viewer.picker.historical': '历史未验证',
+  'viewer.picker.historicalNote': '这些分享创建于身份验证之前，访问范围保持不变。',
+  'viewer.brand': 'LiveShare',
+  'viewer.home': '回到 LiveShare 首页',
+  'viewer.sharedByShort': '由 {owner} 分享',
+  'viewer.relayVersion': 'relay {release}',
+  'viewer.refused': 'liveshare：{subject} 被拒绝（{status}）',
+  'viewer.relayAnswered': 'liveshare：中继返回 {status}',
+  'viewer.relaySilent': 'liveshare：中继未对 {subject} 返回内容',
+  'viewer.unreachable': 'liveshare：{subject} 未能送达中继，正在重试',
+  'viewer.noAnswer': '无应答',
+  'viewer.row.fork': '分叉会话',
+  'viewer.row.forkSource': '来自「{title}」的分支',
+  'viewer.row.branchRefused': '未能完成分支：{reason}',
+  'viewer.reason.fork-not-permitted': '分享者未允许分支此会话',
+  'viewer.reason.fork-not-implemented': '此部署尚不支持分支',
+  'viewer.reason.write-not-implemented': '此部署尚不支持写入',
+  'viewer.reason.share-not-found': '该分享已不存在',
+  'viewer.reason.share-stopped': '分享已停止',
+  'viewer.reason.share-expired': '分享已过期',
+  'viewer.reason.source-session-mismatch': '分支请求指向的会话不是该分享的会话',
+  'viewer.reason.fork-operation-conflict': '这次分支请求指定的前缀与之前那次不同，未再新建会话',
+  'viewer.reason.fork-enforcement-failed': '分支会话已创建，但沙箱限制安装失败，无法使用',
+  'viewer.reason.mode-view': '分享者已把此分享改为仅可查看',
+  'viewer.reason.unconfirmed': '无法确认该分享的当前状态，确认前保持只读',
+  'viewer.reason.fork-viewer-unknown': '中继未确认你的身份，无法完成分支',
+  'viewer.reason.fork-unknown-child': '此会话不是分享产生的分支',
+  'viewer.reason.fork-viewer-mismatch': '该分支属于其他观看者',
+  'viewer.reason.fork-source-revoked': '该分支来源的分享已不可用',
+  'viewer.reason.fork-ceiling-uninstalled': '此 Host 尚未安装只读执行上限',
+  'viewer.reason.fork-prepare-failed': 'Host 未能准备好此分支，本次操作没有执行',
+  'viewer.reason.share-not-writable': '分享者已不允许写入此会话',
+  'viewer.reason.source-write-unavailable': '此 Host 尚未完成共享会话的执行限制，因此暂时无法驱动它；请稍后重试，若持续失败请联系分享者',
+  'viewer.reason.prompt-identity-missing': '这次发送没有可供署名的请求标识，Host 没有执行',
+  'viewer.reason.viewer-not-authorized': '你的账号已无权访问该分享',
+  'viewer.reason.liveshare/read-only': '这个会话不在你持有的分享范围内，未写入',
+} as const
+
 /** English Liveshare owner copy. */
-export const en = {
+export const en: Record<keyof typeof zh, string> = {
   'header.action': 'Share',
   'inputOrigin.sharedSession': 'From a shared session [{subjectId}]',
   'dialog.title': 'Share session',
@@ -161,7 +399,7 @@ export const en = {
   'viewer.dismiss': 'Dismiss',
   'viewer.sharedBy': 'Shared by {owner} · {title}',
   'viewer.readonlyNote': 'Read only: you can drive this Session, but you read files inside the share’s scope only and modify nothing.',
-  'viewer.writeUnavailableNote': 'The owner granted writing, but this session cannot be driven right now; sending becomes available once it is prepared.',
+  'viewer.driveUnavailableNote': 'This shared session cannot accept messages right now; refresh the page and try again, and contact the owner if it keeps failing',
   'viewer.model.title': 'The model this Session runs on, chosen by the owner who shared it',
   'viewer.model.locked': 'Viewers cannot switch the model',
   'viewer.permission.title': 'The session permission this share carries, set by the owner',
@@ -235,61 +473,14 @@ export const en = {
   'viewer.reason.fork-ceiling-uninstalled': 'This Host has not installed the read-only execution limits',
   'viewer.reason.fork-prepare-failed': 'The Host could not prepare this branch, so this action did not run',
   'viewer.reason.share-not-writable': 'The owner does not allow writing this Session',
-  'viewer.reason.source-write-unavailable': 'This Host could not confine the shared Session, so it cannot drive it',
+  'viewer.reason.source-write-unavailable': 'This Host has not finished setting up the shared session’s execution limits, so it cannot drive it right now; try again later, and contact the owner if it keeps failing',
   'viewer.reason.prompt-identity-missing': 'This send carried no request identity to attribute, so the Host did not run it',
   'viewer.reason.viewer-not-authorized': 'Your account no longer has access to this share',
   'viewer.reason.liveshare/read-only': 'This Session is outside the share you hold, so it was not written',
 }
 
-/** Stable locale keys consumed by the share dialog and the viewer surfaces. */
-export type LiveshareKey = keyof typeof en
-
-/**
- * Translate one dictionary key in the active language.
- *
- * The viewer surfaces read their copy through the client locale seat — the same dictionary the owner's
- * own dialogs register — so a reader's chosen language, not the browser alone, decides what the page
- * states. Passing the seat explicitly keeps every helper below independent of where it is rendered.
- */
-export type ViewerTranslate = Translate<LiveshareKey>
-
-/**
- * Copy for one stable reason code the owner host or the Relay closed an ability with.
- *
- * The Relay's capability answer carries one of its own stable codes — `fork-not-permitted`,
- * `share-stopped`, `share-expired`, `viewer-not-authorized` — and a code this build does not know is
- * stated as the code itself: the page never invents copy for a reason it was not told, and never
- * hides one it was.
- * @param t - Translate seat bound to this package's namespace.
- * @param code - Stable reason code carried by the share's abilities.
- * @returns The localized reason.
- */
-export function viewerReasonText(t: ViewerTranslate, code: string): string {
-  const key = `viewer.reason.${code}`
-  return Object.hasOwn(en, key) ? t(key as LiveshareKey) : code
-}
-
-/**
- * What this page states for one refusal it knows, and nothing for one it does not.
- *
- * The reason is this page's own words for the stable code, with that code beside it so a reader can
- * quote what was refused. The code is the whole of what this page can vouch for: the Host's own
- * message for a refusal is composed from whatever its service raised, and may name a path, a
- * credential, or another reader's Session, so this page never states any of it — a reason a reader has
- * to read the Host's own words for is the owner's to look up, not this page's to spread. A code this
- * build does not know stays unstated here, and the surface then keeps the Host's message with its code.
- * @param t - Translate seat bound to this package's namespace.
- * @param code - Stable code carried by the refusal.
- * @returns The stated refusal, or undefined when this page does not know that code.
- */
-export function viewerRefusalText(t: ViewerTranslate, code: string): string | undefined {
-  if (!Object.hasOwn(en, `viewer.reason.${code}`)) return undefined
-  return `${viewerReasonText(t, code)} (${code})`
-}
-
-
 /** Japanese Liveshare owner copy. */
-export const ja: Record<keyof typeof en, string> = {
+export const ja: Record<keyof typeof zh, string> = {
   'header.action': '共有',
   'inputOrigin.sharedSession': '共有セッションから【{subjectId}】',
   'dialog.title': 'セッションを共有',
@@ -446,7 +637,7 @@ export const ja: Record<keyof typeof en, string> = {
   'viewer.dismiss': '閉じる',
   'viewer.sharedBy': '{owner} が共有 · {title}',
   'viewer.readonlyNote': '閲覧のみ：このセッションを操作できますが、共有範囲内のファイルを読み取るだけで、内容は変更できません。',
-  'viewer.writeUnavailableNote': 'オーナーは書き込みを許可しましたが、このセッションは現在操作できません。準備ができるとメッセージを送信できます。',
+  'viewer.driveUnavailableNote': 'この共有セッションは現在メッセージを送信できません。ページを再読み込みして再試行し、改善しない場合は共有者に連絡してください',
   'viewer.model.title': 'このセッションが使うモデル（共有したオーナーが決定）',
   'viewer.model.locked': 'ビューアーはモデルを切り替えられません',
   'viewer.permission.title': 'この共有のセッション権限（オーナーが設定）',
@@ -520,15 +711,14 @@ export const ja: Record<keyof typeof en, string> = {
   'viewer.reason.fork-ceiling-uninstalled': 'この Host には読み取り専用の実行上限がまだインストールされていません',
   'viewer.reason.fork-prepare-failed': 'Host がこの分岐を準備できなかったため、今回の操作は実行されませんでした',
   'viewer.reason.share-not-writable': '共有した人がこのセッションへの書き込みを許可していません',
-  'viewer.reason.source-write-unavailable': 'この Host は共有セッションの実行を制限できなかったため、操作できません',
+  'viewer.reason.source-write-unavailable': 'この Host は共有セッションの実行制限の準備がまだ整っていないため、現在操作できません。しばらくしてから再試行し、改善しない場合は共有者に連絡してください',
   'viewer.reason.prompt-identity-missing': 'この送信には署名できるリクエスト ID がなかったため、Host は実行しませんでした',
   'viewer.reason.viewer-not-authorized': 'あなたのアカウントはこの共有へのアクセス権を失いました',
   'viewer.reason.liveshare/read-only': 'このセッションはあなたが持つ共有の範囲外のため、書き込みは行われませんでした',
 }
 
-
 /** Spanish Liveshare owner copy. */
-export const es: Record<keyof typeof en, string> = {
+export const es: Record<keyof typeof zh, string> = {
   'header.action': 'Compartir',
   'inputOrigin.sharedSession': 'De una sesión compartida [{subjectId}]',
   'dialog.title': 'Compartir sesión',
@@ -685,7 +875,7 @@ export const es: Record<keyof typeof en, string> = {
   'viewer.dismiss': 'Cerrar',
   'viewer.sharedBy': 'Compartida por {owner} · {title}',
   'viewer.readonlyNote': 'Solo lectura: puedes dirigir esta sesión, pero solo lees archivos dentro del alcance del recurso compartido y no modificas nada.',
-  'viewer.writeUnavailableNote': 'El propietario concedió la escritura, pero esta sesión no se puede dirigir ahora; el envío estará disponible cuando esté preparada.',
+  'viewer.driveUnavailableNote': 'Esta sesión compartida no puede recibir mensajes ahora; recarga la página e inténtalo de nuevo, y contacta con el propietario si sigue fallando',
   'viewer.model.title': 'El modelo con el que se ejecuta esta sesión, elegido por el propietario que la compartió',
   'viewer.model.locked': 'Los espectadores no pueden cambiar el modelo',
   'viewer.permission.title': 'El permiso de sesión que lleva este recurso compartido, definido por el propietario',
@@ -759,15 +949,14 @@ export const es: Record<keyof typeof en, string> = {
   'viewer.reason.fork-ceiling-uninstalled': 'Este anfitrión no ha instalado los límites de ejecución de solo lectura',
   'viewer.reason.fork-prepare-failed': 'El anfitrión no pudo preparar esta bifurcación, así que esta acción no se ejecutó',
   'viewer.reason.share-not-writable': 'El propietario no permite escribir en esta sesión',
-  'viewer.reason.source-write-unavailable': 'Este anfitrión no pudo confinar la sesión compartida, así que no puede dirigirla',
+  'viewer.reason.source-write-unavailable': 'Este anfitrión aún no ha terminado de preparar los límites de ejecución de la sesión compartida, así que no puede dirigirla por ahora; vuelve a intentarlo más tarde y contacta con el propietario si sigue fallando',
   'viewer.reason.prompt-identity-missing': 'Este envío no llevaba una identidad de solicitud que atribuir, así que el anfitrión no lo ejecutó',
   'viewer.reason.viewer-not-authorized': 'Tu cuenta ya no tiene acceso a este recurso compartido',
   'viewer.reason.liveshare/read-only': 'Esta sesión está fuera del recurso compartido que tienes, así que no se escribió',
 }
 
-
 /** French Liveshare owner copy. */
-export const fr: Record<keyof typeof en, string> = {
+export const fr: Record<keyof typeof zh, string> = {
   'header.action': 'Partager',
   'inputOrigin.sharedSession': 'D’une session partagée [{subjectId}]',
   'dialog.title': 'Partager la session',
@@ -924,7 +1113,7 @@ export const fr: Record<keyof typeof en, string> = {
   'viewer.dismiss': 'Fermer',
   'viewer.sharedBy': 'Partagée par {owner} · {title}',
   'viewer.readonlyNote': 'Lecture seule : vous pouvez piloter cette session, mais vous ne lisez que les fichiers du périmètre du partage et ne modifiez rien.',
-  'viewer.writeUnavailableNote': 'Le propriétaire a accordé l’écriture, mais cette session ne peut pas être pilotée pour l’instant ; l’envoi sera possible dès qu’elle sera prête.',
+  'viewer.driveUnavailableNote': 'Cette session partagée ne peut pas recevoir de messages pour le moment ; actualisez la page et réessayez, puis contactez le propriétaire si le problème persiste',
   'viewer.model.title': 'Le modèle sur lequel tourne cette session, choisi par le propriétaire qui l’a partagée',
   'viewer.model.locked': 'Les spectateurs ne peuvent pas changer de modèle',
   'viewer.permission.title': 'L’autorisation de session que porte ce partage, définie par le propriétaire',
@@ -998,15 +1187,14 @@ export const fr: Record<keyof typeof en, string> = {
   'viewer.reason.fork-ceiling-uninstalled': 'Cet hôte n’a pas installé les limites d’exécution en lecture seule',
   'viewer.reason.fork-prepare-failed': 'L’hôte n’a pas pu préparer cette dérivation ; cette action n’a donc pas été exécutée',
   'viewer.reason.share-not-writable': 'Le propriétaire n’autorise pas l’écriture dans cette session',
-  'viewer.reason.source-write-unavailable': 'Cet hôte n’a pas pu confiner la session partagée ; il ne peut donc pas la piloter',
+  'viewer.reason.source-write-unavailable': 'Cet hôte n’a pas encore terminé de préparer les limites d’exécution de la session partagée ; il ne peut donc pas la piloter pour le moment. Réessayez plus tard et contactez le propriétaire si le problème persiste.',
   'viewer.reason.prompt-identity-missing': 'Cet envoi ne portait aucune identité de demande à attribuer ; l’hôte ne l’a donc pas exécuté',
   'viewer.reason.viewer-not-authorized': 'Votre compte n’a plus accès à ce partage',
   'viewer.reason.liveshare/read-only': 'Cette session est hors du partage que vous détenez ; rien n’a été écrit',
 }
 
-
 /** German Liveshare owner copy. */
-export const de: Record<keyof typeof en, string> = {
+export const de: Record<keyof typeof zh, string> = {
   'header.action': 'Teilen',
   'inputOrigin.sharedSession': 'Aus einer geteilten Sitzung [{subjectId}]',
   'dialog.title': 'Sitzung teilen',
@@ -1163,7 +1351,7 @@ export const de: Record<keyof typeof en, string> = {
   'viewer.dismiss': 'Schließen',
   'viewer.sharedBy': 'Geteilt von {owner} · {title}',
   'viewer.readonlyNote': 'Nur lesen: Du kannst diese Sitzung steuern, liest aber nur Dateien innerhalb des Freigabebereichs und änderst nichts.',
-  'viewer.writeUnavailableNote': 'Der Eigentümer hat das Schreiben erlaubt, aber diese Sitzung kann derzeit nicht gesteuert werden; sobald sie vorbereitet ist, kannst du Nachrichten senden.',
+  'viewer.driveUnavailableNote': 'Diese geteilte Sitzung kann derzeit keine Nachrichten empfangen; lade die Seite neu und versuche es erneut, und wende dich an den Eigentümer, wenn es weiter fehlschlägt',
   'viewer.model.title': 'Das Modell, auf dem diese Sitzung läuft, vom teilenden Eigentümer gewählt',
   'viewer.model.locked': 'Betrachter können das Modell nicht wechseln',
   'viewer.permission.title': 'Die Sitzungsberechtigung dieser Freigabe, vom Eigentümer festgelegt',
@@ -1237,36 +1425,35 @@ export const de: Record<keyof typeof en, string> = {
   'viewer.reason.fork-ceiling-uninstalled': 'Dieser Host hat die Ausführungsgrenzen für Nur lesen nicht installiert',
   'viewer.reason.fork-prepare-failed': 'Der Host konnte diese Abzweigung nicht vorbereiten; diese Aktion wurde daher nicht ausgeführt',
   'viewer.reason.share-not-writable': 'Der Eigentümer erlaubt das Schreiben in dieser Sitzung nicht',
-  'viewer.reason.source-write-unavailable': 'Dieser Host konnte die geteilte Sitzung nicht einschränken und kann sie daher nicht steuern',
+  'viewer.reason.source-write-unavailable': 'Dieser Host hat die Ausführungsgrenzen der geteilten Sitzung noch nicht fertig eingerichtet und kann sie daher derzeit nicht steuern; versuche es später erneut und wende dich an den Eigentümer, wenn es weiter fehlschlägt',
   'viewer.reason.prompt-identity-missing': 'Dieser Sendevorgang trug keine Anfrageidentität zur Zuordnung; der Host hat ihn daher nicht ausgeführt',
   'viewer.reason.viewer-not-authorized': 'Dein Konto hat keinen Zugriff mehr auf diese Freigabe',
   'viewer.reason.liveshare/read-only': 'Diese Sitzung liegt außerhalb der Freigabe, die du hältst; es wurde nichts geschrieben',
 }
 
-
 /** Russian Liveshare owner copy. */
-export const ru: Record<keyof typeof en, string> = {
+export const ru: Record<keyof typeof zh, string> = {
   'header.action': 'Поделиться',
-  'inputOrigin.sharedSession': 'Из общего сеанса [{subjectId}]',
-  'dialog.title': 'Поделиться сеансом',
+  'inputOrigin.sharedSession': 'Из общей сессии [{subjectId}]',
+  'dialog.title': 'Поделиться сессией',
   'dialog.done': 'Готово',
   'dialog.shareLink': 'Ссылка для общего доступа',
-  'dialog.sessionMode': 'Разрешение сеанса',
+  'dialog.sessionMode': 'Разрешения сессии',
   'dialog.sessionMode.view': 'Только чтение',
   'dialog.sessionMode.write': 'Запись в рабочем пространстве',
-  'dialog.sessionMode.hint.view': 'Только чтение: зрители читают файлы и историю сеанса в общем доступе и могут отправлять сообщения в сеанс, но все инструменты работают в песочнице только для чтения и не могут записывать файлы.',
-  'dialog.sessionMode.hint.write': 'Запись в рабочем пространстве: зритель работает в изолированной среде с ограниченной записью; он изменяет файлы в пределах общего доступа и под лимитом записи; чтение и запись за пределами этого доступа отклоняются, а ваши глобальные настройки, учётные данные и другие сеансы остаются закрытыми.',
-  'dialog.ptcSandboxWarning': 'Внимание: песочница PTC в LiveShare пока неполная — зритель может читать или записывать файлы за пределами общего рабочего пространства через run_code. Делитесь только с доверенными людьми.',
-  'dialog.allowsFork': 'Разрешить зрителям ответвлять сеанс',
+  'dialog.sessionMode.hint.view': 'Только чтение: зрители могут читать файлы и историю сессии в пределах общего доступа и отправлять сообщения в сессию, но все инструменты работают в песочнице только для чтения, и записывать файлы нельзя.',
+  'dialog.sessionMode.hint.write': 'Запись в рабочем пространстве: зритель работает в песочнице с ограниченной записью — он может изменять файлы в пределах общего доступа, не выходя за установленные ограничения на запись; чтение и запись вне этих пределов отклоняются, а ваши глобальные настройки, учётные данные и другие сессии остаются закрытыми.',
+  'dialog.ptcSandboxWarning': 'Внимание: песочница PTC в LiveShare пока реализована не полностью — зритель может читать или записывать файлы за пределами общего рабочего пространства через run_code. Делитесь только с доверенными людьми.',
+  'dialog.allowsFork': 'Разрешить зрителям ответвлять сессию',
   'dialog.allowsForkHint': 'Ответвлённые сессии сохраняют те же разрешения, что и исходная сессия.',
-  'dialog.sessionMode.notGranted': 'Этот Harness не вернул разрешение сеанса: более старая версия владельца должна быть обновлена, прежде чем общий доступ сможет его нести.',
+  'dialog.sessionMode.notGranted': 'Этот Harness не вернул разрешения сессии: устаревшую версию на стороне владельца нужно обновить, прежде чем общий доступ сможет применять эти разрешения.',
   'dialog.permissions': 'Разрешения общего доступа',
   'dialog.permissions.save': 'Сохранить изменения',
   'dialog.permissions.saving': 'Сохранение…',
   'dialog.permissions.saved': 'Разрешения общего доступа и конечные точки плагинов сохранены.',
   'dialog.permissions.failed': 'Разрешения общего доступа не сохранены. Повторите попытку.',
-  'dialog.permissions.partial': 'Разрешение сеанса обновлено, но конечные точки плагинов не сохранены. Повторите попытку.',
-  'dialog.permissions.modeUnsupported': 'Этот Harness не вернул разрешение сеанса, поэтому здесь его нельзя изменить.',
+  'dialog.permissions.partial': 'Разрешения сессии обновлены, но конечные точки плагинов не сохранены. Повторите попытку.',
+  'dialog.permissions.modeUnsupported': 'Этот Harness не вернул разрешения сессии, поэтому здесь их нельзя изменить.',
   'dialog.permissions.unsaved': 'Есть несохранённые изменения.',
   'dialog.permissions.discard': 'Есть несохранённые изменения; повторное нажатие «Готово» отменит их.',
   'dialog.capabilities': 'Конечные точки плагинов',
@@ -1276,69 +1463,69 @@ export const ru: Record<keyof typeof en, string> = {
   'dialog.capabilities.global.custom': 'Настроить',
   'dialog.capabilities.tier.none': 'Недоступно',
   'dialog.capabilities.tier.all': 'Все методы',
-  'dialog.capabilities.partial': 'Часть',
+  'dialog.capabilities.partial': 'Частично',
   'dialog.capabilities.empty': 'Сейчас ни один плагин не объявляет конечные точки для общего доступа.',
   'dialog.capabilities.createFailed': 'Общий доступ создан, но конечные точки плагинов не сохранены; повторите в разделе «Разрешения общего доступа».',
   'dialog.linkHelp': 'Закрытие этой панели не останавливает общий доступ.',
   'dialog.copyFailed': 'Не удалось скопировать ссылку. Выделите ссылку и скопируйте её вручную.',
   'dialog.diagnostics': 'Диагностика подключения',
-  'dialog.accessUnavailable': 'Сведения о доступе для этого общего доступа сейчас недоступны. Существующие разрешения не меняются.',
+  'dialog.accessUnavailable': 'Сведения о том, кому открыт этот общий доступ, сейчас недоступны. Существующие разрешения остаются без изменений.',
   'dialog.selectedCount': 'Выбранных людей подтверждено: {count}.',
-  'dialog.deploymentAccess': 'Идентичностей, разрешённых развертыванием: {count}. Выбор — не единственное правило доступа.',
-  'dialog.selectedRetired': 'Этот общий доступ сохраняет старую область «определённые коллеги»; новые общие доступы предлагают только два режима выше.',
-  'dialog.description': 'Создать ссылку Liveshare только для чтения для {title}',
+  'dialog.deploymentAccess': 'Пользователей, разрешённых развёртыванием: {count}. Выбор — не единственное правило доступа.',
+  'dialog.selectedRetired': 'Этот общий доступ сохраняет прежнюю область доступа «Определённые коллеги»; для нового общего доступа можно выбрать только один из двух режимов выше.',
+  'dialog.description': 'Создайте ссылку Liveshare только для чтения: {title}',
   'dialog.relay': 'Адрес сервиса общего доступа',
 
 
-  'dialog.relaySaved': 'Сохранено. Новые общие доступы используют этот адрес.',
+  'dialog.relaySaved': 'Сохранено. Для нового общего доступа будет использоваться этот адрес.',
   'dialog.relayInvalid': 'Введите полный адрес, начинающийся с http:// или https://.',
   'dialog.relayCurrent': 'Текущий действующий адрес',
   'dialog.relayUnset': 'Адрес не задан',
   'dialog.relaySource.unset': 'Не задан',
   'dialog.relaySource.saved': 'Сохранённый адрес',
-  'dialog.relayVerified': 'Проверен на этом адресе',
-  'dialog.relayUnverified': 'Не проверен на этом адресе',
+  'dialog.relayVerified': 'Подтверждено на этом адресе',
+  'dialog.relayUnverified': 'Не подтверждено на этом адресе',
   'dialog.relayReverify': 'Адрес изменён; войдите снова по новому адресу.',
   'dialog.relayUnsavedHint': 'Этот адрес ещё не сохранён; сохраните его, чтобы он вступил в силу.',
-  'dialog.identity.expired': 'Срок входа истёк. Войдите снова, прежде чем создавать общий доступ.',
+  'dialog.identity.expired': 'Срок действия входа истёк. Войдите снова, прежде чем создавать общий доступ.',
   'dialog.identity.unverified': 'Вы не вошли в систему, поэтому не можете создать общий доступ.',
   'dialog.identity.relayChanged': 'Текущий вход относится к другому адресу Relay. Войдите снова по этому адресу.',
   'dialog.identity.unknown': 'Состояние входа сейчас недоступно. Повторите попытку позже; до входа общий доступ не создаётся.',
   'dialog.identity.retry': 'Повторить',
   'dialog.identity.verify': 'Войти',
   'dialog.identity.reverify': 'Войти снова',
-  'dialog.identity.verifyBlocked': 'Сохраните адрес и подтвердите, что он отвечает, прежде чем войти.',
-  'dialog.identity.loginOpening': 'Начинаем вход…',
+  'dialog.identity.verifyBlocked': 'Сохраните адрес и убедитесь, что он отвечает, прежде чем войти.',
+  'dialog.identity.loginOpening': 'Запуск входа…',
   'dialog.identity.loginWaiting': 'Завершите вход в открывшемся браузере.',
-  'dialog.identity.loginDone': 'Вход выполнен; читаем состояние аккаунта.',
-  'dialog.identity.loginExpired': 'Этот вход истёк; начните заново.',
-  'dialog.identity.loginMismatch': 'Ответ на вход не относится к этому запросу и был проигнорирован.',
-  'dialog.identity.loginReplayed': 'Этот вход уже использован; начните заново.',
+  'dialog.identity.loginDone': 'Вход выполнен; загружается состояние аккаунта.',
+  'dialog.identity.loginExpired': 'Время на вход истекло; начните заново.',
+  'dialog.identity.loginMismatch': 'Полученный при входе ответ не относится к этому запросу и был проигнорирован.',
+  'dialog.identity.loginReplayed': 'Эта попытка входа уже использована; начните заново.',
   'dialog.identity.loginUnavailable': 'Не удалось начать вход: Relay недоступен или этот адрес его не поддерживает.',
   'dialog.identity.loginLink': 'Ссылка для входа',
   'dialog.identity.loginManual': 'Откройте ссылку выше в любом браузере; результат автоматически вернётся в Kinetick Harness.',
   'dialog.identity.loginFailed': 'Вход не завершён. Повторите попытку.',
   'dialog.identity.expires': 'Действительно до {time}',
-  'dialog.identity.renewed': 'Продлено автоматически в пределах предоставленного разрешения.',
-  'dialog.identity.relayUnsupported': 'Relay по этому адресу ещё не проверяет личности. Обновите его, прежде чем создавать общий доступ; эта страница не создаст анонимный.',
+  'dialog.identity.renewed': 'Продлено автоматически в пределах предоставленной авторизации.',
+  'dialog.identity.relayUnsupported': 'Relay по этому адресу пока не поддерживает проверку личности. Обновите его, прежде чем создавать общий доступ; анонимный общий доступ эта страница не создаст.',
   'dialog.expiry': 'Срок действия',
-  'dialog.expiry.never': 'Никогда',
-  'dialog.expiry.hour': 'Через 1 час',
-  'dialog.expiry.day': 'Через 24 часа',
-  'dialog.expiry.week': 'Через 7 дней',
+  'dialog.expiry.never': 'Бессрочно',
+  'dialog.expiry.hour': '1 час',
+  'dialog.expiry.day': '24 часа',
+  'dialog.expiry.week': '7 дней',
   'dialog.expiry.until': 'До {time}',
   'dialog.linkSharing': 'Общий доступ по ссылке',
-  'dialog.help': 'Доступ открывается только к этому сеансу; разрешение сеанса определяет, что может делать зритель, и вы можете остановить доступ в любой момент в разделе «Управление доступом».',
+  'dialog.help': 'Общий доступ открывается только к этой сессии; разрешения сессии определяют, что может делать зритель, и вы можете остановить доступ в любой момент в разделе «Управление общим доступом».',
   'dialog.mode.open': 'Любой в организации, у кого есть ссылка',
   'dialog.mode.selected': 'Определённые коллеги',
-  'dialog.expiry.clear': 'Без срока',
+  'dialog.expiry.clear': 'Сделать бессрочным',
   'dialog.create': 'Создать общий доступ',
   'dialog.creating': 'Создание…',
   'dialog.cancel': 'Отмена',
   'dialog.copy': 'Копировать ссылку',
   'dialog.copied': 'Скопировано',
-  'dialog.manage': 'Управление доступом',
-  'dialog.hostUnavailable': 'Не удаётся связаться с сервисом общего доступа KH Liveshare.',
+  'dialog.manage': 'Управление общим доступом',
+  'dialog.hostUnavailable': 'Не удаётся подключиться к сервису общего доступа KH Liveshare.',
   'dialog.testing': 'Подключение к сервису общего доступа…',
   'dialog.testOk': 'Подключение к Relay в порядке',
   'dialog.testWarn': 'Relay доступен по HTTP, но регистрация не завершилась, и хост не указал причину. Общий доступ всё равно можно создать; шлюз повторит попытку.',
@@ -1351,44 +1538,44 @@ export const ru: Record<keyof typeof en, string> = {
 
   'dialog.connectivityChecking': 'Проверка, отвечает ли адрес сервиса общего доступа…',
 
-  'dialog.permissionChecking': 'Проверка, может ли этот хост публиковать общий доступ по этому адресу…',
-  'dialog.permissionOk': 'Вход выполнен; этот хост может публиковать общий доступ.',
+  'dialog.permissionChecking': 'Проверка, может ли этот хост публиковать общие сессии по этому адресу…',
+  'dialog.permissionOk': 'Вход выполнен; этот хост может публиковать общие сессии.',
   'dialog.permissionPending': 'Прежде чем создать общий доступ, нужно проверить этот адрес.',
   'dialog.permissionFailed': 'Проверка разрешения не завершилась (хост не указал причину).',
-  'dialog.outgoing': 'Открыто мной',
-  'dialog.noOutgoing': 'Общих сеансов пока нет',
+  'dialog.outgoing': 'Мои общие сессии',
+  'dialog.noOutgoing': 'Общих сессий пока нет',
   'dialog.share.online': 'В сети',
   'dialog.share.offline': 'Не в сети',
   'dialog.open': 'Открыть',
-  'dialog.stop': 'Остановить доступ',
+  'dialog.stop': 'Остановить общий доступ',
   'dialog.stopFailed': 'Не удалось остановить общий доступ. Повторите попытку позже.',
   'dialog.ownerStateHeld': 'Состояние общего доступа удерживает другой процесс KH; управляйте общим доступом в нём или сначала завершите его.',
-  'manage.title': 'Управление доступом',
+  'manage.title': 'Управление общим доступом',
   'manage.open': 'Управлять',
-  'manage.reconnect': 'Подключить снова',
-  'manage.reconnecting': 'Подключение…',
-  'manage.reconnectStopped': 'Автоподключение остановлено',
-  'manage.reconnectFailed': 'Не удалось подключиться. Попробуйте ещё раз.',
+  'manage.reconnect': 'Переподключить сейчас',
+  'manage.reconnecting': 'Переподключение…',
+  'manage.reconnectStopped': 'Автопереподключение остановлено',
+  'manage.reconnectFailed': 'Не удалось переподключиться. Попробуйте ещё раз.',
   'manage.cancelShare': 'Отменить общий доступ',
-  'manage.description': 'Состояние в сети и область доступа каждого общего доступа.',
+  'manage.description': 'Просматривайте сетевой статус и область доступа каждой общей сессии.',
   'manage.stop.title': 'Остановить общий доступ?',
   'manage.stop.description': 'Опубликованная ссылка сразу перестанет работать, и просматривающие потеряют доступ.',
   'manage.stop.acknowledge': 'Я понимаю, что опубликованная ссылка сразу перестанет работать',
-  'manage.identityExpired': 'Учётные данные входа истекли; это блокирует только создание новых общих доступов. Опубликованные ниже не затронуты: их ссылки по-прежнему можно копировать и ими управлять.',
-  'manage.loading': 'Загрузка общих доступов…',
-  'manage.empty': 'Общих сеансов пока нет.',
-  'manage.unavailable': 'Не удалось загрузить общие доступы. Показано последнее известное состояние.',
+  'manage.identityExpired': 'Срок действия входа истёк; это влияет только на создание нового общего доступа. Опубликованные ниже общие сессии не затронуты: их ссылки по-прежнему можно копировать, а доступом к ним — управлять.',
+  'manage.loading': 'Загрузка общих сессий…',
+  'manage.empty': 'Общих сессий пока нет.',
+  'manage.unavailable': 'Не удалось загрузить список общих сессий. Показано последнее известное состояние.',
   'manage.refresh': 'Обновить',
   'manage.history': 'История',
   'manage.historyLoading': 'Загрузка истории…',
   'manage.historyFailed': 'Не удалось загрузить историю. Повторите попытку.',
   'manage.expiresAt': 'Истекает {time}',
   'manage.expiredAt': 'Истёк {time}',
-  'manage.sessionMode': 'Разрешение сеанса',
-  'manage.sessionModeSwitch': 'Разрешение сеанса для «{title}»',
+  'manage.sessionMode': 'Разрешения сессии',
+  'manage.sessionModeSwitch': 'Разрешения сессии для «{title}»',
   'manage.allowsForkSwitch': 'Могут ли зрители ответвлять «{title}»',
-  'manage.sessionModeUnsupported': 'Этот Harness не вернул разрешение сеанса, поэтому здесь его нельзя задать.',
-  'manage.sessionModeFailed': 'Разрешение сеанса не сохранено. Повторите попытку.',
+  'manage.sessionModeUnsupported': 'Этот Harness не вернул разрешения сессии, поэтому здесь их нельзя задать.',
+  'manage.sessionModeFailed': 'Разрешения сессии не сохранены. Повторите попытку.',
   'manage.capabilities': 'Конечные точки плагинов',
   'manage.audit.shareCreate': 'Общий доступ создан',
   'manage.audit.accessRequest': 'Запрошен доступ на чтение',
@@ -1397,94 +1584,93 @@ export const ru: Record<keyof typeof en, string> = {
   'manage.audit.accessRevoke': 'Доступ на чтение отозван',
   'manage.audit.shareStop': 'Общий доступ остановлен',
   'manage.done': 'Готово',
-  'viewer.title': 'Сеанс Liveshare только для чтения',
-  'viewer.pluginUnsupported': 'Плагин {plugin} не поддерживается в этом общем доступе; некоторые функции недоступны.',
+  'viewer.title': 'Сессия Liveshare только для чтения',
+  'viewer.pluginUnsupported': 'Плагин {plugin} не поддерживается в этой общей сессии; некоторые функции недоступны.',
   'viewer.dismiss': 'Закрыть',
-  'viewer.sharedBy': 'Открыт {owner} · {title}',
-  'viewer.readonlyNote': 'Только чтение: вы можете управлять этим сеансом, но читаете только файлы в пределах общего доступа и ничего не меняете.',
-  'viewer.writeUnavailableNote': 'Владелец разрешил запись, но этим сеансом сейчас нельзя управлять; отправка станет доступна, когда он будет подготовлен.',
-  'viewer.model.title': 'Модель, на которой работает этот сеанс, выбрана владельцем, открывшим доступ',
+  'viewer.sharedBy': 'Владелец: {owner} · {title}',
+  'viewer.readonlyNote': 'Только чтение: вы можете управлять этой сессией, но читать файлы можно только в пределах общего доступа, а изменять ничего нельзя.',
+  'viewer.driveUnavailableNote': 'Эта общая сессия сейчас не может принимать сообщения; обновите страницу и повторите попытку, а если ошибка не исчезнет, обратитесь к владельцу',
+  'viewer.model.title': 'Модель, на которой работает эта сессия, выбрана владельцем, который ею поделился',
   'viewer.model.locked': 'Зрители не могут сменить модель',
-  'viewer.permission.title': 'Разрешение сеанса, которое несёт этот общий доступ, задано владельцем',
-  'viewer.permission.locked': 'Зрители не могут изменить его сами',
-  'viewer.permission.unconfirmed': 'Не подтверждено',
-  'viewer.transcriptLabel': 'Содержимое сеанса (только чтение)',
+  'viewer.permission.title': 'Разрешения сессии, действующие для этого общего доступа, заданы владельцем',
+  'viewer.permission.locked': 'Зрители не могут изменить это сами',
+  'viewer.permission.unconfirmed': 'Пока не подтверждено',
+  'viewer.transcriptLabel': 'Содержимое сессии (только чтение)',
   'viewer.role.user': 'Пользователь',
   'viewer.role.assistant': 'Ассистент',
   'viewer.role.tool': 'Инструмент',
-  'viewer.loading': 'Подключение к сеансу…',
-  'viewer.empty': 'В этом сеансе пока нет содержимого для показа.',
+  'viewer.loading': 'Подключение к сессии…',
+  'viewer.empty': 'В этой сессии пока нет содержимого для показа.',
   'viewer.reconnecting': 'Соединение прервано, повторная попытка…',
-  'viewer.offline': 'Общий доступ временно не в сети. Он переподключится автоматически.',
+  'viewer.offline': 'Общая сессия временно не в сети. Подключение восстановится автоматически.',
   'viewer.retry': 'Повторить сейчас',
-  'viewer.expired': 'Этот общий доступ истёк и больше не даёт доступа. Попросите владельца открыть его снова.',
+  'viewer.expired': 'Этот общий доступ истёк и больше не действует. Попросите владельца снова поделиться сессией.',
   'viewer.revoked': 'Владелец остановил общий доступ или отозвал ваш доступ.',
-  'viewer.reauthenticate': 'Состояние входа истекло. Войдите снова.',
+  'viewer.reauthenticate': 'Срок действия входа истёк. Войдите снова.',
   'viewer.reauthenticateAction': 'Войти снова',
-  'viewer.status.connecting': 'Подключение к общему доступу…',
-  'viewer.status.invalid': 'Ссылка недействительна или этот общий доступ удалён.',
+  'viewer.status.connecting': 'Подключение к общей сессии…',
+  'viewer.status.invalid': 'Ссылка недействительна, или этот общий доступ удалён.',
   'viewer.status.invalidHint': 'Проверьте, что ссылка полная; также можно попросить у владельца новую.',
   'viewer.status.offline': 'Владелец сейчас не в сети; страница переподключится автоматически.',
-  'viewer.status.offlineHint': 'Подождите немного или нажмите «Повторить»; если доступ долго не в сети, свяжитесь с владельцем.',
+  'viewer.status.offlineHint': 'Подождите немного или нажмите «Повторить»; если владелец долго остаётся не в сети, свяжитесь с ним.',
   'viewer.status.stopped': 'Владелец остановил этот общий доступ.',
   'viewer.status.stoppedHint': 'Попросите владельца снова включить его, если доступ всё ещё нужен.',
   'viewer.status.expired': 'Этот общий доступ истёк.',
-  'viewer.status.expiredHint': 'Попросите владельца снова открыть сеанс.',
-  'viewer.status.reauthenticate': 'Срок входа истёк.',
+  'viewer.status.expiredHint': 'Попросите владельца снова поделиться сессией.',
+  'viewer.status.reauthenticate': 'Срок действия входа истёк.',
   'viewer.status.unavailable': 'Сервис общего доступа сейчас недоступен; повторная попытка.',
-  'viewer.status.unavailableHint': 'Повторите попытку позже; если сервис остаётся недоступным, вернитесь позже.',
+  'viewer.status.unavailableHint': 'Повторите попытку через некоторое время; если сервис по-прежнему недоступен, вернитесь позже.',
   'viewer.action.reload': 'Обновить',
   'viewer.action.retry': 'Повторить',
   'viewer.action.signIn': 'Войти снова',
-  'viewer.action.directory': 'Назад к общим доступам',
+  'viewer.action.directory': 'Назад к общим сессиям',
   'viewer.expiresAt': 'Доступ до {time}',
   'viewer.picker.ownerUnknown': 'Неизвестный владелец',
   'viewer.picker.version': 'KH',
-  'viewer.picker.groupCount': '{count} общих доступов',
+  'viewer.picker.groupCount': 'Общих сессий: {count}',
   'viewer.picker.online': 'В сети',
   'viewer.picker.offline': 'Не в сети',
   'viewer.picker.subjectLabel': 'субъект …{label}',
-  'viewer.picker.historical': 'Непроверенная история',
-  'viewer.picker.historicalNote': 'Эти общие доступы созданы до появления проверенных личностей; их доступ не меняется.',
+  'viewer.picker.historical': 'Старые, без проверки личности',
+  'viewer.picker.historicalNote': 'Общий доступ к этим сессиям создан до появления проверки личности и остаётся прежним.',
   'viewer.brand': 'LiveShare',
   'viewer.home': 'Вернуться на главную LiveShare',
-  'viewer.sharedByShort': 'Открыт {owner}',
+  'viewer.sharedByShort': 'Владелец: {owner}',
   'viewer.relayVersion': 'Relay {release}',
-  'viewer.refused': 'liveshare: {subject} отклонён с {status}',
+  'viewer.refused': 'liveshare: {subject} — отказ ({status})',
   'viewer.relayAnswered': 'liveshare: Relay ответил {status}',
-  'viewer.relaySilent': 'liveshare: Relay ничего не ответил для {subject}',
-  'viewer.unreachable': 'liveshare: {subject} не дошёл до Relay, повторная попытка',
+  'viewer.relaySilent': 'liveshare: Relay ничего не ответил на {subject}',
+  'viewer.unreachable': 'liveshare: не удалось доставить {subject} до Relay, повторная попытка',
   'viewer.noAnswer': 'нет ответа',
-  'viewer.row.fork': 'Ответвить сеанс',
+  'viewer.row.fork': 'Ответвлённая сессия',
   'viewer.row.forkSource': 'Ответвление от «{title}»',
   'viewer.row.branchRefused': 'Не удалось завершить ответвление: {reason}',
-  'viewer.reason.fork-not-permitted': 'Владелец не разрешает ответвлять этот сеанс',
+  'viewer.reason.fork-not-permitted': 'Владелец не разрешает ответвлять эту сессию',
   'viewer.reason.fork-not-implemented': 'Это развертывание пока не поддерживает ответвление',
   'viewer.reason.write-not-implemented': 'Это развертывание пока не поддерживает запись',
   'viewer.reason.share-not-found': 'Этот общий доступ больше не существует',
   'viewer.reason.share-stopped': 'Общий доступ остановлен',
   'viewer.reason.share-expired': 'Общий доступ истёк',
-  'viewer.reason.source-session-mismatch': 'Ответвление указывало сеанс, отличный от сеанса общего доступа',
-  'viewer.reason.fork-operation-conflict': 'Этот запрос ответвления указывал другой префикс, чем предыдущий, поэтому новый сеанс не создан',
-  'viewer.reason.fork-enforcement-failed': 'Сеанс ответвления создан, но его ограничения изолированной среды не удалось установить, поэтому им нельзя пользоваться',
+  'viewer.reason.source-session-mismatch': 'В запросе на ответвление указана не та сессия, к которой открыт общий доступ',
+  'viewer.reason.fork-operation-conflict': 'В этом запросе на ответвление указан другой префикс, чем в предыдущем, поэтому новая сессия не создана',
+  'viewer.reason.fork-enforcement-failed': 'Ответвлённая сессия создана, но установить для неё ограничения песочницы не удалось, поэтому пользоваться ею нельзя',
   'viewer.reason.mode-view': 'Владелец перевёл этот общий доступ в режим только для чтения',
   'viewer.reason.unconfirmed': 'Текущее состояние этого общего доступа не удалось подтвердить; он остаётся только для чтения до подтверждения',
   'viewer.reason.fork-viewer-unknown': 'Relay не подтвердил вашу личность, поэтому ответвление нельзя создать',
-  'viewer.reason.fork-unknown-child': 'Этот сеанс не является ответвлением общего доступа',
+  'viewer.reason.fork-unknown-child': 'Эта сессия не является ответвлением, созданным через общий доступ',
   'viewer.reason.fork-viewer-mismatch': 'Это ответвление принадлежит другому зрителю',
   'viewer.reason.fork-source-revoked': 'Общий доступ, от которого создано это ответвление, больше не активен',
   'viewer.reason.fork-ceiling-uninstalled': 'На этом хосте не установлены ограничения выполнения только для чтения',
   'viewer.reason.fork-prepare-failed': 'Хост не смог подготовить это ответвление, поэтому действие не выполнено',
-  'viewer.reason.share-not-writable': 'Владелец не разрешает запись в этот сеанс',
-  'viewer.reason.source-write-unavailable': 'Этот хост не смог ограничить общий сеанс, поэтому не может им управлять',
-  'viewer.reason.prompt-identity-missing': 'В этой отправке не было идентичности запроса для указания авторства, поэтому хост её не выполнил',
-  'viewer.reason.viewer-not-authorized': 'Ваша учётная запись больше не имеет доступа к этому общему доступу',
-  'viewer.reason.liveshare/read-only': 'Этот сеанс вне вашего общего доступа, поэтому запись не выполнялась',
+  'viewer.reason.share-not-writable': 'Владелец не разрешает запись в эту сессию',
+  'viewer.reason.source-write-unavailable': 'Этот хост ещё не завершил настройку ограничений выполнения для общей сессии, поэтому управлять ею сейчас нельзя; повторите попытку позже и обратитесь к владельцу, если ошибка не исчезнет',
+  'viewer.reason.prompt-identity-missing': 'В этой отправке не было идентификатора запроса для указания авторства, поэтому хост её не выполнил',
+  'viewer.reason.viewer-not-authorized': 'У вашего аккаунта больше нет доступа к этой общей сессии',
+  'viewer.reason.liveshare/read-only': 'Эта сессия не входит в предоставленный вам общий доступ, поэтому запись не выполнена',
 }
 
-
 /** Brazilian-Portuguese Liveshare owner copy. */
-export const pt: Record<keyof typeof en, string> = {
+export const pt: Record<keyof typeof zh, string> = {
   'header.action': 'Compartilhar',
   'inputOrigin.sharedSession': 'De uma sessão compartilhada [{subjectId}]',
   'dialog.title': 'Compartilhar sessão',
@@ -1641,7 +1827,7 @@ export const pt: Record<keyof typeof en, string> = {
   'viewer.dismiss': 'Fechar',
   'viewer.sharedBy': 'Compartilhado por {owner} · {title}',
   'viewer.readonlyNote': 'Somente leitura: você pode conduzir esta sessão, mas lê apenas arquivos dentro do escopo do compartilhamento e não altera nada.',
-  'viewer.writeUnavailableNote': 'O proprietário concedeu escrita, mas esta sessão não pode ser conduzida agora; o envio ficará disponível quando ela estiver preparada.',
+  'viewer.driveUnavailableNote': 'Esta sessão compartilhada não pode receber mensagens agora; atualize a página e tente novamente, e fale com o proprietário se continuar falhando',
   'viewer.model.title': 'O modelo em que esta sessão é executada, escolhido pelo proprietário que a compartilhou',
   'viewer.model.locked': 'Espectadores não podem trocar o modelo',
   'viewer.permission.title': 'A permissão da sessão deste compartilhamento, definida pelo proprietário',
@@ -1715,8 +1901,54 @@ export const pt: Record<keyof typeof en, string> = {
   'viewer.reason.fork-ceiling-uninstalled': 'Este host não instalou os limites de execução somente leitura',
   'viewer.reason.fork-prepare-failed': 'O host não pôde preparar esta ramificação, então esta ação não foi executada',
   'viewer.reason.share-not-writable': 'O proprietário não permite escrita nesta sessão',
-  'viewer.reason.source-write-unavailable': 'Este host não pôde confinar a sessão compartilhada, então não pode conduzi-la',
+  'viewer.reason.source-write-unavailable': 'Este anfitrião ainda não terminou de preparar os limites de execução da sessão compartilhada, por isso não pode conduzi-la agora; tente novamente mais tarde e fale com o proprietário se continuar falhando',
   'viewer.reason.prompt-identity-missing': 'Este envio não levava uma identidade de solicitação para atribuir, então o host não o executou',
   'viewer.reason.viewer-not-authorized': 'Sua conta não tem mais acesso a este compartilhamento',
   'viewer.reason.liveshare/read-only': 'Esta sessão está fora do compartilhamento que você possui, então nada foi gravado',
+}
+
+/** Stable locale keys consumed by the share dialog and the viewer surfaces. */
+export type LiveshareKey = keyof typeof zh
+
+/**
+ * Translate one dictionary key in the active language.
+ *
+ * The viewer surfaces read their copy through the client locale seat — the same dictionary the owner's
+ * own dialogs register — so a reader's chosen language, not the browser alone, decides what the page
+ * states. Passing the seat explicitly keeps every helper below independent of where it is rendered.
+ */
+export type ViewerTranslate = Translate<LiveshareKey>
+
+/**
+ * Copy for one stable reason code the owner host or the Relay closed an ability with.
+ *
+ * The Relay's capability answer carries one of its own stable codes — `fork-not-permitted`,
+ * `share-stopped`, `share-expired`, `viewer-not-authorized` — and a code this build does not know is
+ * stated as the code itself: the page never invents copy for a reason it was not told, and never
+ * hides one it was.
+ * @param t - Translate seat bound to this package's namespace.
+ * @param code - Stable reason code carried by the share's abilities.
+ * @returns The localized reason.
+ */
+export function viewerReasonText(t: ViewerTranslate, code: string): string {
+  const key = `viewer.reason.${code}`
+  return Object.hasOwn(zh, key) ? t(key as LiveshareKey) : code
+}
+
+/**
+ * What this page states for one refusal it knows, and nothing for one it does not.
+ *
+ * The reason is this page's own words for the stable code, with that code beside it so a reader can
+ * quote what was refused. The code is the whole of what this page can vouch for: the Host's own
+ * message for a refusal is composed from whatever its service raised, and may name a path, a
+ * credential, or another reader's Session, so this page never states any of it — a reason a reader has
+ * to read the Host's own words for is the owner's to look up, not this page's to spread. A code this
+ * build does not know stays unstated here, and the surface then keeps the Host's message with its code.
+ * @param t - Translate seat bound to this package's namespace.
+ * @param code - Stable code carried by the refusal.
+ * @returns The stated refusal, or undefined when this page does not know that code.
+ */
+export function viewerRefusalText(t: ViewerTranslate, code: string): string | undefined {
+  if (!Object.hasOwn(zh, `viewer.reason.${code}`)) return undefined
+  return `${viewerReasonText(t, code)} (${code})`
 }

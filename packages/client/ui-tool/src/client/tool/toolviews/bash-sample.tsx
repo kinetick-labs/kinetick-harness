@@ -1,10 +1,21 @@
 import { memo, useMemo } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
 import clsx from 'clsx'
-import { CommandText, DisclosureRow, IconApiOutlineRegular, InspectButton, TerminalBlock, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  CommandText, DisclosureRow, IconApiOutlineRegular, InspectButton, TerminalBlock, TextShimmer,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
-import { isBackgroundShellCall, isSettledPersistentShellCall, isSpilledShellCall, localizeTerminalCardModel, terminalBlockLabels, terminalCardModel, terminalFailed, terminalExitLabel } from '../models/terminal-card-model.ts'
+import {
+  isBackgroundShellCall,
+  isSettledPersistentShellCall,
+  isStatuslessShellCall,
+  localizeTerminalCardModel,
+  terminalBlockLabels,
+  terminalCardModel,
+  terminalFailed,
+  terminalExitLabel,
+} from '../models/terminal-card-model.ts'
 import { formatToolBody, toolRowModel, type ToolRowState } from '../models/tool-call-model.ts'
 import { CONVERSATION_NS as NS } from '../../locale.ts'
 import { ExitCodeBadge } from '../components/ExitCodeBadge.tsx'
@@ -46,10 +57,10 @@ export const BashRow = memo(function BashRow({ toolName, block, sessionId, useSe
   const status = stateStatus(state, t)
   const { expanded, toggle: toggleExpand } = useDisclosure()
   const background = isBackgroundShellCall(block)
-  // Failed or interrupted background launches retain raw input/output, as do
-  // other execution failures, persistent results, and spill previews.
+  // Failed or interrupted background launches retain raw input/output, as do other execution
+  // failures, persistent results, spill previews, and commands moved to a background job.
   const genericBody = terminal === null
-    && (model.state === 'error' || isSettledPersistentShellCall(block) || isSpilledShellCall(block) || background)
+    && (model.state === 'error' || isSettledPersistentShellCall(block) || isStatuslessShellCall(block) || background)
     && (model.bodyRaw !== null || model.output !== null)
   const expandable = terminal !== null || genericBody
   const open = expanded && expandable

@@ -16,8 +16,16 @@ import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import { delegationDepthOf } from '@kinetick-labs/kh-subagent'
 import type {} from '@kinetick-labs/kh-system-prompt'
 import { defineTool } from '@kinetick-labs/kh-tools'
+import type {} from '@kinetick-labs/kh-workspace'
 import type { GenericCallView, ToolRunContext } from '@kinetick-labs/kh-tools'
-import { DEFAULT_LIST_LIMIT, MAX_LIST_LIMIT, MAX_TITLE_LENGTH, MIN_EVERY_INTERVAL_SECONDS, ScheduleInputError, formatScheduleLocalTime } from '@kinetick-labs/kh-schedule'
+import {
+  DEFAULT_LIST_LIMIT,
+  MAX_LIST_LIMIT,
+  MAX_TITLE_LENGTH,
+  MIN_EVERY_INTERVAL_SECONDS,
+  ScheduleInputError,
+  formatScheduleLocalTime,
+} from '@kinetick-labs/kh-schedule'
 import type { ScheduleId } from '@kinetick-labs/kh-schedule/client'
 import type {
   InternalScheduleError, ScheduleEditRequest, ScheduleTargetRequest, ScheduleToolError,
@@ -37,6 +45,7 @@ const SESSION_CREATE_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   properties: {
+    workspaceId: { type: 'string' },
     cwd: { type: 'string' },
     agentPreset: { type: 'string' },
   },
@@ -320,19 +329,22 @@ async function runForCaller<T, const C extends ScheduleToolError['code']>(
 /**
  * Resolve one model target choice to a delivery destination.
  *
- * A created Session uses the caller's working directory and current composed preset; a preset selection in an
- * empty Session changes that composition without rewriting the Session header.
+ * A created Session uses the caller's project, or the caller's starting directory when the caller belongs to no
+ * project, and the current composed preset; a preset selection in an empty Session changes that composition
+ * without rewriting the Session header.
  * @param agent - Calling root Agent.
  * @param target - Model target choice.
  * @returns Destination request for the Schedule service.
  */
 function targetFor(agent: Agent, target: typeof TARGET_CHOICES[number]): ScheduleTargetRequest {
   if (target === 'this_session') return { kind: 'session', sessionId: agent.session.id }
-  const cwd = agent.session.header.cwd
+  const workspaceId = agent.ctx.get('workspaceRegistry')?.resolveBySession(agent.session.id)?.id
+  const cwd = workspaceId === undefined ? agent.session.header.cwd : undefined
   const agentPreset = agent.ctx.get('agentPresets')?.composedPreset(agent.ctx)
   return {
     kind: target,
     create: {
+      ...(workspaceId === undefined ? {} : { workspaceId }),
       ...(cwd === undefined ? {} : { cwd }),
       ...(agentPreset === undefined ? {} : { agentPreset }),
     },

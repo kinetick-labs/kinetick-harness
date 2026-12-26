@@ -12,8 +12,8 @@ import { render } from '@testing-library/react'
 import type { RenderResult } from '@testing-library/react'
 import { onTestFinished, vi } from 'vitest'
 import type { Mock } from 'vitest'
-import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/client'
-import { contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
+import type { SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
+import { sessionSnapshot, contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@kinetick-labs/kh-client-test-runtime'
 import type { ResponsiveStandardProps, ThemeStandardProps } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SidebarRightTabActions, SidebarRightTabInfo, SidebarRightTabParams } from '@kinetick-labs/kh-client-ui-sidebar-right/client'
@@ -27,7 +27,7 @@ import { FileNavigator } from '../src/client/FileNavigator.tsx'
 import { FilesBody } from '../src/client/FilesBody.tsx'
 import type { FilesBodyProps } from '../src/client/FilesBody.tsx'
 import { NavigatorToggle } from '../src/client/NavigatorToggle.tsx'
-import { en } from '../src/client/locales.ts'
+import { zh } from '../src/client/locales.ts'
 import type { WorkspaceSearchPreferenceBook } from '../src/client/search-preferences.ts'
 import { createFilesStore } from '../src/client/store.ts'
 import type { FilesStoreInstance } from '../src/client/store.ts'
@@ -57,6 +57,7 @@ interface MockedTabActions {
 
 /** What the tab and its pane look like to the components; a spec may change it and rerender. */
 export interface Placement {
+  host?: { id: string; cwd: string }
   contentId: string
   isFloating?: boolean
   /** The tab drawing; a spec changes it, with `signal`, to replace the tab in the same pane. */
@@ -64,7 +65,7 @@ export interface Placement {
   /** The drawing tab's lifetime. */
   signal: AbortSignal
   refreshShortcut?: SidebarRightTabInfo['tab']['refreshShortcut']
-  /** The session's working directory as `useSessions` reports it; `null` for a session without one. */
+  /** The session's working directory as `useSession` reports it; `null` for a session without one. */
   cwd: string | null
   /** The navigation parameters the open gave the tab, which a directory link fills with its folder. */
   params?: SidebarRightTabParams
@@ -143,24 +144,18 @@ function harness(placement: Placement, controller: AbortController, book: Worksp
     openTab: vi.fn<SidebarRightTabActions['openTab']>(),
     close: vi.fn<SidebarRightTabActions['close']>(),
   }
-  const sessionsAt = (cwd: string | null): SessionListState => ({
-    ids: cwd === null ? [] : [SESSION],
-    byId: cwd === null ? {} : { [SESSION]: { id: SESSION, displayTitle: 'files', running: false, retainedBy: {}, blank: false, updatedAt: 0, cwd } },
-    phase: 'ready',
-    projectionsBySession: {},
-  })
   const useTabInfo = (): SidebarRightTabInfo => ({
     sidebar: { expanded: true, fullscreen: false },
     panel: { id: PANE, isFloating: placement.isFloating ?? false },
     tab: {
-      id: placement.tabId, kind: 'files', contentId: placement.contentId, title: en['type.label'], visible: true,
+      id: placement.tabId, kind: 'files', contentId: placement.contentId, title: zh['type.label'], visible: true,
       navigation: { address: placement.contentId, params: placement.params, revision: 1 },
       signal: placement.signal,
       actions: tabActions, refreshShortcut: placement.refreshShortcut,
     },
   })
   const { hooks, keyedHooks, ...members } = face
-  const t = makeTranslate(en)
+  const t = makeTranslate(zh)
   const onOpen = vi.fn<(address: string) => void>()
   const openMenu = vi.fn<NonNullable<Parameters<typeof contextMenuHook>[0]>>()
   const own = {
@@ -171,7 +166,10 @@ function harness(placement: Placement, controller: AbortController, book: Worksp
     useContextMenu: contextMenuHook(openMenu),
     renderFactorySlot: (name: string, input: object) => name === 'sidebar.files.tree' ? <TreeFixture {...input as FileTreeInput} t={t} /> : null,
     sessionId: SESSION,
-    useSessions: <S,>(sel: (s: SessionListState) => S) => sel(sessionsAt(placement.cwd)),
+    useSession: <S,>(select: (s: SessionSnapshot) => S) => select({
+      ...sessionSnapshot(SESSION), ...(placement.cwd === null ? {} : { cwd: placement.cwd }),
+    }),
+    useProjection: (key: string) => key === 'workingDirectoryHost' ? placement.host : undefined,
     useStore: hookOf(instance),
     actions: instance.actions,
     ...members,
@@ -246,8 +244,7 @@ function unusedFrameworkProp(): never {
 
 const unusedFactoryProps = {
   useFactorySlot: unusedFrameworkProp,
-  useSession: unusedFrameworkProp,
-  useProjection: unusedFrameworkProp,
+  useSessions: unusedFrameworkProp,
   useAccess: unusedFrameworkProp,
   useSessionStatus: unusedFrameworkProp,
   useSessionRetainInfo: unusedFrameworkProp,

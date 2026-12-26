@@ -2,6 +2,9 @@
 
 Status: implemented
 
+
+Uniqueness by canonical path, membership validated against Session headers, and removal that deletes only the registration, all below, are superseded by [workspaces that own an environment](2026-12-07-session-environment-profiles.md): a workspace accounts Sessions by id, several workspaces may start in one directory, and deleting a workspace deletes its environment record. The remaining decisions stay active.
+
 ## Problem
 
 A Workspace has a durable identity, a directory and an ordered set of Sessions. None of these records belongs to a single Session log. Workspace settings favor readable files while frequently updated records such as projection checkpoints need inexpensive point writes.

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import * as SubagentSpawn from '@kinetick-labs/kh-subagent-spawn-in-process'
@@ -32,7 +32,7 @@ async function harness(persistent = true) {
   await liveConfig(ctx, SubagentRuntime)
   await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
   ctx.llm.registerAdapter(['mock'], new MockAdapter(['hang']))
-  const parent = await ctx.agentLoop.create(brandString<SessionId>('model-selection-parent'), { provider: 'mock', model: 'initial' })
+  const parent = await createTestAgent(ctx, brandString<SessionId>('model-selection-parent'), { provider: 'mock', model: 'initial' })
   return {
     ctx, parent,
     mountStorage: async () => { await ctx.plugin(JsonlSessionPersistence, { root: directory }) },

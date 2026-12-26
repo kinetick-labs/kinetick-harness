@@ -17,7 +17,7 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { MessageId } from '@kinetick-labs/kh-api-remotes/client'
 import type { MessageFeedbackItem, MessageFeedbackVersion } from '@kinetick-labs/kh-message-feedback/types'
-import type { CommandDecoration } from '@kinetick-labs/kh-client-ui-commands/client'
+import type { CommandDecoration } from '@kinetick-labs/kh-client-commands/client'
 import type { FeedbackDialogInjected, MessageFeedbackInjected } from '../src/client/slots.ts'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as nodeApply } from '../src/index.ts'
@@ -68,8 +68,8 @@ async function bench(options: { recordResult?: unknown; recordCarrier?: unknown 
     },
   }
   new RemoteService(ctx)
-  ctx.provide('remote.messageFeedback', messageFeedback)
-  ctx.provide('remote.sessionFeedback', sessionFeedback)
+  ctx.provide('remote:messageFeedback', messageFeedback)
+  ctx.provide('remote:sessionFeedback', sessionFeedback)
   // Retained client scope stand-in: settles immediately and hands over the mocked binding.
   ctx.provide('sessions', {
     using: async (_target: unknown, _options: unknown, operation: (reference: unknown) => Promise<unknown>) =>

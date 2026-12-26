@@ -3,6 +3,8 @@ import { vi, type Mock } from 'vitest'
 import { brandNumber } from '@kinetick-labs/kh-brand'
 import type { SharedTextureClientExport, SharedTextureLease } from '@kinetick-labs/kh-shared-texture/client'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
+// Declares the generated `frameForwarding` namespace that `FrameForwardingRemote` derives from.
+import type {} from '@kinetick-labs/kh-frame-forwarding/remote'
 import { FrameDiscardedError } from '@kinetick-labs/kh-frame-forwarding/src/client/errors.ts'
 import { FrameRx } from '@kinetick-labs/kh-frame-forwarding/src/client/rx.ts'
 import { adaptFrameForwardingBridge, type FrameForwardingRemote } from '@kinetick-labs/kh-frame-forwarding/src/client/wire.ts'

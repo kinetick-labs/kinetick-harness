@@ -1,26 +1,8 @@
 /**
- * The worker's module transform: one acorn parse turns an ES module into a
- * CommonJS body **and** routes every suspension point through the ambient-store
- * protocol.
- *
- * Both jobs live in one pass because they are two edits over one syntax tree;
- * running a lexer first and a parser second meant two scanners, two sets of
- * blind spots, and a second pass reading the first pass's output. Editing is
- * interval-based — the original text is sliced and spliced, never reprinted —
- * so **line numbers survive**: a stack frame in a transformed module points at
- * the same line as the built artifact it came from.
- *
- * Named and default imports stay live: every reference reads the required
- * module object when it runs (`__kh$m1["x"]`), never a copy taken at the
- * import statement, so a module in an import cycle sees a binding once the
- * exporting module has initialized it, as ES modules do. Scope analysis tells
- * those references apart from same-named locals that shadow them; it runs only
- * for a module that declares or assigns an import's name somewhere, because
- * elsewhere every read of the name is the import.
- *
- * The image packer is this transform's only caller: it lowers every JavaScript
- * entry it packs and records `LOWERING_VERSION` in the image manifest, so the
- * worker wraps those bodies without carrying a compiler of its own.
+ * The image packer lowers ESM and rewrites suspension points in one parse. Preserve source line numbers
+ * and read imported bindings live across cycles, respecting local shadowing. The image records
+ * LOWERING_VERSION because the worker consumes those bodies without recompiling.
+ * @see [Use this package](../../README.md#use-this-package)
  * @module @kinetick-labs/kh-experimental-webworker-runtime/src/compile/transform
  */
 import { parse, type Identifier, type Literal, type Program } from 'acorn'
@@ -29,11 +11,11 @@ import { KEYS } from 'eslint-visitor-keys'
 import type * as ESTree from 'estree'
 
 const HELPER_SOURCE: Record<string, string> = {
-  def: 'const __kh$def=(t,k,get)=>Object.defineProperty(t,k,{enumerable:true,configurable:true,get});',
-  default: 'const __kh$default=(m)=>(m&&m.__esModule&&Object.prototype.hasOwnProperty.call(m,"default")?m.default:m);',
-  ns: 'const __kh$ns=(m)=>(m&&m.__esModule?m:Object.assign({},m,{default:m}));',
-  exportAll: 'const __kh$exportAll=(t,m)=>{for(const k of Object.keys(m))if(k!=="default"&&!(k in t))__kh$def(t,k,()=>m[k]);};',
-  dynImport: 'const __kh$dynImport=(s)=>Promise.resolve().then(()=>__kh$ns(require(s)));',
+  def: 'const __dsh$def=(t,k,get)=>Object.defineProperty(t,k,{enumerable:true,configurable:true,get});',
+  default: 'const __dsh$default=(m)=>(m&&m.__esModule&&Object.prototype.hasOwnProperty.call(m,"default")?m.default:m);',
+  ns: 'const __dsh$ns=(m)=>(m&&m.__esModule?m:Object.assign({},m,{default:m}));',
+  exportAll: 'const __dsh$exportAll=(t,m)=>{for(const k of Object.keys(m))if(k!=="default"&&!(k in t))__dsh$def(t,k,()=>m[k]);};',
+  dynImport: 'const __dsh$dynImport=(s)=>Promise.resolve().then(()=>__dsh$ns(require(s)));',
 }
 
 const HELPER_DEPENDENCIES: Record<string, readonly string[]> = {
@@ -91,7 +73,7 @@ interface ImportCandidate {
 }
 
 /** Prefix of the identifiers this transform emits; a module declaring one would capture them. */
-const RESERVED_PREFIX = '__kh$'
+const RESERVED_PREFIX = '__dsh$'
 
 class Transformer {
   private readonly edits: Edit[] = []
@@ -131,12 +113,12 @@ class Transformer {
   private helper(name: string): string {
     for (const dependency of HELPER_DEPENDENCIES[name] ?? []) this.helper(dependency)
     this.helpers.add(name)
-    return `__kh$${name}`
+    return `__dsh$${name}`
   }
 
   private moduleTemp(): string {
     this.modules += 1
-    return `__kh$m${this.modules}`
+    return `__dsh$m${this.modules}`
   }
 
   private alsTemp(): string {
@@ -493,7 +475,7 @@ class Transformer {
         const meta = record.meta as Node
         if (meta.name === 'import') {
           this.moduleSyntax = true
-          this.replace(record.start, record.end, '__kh$meta')
+          this.replace(record.start, record.end, '__dsh$meta')
         }
         break
       }
@@ -679,7 +661,7 @@ class Transformer {
     // Reading an exported import can register the default helper, so the
     // getters are built before the helper sources are emitted.
     const getters = this.bindings.map(({ exported, local }) =>
-      `__kh$def(exports,${JSON.stringify(exported)},()=>${this.bindingAccess(local)});`)
+      `__dsh$def(exports,${JSON.stringify(exported)},()=>${this.bindingAccess(local)});`)
     if (this.bindings.length > 0) this.helper('def')
     for (const [name, source] of Object.entries(HELPER_SOURCE)) {
       if (this.helpers.has(name)) prologue.push(source)

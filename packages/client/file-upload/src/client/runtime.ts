@@ -4,12 +4,12 @@ import { Service, type Context } from '@deepseek-ai/cordis'
 import type { ImageMediaType } from '@kinetick-labs/kh-attachment/types'
 import { bytesToBase64 } from '@kinetick-labs/kh-util-crypto'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
-import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
+import type { RemoteResult, TypertClientRemote } from '@kinetick-labs/kh-typert-protocol'
+// Merges the generated `fileUploads` namespace into the Remote face.
+import type {} from '@kinetick-labs/kh-client-file-upload/remote'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { FILE_UPLOAD_ROUTE } from '../protocol.ts'
-import type {
-  ClientFileUploadHooks, EncodedFileUploadRequest, FileUploadFetch, FileUploadValue, ImageUploadValue,
-} from '../types.ts'
+import type { ClientFileUploadHooks, FileUploadFetch, FileUploadValue, ImageUploadValue } from '../types.ts'
 import type { FileUploadBody, FileUploadService } from './contract.ts'
 
 interface FileUploadRequest {
@@ -27,15 +27,7 @@ interface FileUploadResponse {
 }
 
 interface FileUploadRemoteContext extends Context {
-  readonly remote: {
-    readonly fileUploads: {
-      upload(
-        sessionId: SessionId,
-        request: EncodedFileUploadRequest,
-        signal?: AbortSignal,
-      ): Promise<RemoteResult<FileUploadValue>>
-    }
-  }
+  readonly remote: Pick<TypertClientRemote, 'fileUploads'>
 }
 
 interface UploadWorkerStart {
@@ -153,7 +145,7 @@ export function fileUploadWorker(
 }
 
 interface ClientFileUploadGlobal {
-  __KH_FILE_UPLOAD__?: ClientFileUploadHooks
+  __DSH_FILE_UPLOAD__?: ClientFileUploadHooks
 }
 
 interface FileUploadTransport {
@@ -167,7 +159,7 @@ export class FileUploadRuntime extends Service implements FileUploadService {
   /** @param ctx - providing Client context. */
   constructor(ctx: Context) {
     super(ctx, 'fileUpload')
-    const hook = (globalThis as ClientFileUploadGlobal).__KH_FILE_UPLOAD__
+    const hook = (globalThis as ClientFileUploadGlobal).__DSH_FILE_UPLOAD__
     this.transport = hook === undefined ? workerTransport() : customTransport(hook.fetch)
   }
 

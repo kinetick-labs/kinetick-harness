@@ -1,19 +1,8 @@
 /**
- * Remote access policy deciding what one share reader may call on this owner Host.
- *
- * The Gateway decides every call that speaks for a `share-viewer` Peer, and every Session notification it
- * forwards to one, from the bindings this policy lists; the Session and Workspace controllers filter list
- * results through the same bindings, and every reader page opens with the snapshot computed from them. A
- * served reader holds the global read role, read roles on the shared Session and on the forks it created
- * through the same share, and the Workspace role on each Workspace holding one of those Sessions; it holds
- * nothing while the share does not serve it. Attachment upload rides the read role, so every Session the
- * reader can see is a Session it may attach files to. Conditions on the fork and write roles, and the
- * policy's `explain`, give the refusal codes the reader page already classifies.
- *
- * Every rule reads in-memory share state synchronously. Work that needs an await (Relay refresh,
- * activating a cold Session, fork identity and replay) stays in the viewer reader before dispatch, which
- * reads the same write rules through {@link readerWriteRefusal}.
- *
+ * Derives reader permissions synchronously from live share state. A suspended grant permits nothing.
+ * Session read access includes uploads. Keep asynchronous checks in the reader before dispatch and share
+ * refusal rules with the Gateway.
+ * @see [Session tiers](../../README.md#session-tiers)
  * @module @kinetick-labs/kh-experimental-liveshare/src/host/viewer-access-policy
  */
 
@@ -33,7 +22,12 @@ import type {
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { identityKeyOf } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import type { Workspace } from '@kinetick-labs/kh-workspace/types'
-import { VIEWER_ENDPOINT_CLASSES, VIEWER_FORWARDED_EVENTS, assertSameViewerActions, readerPolicyEndpoints } from '../endpoint-classification.ts'
+import {
+  VIEWER_ENDPOINT_CLASSES,
+  VIEWER_FORWARDED_EVENTS,
+  assertSameViewerActions,
+  readerPolicyEndpoints,
+} from '../endpoint-classification.ts'
 import { VIEWER_READ_ONLY_CODE } from '../viewer-channel.ts'
 import type { ForkRecord, ForkRegistry } from './fork-registry.ts'
 import { isExpired, type ForkShareState, type ViewerSessionMode } from './fork-policy.ts'
@@ -106,6 +100,9 @@ const VIEWER_GLOBAL_ROLE: RemoteAccessRole<'global'> = {
     'session/list',
     'models/catalog',
     'pluginEvents/follow',
+    'productAnalytics/enabled',
+    'productAnalytics/report',
+    'productAnalytics/watchPolicy',
     'speech/cancelPreparation',
     'speech/catalog',
     'speech/follow',
@@ -128,6 +125,7 @@ const VIEWER_SESSION_READ_ROLE: RemoteAccessRole<'session'> = {
   name: 'liveshare:viewer-session-read',
   resource: 'session',
   actions: [
+    'agentPresets/label',
     'commands/list',
     'fileReferences/list',
     'fileUploads/upload',
@@ -148,7 +146,6 @@ const VIEWER_SESSION_READ_ROLE: RemoteAccessRole<'session'> = {
     'session/observeEvent',
     'session/observeProjections',
     'session/observeState',
-    'session/page',
     'session/projections',
     'session/state',
     'sessionReferenceResolver/candidates',

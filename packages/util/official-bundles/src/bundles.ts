@@ -7,7 +7,7 @@ export interface ProfileTemplate {
 }
 
 /** The shipped profile templates auto-initialized on first use, by name. */
-export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
+export const PROFILE_TEMPLATES = {
   acp: {
     bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-acp-app'],
   },
@@ -29,7 +29,7 @@ export const PROFILE_TEMPLATES: Record<string, ProfileTemplate> = {
   'cua-mcp': {
     bundles: ['@kinetick-labs/kh-cua-mcp'],
   },
-}
+} as const satisfies Record<string, ProfileTemplate>
 
 /**
  * Installation-owned bundle tuples that an earlier release wrote into a shipped profile; app-boot replaces an exact
@@ -45,10 +45,11 @@ export const RETIRED_BUNDLES: ReadonlySet<string> = new Set([
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.0-rc.2/schedule-bundle-retired/guide.md)).
   '@kinetick-labs/kh-experimental-schedule-bundle',
   '@kinetick-labs/kh-experimental-agent-team-profile',
+  '@kinetick-labs/kh-experimental-ralph-bundle',
   // The Web composition mounts personalized recommendations itself
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.2-rc.5/personalized-recommendations-bundle-retired/guide.md)).
   '@kinetick-labs/kh-personalized-recommendations',
-  // The Web composition mounts the Kinetick chat import row itself; the package stays installed as its plugin
+  // The Web composition mounts the DeepSeek chat import row itself; the package stays installed as its plugin
   // ([upgrade guide](../../../../docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md)).
   '@kinetick-labs/kh-deepseek-chat-import',
 ])
@@ -64,11 +65,10 @@ export const DEFAULT_PROFILE_BUNDLES: readonly string[] = ['@kinetick-labs/kh-ba
  * ([rationale](../../../../.agents/notes/archived/process/2026-09-15-shipped-optional-bundles.md),
  * [admission](../../../../.agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md)).
  */
-export const OPTIONAL_BUNDLES: readonly string[] = [
+export const OPTIONAL_BUNDLES = [
   '@kinetick-labs/kh-timeline',
   '@kinetick-labs/kh-office-frame-forwarding-bundle',
   '@kinetick-labs/kh-experimental-session-search',
-  '@kinetick-labs/kh-experimental-ralph-bundle',
   '@kinetick-labs/kh-experimental-terminal-bundle',
   '@kinetick-labs/kh-experimental-badge-skill-bundle',
   '@kinetick-labs/kh-experimental-session-titles-bundle',
@@ -84,20 +84,20 @@ export const OPTIONAL_BUNDLES: readonly string[] = [
   '@kinetick-labs/kh-session-auto-resume',
   '@kinetick-labs/kh-client-ui-connectors',
   '@kinetick-labs/kh-client-ui-exec-host',
-]
+] as const satisfies readonly string[]
 
 /** Public KH release members available through the ordinary on-demand bundle installer. */
-export const ON_DEMAND_BUNDLES: readonly string[] = [
+export const ON_DEMAND_BUNDLES = [
   '@kinetick-labs/kh-subagent-claude-code',
   '@kinetick-labs/kh-subagent-codex',
-]
+] as const satisfies readonly string[]
 
 /**
  * The official connector bundles: public KH release members published at the KH version and installed separately.
  * The installation does not ship them, and the plugin manager does not list one until a profile installs it.
  * `OFFICIAL_CONNECTOR_CATALOG` embeds their metadata in this order.
  */
-export const CONNECTOR_BUNDLES: readonly string[] = [
+export const CONNECTOR_BUNDLES = [
   '@kinetick-labs/kh-feishu',
   '@kinetick-labs/kh-wecom',
   '@kinetick-labs/kh-dingtalk',
@@ -105,4 +105,4 @@ export const CONNECTOR_BUNDLES: readonly string[] = [
   '@kinetick-labs/kh-notion',
   '@kinetick-labs/kh-tencent-docs',
   '@kinetick-labs/kh-linear',
-]
+] as const satisfies readonly string[]

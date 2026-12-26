@@ -87,7 +87,7 @@ Each provider instance selects one OAR runtime and registers a unique `providerN
 
 For Claude, select the native permission mode explicitly in `launchArgs` and retain `--permission-prompts none` for unattended work. A Claude instance with no permission-mode argument inherits OAR's permission bypass default. Replacing the example's argument array also replaces its explicit permission settings.
 
-The [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-experimental-subagent-oar) owns accepted fields and validation. A child that needs an API credential from an environment variable must receive it through `env`; native account files remain available through the native runtime's settings.
+The [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-experimental-subagent-oar) owns accepted fields and validation. A child that needs an API credential from an environment variable must receive it through `env`; native account files remain available through the native runtime's settings.
 
 OAR's pinned default registry includes `antigravity`, `claude`, `codex`, `grok`, `kimi`, `opencode`, and `pi`. Provider configuration accepts every registered runtime id. Codex and Claude have native e2e coverage. Other runtimes need an explicit provider and tool mapping and remain unverified.
 
@@ -160,7 +160,7 @@ Provider results append through the shared subagent service. The [consumer](../t
 - **Unattended permissions:** native permission modes apply without a KH approval UI. Claude needs a CLI version that supports `--permission-prompts none`; the provider does not expose a tool-restriction feature. OAR records unexpected Codex approval or user-input requests without answering them. If the runtime waits, cancel the task or configure `timeoutMs`.
 - **Startup cancellation:** OAR does not expose immediate cancellation while a session is opening. Cancellation waits for that operation and disposes a late session; an explicitly configured `timeoutMs` starts only after opening succeeds.
 - **Process and history ownership:** OAR handles native processes, and native runtimes can retain transcripts. KH does not apply its subprocess sandbox or managed descendant cleanup to those processes.
-- **One-shot text:** no continuation, resume, structured output, progress stream, or side-effect rollback is provided. Native changes made before cancellation remain in place.
+- **One-shot text:** no continuation, resume, progress stream, or side-effect rollback is provided. Native changes made before cancellation remain in place.
 
 <a id="dev-note"></a>
 ### Dev Note

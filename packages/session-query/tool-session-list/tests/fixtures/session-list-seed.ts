@@ -8,6 +8,7 @@ import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import type {} from '@kinetick-labs/kh-session-title'
 import type {} from '@kinetick-labs/kh-storage-domain'
 import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@kinetick-labs/kh-workspace'
+import type { EnvironmentId } from '@kinetick-labs/kh-workspace'
 
 /** Loader fixture identity. */
 export const name = 'session-list-seed'
@@ -37,19 +38,33 @@ export async function apply(ctx: Context): Promise<void> {
 
   const workspaceId = WorkspaceId('list-workspace')
   const emptyId = WorkspaceId('list-empty')
+  const environmentId = 'list-workspace-env' as EnvironmentId
+  const emptyEnvironmentId = 'list-empty-env' as EnvironmentId
   const domain = await ctx.storageDomain.open(workspaceDomainSpec)
   try {
+    // Each Workspace starts its Sessions in the only resource of its own environment.
+    const environments = domain.table('environments')
+    await environments.put(environmentId, {
+      resources: [{ kind: 'dir', path: cwd }],
+      createdAt: '2000-01-01T00:00:00.000Z',
+      updatedAt: '2000-01-01T00:00:00.000Z',
+    })
+    await environments.put(emptyEnvironmentId, {
+      resources: [{ kind: 'dir', path: emptyPath }],
+      createdAt: '2000-01-03T00:00:00.000Z',
+      updatedAt: '2000-01-03T00:00:00.000Z',
+    })
     const table = domain.table('workspaces')
     await table.put(workspaceId, {
-      path: cwd,
       title: 'List fixture',
+      defaultEnvironmentId: environmentId,
       sessionIds: [alpha.id, SessionId('list-beta'), SessionId('list-archived')],
       createdAt: '2000-01-01T00:00:00.000Z',
       updatedAt: '2000-01-02T00:00:00.000Z',
     })
     await table.put(emptyId, {
-      path: emptyPath,
       title: 'Empty workspace',
+      defaultEnvironmentId: emptyEnvironmentId,
       sessionIds: [],
       createdAt: '2000-01-03T00:00:00.000Z',
       updatedAt: '2000-01-04T00:00:00.000Z',

@@ -4,7 +4,16 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { TsdownBundle } from 'tsdown'
 import { writeClientBuildRecord } from './client-build-environment.ts'
-import { devWebBuildEnvironment, discoverLibraryDirs, discoverPluginDirs, parseDevWebArguments, renderIsolationOverlay, StageSupervisor, typeStageArguments, watchClientPlugins } from './dev-web.ts'
+import {
+  devWebBuildEnvironment,
+  discoverLibraryDirs,
+  discoverPluginDirs,
+  parseDevWebArguments,
+  renderIsolationOverlay,
+  StageSupervisor,
+  typeStageArguments,
+  watchClientPlugins,
+} from './dev-web.ts'
 import type { StageHandle } from './dev-web.ts'
 
 /** A stage double that exits only on the listed signals or an explicit exit code. */
@@ -174,13 +183,22 @@ it('samples one local environment at startup without validating watcher outputs'
 
     expect(devWebBuildEnvironment(root, {
       PATH: '/bin',
-      KH_BUILD_CLIENT_PROFILE: 'official',
       KH_CLIENT_COMMIT_HASH: 'abc1234',
       KH_CLIENT_EXTRA: 'launch-value',
     })).toEqual({
       PATH: '/bin',
       KH_CLIENT_COMMIT_HASH: 'abc1234',
       KH_CLIENT_EXTRA: 'launch-value',
+      KH_CLIENT_VERSION: '1.2.3',
+    })
+    expect(devWebBuildEnvironment(root, {
+      KH_BUILD_CLIENT_PROFILE: 'official',
+      KH_CLIENT_COMMIT_HASH: 'abc1234',
+      KH_CLIENT_EXTRA: 'launch-value',
+    })).toEqual({
+      KH_CLIENT_BUILD_PROFILE: 'official',
+      KH_CLIENT_TITLE: 'Kinetick Harness',
+      KH_CLIENT_COMMIT_HASH: 'abc1234',
       KH_CLIENT_VERSION: '1.2.3',
     })
   } finally {
@@ -215,7 +233,7 @@ it('discovers client-preset packages the shell links, excluding loader-delivered
       await writeFile(join(root, dir, 'package.json'), JSON.stringify(manifest))
       await writeFile(join(root, dir, 'tsdown.config.ts'), config)
     }
-    const clientPreset = "import {clientLibrary} from '../tsdown.client.ts'\nexport default clientLibrary(import.meta.dirname, [])\n"
+    const clientPreset = "import { clientLibrary } from '../tsdown.client.ts'\nexport default clientLibrary(import.meta.dirname, [])\n"
 
     // Linked by the compile shell: client preset, no loader-delivered half.
     await write('packages/client/linked', {}, clientPreset)
@@ -224,7 +242,7 @@ it('discovers client-preset packages the shell links, excluding loader-delivered
     // Test infrastructure builds through the preset but never enters the shell graph.
     await write('packages/test-support/harness', {}, clientPreset)
     // Host package with its own config: not a client-face build at all.
-    await write('packages/host/server', {}, "import {defineConfig} from 'tsdown'\nexport default defineConfig({})\n")
+    await write('packages/host/server', {}, "import { defineConfig } from 'tsdown'\nexport default defineConfig({})\n")
 
     expect(discoverLibraryDirs(root)).toEqual(['packages/client/linked'])
   } finally {
@@ -239,7 +257,7 @@ it('rebuilds a client-plugin bundle after its source changes', async () => {
     await symlink(join(import.meta.dirname, '..', 'node_modules'), join(root, 'node_modules'), 'dir')
     await writeFile(join(root, 'package.json'), JSON.stringify({ name: '@kh-test/dev-web-watch', private: true, type: 'module' }))
     await writeFile(join(root, 'tsdown.config.ts'), `
-import {defineConfig} from 'tsdown'
+import { defineConfig } from 'tsdown'
 export default defineConfig({
   entry: { client: 'src.ts' }, outDir: 'lib', format: 'cjs', platform: 'browser', dts: false, clean: false,
   outputOptions: { entryFileNames: 'client.js' },

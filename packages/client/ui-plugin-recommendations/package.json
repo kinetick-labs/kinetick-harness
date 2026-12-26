@@ -1,5 +1,5 @@
 {
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -32,6 +32,7 @@
       "platform": "web",
       "inject": [
         "@kinetick-labs/kh-api-remotes",
+        "@kinetick-labs/kh-client-connection",
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-plugin-manager",
         "@kinetick-labs/kh-client-ui-action-cards"
@@ -46,13 +47,16 @@
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
+    "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "react": "^19.3.1",
     "@kinetick-labs/kh-plugin-recommendations": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-ui-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-official-bundles": "workspace:*",
     "@kinetick-labs/kh-package-manifest": "workspace:*",
     "@kinetick-labs/kh-client-ui-action-cards": "workspace:*",
     "@kinetick-labs/kh-action-cards": "workspace:*",

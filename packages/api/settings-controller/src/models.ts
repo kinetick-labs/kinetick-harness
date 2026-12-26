@@ -2,6 +2,7 @@
 
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm'
+import type {} from '@kinetick-labs/kh-auxiliary-model'
 import type {} from '@kinetick-labs/kh-agent-default-model'
 import { Remote, RemoteError, TypertRemoteService } from '@kinetick-labs/kh-typert-protocol'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
@@ -15,7 +16,7 @@ import type {
 /**
  * Build the browser model catalog without requiring a Session.
  * @param ctx - Host context carrying the live LLM registry.
- * @returns successful non-empty provider groups and isolated provider failures.
+ * @returns the catalog with non-empty provider groups, isolated failures and any active auxiliary tasks.
  */
 async function buildModelCatalog(ctx: Context): Promise<ModelCatalog> {
   const defaultSelection = ctx.agentDefaultModel.currentSelection()
@@ -63,8 +64,15 @@ async function buildModelCatalog(ctx: Context): Promise<ModelCatalog> {
   }))
   const groups = catalog.flatMap(item => item.kind === 'group' ? [item.group] : [])
     .filter(group => group.models.length > 0)
+  const auxiliary = ctx.get('auxiliaryModel')
   return {
-    ...(defaultSelection === undefined ? {} : { default: { ...defaultSelection } }),
+    ...auxiliary === undefined ? {} : {
+      auxiliarySlots: auxiliary.list(),
+      auxiliaryAutomatic: auxiliary.previewAutomatic(new Map(catalog.map(item => item.kind === 'group'
+        ? [item.group.id, item.group.models]
+        : [item.failure.id, null]))),
+    },
+    default: { ...defaultSelection },
     routableProviders: groups.map(group => group.id),
     groups,
     failures: catalog.flatMap(item => item.kind === 'failure' ? [item.failure] : []),
@@ -128,7 +136,7 @@ export class ModelController extends TypertRemoteService {
     if (model === undefined) throw new RemoteError('models/provider-models-unavailable',
       `provider "${provider}" has no available models`, { provider })
     const saved = this.ctx.agentDefaultModel.currentSelection()
-    if (saved !== undefined && saved.provider === provider && models.some(listed => listed.id === saved.model)) return
+    if (saved.provider === provider && models.some(listed => listed.id === saved.model)) return
     const selection = { provider, model: model.id,
       ...model.reasoning?.defaultEffort === undefined ? {}
         : { reasoningEffort: brandString<ReasoningEffortId>(model.reasoning.defaultEffort) },
@@ -138,7 +146,8 @@ export class ModelController extends TypertRemoteService {
 
   /**
    * Describe every currently routable model for Host-generation selectors.
-   * @returns provider-grouped models, the deployment default, and isolated provider failures.
+   * @returns the deployment default, routable provider IDs, models and failures by provider,
+   * and active auxiliary tasks when the auxiliary model service is available.
    */
   @Remote
   catalog(): Promise<ModelCatalog> {

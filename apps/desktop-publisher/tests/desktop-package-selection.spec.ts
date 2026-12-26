@@ -28,12 +28,16 @@ it('pins the latest successful attempt and finds the package job across pages', 
   expect(f.calls).toContain('repos/owner/repo/actions/runs/42/attempts/2')
 })
 
-it('routes a Windows package through its own configured machine target', () => {
+it.each([
+  ['win-x64', 'windows-package.yml', 'win-arm64'],
+  ['win-arm64', 'windows-arm64-package.yml', 'win-x64'],
+])('routes a %s package only to a machine authorized for its workflow', (target, workflow, other) => {
   const f = fixture()
-  f.run.path = '.github/workflows/windows-package.yml'
-  const routes = { mini: { label: 'kh-windows', target: 'win-x64' } }
+  f.run.path = '.github/workflows/' + workflow
+  const routes = { mini: { label: 'kh-windows', target } }
   expect(selectDesktopPackage('owner/repo', { package_run_id: '42' }, routes, f.api)).toMatchObject({ runnerLabel: 'kh-windows' })
-  expect(() => selectDesktopPackage('owner/repo', { package_run_id: '42' }, f.routes, f.api)).toThrow(/no configured/u)
+  routes.mini.target = other
+  expect(() => selectDesktopPackage('owner/repo', { package_run_id: '42' }, routes, f.api)).toThrow(/no configured/u)
 })
 
 it('selects the Linux packaging attempt only on its configured machine', () => {
@@ -144,7 +148,7 @@ it('resolves an old locally retained package with publishRequested=false without
     tagged.source.sourceRef = 'kh-v1.0.0'
     await writeFile(manifestPath, JSON.stringify(tagged))
     expect(await resolveRetainedDesktopPublication(env, api)).toMatchObject({ sourceRef: 'kh-v1.0.0' })
-    await expect(resolveRetainedDesktopPublication(env, path => path.endsWith('/commits/refs%2Ftags%2Fkh-v1.0.0') ? { sha: 'c'.repeat(40) } : api(path)))
+    await expect(resolveRetainedDesktopPublication(env, path => path.endsWith('/commits/refs%2Ftags%2Fdsh-v1.0.0') ? { sha: 'c'.repeat(40) } : api(path)))
       .rejects.toThrow(/source tag changed/u)
     await writeFile(manifestPath, original)
     await writeFile(join(root, 'releases/42/2/installer.dmg'), 'changed')

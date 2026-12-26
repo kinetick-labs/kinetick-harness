@@ -2,8 +2,30 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, sep } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { PACKAGE_DEPENDENCY_POLICY, type PackageDependencyPolicy } from './package-dependency-policy.ts'
-import { collectHostDependencyExportPolicyViolations, collectPackageDependencyViolations, collectRootTypePackageViolations, collectRuntimeSourceExportUses, discoverPackageDependencyScope, expectedPackageDependencies, fixPackageDependencies, formatManagedRuntimeDependencies, formatPeerRequiredRuntimeDependencies, readHostBuildEntries, readPackageDependencyFacts, readPackageDependencyState, readWorkspacePackageManifests, repairPackageDependencyManifest, type PackageDependencyFacts, type PackageDependencyManifest, type PackageDependencyRole, type WorkspacePackageManifest } from './verify-package-dependencies.ts'
+import {
+  PACKAGE_DEPENDENCY_POLICY,
+  type PackageDependencyPolicy,
+} from './package-dependency-policy.ts'
+import {
+  collectHostDependencyExportPolicyViolations,
+  collectPackageDependencyViolations,
+  collectRootTypePackageViolations,
+  collectRuntimeSourceExportUses,
+  discoverPackageDependencyScope,
+  expectedPackageDependencies,
+  fixPackageDependencies,
+  formatManagedRuntimeDependencies,
+  formatPeerRequiredRuntimeDependencies,
+  readHostBuildEntries,
+  readPackageDependencyFacts,
+  readPackageDependencyState,
+  readWorkspacePackageManifests,
+  repairPackageDependencyManifest,
+  type PackageDependencyFacts,
+  type PackageDependencyManifest,
+  type PackageDependencyRole,
+  type WorkspacePackageManifest,
+} from './verify-package-dependencies.ts'
 
 const CORDIS = '@deepseek-ai/cordis'
 const roots: string[] = []
@@ -64,7 +86,7 @@ function facts(manifest: PackageDependencyManifest): PackageDependencyFacts {
       sourcePath: 'packages/core/probe/src/index.ts',
       line: 1,
       column: 10,
-      sourceLine: "import {runtimeValue} from '@kinetick-labs/kh-runtime'",
+      sourceLine: "import { runtimeValue } from '@kinetick-labs/kh-runtime'",
     }],
     peerRequiredHostDependencies: new Set(),
     configurationOnlyDevDependencies: new Set(),
@@ -155,7 +177,7 @@ function hostRuntimeFixture(): {
       sourcePath,
       line: 1,
       column: 10,
-      sourceLine: `import {safeValue} from '${specifier}'`,
+      sourceLine: `import { safeValue } from '${specifier}'`,
     }],
     peerRequiredHostDependencies: new Set(),
     configurationOnlyDevDependencies: new Set(),
@@ -221,7 +243,9 @@ describe('package dependency scope', () => {
       '@kinetick-labs/kh-typert-protocol',
       '@kinetick-labs/kh-util-code-language',
       '@kinetick-labs/kh-util-crypto',
+      '@kinetick-labs/kh-util-text-detection',
       '@kinetick-labs/kh-util-text-search',
+      '@kinetick-labs/kh-util-text-secrets',
       '@kinetick-labs/kh-util-values',
     ])
     expect(PACKAGE_DEPENDENCY_POLICY.safeHostDependencyExports['@kinetick-labs/kh-deque']).toEqual(['Deque'])
@@ -233,15 +257,15 @@ describe('package dependency scope', () => {
     ])
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-typert-protocol']).toBeUndefined()
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-experimental-translator'])
-      .toEqual(['TranslationError'])
+      .toEqual(['default', 'TranslationError'])
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-experimental-forge'])
       .toEqual(['changeRequestKey'])
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-experimental-worktree'])
-      .toEqual(['generatedWorktreeName', 'CREATED_RECORD', 'createdWorktreeSchema'])
+      .toEqual(['WorktreeError'])
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-fs']).toEqual(['FsError'])
-    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-agent']).toEqual(['emitAgentEvent', 'installModelSelection'])
+    expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-agent']).toEqual(['emitAgentEvent'])
     expect(PACKAGE_DEPENDENCY_POLICY.peerRequiredHostExports['@kinetick-labs/kh-session']).toEqual([
-      'SESSION_FORMAT_VERSION', 'SessionLogOffset', 'buildForkSeed',
+      'SESSION_FORMAT_VERSION', 'SessionLogOffset',
       'MESSAGE_PROJECTION_EVENT_TYPES', 'SessionSeq', 'assertSourceEventReferences', 'checkSessionLog',
       'deriveEventMessage', 'needsInheritedSeedMarker', 'validateSessionEventData', 'validateSurfaceMetadata',
     ])
@@ -372,7 +396,7 @@ describe('experimental packages and Host build entries', () => {
       },
       'packages/experimental/client-ui-probe/src/index.ts': 'export function apply() {}\n',
       'packages/experimental/client-ui-probe/src/client/index.ts':
-        "import {Button} from '@kinetick-labs/kh-client-ui-probe'\nexport const control = Button\n",
+        "import { Button } from '@kinetick-labs/kh-client-ui-probe'\nexport const control = Button\n",
     })
 
     const state = await readPackageDependencyState(root, policy())
@@ -418,7 +442,7 @@ describe('experimental packages and Host build entries', () => {
         '',
       ].join('\n'),
       'packages/g/inspect/src/index.ts': 'export function apply() {}\n',
-      'packages/g/inspect/src/worker/entry.ts': "import {WebSocketServer} from 'ws'\nexport const server = WebSocketServer\n",
+      'packages/g/inspect/src/worker/entry.ts': "import { WebSocketServer } from 'ws'\nexport const server = WebSocketServer\n",
       'packages/g/inspect/src/client/index.ts': 'export const client = 1\n',
     })
 
@@ -552,15 +576,15 @@ describe('face-aware source classification', () => {
   it('counts browser imports, JSX, type-only references, and augmentations as development inputs', async () => {
     const subject = await sourceFacts({
       'src/index.ts': [
-        "import {readFile} from 'node:fs'",
-        "import {join} from 'path'",
+        "import { readFile } from 'node:fs'",
+        "import { join } from 'path'",
         "import type { HostType } from 'host-types'",
-        "import {type MixedType} from 'mixed-types'",
+        "import { type MixedType } from 'mixed-types'",
         "import type { Hidden } from './type-helper.ts'",
       ].join('\n'),
-      'src/type-helper.ts': "import {hidden} from 'hidden-value'; export type Hidden = typeof hidden",
+      'src/type-helper.ts': "import { hidden } from 'hidden-value'; export type Hidden = typeof hidden",
       'src/client/index.tsx': [
-        "import {browser} from '@browser/kit/subpath'",
+        "import { browser } from '@browser/kit/subpath'",
         "import 'react-dom/client'",
         "import '#local'",
         "import 'https://example.test/browser.js'",
@@ -766,14 +790,14 @@ describe('face-aware source classification', () => {
     })
     const files = {
       'packages/g/dual/src/index.ts': [
-        "import {value} from '@f/runtime'",
+        "import { value } from '@f/runtime'",
         "import type { Shared } from '@f/types'",
         "import type { Hidden } from './types.ts'",
         "export { nested } from './nested.ts'",
       ].join('\n'),
       'packages/g/dual/src/nested.ts': "export { nested } from '@f/nested'",
-      'packages/g/dual/src/types.ts': "import {hidden} from '@f/hidden'; export type Hidden = typeof hidden",
-      'packages/g/dual/src/client/index.ts': "import {browser} from '@f/browser'",
+      'packages/g/dual/src/types.ts': "import { hidden } from '@f/hidden'; export type Hidden = typeof hidden",
+      'packages/g/dual/src/client/index.ts': "import { browser } from '@f/browser'",
     }
     for (const [path, source] of Object.entries(files)) {
       mkdirSync(dirname(join(root, path)), { recursive: true })
@@ -815,8 +839,8 @@ describe('face-aware source classification', () => {
         exportName: 'value',
         sourcePath: 'packages/g/dual/src/index.ts',
         line: 1,
-        column: 9,
-        sourceLine: "import {value} from '@f/runtime'",
+        column: 10,
+        sourceLine: "import { value } from '@f/runtime'",
       },
     ])
     expect([...found.allSourceUses.keys()].sort()).toEqual([
@@ -867,8 +891,8 @@ describe('face-aware source classification', () => {
     const found = await readPackageDependencyFacts(root, subject, 'client-only', workspace, policy())
 
     expect([...found.bundlePlugins].sort()).toEqual([
-      '@deepseek-ai/cordis-plugin-include', '@f/grouped', '@f/included', '@f/included-row',
-      '@f/optional', '@f/preset-child', '@f/registry', '@f/targeted', '@kinetick-labs/kh-agent-preset',
+      '@deepseek-ai/cordis-plugin-include', '@kinetick-labs/kh-agent-preset', '@f/grouped', '@f/included', '@f/included-row',
+      '@f/optional', '@f/preset-child', '@f/registry', '@f/targeted',
     ])
     const expected = expectedPackageDependencies(found)
     expect(expected.get('@f/registry')).toEqual({ section: 'dependencies', origins: ['kh.bundle.patch', 'packages/g/bundle/src/index.ts'] })
@@ -894,7 +918,7 @@ describe('face-aware source classification', () => {
       "export * from '@f/star'",
       "void import('@f/dynamic')",
       "void require('@f/required')",
-      "import {createLazyRequire as lazy} from '@kinetick-labs/kh-lazy-require'",
+      "import { createLazyRequire as lazy } from '@kinetick-labs/kh-lazy-require'",
       "import * as lazyModule from '@kinetick-labs/kh-lazy-require'",
       "void lazy('@f/lazy', import.meta.url)",
       "void lazyModule.createLazyRequire('@f/lazy-namespace', import.meta.url)",
@@ -902,6 +926,8 @@ describe('face-aware source classification', () => {
     ].join('\n')
     const uses = collectRuntimeSourceExportUses('probe.ts', source)
     expect(uses.map(({ specifier, exportName }) => ({ specifier, exportName }))).toEqual([
+      { specifier: '@kinetick-labs/kh-lazy-require', exportName: '*' },
+      { specifier: '@kinetick-labs/kh-lazy-require', exportName: 'createLazyRequire' },
       { specifier: '@f/dynamic', exportName: '*' },
       { specifier: '@f/effect', exportName: '(side effect)' },
       { specifier: '@f/lazy', exportName: '*' },
@@ -912,8 +938,6 @@ describe('face-aware source classification', () => {
       { specifier: '@f/root', exportName: 'default' },
       { specifier: '@f/root', exportName: 'value' },
       { specifier: '@f/star', exportName: '*' },
-      { specifier: '@kinetick-labs/kh-lazy-require', exportName: '*' },
-      { specifier: '@kinetick-labs/kh-lazy-require', exportName: 'createLazyRequire' },
     ])
     expect(uses.find(use => use.specifier === '@f/root' && use.exportName === 'value')).toMatchObject({
       line: 1,
@@ -1177,7 +1201,7 @@ describe('dependency sections', () => {
 
     expect(safetyViolations).toEqual([
       'packages/core/probe/src/index.ts:1:10: @kinetick-labs/kh-runtime#runtimeValue is not classified as '
-      + 'safe or peer-required — import {runtimeValue} from \'@kinetick-labs/kh-runtime\'',
+      + 'safe or peer-required — import { runtimeValue } from \'@kinetick-labs/kh-runtime\'',
     ])
     expect(fixPackageDependencies('/unused', state)).toEqual([])
     expect(manifest.dependencies).toEqual({ '@kinetick-labs/kh-runtime': 'workspace:*' })

@@ -1,51 +1,43 @@
 /**
- * Register the Kinetick Search and Fetch APIs in `ctx.web` as `deepseek-search-api` and `deepseek-fetch-api`. Each
- * operation is one direct API request without an auxiliary model request. `web.searchProvider` and `web.fetchProvider`
- * select them. Each capability's billing setting chooses its credential. `auto` follows the conversation: a Session
- * whose latest model request used the mounted `deepseek-account` route sends the account credential to that route's
- * origin and otherwise the API key; one on the mounted `deepseek-official` route sends the API key; any other
- * operation, including one on either route id while its plugin is not mounted, sends the API key and, without a key,
- * the signed-in account's credential. `account` sends only the account credential and `api-key` only the API key.
- * `ctx.deepseekAuth` orders the two kinds and binds each to its deployment: the API key is that of the mounted
- * `deepseek-official` route, sent to its origin, or `DEEPSEEK_API_KEY` sent to the official base without that route;
- * the account credential is sent to the origin of the mounted `deepseek-account` route, or without that route to the
- * origin `DEEPSEEK_BASE_URL` names, by default the official one. An operation that needs a mounted route whose
- * settings do not resolve fails instead of changing its endpoint or credential. A capability with its own `*BaseURL`
- * or `*ApiKeyEnv` uses only that endpoint and key instead, whatever its billing
- * ([rationale](../../../../.agents/notes/archived/architecture/2026-10-29-web-provider-selection.md#credential-resolution)).
- * Both providers report themselves not ready when their next operation would have no credential.
+ * Registers direct DeepSeek search and fetch requests. Bind each credential to its deployment and fail if
+ * the selected route cannot resolve. Explicit endpoint or key overrides bypass the billing selection.
+ * @see [Authentication](../README.md#authentication)
  * @module @kinetick-labs/kh-web-deepseek-api
  */
 import type { Context, Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type {} from '@kinetick-labs/kh-agent'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
-import type { KinetickAuthCandidate, KinetickAuthKind, KinetickAuthUnresolved } from '@kinetick-labs/kh-deepseek-auth'
+import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved } from '@kinetick-labs/kh-deepseek-auth'
 import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 import type { Session } from '@kinetick-labs/kh-session'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import type {} from '@kinetick-labs/kh-web'
-import { KinetickFetchApiProvider } from './fetch.ts'
-import { DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL, KinetickSearchApiProvider } from './search.ts'
-import { isKinetickWebAuthReady, type KinetickWebAuth, type KinetickWebAuthSource, type KinetickWebGuidance } from './transport.ts'
+import { DeepSeekFetchApiProvider } from './fetch.ts'
+import {
+  DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL, DeepSeekSearchApiProvider,
+} from './search.ts'
+import {
+  isDeepSeekWebAuthReady, type DeepSeekWebAuth, type DeepSeekWebAuthSource, type DeepSeekWebGuidance,
+} from './transport.ts'
 
-export { DEEPSEEK_FETCH_API_PROVIDER_ID, KinetickFetchApiProvider } from './fetch.ts'
-export type { KinetickFetchApiOptions } from './fetch.ts'
+export { DEEPSEEK_FETCH_API_PROVIDER_ID, DeepSeekFetchApiProvider } from './fetch.ts'
+export type { DeepSeekFetchApiOptions } from './fetch.ts'
 export {
   DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_API_PROVIDER_ID, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL,
-  KinetickSearchApiProvider, mapSearchResponse,
+  DeepSeekSearchApiProvider, mapSearchResponse,
 } from './search.ts'
-export type { KinetickSearchApiOptions } from './search.ts'
+export type { DeepSeekSearchApiOptions } from './search.ts'
 
 /** Cordis plugin name used by loader diagnostics. */
 export const name = 'web-deepseek-api'
 
-/** The web seam both providers register into, and the Kinetick authentication their operations ask for credentials. */
+/** The web seam both providers register into, and the DeepSeek authentication their operations ask for credentials. */
 export const inject = ['web', 'deepseekAuth']
 
 /**
  * Settings read by the next search or fetch without re-registering either provider. A non-empty `*BaseURL` or
- * `*ApiKeyEnv` gives that capability its own endpoint and key; with neither, its `*Billing` chooses its Kinetick
+ * `*ApiKeyEnv` gives that capability its own endpoint and key; with neither, its `*Billing` chooses its DeepSeek
  * credential. Stored fields of earlier settings (`baseURL`, `apiKeyEnv`, `apiKey`) are not schema fields: they load
  * without error and have no effect.
  */
@@ -62,7 +54,7 @@ export interface Config {
   sendOriginalQuestion: Volatile<boolean>
   /**
    * Credential Search sends without {@link searchBaseURL} and {@link searchApiKeyEnv}. `auto` uses the conversation's
-   * Kinetick account or API key while it chats on a Kinetick model route, and otherwise the API key, then the signed-in
+   * DeepSeek account or API key while it chats on a DeepSeek model route, and otherwise the API key, then the signed-in
    * account; `account` uses only the signed-in account; `api-key` uses only the API key. Defaults to `auto`.
    */
   searchBilling: Volatile<'auto' | 'account' | 'api-key'>
@@ -108,10 +100,10 @@ type Billing = Config['searchBilling'] extends Volatile<infer B> ? B : never
  */
 type Rule = 'account-conversation' | 'official-conversation' | 'other-conversation' | 'account' | 'api-key'
 
-/** Path prefix of the Search and Fetch APIs under a Kinetick origin. */
+/** Path prefix of the Search and Fetch APIs under a DeepSeek origin. */
 const TOOLS_PATH = '/v1/tools'
 
-/** Credential reference of the official Kinetick API key. */
+/** Credential reference of the official DeepSeek API key. */
 const DEEPSEEK_API_KEY = credentialRef('DEEPSEEK_API_KEY')
 
 /** Rule of an `auto` billing by the credential kind that bills the conversation's model route. */
@@ -119,10 +111,10 @@ const CONVERSATION_RULE = {
   'account': 'account-conversation',
   'api-key': 'official-conversation',
   'other': 'other-conversation',
-} as const satisfies Record<KinetickAuthKind | 'other', Rule>
+} as const satisfies Record<DeepSeekAuthKind | 'other', Rule>
 
 /**
- * Launch-environment variable naming the Kinetick deployment the model routes default to. Without the account route,
+ * Launch-environment variable naming the DeepSeek deployment the model routes default to. Without the account route,
  * its origin receives the signed-in account's credential.
  */
 const DEEPSEEK_BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
@@ -131,7 +123,7 @@ const DEEPSEEK_BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
 const CAPABILITY = {
   search: { subject: 'Search', prefix: 'search', path: '/search' },
   fetch: { subject: 'Fetch', prefix: 'fetch', path: '/fetch' },
-} as const satisfies Record<Capability, { subject: KinetickWebGuidance['subject']; prefix: string; path: '/search' | '/fetch' }>
+} as const satisfies Record<Capability, { subject: DeepSeekWebGuidance['subject']; prefix: string; path: '/search' | '/fetch' }>
 
 /**
  * Read the text of the latest human prompt, the question that triggered the
@@ -161,8 +153,8 @@ export function apply(ctx: Context, config: Config): void {
   const current = (capability: Capability) =>
     target(capability, ctx.get('agents')?.currentInitiator()?.session.requestContext()?.provider)
   const ready = (capability: Capability) => (llmProvider: string | undefined): Promise<boolean> =>
-    isKinetickWebAuthReady(target(capability, llmProvider).auth)
-  const searchApi = new KinetickSearchApiProvider(() => ({
+    isDeepSeekWebAuthReady(target(capability, llmProvider).auth)
+  const searchApi = new DeepSeekSearchApiProvider(() => ({
     ...current('search'),
     count: config.count.get(),
     requestsPerSecond: config.searchRequestsPerSecond.get(),
@@ -170,7 +162,7 @@ export function apply(ctx: Context, config: Config): void {
       originalQuestion: () => latestUserQuestion(ctx.get('agents')?.currentInitiator()?.session),
     } : {},
   }))
-  const fetchApi = new KinetickFetchApiProvider(() => current('fetch'))
+  const fetchApi = new DeepSeekFetchApiProvider(() => current('fetch'))
   ctx.web.registerSearchProvider({
     id: searchApi.id,
     description: searchApi.description,
@@ -191,7 +183,7 @@ export function apply(ctx: Context, config: Config): void {
  * Resolve the ordered credentials and endpoint guidance of one capability without reading credential values.
  * `ctx.deepseekAuth` orders the credential kinds and binds each to the capability's path under the origin of its
  * deployment.
- * @param ctx - context with the Kinetick authentication service.
+ * @param ctx - context with the DeepSeek authentication service.
  * @param capability - the capability being resolved.
  * @param own - the capability's own base URL and credential reference, where empty values count as unset, and its
  *   billing.
@@ -201,9 +193,9 @@ export function apply(ctx: Context, config: Config): void {
 function resolveTarget(
   ctx: Context, capability: Capability,
   own: { baseURL: string | undefined; ref: string | undefined; billing: Billing }, llmProvider: string | undefined,
-): { auth: KinetickWebAuth; guidance: KinetickWebGuidance } {
+): { auth: DeepSeekWebAuth; guidance: DeepSeekWebGuidance } {
   const { subject, prefix, path } = CAPABILITY[capability]
-  const guidance = (custom: boolean): KinetickWebGuidance =>
+  const guidance = (custom: boolean): DeepSeekWebGuidance =>
     ({ subject, plugin: name, custom, baseURLField: `${prefix}BaseURL`, apiKeyEnvField: `${prefix}ApiKeyEnv` })
   const ownBaseURL = nonEmpty(own.baseURL), ownRef = nonEmpty(own.ref)
   if (ownBaseURL !== undefined || ownRef !== undefined) {
@@ -217,7 +209,7 @@ function resolveTarget(
     }).filter(isCandidate)
     return { guidance: guidance(true), auth: {
       sources,
-      missingCredentialMessage: `Kinetick ${subject} API sends the API key under ${json} to its own endpoint, and no key is`
+      missingCredentialMessage: `DeepSeek ${subject} API sends the API key under ${json} to its own endpoint, and no key is`
         + ` configured for ${json}. Guide the user to export ${json} in the launching environment, or to correct`
         + ` ${name}.${prefix}ApiKeyEnv.`,
     } }
@@ -235,7 +227,7 @@ function resolveTarget(
 }
 
 /** Whether `ctx.deepseekAuth` bound a credential kind to its endpoint, as opposed to a kind whose settings do not resolve. */
-function isCandidate(candidate: KinetickAuthCandidate | KinetickAuthUnresolved): candidate is KinetickAuthCandidate {
+function isCandidate(candidate: DeepSeekAuthCandidate | DeepSeekAuthUnresolved): candidate is DeepSeekAuthCandidate {
   return !('unresolved' in candidate)
 }
 
@@ -246,7 +238,7 @@ function isCandidate(candidate: KinetickAuthCandidate | KinetickAuthUnresolved):
  * @param candidate - the kind and its failure.
  * @returns the source whose diagnostic names what failed and both recoveries.
  */
-function unresolved(capability: Capability, candidate: KinetickAuthUnresolved): KinetickWebAuthSource {
+function unresolved(capability: Capability, candidate: DeepSeekAuthUnresolved): DeepSeekWebAuthSource {
   return candidate.unresolved === 'deployment'
     ? misconfiguredDeployment(capability, candidate.error)
     : misconfigured(capability, candidate.kind, candidate.error)
@@ -259,9 +251,9 @@ function unresolved(capability: Capability, candidate: KinetickAuthUnresolved): 
  * @param error - the route's failure.
  * @returns the source whose diagnostic names the route and both recoveries.
  */
-function misconfigured(capability: Capability, kind: KinetickAuthKind, error: unknown): KinetickWebAuthSource {
-  const provider = kind === 'account' ? 'Kinetick account model provider' : 'Kinetick API-key model provider'
-  const credential = kind === 'account' ? 'the Kinetick account sign-in' : 'that provider\'s API key'
+function misconfigured(capability: Capability, kind: DeepSeekAuthKind, error: unknown): DeepSeekWebAuthSource {
+  const provider = kind === 'account' ? 'DeepSeek account model provider' : 'DeepSeek API-key model provider'
+  const credential = kind === 'account' ? 'the DeepSeek account sign-in' : 'that provider\'s API key'
   return unresolvedSource(capability, `${credential} to the origin of the ${provider}, and that provider's settings do not resolve`,
     error, 'correct that provider\'s settings on the Models page or in the deployment configuration')
 }
@@ -272,15 +264,15 @@ function misconfigured(capability: Capability, kind: KinetickAuthKind, error: un
  * @param error - the URL failure.
  * @returns the source whose diagnostic names the variable and both recoveries.
  */
-function misconfiguredDeployment(capability: Capability, error: unknown): KinetickWebAuthSource {
-  return unresolvedSource(capability, `the Kinetick account sign-in to the origin of ${DEEPSEEK_BASE_URL_ENV}, and that value does not resolve`,
+function misconfiguredDeployment(capability: Capability, error: unknown): DeepSeekWebAuthSource {
+  return unresolvedSource(capability, `the DeepSeek account sign-in to the origin of ${DEEPSEEK_BASE_URL_ENV}, and that value does not resolve`,
     error, `correct ${DEEPSEEK_BASE_URL_ENV} in the launching environment`)
 }
 
 /** A misconfigured source whose diagnostic names what the operation sends where, the failure, and both recoveries. */
-function unresolvedSource(capability: Capability, destination: string, error: unknown, recovery: string): KinetickWebAuthSource {
+function unresolvedSource(capability: Capability, destination: string, error: unknown, recovery: string): DeepSeekWebAuthSource {
   const { subject, prefix } = CAPABILITY[capability]
-  return { kind: 'misconfigured', message: `Kinetick ${subject} API sends ${destination}: ${errorMessage(error)}. ${subject} did not`
+  return { kind: 'misconfigured', message: `DeepSeek ${subject} API sends ${destination}: ${errorMessage(error)}. ${subject} did not`
     + ` send the request. Guide the user to ${recovery}, or to set ${name}.${prefix}BaseURL and ${name}.${prefix}ApiKeyEnv so`
     + ` ${subject} uses its own endpoint.` }
 }
@@ -295,28 +287,28 @@ function unresolvedSource(capability: Capability, destination: string, error: un
 function missingMessage(capability: Capability, rule: Rule, keyRef: string): string {
   const { subject, prefix } = CAPABILITY[capability]
   const ref = JSON.stringify(keyRef)
-  const addKey = `add the Kinetick API key on the Models page or export ${ref} in the launching environment`
+  const addKey = `add the DeepSeek API key on the Models page or export ${ref} in the launching environment`
   const billing = `${name}.${prefix}Billing`
   const settings = 'on the Web search and fetch settings page'
   switch (rule) {
     case 'account-conversation':
-      return `Kinetick ${subject} API uses the Kinetick account sign-in of this conversation, then the Kinetick API key, and`
-        + ` neither is available: no signed-in Kinetick account is available, and no key is configured for ${ref}. Guide the`
-        + ` user to sign in to Kinetick, or to ${addKey}.`
+      return `DeepSeek ${subject} API uses the DeepSeek account sign-in of this conversation, then the DeepSeek API key, and`
+        + ` neither is available: no signed-in DeepSeek account is available, and no key is configured for ${ref}. Guide the`
+        + ` user to sign in to DeepSeek, or to ${addKey}.`
     case 'official-conversation':
-      return `Kinetick ${subject} API uses the Kinetick API key, as this conversation's model provider does, and no key is`
-        + ` configured for ${ref}. Guide the user to ${addKey}, or to sign in to Kinetick and set ${billing} to "account"`
+      return `DeepSeek ${subject} API uses the DeepSeek API key, as this conversation's model provider does, and no key is`
+        + ` configured for ${ref}. Guide the user to ${addKey}, or to sign in to DeepSeek and set ${billing} to "account"`
         + ` ${settings}.`
     case 'other-conversation':
-      return `Kinetick ${subject} API uses the Kinetick API key, then the Kinetick account sign-in, and neither is available:`
-        + ` no key is configured for ${ref}, and no signed-in Kinetick account is available. Guide the user to ${addKey}, or`
-        + ' to sign in to Kinetick.'
+      return `DeepSeek ${subject} API uses the DeepSeek API key, then the DeepSeek account sign-in, and neither is available:`
+        + ` no key is configured for ${ref}, and no signed-in DeepSeek account is available. Guide the user to ${addKey}, or`
+        + ' to sign in to DeepSeek.'
     case 'account':
-      return `Kinetick ${subject} API bills only the signed-in Kinetick account, and no signed-in Kinetick account is`
-        + ` available. ${subject} did not send the request. Guide the user to sign in to Kinetick, or to set ${billing} to`
+      return `DeepSeek ${subject} API bills only the signed-in DeepSeek account, and no signed-in DeepSeek account is`
+        + ` available. ${subject} did not send the request. Guide the user to sign in to DeepSeek, or to set ${billing} to`
         + ` "api-key" or "auto" ${settings}.`
     case 'api-key':
-      return `Kinetick ${subject} API bills only the Kinetick API key, and no key is configured for ${ref}. Guide the user to`
+      return `DeepSeek ${subject} API bills only the DeepSeek API key, and no key is configured for ${ref}. Guide the user to`
         + ` ${addKey}, or to set ${billing} to "account" or "auto" ${settings}.`
     /* v8 ignore next -- the switch is exhaustive. */
     default: return assertNever(rule)

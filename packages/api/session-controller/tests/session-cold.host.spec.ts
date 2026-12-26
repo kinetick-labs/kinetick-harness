@@ -17,13 +17,25 @@ import { subagentIdentityProjectionDefinition } from '@kinetick-labs/kh-subagent
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import { createUserMessage, type MessageId } from '@kinetick-labs/kh-llm'
 import { snapshotSubagentDescriptor } from '@kinetick-labs/kh-subagent'
-import { createInboxStub, createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import {
+  createInboxStub, createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
+  registerTestAgent,
+} from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent, Inbox } from '@kinetick-labs/kh-agent'
 import type { Session, SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
 import AttachmentStore from '@kinetick-labs/kh-attachment'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
-import { type SessionPersistenceRevision, type SessionPersistenceSnapshot, type SessionHandle, SessionAccess } from '@kinetick-labs/kh-session-persistence'
-import { createSessionTestRemote, mountTestPersistence, storeSession, testSessionPersistence } from './test-remote.ts'
+import {
+  type SessionPersistenceRevision,
+  type SessionPersistenceSnapshot,
+  type SessionHandle, SessionAccess,
+} from '@kinetick-labs/kh-session-persistence'
+import {
+  createSessionTestRemote,
+  mountTestPersistence,
+  storeSession,
+  testSessionPersistence,
+} from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId
 
@@ -319,7 +331,7 @@ describe('cold history recovery view', () => {
     })
     const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'p', model: 'm' }), cwd: '/tmp' })
 
-    const history = await remote.page({
+    const history = await remote.events({
       address: { kind: 'session', sessionId },
       throughSeq: 0,
       beforeSeq: 1,
@@ -702,6 +714,10 @@ describe('subagent ownership fence', () => {
     if (!queued.ok) expect(queued.error.code).toBe('session/agent-busy')
     expect(updateInbox).not.toHaveBeenCalled()
 
+    const resumed = await remote.resumeQueue(request({ sessionId: originChild.id }))
+    expect(resumed.ok).toBe(false)
+    if (!resumed.ok) expect(resumed.error.code).toBe('session/agent-busy')
+
     const selection = await remote.selectModel(request({
       sessionId: startingChild.id,
       provider: 'p',
@@ -740,6 +756,7 @@ describe('subagent ownership fence', () => {
       options: { provider: 'p', model: 'm' },
       inbox: inboxFor(), status: 'idle', ctx, followup,
       cancel: vi.fn(), whenIdle: () => Promise.resolve(),
+      wake: () => {},
       runMaintenance: async () => { throw new Error('unexpected maintenance') },
       send: vi.fn(), inject: vi.fn(), steer: vi.fn(),
     }
@@ -768,6 +785,7 @@ describe('subagent ownership fence', () => {
       options: { provider: 'p', model: 'm' },
       inbox: inboxFor(), status: 'idle', ctx, followup,
       cancel: vi.fn(), whenIdle: () => Promise.resolve(),
+      wake: () => {},
       runMaintenance: async () => { throw new Error('unexpected maintenance') },
       send: vi.fn(), inject: vi.fn(), steer: vi.fn(),
     }
@@ -846,7 +864,7 @@ describe('degenerate composition (no persistence, no factory)', () => {
     if (listed.ok) expect(listed.value.items).toEqual([])
 
     // No persistence means cold history cannot inspect a transcript.
-    const response = await remote.page({
+    const response = await remote.events({
       address: { kind: 'session', sessionId: sid('session-ghost') },
       throughSeq: -1,
     })
@@ -871,7 +889,7 @@ describe('degenerate composition (no persistence, no factory)', () => {
     })
     const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'p', model: 'm' }), cwd: '/tmp' })
 
-    const response = await remote.page({
+    const response = await remote.events({
       address: { kind: 'session', sessionId: sid('session-missing') },
       throughSeq: -1,
     })
@@ -906,6 +924,7 @@ describe('sessions.prompt synchronous rejection', () => {
       runMaintenance: async () => { throw new Error('unexpected maintenance') },
       send: vi.fn(),
       inject: vi.fn(),
+      wake: vi.fn(),
       cancel: vi.fn(),
       session,
       model: await modelFor(ctx, session),
@@ -1012,6 +1031,7 @@ describe('sessions.prompt synchronous rejection', () => {
       ctx,
       options: { provider: 'p', model: 'm' },
       cancel: vi.fn(), whenIdle: () => Promise.resolve(),
+      wake: () => {},
       runMaintenance: async () => { throw new Error('unexpected maintenance') },
       send: vi.fn(), inject: vi.fn(),
       followup: () => { throw new Error('agent "session-throwing" lifecycle disposed') },

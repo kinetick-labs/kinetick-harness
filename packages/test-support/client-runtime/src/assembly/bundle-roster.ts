@@ -1,16 +1,7 @@
 /**
- * The browser roster of a `kh --profile`, read from its bundle patch files
- * the way the launcher composes them: each bundle's `kh.bundle.patch` file list is
- * parsed with the include plugin's `parseEntryYaml` and
- * composed by its `applyEntryPatches`; every enabled row whose package
- * declares `kh.client.platform === 'web'` becomes a roster row carrying that
- * declaration's `inject` and `immediately`; rows nested in Loader groups count
- * like the Loader counts them, a disabled group disabling every row beneath
- * it. A patch that matches nothing
- * throws here where the launcher warns. Nothing is copied from the bundles: a
- * bundle change is visible at the next import. Node only — the
- * whole-client tier runs under vitest, and this is the one place it reads the
- * repository.
+ * Derives the browser test roster from real bundle patches, respecting disabled groups. Treat unmatched
+ * patches as test failures even when the launcher only warns.
+ * @see [Roster and startup behavior](../../README.md#roster-and-startup-behavior)
  * @module @kinetick-labs/kh-client-test-runtime/src/assembly/bundle-roster
  */
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
@@ -19,7 +10,7 @@ import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { evaluate, isJsExpr, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { exactPackageSpecifier, parseKhClient } from '@kinetick-labs/kh-client-modules/client'
+import { exactPackageSpecifier, parseDshClient } from '@kinetick-labs/kh-client-modules/client'
 import { ClientRoster, type ClientRosterRow } from './roster.ts'
 
 /**
@@ -74,7 +65,7 @@ export function bundleRoster(
     if (manifest.name !== name) {
       throw new Error(`client-test-runtime: ${manifestPath} names ${JSON.stringify(manifest.name)}, expected ${name}`)
     }
-    const declaration = parseKhClient(name, manifest.kh?.client)
+    const declaration = parseDshClient(name, manifest.kh?.client)
     if (declaration === undefined || declaration.platform !== 'web') continue
     if (disabled.some(value => value !== undefined && value !== null && typeof value !== 'boolean'
       && !(disabledContext !== undefined && isJsExpr(value)))) {
@@ -158,9 +149,9 @@ function describe(message: string, args: readonly unknown[]): string {
   return message.replace(/%C/g, () => JSON.stringify(args[index++]))
 }
 
-const webProfileServices: Readonly<Record<string, object | undefined>> = { profileContext: { name: 'web' } }
+const webProfileServices: Readonly<Record<string, object | undefined>> = { profileContext: { name: 'web', runtimeVersion: 'test' } }
 
-/** The `web` profile's browser roster, composed with its profile name and no business Host services. */
+/** The `web` profile's browser roster, composed with its launch metadata and no business Host services. */
 export const webApp: ClientRoster = bundleRoster(WEB_PROFILE_BUNDLES, undefined, {
   get: (name: string) => webProfileServices[name],
 })

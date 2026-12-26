@@ -1,7 +1,24 @@
-
+/** Office preview copy and Host render configuration guidance. */
+export const zh = {
+  title: 'Office 文档',
+  loading: '文档渲染中...',
+  retry: '重试',
+  viewMissingFonts: '缺失 {count} 种字体，点击查看',
+  missingFontsTitle: '缺失的字体',
+  missingFontsDescription: '本次预览无法使用以下字体，预览中的文字和排版可能与原文档不同。',
+  missingFontsCount: '{count} 种字体',
+  closeDetails: '关闭字体详情',
+  unavailable: 'Office 预览不可用。请在运行 Kinetick Harness 的主机上启用文档预览服务。',
+  invalid: '无法预览此 Office 文件。文件可能已损坏、受密码保护，或与扩展名不符。',
+  tooLarge: 'Office 文件或转换后的 PDF 超过预览大小上限，请缩小文件或调整预览配置。',
+  failed: 'Office 转换失败，未生成可用的 PDF。请检查该文件后重试。',
+  timeout: 'Office 转换超时，请重试。',
+  busy: 'Office 预览任务较多，请稍后重试。',
+  changed: '文件在读取时已更改，请重新打开预览。',
+} satisfies Record<string, string>
 
 /** Office preview locale keys. */
-export type OfficePreviewKey = keyof typeof en
+export type OfficePreviewKey = keyof typeof zh
 
 /** English translations checked against the Chinese key set. */
 export const en = {
@@ -20,8 +37,7 @@ export const en = {
   timeout: 'Office conversion timed out. Try again.',
   busy: 'Office preview is busy. Try again shortly.',
   changed: 'The file changed while being read. Reopen the preview.',
-}
-
+} satisfies Record<OfficePreviewKey, string>
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -42,7 +58,6 @@ export const ja = {
   'changed': '読み込み中にファイルが変更されました。プレビューを開き直してください。',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   title: 'documento de oficina',
@@ -61,7 +76,6 @@ export const es = {
   busy: 'La vista previa de Office está ocupada. Vuelve a intentarlo en breve.',
   changed: 'El archivo cambió mientras se leía. Vuelva a abrir la vista previa.',
 } satisfies Record<keyof typeof en, string>
-
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -82,7 +96,6 @@ export const fr = {
   changed: "Le fichier a changé lors de sa lecture. Rouvrez l'aperçu.",
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
   title: 'Office-Dokument',
@@ -102,26 +115,24 @@ export const de = {
   changed: 'Die Datei wurde beim Lesen geändert. Öffnen Sie die Vorschau erneut.',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
-  title: 'Офисный документ',
-  loading: 'Оформление документа...',
+  title: 'Документ Office',
+  loading: 'Отрисовка документа…',
   retry: 'Повторить',
-  viewMissingFonts: 'Отсутствуют шрифты: {count}. Нажмите, чтобы просмотреть.',
-  missingFontsTitle: 'Отсутствуют шрифты',
-  missingFontsDescription: 'Эти шрифты недоступны для этой предварительной версии. Текст и оформление могут отличаться от исходного документа.',
-  missingFontsCount: 'Шрифты: {count}',
-  closeDetails: 'Закрыть сведения о шрифте',
-  unavailable: 'Предварительные версии Office недоступны. Включите службу предварительного просмотра документов на компьютере под управлением Kinetick Harness.',
-  invalid: 'Этот файл Office нельзя просмотреть. Возможно, он поврежден, защищен паролем или имеет неправильное расширение.',
-  tooLarge: 'Размер файла Office или преобразованного PDF-файла превышает ограничение на размер предварительного просмотра. Уменьшите размер файла или настройте конфигурацию предварительного просмотра.',
-  failed: 'Преобразование Office не привело к созданию пригодного для использования PDF-файла. Проверьте файл и повторите попытку.',
-  timeout: 'Время преобразования Office истекло. Попробуйте еще раз.',
-  busy: 'Предварительная версия Office занята. Повторите попытку через некоторое время.',
-  changed: 'Файл изменился во время чтения. Снова откройте предварительный просмотр.',
+  viewMissingFonts: 'Отсутствующих шрифтов: {count}. Нажмите, чтобы просмотреть.',
+  missingFontsTitle: 'Отсутствующие шрифты',
+  missingFontsDescription: 'Для этого предпросмотра недоступны следующие шрифты. Текст и оформление могут отличаться от исходного документа.',
+  missingFontsCount: 'Шрифтов: {count}',
+  closeDetails: 'Закрыть сведения о шрифтах',
+  unavailable: 'Предпросмотр Office недоступен. Включите службу предпросмотра документов на компьютере, где запущен Kinetick Harness.',
+  invalid: 'Предпросмотр этого файла Office недоступен. Возможно, файл поврежден, защищен паролем или имеет неправильное расширение.',
+  tooLarge: 'Размер файла Office или преобразованного PDF-файла превышает ограничение для предпросмотра. Уменьшите размер файла или измените конфигурацию предпросмотра.',
+  failed: 'Не удалось преобразовать файл Office в пригодный для использования PDF. Проверьте файл и повторите попытку.',
+  timeout: 'Время преобразования файла Office истекло. Попробуйте еще раз.',
+  busy: 'Предпросмотр Office занят. Повторите попытку через некоторое время.',
+  changed: 'Файл изменился во время чтения. Снова откройте предпросмотр.',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

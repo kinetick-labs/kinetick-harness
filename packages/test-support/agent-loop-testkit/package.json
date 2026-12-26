@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-agent-loop-testkit",
   "description": "Prerequisite mounting, production AgentLoop drivers, and Inbox stubs for tests",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -38,6 +38,7 @@
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
@@ -61,6 +62,7 @@
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
+    "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",

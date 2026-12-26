@@ -2,7 +2,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {
   CommandNode, CompactionSummaryNode, ConversationMatch, ConversationNodeContext, ConversationNodeDefinition,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
-import type { CompactionCheckpointSource } from '@kinetick-labs/kh-compaction/checkpoint'
+import type { CompactionCheckpointSource } from '@kinetick-labs/kh-compaction/types'
 import type {} from '@kinetick-labs/kh-compaction/types'
 import type {} from '@kinetick-labs/kh-commands/types'
 import { isReplacementSurfaceEvent } from '@kinetick-labs/kh-session/types'

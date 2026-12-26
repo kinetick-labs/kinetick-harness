@@ -1,23 +1,24 @@
-/** Capture CUA window selections for the isolated SDK scenario. */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+/** Record the window operations that the application cast observes for each Agent. */
+import { writeFile } from 'node:fs/promises'
 
-/** Plugin name. */
-export const name = 'capture-window-target'
-
-/**
- * Write each window-targeted CUA operation to the scenario's JSON file.
- * @param ctx - Loader context providing CUA operation events.
- * @param config - Output path under the scenario's private KH home.
- * @returns after the initial empty selection list is written.
- */
+/** @param ctx Scenario context. @param config Output under the isolated KH home. */
 export function apply(ctx, config) {
-  mkdirSync(dirname(config.path), { recursive: true })
-  writeFileSync(config.path, '{"selections":[]}\n')
-  ctx.on('cua/operation-submit', ({ target }) => {
-    if (target === undefined || target.windowId === undefined) return
-    const selections = JSON.parse(readFileSync(config.path, 'utf8')).selections
-    selections.push({ appName: target.appName, windowId: target.windowId })
-    writeFileSync(config.path, `${JSON.stringify({ selections }, null, 2)}\n`)
+  ctx.on('agent/created', ({ agent }) => {
+    const selections = []
+    const pointers = []
+    const finished = []
+    agent.ctx.on('cua/operation-submit', (event) => {
+      if (event.sessionId !== agent.id || event.target?.windowId === undefined) return
+      selections.push({ appName: event.target.appName, windowId: event.target.windowId })
+      finished.push(event.finished)
+    })
+    agent.ctx.on('cua/operation-prepare', ({ sessionId, windowId, input }) => {
+      if (sessionId !== agent.id || input?.type !== 'pointer') return
+      pointers.push({ windowId, x: input.x, y: input.y, gesture: input.gesture.kind })
+    })
+    agent.ctx.on('agent/turn-stopping', async () => {
+      await Promise.all(finished)
+      await writeFile(config.path, JSON.stringify({ selections, pointers }))
+    })
   })
 }

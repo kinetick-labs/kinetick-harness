@@ -46,8 +46,7 @@ declare module '@kinetick-labs/kh-llm' {
 
 /** Node runtime program formats each `run_code` case runs under; `complete` renders a statement producing the program value. */
 const PTC_MODES = [
-  { mode: 'per-call', config: { executionMode: 'per-call' }, complete: (expression: string) => `return ${expression}` },
-  { mode: 'scoped REPL', config: { executionMode: 'persistent-in-memory', replScoped: true }, complete: (expression: string) => expression },
+  { mode: 'scoped REPL', config: {}, complete: (expression: string) => expression },
 ] as const satisfies readonly { mode: string; config: NodeRuntimeConfig; complete: (expression: string) => string }[]
 type PtcMode = typeof PTC_MODES[number]
 

@@ -1,6 +1,40 @@
-
+/** Shortcut reference copy; only implemented operations appear in the catalog. */
+export const zh = {
+  'edit-label': '修改{command}快捷键',
+  record: '按下快捷键', 'record-help': '松开组合键即保存。Tab 切换操作，Esc 退出录键。',
+  'web-help': '浏览器可用组合：Mod+/、Mod+Shift+,、Mod+Shift+.。Mod 在 Mac 上为 Command，其他系统为 Ctrl。',
+  'unsupported-key': '暂不支持这个按键。', reserved: '此组合由系统或文本编辑操作保留。',
+  'modifier-required': '请同时按下 Command、Ctrl 或 Alt 修饰键。',
+  'too-many-keys': '最多同时按下两个非修饰键。请松开后重试。',
+  'macos-web-help': '可设置 Command+/、Command+,、Command+反斜杠、Control+反引号、Command+Option+按键或 Command+Shift+按键。也支持三个或四个不同修饰键的组合。浏览器或系统占用的组合可能无法送达页面。',
+  'windows-web-help': '可设置 Ctrl+/、Ctrl+,、Ctrl+Alt+按键或 Ctrl+Shift+按键。也支持三个或四个不同修饰键的组合。浏览器或系统占用的组合可能无法送达页面。',
+  'unsupported-browser': '此浏览器暂不支持该组合。', conflict: '已被「{commands}」占用',
+  saved: '已修改', clear: '移除', 'retry-save': '重试保存', reset: '恢复默认',
+  'reset-all': '恢复全部默认', 'modified-count': '{count} 项已自定义',
+  'reset-title': '恢复全部默认快捷键？',
+  'reset-description': '将恢复当前平台的默认快捷键。你修改或移除的快捷键都会恢复，其他平台不受影响。',
+  cancel: '取消', 'reset-saved': '已恢复默认快捷键',
+  'close-confirmation': '关闭确认', 'reset-failed': '恢复默认失败。原快捷键已保留，请重试。',
+  review: '已核对最新配置',
+  stale: '快捷键配置或可用命令已更新。请核对最新键位后再保存。',
+  'write-failed': '保存失败。原快捷键和当前草稿已保留，请重试。',
+  'not-ready': '快捷键尚未准备好，请稍后重试。',
+  read: '无法读取 {location}。请检查访问权限后{reload}。',
+  invalid: '{location} 的快捷键配置内容损坏。请先备份并修复该配置，然后{reload}。',
+  future: '{location} 的快捷键配置由更新版本创建。请升级 Harness 后重试。',
+  'web-document': '当前网站本地存储中的 kh.keybindings.v1', 'desktop-document': 'userData/keybindings.json',
+  'web-reload': '刷新页面', 'desktop-reload': '重新启动 Harness',
+  'using-defaults': '当前使用默认键位。', 'using-accepted': '当前继续使用上次读取成功的键位。',
+  'native-failed': '无法启用桌面录键保护，请关闭后重试。',
+  'global-hint': '全局唤起查看', 'clear-search': '清空搜索',
+  title: '快捷键', open: '快捷键速查', settings: '快捷键', view: '编辑快捷键',
+  description: '查看和编辑当前可用的快捷键和输入操作', search: '搜索快捷键', close: '关闭快捷键',
+  application: '应用操作', input: '消息输入', menus: '菜单与弹层', approval: '审批区域', unbound: '暂无快捷键',
+  empty: '没有匹配的快捷键',
+  move: '移动菜单选择', select: '选择菜单项', dismiss: '关闭菜单或顶层弹窗',
+}
 /** Typed English counterpart. */
-export const en = {
+export const en: Record<keyof typeof zh, string> = {
   'edit-label': 'Edit shortcut for {command}',
   record: 'Press a shortcut', 'record-help': 'Release the keys to save. Tab moves between actions; Esc cancels.',
   'web-help': 'Browser combinations: Mod+/, Mod+Shift+,, Mod+Shift+.. Mod is Command on Mac and Ctrl elsewhere.',
@@ -34,7 +68,6 @@ export const en = {
   empty: 'No matching shortcuts',
   move: 'Move menu selection', select: 'Select menu item', dismiss: 'Close menu or top dialog',
 }
-
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -96,7 +129,6 @@ export const ja = {
   'dismiss': 'メニューまたは最上位ダイアログを閉じる',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'edit-label': 'Editar acceso directo para {command}',
@@ -132,7 +164,6 @@ export const es = {
   empty: 'No hay atajos coincidentes',
   move: 'Mover selección de menú', select: 'Seleccionar elemento del menú', dismiss: 'Cerrar menú o cuadro de diálogo superior',
 } satisfies Record<keyof typeof en, string>
-
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -170,7 +201,6 @@ export const fr = {
   move: 'Déplacer la sélection du menu', select: 'Sélectionner un élément de menu', dismiss: 'Fermer le menu ou la boîte de dialogue supérieure',
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
   'edit-label': 'Verknüpfung für {command} bearbeiten',
@@ -207,43 +237,41 @@ export const de = {
   move: 'Menüauswahl verschieben', select: 'Menüpunkt auswählen', dismiss: 'Menü oder oberen Dialog schließen',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
-  'edit-label': 'Изменить ярлык для {command}',
-  record: 'Нажмите ярлык', 'record-help': 'Отпустите клавиши для сохранения. Tab перемещается между действиями; Esc отменяет.',
-  'web-help': 'Комбинации браузера: Mod+/, Mod+Shift+, Mod+Shift+.. Mod — это команда на Mac, а в других местах — Ctrl.',
-  'unsupported-key': 'Этот ключ не поддерживается.', reserved: 'Эта комбинация зарезервирована для системных действий или действий по редактированию текста.',
+  'edit-label': 'Изменить сочетание клавиш для команды «{command}»',
+  record: 'Нажмите сочетание клавиш', 'record-help': 'Отпустите клавиши для сохранения. Tab — переход между действиями; Esc — отмена.',
+  'web-help': 'Комбинации, доступные в браузере: Mod+/, Mod+Shift+,, Mod+Shift+.. Mod — это Command на Mac и Ctrl в других системах.',
+  'unsupported-key': 'Эта клавиша не поддерживается.', reserved: 'Эта комбинация зарезервирована для системных действий или действий по редактированию текста.',
   'modifier-required': 'Включите в комбинацию Command, Ctrl или Alt.',
-  'too-many-keys': 'Удерживайте не более двух немодифицирующих клавиш. Отпустите клавиши, чтобы повторить попытку.',
-  'macos-web-help': 'Используйте Command+/, Command+,, Command+обратная косая черта, Control+обратная кавычка, Command+Option+клавиша или Command+Shift+клавиша. Также поддерживаются комбинации с тремя или четырьмя различными модификаторами. Ярлыки браузера или системы могут не доходить до страницы.',
-  'windows-web-help': 'Используйте Ctrl+/, Ctrl+, Ctrl+Alt+клавиша или Ctrl+Shift+клавиша. Также поддерживаются комбинации с тремя или четырьмя различными модификаторами. Ярлыки браузера или системы могут не доходить до страницы.',
-  'unsupported-browser': 'Этот браузер пока не поддерживает эту комбинацию.', conflict: 'Уже используется «{commands}»',
-  saved: 'Модифицированный', clear: 'Удалить', 'retry-save': 'Повторить попытку сохранения', reset: 'Восстановить настройки по умолчанию',
-  'reset-all': 'Восстановить все настройки по умолчанию', 'modified-count': '{count} по индивидуальному заказу',
-  'reset-title': 'Восстановить все ярлыки по умолчанию?',
-  'reset-description': 'Восстановите ярлыки по умолчанию для этой платформы. Все измененные или удаленные ярлыки будут восстановлены. Другие платформы не затронуты.',
-  cancel: 'Отмена', 'reset-saved': 'Ярлыки по умолчанию восстановлены.',
-  'close-confirmation': 'Закрыть подтверждение', 'reset-failed': 'Не удалось восстановить настройки по умолчанию. Ваши ярлыки не изменились. Пожалуйста, повторите попытку.',
-  review: 'Я рассмотрел последнюю конфигурацию',
-  stale: 'Конфигурация ярлыка или доступные команды изменены. Перед сохранением просмотрите последние привязки.',
-  'write-failed': 'Не удалось сохранить. Ваши предыдущие ярлыки и текущий черновик сохраняются. Пожалуйста, повторите попытку.',
-  'not-ready': 'Ярлыки не готовы. Пожалуйста, попробуйте еще раз.',
+  'too-many-keys': 'Удерживайте не более двух клавиш, не считая модификаторов. Отпустите клавиши, чтобы повторить попытку.',
+  'macos-web-help': 'Используйте Command+/, Command+,, Command+обратная косая черта, Control+обратная кавычка, Command+Option+клавиша или Command+Shift+клавиша. Также поддерживаются комбинации с тремя или четырьмя различными модификаторами. Сочетания клавиш браузера или системы могут не доходить до страницы.',
+  'windows-web-help': 'Используйте Ctrl+/, Ctrl+,, Ctrl+Alt+клавиша или Ctrl+Shift+клавиша. Также поддерживаются комбинации с тремя или четырьмя различными модификаторами. Сочетания клавиш браузера или системы могут не доходить до страницы.',
+  'unsupported-browser': 'Этот браузер пока не поддерживает эту комбинацию.', conflict: 'Уже используется: «{commands}»',
+  saved: 'Изменено', clear: 'Удалить', 'retry-save': 'Повторить попытку сохранения', reset: 'Восстановить по умолчанию',
+  'reset-all': 'Восстановить все настройки по умолчанию', 'modified-count': 'Изменено: {count}',
+  'reset-title': 'Восстановить все сочетания клавиш по умолчанию?',
+  'reset-description': 'Будут восстановлены сочетания клавиш по умолчанию для этой платформы. Все измененные или удаленные сочетания клавиш вернутся в исходное состояние. Другие платформы не затрагиваются.',
+  cancel: 'Отмена', 'reset-saved': 'Сочетания клавиш по умолчанию восстановлены',
+  'close-confirmation': 'Закрыть подтверждение', 'reset-failed': 'Не удалось восстановить настройки по умолчанию. Ваши сочетания клавиш не изменились. Пожалуйста, повторите попытку.',
+  review: 'Актуальная конфигурация проверена',
+  stale: 'Конфигурация сочетаний клавиш или доступные команды изменились. Перед сохранением проверьте актуальные привязки.',
+  'write-failed': 'Не удалось сохранить. Ваши предыдущие сочетания клавиш и текущий черновик остались без изменений. Пожалуйста, повторите попытку.',
+  'not-ready': 'Сочетания клавиш не готовы. Пожалуйста, попробуйте еще раз.',
   read: 'Не удалось прочитать {location}. Проверьте права доступа, затем {reload}.',
-  invalid: 'Конфигурация ярлыка в {location} повреждена. Создайте резервную копию и исправьте эту конфигурацию, затем {reload}.',
-  future: 'Конфигурация ярлыка в {location} была создана более новой версией. Обновите Harness и повторите попытку.',
-  'web-document': 'запись localStorage этого сайта kh.keybindings.v1', 'desktop-document': 'userData/keybindings.json',
-  'web-reload': 'перезагрузить страницу', 'desktop-reload': 'перезапустить Harness',
+  invalid: 'Конфигурация сочетаний клавиш ({location}) повреждена. Создайте резервную копию и исправьте эту конфигурацию, затем {reload}.',
+  future: 'Конфигурация сочетаний клавиш ({location}) создана более новой версией. Обновите Harness и повторите попытку.',
+  'web-document': 'запись kh.keybindings.v1 в localStorage этого сайта', 'desktop-document': 'userData/keybindings.json',
+  'web-reload': 'перезагрузите страницу', 'desktop-reload': 'перезапустите Harness',
   'using-defaults': 'Привязки по умолчанию активны.', 'using-accepted': 'Последние успешно прочитанные привязки остаются активными.',
-  'native-failed': 'Не удалось защитить запись клавиш рабочего стола. Выйдите из записи и повторите попытку.',
-  'global-hint': 'Открыто из любого места', 'clear-search': 'Очистить поиск',
-  title: 'Сочетания клавиш', open: 'Открытие сочетаний клавиш', settings: 'Сочетания клавиш', view: 'Редактировать ярлыки',
-  description: 'Просмотр и редактирование доступных ярлыков и действий ввода', search: 'Поиск ярлыков', close: 'Закрыть сочетания клавиш',
-  application: 'Приложение', input: 'Ввод сообщения', menus: 'Меню и диалоги', approval: 'Область утверждения', unbound: 'Нет ярлыка',
-  empty: 'Нет подходящих ярлыков',
-  move: 'Переместить выбор меню', select: 'Выберите пункт меню', dismiss: 'Закрыть меню или верхний диалог',
+  'native-failed': 'Не удалось включить защиту записи клавиш в настольном приложении. Выйдите из режима записи и повторите попытку.',
+  'global-hint': 'Открыть из любого места', 'clear-search': 'Очистить поиск',
+  title: 'Сочетания клавиш', open: 'Открыть сочетания клавиш', settings: 'Сочетания клавиш', view: 'Изменить сочетания клавиш',
+  description: 'Просмотр и редактирование доступных сочетаний клавиш и действий ввода', search: 'Поиск сочетаний клавиш', close: 'Закрыть сочетания клавиш',
+  application: 'Приложение', input: 'Ввод сообщения', menus: 'Меню и диалоговые окна', approval: 'Область одобрения', unbound: 'Нет сочетания клавиш',
+  empty: 'Нет подходящих сочетаний клавиш',
+  move: 'Переместить выделение в меню', select: 'Выбрать пункт меню', dismiss: 'Закрыть меню или верхнее диалоговое окно',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

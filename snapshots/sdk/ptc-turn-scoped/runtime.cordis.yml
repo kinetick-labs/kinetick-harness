@@ -2,5 +2,4 @@
 - insert:
     - id: ptc-runtime
       name: '@kinetick-labs/kh-ptc-runtime-node'
-      config:
-        executionMode: persistent-in-memory
+      config: {}

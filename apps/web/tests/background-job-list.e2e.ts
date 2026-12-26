@@ -104,7 +104,7 @@ describe.skipIf(MODE === 'record')('web e2e: background job list', () => {
 
     const row = list.getByRole('listitem').first()
     await row.waitFor({ timeout: 15_000 })
-    await expect.poll(() => row.textContent()).toContain(COMMAND)
+    await expect.poll(() => row.textContent()).toContain('Hold a background slot open')
     expect(await section.getByRole('heading', { name: 'Background jobs', level: 2 }).isVisible()).toBe(true)
     expect(await row.locator('[data-state="ongoing"]').count()).toBe(1)
     // The open panel lists the job, so the toggle keeps its glyph and its plain name.
@@ -172,7 +172,9 @@ describe.skipIf(MODE === 'record')('web e2e: background job list', () => {
     const panel = await showSessionPanel(page)
     expect(await panel.getAttribute('data-session-panel')).toBe('overlay')
     const section = panel.locator(SECTION)
-    const expandControl = section.locator('[data-activity-row]').filter({ hasText: 'echo ok' }).getByRole('button', { expanded: false })
+    const expandControl = section.locator('[data-activity-row]')
+      .filter({ hasText: 'Produce one line of output' })
+      .getByRole('button', { expanded: false })
     await expandControl.waitFor({ timeout: 10_000 })
     // The overlay stays in the conversation body, clear of the sidebar column.
     const [panelBox, sidebarBox] = await Promise.all([panel.boundingBox(), sidebar.boundingBox()])
@@ -251,7 +253,7 @@ describe.skipIf(MODE === 'record')('web e2e: background job list', () => {
     })
     const panel = await showSessionPanel(page)
     const section = panel.locator(SECTION)
-    const row = section.getByRole('listitem').filter({ hasText: 'exit 3' })
+    const row = section.getByRole('listitem').filter({ hasText: 'Exit with a failure' })
     await row.waitFor({ timeout: 15_000 })
     await expect.poll(() => row.locator('[data-activity-icon]').getAttribute('data-activity-icon'), { timeout: 15_000 }).toBe('failed')
     await row.locator('[data-activity-row]').hover()
@@ -270,7 +272,7 @@ describe.skipIf(MODE === 'record')('web e2e: background job list', () => {
         signal: new AbortController().signal,
         callId: brandString<ToolCallId>(`background-job-list-fold-${String(index)}`),
         name: 'bash',
-        arguments: { command: `: fold-${String(index)}; ${COMMAND}`, description: 'Hold a slot for the fold', run_in_background: true },
+        arguments: { command: `: fold-${String(index)}; ${COMMAND}`, description: `Hold slot fold-${String(index)}`, run_in_background: true },
         agent,
       })
     }

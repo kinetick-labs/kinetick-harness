@@ -1,5 +1,6 @@
 # apps/web browser e2e
 
+
 These tests boot the real web composition in-process and drive it with real browsers over real HTTP. Chromium runs the full lane; the [model and reasoning picker scenario](declared-reasoning.e2e.ts) also runs in WebKit to cover native mouse focus behavior. [Session replay recovery](session-replay-reload.e2e.ts) also runs in WebKit, sharing the `fresh-round-trip` recording and expected output without rewriting them. It covers active-stream reload, completed-turn reload, and reopening a Session. The lane's mechanics — modes, fixtures, goldens, and the deliberate composition divergences from `kh web` — are documented in [`scaffold.ts`](scaffold.ts).
 
 After installing workspace dependencies, install the browsers and their system dependencies from the repository root:
@@ -35,6 +36,8 @@ Question-composer resize assertions wait for overflow, the clipping mask, and to
 [The snapshot after closing a sidebar pane](shortcuts-panels.e2e.ts) moves the pointer outside the controls and waits for hover tooltips to close before capture. Keyboard focus remains on the pane.
 
 [The same-origin terminal case](sidebar-terminal.e2e.ts) waits for the UI-triggered Host close operation before checking process termination. It also checks the first window's process, saved bindings and layout after reload.
+
+The fullscreen terminal case waits for `terminalController.watch()` to report more columns for the same terminal ID. It compares the published rows and columns with the output of `stty size` in that shell.
 
 ## These are Host-face tests
 

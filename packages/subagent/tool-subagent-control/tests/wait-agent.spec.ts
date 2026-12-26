@@ -2,11 +2,12 @@ import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import { agentCarrier, emitAgentEvent } from '@kinetick-labs/kh-agent'
+import { emitAgentEvent } from '@kinetick-labs/kh-agent'
 import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { createUserMessage, HarnessError } from '@kinetick-labs/kh-llm'
+import { scopeTarget } from '@kinetick-labs/kh-scope'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import { renderContextSnapshot } from '@kinetick-labs/kh-system-prompt'
@@ -170,7 +171,7 @@ describe('wait_agent', () => {
       const { ctx, agent, handle, fiber } = await setup()
       vi.useFakeTimers()
       const listeners = () => ['agent/inbox/inserted', 'agent/disposed'].map(name =>
-        ctx.events.dispatch('emit', [agentCarrier(agent), name, { agent }]).length)
+        ctx.events.dispatch('emit', [scopeTarget(agent, agent), name, { agent }]).length)
       const baseline = listeners()
       const controller = new AbortController()
       const { result } = await startWait(ctx, agent, { timeout_ms: 10_000 }, controller.signal)

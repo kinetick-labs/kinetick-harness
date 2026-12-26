@@ -5,6 +5,7 @@ kind: "package-library"
 
 # @kinetick-labs/kh-agent-loop-testkit
 
+
 ## Summary
 
 Use `kh-agent-loop-testkit` to give AgentLoop tests the standard prerequisites and a production loop driver without repeating setup. The harness creates real Agents and exposes Inbox input claiming for tests of durable events, recovery, notifications, and claim behavior. Session fixtures additionally provide a writable log, Store preparation, a Store-published live Session, and decoded-log replay without an AgentLoop. For consumer tests that need only queue editing, choose the process-local Inbox stub; choose the fail-fast Inbox when pending input must never be touched. Tests still own adapters, optional plugins, load order, and context disposal, and the package adds no model-visible behavior.
@@ -28,6 +29,8 @@ Consumer-only tests with structural Agent stubs can use `provideWorkingDirectory
 This package gives an AgentLoop test a working service topology and keeps the choice between production Inbox behavior and a structural stub explicit.
 
 ### Drive a production Agent
+
+When the test already mounts AgentLoop, use `createTestAgent(ctx, sessionId, agentOptions?, meta?)` to create an Agent owned by the test context. Use `ctx.agents.create()` directly when the test needs to dispose the handle earlier.
 
 Use `mountAgentLoopTestHarness()` when the test covers durable Inbox events, projection recovery or validation, live Inbox notifications, or loop-driver claims. Mount any load-order-sensitive consumers after the prerequisites and before creating the Agent. The context owns the loop and every Agent returned by the harness.
 
@@ -107,7 +110,7 @@ const agent = {
 }
 ```
 
-With `AgentRegistry` mounted, `await registerTestAgent(ctx, agent)` publishes a fixture implementing the full runtime `Agent` interface with source `startup` and waits for its serial `agent/created` listeners. Calling the returned disposer or disposing the calling scope removes the Agent from the registry.
+With `AgentRegistry` mounted, `await registerTestAgent(ctx, agent)` publishes a fixture implementing the full runtime `Agent` interface with source `startup` and waits for its serial `agent/created` listeners. Calling the returned disposer or disposing the calling scope removes the Agent from the registry. `await registerScopedAgent(ctx, session)` builds and registers such a fixture over one Session, with a `ctx` that carries the Agent's own scope, so a registration through it, such as a tool restriction, applies to that Agent alone. `await scopedAgent(ctx, session)` builds the same fixture without registering it, for a caller that enters and announces the Agent itself.
 
 ### When to use it
 

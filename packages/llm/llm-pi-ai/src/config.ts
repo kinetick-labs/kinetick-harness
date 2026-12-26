@@ -1,17 +1,7 @@
 /**
- * Configuration schema and provider-profile validation for the pi-ai adapter.
- * Profiles are a dict keyed by provider route, so the composition base and a
- * user-settings layer merge per provider and the route set is structural.
- * A provider row configures one more route with the same profile fields,
- * written flat beside its route key.
- *
- * A route key is not required to name an installed pi-ai provider. When it does,
- * that provider's endpoint, protocol, display name, and model catalog are the
- * profile's defaults and the profile overrides them field by field; when it does
- * not, the profile is the whole provider declaration. Stored reads retain
- * catalog diagnostics beside serviceable models; writes validate every changed
- * provider before persistence. Self-contained profile constraints apply to both.
- *
+ * Validates dictionary and standalone provider profiles. Installed routes inherit catalog defaults. Keep
+ * usable models alongside diagnostics on read, but validate every changed profile before saving.
+ * @see [Configure provider routes](../README.md#configure-provider-routes)
  * @module kh-llm-pi-ai/config
  */
 import type { Volatile } from '@deepseek-ai/cordis'
@@ -24,7 +14,19 @@ import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import { resolveRetryPolicy, RetryPolicySchema } from '@kinetick-labs/kh-llm'
 import type { ResolvedRetryPolicy, RetryPolicyConfig } from '@kinetick-labs/kh-llm'
 import { deepEqualJson } from '@kinetick-labs/kh-util-values'
-import { CACHE_CONTROL_FORMATS, CHAT_TEMPLATE_VARS, MAX_TOKENS_FIELDS, MODALITIES, PiAiCatalogError, PROMPT_CACHE_KEY_MODES, resolveRouteModels, SUPPORTED_THINKING_FORMATS, THINKING_LEVELS, THINKING_TOKEN_BUDGET_FIELDS } from './catalog.ts'
+import {
+  CACHE_CONTROL_FORMATS,
+  CHAT_TEMPLATE_VARS,
+  GOOGLE_THINKING_CONFIGS,
+  MAX_TOKENS_FIELDS,
+  MODALITIES,
+  PiAiCatalogError,
+  PROMPT_CACHE_KEY_MODES,
+  resolveRouteModels,
+  SUPPORTED_THINKING_FORMATS,
+  THINKING_LEVELS,
+  THINKING_TOKEN_BUDGET_FIELDS,
+} from './catalog.ts'
 import type {
   PiAiChatTemplateKwarg,
   PiAiCompatProfile,
@@ -318,6 +320,8 @@ const compatProfile: z<PiAiCompatProfile> = z.object({
   vllmPriority: z.number().step(1),
   supportsMaxOutputTokens: z.boolean(),
   supportsStrictMode: z.boolean(),
+  thinkingConfig: z.union(GOOGLE_THINKING_CONFIGS),
+  requiresToolCallId: z.boolean(),
   cacheControlFormat: z.union(CACHE_CONTROL_FORMATS),
   promptCacheKeyMode: z.union(PROMPT_CACHE_KEY_MODES),
   supportsLongCacheRetention: z.boolean(),
@@ -333,14 +337,8 @@ const compatProfile: z<PiAiCompatProfile> = z.object({
 })
 
 /**
- * Keys are the offered levels, values their wire spellings. A valueless key
- * (`off:`) survives validation because schemastery passes nullable data
- * through before any member schema runs — `z.const(null)` only controls the
- * error for non-null wrong values and what a configuration UI renders.
- * Only resolution decides which levels may leave the value empty, so the
- * diagnostic can name the route and model. The assertion narrows
- * schemastery's `Dict`, which types every literal key as required; dict
- * validation checks only present keys, so the runtime value is a partial record.
+ * The schema validates only present dictionary keys and accepts null before member checks. Resolve
+ * empty values per route and model so diagnostics can identify the offending level.
  */
 const reasoningEfforts = z.dict(
   z.union([z.string(), z.const(null)]),

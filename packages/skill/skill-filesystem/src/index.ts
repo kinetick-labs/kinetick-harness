@@ -1,16 +1,7 @@
 /**
- * Local filesystem skill provider.
- *
- * This package is one implementation of the `ctx.skills` provider registry. It
- * discovers directory-bundle and flat Markdown skills from project, custom, and
- * user roots, parses YAML frontmatter, and loads bodies through `ctx.fs` when a
- * filesystem service is present. A lookup that names a non-local execution host
- * reads the project roots in that execution host through the optional
- * `ctx.execHosts` service; the other roots stay on the local host, unless the
- * optional `ctx.toolExecHosts` service reports that the model cannot switch
- * hosts: that execution host is then the agent's only machine, and its home
- * roots replace every root of the local host.
- *
+ * Discovers filesystem skills and reads their bodies on demand. Project roots follow the execution host.
+ * When it is the agent's only machine, its home roots replace all local roots.
+ * @see [Roots and priority](../README.md#roots-and-priority)
  * @module @kinetick-labs/kh-skill-filesystem
  */
 
@@ -22,7 +13,6 @@ import { dirname, isAbsolute, join, posix, relative, resolve, sep, win32 } from 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ExecHostRegistry, ExecHostRunner } from '@kinetick-labs/kh-exec-host'
 import { ExecHostFiles } from '@kinetick-labs/kh-fs-exec-host'
-import type {} from '@kinetick-labs/kh-tool-exec-host'
 import { fileOperation, fileOperationError, fileOperations } from '@kinetick-labs/kh-util-file-operations'
 import chokidar from 'chokidar'
 import z from '@deepseek-ai/schemastery'
@@ -30,20 +20,42 @@ import type Schema from '@deepseek-ai/schemastery'
 import { parse as parseYaml } from 'yaml'
 import type { FileSystem, FsTarget } from '@kinetick-labs/kh-fs'
 import { errorMessage } from '@kinetick-labs/kh-error'
-import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, KH_HOME_DIR_NAME, resolveAgentsHome, resolveKhHome } from '@kinetick-labs/kh-home-paths'
-import { BUNDLED_SKILL_RANK, isSkillName, SkillError, type SkillCandidate, type SkillDefinition, type SkillInvocationPolicy, type SkillLookupOptions, type SkillProvider, type SkillProviderControl, type SkillProviderObservation, type SkillResourceBase } from '@kinetick-labs/kh-skill'
-import { scanSkillRoots, skillDiscoveryResultSchema, type FileSystemSkillSource, type SkillDiscoveryFiles, type SkillDiscoveryHost, type SkillDiscoveryRequest, type SkillDiscoveryResult, type SkillDiscoveryRootResult, type SkillDiscoveryRootSpec } from './discover.ts'
+import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, KH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@kinetick-labs/kh-home-paths'
+import {
+  BUNDLED_SKILL_RANK,
+  isSkillName,
+  SkillError,
+  type SkillCandidate,
+  type SkillDefinition,
+  type SkillInvocationPolicy,
+  type SkillLookupOptions,
+  type SkillProvider,
+  type SkillProviderControl,
+  type SkillProviderObservation,
+  type SkillResourceBase,
+} from '@kinetick-labs/kh-skill'
+import {
+  scanSkillRoots,
+  skillDiscoveryResultSchema,
+  type FileSystemSkillSource,
+  type SkillDiscoveryFiles,
+  type SkillDiscoveryHost,
+  type SkillDiscoveryRequest,
+  type SkillDiscoveryResult,
+  type SkillDiscoveryRootResult,
+  type SkillDiscoveryRootSpec,
+} from './discover.ts'
 
-const PROJECT_KH_RANK = 100
+const PROJECT_DSH_RANK = 100
 const PROJECT_AGENTS_RANK = 200
 const CUSTOM_RANK = 300
-const USER_KH_RANK = 400
+const USER_DSH_RANK = 400
 const USER_AGENTS_RANK = 500
 const SOURCE_RANKS: Record<FileSystemSkillSource, number> = {
-  'project-kh': PROJECT_KH_RANK,
+  'project-kh': PROJECT_DSH_RANK,
   'project-agents': PROJECT_AGENTS_RANK,
   'custom': CUSTOM_RANK,
-  'user-kh': USER_KH_RANK,
+  'user-kh': USER_DSH_RANK,
   'user-agents': USER_AGENTS_RANK,
   'bundled': BUNDLED_SKILL_RANK,
 }
@@ -60,7 +72,7 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** KinetickHarness config root. Defaults to `$KH_HOME` or `~/.kh`. */
+  /** Kinetick Harness config root. Defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
   /** Shared agent config root. Defaults to `$KH_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string
@@ -175,7 +187,7 @@ export class FileSystemSkillProvider implements SkillProvider {
   ) {
     this.name = config.providerName ?? 'filesystem'
     this.includeDefaultRoots = config.includeDefaultRoots ?? true
-    this.khHome = resolveKhHome(config.khHome)
+    this.khHome = resolveDshHome(config.khHome)
     this.agentsHome = resolveAgentsHome(config.agentsHome)
     this.customSkillDirs = (config.customSkillDirs ?? []).map(root => resolve(root))
     this.watchManager = new SkillWatchManager(ctx, control.invalidate, resolveWatchConfig(config))
@@ -203,13 +215,13 @@ export class FileSystemSkillProvider implements SkillProvider {
    * @returns candidates from readable roots with stable ranks. Failed roots are
    *   logged and omitted; root or watcher failures make the observation incomplete.
    *   Roots in a non-local execution host are not watched, and an execution host without a
-   *   loaded `execHosts` service fails its roots. While the model cannot switch hosts, `host` is the
-   *   agent's only machine: its home roots replace the custom, user, and bundled roots of the local host.
+   *   loaded `execHosts` service fails its roots. With `hostIsOnlyMachine`, the home roots of `host` replace
+   *   the custom, user, and bundled roots of the local host.
    */
   async list(options: SkillLookupOptions): Promise<SkillCandidate[] | SkillProviderObservation> {
     const host = options.host
     const execHostProject = host !== undefined && this.includeDefaultRoots && options.cwd !== undefined
-    const onlyMachine = host !== undefined && this.ctx.get('toolExecHosts')?.allowHostSwitch === false
+    const onlyMachine = host !== undefined && options.hostIsOnlyMachine === true
     let hostRoots: SkillRoot[] = []
     if (!onlyMachine) hostRoots = await this.roots(execHostProject ? undefined : options.cwd, options.signal)
     let complete = true
@@ -357,7 +369,7 @@ export class FileSystemSkillProvider implements SkillProvider {
     roots.push(...this.customSkillDirs.map(path => ({ path, source: 'custom' as const, rank: CUSTOM_RANK })))
     if (this.includeDefaultRoots) {
       roots.push(
-        { path: join(this.khHome, 'skills'), source: 'user-kh', rank: USER_KH_RANK, skipSystem: true },
+        { path: join(this.khHome, 'skills'), source: 'user-kh', rank: USER_DSH_RANK, skipSystem: true },
         { path: join(this.agentsHome, 'skills'), source: 'user-agents', rank: USER_AGENTS_RANK },
       )
     }

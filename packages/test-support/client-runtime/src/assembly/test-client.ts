@@ -22,7 +22,7 @@ const REMOTE_ACCESS_PACKAGE = '@kinetick-labs/kh-api-remote-access'
 
 /**
  * Rows whose generated Remote contributions exist only in built `lib/`. The
- * tier drops them: `remote.<ns>` proxies stand in for the namespaces and
+ * tier drops them: `remote:<ns>` proxies stand in for the namespaces and
  * allow-all access Hooks stand in for remote-access.
  */
 const GENERATED_REMOTE_PACKAGES: readonly string[] = [REMOTES_PACKAGE, REMOTE_ACCESS_PACKAGE]
@@ -127,7 +127,7 @@ function messageOf(error: unknown): string {
 }
 
 function connectionOf(ctx: Context): ConnectionHandle {
-  const connection = ctx.get('connection') as ConnectionHandle | undefined
+  const connection = ctx.get('connection')
   if (connection === undefined) {
     throw new Error('client-test-runtime: the roster provides no `connection` service')
   }
@@ -196,7 +196,7 @@ export class TestClient {
    * later reloads. A caller-provided Connection row remains unchanged and owns
    * its readiness behavior. The `@kinetick-labs/kh-api-remotes` row is
    * dropped from the roster: its generated Remote clients exist only in built
-   * `lib/`, and the `remote.<ns>` services the roster injects (plus the
+   * `lib/`, and the `remote:<ns>` services the roster injects (plus the
    * namespaces the mock has rules for at this point) are provided as
    * contract-free proxies over the same Connection instead. The
    * `@kinetick-labs/kh-api-remote-access` row, which mounts its own generated

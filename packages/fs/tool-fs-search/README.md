@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-tool-fs-search
 
+
 ## Summary
 
 Use `kh-tool-fs-search` to give models `glob` file discovery and `grep` content search over a local workspace. Searches need no host `rg` installation or filesystem provider, return workdir-relative results, and include hidden and ignored files while excluding VCS metadata. Configurable caps bound inline output; with an optional spill store, capped results remain fully recoverable. A call that targets a non-local execution host searches that exec host's files instead. Choose the sibling `kh-tool-fs` package for reading, writing, or editing files.
@@ -68,11 +69,11 @@ Both tools opt into concurrent scheduling with sibling parallel-safe calls. A se
 | `stderrMaxBytes` | `65536` | Diagnostic-tail budget for `rg` stderr, shown in `SEARCH_*` errors and in a partial result |
 | `searchMetaMaxBytes` | `65536` | Max bytes of one search's serialized `presentationMeta`; trailing groups/paths drop past it |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-tool-fs-search) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-tool-fs-search) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Execution hosts
 
-Both tools declare `host: 'bound'`. A call whose `exec.host` names a non-local exec host runs the same ripgrep arguments on that machine: one self-contained function, run through the optional `ctx.execHosts` service (`@kinetick-labs/kh-exec-host`, a development dependency imported only for types), starts the ripgrep executable the exec host's provider installed (`host.ripgrep`) through `host.exec`, with `--no-config` and no sandbox policy, since ripgrep only reads. The originating kh then interprets the exit status and parses the output with the same rules as a local search, and runs rendering, sampling, presentation metadata and formatted-result spill. Relative paths and displayed results resolve against the target's `cwd`, or the exec host's working directory when the target names none. Without `ctx.execHosts` the call fails with the tool runtime's `HOST_UNAVAILABLE`, and on a machine where no ripgrep is installed it fails with `SEARCH_FAILED`, naming that machine's platform. The exec host keeps at most `floor((maxMessageBytes - 4096) / 4)` bytes of ripgrep's output, about 16 MiB with the registry's defaults; output it discarded fails with `SEARCH_RAW_OUTPUT_OVERFLOW` before anything parses it, like raw output over `rawOutputMaxBytes`.
+Both tools declare `host: 'bound'`. A call whose `exec.host` names a non-local exec host runs the same ripgrep arguments on that machine: one self-contained function, run through the optional `ctx.execHosts` service (`@kinetick-labs/kh-exec-host`, a development dependency imported only for types), starts the ripgrep executable the exec host's provider supplies (`host.ripgrep`) through `host.exec`, with `--no-config` and no sandbox policy, since ripgrep only reads. The originating kh then interprets the exit status and parses the output with the same rules as a local search, and runs rendering, sampling, presentation metadata and formatted-result spill. Relative paths and displayed results resolve against the target's `cwd`, or the exec host's working directory when the target names none. Without `ctx.execHosts` the call fails with the tool runtime's `HOST_UNAVAILABLE`, and on a machine where no ripgrep is installed it fails with `SEARCH_FAILED`, naming that machine's platform. The exec host keeps at most `floor((maxMessageBytes - 4096) / 4)` bytes of ripgrep's output, about 16 MiB with the registry's defaults; output it discarded fails with `SEARCH_RAW_OUTPUT_OVERFLOW` before anything parses it, like raw output over `rawOutputMaxBytes`.
 
 ### Deployment requirement
 
@@ -80,7 +81,7 @@ Node deployments receive the `@vscode/ripgrep` platform package on supported mac
 
 ### Failures and recovery
 
-Search failures carry the package-owned codes `SEARCH_INVALID_PATTERN` (ripgrep rejected the regex or glob), `SEARCH_FAILED` (a failed launch, an exit 2 whose diagnostics are not per-path I/O errors and that left no results, a signal kill, or malformed `--json` output), `SEARCH_RAW_OUTPUT_OVERFLOW` (raw output over the cap), and `SEARCH_ABORTED` (cooperative timeout or caller cancellation). A call targeting an execution host fails with `HOST_UNAVAILABLE` when no exec-host service is loaded, and with the service's `EXEC_HOST_*` code when the exec host cannot run the search. Exit 0 is success with results and exit 1 is a successful empty search. Exit 2 is a partial search: ripgrep reported an error for part of the search, so the results it still found are returned with its diagnostics for what it could not search. An exit 2 run that found no results is the same partial search when stderr holds only ripgrep per-path I/O diagnostics — lines like `<rg>: <path>: <error> (os error <n>)`, e.g. `Permission denied (os error 13)` for an unreadable subtree or `No such file or directory (os error 2)` for a missing path — returning the empty result with those diagnostics and the `(Incomplete result…)` note instead of a plain empty result. Any other exit 2 without results (a rejected pattern or glob, an invocation error, or empty stderr) is `SEARCH_FAILED`. Model argument mistakes throw `ToolArgsError` with `INVALID_ARGS`.
+Search failures carry the package-owned codes `SEARCH_INVALID_PATTERN` (ripgrep rejected the regex or glob), `SEARCH_FAILED` (a failed launch, an inaccessible target that left no results, a signal kill, or malformed `--json` output), `SEARCH_RAW_OUTPUT_OVERFLOW` (raw output over the cap), and `SEARCH_ABORTED` (cooperative timeout or caller cancellation). A call targeting an execution host fails with `HOST_UNAVAILABLE` when no exec-host service is loaded, and with the service's `EXEC_HOST_*` code when the exec host cannot run the search. Exit 0 is success with results and exit 1 is a successful empty search. Exit 2 is a partial search: ripgrep reported an error for part of the search, so the results it still found are returned with its diagnostics for what it could not search; an exit 2 run that found no results is `SEARCH_FAILED`, because an empty result would otherwise read as a complete search of a target that does not exist or cannot be searched. Model argument mistakes throw `ToolArgsError` with `INVALID_ARGS`.
 
 -----
 
@@ -147,7 +148,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Subprocess capability](../../../docs/subsystems/subprocess.md) — the spawn seam these tools execute through.
 - [Spill store](../../spill/spill/README.md) — the optional backend that makes capped results fully recoverable.
 - [Timeout utility](../../util/timeout/README.md) — the `MAX_TIMER_DELAY_MS` bound on the terminate grace.
-- [Generated tool catalog](../../../docs/tool-catalog.md#kinetick-labskh-tool-fs-search) — the exhaustive schemas this package registers.
+- [Generated tool catalog](../../../docs/tool-catalog.md#deepseek-aidsh-tool-fs-search) — the exhaustive schemas this package registers.
 
 -----
 
@@ -184,7 +185,7 @@ Prefix-stable while the registered tools, plugin scope, sampling choice, and gui
 
 #### What the model sees
 
-The glob description states the configured over-cap ordering. The generated [`glob` and `grep` schemas](../../../docs/tool-catalog.md#kinetick-labskh-tool-fs-search) use `sampleOverCapGlobResults: true`; the tools are registered unconditionally.
+The glob description states the configured over-cap ordering. The generated [`glob` and `grep` schemas](../../../docs/tool-catalog.md#deepseek-aidsh-tool-fs-search) use `sampleOverCapGlobResults: true`; the tools are registered unconditionally.
 
 #### Token effect
 
@@ -225,6 +226,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the search tools are a poor fit or need special operational care. They are current package constraints, not a general search comparison or a task backlog.
 

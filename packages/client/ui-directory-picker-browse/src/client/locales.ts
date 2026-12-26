@@ -1,21 +1,38 @@
-/** Copy of the Select Workspace Directory dialog. */
+/** Copy of the Select folder dialog. */
 
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'directory-browser'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
-    /** Select Workspace Directory dialog copy. */
+    /** Select folder dialog copy. */
     'directory-browser': DirectoryBrowserLocaleKey
   }
 }
 
+/** Simplified Chinese dictionary and key source of truth. */
+export const zh = {
+  'browser.title': '选择文件夹',
+  'browser.home': '主目录',
+  'browser.newFolder': '新建文件夹',
+  'browser.folderName': '文件夹名称',
+  'browser.createIn': '在"{name}"中新建文件夹',
+  'browser.untitledFolder': '未命名文件夹',
+  'browser.create': '创建',
+  'browser.cancel': '取消',
+  'browser.open': '打开',
+  'browser.editPath': '编辑路径',
+  'browser.loading': '加载中…',
+  'browser.truncated': '文件夹过多，仅显示开头部分。',
+  'browser.showHidden': '显示隐藏文件',
+}
+
 /** Every key the dialog translates. */
-export type DirectoryBrowserLocaleKey = keyof typeof en
+export type DirectoryBrowserLocaleKey = keyof typeof zh
 
 /** English dictionary. */
-export const en = {
-  'browser.title': 'Select Workspace Directory',
+export const en: Record<DirectoryBrowserLocaleKey, string> = {
+  'browser.title': 'Select folder',
   'browser.home': 'Home',
   'browser.newFolder': 'New folder',
   'browser.folderName': 'Folder name',
@@ -30,10 +47,9 @@ export const en = {
   'browser.showHidden': 'Show hidden files',
 }
 
-
 /** Japanese dictionary. */
 export const ja: Record<DirectoryBrowserLocaleKey, string> = {
-  'browser.title': 'ワークスペースディレクトリを選択',
+  'browser.title': 'フォルダーを選択',
   'browser.home': 'ホーム',
   'browser.newFolder': '新しいフォルダ',
   'browser.folderName': 'フォルダ名',
@@ -48,10 +64,9 @@ export const ja: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': '隠しファイルを表示',
 }
 
-
 /** Spanish dictionary. */
 export const es: Record<DirectoryBrowserLocaleKey, string> = {
-  'browser.title': 'Seleccionar carpeta de trabajo',
+  'browser.title': 'Seleccionar carpeta',
   'browser.home': 'Inicio',
   'browser.newFolder': 'Nueva carpeta',
   'browser.folderName': 'Nombre de la carpeta',
@@ -66,10 +81,9 @@ export const es: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': 'Mostrar archivos ocultos',
 }
 
-
 /** French dictionary. */
 export const fr: Record<DirectoryBrowserLocaleKey, string> = {
-  'browser.title': 'Choisir le dossier de travail',
+  'browser.title': 'Choisir un dossier',
   'browser.home': 'Dossier personnel',
   'browser.newFolder': 'Nouveau dossier',
   'browser.folderName': 'Nom du dossier',
@@ -84,10 +98,9 @@ export const fr: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': 'Afficher les fichiers cachés',
 }
 
-
 /** German dictionary. */
 export const de: Record<DirectoryBrowserLocaleKey, string> = {
-  'browser.title': 'Arbeitsverzeichnis auswählen',
+  'browser.title': 'Ordner auswählen',
   'browser.home': 'Persönlicher Ordner',
   'browser.newFolder': 'Neuer Ordner',
   'browser.folderName': 'Ordnername',
@@ -102,14 +115,13 @@ export const de: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': 'Versteckte Dateien anzeigen',
 }
 
-
 /** Russian dictionary. */
 export const ru: Record<DirectoryBrowserLocaleKey, string> = {
-  'browser.title': 'Выбрать рабочую папку',
+  'browser.title': 'Выбор папки',
   'browser.home': 'Домашняя папка',
   'browser.newFolder': 'Новая папка',
   'browser.folderName': 'Имя папки',
-  'browser.createIn': 'Новая папка в «{name}»',
+  'browser.createIn': 'Расположение новой папки: «{name}»',
   'browser.untitledFolder': 'Папка без названия',
   'browser.create': 'Создать',
   'browser.cancel': 'Отмена',
@@ -117,13 +129,12 @@ export const ru: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.editPath': 'Изменить путь',
   'browser.loading': 'Загрузка…',
   'browser.truncated': 'Папок слишком много; показана только начальная часть списка.',
-  'browser.showHidden': 'Показать скрытые файлы',
+  'browser.showHidden': 'Показывать скрытые файлы',
 }
-
 
 /** Portuguese dictionary. */
 export const pt: Record<DirectoryBrowserLocaleKey, string> = {
-  'browser.title': 'Selecionar pasta de trabalho',
+  'browser.title': 'Selecionar pasta',
   'browser.home': 'Pasta pessoal',
   'browser.newFolder': 'Nova pasta',
   'browser.folderName': 'Nome da pasta',

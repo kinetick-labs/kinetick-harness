@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-forge",
   "description": "Provider-neutral change request registry with shared status polling",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -40,9 +40,11 @@
     "@kinetick-labs/kh-timeout": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-error": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-error": "workspace:*"
   }
 }

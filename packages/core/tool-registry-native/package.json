@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-registry-native",
   "description": "Native tool registry plugin",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -34,6 +34,9 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-tools": "workspace:*"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "workspace:~"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",

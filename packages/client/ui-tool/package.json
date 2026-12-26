@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-tool",
   "description": "Client Tool call-tree renderer and keyed per-tool presentation slot",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -80,6 +80,7 @@
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
     "clsx": "^2.0.0",
     "@kinetick-labs/kh-ptc-runtime": "workspace:*",

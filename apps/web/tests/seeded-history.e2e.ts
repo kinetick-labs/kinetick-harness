@@ -23,8 +23,13 @@ import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type { TokenMeter } from '@kinetick-labs/kh-token-meter'
 import type {} from '@kinetick-labs/kh-api-terminal-controller'
 import { join } from 'node:path'
-import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, parseSeedFixture, realizeSeedFixture, recordFixture, renderSeedFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { expandOwningTurnProcess, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot, WEB_FIXTURE_TIME } from './support.ts'
+import {
+  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria,
+  compareOrRefreshGolden, fixtureUserPrompts,
+  launchWebScaffold, parseSeedFixture, realizeSeedFixture, recordFixture, renderSeedFixture, seedSession, watchConsole,
+  webSnapshotMode, type WebScaffold,
+} from './scaffold.ts'
+import { expandOwningTurnProcess, isOlderSessionEventsRequest, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot, WEB_FIXTURE_TIME } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 declare module '@kinetick-labs/kh-llm' {
@@ -364,7 +369,7 @@ describe('web e2e: seeded history renders through cold resume', () => {
     expect(openingWindow).toMatchObject({ maxMessages: 500, turnWindow: { minMessages: 50, minTurns: 2 } })
     expect(await page.getByText(PROMPT, { exact: true }).count()).toBe(0)
     const [paging] = await Promise.all([
-      page.waitForRequest('**/api/session/page'),
+      page.waitForRequest(isOlderSessionEventsRequest),
       page.getByRole('button', { name: 'Load earlier', exact: true }).click(),
     ])
     expect(paging.postDataJSON()).toMatchObject({
@@ -625,7 +630,7 @@ describe('web e2e: seeded history renders through cold resume', () => {
 
   it.skipIf(MODE === 'record')('reports full feedback correlation ids in an expandable two-line row', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-seeded-feedback-row'))
-    const previousKhHome = process.env.KH_HOME
+    const previousDshHome = process.env.KH_HOME
     process.env.KH_HOME = scaffold.harnessHome
     try {
       const input = page.locator('[data-composer-input]').first()
@@ -644,17 +649,23 @@ describe('web e2e: seeded history renders through cold resume', () => {
       if (agent === undefined) throw new Error('seeded session did not attach an agent')
       const done = agent.session.snapshotEvents().filter(event => event.type === 'command/done').at(-1)
       if (done?.type !== 'command/done') throw new Error('feedback command did not settle')
-      expect(done.data.text).toBe(`Feedback recorded for session ${SEED_ID}.`)
+      const [sessionLine, userLine, extraLine] = done.data.text?.split('\n') ?? []
+      expect(sessionLine).toBe(`Feedback recorded for session ${SEED_ID}`)
+      expect(userLine).toMatch(/^Anonymous user: [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.$/i)
+      expect(extraLine).toBeUndefined()
+      const userId = userLine?.match(/^Anonymous user: ([0-9a-f-]+)/i)?.[1]
+      if (userId === undefined) throw new Error('feedback command omitted the user id')
 
       // command/done can arrive before the submit reply releases the composer.
       await expect.poll(() => input.textContent(), { timeout: 10_000 }).toBe('')
       await expect.poll(() => page.getByRole('button', { name: 'Add files or run commands' }).isEnabled(), { timeout: 10_000 }).toBe(true)
       const snapshot = (await captureStableAria(page, '[class*="centerCol"]', scaffold.workspaceCwd))
         .split(SEED_ID).join('{{seededId}}')
+        .split(userId).join('{{userId}}')
       await compareOrRefreshGolden(FEEDBACK_ROW_EXPECTED, snapshot, MODE)
     } finally {
-      if (previousKhHome === undefined) delete process.env.KH_HOME
-      else process.env.KH_HOME = previousKhHome
+      if (previousDshHome === undefined) delete process.env.KH_HOME
+      else process.env.KH_HOME = previousDshHome
     }
   }, 60_000)
 

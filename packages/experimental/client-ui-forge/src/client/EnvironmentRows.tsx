@@ -1,7 +1,10 @@
 /** Environment section rows: the Session's checkout, its branch changes, and a lost panel stream. */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Button, IconBranchOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconWarningTriangleOutlineRegular, MarqueeText, Menu, StateDot, Tooltip, useHoverMarquee } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  Button, IconGitBranchOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconWarningTriangleOutlineRegular,
+  MarqueeText, Menu, StateDot, Tooltip, useHoverMarquee,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { RemoteHostFacts } from '@kinetick-labs/kh-api-remotes/client'
 import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
@@ -111,7 +114,7 @@ export function CheckoutRow({
     >
       <span data-row-part="body">
         <span data-row-part="icon" aria-hidden="true">
-          {label.missing ? <IconWarningTriangleOutlineRegular size={16} /> : <IconBranchOutlineRegular size={16} />}
+          {label.missing ? <IconWarningTriangleOutlineRegular size={16} /> : <IconGitBranchOutlineRegular size={16} />}
         </span>
         <span data-row-part="content">
           <Tooltip label={label.tooltip} side="left" delayMs={500}>

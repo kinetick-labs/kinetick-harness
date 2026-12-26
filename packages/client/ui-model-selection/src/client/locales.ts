@@ -1,17 +1,54 @@
+/**
+ * `model` namespace dictionaries.
+ *
+ * `trigger.selectAria` intentionally matches `trigger.fallback` but remains a
+ * separate key: the visible fallback label and the accessible name of
+ * an unset trigger are free to diverge per locale, and folding it into
+ * `trigger.aria` would announce the degenerate "Select model, current Select
+ * model".
+ */
 
+/** Simplified Chinese dictionary (the key-set source of truth). */
+export const zh = {
+  'provider.account': 'DeepSeek 账号',
+  'command.label': '模型',
+  'command.description': '选择本会话使用的模型',
+  'option.loadError': '目录加载失败：{message}',
+  'trigger.fallback': '请选择模型',
+  'trigger.loading': '正在加载模型…',
+  'trigger.selectAria': '请选择模型',
+  'trigger.team': 'Team',
+  'trigger.aria': '选择模型，当前 {model}',
+  'trigger.ariaEffort': '选择模型，当前 {model}，推理等级 {effort}',
+  'menu.aria': '模型与推理等级',
+  'menu.model': '模型',
+  'menu.effort': '推理等级',
+  'effort.providerDefault': 'Default',
+  'status.loading': '正在刷新模型列表…',
+  'error.action': '模型操作失败：{message}',
+  'error.sessionInUse': '当前会话已被占用，可能是其他正在运行的 KH 导致的（如其他 kh web、桌面端），请退出其他正在运行的 KH 后重试。',
+  'action.reload': '重新加载',
+  'warning.groupLoad': '{name} 加载失败：{message}',
+  'search.placeholder': '搜索模型…',
+  'search.clear': '清除搜索',
+  'search.empty': '没有匹配的模型。',
+  'empty.models': '暂无可用模型',
+  'empty.efforts': '当前模型未提供推理等级。',
+} satisfies Record<string, string>
 
 /** The model namespace key union. */
-export type ModelKey = keyof typeof en
+export type ModelKey = keyof typeof zh
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
-  'provider.account': 'Kinetick Account',
+  'provider.account': 'DeepSeek Account',
   'command.label': 'Model',
   'command.description': 'Select the model for this conversation',
   'option.loadError': 'Catalog failed to load: {message}',
   'trigger.fallback': 'Select model',
   'trigger.loading': 'Loading models…',
   'trigger.selectAria': 'Select model',
+  'trigger.team': 'Team',
   'trigger.aria': 'Select model, current {model}',
   'trigger.ariaEffort': 'Select model, current {model}, reasoning effort {effort}',
   'menu.aria': 'Model and reasoning effort',
@@ -28,18 +65,18 @@ export const en = {
   'search.empty': 'No matching models.',
   'empty.models': 'No models available.',
   'empty.efforts': 'This model provides no reasoning effort levels.',
-}
-
+} satisfies Record<ModelKey, string>
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
-  'provider.account': 'Kinetick アカウント',
+  'provider.account': 'DeepSeek アカウント',
   'command.label': 'モデル',
   'command.description': 'この会話で使用するモデルを選択',
   'option.loadError': 'カタログの読み込みに失敗しました: {message}',
   'trigger.fallback': 'モデルを選択',
   'trigger.loading': 'モデルを読み込み中…',
   'trigger.selectAria': 'モデルを選択',
+  'trigger.team': 'Team',
   'trigger.aria': 'モデルを選択、現在 {model}',
   'trigger.ariaEffort': 'モデルを選択、現在 {model}、推論強度 {effort}',
   'menu.aria': 'モデルと推論強度',
@@ -58,16 +95,16 @@ export const ja = {
   'empty.efforts': 'このモデルには推論強度の設定がありません。',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
-  'provider.account': 'Cuenta Kinetick',
+  'provider.account': 'Cuenta DeepSeek',
   'command.label': 'modelo',
   'command.description': 'Selecciona el modelo para esta conversación',
   'option.loadError': 'No se pudo cargar el catálogo: {message}',
   'trigger.fallback': 'Seleccionar modelo',
   'trigger.loading': 'Cargando modelos…',
   'trigger.selectAria': 'Seleccionar modelo',
+  'trigger.team': 'Team',
   'trigger.aria': 'Seleccionar modelo, actual {model}',
   'trigger.ariaEffort': 'Seleccionar modelo, {model} actual, esfuerzo de razonamiento {effort}',
   'menu.aria': 'Esfuerzo de modelo y razonamiento.',
@@ -86,16 +123,16 @@ export const es = {
   'empty.efforts': 'Este modelo no proporciona niveles de esfuerzo de razonamiento.',
 } satisfies Record<keyof typeof en, string>
 
-
 /** French dictionary, checked against the English keys. */
 export const fr = {
-  'provider.account': 'Compte Kinetick',
+  'provider.account': 'Compte DeepSeek',
   'command.label': 'Modèle',
   'command.description': 'Sélectionnez le modèle pour cette conversation',
   'option.loadError': 'Échec du chargement du catalogue : {message}',
   'trigger.fallback': 'Sélectionnez le modèle',
   'trigger.loading': 'Chargement des modèles…',
   'trigger.selectAria': 'Sélectionnez le modèle',
+  'trigger.team': 'Team',
   'trigger.aria': 'Sélectionnez le modèle, {model} actuel',
   'trigger.ariaEffort': 'Sélectionnez le modèle, {model} actuel, effort de raisonnement {effort}',
   'menu.aria': 'Effort de modélisation et de raisonnement',
@@ -114,16 +151,16 @@ export const fr = {
   'empty.efforts': 'Ce modèle ne fournit aucun niveau d’effort de raisonnement.',
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
-  'provider.account': 'Kinetick-Konto',
+  'provider.account': 'DeepSeek-Konto',
   'command.label': 'Modell',
   'command.description': 'Wählen Sie das Modell für dieses Gespräch aus',
   'option.loadError': 'Katalog konnte nicht geladen werden: {message}',
   'trigger.fallback': 'Modell auswählen',
   'trigger.loading': 'Modelle werden geladen…',
   'trigger.selectAria': 'Modell auswählen',
+  'trigger.team': 'Team',
   'trigger.aria': 'Modell auswählen, aktuell {model}',
   'trigger.ariaEffort': 'Modell auswählen, aktuell {model}, Argumentationsaufwand {effort}',
   'menu.aria': 'Modell- und Argumentationsaufwand',
@@ -142,44 +179,44 @@ export const de = {
   'empty.efforts': 'Dieses Modell liefert keine Argumentationsaufwandsstufen.',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
-  'provider.account': 'Kinetick Аккаунт',
+  'provider.account': 'Аккаунт DeepSeek',
   'command.label': 'Модель',
-  'command.description': 'Выберите модель для этого разговора',
-  'option.loadError': 'Не удалось загрузить каталог: {message}.',
+  'command.description': 'Выбрать модель для этого диалога',
+  'option.loadError': 'Не удалось загрузить каталог: {message}',
   'trigger.fallback': 'Выберите модель',
   'trigger.loading': 'Загрузка моделей…',
   'trigger.selectAria': 'Выберите модель',
-  'trigger.aria': 'Выберите модель, текущую {model}',
-  'trigger.ariaEffort': 'Выберите модель, текущую версию {model}, аргументацию {effort}',
-  'menu.aria': 'Модель и рассуждения',
+  'trigger.team': 'Team',
+  'trigger.aria': 'Выбрать модель, текущая: {model}',
+  'trigger.ariaEffort': 'Выбрать модель, текущая: {model}, уровень рассуждений: {effort}',
+  'menu.aria': 'Модель и уровень рассуждений',
   'menu.model': 'Модель',
-  'menu.effort': 'Усилие',
+  'menu.effort': 'Рассуждения',
   'effort.providerDefault': 'По умолчанию',
   'status.loading': 'Обновление списка моделей…',
-  'error.action': 'Не удалось выполнить операцию модели: {message}.',
-  'error.sessionInUse': 'Этот сеанс уже используется, возможно, другим работающим экземпляром KH (например, веб-сайтом kh или настольным приложением). Закройте другие работающие экземпляры KH и повторите попытку.',
-  'action.reload': 'Перезагрузить',
+  'error.action': 'Не удалось выполнить операцию с моделью: {message}',
+  'error.sessionInUse': 'Эта сессия уже используется, возможно, другим работающим экземпляром KH (например, kh web или настольным приложением). Закройте другие работающие экземпляры KH и повторите попытку.',
+  'action.reload': 'Обновить',
   'warning.groupLoad': '{name} не удалось загрузить: {message}',
   'search.placeholder': 'Поиск моделей…',
   'search.clear': 'Очистить поиск',
   'search.empty': 'Нет подходящих моделей.',
   'empty.models': 'Нет доступных моделей.',
-  'empty.efforts': 'Эта модель не обеспечивает обоснования уровней усилий.',
+  'empty.efforts': 'У этой модели нет уровней рассуждений.',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
-  'provider.account': 'Kinetick Conta',
+  'provider.account': 'DeepSeek Conta',
   'command.label': 'Modelo',
   'command.description': 'Selecione o modelo para esta conversa',
   'option.loadError': 'Falha ao carregar o catálogo: {message}',
   'trigger.fallback': 'Selecione o modelo',
   'trigger.loading': 'Carregando modelos…',
   'trigger.selectAria': 'Selecione o modelo',
+  'trigger.team': 'Team',
   'trigger.aria': 'Selecione o modelo, atual {model}',
   'trigger.ariaEffort': 'Selecione modelo, atual {model}, esforço de raciocínio {effort}',
   'menu.aria': 'Modelo e esforço de raciocínio',

@@ -1483,7 +1483,7 @@ describe('workspace context rendering', () => {
       { absolutePath: '/home/user/.kh/AGENTS.md', displayPath: '~/.kh/AGENTS.md', content: 'g'.repeat(289) },
       { absolutePath: '/repo/AGENTS.md', displayPath: 'AGENTS.md', content: 'p'.repeat(296) },
     ]
-    // The user-global heading names `~/.kh`, one byte shorter than the upstream `~/.dsh` the 600-byte size assumed.
+    // The user-global heading names `~/.kh`, one byte shorter than the upstream `~/.kh` the 600-byte size assumed.
     expect(Buffer.byteLength(renderAgentInstructions([files[0]!], { maxBytes: 600 }).text, 'utf8')).toBe(599)
     expect(Buffer.byteLength(renderAgentInstructions([files[1]!], { maxBytes: 600 }).text, 'utf8')).toBe(600)
 

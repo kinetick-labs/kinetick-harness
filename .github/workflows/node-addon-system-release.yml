@@ -26,8 +26,8 @@ defaults:
     working-directory: native/system
 
 env:
-  # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).
+  KH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.KH_LEGACY_TYPESCRIPT_COMPILER }}
 
 jobs:
   matrix:

@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-host-open-in-app
 
+
 ## Summary
 
 Use `kh-host-open-in-app` with its [browser companion](../../client/ui-open-in-app/README.md) to let users open a workspace directory in an installed editor, Git GUI, terminal, or file manager. It offers a fixed application catalog and shows only entries that the host can verify; newly installed applications appear after restart, while missing launchers are removed when detected. Requests require WebServer admission and an owner Peer; non-owner Peers receive 403 before application probing, icon access, or launch. Detection and launch commands use configurable deadlines and do not pass inherited credentials to launched applications.
@@ -45,7 +46,7 @@ Choose it for a Web deployment whose users work beside a local editor, Git GUI, 
 | `iconTimeoutMs` | required | Per-command deadline in milliseconds for icon-extraction host commands (`plutil`/`sips` on macOS, the PowerShell extraction on Windows). |
 | `launchWatchMs` | required | Early-failure watch window per launch: a launcher still running when the window closes counts as launched and keeps running, so this bounds how long the open route holds a successful launch. |
 
-The three deadlines are independent so tuning one operation never changes another's response time; timeouts are failure bounds, not latency budgets, so the conservative resolution/icon values cost nothing when commands are healthy. The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-host-open-in-app) is the exhaustive source for every accepted field.
+The three deadlines are independent so tuning one operation never changes another's response time; timeouts are failure bounds, not latency budgets, so the conservative resolution/icon values cost nothing when commands are healthy. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-host-open-in-app) is the exhaustive source for every accepted field.
 
 ### The catalog and how it resolves
 
@@ -88,7 +89,7 @@ The package splits into a data table and three roles. [`src/catalog.ts`](src/cat
 
 - [kh-client-ui-open-in-app](../../client/ui-open-in-app/README.md) — the browser split button consuming these routes.
 - [kh-subprocess](../../subprocess/subprocess/README.md) — the capability providing in-process PATH resolution and the scrubbed child environment.
-- [kh-native-command](../../util/native-command/README.md) — the no-shell host command runner for resolution and icon commands.
+- [kh-native-command](../../util/native-command/README.md) — runs resolution and icon commands and launches detached applications.
 - [kh-host-webserver](../webserver/README.md) — the route registry carrying the three HTTP endpoints.
 - [Host package map](../README.md) — the GUI-host family this package belongs to.
 

@@ -1,6 +1,6 @@
 ---
 description: "Plugin market index format 1 validation and install arguments for KH readers and index generators."
-kind: "package-reference"
+kind: "package-library"
 ---
 
 # kh-plugin-market-index

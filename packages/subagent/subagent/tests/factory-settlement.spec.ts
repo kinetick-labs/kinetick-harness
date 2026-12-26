@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionId, Session, SessionEvent } from '@kinetick-labs/kh-session'
 import SubagentRuntime from '../src/index.ts'
 import * as SubagentSpawn from '@kinetick-labs/kh-subagent-spawn-in-process'
@@ -22,7 +22,7 @@ it.each([false, true])('settles an activation after factory unload with queue-cl
     await ctx.plugin(SubagentRuntime)
     await ctx.plugin(SubagentSpawn, { providerName: 'spawn' })
     ctx.llm.registerAdapter(['mock'], new MockAdapter([textResponse('answer')]))
-    const parent = await ctx.agentLoop.create(brandString<SessionId>('factory-unload-parent'), { provider: 'mock', model: 'mock' })
+    const parent = await createTestAgent(ctx, brandString<SessionId>('factory-unload-parent'), { provider: 'mock', model: 'mock' })
     ctx.on('session/flush', async (session) => {
       if (session.header.origin !== 'subagent') return
       flushing.resolve(undefined)

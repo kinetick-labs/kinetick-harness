@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-session-log-export",
   "description": "Web Session-log ZIP export and Session Markdown copy",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -60,7 +60,6 @@
     "@kinetick-labs/kh-client-connection": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
-    "@kinetick-labs/kh-client-ui-commands": "workspace:*",
     "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "@kinetick-labs/kh-client-ui-layout": "workspace:*",
@@ -80,7 +79,7 @@
     "client": {
       "inject": [
         "@kinetick-labs/kh-client-locale",
-        "@kinetick-labs/kh-client-ui-commands",
+        "@kinetick-labs/kh-client-commands",
         "@kinetick-labs/kh-client-ui-context-menu",
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-layout",

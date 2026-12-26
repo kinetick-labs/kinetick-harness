@@ -4,11 +4,43 @@ import type {} from '@kinetick-labs/kh-client-ui-slots/client'
 /** Dictionary namespace for every read-aloud control. */
 export const NS = 'read-aloud'
 
+/** Chinese dictionary and key source. */
+export const zh = {
+  'read': '朗读',
+  'stop': '停止朗读',
+  'notice.no-text': '这条回复没有可朗读的文字',
+  'notice.failed': '朗读中断，再次点击朗读按钮可继续',
+  'notice.rate-limited': '语音合成请求过于频繁，稍后再次点击朗读按钮可继续',
+  'notice.service-unavailable': '语音合成服务暂时不可用，稍后再次点击朗读按钮可继续',
+  'notice.timeout': '语音合成超时，再次点击朗读按钮可继续',
+  'notice.service-error': '语音合成出错，再次点击朗读按钮可继续',
+  'notice.sign-in-required': '朗读需要登录 DeepSeek 账号或配置 API Key',
+  'notice.api-key-invalid': 'DeepSeek API Key 无效，请在模型设置中更换',
+  'notice.quota-exceeded': 'DeepSeek 账户余额不足，无法继续朗读',
+  'notice.text-rejected': '这段内容无法朗读',
+  'settings.signInRequired': '登录 DeepSeek 账号或配置 API Key 后，回复下方会显示朗读按钮',
+  'settings.signIn': '登录 DeepSeek',
+  'settings.unavailable': '语音合成服务尚未就绪，暂时无法朗读',
+  'settings.billing': '朗读使用 DeepSeek 云端语音合成，按提交合成的字符计费，由 DeepSeek 账号或 API Key 支付。回复按段提交，停止朗读后不再提交后面的段落。',
+  'settings.languages': '朗读支持普通话、粤语、英语、日语、韩语、马来语、阿拉伯语、印尼语、泰语和越南语，按回复的文字自动识别语种。',
+  'settings.guide': '语音合成指南',
+  'settings.guideUrl': 'https://api-docs.deepseek.com/zh-cn/guides/tts',
+  'settings.voice': '音色',
+  'settings.sample': '试听',
+  'settings.sampleStop': '停止试听',
+  'settings.sampleLanguage': 'zh',
+  'settings.voiceFailed': '音色没有保存，请稍后再试',
+  'voice.stella': '海星（女声）',
+  'voice.tide': '暗潮（男声）',
+  'sample.unavailable': '试听失败，语音合成服务暂时不可用',
+  'sample.credential': '试听失败，请检查 DeepSeek 账号登录、API Key 或账户余额',
+}
+
 /** Every dictionary key. */
-export type ReadAloudKey = keyof typeof en
+export type ReadAloudKey = keyof typeof zh
 
 /** English dictionary with the same complete key set. */
-export const en = {
+export const en: Record<ReadAloudKey, string> = {
   'read': 'Read aloud',
   'stop': 'Stop reading',
   'notice.no-text': 'This reply has no text to read aloud',
@@ -17,14 +49,14 @@ export const en = {
   'notice.service-unavailable': 'Speech synthesis is unavailable right now. Select Read aloud again in a moment to continue',
   'notice.timeout': 'Speech synthesis timed out. Select Read aloud again to continue',
   'notice.service-error': 'Speech synthesis failed. Select Read aloud again to continue',
-  'notice.sign-in-required': 'Reading aloud requires a Kinetick account sign-in or an API key',
-  'notice.api-key-invalid': 'The Kinetick API key is invalid. Replace it in model settings',
-  'notice.quota-exceeded': 'Your Kinetick balance is too low to continue reading',
+  'notice.sign-in-required': 'Reading aloud requires a DeepSeek account sign-in or an API key',
+  'notice.api-key-invalid': 'The DeepSeek API key is invalid. Replace it in model settings',
+  'notice.quota-exceeded': 'Your DeepSeek balance is too low to continue reading',
   'notice.text-rejected': 'This content cannot be read aloud',
-  'settings.signInRequired': 'Sign in to Kinetick or configure an API key to show the Read aloud button under replies',
-  'settings.signIn': 'Sign in to Kinetick',
+  'settings.signInRequired': 'Sign in to DeepSeek or configure an API key to show the Read aloud button under replies',
+  'settings.signIn': 'Sign in to DeepSeek',
   'settings.unavailable': 'Speech synthesis is not ready, so replies cannot be read aloud yet',
-  'settings.billing': 'Reading aloud uses Kinetick cloud speech synthesis, billed per submitted character to your Kinetick account or API key. A reply is submitted one segment at a time, and stopping a reading submits no further segments.',
+  'settings.billing': 'Reading aloud uses DeepSeek cloud speech synthesis, billed per submitted character to your DeepSeek account or API key. A reply is submitted one segment at a time, and stopping a reading submits no further segments.',
   'settings.languages': 'Reading supports Mandarin, Cantonese, English, Japanese, Korean, Malay, Arabic, Indonesian, Thai, and Vietnamese. The language is detected from the text of the reply.',
   'settings.guide': 'Speech synthesis guide',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -36,7 +68,7 @@ export const en = {
   'voice.stella': 'Stella (female)',
   'voice.tide': 'Tide (male)',
   'sample.unavailable': 'The sample could not be played. Speech synthesis is unavailable right now',
-  'sample.credential': 'The sample could not be played. Check your Kinetick sign-in, API key, or balance',
+  'sample.credential': 'The sample could not be played. Check your DeepSeek sign-in, API key, or balance',
 }
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
@@ -45,7 +77,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
     'read-aloud': ReadAloudKey
   }
 }
-
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -57,14 +88,14 @@ export const ja = {
   'notice.service-unavailable': '音声合成サービスは現在利用できません。しばらくしてからもう一度読み上げボタンを押すと続きから再開します',
   'notice.timeout': '音声合成がタイムアウトしました。もう一度読み上げボタンを押すと続きから再開します',
   'notice.service-error': '音声合成でエラーが発生しました。もう一度読み上げボタンを押すと続きから再開します',
-  'notice.sign-in-required': '読み上げには Kinetick アカウントへのサインインまたは API Key が必要です',
-  'notice.api-key-invalid': 'Kinetick API Key が無効です。モデル設定で変更してください',
-  'notice.quota-exceeded': 'Kinetick アカウントの残高が不足しているため、読み上げを続けられません',
+  'notice.sign-in-required': '読み上げには DeepSeek アカウントへのサインインまたは API Key が必要です',
+  'notice.api-key-invalid': 'DeepSeek API Key が無効です。モデル設定で変更してください',
+  'notice.quota-exceeded': 'DeepSeek アカウントの残高が不足しているため、読み上げを続けられません',
   'notice.text-rejected': 'この内容は読み上げできません',
-  'settings.signInRequired': 'Kinetick にサインインするか API Key を設定すると、返信の下に読み上げボタンが表示されます',
-  'settings.signIn': 'Kinetick にサインイン',
+  'settings.signInRequired': 'DeepSeek にサインインするか API Key を設定すると、返信の下に読み上げボタンが表示されます',
+  'settings.signIn': 'DeepSeek にサインイン',
   'settings.unavailable': '音声合成サービスの準備ができていないため、まだ読み上げできません',
-  'settings.billing': '読み上げは Kinetick のクラウド音声合成を使用し、送信した文字数に応じて Kinetick アカウントまたは API Key に課金されます。返信は区間ごとに送信され、読み上げを停止すると以降の区間は送信されません。',
+  'settings.billing': '読み上げは DeepSeek のクラウド音声合成を使用し、送信した文字数に応じて DeepSeek アカウントまたは API Key に課金されます。返信は区間ごとに送信され、読み上げを停止すると以降の区間は送信されません。',
   'settings.languages': '読み上げは標準中国語、広東語、英語、日本語、韓国語、マレー語、アラビア語、インドネシア語、タイ語、ベトナム語に対応し、言語は返信の文章から自動で判別されます。',
   'settings.guide': '音声合成ガイド',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -76,9 +107,8 @@ export const ja = {
   'voice.stella': 'Stella（女性）',
   'voice.tide': 'Tide（男性）',
   'sample.unavailable': '試聴できませんでした。音声合成サービスは現在利用できません',
-  'sample.credential': '試聴できませんでした。Kinetick のサインイン、API Key、残高を確認してください',
+  'sample.credential': '試聴できませんでした。DeepSeek のサインイン、API Key、残高を確認してください',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Spanish copy, checked against the English keys. */
 export const es = {
@@ -90,14 +120,14 @@ export const es = {
   'notice.service-unavailable': 'La síntesis de voz no está disponible ahora. Vuelve a pulsar Leer en voz alta en un momento para continuar',
   'notice.timeout': 'La síntesis de voz agotó el tiempo de espera. Vuelve a pulsar Leer en voz alta para continuar',
   'notice.service-error': 'La síntesis de voz falló. Vuelve a pulsar Leer en voz alta para continuar',
-  'notice.sign-in-required': 'La lectura en voz alta requiere iniciar sesión en Kinetick o una API Key',
-  'notice.api-key-invalid': 'La Kinetick API Key no es válida. Cámbiala en la configuración de modelos',
-  'notice.quota-exceeded': 'El saldo de Kinetick es insuficiente para continuar la lectura',
+  'notice.sign-in-required': 'La lectura en voz alta requiere iniciar sesión en DeepSeek o una API Key',
+  'notice.api-key-invalid': 'La DeepSeek API Key no es válida. Cámbiala en la configuración de modelos',
+  'notice.quota-exceeded': 'El saldo de DeepSeek es insuficiente para continuar la lectura',
   'notice.text-rejected': 'Este contenido no se puede leer en voz alta',
-  'settings.signInRequired': 'Inicia sesión en Kinetick o configura una API Key para mostrar el botón Leer en voz alta debajo de las respuestas',
-  'settings.signIn': 'Iniciar sesión en Kinetick',
+  'settings.signInRequired': 'Inicia sesión en DeepSeek o configura una API Key para mostrar el botón Leer en voz alta debajo de las respuestas',
+  'settings.signIn': 'Iniciar sesión en DeepSeek',
   'settings.unavailable': 'La síntesis de voz no está lista, así que las respuestas aún no se pueden leer en voz alta',
-  'settings.billing': 'La lectura en voz alta usa la síntesis de voz en la nube de Kinetick y se factura por carácter enviado a tu cuenta de Kinetick o API Key. La respuesta se envía por segmentos, y al detener la lectura no se envían más segmentos.',
+  'settings.billing': 'La lectura en voz alta usa la síntesis de voz en la nube de DeepSeek y se factura por carácter enviado a tu cuenta de DeepSeek o API Key. La respuesta se envía por segmentos, y al detener la lectura no se envían más segmentos.',
   'settings.languages': 'La lectura admite mandarín, cantonés, inglés, japonés, coreano, malayo, árabe, indonesio, tailandés y vietnamita. El idioma se detecta a partir del texto de la respuesta.',
   'settings.guide': 'Guía de síntesis de voz',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -109,9 +139,8 @@ export const es = {
   'voice.stella': 'Stella (femenina)',
   'voice.tide': 'Tide (masculina)',
   'sample.unavailable': 'No se pudo reproducir la muestra. La síntesis de voz no está disponible en este momento',
-  'sample.credential': 'No se pudo reproducir la muestra. Comprueba tu inicio de sesión en Kinetick, la API Key o el saldo',
+  'sample.credential': 'No se pudo reproducir la muestra. Comprueba tu inicio de sesión en DeepSeek, la API Key o el saldo',
 } satisfies Record<keyof typeof en, string>
-
 
 /** French copy, checked against the English keys. */
 export const fr = {
@@ -123,14 +152,14 @@ export const fr = {
   'notice.service-unavailable': 'La synthèse vocale est indisponible pour le moment. Sélectionnez de nouveau Lire à voix haute dans un instant pour continuer',
   'notice.timeout': 'La synthèse vocale a expiré. Sélectionnez de nouveau Lire à voix haute pour continuer',
   'notice.service-error': 'La synthèse vocale a échoué. Sélectionnez de nouveau Lire à voix haute pour continuer',
-  'notice.sign-in-required': 'La lecture à voix haute nécessite une connexion à un compte Kinetick ou une API Key',
-  'notice.api-key-invalid': 'La Kinetick API Key est invalide. Remplacez-la dans les paramètres des modèles',
-  'notice.quota-exceeded': 'Le solde Kinetick est insuffisant pour poursuivre la lecture',
+  'notice.sign-in-required': 'La lecture à voix haute nécessite une connexion à un compte DeepSeek ou une API Key',
+  'notice.api-key-invalid': 'La DeepSeek API Key est invalide. Remplacez-la dans les paramètres des modèles',
+  'notice.quota-exceeded': 'Le solde DeepSeek est insuffisant pour poursuivre la lecture',
   'notice.text-rejected': 'Ce contenu ne peut pas être lu à voix haute',
-  'settings.signInRequired': 'Connectez-vous à Kinetick ou configurez une API Key pour afficher le bouton Lire à voix haute sous les réponses',
-  'settings.signIn': 'Se connecter à Kinetick',
+  'settings.signInRequired': 'Connectez-vous à DeepSeek ou configurez une API Key pour afficher le bouton Lire à voix haute sous les réponses',
+  'settings.signIn': 'Se connecter à DeepSeek',
   'settings.unavailable': 'La synthèse vocale n’est pas prête : les réponses ne peuvent pas encore être lues à voix haute',
-  'settings.billing': 'La lecture à voix haute utilise la synthèse vocale cloud de Kinetick, facturée par caractère envoyé à votre compte Kinetick ou à votre API Key. La réponse est envoyée segment par segment, et l’arrêt de la lecture n’envoie aucun autre segment.',
+  'settings.billing': 'La lecture à voix haute utilise la synthèse vocale cloud de DeepSeek, facturée par caractère envoyé à votre compte DeepSeek ou à votre API Key. La réponse est envoyée segment par segment, et l’arrêt de la lecture n’envoie aucun autre segment.',
   'settings.languages': 'La lecture prend en charge le mandarin, le cantonais, l’anglais, le japonais, le coréen, le malais, l’arabe, l’indonésien, le thaï et le vietnamien. La langue est détectée à partir du texte de la réponse.',
   'settings.guide': 'Guide de la synthèse vocale',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -142,9 +171,8 @@ export const fr = {
   'voice.stella': 'Stella (féminine)',
   'voice.tide': 'Tide (masculine)',
   'sample.unavailable': 'Impossible de lire l’extrait. La synthèse vocale est indisponible pour le moment',
-  'sample.credential': 'Impossible de lire l’extrait. Vérifiez votre connexion à Kinetick, votre API Key ou votre solde',
+  'sample.credential': 'Impossible de lire l’extrait. Vérifiez votre connexion à DeepSeek, votre API Key ou votre solde',
 } satisfies Record<keyof typeof en, string>
-
 
 /** German copy, checked against the English keys. */
 export const de = {
@@ -156,14 +184,14 @@ export const de = {
   'notice.service-unavailable': 'Die Sprachsynthese ist derzeit nicht verfügbar. Wähle gleich erneut Vorlesen, um fortzufahren',
   'notice.timeout': 'Zeitüberschreitung bei der Sprachsynthese. Wähle erneut Vorlesen, um fortzufahren',
   'notice.service-error': 'Die Sprachsynthese ist fehlgeschlagen. Wähle erneut Vorlesen, um fortzufahren',
-  'notice.sign-in-required': 'Zum Vorlesen ist eine Anmeldung bei Kinetick oder ein API Key erforderlich',
-  'notice.api-key-invalid': 'Der Kinetick API Key ist ungültig. Ersetze ihn in den Modelleinstellungen',
-  'notice.quota-exceeded': 'Das Kinetick-Guthaben reicht nicht aus, um weiter vorzulesen',
+  'notice.sign-in-required': 'Zum Vorlesen ist eine Anmeldung bei DeepSeek oder ein API Key erforderlich',
+  'notice.api-key-invalid': 'Der DeepSeek API Key ist ungültig. Ersetze ihn in den Modelleinstellungen',
+  'notice.quota-exceeded': 'Das DeepSeek-Guthaben reicht nicht aus, um weiter vorzulesen',
   'notice.text-rejected': 'Dieser Inhalt kann nicht vorgelesen werden',
-  'settings.signInRequired': 'Melde dich bei Kinetick an oder richte einen API Key ein, damit die Schaltfläche Vorlesen unter Antworten erscheint',
-  'settings.signIn': 'Bei Kinetick anmelden',
+  'settings.signInRequired': 'Melde dich bei DeepSeek an oder richte einen API Key ein, damit die Schaltfläche Vorlesen unter Antworten erscheint',
+  'settings.signIn': 'Bei DeepSeek anmelden',
   'settings.unavailable': 'Die Sprachsynthese ist nicht bereit, daher können Antworten noch nicht vorgelesen werden',
-  'settings.billing': 'Vorlesen nutzt die Cloud-Sprachsynthese von Kinetick und wird pro übermitteltem Zeichen über dein Kinetick-Konto oder deinen API Key abgerechnet. Eine Antwort wird abschnittsweise übermittelt, und nach dem Beenden werden keine weiteren Abschnitte übermittelt.',
+  'settings.billing': 'Vorlesen nutzt die Cloud-Sprachsynthese von DeepSeek und wird pro übermitteltem Zeichen über dein DeepSeek-Konto oder deinen API Key abgerechnet. Eine Antwort wird abschnittsweise übermittelt, und nach dem Beenden werden keine weiteren Abschnitte übermittelt.',
   'settings.languages': 'Vorlesen unterstützt Mandarin, Kantonesisch, Englisch, Japanisch, Koreanisch, Malaiisch, Arabisch, Indonesisch, Thai und Vietnamesisch. Die Sprache wird aus dem Text der Antwort erkannt.',
   'settings.guide': 'Leitfaden zur Sprachsynthese',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -175,9 +203,8 @@ export const de = {
   'voice.stella': 'Stella (weiblich)',
   'voice.tide': 'Tide (männlich)',
   'sample.unavailable': 'Die Hörprobe konnte nicht abgespielt werden. Die Sprachsynthese ist gerade nicht verfügbar',
-  'sample.credential': 'Die Hörprobe konnte nicht abgespielt werden. Prüfe deine Kinetick-Anmeldung, den API Key oder dein Guthaben',
+  'sample.credential': 'Die Hörprobe konnte nicht abgespielt werden. Prüfe deine DeepSeek-Anmeldung, den API Key oder dein Guthaben',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Russian copy, checked against the English keys. */
 export const ru = {
@@ -189,14 +216,14 @@ export const ru = {
   'notice.service-unavailable': 'Синтез речи сейчас недоступен. Чуть позже нажмите «Прочитать вслух» ещё раз, чтобы продолжить',
   'notice.timeout': 'Время ожидания синтеза речи истекло. Нажмите «Прочитать вслух» ещё раз, чтобы продолжить',
   'notice.service-error': 'Ошибка синтеза речи. Нажмите «Прочитать вслух» ещё раз, чтобы продолжить',
-  'notice.sign-in-required': 'Для чтения вслух нужен вход в аккаунт Kinetick или API Key',
-  'notice.api-key-invalid': 'Kinetick API Key недействителен. Замените его в настройках моделей',
-  'notice.quota-exceeded': 'На балансе Kinetick недостаточно средств, чтобы продолжить чтение',
+  'notice.sign-in-required': 'Для чтения вслух нужен вход в аккаунт DeepSeek или ключ API',
+  'notice.api-key-invalid': 'Ключ API DeepSeek недействителен. Замените его в настройках моделей',
+  'notice.quota-exceeded': 'На балансе DeepSeek недостаточно средств, чтобы продолжить чтение',
   'notice.text-rejected': 'Это содержимое нельзя прочитать вслух',
-  'settings.signInRequired': 'Войдите в Kinetick или настройте API Key, чтобы под ответами появилась кнопка «Прочитать вслух»',
-  'settings.signIn': 'Войти в Kinetick',
+  'settings.signInRequired': 'Войдите в DeepSeek или настройте ключ API, чтобы под ответами появилась кнопка «Прочитать вслух»',
+  'settings.signIn': 'Войти в DeepSeek',
   'settings.unavailable': 'Синтез речи не готов, поэтому ответы пока нельзя прочитать вслух',
-  'settings.billing': 'Чтение вслух использует облачный синтез речи Kinetick и оплачивается за каждый отправленный символ с аккаунта Kinetick или по API Key. Ответ отправляется по сегментам, и после остановки чтения следующие сегменты не отправляются.',
+  'settings.billing': 'Чтение вслух использует облачный синтез речи DeepSeek и оплачивается за каждый отправленный символ с аккаунта DeepSeek или по ключу API. Ответ отправляется по сегментам, и после остановки чтения следующие сегменты не отправляются.',
   'settings.languages': 'Чтение поддерживает путунхуа, кантонский, английский, японский, корейский, малайский, арабский, индонезийский, тайский и вьетнамский языки. Язык определяется по тексту ответа.',
   'settings.guide': 'Руководство по синтезу речи',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -208,9 +235,8 @@ export const ru = {
   'voice.stella': 'Stella (женский)',
   'voice.tide': 'Tide (мужской)',
   'sample.unavailable': 'Не удалось воспроизвести образец. Синтез речи сейчас недоступен',
-  'sample.credential': 'Не удалось воспроизвести образец. Проверьте вход в Kinetick, API Key или баланс',
+  'sample.credential': 'Не удалось воспроизвести образец. Проверьте вход в DeepSeek, ключ API или баланс',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese copy, checked against the English keys. */
 export const pt = {
@@ -222,14 +248,14 @@ export const pt = {
   'notice.service-unavailable': 'A síntese de voz está indisponível neste momento. Selecione Ler em voz alta novamente daqui a pouco para continuar',
   'notice.timeout': 'A síntese de voz excedeu o tempo limite. Selecione Ler em voz alta novamente para continuar',
   'notice.service-error': 'A síntese de voz falhou. Selecione Ler em voz alta novamente para continuar',
-  'notice.sign-in-required': 'A leitura em voz alta requer o início de sessão numa conta Kinetick ou uma API Key',
-  'notice.api-key-invalid': 'A Kinetick API Key é inválida. Substitua-a nas definições de modelos',
-  'notice.quota-exceeded': 'O saldo da Kinetick é insuficiente para continuar a leitura',
+  'notice.sign-in-required': 'A leitura em voz alta requer o início de sessão numa conta DeepSeek ou uma API Key',
+  'notice.api-key-invalid': 'A DeepSeek API Key é inválida. Substitua-a nas definições de modelos',
+  'notice.quota-exceeded': 'O saldo da DeepSeek é insuficiente para continuar a leitura',
   'notice.text-rejected': 'Este conteúdo não pode ser lido em voz alta',
-  'settings.signInRequired': 'Inicie sessão na Kinetick ou configure uma API Key para mostrar o botão Ler em voz alta por baixo das respostas',
-  'settings.signIn': 'Iniciar sessão na Kinetick',
+  'settings.signInRequired': 'Inicie sessão na DeepSeek ou configure uma API Key para mostrar o botão Ler em voz alta por baixo das respostas',
+  'settings.signIn': 'Iniciar sessão na DeepSeek',
   'settings.unavailable': 'A síntese de voz não está pronta, por isso as respostas ainda não podem ser lidas em voz alta',
-  'settings.billing': 'A leitura em voz alta usa a síntese de voz na nuvem da Kinetick e é faturada por carácter enviado à sua conta Kinetick ou API Key. A resposta é enviada segmento a segmento, e parar a leitura não envia mais segmentos.',
+  'settings.billing': 'A leitura em voz alta usa a síntese de voz na nuvem da DeepSeek e é faturada por carácter enviado à sua conta DeepSeek ou API Key. A resposta é enviada segmento a segmento, e parar a leitura não envia mais segmentos.',
   'settings.languages': 'A leitura suporta mandarim, cantonês, inglês, japonês, coreano, malaio, árabe, indonésio, tailandês e vietnamita. O idioma é detetado a partir do texto da resposta.',
   'settings.guide': 'Guia de síntese de voz',
   'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
@@ -241,5 +267,5 @@ export const pt = {
   'voice.stella': 'Stella (feminina)',
   'voice.tide': 'Tide (masculina)',
   'sample.unavailable': 'Não foi possível reproduzir a amostra. A síntese de voz está indisponível neste momento',
-  'sample.credential': 'Não foi possível reproduzir a amostra. Verifique o início de sessão na Kinetick, a API Key ou o saldo',
+  'sample.credential': 'Não foi possível reproduzir a amostra. Verifique o início de sessão na DeepSeek, a API Key ou o saldo',
 } satisfies Record<keyof typeof en, string>

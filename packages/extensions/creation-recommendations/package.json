@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-creation-recommendations",
   "description": "Create persistent removable interface plugins from explicit conversation needs",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -52,7 +52,8 @@
     "@kinetick-labs/kh-skill": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
-    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-official-bundles": "workspace:*"
   },
   "dependencies": {
     "@kinetick-labs/kh-brand": "workspace:*",
@@ -61,8 +62,7 @@
     "zod": "4.6.6",
     "@kinetick-labs/kh-client-ui-creation-recommendations": "workspace:*",
     "@kinetick-labs/kh-action-cards": "workspace:*",
-    "@kinetick-labs/kh-client-ui-action-cards": "workspace:*",
-    "@kinetick-labs/kh-official-bundles": "workspace:*"
+    "@kinetick-labs/kh-client-ui-action-cards": "workspace:*"
   },
   "files": [
     "icon.svg",

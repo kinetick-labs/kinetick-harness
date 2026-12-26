@@ -5,6 +5,8 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SharedTextureClientExport, SharedTextureLease } from '@kinetick-labs/kh-shared-texture/client'
+// Declares the generated `frameForwarding` namespace that `FrameForwardingRemote` derives from.
+import type {} from '@kinetick-labs/kh-frame-forwarding/remote'
 import type { FrameChannelState, FrameConnectionId, FrameRxId } from '../src/types.ts'
 import type { FrameChannelReceiver, FrameForwardingFrameLease, FrameRxEvent } from '../src/client/api.ts'
 import { FrameRx } from '../src/client/rx.ts'

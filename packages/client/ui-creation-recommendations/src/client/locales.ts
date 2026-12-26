@@ -40,6 +40,42 @@ export const en = {
 /** Keys shared by both dictionaries. */
 export type RecommendationKey = keyof typeof en
 
+/** Chinese creation and recovery copy. */
+export const zh: Record<RecommendationKey, string> = {
+  heading: '个性化页面', location: '添加到',
+  creationInfo: '创建方式与 token 消耗',
+  creationMethod: '用创造模式制作新页面，可随时移除',
+  creationCost: '创建可能耗时较长，并消耗大量 token',
+  creationBackground: '点击「创建」后在后台运行，你可以继续聊天',
+  initialContent: '预填内容', expandContent: '展开内容', collapseContent: '收起内容',
+  'sidebar-right': '右侧栏', page: '会话 Tab', 'sidebar-left': '全局页面', custom: '自行撰写',
+  'sidebar-rightHint': '在当前会话旁查看',
+  pageHint: '与「对话」「轨迹」并列',
+  'sidebar-leftHint': '从左侧入口打开',
+  customHint: '描述你希望放在哪里',
+  customLabel: '你希望放在哪里？',
+  customPlaceholder: '例如：在左侧加一个入口，打开全屏日历',
+  create: '创建', starting: '开始创建…', dismiss: '暂不需要', retry: '重新创建', undo: '撤销',
+  restore: '恢复', restoring: '恢复中…',
+  dismissed: '已忽略', creating: '正在后台创建',
+  cancel: '取消创建', cancelling: '正在取消…', installing: '正在安装…',
+  sourceRetained: '撤销后，源码仍保留在原工作区的 .kh-created-plugins/ 文件夹中',
+  installed: '已安装', kept: '已保留', removed: '已移除',
+  failed: '创建失败，可重试', interrupted: '创建中断，可重试',
+  unconfirmed: '结果待确认，请重试',
+  'invalid-location': '请选择位置，或填写不超过 1,000 字的位置说明',
+  'restart-required': '变更已保存，重启 KH 后生效',
+  overridden: '其他配置覆盖了本次变更', cancelled: '已取消',
+  applicationFailed: '上一步更改未生效，请到插件页查看',
+  applicationCancelled: '上一步更改已取消',
+  transport: '暂时无法确认结果，请重新连接并查看卡片状态后再重试',
+  unknown: '这条推荐已不可用', unavailable: '暂时无法执行，请到插件页面查看',
+  'access-denied': '当前连接没有修改插件的权限',
+  'not-live-root': '请打开原会话后使用这张卡片',
+  closing: '创建插件正在停止，请等待重新加载后再试',
+  'read-only': '当前会话为只读模式，创建页面需要切换权限预设',
+  'source-missing': '页面文件已不在，需要重新提案',
+}
 
 /** Japanese creation and recovery copy. */
 export const ja: Record<RecommendationKey, string> = {
@@ -66,7 +102,7 @@ export const ja: Record<RecommendationKey, string> = {
   interrupted: '作成が中断されました。再試行してください。',
   unconfirmed: '結果を確認できません。再試行して確認してください。',
   'invalid-location': '場所を選択するか、1,000文字以内で説明してください。',
-  'restart-required': '変更は保存されました。適用するにはKHを再起動してください。',
+  'restart-required': '変更は保存されました。適用するにはDSHを再起動してください。',
   overridden: '別の設定がこの変更を上書きしています。', cancelled: 'キャンセル済み',
   applicationFailed: '前回の変更は適用されませんでした。プラグイン画面で確認してください。',
   applicationCancelled: '前回の変更はキャンセルされました。',
@@ -79,7 +115,6 @@ export const ja: Record<RecommendationKey, string> = {
   'read-only': 'このセッションは読み取り専用です。ページを作成するには権限プリセットを切り替えてください。',
   'source-missing': 'ページのファイルが見つかりません。新しい提案を依頼してください。',
 }
-
 
 /** Spanish creation and recovery copy. */
 export const es: Record<RecommendationKey, string> = {
@@ -137,7 +172,6 @@ export const es: Record<RecommendationKey, string> = {
   'source-missing': 'Los archivos de la página ya no existen. Pide una nueva propuesta.',
 }
 
-
 /** French creation and recovery copy. */
 export const fr: Record<RecommendationKey, string> = {
   heading: 'Pages personnalisées',
@@ -193,7 +227,6 @@ export const fr: Record<RecommendationKey, string> = {
   'read-only': 'Cette session est en lecture seule. Changez le préréglage d’autorisation pour créer des pages.',
   'source-missing': 'Les fichiers de la page ont disparu. Demandez une nouvelle proposition.',
 }
-
 
 /** German creation and recovery copy. */
 export const de: Record<RecommendationKey, string> = {
@@ -251,25 +284,24 @@ export const de: Record<RecommendationKey, string> = {
   'source-missing': 'Die Seitendateien sind nicht mehr vorhanden. Fordern Sie einen neuen Vorschlag an.',
 }
 
-
 /** Russian creation and recovery copy. */
 export const ru: Record<RecommendationKey, string> = {
   heading: 'Персональные страницы',
-  location: 'Добавить в',
-  creationInfo: 'Как работает создание и расход токенов',
-  creationMethod: 'Режим автора создает новую страницу, которую можно удалить в любой момент.',
+  location: 'Размещение',
+  creationInfo: 'Способ создания и расход токенов',
+  creationMethod: 'Режим создателя собирает новую страницу, которую можно удалить в любой момент.',
   creationCost: 'Создание может занять некоторое время и израсходовать большое количество токенов.',
   creationBackground: 'Нажмите «Создать», чтобы начать в фоновом режиме. Вы можете продолжать общение здесь.',
   initialContent: 'Начальное содержимое',
-  expandContent: 'Показать все содержимое',
+  expandContent: 'Показать всё содержимое',
   collapseContent: 'Свернуть содержимое',
   'sidebar-right': 'Правая боковая панель',
-  page: 'Вкладка сеанса',
+  page: 'Вкладка сессии',
   'sidebar-left': 'Глобальная страница',
   custom: 'Описать другое место',
-  'sidebar-rightHint': 'Просмотр рядом с этим разговором',
-  pageHint: 'Открыть рядом с «Чатом» и «Траекторией»',
-  'sidebar-leftHint': 'Открыть с левой боковой панели',
+  'sidebar-rightHint': 'Отображается рядом с этим диалогом',
+  pageHint: 'Открывается рядом с представлениями «Чат» и «Траектория»',
+  'sidebar-leftHint': 'Открывается с левой боковой панели',
   customHint: 'Опишите, где ее разместить',
   customLabel: 'Где она должна появиться?',
   customPlaceholder: 'Например, пункт на левой боковой панели, открывающий календарь на всю страницу',
@@ -292,7 +324,7 @@ export const ru: Record<RecommendationKey, string> = {
   failed: 'Не удалось создать. Попробуйте еще раз.',
   interrupted: 'Создание прервано. Попробуйте еще раз.',
   unconfirmed: 'Результат не подтвержден. Повторите попытку, чтобы проверить.',
-  'invalid-location': 'Выберите место или опишите его не более чем в 1000 символах.',
+  'invalid-location': 'Выберите место или опишите его не более чем в 1000 символов.',
   'restart-required': 'Изменение сохранено. Перезапустите KH, чтобы применить его.',
   overridden: 'Другая конфигурация переопределяет это изменение.',
   cancelled: 'Отменено',
@@ -302,12 +334,11 @@ export const ru: Record<RecommendationKey, string> = {
   unknown: 'Эта рекомендация больше недоступна.',
   unavailable: 'Это действие недоступно. Проверьте плагин в разделе «Плагины».',
   'access-denied': 'Это подключение не может изменять плагины.',
-  'not-live-root': 'Откройте исходный разговор, чтобы использовать эту карточку.',
+  'not-live-root': 'Откройте исходный диалог, чтобы использовать эту карточку.',
   closing: 'Плагин создания останавливается. Повторите попытку после его перезагрузки.',
-  'read-only': 'Этот сеанс доступен только для чтения. Смените настройки разрешений, чтобы создавать страницы.',
-  'source-missing': 'Файлы страницы удалены. Запросите новое предложение.',
+  'read-only': 'Эта сессия доступна только для чтения. Смените пресет разрешений, чтобы создавать страницы.',
+  'source-missing': 'Файлов страницы больше нет. Запросите новое предложение.',
 }
-
 
 /** Portuguese creation and recovery copy. */
 export const pt: Record<RecommendationKey, string> = {

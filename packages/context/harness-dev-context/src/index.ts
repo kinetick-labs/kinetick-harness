@@ -18,7 +18,7 @@ import type {} from '@kinetick-labs/kh-web-app'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-session-projection'
 import type { AssembleContext } from '@kinetick-labs/kh-system-prompt'
-import type {} from '@kinetick-labs/kh-tool-exec-host'
+import type {} from '@kinetick-labs/kh-exec-host-policy'
 import type {} from '@kinetick-labs/kh-working-directory'
 
 /** Stable Cordis plugin name. */
@@ -48,7 +48,7 @@ const WEB_SURFACE_GUIDANCE = 'When the user refers to "this page", "this GUI", o
   + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
   + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
   + 'Starting another server does not update this GUI. '
-  + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__KH_BOOT__. '
+  + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__DSH_BOOT__. '
   + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.'
 
 const WEB_SURFACE_PROMPT = `You are interacting with the user through the Kinetick Harness Web GUI whose URL the runtime context names. ${WEB_SURFACE_GUIDANCE}`
@@ -75,7 +75,7 @@ const LEGACY_WEB_SURFACE = {
     + '`pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. '
     + 'Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. '
     + 'Starting another server does not update this GUI. '
-    + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__KH_BOOT__. '
+    + 'The apps/web Vite entry builds the shell but is not a standalone application because only kh web injects window.__DSH_BOOT__. '
     + 'Do not start a replacement server unless the user asks; if one is needed, use a managed background job and verify its exact URL.',
 }
 /* jscpd:ignore-end */
@@ -131,7 +131,7 @@ const ADMITS_NOTHING: LegacyPrompt = { source: null, web: null }
 /**
  * Register the two sections, their runtime-context values, and the
  * projection that keeps a Session's admitted paragraphs. An Agent whose only
- * machine is a selected execution host, because `ctx.toolExecHosts` reports
+ * machine is a selected execution host, because `ctx.execHostPolicy` reports
  * that the model cannot switch hosts, receives neither value: both name this
  * machine.
  * @param ctx - plugin context with every {@link inject} service.
@@ -152,7 +152,7 @@ export async function apply(ctx: Context): Promise<void> {
   // The checkout and the Web GUI are on this machine, which an Agent whose only machine is a selected execution host
   // does not reach.
   const onThisMachine = ({ agent }: AssembleContext): boolean => {
-    if (agent === undefined || ctx.get('toolExecHosts')?.allowHostSwitch !== false) return true
+    if (agent === undefined || ctx.get('execHostPolicy')?.canSwitchHosts(agent.session) !== false) return true
     return ctx.get('workingDirectory')?.host(agent.session) === undefined
   }
   ctx.systemPrompt.section({

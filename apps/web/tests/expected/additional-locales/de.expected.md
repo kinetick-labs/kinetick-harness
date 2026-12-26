@@ -1,5 +1,26 @@
-- listitem:
-  - button "Siehe Auto authorization review": Auto authorization review
-  - text: "Experimentell Adds an Auto review access mode: before each tool call, a model checks it against what you asked for, runs allowed calls at once, and holds denied calls for your approval."
-  - status
-  - switch "Aktivieren Sie Auto authorization review"
+- heading "Automatische Autorisierungsüberprüfung" [level=3]
+- text: v{{version}} Experimentell
+- paragraph: "Fügt den Zugriffsmodus „Auto review“ hinzu: Vor jedem Tool-Aufruf prüft ein Modell den Aufruf anhand Ihrer Anforderung; zugelassene Aufrufe laufen sofort, abgelehnte Aufrufe warten auf Ihre Genehmigung."
+- status
+- switch "Aktivieren Sie Automatische Autorisierungsüberprüfung": Aktivieren
+- img "Auto review chosen in the access mode menu, and an approval request for a call it denied"
+- tablist "Automatische Autorisierungsüberprüfung":
+  - tab "Einstellungen" [selected]
+- tabpanel "Einstellungen":
+  - heading "Komponenten" [level=4]
+  - text: 1 insgesamt
+  - list:
+    - listitem:
+      - text: "Automatische Autorisierungsüberprüfung Fügt den Zugriffsmodus „Auto review“ hinzu: Vor jedem Tool-Aufruf prüft ein Modell den Aufruf anhand Ihrer Anforderung; zugelassene Aufrufe laufen sofort, abgelehnte Aufrufe warten auf Ihre Genehmigung."
+      - code: auto-review
+      - code: "@kinetick-labs/kh-experimental-auto-review"
+      - text: Aus
+- complementary:
+  - heading "Versionsinformationen" [level=4]
+  - term: Aktuelle Version
+  - definition: {{version}}
+  - term: Codequelle
+  - definition: Eingebaut
+  - term: Paketname
+  - definition:
+    - code: "@kinetick-labs/kh-experimental-auto-review"

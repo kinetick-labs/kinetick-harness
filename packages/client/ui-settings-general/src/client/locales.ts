@@ -1,7 +1,86 @@
+/** Shell chrome and General-nav dictionaries; feature rows own their copy. */
 
+/** Simplified Chinese dictionary (the key-set source of truth). */
+export const zh = {
+  'desktop.channel.title': '更新渠道',
+  'desktop.channel.description': '正式版适合日常使用；开发版可提前体验新功能，但可能不稳定。',
+  'desktop.channel.stable': '正式版',
+  'desktop.channel.develop': '开发版',
+  'desktop.channel.nightly': '每日构建',
+  'desktop.channel.unlock.title': '切换到每日构建更新渠道？',
+  'desktop.channel.unlock.description': '每日构建包含未经充分验证的改动，可能出现崩溃、功能异常，以及会话或本地数据与其他版本不兼容的情况。建议先备份重要数据，再切换。',
+  'desktop.channel.unlock.confirm': '切换到每日构建',
+  'desktop.channel.unlock.cancel': '取消',
+  'desktop.channel.unavailable': '配置不可用',
+  'desktop.channel.error': '未能应用更新配置。请点击桌面更新入口查看原因。',
+  'desktop.channel.readError': '无法读取更新渠道状态，请重启应用。',
+  'desktop.update.configurationFailed': '未能应用更新配置。请点击桌面更新入口查看原因。',
+  'desktop.channel.result.applied': '更新渠道已切换',
+  'desktop.channel.result.configuration': '配置文件异常，更新已暂停',
+  'desktop.channel.details': '查看详情',
+  'desktop.channel.result.save': '保存失败',
+  'desktop.channel.result.uncertain': '设置保存异常',
+  'desktop.channel.result.format': '保存失败，配置文件格式有误',
+  'desktop.channel.result.permission': '保存失败，没有写入权限',
+  'desktop.channel.result.apply': '设置保存异常',
+  'desktop.update.configuration.read': '更新已暂停：无法读取配置文件',
+  'desktop.update.configuration.format': '更新已暂停：配置文件格式有误',
+  'desktop.update.configuration.channel': '更新已暂停：channel 只能是 stable、develop 或 nightly',
+  'desktop.update.configuration.cleanup': '更新已暂停：无法清理旧更新，请重启应用',
+  'trigger': '设置',
+  'shortcut.open': '打开设置',
+  'desktop.update.available': '新版本',
+  'desktop.update.checking': '正在检查更新…',
+  'desktop.update.progress': '{percent}%',
+  'desktop.update.verifying': '正在校验更新文件…',
+  'desktop.update.installing': '正在准备重启…',
+  'desktop.update.ready': '安装并重启',
+  'desktop.update.retry': '重试更新',
+  'desktop.update.versionDetail': '{label}：{version}',
+  'desktop.update.downloadDetail': '正在下载更新：{percent}%\n目标版本：{version}',
+  'desktop.update.checkFailed': '检查更新失败，请稍后重试。',
+  'desktop.update.downloadFailed': '下载更新失败，请重试。',
+  'desktop.update.downloadSpaceFailed': '磁盘空间不足，无法下载更新。请释放空间后重试。',
+  'desktop.update.downloadPermissionFailed': '无法写入更新文件，请检查目录权限后重试。',
+  'desktop.update.downloadBusyFailed': '更新文件正被占用，请关闭占用它的程序后重试。',
+  'desktop.update.installFailed': '安装更新失败，请稍后重试。',
+  'desktop.update.checkNetworkFailed': '检查更新失败，请检查网络连接后重试。',
+  'desktop.update.downloadNetworkFailed': '下载更新失败，请检查网络连接后重试。',
+  'desktop.update.installNetworkFailed': '安装更新失败，请检查网络连接后重试。',
+  'desktop.update.fullscreenTimeout': '无法退出全屏，请退出全屏后重试更新',
+  'desktop.update.stopFailed': '未能安全停止任务，更新尚未安装，请稍后重试。',
+  'desktop.update.tasksUnavailable': '无法确认任务状态，请在工作区就绪后重试更新。',
+  'title': '设置',
+  'close': '关闭',
+  'openDocument': '打开配置文件',
+  'openDocument.error': '无法打开配置文件',
+  'general.nav': '通用设置',
+  'general.group.general': '常规',
+  'general.group.display': '会话偏好',
+  'general.group.interaction': '交互与快捷键',
+  'general.group.notifications': '通知',
+  'general.group.data': '数据管理',
+  'general.group.updates': '版本与更新',
+  'general.currentVersion': '当前版本：{version}',
+  'developerTools.title': '显示代码工作视图',
+  'developerTools.error': '保存失败，请重试',
+  'developerTools.description': '开启后，显示轨迹、本轮代码差异，可选择完整的 Agent 预设切换',
+  'connection.error': '连接异常，刷新重试',
+  'connection.connecting': '重新连接中',
+  'connection.connected': '连接成功',
+  'connection.reconnect': '连接异常，点击立即重连',
+  'connection.restart': '连接中断，正在重试，点击立即重连',
+  'hostRelease.title': '服务版本变化',
+  'hostRelease.description': '服务版本已变化，本页面已暂停热更新，刷新后加载新版本。',
+  'hostRelease.service': '服务',
+  'hostRelease.page': '页面',
+  'hostRelease.unknown': '未解析',
+  'hostRelease.reload': '刷新以加载新版本',
+  'hostRelease.later': '暂不刷新',
+} satisfies Record<string, string>
 
 /** The settings namespace key union. */
-export type SettingsKey = keyof typeof en
+export type SettingsKey = keyof typeof zh
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -52,7 +131,6 @@ export const en = {
   'desktop.update.installNetworkFailed': 'Could not install the update. Check your connection and try again.',
   'desktop.update.fullscreenTimeout': 'Could not exit fullscreen. Exit fullscreen, then retry the update.',
   'desktop.update.stopFailed': 'Could not safely stop the tasks. The update has not been installed. Please try again later.',
-  'desktop.update.tasksChanged': 'New tasks have started. Confirm again to stop the tasks and update.',
   'desktop.update.tasksUnavailable': 'Task status is unavailable. Try updating again when the workspace is ready.',
   'title': 'Settings',
   'close': 'Close',
@@ -81,8 +159,7 @@ export const en = {
   'hostRelease.unknown': 'Unknown',
   'hostRelease.reload': 'Reload to load the new version',
   'hostRelease.later': 'Not now',
-}
-
+} satisfies Record<SettingsKey, string>
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -133,7 +210,6 @@ export const ja = {
   'desktop.update.installNetworkFailed': '更新をインストールできませんでした。接続を確認して再試行してください。',
   'desktop.update.fullscreenTimeout': '全画面表示を終了できませんでした。全画面表示を終了してから更新を再試行してください。',
   'desktop.update.stopFailed': 'タスクを安全に停止できませんでした。更新はインストールされていません。しばらくしてから再試行してください。',
-  'desktop.update.tasksChanged': '新しいタスクが開始されました。タスクを停止して更新するには、もう一度確認してください。',
   'desktop.update.tasksUnavailable': 'タスクの状態を取得できません。ワークスペースの準備ができてから更新を再試行してください。',
   'title': '設定',
   'close': '閉じる',
@@ -163,7 +239,6 @@ export const ja = {
   'hostRelease.reload': '再読み込みして新しいバージョンを読み込む',
   'hostRelease.later': '後で',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
@@ -214,7 +289,6 @@ export const es = {
   'desktop.update.installNetworkFailed': 'No se pudo instalar la actualización. Comprueba tu conexión y vuelve a intentarlo.',
   'desktop.update.fullscreenTimeout': 'No se pudo salir de la pantalla completa. Salga de la pantalla completa y luego vuelva a intentar la actualización.',
   'desktop.update.stopFailed': 'No se pudieron detener las tareas de forma segura. La actualización no se ha instalado. Inténtelo de nuevo más tarde.',
-  'desktop.update.tasksChanged': 'Han comenzado nuevas tareas. Confirme nuevamente para detener las tareas y actualizar.',
   'desktop.update.tasksUnavailable': 'El estado de la tarea no está disponible. Intente actualizar nuevamente cuando el espacio de trabajo esté listo.',
   'title': 'Configuración',
   'close': 'Cerrar',
@@ -244,7 +318,6 @@ export const es = {
   'hostRelease.reload': 'Recargar para cargar la nueva versión.',
   'hostRelease.later': 'Ahora no',
 } satisfies Record<keyof typeof en, string>
-
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -295,7 +368,6 @@ export const fr = {
   'desktop.update.installNetworkFailed': "Impossible d'installer la mise à jour. Vérifiez votre connexion et réessayez.",
   'desktop.update.fullscreenTimeout': 'Impossible de quitter le mode plein écran. Quittez le mode plein écran, puis réessayez la mise à jour.',
   'desktop.update.stopFailed': "Impossible d'arrêter les tâches en toute sécurité. La mise à jour n'a pas été installée. Veuillez réessayer plus tard.",
-  'desktop.update.tasksChanged': 'De nouvelles tâches ont commencé. Confirmez à nouveau pour arrêter les tâches et mettre à jour.',
   'desktop.update.tasksUnavailable': "L'état de la tâche n'est pas disponible. Essayez à nouveau de mettre à jour lorsque l'espace de travail est prêt.",
   'title': 'Paramètres',
   'close': 'Fermer',
@@ -325,7 +397,6 @@ export const fr = {
   'hostRelease.reload': 'Recharger pour charger la nouvelle version',
   'hostRelease.later': 'Pas maintenant',
 } satisfies Record<keyof typeof en, string>
-
 
 /** German dictionary, checked against the English keys. */
 export const de = {
@@ -376,7 +447,6 @@ export const de = {
   'desktop.update.installNetworkFailed': 'Das Update konnte nicht installiert werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
   'desktop.update.fullscreenTimeout': 'Der Vollbildmodus konnte nicht beendet werden. Beenden Sie den Vollbildmodus und versuchen Sie dann erneut, das Update durchzuführen.',
   'desktop.update.stopFailed': 'Die Aufgaben konnten nicht sicher gestoppt werden. Das Update wurde nicht installiert. Bitte versuchen Sie es später noch einmal.',
-  'desktop.update.tasksChanged': 'Neue Aufgaben haben begonnen. Bestätigen Sie erneut, um die Aufgaben zu stoppen und zu aktualisieren.',
   'desktop.update.tasksUnavailable': 'Der Aufgabenstatus ist nicht verfügbar. Versuchen Sie erneut, die Aktualisierung durchzuführen, wenn der Arbeitsbereich bereit ist.',
   'title': 'Einstellungen',
   'close': 'Schließen',
@@ -407,7 +477,6 @@ export const de = {
   'hostRelease.later': 'Nicht jetzt',
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'desktop.channel.title': 'Канал обновлений',
@@ -420,9 +489,9 @@ export const ru = {
   'desktop.channel.unlock.confirm': 'Переключиться на ночные сборки',
   'desktop.channel.unlock.cancel': 'Отмена',
   'desktop.channel.unavailable': 'Настройки недоступны',
-  'desktop.channel.error': 'Не удалось применить настройки. Откройте индикатор обновления для подробностей.',
+  'desktop.channel.error': 'Не удалось применить настройки обновления. Нажмите на индикатор обновления, чтобы узнать подробности.',
   'desktop.channel.readError': 'Не удалось прочитать канал обновлений. Перезапустите приложение.',
-  'desktop.update.configurationFailed': 'Не удалось применить настройки. Откройте индикатор обновления для подробностей.',
+  'desktop.update.configurationFailed': 'Не удалось применить настройки обновления. Нажмите на индикатор обновления, чтобы узнать подробности.',
   'desktop.channel.result.applied': 'Канал обновлений изменён',
   'desktop.channel.result.configuration': 'Ошибка файла настроек; обновления приостановлены',
   'desktop.channel.details': 'Подробнее',
@@ -431,21 +500,21 @@ export const ru = {
   'desktop.channel.result.format': 'Не удалось сохранить: неверный формат файла настроек',
   'desktop.channel.result.permission': 'Не удалось сохранить: нет прав на запись',
   'desktop.channel.result.apply': 'Ошибка при сохранении настроек',
-  'desktop.update.configuration.read': 'Обновления приостановлены: не удалось прочитать настройки',
+  'desktop.update.configuration.read': 'Обновления приостановлены: не удалось прочитать файл настроек',
   'desktop.update.configuration.format': 'Обновления приостановлены: неверный формат файла настроек',
   'desktop.update.configuration.channel': 'Обновления приостановлены: channel должен быть stable, develop или nightly',
   'desktop.update.configuration.cleanup': 'Обновления приостановлены: не удалось удалить предыдущее обновление; перезапустите приложение',
   'trigger': 'Настройки',
   'shortcut.open': 'Открыть настройки',
-  'desktop.update.available': 'Обновить',
+  'desktop.update.available': 'Обновление',
   'desktop.update.checking': 'Проверка обновлений…',
   'desktop.update.progress': '{percent}%',
-  'desktop.update.verifying': 'Проверка файлов обновлений…',
+  'desktop.update.verifying': 'Проверка файлов обновления…',
   'desktop.update.installing': 'Подготовка к перезапуску…',
   'desktop.update.ready': 'Установить и перезапустить',
   'desktop.update.retry': 'Повторить обновление',
   'desktop.update.versionDetail': '{label}: {version}',
-  'desktop.update.downloadDetail': 'Загрузка обновления: {percent}%\n Целевая версия: {version}',
+  'desktop.update.downloadDetail': 'Загрузка обновления: {percent}%\nЦелевая версия: {version}',
   'desktop.update.checkFailed': 'Не удалось проверить наличие обновлений. Пожалуйста, повторите попытку позже.',
   'desktop.update.downloadFailed': 'Не удалось загрузить обновление. Пожалуйста, попробуйте еще раз.',
   'desktop.update.downloadSpaceFailed': 'Недостаточно места для загрузки обновления. Освободите место и повторите попытку.',
@@ -457,12 +526,11 @@ export const ru = {
   'desktop.update.installNetworkFailed': 'Не удалось установить обновление. Проверьте подключение и повторите попытку.',
   'desktop.update.fullscreenTimeout': 'Не удалось выйти из полноэкранного режима. Выйдите из полноэкранного режима и повторите попытку обновления.',
   'desktop.update.stopFailed': 'Не удалось безопасно остановить задачи. Обновление не установлено. Пожалуйста, повторите попытку позже.',
-  'desktop.update.tasksChanged': 'Начались новые задачи. Подтвердите еще раз, чтобы остановить выполнение задач и выполнить обновление.',
-  'desktop.update.tasksUnavailable': 'Статус задачи недоступен. Попробуйте обновить еще раз, когда рабочая область будет готова.',
+  'desktop.update.tasksUnavailable': 'Статус задач недоступен. Повторите попытку обновления, когда рабочее пространство будет готово.',
   'title': 'Настройки',
   'close': 'Закрыть',
-  'openDocument': 'Открыть файл конфигурации',
-  'openDocument.error': 'Не удалось открыть файл конфигурации',
+  'openDocument': 'Открыть файл настроек',
+  'openDocument.error': 'Не удалось открыть файл настроек',
   'general.nav': 'Общие',
   'general.group.general': 'Предпочтения',
   'general.group.display': 'Работа с чатом',
@@ -470,24 +538,23 @@ export const ru = {
   'general.group.notifications': 'Уведомления',
   'general.group.data': 'Управление данными',
   'general.group.updates': 'Версия и обновления',
-  'general.currentVersion': 'Текущая версия: {version}.',
-  'developerTools.title': 'Показать представление кодирования',
+  'general.currentVersion': 'Текущая версия: {version}',
+  'developerTools.title': 'Показывать представление для работы с кодом',
   'developerTools.error': 'Не удалось сохранить. Пожалуйста, попробуйте еще раз.',
-  'developerTools.description': 'Показывает траекторию, различия в коде и все настройки агента.',
-  'connection.error': 'Отключено',
-  'connection.connecting': 'Повторное подключение',
+  'developerTools.description': 'Показывает траекторию, различия в коде и все пресеты агента',
+  'connection.error': 'Нет соединения',
+  'connection.connecting': 'Переподключение',
   'connection.connected': 'Подключено',
-  'connection.reconnect': 'Соединение отключено, подключитесь снова сейчас',
-  'connection.restart': 'Повторное подключение, повторное подключение сейчас',
-  'hostRelease.title': 'Версия сервиса изменена',
-  'hostRelease.description': 'Версия сервиса изменилась. На этой странице приостановлены текущие обновления; перезагрузите, чтобы загрузить новую версию.',
+  'connection.reconnect': 'Нет соединения — переподключиться сейчас',
+  'connection.restart': 'Переподключение — подключиться сейчас',
+  'hostRelease.title': 'Версия сервиса изменилась',
+  'hostRelease.description': 'Версия сервиса изменилась. На этой странице приостановлены обновления в реальном времени; перезагрузите ее, чтобы загрузить новую версию.',
   'hostRelease.service': 'Сервис',
   'hostRelease.page': 'Страница',
   'hostRelease.unknown': 'Неизвестно',
-  'hostRelease.reload': 'Перезагрузите, чтобы загрузить новую версию',
+  'hostRelease.reload': 'Перезагрузить, чтобы загрузить новую версию',
   'hostRelease.later': 'Не сейчас',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
@@ -538,7 +605,6 @@ export const pt = {
   'desktop.update.installNetworkFailed': 'Não foi possível instalar a atualização. Verifique sua conexão e tente novamente.',
   'desktop.update.fullscreenTimeout': 'Não foi possível sair da tela cheia. Saia da tela inteira e tente atualizar novamente.',
   'desktop.update.stopFailed': 'Não foi possível interromper as tarefas com segurança. A atualização não foi instalada. Por favor, tente novamente mais tarde.',
-  'desktop.update.tasksChanged': 'Novas tarefas foram iniciadas. Confirme novamente para interromper as tarefas e atualizar.',
   'desktop.update.tasksUnavailable': 'O status da tarefa não está disponível. Tente atualizar novamente quando o espaço de trabalho estiver pronto.',
   'title': 'Configurações',
   'close': 'Fechar',

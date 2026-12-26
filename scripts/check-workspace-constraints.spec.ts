@@ -11,14 +11,14 @@ import {
   LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES,
 } from './experimental-package-policy.ts'
 import {
-  checkKhFamilyVersion,
+  checkDshFamilyVersion,
   checkWorkspaceManifest,
   checkWorkspaceProtocol,
   checkExperimentalDependencyIsolation,
   checkExperimentalManifest,
   checkExperimentalNameExceptions,
   detailDocumentFiles,
-  expectedKhPackageFiles,
+  expectedDshPackageFiles,
   readWorkspaceManifests,
   type WorkspaceManifest,
 } from './check-workspace-constraints.ts'
@@ -277,51 +277,81 @@ describe('experimental workspace constraints', () => {
 
 describe('kh family version coherence', () => {
   it('rejects a package carrying a stale shared version', () => {
-    expect(checkKhFamilyVersion(
+    expect(checkDshFamilyVersion(
       { name: '@kinetick-labs/kh-http-proxy', version: '0.1.2-alpha.5' },
       '0.1.2-rc.1',
     )).toBe('@kinetick-labs/kh-http-proxy: package.json version must match root version 0.1.2-rc.1')
   })
 
   it('rejects the root-named CLI app on a stale shared version', () => {
-    expect(checkKhFamilyVersion(
+    expect(checkDshFamilyVersion(
       { name: '@kinetick-labs/kh', version: '0.1.2-alpha.5' },
       '0.1.2-rc.1',
     )).toBe('@kinetick-labs/kh: package.json version must match root version 0.1.2-rc.1')
   })
 
   it('accepts a manifest carrying the shared version', () => {
-    expect(checkKhFamilyVersion(
+    expect(checkDshFamilyVersion(
       { name: '@kinetick-labs/kh-http-proxy', version: '0.1.2-rc.1' },
       '0.1.2-rc.1',
     )).toBeUndefined()
   })
 
   it('leaves other sequences to their own version lines', () => {
-    expect(checkKhFamilyVersion({ name: '@deepseek-ai/cordis', version: '4.0.1' }, '0.1.2-rc.1')).toBeUndefined()
-    expect(checkKhFamilyVersion(
+    expect(checkDshFamilyVersion({ name: '@deepseek-ai/cordis', version: '4.0.1' }, '0.1.2-rc.1')).toBeUndefined()
+    expect(checkDshFamilyVersion(
       { name: '@deepseek-ai/node-addon-system', version: '0.1.1' },
       '0.1.2-rc.1',
     )).toBeUndefined()
-    expect(checkKhFamilyVersion({ version: '0.1.2-alpha.5' }, '0.1.2-rc.1')).toBeUndefined()
+    expect(checkDshFamilyVersion({ version: '0.1.2-alpha.5' }, '0.1.2-rc.1')).toBeUndefined()
   })
 })
 
 describe('package payload constraints', () => {
+  it.each(['generator', 'api-extractor'])('accepts the standard NPM manifest for Typert %s', (name) => {
+    const dir = `packages/typert/${name}`
+    const manifest = JSON.parse(readFileSync(new URL(`../${dir}/package.json`, import.meta.url), 'utf8')) as WorkspaceManifest['manifest']
+    expect(checkWorkspaceManifest({ dir, manifest })).toEqual([])
+  })
+
+  it('rejects a private source-only API Extractor manifest through the standard package checks', () => {
+    const dir = 'packages/typert/api-extractor'
+    const manifest = JSON.parse(readFileSync(new URL(`../${dir}/package.json`, import.meta.url), 'utf8')) as { name: string; version: string }
+    expect(checkWorkspaceManifest({ dir, manifest: {
+      name: manifest.name,
+      version: manifest.version,
+      private: true,
+      type: 'module',
+      exports: { '.': './src/index.ts', './src/*': './src/*' },
+      files: ['src'],
+      devDependencies: { '@deepseek-ai/cordis': 'workspace:~' },
+    } })).toEqual([
+      expect.stringContaining('release member must not set "private": true'),
+      expect.stringContaining('release member must set publishConfig.access to "public"'),
+      expect.stringContaining('release member repository must use'),
+      expect.stringContaining('@deepseek-ai/cordis must be a peerDependency'),
+      expect.stringContaining('package.json must set "main": "lib/index.js"'),
+      expect.stringContaining('package.json must set "types": "lib/types/index.d.ts"'),
+      expect.stringContaining('package.json exports["."].types must be "./lib/types/index.d.ts"'),
+      expect.stringContaining('package.json exports["."].default must be "./lib/index.js"'),
+      expect.stringContaining('package.json files must be'),
+    ])
+  })
+
   it.each([
     ['./art/icon.svg', ['art/icon.svg']],
     [{ import: './art/icon.svg', default: './art/fallback.svg' }, ['art/icon.svg', 'art/fallback.svg']],
     [['./art/icon.svg', './art/icon.svg'], ['art/icon.svg']],
   ] as const)('includes exported icon targets in the canonical payload: %j', (icon, expected) => {
-    expect(expectedKhPackageFiles({ exports: { './icon': icon } })).toEqual([...expected, 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src'])
+    expect(expectedDshPackageFiles({ exports: { './icon': icon } })).toEqual([...expected, 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src'])
   })
 
   it.each(['icon.svg', './icon.svg'])('includes and deduplicates manifest icon %s', (icon) => {
-    expect(expectedKhPackageFiles({ icon, exports: { './icon': './icon.svg' } })).toEqual(['icon.svg', 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src'])
+    expect(expectedDshPackageFiles({ icon, exports: { './icon': './icon.svg' } })).toEqual(['icon.svg', 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src'])
   })
 
   it('includes manifest, root, and subpath icon targets', () => {
-    expect(expectedKhPackageFiles({ icon: './legacy.svg', exports: { './icon': './fallback.svg', './search/icon': './search.svg' } })).toEqual([
+    expect(expectedDshPackageFiles({ icon: './legacy.svg', exports: { './icon': './fallback.svg', './search/icon': './search.svg' } })).toEqual([
       'legacy.svg', 'fallback.svg', 'search.svg', 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src',
     ])
   })
@@ -337,12 +367,12 @@ describe('package payload constraints', () => {
   it.each([
     { exports: { './locale/*.json': './locale/*.json' }, resources: ['locale/*.json'] },
     { exports: { './search/locale/*.json': './resources/search/*.json' }, resources: ['resources/search/*.json'] },
-    { exports: { './locale/en.json': './locale/en.json' }, resources: ['locale/en.json'] },
+    { exports: { './locale/en.json': './locale/en.json', './locale/zh.json': './locale/zh.json' }, resources: ['locale/en.json', 'locale/zh.json'] },
     { exports: { './locale/*.json': { default: './locale/*.json' } }, resources: ['locale/*.json'] },
     { exports: { './locale/*.json': './locale/*.json', './search/locale/*.json': './locale/*.json' }, resources: ['locale/*.json'] },
     { exports: { './search/locale/*.json': './z/*.json', './locale/*.json': './a/*.json' }, resources: ['a/*.json', 'z/*.json'] },
   ])('includes declared locale resources in the canonical payload: $exports', ({ exports, resources }) => {
-    expect(expectedKhPackageFiles({ name: '@kinetick-labs/kh-localized', exports })).toEqual([
+    expect(expectedDshPackageFiles({ name: '@kinetick-labs/kh-localized', exports })).toEqual([
       ...resources, 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src',
     ])
   })
@@ -374,34 +404,30 @@ describe('package payload constraints', () => {
     } })).toContainEqual(expect.stringContaining('package.json files must be'))
   })
 
-  it('publishes the pi-ai provider row plugin and its locale resources under the package\'s provider subpath', () => {
-    const dir = 'packages/llm/llm-pi-ai'
+  it.each([
+    ['packages/llm/auxiliary-model', 'slot', 'slot'],
+    ['packages/llm/llm-pi-ai', 'provider', 'provider-row'],
+    ['packages/mcp/mcp-manager', 'server', 'server-row'],
+  ])('publishes the %s/%s Loader entry and its locale resources', (dir, subpath, entry) => {
     const manifest = JSON.parse(readFileSync(new URL(`../${dir}/package.json`, import.meta.url), 'utf8')) as WorkspaceManifest['manifest']
     const errorsWith = (change: Partial<WorkspaceManifest['manifest']>): string[] =>
       checkWorkspaceManifest({ dir, manifest: { ...manifest, ...change } })
-    const without = (file: string): string[] => manifest.files!.filter(listed => listed !== file)
     expect(errorsWith({})).toEqual([])
-    expect(errorsWith({ files: without('lib/provider-row.js') })).toContainEqual(expect.stringContaining('package.json files must be'))
-    expect(errorsWith({ files: without('locale/provider/*.json') })).toContainEqual(expect.stringContaining('package.json files must be'))
-    expect(errorsWith({ exports: { ...manifest.exports, './provider': { types: './lib/types/provider-row.d.ts', default: './lib/index.js' } } }))
-      .toContainEqual(expect.stringContaining('exports["./provider"] must expose'))
-    expect(errorsWith({ exports: { ...manifest.exports, './provider/locale/*.json': './locale/*.json' } }))
-      .toContainEqual(expect.stringContaining('exports["./provider/locale/*.json"] must be'))
-  })
-
-  it('publishes the MCP server row plugin and its locale resources under the manager package\'s server subpath', () => {
-    const dir = 'packages/mcp/mcp-manager'
-    const manifest = JSON.parse(readFileSync(new URL(`../${dir}/package.json`, import.meta.url), 'utf8')) as WorkspaceManifest['manifest']
-    const errorsWith = (change: Partial<WorkspaceManifest['manifest']>): string[] =>
-      checkWorkspaceManifest({ dir, manifest: { ...manifest, ...change } })
-    const without = (file: string): string[] => manifest.files!.filter(listed => listed !== file)
-    expect(errorsWith({})).toEqual([])
-    expect(errorsWith({ files: without('lib/server-row.js') })).toContainEqual(expect.stringContaining('package.json files must be'))
-    expect(errorsWith({ files: without('locale/server/*.json') })).toContainEqual(expect.stringContaining('package.json files must be'))
-    expect(errorsWith({ exports: { ...manifest.exports, './server': { types: './lib/types/server-row.d.ts', default: './lib/index.js' } } }))
-      .toContainEqual(expect.stringContaining('exports["./server"] must expose'))
-    expect(errorsWith({ exports: { ...manifest.exports, './server/locale/*.json': './locale/*.json' } }))
-      .toContainEqual(expect.stringContaining('exports["./server/locale/*.json"] must be'))
+    for (const omitted of [`lib/${entry}.js`, `locale/${subpath}/*.json`]) {
+      expect(errorsWith({ files: manifest.files!.filter(file => file !== omitted) }))
+        .toContainEqual(expect.stringContaining('package.json files must be'))
+    }
+    const key = `./${subpath}`
+    for (const invalid of [
+      { types: `./lib/types/${entry}.d.ts`, default: './lib/index.js' },
+      { types: './lib/types/index.d.ts', default: `./lib/${entry}.js` },
+    ]) {
+      expect(errorsWith({ exports: { ...manifest.exports, [key]: invalid } }))
+        .toContainEqual(expect.stringContaining(`exports["${key}"] must expose`))
+    }
+    const locale = `${key}/locale/*.json`
+    expect(errorsWith({ exports: { ...manifest.exports, [locale]: './locale/*.json' } }))
+      .toContainEqual(expect.stringContaining(`exports["${locale}"] must be`))
   })
 
   it('publishes the directory of each locale detail document after the locale resources', () => {
@@ -410,16 +436,16 @@ describe('package payload constraints', () => {
     mkdirSync(join(dir, 'docs/guide'), { recursive: true })
     mkdirSync(join(dir, 'locale'))
     writeFileSync(join(dir, 'docs/DETAIL.md'), '')
-    writeFileSync(join(dir, 'docs/guide/DETAIL.en.md'), '')
+    writeFileSync(join(dir, 'docs/guide/DETAIL.zh.md'), '')
     writeFileSync(join(dir, 'docs/DETAIL.fr.md'), '')
     writeFileSync(join(dir, 'locale/en.json'), JSON.stringify({ meta: { title: 'T', detail: 'docs/DETAIL.md' } }))
-    writeFileSync(join(dir, 'locale/en.json'), JSON.stringify({ meta: { title: 'T', detail: 'docs/guide/DETAIL.en.md' } }))
+    writeFileSync(join(dir, 'locale/zh.json'), JSON.stringify({ meta: { title: 'T', detail: 'docs/guide/DETAIL.zh.md' } }))
     writeFileSync(join(dir, 'locale/fr.json'), JSON.stringify({ meta: { title: 'T', detail: 'docs/DETAIL.fr.md' } }))
     writeFileSync(join(dir, 'locale/de.json'), JSON.stringify({ meta: { title: 'T' } }))
     writeFileSync(join(dir, 'locale/ja.json'), '{')
     const detailFiles = detailDocumentFiles(dir)
     expect(detailFiles).toEqual(['docs'])
-    expect(expectedKhPackageFiles({ exports: { './locale/*.json': './locale/*.json' } }, detailFiles)).toEqual([
+    expect(expectedDshPackageFiles({ exports: { './locale/*.json': './locale/*.json' } }, detailFiles)).toEqual([
       'locale/*.json', 'docs', 'lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src',
     ])
   })
@@ -453,12 +479,12 @@ describe('package payload constraints', () => {
   })
 
   it('does not infer locale payloads from unrelated or non-JSON exports', () => {
-    expect(expectedKhPackageFiles({
+    expect(expectedDshPackageFiles({
       exports: {
         './config.json': './config.json',
         './locale/README.md': './locale/README.md',
         './locale/en.json': './metadata.js',
-        './locale/es.json': null,
+        './locale/zh.json': null,
         './locale/fr.json': { types: './locale/fr.d.ts' },
       },
     })).toEqual(['lib/index.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src'])
@@ -491,7 +517,7 @@ describe('package payload constraints', () => {
   })
 
   it('includes a declared profile patch without a package-name allowlist', () => {
-    expect(expectedKhPackageFiles({
+    expect(expectedDshPackageFiles({
       name: '@kinetick-labs/kh-private-profile',
       kh: { bundle: { patch: './cordis.patch.yml' } },
     })).toEqual([
@@ -502,7 +528,7 @@ describe('package payload constraints', () => {
       'lib/**/*.js.map',
       'src',
     ])
-    expect(expectedKhPackageFiles({
+    expect(expectedDshPackageFiles({
       name: '@kinetick-labs/kh-private-profile',
       kh: { bundle: { patch: ['./cordis.patch.yml', './layers/web.patch.yml'] } },
     })).toEqual([
@@ -528,7 +554,7 @@ describe('package payload constraints', () => {
     { './assets/*': './lib/assets/*' },
     { './assets/*': { default: './lib/assets/*' } },
   ])('publishes built package assets after the browser Client entries: %j', (assets) => {
-    expect(expectedKhPackageFiles({
+    expect(expectedDshPackageFiles({
       exports: {
         './client': { types: './lib/types/client/index.d.ts', node: './lib/client.node.js', default: './lib/client.js' },
         './loader': './lib/loader.js',
@@ -546,7 +572,7 @@ describe('package payload constraints', () => {
     { './assets/*': { types: './lib/assets/*' } },
     { './assets/extra': './lib/assets/*' },
   ])('does not publish package assets without the exact asset export target: %j', (assets) => {
-    expect(expectedKhPackageFiles({ exports: { './client': './lib/client.js', ...assets } }))
+    expect(expectedDshPackageFiles({ exports: { './client': './lib/client.js', ...assets } }))
       .toEqual(['lib/index.js', 'lib/client.js', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src'])
   })
 
@@ -652,8 +678,8 @@ it('requires Node profile configuration and both execution bootstraps in the pub
   const dir = 'packages/ptc-runtime/ptc-runtime-node'
   const manifest = JSON.parse(readFileSync(new URL(`../${dir}/package.json`, import.meta.url), 'utf8')) as WorkspaceManifest['manifest']
   expect(checkWorkspaceManifest({ dir, manifest })).toEqual([])
-  for (const omitted of ['lib/configuration.js', 'lib/process.js', 'lib/persistent-process.js']) {
-    const files = expectedKhPackageFiles(manifest).filter(file => file !== omitted)
+  for (const omitted of ['lib/process.js', 'lib/persistent-process.js']) {
+    const files = expectedDshPackageFiles(manifest).filter(file => file !== omitted)
     expect(checkWorkspaceManifest({ dir, manifest: { ...manifest, files } }))
       .toEqual([expect.stringContaining('package.json files must be')])
   }
@@ -701,7 +727,7 @@ it('requires the OAR license while rejecting unrelated payload files', () => {
     'icon.svg', 'locale/*.json', 'lib/index.js',
     'LICENSE-OAR', 'lib/types/**/*.d.ts', 'lib/types/**/*.d.ts.map', 'lib/**/*.js.map', 'src',
   ]
-  expect(expectedKhPackageFiles(manifest)).toEqual(files)
+  expect(expectedDshPackageFiles(manifest)).toEqual(files)
   expect(checkWorkspaceManifest({ dir, manifest })).toEqual([])
   for (const invalidFiles of [
     files.filter(file => file !== 'LICENSE-OAR'),

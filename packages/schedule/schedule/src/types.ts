@@ -8,7 +8,7 @@ import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import type { Branded } from '@kinetick-labs/kh-brand'
 import type {} from '@kinetick-labs/kh-typert-protocol'
 // Type-only: the Workspace registry's archive-admission family map this plugin merges `schedule` into.
-import type {} from '@kinetick-labs/kh-workspace/types'
+import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
 
 /** Stable globally unique reminder identity. */
 export type ScheduleId = Branded<'ScheduleId'>
@@ -343,7 +343,15 @@ export type ScheduleTiming =
 
 /** Values used when a target creates a Session. */
 export interface ScheduleSessionCreateSpec {
-  /** Project directory of the created Session, which joins the Workspace registered there; omission uses the Host project directory. */
+  /**
+   * Project of the created Session, which starts in the main directory of the project's environment and belongs to
+   * the project. A delivery fails while no project has this id. Not accepted together with `cwd`.
+   */
+  readonly workspaceId?: WorkspaceId
+  /**
+   * Directory of a created Session that belongs to no project; no project is looked up by it. Omission of both
+   * this and `workspaceId` uses the Host project directory.
+   */
   readonly cwd?: string
   /** Agent preset of the created Session; omission uses the default preset. */
   readonly agentPreset?: string

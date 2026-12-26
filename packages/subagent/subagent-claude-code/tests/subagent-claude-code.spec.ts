@@ -429,7 +429,6 @@ describe('task admission and package contracts', () => {
       name: 'claude-code',
       capabilities: {
         agentPreset: false,
-        outputSchema: false,
         depthLimit: false,
       },
       inheritsParentContext: false,

@@ -1,14 +1,7 @@
 /**
- * jsdom slot test runtime: a real small runtime — Cordis `Context`, the
- * renderer-owned `SlotRegistry`, the `ui-session` adapter, the
- * `ui-session-status` table, and the UI renderer — assembled around
- * test-owned session/workspace doubles and fail-loud file-upload and reading-mark stubs, so feature specs exercise
- * declaration, registration, scope, store, inject, rendering, updates, and
- * disposal without hand-building the machinery per suite.
- *
- * Not part of the product plugin graph (no `kh.client`); feature packages
- * depend on it in devDependencies only. It copies no SlotCore/renderer/store
- * machinery — everything mounts the production implementations.
+ * Assembles the production slot registry and renderer around test-owned Session and workspace doubles in
+ * jsdom. Keep this runtime out of the product plugin graph.
+ * @see [Setting up a feature spec](../README.md#setting-up-a-feature-spec)
  * @module @kinetick-labs/kh-client-test-runtime
  */
 /* oxlint-disable typescript/no-redundant-type-constituents --
@@ -26,8 +19,12 @@ import type { BoundFunctions } from '@testing-library/dom'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { bindSnapshotSelector as bindRendererSnapshotSelector } from '@kinetick-labs/kh-client-ui-renderer/src/client/bind.ts'
 import { createSlotRenderer as createRenderer } from '@kinetick-labs/kh-client-ui-renderer/src/client/scoped-slots.tsx'
-import { apply as applyUiSession, inject as uiSessionInject } from '@kinetick-labs/kh-client-ui-session/client'
-import { apply as applySessionStatus, inject as sessionStatusInject } from '@kinetick-labs/kh-client-ui-session-status/client'
+import {
+  apply as applyUiSession, inject as uiSessionInject,
+} from '@kinetick-labs/kh-client-ui-session/client'
+import {
+  apply as applySessionStatus, inject as sessionStatusInject,
+} from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'

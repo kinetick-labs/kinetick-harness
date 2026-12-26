@@ -1,10 +1,10 @@
 /** Locale-owned native command-management states. */
 
 import { expect, it } from 'vitest'
-import { en } from '../src/locale.ts'
+import { en, zh } from '../src/locale.ts'
 import { presentCommandManagement } from '../src/command-management.ts'
 
-it.each([en])('shows installation, repair/removal and shadowed command locations', (messages) => {
+it.each([en, zh])('shows installation, repair/removal and shadowed command locations', (messages) => {
   const destination = '/usr/local/bin/kh'
   const missing = presentCommandManagement({ managed: false, available: false, destination }, messages, 'darwin')
   expect(missing.buttons).toEqual([messages.cliCommandInstall, messages.cancel])
@@ -21,11 +21,17 @@ it.each([en])('shows installation, repair/removal and shadowed command locations
 })
 
 it.each([
-  ['darwin', 'en-US', en],
-  ['win32', 'en-US', en],
+  ['darwin', 'en-US', en], ['darwin', 'zh-CN', zh],
+  ['linux', 'en-US', en], ['linux', 'zh-CN', zh],
+  ['win32', 'en-US', en], ['win32', 'zh-CN', zh],
 ] as const)('records command status on %s in %s', async (platform, language, messages) => {
-  const destination = platform === 'darwin' ? '/usr/local/bin/kh' : 'C:\\Users\\user\\AppData\\Local\\Programs\\Kinetick Harness\\resources\\runtime\\cli\\bin\\kh.cmd'
-  const other = platform === 'darwin' ? '/opt/homebrew/bin/kh' : 'C:\\Program Files\\nodejs\\kh.cmd'
+  const destination = {
+    darwin: '/usr/local/bin/kh',
+    linux: '/home/user/.local/bin/kh',
+    win32: 'C:\\Users\\user\\AppData\\Local\\Programs\\Kinetick Harness\\resources\\runtime\\cli\\bin\\kh.cmd',
+  }[platform]
+  const other = platform === 'win32' ? 'C:\\Program Files\\nodejs\\kh.cmd' : '/opt/homebrew/bin/kh'
+  const image = platform === 'linux' ? { appImage: '/home/测试/Downloads/$& beta.AppImage' } : {}
   const states = [
     { managed: false, available: false, destination },
     { managed: true, available: true, destination, activeCommand: destination },
@@ -34,6 +40,6 @@ it.each([
     { managed: false, available: false, destination, selectionUnknown: true },
   ]
   await expect(JSON.stringify({
-    dialogs: states.map(state => presentCommandManagement(state, messages, platform)),
+    dialogs: states.map(state => presentCommandManagement({ ...state, ...image }, messages, platform)),
   }, null, 2) + '\n').toMatchFileSnapshot(`./expected/command-management-${platform}-${language}.json`)
 })

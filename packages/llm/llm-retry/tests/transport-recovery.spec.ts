@@ -5,14 +5,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import type { MockLlmBehavior, MockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import { startMockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import * as Retry from '../src/index.ts'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 let context: Context | undefined
@@ -55,7 +55,7 @@ async function harness(
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
-  await ctx.plugin(KinetickAuth)
+  await ctx.plugin(DeepSeekAuth)
   await ctx.plugin(LlmDeepSeek, {
     baseURL,
     streamIdleTimeoutMs: options.streamIdleTimeoutMs ?? 1_000,
@@ -101,11 +101,11 @@ async function unusedPort(): Promise<number> {
   return port
 }
 
-describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
+describe('bounded retry through the real DeepSeek HTTP/SSE adapter', () => {
   it('recovers from a true refused connection after the endpoint starts during backoff', async () => {
     const port = await unusedPort()
     context = await harness(`http://127.0.0.1:${port}`, { initialDelayMs: 100 })
-    const agent = await context.agentLoop.create(brandString<SessionId>('wire-refused'), {
+    const agent = await createTestAgent(context, brandString<SessionId>('wire-refused'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -140,7 +140,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
       successText: 'recovered response',
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(brandString<SessionId>(`wire-${behavior}`), {
+    const agent = await createTestAgent(context, brandString<SessionId>(`wire-${behavior}`), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -171,7 +171,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
       successText: 'recovered from empty',
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(brandString<SessionId>('wire-empty'), {
+    const agent = await createTestAgent(context, brandString<SessionId>('wire-empty'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -199,7 +199,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
       chunkSize: 100,
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(brandString<SessionId>('wire-partial-eof'), {
+    const agent = await createTestAgent(context, brandString<SessionId>('wire-partial-eof'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -213,7 +213,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
     expect(agent.session.snapshotEvents().some(event => event.type === 'llm/retry')).toBe(false)
     expect(agent.session.snapshotEvents().at(-1)).toMatchObject({
       type: 'turn/end',
-      data: { reason: { kind: 'error', error: { message: 'Kinetick Messages stream ended before message_stop', code: 'STREAM_CLOSED' } } },
+      data: { reason: { kind: 'error', error: { message: 'DeepSeek Messages stream ended before message_stop', code: 'STREAM_CLOSED' } } },
     })
   })
 
@@ -247,7 +247,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
     // the stalled attempt and the mock server's immediate successful response.
     context = await harness(server.baseURL, { streamIdleTimeoutMs: 1_000 })
     phase = 'creating agent'
-    const agent = await context.agentLoop.create(brandString<SessionId>('wire-stall'), {
+    const agent = await createTestAgent(context, brandString<SessionId>('wire-stall'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -282,7 +282,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
       ))
     })
     context = await harness(server.baseURL, { streamIdleTimeoutMs: 1_000 })
-    const agent = await context.agentLoop.create(brandString<SessionId>('wire-ignored-abort'), {
+    const agent = await createTestAgent(context, brandString<SessionId>('wire-ignored-abort'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -301,7 +301,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
       apiKey: 'mock-key',
     })
     context = await harness(server.baseURL)
-    const agent = await context.agentLoop.create(brandString<SessionId>('wire-exhausted'), {
+    const agent = await createTestAgent(context, brandString<SessionId>('wire-exhausted'), {
       provider: 'deepseek-official',
       model: 'mock-model',
     })
@@ -317,7 +317,7 @@ describe('bounded retry through the real Kinetick HTTP/SSE adapter', () => {
       data: { reason: { kind: 'error', error: { code: 'TRANSPORT' } } },
     })
     if (end?.type === 'turn/end' && end.data.reason.kind === 'error') {
-      expect(end.data.reason.error.message).toBe('Kinetick Messages transport failed')
+      expect(end.data.reason.error.message).toBe('DeepSeek Messages transport failed')
     }
   })
 })

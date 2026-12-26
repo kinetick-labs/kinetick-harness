@@ -9,17 +9,64 @@
  * fixtures and rewrites expected outputs.
  */
 
-import {existsSync} from 'node:fs'
-import {cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile} from 'node:fs/promises'
-import {tmpdir} from 'node:os'
-import {basename, delimiter, join} from 'node:path'
-import {fileURLToPath} from 'node:url'
-import {describe, expect, it} from 'vitest'
-import {assertPersistedSessionVersion, assertSessionFixtureVersion, captureExpectedWorkspaceSnapshot, captureWorkspaceSnapshot, normalizeSessionFormatMetadata, normalizeSessionLog, normalizeSessionSnapshots, normalizeStdout, normalizedHeaders, normalizedSystemPrompts, normalizedToolSchemas, parseSnapshotManifest, parseToolSchemasSnapshot, redactSessionSnapshotIds, refreshFixtureReplacements, reconcileCatalogCreationTimes, REPLAY_CREDENTIAL_ENV, restorePinnedToolSchemas, scrubModelRequestBulk, scrubSessionSnapshot, scrubSystemPrompts, sessionFixtureName, systemPromptPrecedesRequests, sessionFixtureNames, sessionHeaderVersion, writerSnapshotName, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd, writesCurrentSessionFixtures, materializeProfilePatch, formatSystemPromptSnapshot, formatToolSchemasSnapshot, latestPersistedSessionPaths, type HarvestedLog, type NormalizeContext, type SnapshotManifest, type WorkspaceSnapshotEntry} from '@kinetick-labs/kh-session-snapshot'
-import {KinetickHarness, type HarnessNotification, type NotificationSubscription, type RunResult, type SdkPromptContentBlock, type SdkUserQuestionRequest, type SdkUserQuestionResult} from '@kinetick-labs/kh-sdk-client'
-import {SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
-import {deriveReplayScript, parseSessionLog} from '@kinetick-labs/kh-llm-replay'
-import {startHttpMcpFixture} from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
+import { existsSync } from 'node:fs'
+import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { basename, delimiter, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import {
+  assertPersistedSessionVersion,
+  assertSessionFixtureVersion,
+  captureExpectedWorkspaceSnapshot,
+  captureWorkspaceSnapshot,
+  normalizeSessionFormatMetadata,
+  normalizeSessionLog,
+  normalizeSessionSnapshots,
+  normalizeStdout,
+  normalizedHeaders,
+  normalizedSystemPrompts,
+  normalizedToolSchemas,
+  parseSnapshotManifest,
+  parseToolSchemasSnapshot,
+  redactSessionSnapshotIds,
+  refreshFixtureReplacements,
+  reconcileCatalogCreationTimes,
+  REPLAY_CREDENTIAL_ENV,
+  restorePinnedToolSchemas,
+  scrubModelRequestBulk,
+  scrubSessionSnapshot,
+  scrubSystemPrompts,
+  sessionFixtureName,
+  systemPromptPrecedesRequests,
+  sessionFixtureNames,
+  sessionHeaderVersion,
+  writerSnapshotName,
+  stabilizeFixtureMessageIds,
+  stabilizeRefreshLog,
+  tokenizeSessionFixtureCwd,
+  writesCurrentSessionFixtures,
+  materializeProfilePatch,
+  formatSystemPromptSnapshot,
+  formatToolSchemasSnapshot,
+  latestPersistedSessionPaths,
+  type HarvestedLog,
+  type NormalizeContext,
+  type SnapshotManifest,
+  type WorkspaceSnapshotEntry,
+} from '@kinetick-labs/kh-session-snapshot'
+import {
+  KinetickHarness,
+  type HarnessNotification,
+  type NotificationSubscription,
+  type RunResult,
+  type SdkPromptContentBlock,
+  type SdkUserQuestionRequest,
+  type SdkUserQuestionResult,
+} from '@kinetick-labs/kh-sdk-client'
+import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
+import { deriveReplayScript, parseSessionLog } from '@kinetick-labs/kh-llm-replay'
+import { startHttpMcpFixture } from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
 
 const corpusRoot = fileURLToPath(new URL('../', import.meta.url))
 
@@ -127,7 +174,6 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
   'team-default-enabled': {
     expectedFinalResponse: 'TEAM_CONFIG_OK',
     patches: [
-      fileURLToPath(new URL('../../apps/cli/config/examples/team-mode.yml', import.meta.url)),
       fileURLToPath(new URL('./team-default-enabled/capture.cordis.yml', import.meta.url)),
     ],
     modelRequestsFile: 'team-requests.jsonl',
@@ -145,7 +191,6 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
       excludes: ['Current Kinetick Harness implementation checkout:', 'Current Kinetick Harness Web GUI URL:'],
     },
   },
-  'desktop-ptc-context': { expectedFinalResponse: 'SDK snapshot OK' },
   'desktop-ptc-context-scoped': {
     expectedFinalResponse: 'SDK snapshot OK',
     patches: [fileURLToPath(new URL('./desktop-ptc-context-scoped/runtime.cordis.yml', import.meta.url))],
@@ -211,21 +256,9 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
   'tool-scheduler-recovery': {
     patches: [fileURLToPath(new URL('./tool-scheduler-recovery/runtime.cordis.yml', import.meta.url))],
   },
-  'tool-error-details': {
-    patches: [fileURLToPath(new URL('./tool-error-details/runtime.cordis.yml', import.meta.url))],
-    expectedFinalResponse: 'ERROR_DETAILS_OK',
-  },
   'tool-error-details-scoped': {
     patches: [fileURLToPath(new URL('./tool-error-details-scoped/runtime.cordis.yml', import.meta.url))],
     expectedFinalResponse: 'ERROR_DETAILS_OK',
-  },
-  'ptc-cancel': {
-    patches: [fileURLToPath(new URL('./ptc-cancel/runtime.cordis.yml', import.meta.url))],
-  },
-  'ptc-turn': {
-    patches: [fileURLToPath(new URL('./ptc-turn/runtime.cordis.yml', import.meta.url))],
-    expectedFinalResponse: 'CODE_ONE+CODE_TWO',
-    expectedTools: { run_code: ['code', 'description'] },
   },
   'ptc-cancel-scoped': {
     patches: [fileURLToPath(new URL('./ptc-cancel-scoped/runtime.cordis.yml', import.meta.url))],
@@ -251,7 +284,7 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
     environment: { KH_SNAPSHOT_HUMAN_STEER: '1' },
   },
   'subagent-kh-sdk-diagnostic': {
-    expectedFinalResponse: 'PARENT_OBSERVED_KH_SDK_DIAGNOSTIC',
+    expectedFinalResponse: 'PARENT_OBSERVED_DSH_SDK_DIAGNOSTIC',
     environment: { KH_TEST_CHILD_PATCH: khSdkDiagnosticChildPatch },
   },
   'persistent-tools': {
@@ -775,6 +808,7 @@ function authoredPatches(scenario: CorpusScenario, replaying: boolean): string[]
     join(base.dir, 'cordis.yml'),
     ...owner === base && !replaying ? [] : [join(owner.dir, replaying ? 'cordis.snapshot.yml' : 'cordis.yml')],
     join(base.dir, 'model.cordis.yml'),
+    join(import.meta.dirname, 'headless-prompt.patch.yml'),
   ]
 }
 
@@ -801,6 +835,12 @@ async function runScenario(scenario: CorpusScenario): Promise<{
   const cwd = await realpath(await mkdtemp(join(workspaceParent, workspacePrefix)))
   if (fixedWidthCwd) expect(JSON.stringify(cwd)).toHaveLength(192)
   const khHome = join(cwd, '.kh')
+  if (scenario.name === 'team-default-enabled') {
+    // Start with the profile preference the Team switch persists.
+    const profile = join(khHome, 'profiles', scenario.manifest.profile)
+    await mkdir(profile, { recursive: true })
+    await cp(new URL('../../apps/cli/config/examples/team-mode.yml', import.meta.url), join(profile, 'cordis.patch.yml'))
+  }
   const sessionsRoot = join(khHome, 'sessions')
   const replayFixtures = recording ? [] : await hydrateReplayFixtures(scenario, cwd)
   const fixtureContents = await Promise.all((await fixtureFiles(scenario)).map(file => readFile(file, 'utf8')))
@@ -1108,8 +1148,8 @@ async function runScenario(scenario: CorpusScenario): Promise<{
 }
 
 /** Order logs parent-first, children by creation time (fixture layout order). */
-function orderLogs(logs: PersistedLog[], expectedCount: number, separateKhSdkChild: boolean): PersistedLog[] {
-  if (separateKhSdkChild) {
+function orderLogs(logs: PersistedLog[], expectedCount: number, separateDshSdkChild: boolean): PersistedLog[] {
+  if (separateDshSdkChild) {
     expect(logs).toHaveLength(expectedCount)
     return logs
   }
@@ -1526,7 +1566,8 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
           source: { ...(initialMessages[0]?.source as JsonObject), reset: true },
         })
         expect(continuationMessages[0]?.id).not.toBe(initialMessages[0]?.id)
-        expect(summaryMessages.slice(0, -1)).toEqual(initialMessages)
+        expect(summaryMessages.slice(0, -2)).toEqual(initialMessages)
+        expect(summaryMessages.at(-2)).toMatchObject({ role: 'assistant', content: [{ type: 'text', text: 'SDK_COMPACT_READY' }] })
         expect(summaryMessages.at(-1)).toMatchObject({ role: 'user', content: [{
           type: 'text', text: expect.stringContaining('CONTEXT CHECKPOINT COMPACTION'),
         }] })
@@ -1535,17 +1576,17 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
         const texts = continuationBlocks.flatMap(block => block.type === 'text' ? [block.text] : [])
         expect(texts).not.toContain('/compact')
         expect(texts).not.toContain(done?.data.text)
-        expect(texts).toContain('SDK_COMPACT_READY')
+        // The checkpoint replaces the reply and quotes it as recent dialogue.
+        expect(texts).not.toContain('SDK_COMPACT_READY')
+        expect(texts.join('\n')).toContain('[Assistant] SDK_COMPACT_READY')
       }
-      if (scenario.name === 'ptc-cancel' || scenario.name === 'ptc-cancel-scoped') {
+      if (scenario.name === 'ptc-cancel-scoped') {
         const events = results.flatMap(result => result.events)
         expect(events.find(event => event.type === 'tool/result')).toMatchObject({ data: {
           message: {
             toolCallId: 'ptc-cancel',
             isError: true,
-            content: [{ type: 'text', text: scenario.name === 'ptc-cancel'
-              ? 'Error: tool call aborted'
-              : 'Error: tool call aborted: execution canceled; retained variables were preserved' }],
+            content: [{ type: 'text', text: 'Error: tool call aborted: execution canceled; retained variables were preserved' }],
           },
           error: { name: 'AbortError', code: 'ABORTED' },
         } })
@@ -1678,7 +1719,7 @@ describe('TypeScript SDK snapshots over the jsonrpc runtime', () => {
           message: { content: [{ type: 'text', text: expect.stringContaining('subagent limit reached (active child limit: 1)') }], isError: true },
         } })
       }
-      if (scenario.name === 'tool-error-details' || scenario.name === 'tool-error-details-scoped') {
+      if (scenario.name === 'tool-error-details-scoped') {
         const events = results.flatMap(result => result.events)
         const headers = events.filter(event => event.type === 'request/header')
           .map(event => (event.data.header as { tools: { name: string }[] }).tools.map(tool => tool.name))

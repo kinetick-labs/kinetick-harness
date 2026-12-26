@@ -21,7 +21,7 @@ import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts
 import { connectFreshWorkspace, newEnglishPage, openSettings, saveFailureShot } from './support.ts'
 
 const OVERLAY_TEMPLATE = fileURLToPath(new URL('./fixtures/deepseek-chat-import-account/cordis.patch.yml', import.meta.url))
-const TOKEN = 'kh_account_import_test'
+const TOKEN = 'dsh_account_import_test'
 /** Authorization code the double hands to the Host callback. */
 const CODE = 'account-import-code'
 const ROUTE_TITLE = 'Bus to the city museum'
@@ -176,10 +176,10 @@ it('refreshes the Session list after account import and shows both titles after 
     await openSettings(page, 'en')
     const settings = page.getByRole('dialog', { name: 'Settings' })
     await settings.getByRole('button', { name: 'General', exact: true }).click()
-    await settings.getByText('Import Kinetick chats', { exact: true }).waitFor({ timeout: 15_000 })
+    await settings.getByText('Import DeepSeek chats', { exact: true }).waitFor({ timeout: 15_000 })
     await settings.getByRole('button', { name: 'Import', exact: true }).click()
 
-    const dialog = page.getByRole('dialog', { name: 'Import Kinetick chats', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Import DeepSeek chats', exact: true })
     // The Host has the account service and the page has the account UI, so the dialog offers the account and,
     // with a stored sign-in, opens on it.
     await expect.poll(() => dialog.getByRole('tab', { selected: true }).textContent(), { timeout: 15_000 }).toBe('From account')
@@ -279,11 +279,11 @@ it('stays in the import dialog while the account signs in from it', async () => 
     // Signed out, Settings has no Account section, so it opens on General; no section is chosen by hand.
     await openSettings(page, 'en')
     const settings = page.getByRole('dialog', { name: 'Settings' })
-    await settings.getByText('Import Kinetick chats', { exact: true }).waitFor({ timeout: 15_000 })
+    await settings.getByText('Import DeepSeek chats', { exact: true }).waitFor({ timeout: 15_000 })
     expect(await settings.getByRole('button', { name: 'Account', exact: true }).count()).toBe(0)
     await settings.getByRole('button', { name: 'Import', exact: true }).click()
 
-    const dialog = page.getByRole('dialog', { name: 'Import Kinetick chats', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Import DeepSeek chats', exact: true })
     await expect.poll(() => dialog.getByRole('tab', { selected: true }).textContent(), { timeout: 15_000 }).toBe('From account')
     expect(await dialog.getByRole('button', { name: 'Import', exact: true }).isDisabled()).toBe(true)
     // The double approves in the tab the page opens; the Account section then joins Settings ahead of General.

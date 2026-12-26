@@ -5,6 +5,7 @@ description: "The pi-ai 1.10.0 catalog removes 39 chat model entries, lowers six
 
 # pi-ai 1.10.0 model catalog changes
 
+
 ## Change
 
 Upgrading pi-ai from 1.9.0 to 1.10.0 removes the following entries from the built-in chat catalog. KH reports missing entries in stored `modelOverrides` and rejects new overrides for these IDs.
@@ -12,7 +13,7 @@ Upgrading pi-ai from 1.9.0 to 1.10.0 removes the following entries from the buil
 | Provider | Removed model IDs |
 |---|---|
 | `github-copilot` | `claude-fable-5`, `gemini-3.8-flash`, `gemini-4-argon`, `kimi-k3`, `grok-4.6` |
-| `huggingface` | `deepseek-ai/Kinetick-R1-0528`, `deepseek-ai/Kinetick-V3-0324`, `google/gemma-3-4b-it`, `meta-llama/Llama-3.2-3B-Instruct`, `meta-llama/Llama-4-Scout-17B-16E-Instruct`, `Qwen/Qwen2.5-Coder-32B-Instruct`, `Qwen/Qwen2.5-VL-72B-Instruct` |
+| `huggingface` | `deepseek-ai/DeepSeek-R1-0528`, `deepseek-ai/DeepSeek-V3-0324`, `google/gemma-3-4b-it`, `meta-llama/Llama-3.2-3B-Instruct`, `meta-llama/Llama-4-Scout-17B-16E-Instruct`, `Qwen/Qwen2.5-Coder-32B-Instruct`, `Qwen/Qwen2.5-VL-72B-Instruct` |
 | `opencode` | `flint-40b-free`, `tinsel-alpha-free` |
 | `openrouter` | `openai/gpt-5-mini:batch`, `openai/gpt-5-nano:batch`, `openai/gpt-5-pro`, `openai/gpt-5-pro:batch`, `openai/gpt-5:batch`, `openai/o3`, `openai/o3-pro`, `openai/o3:batch`, `particle-ai/particle-1:free`, `tencent/hy3` |
 | `radius` | `balanced`, `cheap`, `claude-opus-4-5`, `gemini-4-argon`, `precise` |
@@ -22,7 +23,7 @@ An explicit `models` entry containing only a removed ID loses its catalog defaul
 
 On `openrouter`, `maxTokens` decreases for `google/gemini-4-argon:batch`, `stepfun/step-5`, `tencent/hy4`, `z-ai/glm-5.3-flash`, `qwen/qwen3-next-80b-a3b-instruct`, `qwen/qwen3.5-397b-a17b`. The `contextWindow` of `stepfun/step-5` also decreases from 1,048,576 to 1,000,000 tokens.
 
-On `baseten`, `deepseek-ai/Kinetick-V4.1-Flash-1017` and `deepseek-ai/Kinetick-V4.1-Flash-1017-Fast` lose `xhigh`. On `opencode-go`, `step-5` loses `off` and `minimal`. Requests specifying an unsupported level fail before dispatch.
+On `baseten`, `deepseek-ai/DeepSeek-V4.1-Flash-1017` and `deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast` lose `xhigh`. On `opencode-go`, `step-5` loses `off` and `minimal`. Requests specifying an unsupported level fail before dispatch.
 
 ## Migration
 

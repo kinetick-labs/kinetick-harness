@@ -5,6 +5,11 @@
     agents:
       - id: legacy
 
+- id: agent-loop
+  config:
+    agents:
+      - id: legacy
+
 # The fixture corpus must not depend on the developer's personal skill roots.
 # Ordinary product launches retain the sdk profile's default skill discovery.
 - id: skill-filesystem

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-message-feedback",
   "description": "The Web feedback surface: per-message Like/Dislike in the assistant-message action strip and the feedback dialog behind both ratings and /feedback, backed by the messageFeedback and sessionFeedback Host Remotes",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -34,7 +34,7 @@
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-renderer",
-        "@kinetick-labs/kh-client-ui-commands"
+        "@kinetick-labs/kh-client-commands"
       ],
       "platform": "web"
     }
@@ -67,7 +67,6 @@
     "react-dom": "^19.3.1",
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
-    "@kinetick-labs/kh-client-ui-commands": "workspace:*",
     "@kinetick-labs/kh-command-feedback": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*"
   },

@@ -11,7 +11,7 @@ import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { createDetachedSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, createDetachedSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
 function message(text: string) {
@@ -31,7 +31,7 @@ async function harness(adapter = new MockAdapter([textResponse('done')])) {
   await ctx.plugin(AgentRegistry)
   await ctx.plugin(AgentLoop, {})
   ctx.llm.registerAdapter(['mock'], adapter)
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('settlement'), { provider: 'mock', model: 'mock' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('settlement'), { provider: 'mock', model: 'mock' })
   return { ctx, agent }
 }
 
@@ -90,11 +90,12 @@ describe('inbox settlement over the loop', () => {
     // A cold read of the stored parent closes its open turn as interrupted inside the inherited prefix.
     const stored = parent.snapshotEvents()
     const repaired = [...stored, ...interruptedTurnClosers(stored)]
-    const handle = await ctx.agents.create({
-      sessionId: brandString<SessionId>('fork-child'),
-      seed: buildForkSeed(repaired, SessionSeq(repaired.length - 1)),
-      inheritedEventCount: SessionLogOffset(repaired.length),
-      meta: { isSeeded: true },
+    const seed = buildForkSeed(repaired, SessionSeq(repaired.length - 1))
+    const data = await ctx.sessionData.create(
+      brandString<SessionId>('fork-child'), { isSeeded: true },
+      { seed, inheritedEventCount: SessionLogOffset(repaired.length) },
+    )
+    const handle = await ctx.agents.createFromData(data, {
       agentOptions: { provider: 'mock', model: 'mock' },
     })
     onTestFinished(() => handle.dispose())

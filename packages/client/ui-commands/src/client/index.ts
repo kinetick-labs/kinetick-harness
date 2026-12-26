@@ -6,10 +6,8 @@
  * per-session resolution.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { ISessions } from '@kinetick-labs/kh-api-session-controller/client'
-// Type-only: pulls the 'conversation.input.overlay' SlotMap declaration (the
-// key's owner) into this program so the overlay registration below typechecks
-// against the real declaration — no runtime edge to ui-conversation.
+import type {} from '@kinetick-labs/kh-api-session-controller/client'
+// Conversation declares the overlay slot and the optional input service.
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
 import type {} from '@kinetick-labs/kh-client-locale/client'
@@ -18,7 +16,7 @@ import type {} from '@kinetick-labs/kh-client-ui-session/client'
 import { CommandUiRuntime } from './service.ts'
 import type { PopupSelectInjected } from './PopupSelectView.tsx'
 import { PopupSelectView } from './PopupSelectView.tsx'
-import { en, ja, es, fr, de, ru, pt, type CommandKey } from './locales.ts'
+import { en, ja, es, fr, de, ru, pt, zh, type CommandKey } from './locales.ts'
 
 export { CommandUiRuntime } from './service.ts'
 export { CommandDirectory } from './directory.ts'
@@ -29,14 +27,8 @@ export type { PopupSelectInjected, PopupSelectViewProps } from './PopupSelectVie
 export type {
   ActionSpec, CommandContribution, CommandDecoration, CommandUiContract, CommandUiSpec, PopupSearchLabels, PopupSelectSpec,
   SelectConfirmation, SelectOption, SelectOptionGroup,
-} from './contract.ts'
+} from '@kinetick-labs/kh-client-commands/client'
 export type { CommandKey } from './locales.ts'
-
-declare module '@deepseek-ai/cordis' {
-  interface Context {
-    commandUi: CommandUiRuntime
-  }
-}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -49,18 +41,17 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 const NS = 'command'
 
 /** Required services: the '/' source registry, session scopes, commands Remote, and locale registry. */
-export const inject = ['inputTriggers', 'sessions', 'remote', 'remote.commands', 'locale']
+export const inject = ['inputTriggers', 'sessions', 'remote', 'remote:commands', 'locale']
 
 /**
  * Mount the command service and its per-session popupSelect overlay.
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'ui-commands: dictionaries')
-  ctx.plugin(CommandUiRuntime)
-  ctx.inject(['slots', 'commandUi', 'sessions'], (scope: ClientContext) => {
-    const command = scope.commandUi
-    const sessions = scope.get('sessions') as ISessions
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-commands: dictionaries')
+  const command = new CommandUiRuntime(ctx)
+  ctx.inject(['slots'], (scope) => {
+    const sessions = scope.sessions
     scope.slots.inject('conversation.input.overlay', () => scope.slots.register({
       name: 'conversation.input.overlay',
       id: 'command-popup',

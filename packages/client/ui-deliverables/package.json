@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-deliverables",
   "description": "Changed-files card with per-file comparison tabs, delivery cards, and clickable final-response file references for Web",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -77,11 +77,11 @@
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-api-workspace-files": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
-    "@kinetick-labs/kh-sandbox-policy": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings": "workspace:*",
     "@kinetick-labs/kh-client-ui-context-menu": "workspace:*"
   },

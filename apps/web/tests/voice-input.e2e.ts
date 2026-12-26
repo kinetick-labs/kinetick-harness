@@ -7,7 +7,10 @@ import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import type { SpeechInput, SpeechPreparationState, SpeechProviderId } from '@kinetick-labs/kh-experimental-speech-to-text/types'
 import type {} from '@kinetick-labs/kh-experimental-speech-to-text'
-import { captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, webSnapshotMode, watchConsole, type WebScaffold } from './scaffold.ts'
+import {
+  captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, webSnapshotMode, watchConsole,
+  type WebScaffold,
+} from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage } from './support.ts'
 
 const fixture = fileURLToPath(new URL('../../../snapshots/web/fresh-round-trip/session.v3.jsonl', import.meta.url))
@@ -206,7 +209,7 @@ it.skipIf(webSnapshotMode() === 'record')('guides voice setup, records from stan
     .every(stream => stream.getTracks().every(track => track.readyState === 'ended')))).toBe(true)
   await page.getByRole('button', { name: 'Plugins', exact: true }).click()
   await page.locator('[data-plugin-package="@kinetick-labs/kh-experimental-voice-input-bundle"]').waitFor()
-  expect(await page.locator('[data-plugin-detail]').count()).toBe(0)
+  await page.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-voice-input-bundle"]').waitFor()
   await page.getByRole('button', { name: 'New session', exact: true }).filter({ hasText: 'New Session' }).click()
   await mic.waitFor()
   const micBox = await mic.boundingBox(), modelBox = await page.getByRole('button', { name: /^Select model, current/ }).boundingBox()

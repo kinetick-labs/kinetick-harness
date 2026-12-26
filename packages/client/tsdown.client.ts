@@ -28,30 +28,39 @@
  * id as one more chunk that `client.js` carries, and names the ids in the
  * `provides` field of the entry registration.
  */
-import {randomBytes} from 'node:crypto'
-import {readFile, readdir, rm, rmdir, stat, utimes} from 'node:fs/promises'
-import {existsSync, readFileSync, realpathSync} from 'node:fs'
-import {createRequire, isBuiltin} from 'node:module'
-import {basename, dirname, isAbsolute, join, posix, relative, resolve as resolvePath, sep} from 'node:path'
-import {fileURLToPath} from 'node:url'
-import {Rolldown, type TsdownPlugin, type UserConfig} from 'tsdown'
-import {transform, type CSSModuleExports, type CustomAtRules, type Url, type Visitor} from 'lightningcss'
-import {PACKAGE_ASSET_EXPORT, PACKAGE_ASSET_EXPORT_TARGET, PACKAGE_ASSET_FILES_ENTRY, PACKAGE_ASSET_MEDIA_TYPES, packageAssetMediaType, packageAssetReference, packageAssetRevision, packageAssetRevisionedPath} from './modules/src/assets.ts'
-import {CLIENT_CHUNK_FILE} from './modules/src/chunks.ts'
-import {optionalStringArray, stripClientSuffix} from './modules/src/client/manifest.ts'
-import {PLATFORM_MODULES, PRELOADED_CLIENT_EXTERNALS, STATIC_MODULE_MANIFEST_EXPORT} from './web/src/platform.ts'
-import {clientBuildEnvironmentDefines, clientBuildValueDefines} from '../../scripts/client-build-environment.ts'
-import {isExperimentalPackageName} from '../../scripts/experimental-package-policy.ts'
-import {BundleInputIsolation, physicalBundleInput} from '../../scripts/bundle-input-isolation.ts'
+import { randomBytes } from 'node:crypto'
+import { readFile, readdir, rm, rmdir, stat, utimes } from 'node:fs/promises'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
+import { createRequire, isBuiltin } from 'node:module'
+import { basename, dirname, isAbsolute, join, posix, relative, resolve as resolvePath, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { Rolldown, type TsdownPlugin, type UserConfig } from 'tsdown'
+import { transform, type CSSModuleExports, type CustomAtRules, type Url, type Visitor } from 'lightningcss'
+import {
+  PACKAGE_ASSET_EXPORT,
+  PACKAGE_ASSET_EXPORT_TARGET,
+  PACKAGE_ASSET_FILES_ENTRY,
+  PACKAGE_ASSET_MEDIA_TYPES,
+  packageAssetMediaType,
+  packageAssetReference,
+  packageAssetRevision,
+  packageAssetRevisionedPath,
+} from './modules/src/assets.ts'
+import { CLIENT_CHUNK_FILE } from './modules/src/chunks.ts'
+import { optionalStringArray, stripClientSuffix } from './modules/src/protocol.ts'
+import { PLATFORM_MODULES, PRELOADED_CLIENT_EXTERNALS, STATIC_MODULE_MANIFEST_EXPORT } from './web/src/platform.ts'
+import { clientBuildEnvironmentDefines, clientBuildValueDefines } from '../../scripts/client-build-environment.ts'
+import { isExperimentalPackageName } from '../../scripts/experimental-package-policy.ts'
+import { BundleInputIsolation, physicalBundleInput } from '../../scripts/bundle-input-isolation.ts'
 
 /**
  * Virtual-id wrapper keeping module CSS away from tsdown's own css pipeline
  * (which requires @tsdown/css). The suffix matters: tsdown's guard matches ids
  * ending in `.css`, so the virtual id must not.
  */
-const CSS_VIRTUAL_PREFIX = '\0kh-css:'
-const GLOBAL_CSS_VIRTUAL_PREFIX = '\0kh-global-css:'
-const INLINE_CSS_VIRTUAL_PREFIX = '\0kh-inline-css:'
+const CSS_VIRTUAL_PREFIX = '\0dsh-css:'
+const GLOBAL_CSS_VIRTUAL_PREFIX = '\0dsh-global-css:'
+const INLINE_CSS_VIRTUAL_PREFIX = '\0dsh-inline-css:'
 const CSS_VIRTUAL_SUFFIX = '.mjs'
 const INLINE_CSS_QUERY = '?inline'
 
@@ -98,10 +107,10 @@ function compiledClientStyle(
 /**
  * Contract layers and pure folds a client bundle may inline: browser-safe
  * values with no runtime identity to share (no Symbol/instanceof/singleton state).
- * Everything else under @kinetick-labs/* is either a module-table entry
+ * Everything else under @deepseek-ai/* is either a module-table entry
  * (external) or a leak the purity gate rejects.
  */
-export const INLINE_SAFE = /^(?:@kinetick-labs\/kh-(?:file-reference|fs-patch|session|llm|tools|brand|error|official-bundles|deque|output-retention|typert-protocol|util-code-language|util-crypto|util-text-search|util-time|util-values|util-workspace-path)(?:\/|$)|@kinetick-labs\/kh-util-file-drag$|@kinetick-labs\/kh-token-meter\/client$|@kinetick-labs\/kh-commands\/builtin$|@kinetick-labs\/kh-native-command\/types$|@kinetick-labs\/kh-host-open-in-app\/shared$|@kinetick-labs\/kh-plugin-manager\/(?:grammar|registry)$|@kinetick-labs\/kh-session-reference\/grammar$|@kinetick-labs\/kh-plugin-market-index\/source$|@kinetick-labs\/kh-agent-preset-registry\/display$|@kinetick-labs\/kh-api-workspace-controller\/default-workspace$|@kinetick-labs\/kh-api-session-controller\/client\/directories$|@kinetick-labs\/kh-spill-policy\/notice$)/
+export const INLINE_SAFE = /^(?:@deepseek-ai\/kh-(?:file-reference|fs-patch|session|llm|tools|brand|error|official-bundles|deque|output-retention|typert-protocol|util-code-language|util-crypto|util-text-search|util-text-secrets|util-time|util-values|util-workspace-path)(?:\/|$)|@deepseek-ai\/kh-util-file-drag$|@deepseek-ai\/kh-token-meter\/client$|@deepseek-ai\/kh-commands\/builtin$|@deepseek-ai\/kh-native-command\/types$|@deepseek-ai\/kh-host-open-in-app\/shared$|@deepseek-ai\/kh-plugin-manager\/(?:catalog|grammar|registry)$|@deepseek-ai\/kh-session-reference\/grammar$|@deepseek-ai\/kh-plugin-market-index\/source$|@deepseek-ai\/kh-agent-preset-registry\/display$|@deepseek-ai\/kh-api-workspace-controller\/default-workspace$|@deepseek-ai\/kh-spill-policy\/notice$)/
 
 /**
  * Vendored framework libraries: rescoped into @deepseek-ai, so the gate below
@@ -112,7 +121,7 @@ export const INLINE_SAFE = /^(?:@kinetick-labs\/kh-(?:file-reference|fs-patch|se
 const VENDORED_LIBRARY = /^@deepseek-ai\/(?:(?:cosmokit|schemastery)(?:\/|$)|cordis-plugin-timer$)/
 
 /** Generated descriptor/codec contribution with no shared runtime identity. */
-const GENERATED_REMOTE = /^@kinetick-labs\/kh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
+const GENERATED_REMOTE = /^@deepseek-ai\/kh-[a-z0-9]+(?:-[a-z0-9]+)*\/remote$/
 
 /**
  * Workspace mode replaces an empty config array with the root defaults. A
@@ -1391,13 +1400,13 @@ function clientConfig(
     plugins: [{
       // Bundle purity gate (build-time mirror of the module-edge rules): the
       // baseline and package-specific requests stay external, inline-safe wire layers
-      // inline, and every other @kinetick-labs value import is a build error — a
+      // inline, and every other @deepseek-ai value import is a build error — a
       // cross-plugin value import either inlines a duplicate runtime instance
       // or requires a specifier the module table cannot answer for this package.
       // Cross-plugin collaboration goes through cordis services instead.
       name: 'kh-client-bundle-purity',
       resolveId(source: string) {
-        if (!source.startsWith('@kinetick-labs/') && !source.startsWith('@deepseek-ai/')) return null
+        if (!source.startsWith('@deepseek-ai/')) return null
         if (isRequested(source)) return null // requested module-table row: external wins
         if (VENDORED_LIBRARY.test(source)) return null // vendored library: inline, no shared identity
         if (INLINE_SAFE.test(source) || GENERATED_REMOTE.test(source)) return null // wire contribution: inline is the point

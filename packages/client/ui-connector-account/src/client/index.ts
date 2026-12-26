@@ -10,8 +10,11 @@ import type {} from '@kinetick-labs/kh-client-locale/client'
 import type {} from '@kinetick-labs/kh-client-ui-layout/client'
 import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'
 import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
-import { ConnectorAccountActivationEntry, ConnectorAccountBadgeEntry, ConnectorAccountFactory, ConnectorAccountSectionEntry, ConnectorAccountToastEntry } from './components.tsx'
-import { de, en, es, fr, ja, NS, pt, ru } from './locales.ts'
+import {
+  ConnectorAccountActivationEntry, ConnectorAccountBadgeEntry, ConnectorAccountFactory, ConnectorAccountSectionEntry,
+  ConnectorAccountToastEntry,
+} from './components.tsx'
+import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
 import { BrowserAccounts } from './state.ts'
 import type { ConnectorAccountFace } from './types.ts'
 
@@ -21,7 +24,7 @@ export type {
 } from './types.ts'
 
 /** The `connectorAccounts` Remote that `kh-api-remotes` mounts, and the services the slot registrations need. */
-export const inject = ['remote', 'remote.connectorAccounts', 'slots', 'locale']
+export const inject = ['remote', 'remote:connectorAccounts', 'slots', 'locale']
 
 function registerBundle(ctx: Context, face: ConnectorAccountFace, packageName: string, account: string): () => void {
   const bundle = { ...face, account }
@@ -42,7 +45,7 @@ function registerBundle(ctx: Context, face: ConnectorAccountFace, packageName: s
  * @param ctx - the browser plugin context.
  */
 export function apply(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'connector-account: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'connector-account: dictionaries')
   const remote = ctx.remote.connectorAccounts
   const browser = new BrowserAccounts(ctx, remote)
   ctx.effect(() => async () => { await browser.dispose() }, 'connector-account: stream')

@@ -10,11 +10,7 @@
         maxInputBytes: 4096
         maxOutputTokens: 32
         timeoutMs: 5000
-        provider: deepseek-official
-        model: deepseek-v4-flash
 
-- id: agent-default-model
-  name: '@kinetick-labs/kh-agent-default-model'
+- id: auxiliary-model-session-title
   config:
-    provider: deepseek-official
-    model: deepseek-flash
+    model: { provider: deepseek-official, model: deepseek-v4-flash }

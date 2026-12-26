@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-schedule",
   "description": "Model-facing scheduled task tools (schedule_create, schedule_list, schedule_view, schedule_edit) over the Host ctx.schedule service",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -56,6 +56,7 @@
     "@kinetick-labs/kh-tool-registry-ptc": "workspace:*",
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
-    "@kinetick-labs/kh-agent-preset-registry": "workspace:*"
+    "@kinetick-labs/kh-agent-preset-registry": "workspace:*",
+    "@kinetick-labs/kh-workspace": "workspace:*"
   }
 }

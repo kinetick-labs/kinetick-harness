@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-session-controller",
   "description": "Session Remote commands, cold reads, and live control transport",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -29,10 +29,6 @@
     "./client": {
       "types": "./lib/types/client/index.d.ts",
       "default": "./lib/client.js"
-    },
-    "./client/directories": {
-      "types": "./lib/types/client/sessions/directories.d.ts",
-      "default": "./lib/types/client/sessions/directories.js"
     },
     "./typert": {
       "types": "./lib/typert.host.d.ts",
@@ -100,6 +96,7 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
@@ -112,7 +109,8 @@
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
     "@kinetick-labs/kh-workspace": "workspace:*",
-    "@kinetick-labs/kh-working-directory": "workspace:*"
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-session-search": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@kinetick-labs/kh-session-persistence": {
@@ -142,6 +140,7 @@
     "@kinetick-labs/kh-remote-mock": "workspace:*",
     "@kinetick-labs/kh-scope": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
@@ -163,6 +162,8 @@
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
     "@kinetick-labs/kh-workspace": "workspace:*",
-    "@types/mime-types": "^3.0.1"
+    "@types/mime-types": "^3.0.1",
+    "@kinetick-labs/kh-session-search": "workspace:*",
+    "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*"
   }
 }

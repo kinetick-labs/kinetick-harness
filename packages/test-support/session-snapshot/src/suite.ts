@@ -1,20 +1,7 @@
 /**
- * Keyless-by-default ACP snapshot suite factory. Each scenario drives the real
- * subprocess and compares normalized stdout; comparable session fixtures are
- * both replay input and expected output. Record mode refreshes reproducible
- * model scenarios from the live API, while refresh mode replays committed
- * scripts and rewrites derived artifacts without a key.
- * Replay scenarios run concurrently because each subprocess owns unique temp
- * cwd and persistence roots and reads only committed fixtures. Record and
- * refresh stay serial while writing.
- *
- * Exactly one scenario per header-composition class pins the tokenized header
- * sequence and the tokenized `system/message` sequence. Its prompt and
- * tool-schema sequences live in independent sidecars, each of which may be
- * shared with another class pin when the bytes are identical. Every live
- * header and system prompt is checked against the composed pin, so
- * session-dependent composition must declare a separate class instead of
- * escaping coverage.
+ * Runs isolated ACP replays concurrently but serializes recording and refresh writes. Pin each distinct
+ * header and system-prompt composition with one scenario. Identical sidecars can be shared across classes.
+ * @see [Pinning request headers and system prompts](../README.md#pinning-request-headers-and-system-prompts)
  * @module @kinetick-labs/kh-session-snapshot/suite
  */
 
@@ -25,11 +12,31 @@ import { isSurfaceEligibleType } from '@kinetick-labs/kh-session/types'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { describe, expect, it } from 'vitest'
 import { type AgentUnderTest, type HarvestedLog, type InputScript, runScenario } from './harness.ts'
-import { parseSnapshotManifest, writesCurrentSessionFixtures, type SnapshotSessionFormatManifest } from './manifest.ts'
+import {
+  parseSnapshotManifest,
+  writesCurrentSessionFixtures,
+  type SnapshotSessionFormatManifest,
+} from './manifest.ts'
 import { redactSessionSnapshotIds } from './identity.ts'
 import { captureExpectedWorkspaceSnapshot } from './workspace.ts'
-import { assertSessionFixtureVersion, sessionFixtureName, sessionFixtureNames, sessionHeaderVersion } from './session-files.ts'
-import { type CwdPathMode, type NormalizeContext, extractSnapshotSpillPaths, normalizeSessionLog, normalizeSessionSnapshots, normalizeStdout, scrubSessionSnapshot, scrubSystemPrompts, scrubToolSchemas, tokenizeSessionFixtureCwd } from './normalize.ts'
+import {
+  assertSessionFixtureVersion,
+  sessionFixtureName,
+  sessionFixtureNames,
+  sessionHeaderVersion,
+} from './session-files.ts'
+import {
+  type CwdPathMode,
+  type NormalizeContext,
+  extractSnapshotSpillPaths,
+  normalizeSessionLog,
+  normalizeSessionSnapshots,
+  normalizeStdout,
+  scrubSessionSnapshot,
+  scrubSystemPrompts,
+  scrubToolSchemas,
+  tokenizeSessionFixtureCwd,
+} from './normalize.ts'
 
 /** The readable system-prompt snapshot beside its owning header pin. */
 const SYSTEM_PROMPT_SNAPSHOT = 'system-prompt.expected.md'
@@ -163,6 +170,13 @@ export interface Scenario {
    * test and the scenario needs an independent project location.
    */
   workspaceParent?: string
+  /**
+   * Length, in characters, of the generated cwd's JSON-quoted text. Set it
+   * when a recorded value, such as a compaction's token estimate, depends on
+   * the size of text that embeds the cwd; the default cwd length follows the
+   * host's temp directory.
+   */
+  cwdTextLength?: number
   /**
    * Optional final workspace preparation after the committed fixture is
    * copied. Reserve this for paths that Git cannot represent portably; normal
@@ -1331,6 +1345,7 @@ export function defineAcpSnapshotSuite(options: SnapshotSuiteOptions): void {
           ...existsSync(workspaceDir) ? { workspaceDir } : {},
           ...scenario.prepareWorkspace !== undefined ? { prepareWorkspace: scenario.prepareWorkspace } : {},
           ...scenario.workspaceParent !== undefined ? { workspaceParent: scenario.workspaceParent } : {},
+          ...scenario.cwdTextLength !== undefined ? { cwdTextLength: scenario.cwdTextLength } : {},
           // A scenario passes its live profile patch; the launcher derives
           // the sibling `*cordis.snapshot.yml` for replay.
           ...scenario.configPath !== undefined ? { configPath: scenario.configPath } : {},

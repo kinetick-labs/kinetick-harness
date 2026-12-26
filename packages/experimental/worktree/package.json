@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-worktree",
-  "description": "Creates a named Git worktree and changes the calling Session working directory",
-  "version": "0.2.3-alpha.6",
+  "description": "Creates Git worktrees for Sessions, starts a new Session in a requested worktree, and restores a removed one",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -40,6 +40,7 @@
     "@deepseek-ai/schemastery": "workspace:~",
     "@kinetick-labs/kh-sandbox-policy-git": "workspace:*",
     "@kinetick-labs/kh-timeout": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
     "zod": "4.6.6"
   },
   "peerDependencies": {
@@ -66,6 +67,7 @@
     "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
+    "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-sandbox": "workspace:*",
     "@kinetick-labs/kh-sandbox-local": "workspace:*",
     "@kinetick-labs/kh-sandbox-policy": "workspace:*",

@@ -7,7 +7,7 @@
  */
 
 import { packageAssetResolver } from '../package-assets.ts'
-import type { IndexInjection } from '@kinetick-labs/kh-host-webserver'
+import type { IndexInjection } from '@kinetick-labs/kh-host-webserver/types'
 import type {
   TunnelAbortFrame as AbortFrame,
   TunnelOutboundFrame as ResponseFrame,

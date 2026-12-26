@@ -1,6 +1,7 @@
 /** Turns on the official endpoint report credential failures on the model request, after the prompt is recorded. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
+import { createTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import LlmRuntime, { createUserMessage } from '@kinetick-labs/kh-llm'
 import AgentRegistry from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
@@ -11,8 +12,8 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
-import * as Kinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const contexts: Context[] = []
@@ -34,9 +35,9 @@ it('records the prompt and fails the request when the official endpoint has a ma
   }
   await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentLoop, {})
-  await ctx.plugin(KinetickAuth)
-  await ctx.plugin(Kinetick, {})
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('malformed-official-key'), { provider: 'deepseek-official', model: 'deepseek-flash' })
+  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(DeepSeek, {})
+  const agent = await createTestAgent(ctx, brandString<SessionId>('malformed-official-key'), { provider: 'deepseek-official', model: 'deepseek-flash' })
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'hello' }], source: { kind: 'user' } }))
   await agent.whenIdle()
   const events = agent.session.snapshotEvents()

@@ -4,14 +4,21 @@ import type { Agent } from '@kinetick-labs/kh-agent'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type {} from '@kinetick-labs/kh-config-editor'
 import type {} from '@kinetick-labs/kh-ptc-runtime'
-import { resolvePersistentExecution } from '@kinetick-labs/kh-ptc-runtime-node/configuration'
-import { Remote, TypertRemoteService } from '@kinetick-labs/kh-typert-protocol'
+import { Remote, RemoteError, TypertRemoteService } from '@kinetick-labs/kh-typert-protocol'
 import { ApplicationAccess, type AccessOptions } from './application-access.ts'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import { z } from 'zod'
 import { ApplicationIcon } from './protocol.ts'
 import { NativeClient, type NativeClientConfig, type NativeChannelFactory } from './native-client.ts'
-import { EMPTY_SESSION_APPS, EMPTY_TRACKED_APPS, projectSessionApps, pruneSessionAppOperations, recordAppAccess, sameSessionApps, type TrackedSessionApp } from './session-apps.ts'
+import {
+  EMPTY_SESSION_APPS,
+  EMPTY_TRACKED_APPS,
+  projectSessionApps,
+  pruneSessionAppOperations,
+  recordAppAccess,
+  sameSessionApps,
+  type TrackedSessionApp,
+} from './session-apps.ts'
 import type {} from './types.ts'
 import type {
   CuaApplicationId, CuaApplicationState, CuaSessionApp, CuaSystemPermission, CuaSystemPermissionState,
@@ -202,27 +209,25 @@ export class CuaAccess extends TypertRemoteService {
   animationsAvailable(): boolean { return this.ctx.get('cuaAnimationPreference')?.available() ?? false }
 
   /** Read PTC execution state separately from native permission checks.
-   * @returns Whether the shared runtime retains memory and has an editable profile entry.
+   * @returns Whether the shared runtime retains memory across calls.
    */
   @Remote
-  ptcConfiguration(): { persistent: boolean; writable: boolean } {
+  ptcConfiguration(): { persistent: boolean } {
     const runtime = this.ctx.get('ptcRuntime')
-    return {
-      persistent: runtime?.retainsState === true,
-      writable: this.ctx.get('configEditor')?.entries().some(entry => entry.options.id === 'ptc-runtime') ?? false,
-    }
+    return { persistent: runtime?.retainsState === true }
   }
 
-  /** Persist in-memory PTC execution through the existing profile editor and Loader lifecycle.
-   * @returns Completion after the shared runtime reload; already-persistent runtimes are left intact.
+  /** Verify that the shared PTC runtime retains in-memory state; dynamic persistence enablement is not supported.
+   * @returns Completion when the shared runtime is already persistent.
+   * @throws RemoteError `cua/ptc-runtime-unavailable` when no shared PTC runtime is mounted, or
+   *   `cua/ptc-persistence-unsupported` when the mounted runtime does not retain state.
    */
   @Remote
-  async enablePersistentPtc(): Promise<void> {
-    if (this.ptcConfiguration().persistent) return
-    const editor = this.ctx.get('configEditor')
-    const entry = editor?.entries().find(entry => entry.options.id === 'ptc-runtime')
-    if (editor === undefined || entry === undefined) throw new Error('PTC runtime has no editable profile entry')
-    await editor.edit(entry, current => ({ ...current, ...resolvePersistentExecution(this.ctx.get('ptcRuntime')?.programFormat) }))
+  enablePersistentPtc(): Promise<void> {
+    const runtime = this.ctx.get('ptcRuntime')
+    if (!runtime) return Promise.reject(new RemoteError('cua/ptc-runtime-unavailable', 'PTC runtime is unavailable; mount a persistent PTC runtime provider.', {}))
+    if (runtime.retainsState) return Promise.resolve()
+    return Promise.reject(new RemoteError('cua/ptc-persistence-unsupported', 'PTC runtime does not support enabling persistence dynamically; configure a persistent PTC runtime provider.', {}))
   }
 
   /**
@@ -351,7 +356,10 @@ export class CuaAccess extends TypertRemoteService {
  * @param options Native transport and profile persistence.
  * @returns Consent selection, guarded dispatch, selected-application lookup, and task cleanup capabilities.
  */
-export function installCuaAccess(ctx: Context, options: ControlOptions): Pick<ApplicationAccess, 'select' | 'run' | 'readCached' | 'selectedApplication' | 'forget' | 'dispose'> {
+export function installCuaAccess(
+  ctx: Context,
+  options: ControlOptions,
+): Pick<ApplicationAccess, 'confirmFirstUse' | 'select' | 'run' | 'readCached' | 'selectedApplication' | 'forget' | 'dispose'> {
   const policy = new ApplicationAccess(ctx, options)
   const lifetime = new AbortController()
   let client: NativeClient | undefined
@@ -381,6 +389,13 @@ export function installCuaAccess(ctx: Context, options: ControlOptions): Pick<Ap
     await client?.dispose()
   }, 'cua-access.dispose')
   new CuaAccess(ctx, policy, control, options.permissionParameters, options.systemInputBlocked, options.systemInputEntry)
-  return { select: policy.select.bind(policy), run: policy.run.bind(policy), readCached: policy.readCached.bind(policy),
-    selectedApplication: policy.selectedApplication.bind(policy), forget: policy.forget.bind(policy), dispose }
+  return {
+    confirmFirstUse: policy.confirmFirstUse.bind(policy),
+    select: policy.select.bind(policy),
+    run: policy.run.bind(policy),
+    readCached: policy.readCached.bind(policy),
+    selectedApplication: policy.selectedApplication.bind(policy),
+    forget: policy.forget.bind(policy),
+    dispose,
+  }
 }

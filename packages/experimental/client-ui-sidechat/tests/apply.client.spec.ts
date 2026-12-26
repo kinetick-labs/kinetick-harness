@@ -6,7 +6,7 @@ import type { ResourceProvider } from '@kinetick-labs/kh-client-resources/client
 import type { ShortcutCatalogEntry, ShortcutCommand } from '@kinetick-labs/kh-client-shortcuts/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { RemoteError, TestRemote } from '@kinetick-labs/kh-client-test-runtime'
-import type { CommandContribution } from '@kinetick-labs/kh-client-ui-commands/client'
+import type { CommandContribution } from '@kinetick-labs/kh-client-commands/client'
 import type { MenuContribution } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { IconQueueOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SessionPanelActivities } from '@kinetick-labs/kh-client-ui-session-panel/client'
@@ -156,7 +156,7 @@ it('mounts the Remote, registers contributions through effects, and removes all 
   } as never)
   const statusStore = createSnapshotStore<SessionStatusSnapshot>(new Map())
   ctx.provide('uiSession', { sessionStatus: statusStore } as never)
-  ctx.provide('uiSession.sessionStatus', statusStore as never)
+  ctx.provide('uiSession:sessionStatus', statusStore as never)
   const unregisterActivity = vi.fn()
   const register = vi.fn<SessionPanelActivities['register']>(() => unregisterActivity)
   ctx.provide('sessionPanelActivities', { register } as never)

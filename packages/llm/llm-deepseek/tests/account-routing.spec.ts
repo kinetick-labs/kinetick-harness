@@ -1,4 +1,5 @@
 /** Account route cancellation uses the real loop, registry, and tool lifecycle. */
+import { createTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import { afterEach, expect, it, vi } from 'vitest'
 import { accountStub } from '../../../account/deepseek-account/tests/account-stub.ts'
@@ -14,9 +15,9 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
-import * as Kinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
-import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
+import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
 import { assemble } from './assemble.ts'
 
 const contexts: Context[] = []
@@ -43,8 +44,8 @@ async function harness() {
     await ctx.plugin(plugin)
   }
   await ctx.plugin(AgentLoop, {})
-  await ctx.plugin(KinetickAuth)
-  await ctx.plugin(Kinetick, {})
+  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(DeepSeek, {})
   await ctx.plugin(AccountProvider, {})
   return ctx
 }
@@ -63,8 +64,8 @@ it('never falls back to an API key while signed out', async () => {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(KinetickAuth)
-  await ctx.plugin(Kinetick, {})
+  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(DeepSeek, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-account', model: 'deepseek-v4-flash', messages: [] })
@@ -82,7 +83,7 @@ it.each(['deepseek-account', 'deepseek-official'])('cancels only the active acco
     yield { type: 'finish', reason: { kind: 'tool-calls' } }
   })
   ctx.on('llm/stream', request => adapter.stream(request))
-  const agent = await ctx.agentLoop.create(brandString<SessionId>(`tools-${provider}`), { provider, model: 'deepseek-v4-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>(`tools-${provider}`), { provider, model: 'deepseek-v4-flash' })
   ctx.tools.register(defineContentToolFixture({ name: 'wait', description: '', parameters: {}, async execute() {
     toolEntered.resolve(undefined)
     await release.promise
@@ -121,7 +122,8 @@ it.each(['tool', 'retry'])('keeps the active provider until a later step binds a
   const selectOfficial = (agent: Agent) => {
     agent.model.select({ provider: 'deepseek-official', model: 'deepseek-v4-flash' })
   }
-  ctx.on('agent/request-error', async ({ agent }, next) => {
+  ctx.on('agent/request-finish', async ({ agent, reason }, next) => {
+    if (reason.kind !== 'error') return next()
     await next()
     selectOfficial(agent)
     return { kind: 'retry' }
@@ -146,7 +148,7 @@ it.each(['tool', 'retry'])('keeps the active provider until a later step binds a
     selectOfficial(agent)
     return [{ type: 'text', text: 'done' }]
   } }))
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('switch-provider'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('switch-provider'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
   expect(agent.session.requestContext()?.provider).toBeUndefined()
   try {
     send(agent)
@@ -175,7 +177,7 @@ it('does not infer a provider while the first request is still being prepared', 
     expect(signal.aborted).toBe(false)
     return next()
   })
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('first-preparation'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('first-preparation'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
   send(agent)
   await preparing.promise
   expect(agent.session.requestContext()?.provider).toBeUndefined()
@@ -193,8 +195,8 @@ it('never borrows an account token for a missing API key', async () => {
   const resolveToken = vi.fn(async (_url: string) => 'fixture-account-token')
   ctx.provide('deepseekAccount', accountStub({ token: url => resolveToken(url) }))
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(KinetickAuth)
-  await ctx.plugin(Kinetick, {})
+  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(DeepSeek, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-official', model: 'deepseek-v4-flash', messages: [] })
@@ -218,7 +220,7 @@ it('propagates account sign-out to the HTTP request signal', async () => {
       signal.addEventListener('abort', () => { reject(new Error('request aborted', { cause: signal.reason })) }, { once: true })
     })
   })
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('http-abort'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('http-abort'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
   send(agent)
   const signal = await started.promise
   ctx.emit('deepseek-account/signed-out')
@@ -240,7 +242,7 @@ it('cancels an account child without stopping its API-key parent', async () => {
     await new Promise<void>((resolve) => { signal.addEventListener('abort', () => { resolve() }, { once: true }) })
     signal.throwIfAborted()
   })
-  const parent = await ctx.agentLoop.create(brandString<SessionId>('parent'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' })
+  const parent = await createTestAgent(ctx, brandString<SessionId>('parent'), { provider: 'deepseek-official', model: 'deepseek-v4-flash' })
   const childHandle = await ctx.agents.create({ sessionId: brandString<SessionId>('child'),
     agentOptions: { provider: 'deepseek-account', model: 'deepseek-v4-flash' } })
   send(parent)
@@ -254,7 +256,7 @@ it('cancels an account child without stopping its API-key parent', async () => {
   await parent.whenIdle()
 })
 
-it('lists each Kinetick route only when its own credential is present', async () => {
+it('lists each DeepSeek route only when its own credential is present', async () => {
   vi.stubEnv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')
   vi.stubEnv('DEEPSEEK_API_KEY', '')
   vi.stubGlobal('fetch', vi.fn((input: string | URL | Request) => Promise.resolve(listingRequest(input) ?? new Response(null, { status: 500 }))))
@@ -284,7 +286,7 @@ it('ignores idle account history but uses the last bound route during a new turn
   ctx.on('llm/stream', async function* () {
     yield { type: 'finish', reason: { kind: 'stop' } }
   })
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('previous-account-turn'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('previous-account-turn'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
   send(agent)
   await agent.whenIdle()
   const cancel = vi.spyOn(agent, 'cancel')
@@ -316,7 +318,7 @@ it('records a signed-out request failure and publishes sign-in guidance', async 
   const ctx = await harness()
   const guidance = vi.fn()
   ctx.on('deepseek-account/model-sign-in-required', guidance)
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('signed-out-send'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('signed-out-send'), { provider: 'deepseek-account', model: 'deepseek-v4-flash' })
   send(agent)
   await agent.whenIdle()
   expect(agent.session.snapshotEvents().at(-1)?.data).toMatchObject({

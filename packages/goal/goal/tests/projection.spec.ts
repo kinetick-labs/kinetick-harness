@@ -51,6 +51,7 @@ async function liveAgent(ctx: Context, session: Session): Promise<Agent> {
     get status() { return status },
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => ({ outcome: Promise.resolve({ status: 'rejected' as const }) }),
     inject: () => { throw new Error('goal projection tests do not inject model context') },
     cancel() {},
@@ -147,6 +148,7 @@ describe('goal projection unit', () => {
         source: { kind: 'test' },
       })],
     })
+
 
     expect(bench.tailValues().goal).toBeNull()
     expect(foldGoal(bench.session.snapshotEvents()).goal).toBeUndefined()

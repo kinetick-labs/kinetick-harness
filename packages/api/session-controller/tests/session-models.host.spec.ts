@@ -101,9 +101,9 @@ async function harness(logged?: {
   await ctx.plugin(SystemPrompt, { personaPrefix: '' })
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(AgentRegistry)
-  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('Kinetick', [
-    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'Kinetick Chat' },
-    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'Kinetick Reasoner', description: 'Reasoning model' },
+  ctx.llm.registerAdapter(['deepseek-official'], new CatalogAdapter('DeepSeek', [
+    { provider: 'deepseek-official', id: 'deepseek-chat', name: 'DeepSeek Chat' },
+    { provider: 'deepseek-official', id: 'deepseek-reasoner', name: 'DeepSeek Reasoner', description: 'Reasoning model' },
   ], REASONING))
   ctx.llm.registerAdapter(['broken'], new CatalogAdapter('Broken Provider', new Error('catalog offline')))
   ctx.llm.registerAdapter(['metadata-broken'], new CatalogAdapter('Metadata Broken', [
@@ -130,9 +130,9 @@ async function harness(logged?: {
   }
   const projection = await ctx.sessionProjections.register(modelSelectionProjectionDefinition)
   const options = {
-    get provider() { return ctx.agentDefaultModel.currentSelection()?.provider },
-    get model() { return ctx.agentDefaultModel.currentSelection()?.model },
-    get reasoningEffort() { return ctx.agentDefaultModel.currentSelection()?.reasoningEffort },
+    get provider() { return ctx.agentDefaultModel.currentSelection().provider },
+    get model() { return ctx.agentDefaultModel.currentSelection().model },
+    get reasoningEffort() { return ctx.agentDefaultModel.currentSelection().reasoningEffort },
   }
   const agent = {
     id: session.id,
@@ -146,6 +146,7 @@ async function harness(logged?: {
     runMaintenance: async () => { throw new Error('unexpected maintenance') },
     send: vi.fn(),
     inject: vi.fn(),
+    wake: vi.fn(),
     cancel: vi.fn(),
     followup: vi.fn(),
     steer: vi.fn(),
@@ -424,7 +425,8 @@ describe('Web session model selection', () => {
       cwd: '/tmp',
     })
     ctx.agents.setFactory({
-      async createAgent(ownerCtx, options) {
+      async start(ownerCtx, options) {
+        if (options.kind !== 'create') throw new Error('expected a new Session')
         const session = await createLiveSession(ctx, { id: options.sessionId })
         const agentOptions = options.agentOptions ?? {}
         const projection = await ownerCtx.sessionProjections.register(modelSelectionProjectionDefinition)
@@ -434,8 +436,6 @@ describe('Web session model selection', () => {
         await registerTestAgent(ctx, agent)
         return { agent, dispose: () => Promise.resolve() }
       },
-      resume: () => Promise.reject(new Error('unexpected resume')),
-      createFromData: () => Promise.reject(new Error('unexpected createFromData')),
     })
     const first = expectValue(await remote.create({ cwd: '/tmp' }))
     const second = expectValue(await remote.create({ cwd: '/tmp' }))
@@ -613,8 +613,7 @@ describe('Web session model selection', () => {
     expect(admitted).toMatchObject({ ok: true, value: { accepted: true } })
     expect(followup).toHaveBeenCalledOnce()
     const saved = currentSelection(ctx, sessionId)
-    expect(saved).toBeDefined()
-    expect(await ctx.llm.isModelInCatalog(saved!.provider, saved!.model)).toBe(false)
+    expect(await ctx.llm.isModelInCatalog(saved.provider, saved.model)).toBe(false)
 
     expect(await remote.selectModel(request({
       sessionId, provider: 'deepseek-official', model: 'unlisted-but-served',

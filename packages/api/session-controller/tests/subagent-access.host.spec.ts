@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import TypertGatewayService from '@kinetick-labs/kh-api-gateway'
 import type { RemoteAccessBinding } from '@kinetick-labs/kh-api-remote-access'
 import type { SessionId } from '@kinetick-labs/kh-session'
@@ -48,14 +48,14 @@ async function harness() {
   await ctx.plugin(SubagentRuntime)
   ctx.subagents.registerProvider({
     name: 'test', inheritsParentContext: false,
-    capabilities: { agentOptions: true, agentPreset: false, outputSchema: false, depthLimit: false },
+    capabilities: { agentOptions: true, agentPreset: false, depthLimit: false },
     continuable: true,
   })
   const adapter = new MockAdapter(['hang'])
   // User model selection accepts only catalog models.
   vi.spyOn(adapter, 'listModels').mockResolvedValue([{ provider: 'mock', id: 'selected', name: 'Selected' }])
   ctx.llm.registerAdapter(['mock'], adapter)
-  const parent = await ctx.agentLoop.create(brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
+  const parent = await createTestAgent(ctx, brandString<SessionId>('parent'), { provider: 'mock', model: 'mock' })
   const run = await ctx.subagents.startActivation({
     provider: 'test', label: 'access target', delivery: 'caller',
     parent, prompt: [{ type: 'text', text: 'hold' }],

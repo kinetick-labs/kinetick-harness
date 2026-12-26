@@ -13,7 +13,7 @@ import type {} from '@kinetick-labs/kh-client-ui-chat/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { IconQueueOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
-import type {} from '@kinetick-labs/kh-client-ui-commands/client'
+import type {} from '@kinetick-labs/kh-client-commands/client'
 import type { SessionPanelActivityItem } from '@kinetick-labs/kh-client-ui-session-panel/client'
 import type {} from '@kinetick-labs/kh-client-ui-session-status/client'
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
@@ -22,10 +22,13 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { TypertRemoteContribution } from '@kinetick-labs/kh-typert-protocol'
 import { SidechatControl } from './control.ts'
 import { SIDECHAT_SHORTCUT_ID, SidechatGuideArtwork, SidechatGuideEntry, type SidechatGuideInjected } from './guide.tsx'
-import { de, en, es, fr, ja, NS, pt, ru } from './locales.ts'
+import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
 import { parseSidechatAddress, SIDECHAT_ADDRESS, sidechatAddress, sidechatResourceProvider } from './resource.ts'
 import { sidechatActivities, SidechatActivityIcon } from './section.tsx'
-import { SidechatConversation, SidechatInsertAction, SidechatSelectionAction, SidechatTab, SidechatTitle, SidechatToast, type SidechatInsertInjected, type SidechatNoticeInjected, type SidechatSelectionInjected } from './views.tsx'
+import {
+  SidechatConversation, SidechatInsertAction, SidechatSelectionAction, SidechatTab, SidechatTitle, SidechatToast,
+  type SidechatInsertInjected, type SidechatNoticeInjected, type SidechatSelectionInjected,
+} from './views.tsx'
 
 /** Services used by the side conversation plugin; the UI also waits for the `sidechat` and `session` Remotes. */
 export const inject = [
@@ -43,14 +46,14 @@ export const inject = [
  */
 export async function mountSidechat(ctx: Context, contribution: TypertRemoteContribution): Promise<() => Promise<void>> {
   const disposeRemote = await ctx.remote.$mount(contribution)
-  const ui = ctx.inject(['remote.sidechat', 'remote.session', ...inject.slice(1)], registerUi)
+  const ui = ctx.inject(['remote:sidechat', 'remote:session', ...inject.slice(1)], registerUi)
   try { await ui } catch (error) { await ui.dispose(); await disposeRemote(); throw error }
   return async () => { await ui.dispose(); await disposeRemote() }
 }
 
 function registerUi(ctx: Context): void {
   const id = '@kinetick-labs/kh-client-ui-sidechat'
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'sidechat: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'sidechat: dictionaries')
   const t = ctx.locale.bind(NS)
   const control = new SidechatControl(ctx, t)
   ctx.effect(() => () => { control.dispose() }, 'sidechat: in-flight operations')
@@ -159,7 +162,7 @@ function registerUi(ctx: Context): void {
     key: 'sidechat',
   }, SidechatActivityIcon)), 'sidechat: activity icon')
   // Reading `scope.uiSession.sessionStatus` traverses `uiSession`, so Cordis requires both service names.
-  ctx.inject(['uiSession', 'uiSession.sessionStatus', 'sessionPanelActivities'], (scope) => {
+  ctx.inject(['uiSession', 'uiSession:sessionStatus', 'sessionPanelActivities'], (scope) => {
     scope.effect(() => scope.sessionPanelActivities.register({
       id: 'sidechat',
       // After subagents (200), before shared tasks (250).
@@ -217,7 +220,7 @@ function registerUi(ctx: Context): void {
       ctx.logger.warn(`sidechat: reading the projections of "${row.id}" failed: ${String(error)}`)
     })
   }
-  ctx.inject(['uiSession', 'uiSession.sessionStatus'], (statusScope) => {
+  ctx.inject(['uiSession', 'uiSession:sessionStatus'], (statusScope) => {
     statusScope.effect(() => statusScope.slots.inject('sidebar.right.pane.tab.title', () => statusScope.slots.register({
       name: 'sidebar.right.pane.tab.title',
       key: id,

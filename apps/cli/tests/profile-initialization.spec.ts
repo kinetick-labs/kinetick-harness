@@ -4,7 +4,13 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { initProfile, PROFILE_PATCH_FILENAME, readProfileManifest, resolveProfileDir, writeProfileManifest } from '@kinetick-labs/kh-app-boot'
+import {
+  initProfile,
+  PROFILE_PATCH_FILENAME,
+  readProfileManifest,
+  resolveProfileDir,
+  writeProfileManifest,
+} from '@kinetick-labs/kh-app-boot'
 import { PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { execa } from 'execa'
@@ -90,7 +96,7 @@ describe('initializeProfileFromDefault', () => {
       const target = readProfileManifest('test', targetDir)
       expect(target.dependencies).toEqual({})
       expect(target.kh?.profile).toEqual({
-        bundles: [...PROFILE_TEMPLATES.web!.bundles],
+        bundles: [...PROFILE_TEMPLATES.web.bundles],
       })
       expect(readFileSync(join(targetDir, PROFILE_PATCH_FILENAME), 'utf8')).not.toContain('local-only')
     })
@@ -112,7 +118,7 @@ describe('initializeProfileFromDefault', () => {
         name: 'kh-profile-rescue',
         private: true,
         dependencies: {},
-        kh: { profile: { bundles: [...PROFILE_TEMPLATES.web!.bundles] } },
+        kh: { profile: { bundles: [...PROFILE_TEMPLATES.web.bundles] } },
       })
       expect(readFileSync(join(dir, PROFILE_PATCH_FILENAME), 'utf8')).not.toContain('existing')
       expect(existsSync(join(dir, 'node_modules'))).toBe(false)

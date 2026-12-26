@@ -1,8 +1,54 @@
 /** Localized `/side` command, tab text, Session panel section, row actions and operation feedback. */
 export const NS = 'sidechat'
 
+/** Chinese side conversation copy. */
+export const zh = {
+  'command': '侧边对话',
+  'command.description': '从当前位置分支，在右侧栏继续',
+  'guide.description': '基于当前上下文开启对话',
+  'shortcut.noSession': '请先打开一个会话',
+  'title': '侧边对话',
+  'loading': '正在打开对话…',
+  'openFailed': '无法打开对话',
+  'createFailed': '无法创建侧边对话，请稍后再试',
+  'noTurn': '当前会话还没有开始的轮次',
+  'subagentSource': '子智能体会话不能创建侧边对话',
+  'sideSource': '侧边对话里不能再创建侧边对话',
+  'action.insertToMain': '引用到主对话',
+  'action.insertedToMain': '已引用到主对话',
+  'insertUnavailable': '主对话输入框当前不可编辑',
+  'section.title': '侧边对话',
+  'menu.rename': '重命名',
+  'menu.copySessionId': '复制 Session ID',
+  'menu.archive': '归档',
+  'rename.title': '重命名侧边对话',
+  'rename.field': '侧边对话名称',
+  'sessionIdCopied': 'Session ID 已复制',
+  'sessionIdCopyFailed': '复制失败，请重试',
+  'archived': '侧边对话已归档，可',
+  'stoppedAndArchived': '已停止并归档，可',
+  'archive.undo': '撤销',
+  'archiveFailed': '归档失败，请稍后再试',
+  'unarchiveFailed': '恢复失败，请稍后再试',
+  'archive.confirm.title': '停止并归档此侧边对话？',
+  'archive.confirm.desc': '“{title}”仍有正在进行的工作。归档会先停止这些工作；侧边对话归档后只能通过归档通知中的“撤销”恢复，被停止的工作不会自动继续。',
+  'archive.confirm.activity': '将被停止的工作',
+  'archive.confirm.turn': '进行中的回合',
+  'archive.confirm.subagents.one': '{n} 个运行中的子智能体：{names}',
+  'archive.confirm.subagents.other': '{n} 个运行中的子智能体：{names}',
+  'archive.confirm.jobs.one': '{n} 个后台任务：{names}',
+  'archive.confirm.jobs.other': '{n} 个后台任务：{names}',
+  'archive.confirm.schedules.one': '{n} 条定时提醒：{names}',
+  'archive.confirm.schedules.other': '{n} 条定时提醒：{names}',
+  'archive.confirm.other.one': '{n} 项其他工作（{kind}）',
+  'archive.confirm.other.other': '{n} 项其他工作（{kind}）',
+  'archive.confirm.listSeparator': '、',
+  'archive.confirm.action': '停止并归档',
+  'archive.confirm.pending': '正在停止并归档…',
+}
+
 /** English side conversation copy. */
-export const en = {
+export const en: Record<keyof typeof zh, string> = {
   'command': 'Side conversation',
   'command.description': 'Branch from the current point and continue in the right sidebar',
   'guide.description': 'Start a conversation from the current context',
@@ -47,15 +93,8 @@ export const en = {
   'archive.confirm.pending': 'Stopping and archiving…',
 }
 
-declare module '@kinetick-labs/kh-client-ui-slots/client' {
-  interface LocaleNamespaceMap {
-    [NS]: keyof typeof en
-  }
-}
-
-
 /** Japanese side conversation copy. */
-export const ja: Record<keyof typeof en, string> = {
+export const ja: Record<keyof typeof zh, string> = {
   'command': 'サイド会話',
   'command.description': '現在の位置から分岐し、右サイドバーで続ける',
   'guide.description': '現在のコンテキストから会話を開始',
@@ -100,9 +139,8 @@ export const ja: Record<keyof typeof en, string> = {
   'archive.confirm.pending': '停止してアーカイブ中…',
 }
 
-
 /** Spanish side conversation copy. */
-export const es: Record<keyof typeof en, string> = {
+export const es: Record<keyof typeof zh, string> = {
   'command': 'Conversación lateral',
   'command.description': 'Crear una rama desde el punto actual y continuar en la barra lateral derecha',
   'guide.description': 'Iniciar una conversación desde el contexto actual',
@@ -147,9 +185,8 @@ export const es: Record<keyof typeof en, string> = {
   'archive.confirm.pending': 'Deteniendo y archivando…',
 }
 
-
 /** French side conversation copy. */
-export const fr: Record<keyof typeof en, string> = {
+export const fr: Record<keyof typeof zh, string> = {
   'command': 'Conversation latérale',
   'command.description': 'Créer une branche depuis le point actuel et continuer dans la barre latérale droite',
   'guide.description': 'Démarrer une conversation à partir du contexte actuel',
@@ -194,9 +231,8 @@ export const fr: Record<keyof typeof en, string> = {
   'archive.confirm.pending': 'Arrêt et archivage…',
 }
 
-
 /** German side conversation copy. */
-export const de: Record<keyof typeof en, string> = {
+export const de: Record<keyof typeof zh, string> = {
   'command': 'Seitengespräch',
   'command.description': 'Vom aktuellen Punkt verzweigen und in der rechten Seitenleiste fortsetzen',
   'guide.description': 'Gespräch aus dem aktuellen Kontext starten',
@@ -241,56 +277,54 @@ export const de: Record<keyof typeof en, string> = {
   'archive.confirm.pending': 'Wird gestoppt und archiviert…',
 }
 
-
 /** Russian side conversation copy. */
-export const ru: Record<keyof typeof en, string> = {
-  'command': 'Боковой разговор',
-  'command.description': 'Создать ветку от текущей точки и продолжить в правой боковой панели',
-  'guide.description': 'Начать разговор из текущего контекста',
-  'shortcut.noSession': 'Сначала откройте сеанс',
-  'title': 'Боковой разговор',
-  'loading': 'Открытие разговора…',
-  'openFailed': 'Не удалось открыть разговор',
-  'createFailed': 'Не удалось создать боковой разговор. Повторите попытку позже.',
+export const ru: Record<keyof typeof zh, string> = {
+  'command': 'Боковой диалог',
+  'command.description': 'Создать ответвление от текущей точки и продолжить на правой боковой панели',
+  'guide.description': 'Новый диалог на основе текущего контекста',
+  'shortcut.noSession': 'Сначала откройте сессию',
+  'title': 'Боковой диалог',
+  'loading': 'Открытие диалога…',
+  'openFailed': 'Не удалось открыть диалог',
+  'createFailed': 'Не удалось создать боковой диалог. Повторите попытку позже.',
   'noTurn': 'В этой сессии нет начатых ходов',
-  'subagentSource': 'Разговор субагента не может начать боковой разговор.',
-  'sideSource': 'Боковой разговор не может начать ещё один боковой разговор.',
-  'action.insertToMain': 'Добавить в основной разговор',
-  'action.insertedToMain': 'Добавлено в основной разговор',
-  'insertUnavailable': 'Поле ввода основного разговора сейчас недоступно для редактирования',
-  'section.title': 'Боковые разговоры',
+  'subagentSource': 'Из диалога субагента нельзя начать боковой диалог.',
+  'sideSource': 'Из бокового диалога нельзя начать ещё один боковой диалог.',
+  'action.insertToMain': 'Добавить в основной диалог',
+  'action.insertedToMain': 'Добавлено в основной диалог',
+  'insertUnavailable': 'Поле ввода основного диалога сейчас недоступно для редактирования',
+  'section.title': 'Боковые диалоги',
   'menu.rename': 'Переименовать',
-  'menu.copySessionId': 'Скопировать ID сессии',
+  'menu.copySessionId': 'Копировать ID сессии',
   'menu.archive': 'Архивировать',
-  'rename.title': 'Переименовать боковой разговор',
-  'rename.field': 'Название бокового разговора',
+  'rename.title': 'Переименовать боковой диалог',
+  'rename.field': 'Название бокового диалога',
   'sessionIdCopied': 'ID сессии скопирован',
   'sessionIdCopyFailed': 'Не удалось скопировать. Повторите попытку.',
-  'archived': 'Боковой разговор заархивирован. ',
-  'stoppedAndArchived': 'Боковой разговор остановлен и заархивирован. ',
+  'archived': 'Боковой диалог заархивирован. ',
+  'stoppedAndArchived': 'Боковой диалог остановлен и заархивирован. ',
   'archive.undo': 'Отменить',
-  'archiveFailed': 'Не удалось заархивировать боковой разговор. Повторите попытку позже.',
-  'unarchiveFailed': 'Не удалось восстановить боковой разговор. Повторите попытку позже.',
-  'archive.confirm.title': 'Остановить и заархивировать этот боковой разговор?',
-  'archive.confirm.desc': 'В «{title}» ещё выполняется работа. При архивировании она сначала будет остановлена; восстановить боковой разговор можно только по кнопке «Отменить» в уведомлении об архивировании, а остановленная работа сама не возобновится.',
+  'archiveFailed': 'Не удалось заархивировать боковой диалог. Повторите попытку позже.',
+  'unarchiveFailed': 'Не удалось восстановить боковой диалог. Повторите попытку позже.',
+  'archive.confirm.title': 'Остановить и заархивировать этот боковой диалог?',
+  'archive.confirm.desc': 'В диалоге «{title}» ещё выполняется работа. При архивировании она сначала будет остановлена; восстановить боковой диалог можно только по кнопке «Отменить» в уведомлении об архивировании, а остановленная работа сама не возобновится.',
   'archive.confirm.activity': 'Работа, которая будет остановлена',
   'archive.confirm.turn': 'Текущий ход',
   'archive.confirm.subagents.one': '{n} работающий субагент: {names}',
-  'archive.confirm.subagents.other': '{n} работающих субагентов: {names}',
+  'archive.confirm.subagents.other': 'Работающие субагенты ({n}): {names}',
   'archive.confirm.jobs.one': '{n} фоновая задача: {names}',
-  'archive.confirm.jobs.other': '{n} фоновых задач: {names}',
+  'archive.confirm.jobs.other': 'Фоновые задачи ({n}): {names}',
   'archive.confirm.schedules.one': '{n} запланированное напоминание: {names}',
-  'archive.confirm.schedules.other': '{n} запланированных напоминаний: {names}',
+  'archive.confirm.schedules.other': 'Запланированные напоминания ({n}): {names}',
   'archive.confirm.other.one': '{n} другой элемент работы ({kind})',
-  'archive.confirm.other.other': '{n} других элементов работы ({kind})',
+  'archive.confirm.other.other': 'Других элементов работы ({kind}): {n}',
   'archive.confirm.listSeparator': ', ',
   'archive.confirm.action': 'Остановить и заархивировать',
   'archive.confirm.pending': 'Остановка и архивирование…',
 }
 
-
 /** Portuguese side conversation copy. */
-export const pt: Record<keyof typeof en, string> = {
+export const pt: Record<keyof typeof zh, string> = {
   'command': 'Conversa lateral',
   'command.description': 'Criar uma ramificação a partir do ponto atual e continuar na barra lateral direita',
   'guide.description': 'Iniciar uma conversa a partir do contexto atual',
@@ -333,4 +367,10 @@ export const pt: Record<keyof typeof en, string> = {
   'archive.confirm.listSeparator': ', ',
   'archive.confirm.action': 'Parar e arquivar',
   'archive.confirm.pending': 'Parando e arquivando…',
+}
+
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
+  interface LocaleNamespaceMap {
+    [NS]: keyof typeof zh
+  }
 }

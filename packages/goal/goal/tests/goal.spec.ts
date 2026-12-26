@@ -18,7 +18,11 @@ import GoalService, {
   foldGoal,
 } from '@kinetick-labs/kh-goal'
 import type { GoalChangeMeta, GoalRef, GoalSnapshotChangeMeta } from '@kinetick-labs/kh-goal'
-import { checkpointRowsOf, createDetachedSession, createLiveSession, createUnpublishedSession, MemorySessionDataService, unsupportedModel, createInboxStub, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import {
+  checkpointRowsOf, createDetachedSession, createLiveSession, createUnpublishedSession, MemorySessionDataService,
+  unsupportedModel, createInboxStub,
+  registerTestAgent,
+} from '@kinetick-labs/kh-agent-loop-testkit'
 import { remoteMethods } from '@kinetick-labs/kh-typert-protocol'
 
 /** A fresh Memory-backed provider owned by the calling test. */
@@ -75,6 +79,7 @@ function stubAgentForSession(session: SessionInterface, suppliedCtx?: Context): 
     status: 'idle',
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => {},
     inject(input) { this.inbox.append('next-step', input) },
     cancel() {},

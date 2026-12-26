@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import Storage from '@kinetick-labs/kh-storage'
@@ -77,7 +77,7 @@ describe('due delivery during Agent creation', () => {
     })
     ctx.on('agent/created', () => { laterCreated = true })
     ctx.on('session/event', (_session, event) => { if (event.type === 'turn/start') { turns += 1; turn.resolve(undefined) } })
-    const creating = ctx.agentLoop.create(sessionId)
+    const creating = createTestAgent(ctx, sessionId)
     try {
       await entered.promise
       await enqueued.promise

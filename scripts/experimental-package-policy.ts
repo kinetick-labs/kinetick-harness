@@ -10,7 +10,7 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/exec-host-ssh-config': '@kinetick-labs/kh-exec-host-ssh-config',
   'packages/experimental/exec-host': '@kinetick-labs/kh-exec-host',
   'packages/experimental/exec-host-ssh': '@kinetick-labs/kh-exec-host-ssh',
-  'packages/experimental/tool-exec-host': '@kinetick-labs/kh-tool-exec-host',
+  'packages/experimental/exec-host-policy': '@kinetick-labs/kh-exec-host-policy',
   'packages/experimental/timeline': '@kinetick-labs/kh-timeline',
   'packages/experimental/client-ui-office-frame-forwarding': '@kinetick-labs/kh-client-ui-office-frame-forwarding',
   'packages/experimental/office-frame-forwarding-bundle': '@kinetick-labs/kh-office-frame-forwarding-bundle',
@@ -18,7 +18,6 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/session-title-all-prompts-llm': '@kinetick-labs/kh-session-title-all-prompts-llm',
   'packages/experimental/tool-terminal': '@kinetick-labs/kh-tool-terminal',
   'packages/experimental/terminal-panel': '@kinetick-labs/kh-terminal-panel',
-  'packages/experimental/tool-ralph': '@kinetick-labs/kh-tool-ralph',
   'packages/experimental/skill-badge': '@kinetick-labs/kh-skill-badge',
   'packages/experimental/hook-protocol': '@kinetick-labs/kh-hook-protocol',
   'packages/experimental/hooks-claude-code': '@kinetick-labs/kh-hooks-claude-code',
@@ -39,6 +38,7 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/sandbox-policy-git': '@kinetick-labs/kh-sandbox-policy-git',
   'packages/experimental/client-ui-connectors': '@kinetick-labs/kh-client-ui-connectors',
   'packages/experimental/client-ui-exec-host': '@kinetick-labs/kh-client-ui-exec-host',
+  'packages/experimental/client-ui-worktree': '@kinetick-labs/kh-client-ui-worktree',
   'packages/experimental/text-to-speech': '@kinetick-labs/kh-text-to-speech',
   'packages/experimental/text-to-speech-deepseek': '@kinetick-labs/kh-text-to-speech-deepseek',
   'packages/experimental/read-aloud': '@kinetick-labs/kh-read-aloud',
@@ -79,7 +79,6 @@ export const LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[]
   'packages/experimental/liveshare',
   'packages/experimental/liveshare-protocol',
   'packages/experimental/plugin-market-bundle',
-  'packages/experimental/ralph-bundle',
   'packages/experimental/session-inspector',
   'packages/experimental/session-search',
   'packages/experimental/session-titles-bundle',
@@ -113,7 +112,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@kinetick-labs\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@deepseek-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 

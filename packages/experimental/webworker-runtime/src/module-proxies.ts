@@ -1,17 +1,7 @@
 /**
- * The worker bundle's module proxy table: the ONLY platform fork of the host
- * tree. Entries replace Node builtins, external npm packages, and the native
- * flock subpath; other workspace and vendored modules are mounted as they ship.
- *
- * The build turns these into bundler aliases, and `node/builtins.ts` turns the
- * same modules into the loader's static table — one list, two consumers.
- *
- * The replacement path states the classification. `./node/builtin_modules/implemented/<module>.ts`
- * carries the module's real semantics over a worker-side data source (VFS, the
- * tunnel, a wasm codec, a browser primitive); `./node/builtin_modules/mock/<module>.ts` is a
- * structural placeholder that mounts silently and reports the missing capability
- * when a call finally reaches it. External npm replacements live in
- * `./externals/`, named after the package they stand in for.
+ * Supplies the same platform replacements to the worker bundler and module loader. Mock modules permit
+ * loading but must report unsupported operations on use.
+ * @see [Use this package](../README.md#use-this-package)
  * @module @kinetick-labs/kh-experimental-webworker-runtime/src/module-proxies
  */
 
@@ -80,6 +70,7 @@ export const MODULE_PROXIES: Record<string, string> = {
   'sharp': './node/external_packages/sharp.ts',
   'node-pty': './node/external_packages/node-pty.ts',
   'execa': './node/external_packages/execa.ts',
+  'got': './node/external_packages/got.ts',
   '@vscode/ripgrep': './node/external_packages/ripgrep.ts',
   '@earendil-works/pi-ai': './node/external_packages/pi-ai.ts',
   '@earendil-works/pi-coding-agent': './node/external_packages/pi-coding-agent.ts',
@@ -88,6 +79,7 @@ export const MODULE_PROXIES: Record<string, string> = {
   // Constructible fakes whose methods are never reached.
   'ws': './node/external_packages/ws.ts',
 }
+
 
 /** pi-ai subpaths (`/providers/all`, `/api/*.lazy`) share the one structural stub. */
 export const MODULE_PROXY_PREFIXES: Record<string, string> = {

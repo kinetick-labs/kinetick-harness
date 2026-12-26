@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-agent-instructions
 
+
 ## Summary
 
 `kh-agent-instructions` gives agents workspace guidance from user-global and project-level `AGENTS.md`-compatible files. It loads the applicable chain for the first request. It does not watch external edits continuously: successful filesystem operations discover newly relevant nested files and make later changes or removals visible, while session resume reconciles the baseline. `kh-base` enables this behavior by default, while profiles can disable it. A byte budget bounds the user-global chain and the project chain separately: within each chain, broader files are omitted before the most specific file is truncated, and an empty chain adds nothing.
@@ -23,7 +24,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## Use this package
 
-Changing the Session's working directory reloads the applicable project instruction chain before the next request, and so does selecting another execution host, such as with `change_host`: the project chain then comes from that execution host's checkout. An instruction whose file has the same content in the new checkout stays in context as it is, and the next request reports only the files that were added, changed, or removed. A complete replacement baseline follows only when the working directory lies at another depth under its project root. While the optional `ctx.toolExecHosts` service of the [tool execution hosts plugin](../../experimental/tool-exec-host/README.md) reports that the model can switch hosts, instruction headings name the host of their file, as in `Instructions from: AGENTS.md on host "build"`. While it reports that the model cannot switch hosts, a selected execution host is the agent's only machine: no heading names a host, and the user-global chain also holds `.kh/AGENTS.md` and `.agents/AGENTS.md` from that host's home directory.
+Changing the Session's working directory reloads the applicable project instruction chain before the next request, and so does selecting another execution host, such as with `change_host`: the project chain then comes from that execution host's checkout. An instruction whose file has the same content in the new checkout stays in context as it is, and the next request reports only the files that were added, changed, or removed. A complete replacement baseline follows only when the working directory lies at another depth under its project root. While the optional `ctx.execHostPolicy` service of the [tool execution hosts plugin](../../experimental/exec-host-policy/README.md) reports that the model can switch hosts, instruction headings name the host of their file, as in `Instructions from: AGENTS.md on host "build"`. While it reports that the model cannot switch hosts, a selected execution host is the agent's only machine: no heading names a host, and the user-global chain also holds `.kh/AGENTS.md` and `.agents/AGENTS.md` from that host's home directory.
 
 Mount this plugin when agents should work from the workspace's own instruction files. `kh-base` already includes it with a 65,536-byte budget for each instruction chain, so base-backed profiles only need to replace the row when they want another `maxBytes`; providerless trees load nothing until a filesystem provider is present.
 
@@ -65,7 +66,7 @@ export interface Config {
 | `instructionFileCandidates` | `['AGENTS.md', 'CLAUDE.md']` | Base file names loaded in each project directory |
 | `localInstructionFileCandidates` | `['AGENTS.local.md', 'CLAUDE.local.md']` | Local overlay file names loaded after the base files |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-agent-instructions) is the exhaustive source for every accepted field and its JSDoc.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-agent-instructions) is the exhaustive source for every accepted field and its JSDoc.
 
 ### Observing the budget
 
@@ -118,7 +119,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 - [Documentation standard](../../../docs/AGENTS.md) — what `AGENTS.md` instruction files contain and how they are maintained.
 - [Context group map](../README.md) — sibling request-context packages.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-agent-instructions) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-agent-instructions) — every accepted config field and its source declaration.
 
 -----
 
@@ -129,7 +130,7 @@ Read these pages when the package-level contract is not enough. They move from t
 
 #### What the model sees
 
-At the first request, derived history contains one durable user-role message with the bounded user-global and project instruction chain in broad-to-specific order. Resume reuses that message when its visible baseline is compatible, and so does a move to another directory or execution host when the working directory there lies at the same depth under its project root: the files there are compared with the visible instructions, and only the differences follow as the contexts described below. While `ctx.toolExecHosts` reports that the model can switch hosts, each path after `Instructions from:`, `Additional instructions from:`, and `Updated instructions from:`, and each path in the budget notice, ends with `on host "<host>"`: the local alias for user-global files and the name of the checkout's host for project files. A removed file is named without a host. An instruction that stays in context across a host switch keeps the heading it was sent with, which names the host it was read on. While `ctx.toolExecHosts` reports that the model cannot switch hosts and an execution host is selected, the user-global chain continues after this machine's files with that host's home files, each headed by its absolute path there, such as `Instructions from: /home/u/.kh/AGENTS.md`.
+At the first request, derived history contains one durable user-role message with the bounded user-global and project instruction chain in broad-to-specific order. Resume reuses that message when its visible baseline is compatible, and so does a move to another directory or execution host when the working directory there lies at the same depth under its project root: the files there are compared with the visible instructions, and only the differences follow as the contexts described below. While `ctx.execHostPolicy` reports that the model can switch hosts, each path after `Instructions from:`, `Additional instructions from:`, and `Updated instructions from:`, and each path in the budget notice, ends with `on host "<host>"`: the local alias for user-global files and the name of the checkout's host for project files. A removed file is named without a host. An instruction that stays in context across a host switch keeps the heading it was sent with, which names the host it was read on. While `ctx.execHostPolicy` reports that the model cannot switch hosts and an execution host is selected, the user-global chain continues after this machine's files with that host's home files, each headed by its absolute path there, such as `Instructions from: /home/u/.kh/AGENTS.md`.
 
 ##### Baseline instruction template
 
@@ -212,6 +213,7 @@ Append-only; newly visible content follows the reusable request prefix and does 
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when instruction loading is a poor fit or needs operational awareness. They are current package constraints, not a task backlog.
 

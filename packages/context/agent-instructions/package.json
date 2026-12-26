@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-agent-instructions",
   "description": "Workspace context loader for AGENTS.md/CLAUDE.md instruction files",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -65,7 +65,6 @@
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-tool-registry-native": "workspace:*",
     "@kinetick-labs/kh-tool-fs": "workspace:*",
-    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",

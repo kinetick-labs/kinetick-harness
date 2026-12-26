@@ -1,12 +1,21 @@
 import { join, resolve, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { desktopTargetBuildPaths, desktopTargetPlatform, developmentRuntimeDirectory, resolveDesktopBuildTarget, resolveDesktopPackagingTarget, resolveDesktopTargetBuildPaths } from '../scripts/desktop-build-paths.mjs'
+import {
+  desktopTargetBuildPaths,
+  desktopTargetPlatform,
+  developmentRuntimeDirectory,
+  resolveDesktopBuildTarget,
+  preparedElectronExecutable,
+  unpackedDesktopPaths,
+  resolveDesktopTargetBuildPaths,
+} from '../scripts/desktop-build-paths.mjs'
 
 describe('desktop build paths', () => {
   it('isolates every mutable build directory by complete target', () => {
     const arm64 = desktopTargetBuildPaths('mac-arm64')
     const x64 = desktopTargetBuildPaths('mac-x64')
     const windows = desktopTargetBuildPaths('win-x64')
+    const windowsArm64 = desktopTargetBuildPaths('win-arm64')
     const mutableKeys = [
       'root',
       'artifacts',
@@ -17,13 +26,13 @@ describe('desktop build paths', () => {
       'kh',
       'khPnpm',
       'electron',
-      'packedKh',
+      'packedDsh',
       'packedVendor',
       'packedLandlock',
     ] as const
 
     for (const key of mutableKeys) {
-      expect(new Set([arm64[key], x64[key], windows[key]]).size).toBe(3)
+      expect(new Set([arm64[key], x64[key], windows[key], windowsArm64[key]]).size).toBe(4)
     }
     expect(arm64.artifacts).toContain(join('targets', 'mac-arm64', 'artifacts'))
     expect(x64.kh).toContain(join('targets', 'mac-x64', 'kh'))
@@ -46,7 +55,7 @@ describe('desktop build paths', () => {
     const paths = resolveDesktopTargetBuildPaths(environment, 'win32', 'x64')
     expect(paths).toEqual({ ...defaults, downloads: join(cache, 'downloads'), pnpmStore: join(cache, 'pnpm-store') })
     expect(desktopTargetBuildPaths('mac-arm64', environment).pnpmStore).toBe(paths.pnpmStore)
-    for (const target of ['mac-arm64', 'mac-x64', 'win-x64'] as const) {
+    for (const target of ['mac-arm64', 'mac-x64', 'win-x64', 'win-arm64'] as const) {
       const configured = desktopTargetBuildPaths(target, environment)
       expect(configured.downloads).toBe(join(cache, 'downloads'))
       expect(configured.pnpmStore).toBe(join(cache, 'pnpm-store'))
@@ -66,14 +75,32 @@ describe('desktop build paths', () => {
     expect(developmentRuntimeDirectory({}, 'darwin', 'x64'))
       .toContain(join('targets', 'mac-x64', 'runtime', 'primary-runtime'))
     expect(developmentRuntimeDirectory({}, 'win32', 'arm64'))
+      .toContain(join('targets', 'win-arm64', 'runtime', 'primary-runtime'))
+    expect(developmentRuntimeDirectory({ KH_DESKTOP_TARGET_ARCH: 'x64' }, 'win32', 'arm64'))
       .toContain(join('targets', 'win-x64', 'runtime', 'primary-runtime'))
+  })
+
+  it('locates the unpacked Windows ARM64 executable and resources', () => {
+    expect(unpackedDesktopPaths('out', 'win-arm64')).toEqual({
+      executable: join('out', 'win-arm64-unpacked', 'Kinetick Harness.exe'),
+      resources: join('out', 'win-arm64-unpacked', 'resources'),
+    })
+  })
+
+  it('locates the extracted and assembled Linux executables and resources', () => {
+    const paths = desktopTargetBuildPaths('linux-x64')
+    expect(preparedElectronExecutable(paths.electron, 'linux')).toBe(join(paths.electron, 'electron'))
+    const unpacked = join(paths.unsignedArtifacts, 'linux-unpacked')
+    expect(unpackedDesktopPaths(paths.unsignedArtifacts, 'linux-x64')).toEqual({
+      executable: join(unpacked, 'kinetick-harness'), resources: join(unpacked, 'resources'),
+    })
   })
 
   it('maps every target to the platform and architecture of the payload it prepares', () => {
     expect(desktopTargetPlatform('mac-arm64')).toEqual({ platform: 'darwin', arch: 'arm64' })
     expect(desktopTargetPlatform('mac-x64')).toEqual({ platform: 'darwin', arch: 'x64' })
     expect(desktopTargetPlatform('win-x64')).toEqual({ platform: 'win32', arch: 'x64' })
-    expect(desktopTargetPlatform('linux-x64')).toEqual({ platform: 'linux', arch: 'x64' })
+    expect(desktopTargetPlatform('win-arm64')).toEqual({ platform: 'win32', arch: 'arm64' })
     expect(() => desktopTargetPlatform('linux-arm64' as 'mac-x64')).toThrow(/unsupported target/u)
   })
 
@@ -83,9 +110,8 @@ describe('desktop build paths', () => {
       KH_DESKTOP_TARGET_ARCH: 'x64',
     }, 'darwin', 'arm64')).toBe('mac-x64')
     expect(resolveDesktopBuildTarget({}, 'win32', 'x64')).toBe('win-x64')
-    expect(resolveDesktopPackagingTarget({}, 'linux', 'x64')).toBe('linux-x64')
-    // The artifact-only target has no update feed, so the publish-facing resolver refuses it.
-    expect(() => resolveDesktopBuildTarget({}, 'linux', 'x64')).toThrow(/no update feed/u)
-    expect(() => desktopTargetBuildPaths('linux-arm64' as 'linux-x64')).toThrow(/unsupported target/u)
+    expect(resolveDesktopBuildTarget({}, 'linux', 'x64')).toBe('linux-x64')
+    expect(desktopTargetPlatform('linux-x64')).toEqual({ platform: 'linux', arch: 'x64' })
+    expect(() => desktopTargetBuildPaths('linux-arm64' as 'mac-x64')).toThrow(/unsupported target/u)
   })
 })

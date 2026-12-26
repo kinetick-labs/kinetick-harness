@@ -12,6 +12,8 @@
             name: '@kinetick-labs/kh-persona'
             config:
               prefix: You are a coding agent powered by the {{model}} model.
+          - id: progress-updates
+            name: '@kinetick-labs/kh-progress-updates'
           - id: agent-instructions
             name: '@kinetick-labs/kh-agent-instructions'
             config:
@@ -83,34 +85,22 @@
                   thresholdChars: 8192
                   headChars: 4096
                   tailChars: 1024
-          - id: delegation
-            name: cordis:group
-            group: true
-            isolate:
-              workflowEngine: true
+          - id: tool-subagent-control
+            name: '@kinetick-labs/kh-tool-subagent-control'
             config:
-              - id: tool-subagent-control
-                name: '@kinetick-labs/kh-tool-subagent-control'
-                config:
-                  interrupt: false
-              - id: tool-subagent
-                name: '@kinetick-labs/kh-tool-subagent'
-                config:
-                  provider: spawn
-                  toolName: subagent
-                  modelSelection: true
-                  modelDiscovery: true
-              - id: tool-subagent-fork
-                name: '@kinetick-labs/kh-tool-subagent'
-                config:
-                  provider: fork
-                  toolName: subagent_fork
-              - id: workflow-ptc
-                name: '@kinetick-labs/kh-workflow-ptc'
-                config:
-                  provider: spawn
-              - id: tool-workflow
-                name: '@kinetick-labs/kh-tool-workflow'
+              interrupt: false
+          - id: tool-subagent
+            name: '@kinetick-labs/kh-tool-subagent'
+            config:
+              provider: spawn
+              toolName: subagent
+              modelSelection: true
+              modelDiscovery: true
+          - id: tool-subagent-fork
+            name: '@kinetick-labs/kh-tool-subagent'
+            config:
+              provider: fork
+              toolName: subagent_fork
           - id: tool-ask-user
             name: '@kinetick-labs/kh-tool-ask-user'
           - id: tool-todo

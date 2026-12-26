@@ -1,5 +1,5 @@
 /** Ordered Office operations over the `officePreview` Remote namespace and the documents' shared views. */
-import { remoteErrorOf, type RemoteResult, type TypertClientRemote } from '@kinetick-labs/kh-typert-protocol'
+import { RemoteError, remoteErrorOf, type RemoteResult, type TypertClientRemote } from '@kinetick-labs/kh-typert-protocol'
 import type {} from '@kinetick-labs/kh-client-ui-office-frame-forwarding/remote'
 import type { FrameForwardingClient } from '@kinetick-labs/kh-frame-forwarding/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
@@ -10,6 +10,7 @@ import type {
   OfficePresentationControl, OfficeQueryResult, OfficeReconnectResult, OfficeReconnectTrigger, OfficeSelectionCommand,
   OfficeSelectionFormat, OfficeSelectionInput, OfficeSelectionText, OfficeViewport, OfficeRetentionFrame,
 } from '../types.ts'
+import { parseFileAddress } from '@kinetick-labs/kh-util-workspace-path'
 import { FrameForwardingOfficeSession, OfficeFrameTimeoutError, type OfficePlaybackControl } from './frame-forwarding.ts'
 
 /** Generated Client methods of the Host Office preview service. */
@@ -179,6 +180,11 @@ export class OfficeConnection {
   async open(fields: OfficeOpenFields, progress?: (stage: OfficeLoadingStage) => void): Promise<OfficeOpenedDocument> {
     this.throwIfFailed()
     const { sessionId, address, owner, revision, path } = fields
+    const parsed = parseFileAddress(address)
+    const hostId = parsed?.scope === 'session' ? parsed.hostId : undefined
+    if (hostId !== undefined) {
+      throw new RemoteError('workspace-file/host-not-authorized', 'Native Office requires a local filesystem.', { host: hostId })
+    }
     const opened = await this.bounded(async (signal) => {
       for await (const item of this.remote.open(sessionId, { address, owner, revision, path }, signal)) {
         if (item.kind === 'opened') return item.document

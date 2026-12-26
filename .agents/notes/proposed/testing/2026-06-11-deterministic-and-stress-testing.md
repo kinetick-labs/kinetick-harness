@@ -2,6 +2,7 @@
 
 Status: proposed
 
+
 ## Problem
 
 [Recorded scenarios](../../../../docs/testing.md) cover selected Session histories. A loop test can exercise a new event ordering without comparing the resulting conversation with a fresh replay. A single execution can also miss ordering-dependent inbox failures.

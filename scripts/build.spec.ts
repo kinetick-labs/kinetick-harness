@@ -59,7 +59,7 @@ describe('repository build CLI', () => {
   })
 
   it('selects the complete build by default and one step set by scope', () => {
-    const defaults = { profile: undefined, serial: false, stageKhDocs: false, crossCheck: false }
+    const defaults = { profile: undefined, serial: false, stageDshDocs: false, crossCheck: false }
     expect(parseBuildArguments([])).toEqual({ ...defaults, scope: 'complete' })
     expect(parseBuildArguments(['--scope', 'artifacts', '--profile', 'official'])).toEqual({ ...defaults, scope: 'artifacts', profile: 'official' })
     expect(parseBuildArguments(['--scope', 'check'])).toEqual({ ...defaults, scope: 'check' })
@@ -68,13 +68,13 @@ describe('repository build CLI', () => {
   })
 
   it.each([
-    [{}, 'typescript7', 'typescript6'],
-    [{ CI: 'true' }, 'typescript7', 'typescript6'],
-    [{ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript6', 'typescript7'],
-    [{ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1' }, 'typescript6', 'tsrs'],
-    [{ CI: 'true', KH_TYPESCRIPT_COMPILER: 'typescript7' }, 'typescript6', 'typescript7'],
-    [{ KH_TYPESCRIPT_COMPILER: 'tsrs' }, 'typescript6', 'tsrs'],
-    [{ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', KH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript7', 'typescript6'],
+    [{}, 'typescript6', 'tsrs'],
+    [{ CI: 'true' }, 'typescript6', 'typescript7'],
+    [{ KH_LEGACY_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript7', 'typescript6'],
+    [{ KH_LEGACY_TYPESCRIPT_COMPILER: '1' }, 'typescript7', 'typescript6'],
+    [{ KH_TYPESCRIPT_COMPILER: 'typescript7' }, 'typescript6', 'typescript7'],
+    [{ CI: 'true', KH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript7', 'typescript6'],
+    [{ KH_LEGACY_TYPESCRIPT_COMPILER: '1', KH_TYPESCRIPT_COMPILER: 'tsrs' }, 'typescript6', 'tsrs'],
   ] as const)('cross-checks the build of %j with %s', (selection, expected, builds) => {
     const env: NodeJS.ProcessEnv = { ...selection }
     const { compiler, description } = buildCompiler(true, env)
@@ -85,23 +85,23 @@ describe('repository build CLI', () => {
   })
 
   it.each([
-    [{}, 'typescript6', ''],
-    [{ CI: 'true' }, 'typescript6', ''],
-    [{ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1' }, 'tsrs', ' (KH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1)'],
-    [{ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript7', ' (KH_EXPERIMENTAL_TYPESCRIPT_COMPILER=1)'],
-    [{ KH_TYPESCRIPT_COMPILER: 'tsrs' }, 'tsrs', ''],
-    [{ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '1', CI: 'true', KH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript6', ''],
+    [{}, 'tsrs', ''],
+    [{ CI: 'true' }, 'typescript7', ''],
+    [{ KH_LEGACY_TYPESCRIPT_COMPILER: '1' }, 'typescript6', ' (KH_LEGACY_TYPESCRIPT_COMPILER=1)'],
+    [{ KH_LEGACY_TYPESCRIPT_COMPILER: '1', CI: 'true' }, 'typescript6', ' (KH_LEGACY_TYPESCRIPT_COMPILER=1)'],
+    [{ KH_TYPESCRIPT_COMPILER: 'typescript6' }, 'typescript6', ''],
+    [{ KH_LEGACY_TYPESCRIPT_COMPILER: '1', CI: 'true', KH_TYPESCRIPT_COMPILER: 'tsrs' }, 'tsrs', ''],
   ] as const)('resolves %j to %s for a build, with the start-line note %j', (selection, expected, selectedBy) => {
     const env: NodeJS.ProcessEnv = { ...selection }
     expect(buildCompiler(false, env)).toEqual({ compiler: expected, description: `${describeCompiler(expected)}${selectedBy}` })
     expect(env.KH_TYPESCRIPT_COMPILER).toBe(expected)
   })
 
-  it.each([false, true])('resolves no compiler for an unknown name or an experimental switch value other than 1 (cross-check %j)', (crossCheck) => {
+  it.each([false, true])('resolves no compiler for an unknown name or a legacy switch value other than 1 (cross-check %j)', (crossCheck) => {
     expect(() => buildCompiler(crossCheck, { KH_TYPESCRIPT_COMPILER: 'ts6' })).toThrow('names no compiler')
-    const misconfigured: NodeJS.ProcessEnv = { KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: 'true', KH_TYPESCRIPT_COMPILER: 'typescript6' }
-    expect(() => buildCompiler(crossCheck, misconfigured)).toThrow('KH_EXPERIMENTAL_TYPESCRIPT_COMPILER must be 1 when set, got "true"')
-    expect(misconfigured.KH_TYPESCRIPT_COMPILER).toBe('typescript6')
+    const misconfigured: NodeJS.ProcessEnv = { KH_LEGACY_TYPESCRIPT_COMPILER: 'true', KH_TYPESCRIPT_COMPILER: 'typescript7' }
+    expect(() => buildCompiler(crossCheck, misconfigured)).toThrow('KH_LEGACY_TYPESCRIPT_COMPILER must be 1 when set, got "true"')
+    expect(misconfigured.KH_TYPESCRIPT_COMPILER).toBe('typescript7')
   })
 
   it.each([
@@ -122,17 +122,17 @@ describe('repository build CLI', () => {
 describe('repository build steps', () => {
   it('parses the explicit serial build option', () => {
     expect(parseBuildArguments(['--profile', 'official', '--serial']))
-      .toEqual({ scope: 'complete', profile: 'official', serial: true, stageKhDocs: false, crossCheck: false })
+      .toEqual({ scope: 'complete', profile: 'official', serial: true, stageDshDocs: false, crossCheck: false })
   })
 
   it('stages the published documentation only for the build and build:official scripts', () => {
     const scripts = packageScripts('package.json')
-    expect(parseBuildArguments(['--profile', 'official', '--stage-kh-docs'])).toMatchObject({ scope: 'complete', profile: 'official', stageKhDocs: true })
-    expect(parseBuildArguments(['--scope', 'artifacts', '--stage-kh-docs'])).toMatchObject({ scope: 'artifacts', stageKhDocs: true })
+    expect(parseBuildArguments(['--profile', 'official', '--stage-kh-docs'])).toMatchObject({ scope: 'complete', profile: 'official', stageDshDocs: true })
+    expect(parseBuildArguments(['--scope', 'artifacts', '--stage-kh-docs'])).toMatchObject({ scope: 'artifacts', stageDshDocs: true })
     const staging = (name: string): boolean => {
       const args = scripts[name]?.trim().split(/\s+/u).slice(2)
       if (args === undefined) throw new TypeError(`package.json declares no ${name} script`)
-      return parseBuildArguments(args).stageKhDocs
+      return parseBuildArguments(args).stageDshDocs
     }
     expect(staging('build')).toBe(true)
     expect(staging('build:official')).toBe(true)
@@ -177,24 +177,36 @@ describe('repository build steps', () => {
   })
 
   it('finishes Host and Desktop readers before Client compilation rewrites shared outputs', () => {
-    expect(graph(buildGates(root, 'artifacts', compiler))).toEqual(artifactGraph)
+    expect(graph(buildGates(root, 'artifacts', compiler, {}, false, false, 'linux'))).toEqual(artifactGraph)
   })
 
-  it.each(['darwin', 'win32'] as const)('builds the Computer Use animator on %s when its toolchain is installed', (platform) => {
+  it.each([
+    ['darwin', 'artifacts', {}],
+    ['win32', 'complete', { KH_CLIENT_BUILD_PROFILE: 'official' }],
+    ['darwin', 'complete', { KH_SKIP_CUA_HELPER_BUILD: '1' }],
+  ] as const)('prepares the %s helper selection in %s without an animator toolchain (%j)', (platform, scope, env) => {
+    expect(packageScripts('package.json')['build:native-cua']).toBe('tsx scripts/build-native-cua.ts')
+    const helpers = buildGates(root, scope, compiler, env, false, false, platform).filter(gate => gate.id === 'cua-helper')
+    expect(helpers).toMatchObject([{ displayCommand: 'pnpm run build:native-cua', needs: [], env }])
+  })
+
+  it.each([
+    ['darwin', 'artifacts'], ['darwin', 'complete'], ['win32', 'artifacts'], ['win32', 'complete'],
+  ] as const)('builds the Computer Use animator on %s in %s when its toolchain is installed', (platform, scope) => {
     const scripts: string[] = []
     const installed = animatorBuild(root, platform, (script) => { scripts.push(script); return { status: 0, stderr: '' } })
     expect(installed).toEqual({ build: true })
     expect(scripts).toEqual([resolve(root, 'packages/computer-use/cua-animations/native/build.mjs')])
-    for (const scope of ['artifacts', 'complete'] as const) {
-      const gates = buildGates(root, scope, compiler, {}, false, installed.build)
-      expect(graph(gates)).toMatchObject({ ...artifactGraph, animator: [] })
-      expect(gates.find(gate => gate.id === 'animator')?.displayCommand)
-        .toBe('pnpm --dir packages/computer-use/cua-animations run build:native')
-    }
-    // The scopes that write no artifact never build it.
-    for (const scope of ['check', 'typecheck'] as const) {
-      expect(buildGates(root, scope, compiler, {}, false, true).map(gate => gate.id)).not.toContain('animator')
-    }
+    const gates = buildGates(root, scope, compiler, {}, false, installed.build, platform)
+    expect(graph(gates)).toMatchObject({ ...artifactGraph, animator: [], 'cua-helper': [] })
+    expect(gates.find(gate => gate.id === 'animator')?.displayCommand)
+      .toBe('pnpm --dir packages/computer-use/cua-animations run build:native')
+  })
+
+  it.each(['check', 'typecheck'] as const)('omits both Computer Use steps from %s', (scope) => {
+    const ids = buildGates(root, scope, compiler, {}, false, true, 'darwin').map(gate => gate.id)
+    expect(ids).not.toContain('animator')
+    expect(ids).not.toContain('cua-helper')
   })
 
   it('skips the animator with a warning when its toolchain is not installed, and fails when the check itself fails', () => {
@@ -223,7 +235,7 @@ describe('repository build steps', () => {
   })
 
   it('starts each aggregate check after its own package compilation in the complete build', () => {
-    expect(graph(buildGates(root, 'complete', compiler))).toEqual({
+    expect(graph(buildGates(root, 'complete', compiler, {}, false, false, 'linux'))).toEqual({
       ...artifactGraph,
       'host-check': ['host-src'],
       'client-check': ['client-src'],

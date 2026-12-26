@@ -5,6 +5,7 @@ kind: "package-reference"
 
 # @kinetick-labs/kh-skill-filesystem
 
+
 ## Summary
 
 Agents can use local skills from the repository, a custom directory, or the user's agent configuration: author a skill as a directory bundle with a `SKILL.md` or a flat `<name>.md` file under any scanned root, and it appears in the session catalog. The provider discovers the project, custom, and user roots, parses each skill's YAML frontmatter, and watches the directories, so new, renamed, or deleted skills reach agents without a restart. Choose it when skills live on disk — the registry (`kh-skill`) accepts any provider, and another provider can supply skills from elsewhere.
@@ -51,7 +52,7 @@ Default roots are scanned in this provider's rank order:
 | 400 | `user-kh` | `<khHome>/skills` |
 | 500 | `user-agents` | `<agentsHome>/skills` |
 
-The project root is the nearest ancestor containing `.git`; without one, the current cwd is used. A lookup that names a non-local execution host reads both project roots, their bodies, and their relative resources in that execution host through `ctx.execHosts`, and their resource bases name that host, while the custom, user, and bundled roots stay on the local host; the execution host's roots are not watched, so a lookup there rediscovers them. While the optional `ctx.toolExecHosts` service reports that the model cannot switch hosts, that execution host is the agent's only machine: the same discovery run also reads its home roots `~/.kh/skills`, without the `.system` child, and `~/.agents/skills` at the user ranks, and the lookup reads no root of the local host. The user KH root skips its `.system` child. `includeDefaultRoots: false` omits the project and user rows plus the `$KH_BUNDLED_SKILL_DIR` default so an isolated provider sees only its own configured roots; `bundledSkillDir` adds a bundled root at rank 600.
+The project root is the nearest ancestor containing `.git`; without one, the current cwd is used. A lookup that names a non-local execution host reads both project roots, their bodies, and their relative resources in that execution host through `ctx.execHosts`, and their resource bases name that host, while the custom, user, and bundled roots stay on the local host; the execution host's roots are not watched, so a lookup there rediscovers them. When the lookup sets `hostIsOnlyMachine`, as the skill tool does while `ctx.execHostPolicy` reports that the model cannot switch hosts, that execution host is the agent's only machine: the same discovery run also reads its home roots `~/.kh/skills`, without the `.system` child, and `~/.agents/skills` at the user ranks, and the lookup reads no root of the local host. The user KH root skips its `.system` child. `includeDefaultRoots: false` omits the project and user rows plus the `$KH_BUNDLED_SKILL_DIR` default so an isolated provider sees only its own configured roots; `bundledSkillDir` adds a bundled root at rank 600.
 
 ### Mount and configure
 
@@ -72,7 +73,7 @@ Load the plugin alongside the skill registry; it requires `ctx.skills`.
 | `watch` | `true` | Watch local roots and invalidate the provider when the catalog may have changed |
 | `bundledSkillDir` | — | Bundled skill root scanned at rank 600 when configured |
 
-The remaining `watch*` fields tune Chokidar behavior — polling, stability window, interval, project cap, and symlink following. The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-skill-filesystem) is the exhaustive source for every field.
+The remaining `watch*` fields tune Chokidar behavior — polling, stability window, interval, project cap, and symlink following. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-skill-filesystem) is the exhaustive source for every field.
 
 ### Change detection
 
@@ -139,6 +140,7 @@ Watcher invalidation can cause the named consumer to append a replacement catalo
 ## Known Limitations and Deferred Work
 
 <a id="known-limitations-and-deferred-work"></a>
+
 
 These limits define when the provider is a poor fit or needs special operational care. They are current package constraints, not a task backlog.
 

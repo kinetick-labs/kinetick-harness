@@ -6,13 +6,16 @@ import { LocalFileSystem } from '@kinetick-labs/kh-fs-local'
 import { WorkspaceFiles } from '@kinetick-labs/kh-api-workspace-files'
 import { Context } from '@deepseek-ai/cordis'
 import { ConnectionAuthentication, HostConnectionService } from '@kinetick-labs/kh-client-connection'
-import type { SessionId } from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import { SessionQueryError } from '@kinetick-labs/kh-session-query'
 import type { SessionEventReadRequest } from '@kinetick-labs/kh-session-query'
 import type { WorkspaceChangedFile, WorkspaceChangesSummary, WorkspaceFileDiff } from '@kinetick-labs/kh-workspace-changes/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as deliverables from '../src/index.ts'
-import { changedFileUrl, changesDiffUrl, changesSummaryUrl, CHANGES_DIFF_PATH, CHANGES_OPEN_PATH, CHANGED_FILES_PATH, isChangedFile, isChangesDiff, isChangesEvent, isChangesSummary } from '../src/changes.ts'
+import {
+  changedFileUrl, changesDiffUrl, changesSummaryUrl, CHANGES_DIFF_PATH, CHANGES_OPEN_PATH, CHANGED_FILES_PATH, isChangedFile, isChangesDiff,
+  isChangesEvent, isChangesSummary,
+} from '../src/changes.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const cleanups: Array<() => Promise<unknown>> = []
@@ -40,7 +43,12 @@ async function fixture() {
   const ctx = new Context()
   cleanups.push(() => ctx.fiber.dispose())
   await ctx.plugin(LocalFileSystem, { cwd })
-  ctx.provide('sandboxPolicy', { workspaceRoot: cwd } as never)
+  ctx.provide('sandboxPolicy', { workspaceRoot: cwd, resolve: () => ({ mode: 'workspace-write', workspaceRoot: cwd }) } as never)
+  ctx.provide('sessionPersistence', {
+    stat: async (id: SessionId) => id === 'owner'
+      ? { header: { version: SESSION_FORMAT_VERSION, id, createdAt: 1, isSeeded: false, origin: 'subagent' as const, cwd }, eventCount: 0 }
+      : undefined,
+  } as never)
   await ctx.plugin({
     inject: ['fs', 'sandboxPolicy'],
     apply: (scope) => {
@@ -208,6 +216,7 @@ describe('changed files native open route', () => {
   })
 })
 
+
 it('queries handlers only after file authorization and forwards explicit application choices', async () => {
   const { browserPeer, handler, applications, opener, open, ctx } = await fixture()
   const url = 'http://localhost/api/changes.open?sessionId=owner&seq=9&index=0'
@@ -223,8 +232,22 @@ it('queries handlers only after file authorization and forwards explicit applica
   expect(applications).toHaveBeenCalledOnce()
 })
 
+
 it('rejects an unsupported changed-file action before invoking the desktop', async () => {
   const { open, opener } = await fixture()
   expect((await open('?sessionId=owner&seq=9&index=0&action=remove')).status).toBe(400)
+  expect(opener).not.toHaveBeenCalled()
+})
+
+it('refuses a remote lookup override before launching a local application', async () => {
+  const { ctx, open, opener } = await fixture()
+  const scope = vi.spyOn(ctx.workspaceFiles, 'scopeOf')
+  scope.mockResolvedValueOnce({
+    sessionId: 'owner' as SessionId,
+    roots: [{ host: { kind: 'exec-host', id: 'build' }, rootDir: '/remote' }],
+  })
+  expect((await open()).status).toBe(409)
+  scope.mockResolvedValueOnce(undefined)
+  expect((await open()).status).toBe(404)
   expect(opener).not.toHaveBeenCalled()
 })

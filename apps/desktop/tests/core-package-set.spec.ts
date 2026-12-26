@@ -1,9 +1,21 @@
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { load } from 'js-yaml'
 import { afterEach, describe, expect, it } from 'vitest'
-import { DESKTOP_PACKAGES_DIR, DESKTOP_PACKAGE_SET_FILE, desktopCorePackageOverrides, desktopKhPackageSpec, parseDesktopCorePackageSet, verifyDesktopCoreLockfile, verifyDesktopCorePackageSet, type DesktopCorePackageRecord } from '../src/core-package-set.ts'
+import { DESKTOP_HOST_PROTOCOL_VERSION } from '../src/host-protocol.ts'
+import { createRuntimeProjectMetadata } from '../src/project-manager.ts'
+import {
+  DESKTOP_PACKAGES_DIR,
+  DESKTOP_PACKAGE_SET_FILE,
+  desktopCorePackageOverrides,
+  desktopDshPackageSpec,
+  parseDesktopCorePackageSet,
+  verifyDesktopCoreLockfile,
+  verifyDesktopCorePackageSet,
+  type DesktopCorePackageRecord,
+} from '../src/core-package-set.ts'
 
 const roots: string[] = []
 
@@ -51,12 +63,21 @@ describe('desktop core package set', () => {
   it('pins the direct kh dependency and every internal package to local tarballs', () => {
     const { root } = packageSetProject()
     const packageSet = verifyDesktopCorePackageSet(root, '1.2.3')
-    expect(desktopKhPackageSpec(packageSet)).toBe('file:./desktop-packages/kh.tgz')
+    expect(desktopDshPackageSpec(packageSet)).toBe('file:./desktop-packages/kh.tgz')
     expect(desktopCorePackageOverrides(packageSet)).toEqual({
       '@kinetick-labs/kh': 'file:./desktop-packages/kh.tgz',
       '@kinetick-labs/kh-base': 'file:./desktop-packages/kh-base.tgz',
       '@kinetick-labs/kh-desktop-host': 'file:./desktop-packages/kh-desktop-host.tgz',
     })
+  })
+
+  it('disables the Koffi install script when preparing the runtime', () => {
+    const { root, kh } = packageSetProject()
+    createRuntimeProjectMetadata(root, {
+      schemaVersion: 1, version: kh.version, hostProtocolVersion: DESKTOP_HOST_PROTOCOL_VERSION,
+      nodeVersion: '24.22.3', pnpmVersion: '11.28.5',
+    })
+    expect(load(readFileSync(join(root, 'pnpm-workspace.yaml'), 'utf8'))).toHaveProperty('allowBuilds.koffi', false)
   })
 
   it('rejects version drift, descriptor disorder, corruption, and extra files', () => {

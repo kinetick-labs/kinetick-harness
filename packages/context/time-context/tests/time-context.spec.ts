@@ -13,7 +13,11 @@ import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import {
+  createTestAgent,
+  checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint,
+  unsupportedInbox, unsupportedModel,
+} from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as timeContext from '@kinetick-labs/kh-time-context'
 import type { Config } from '@kinetick-labs/kh-time-context'
@@ -89,6 +93,7 @@ function sessionAgent(session: Session, id = 'agent'): Agent {
     ctx: new Context(),
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => {},
     inject: () => { throw new Error('time-context must append directly to the open step') },
     cancel() {},
@@ -615,7 +620,7 @@ describe('real agent-loop request history', () => {
       subject.cancel({ kind: 'user' })
       return next()
     })
-    const agent = await ctx.agentLoop.create(brandString<SessionId>(`late-${mode}`), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>(`late-${mode}`), { provider: 'mock', model: 'mock' })
 
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'start' }], source: { kind: 'user' } }))
     await agent.whenIdle()
@@ -638,7 +643,7 @@ describe('real agent-loop request history', () => {
         return [{ type: 'text' as const, text: 'advanced' }]
       },
     }))
-    const agent = await ctx.agentLoop.create(brandString<SessionId>('loop'), { provider: 'mock', model: 'mock' })
+    const agent = await createTestAgent(ctx, brandString<SessionId>('loop'), { provider: 'mock', model: 'mock' })
 
     agent.followup(createUserMessage({ content: [{ type: 'text', text: 'start' }], source: { kind: 'user' } }))
     await agent.whenIdle()

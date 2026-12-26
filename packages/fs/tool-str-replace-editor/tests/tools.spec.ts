@@ -16,7 +16,7 @@ import SandboxedFileSystem from '@kinetick-labs/kh-fs-sandbox'
 import SandboxPolicy from '@kinetick-labs/kh-sandbox-policy'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
-import ToolRuntime from '@kinetick-labs/kh-tools'
+import ToolRuntime, { type ToolExecutionToken } from '@kinetick-labs/kh-tools'
 import * as ToolStrReplaceEditor from '@kinetick-labs/kh-tool-str-replace-editor'
 import { createUnpublishedSession, MemorySessionDataService, unsupportedModel, unsupportedInbox, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -46,6 +46,7 @@ async function agent(ctx: Context, cwd: string): Promise<Agent> {
     ctx: scope.ctx,
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => ({ outcome: Promise.resolve({ status: 'rejected' as const }) }),
     inject: () => {},
     cancel() {},
@@ -589,6 +590,27 @@ describe('tool-str-replace-editor', () => {
       file_text: 'blocked',
     })
     expect(ownerless.error).toMatchObject({ info: { code: 'FS_SANDBOX_DENIED' } })
+  })
+
+  it('inherits escalated sandbox mode from an enclosing parent execution token', async () => {
+    const { ctx, root, owner } = await setup({}, { sandboxMode: 'read-only' })
+    const parentToken = Symbol('run_code') as ToolExecutionToken
+    const release = ctx.sandboxPolicy.registerExecutionMode(parentToken, 'workspace-write')
+    try {
+      const path = join(root, 'inherited.txt')
+      const result = await executeToolFixture(ctx, {
+        signal: new AbortController().signal,
+        callId: brandString<ToolCallId>(`str-replace-editor-${++callNumber}`),
+        name: 'str_replace_editor',
+        arguments: { command: 'create', path, file_text: 'ok' },
+        agent: owner,
+        parent: { token: parentToken, host: undefined },
+      })
+      expect(result.isError).toBe(false)
+      expect(await readFile(path, 'utf8')).toBe('ok')
+    } finally {
+      release()
+    }
   })
 
   it('preserves tabs outside the edited region', async () => {

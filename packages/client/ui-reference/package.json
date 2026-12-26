@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-reference",
   "description": "Unified Web @file and @session reference source",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -35,7 +35,7 @@
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-renderer",
-        "@kinetick-labs/kh-client-ui-input-trigger",
+        "@kinetick-labs/kh-client-input-trigger",
         "@kinetick-labs/kh-client-ui-sidebar-right",
         "@kinetick-labs/kh-client-ui-context-menu"
       ],
@@ -60,7 +60,7 @@
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
     "react": "^19.3.1",
-    "@kinetick-labs/kh-client-ui-input-trigger": "workspace:*",
+    "@kinetick-labs/kh-client-input-trigger": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
@@ -70,6 +70,7 @@
     "@kinetick-labs/kh-session-reference": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
     "@kinetick-labs/kh-util-workspace-path": "workspace:*",
+    "@kinetick-labs/kh-working-directory": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",
     "@kinetick-labs/kh-client-ui-sidebar-right": "workspace:*",
     "@kinetick-labs/kh-client-ui-context-menu": "workspace:*"

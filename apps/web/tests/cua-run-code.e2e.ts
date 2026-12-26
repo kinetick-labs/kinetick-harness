@@ -8,7 +8,10 @@ import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-tools'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'
-import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
+import {
+  assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
+  launchWebScaffold, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold,
+} from './scaffold.ts'
 import { connectFreshWorkspace, expandProgramCalls, newEnglishPage, saveFailureShot } from './support.ts'
 
 const fixture = fileURLToPath(new URL('../../../snapshots/session/cua-run-code/session.v4.jsonl', import.meta.url))
@@ -28,7 +31,9 @@ it.skipIf(mode === 'record')('shows standard CUA programs and their recorded sou
     provider: 'deepseek-official', model: 'deepseek-v4-flash-vision-exp',
   } }, { insert: [
     { id: 'computer-use', name: '@kinetick-labs/kh-computer-use' },
-    { id: 'ui-cua', name: '@kinetick-labs/kh-cua' },
+    // A later entry for the same id replaces the scaffold's pinned switch, so this
+    // insertion keeps the bundled provider and preview rows off beside the fixture.
+    { id: 'ui-cua', name: '@kinetick-labs/kh-cua', config: { enabled: false } },
     { id: 'cua-run-code-fixture', name: fileURLToPath(new URL('../../../snapshots/session/cua-run-code/provider.mjs', import.meta.url)),
       config: { allowedApps: [{ id: 'a'.repeat(64), name: 'Fixture', executablePath: '/fixture/app' }] } },
   ] }]))

@@ -1,6 +1,6 @@
 /** Locale bundles for the agent-preset hero chip, header label, and management section. */
 
-import { guideEn, guideJa, guideEs, guideFr, guideDe, guideRu, guidePt, type PresetGuideKey } from './guide-locales.ts'
+import { guideEn, guideJa, guideEs, guideFr, guideDe, guideRu, guidePt, guideZh, type PresetGuideKey } from './guide-locales.ts'
 
 /** Locale keys these surfaces render. */
 export type AgentPresetSettingsKey =
@@ -41,7 +41,7 @@ export type AgentPresetSettingsKey =
   | 'createPluginMissing'
 
 /** English copy. */
-export const en = {
+export const en: Record<AgentPresetSettingsKey, string> = {
   ...guideEn,
   builtInGroup: 'Built-in', customGroup: 'Custom',
   sectionIntro: 'Choose the agent’s tools and how it works. Use Standard mode for everyday tasks, or Creator mode to add capabilities to KH.',
@@ -63,7 +63,7 @@ export const en = {
     'Work with code, files, and information. Suitable for most tasks, with search, editing, terminal commands, and other tools available as needed.',
   presetChatName: 'Chat mode',
   presetChatDescription:
-    'A conversation close to Kinetick Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.',
+    'A conversation close to DeepSeek Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.',
   presetPtcName: 'PTC mode',
   presetPtcDescription:
     'Includes all Standard mode capabilities. Better suited to tasks that call tools in batches and then filter, organize, deduplicate, count, or summarize the results.',
@@ -93,12 +93,59 @@ export const en = {
 
 }
 
+/** Simplified Chinese copy. */
+export const zh: Record<AgentPresetSettingsKey, string> = {
+  ...guideZh,
+  builtInGroup: '内置', customGroup: '自定义',
+  sectionIntro: '选择 Agent 的工具和工作方式。日常任务用「标准模式」，扩展 KH 的能力用「创造模式」。',
+
+  seatHint: '选择新任务使用的 Agent 预设',
+  composerSeatHint: '选择继续本任务使用的 Agent 预设',
+  composerSeatLabel: 'Agent 预设：{name}',
+  composerNoticeTitle: '开始对话前可以切换模式',
+  composerNoticeBody: '会话模式会影响工具调用、工作方式等，执行任务可选用「标准模式」，聊天和日常搜索可用「聊天模式」。',
+  headerHint: '本任务的 Agent 预设，在任务开始时确定',
+  nav: 'Agent 预设',
+
+  setDefault: '设为新任务默认',
+  view: '查看配置',
+
+  presetStandardName: '标准模式',
+  presetStandardDescription: '处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。',
+  presetChatName: '聊天模式',
+  presetChatDescription:
+    '接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。',
+  presetPtcName: 'PTC 模式',
+  presetPtcDescription: '包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。',
+  presetMinimalName: '极简模式',
+  presetMinimalDescription: 'Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。',
+  presetCordisName: '创造模式',
+  presetCordisDescription: '用对话定制 KH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。',
+
+  inUse: '新任务默认',
+
+  noDescription: '暂无描述。',
+  brokenBadge: '加载失败',
+
+  switchRefused: '无法切换到「{name}」：{reason}',
+  standardUnavailable: '标准模式不可用，请恢复该模式或选择其他可用模式。',
+
+  close: '关闭',
+
+  creatorDraft: '让 Agent 帮我创建预设模式',
+  createPlugin: '让 Agent 创建插件',
+  createPluginDescription: '进入创造模式，制作属于你的 KH 插件',
+  createPluginChecking: '正在确认创造模式是否可用',
+  createPluginUnavailable: '暂时不可用，请重新打开菜单重试',
+  createPluginMissing: '当前配置未提供创造模式',
+
+}
+
 // The resolution itself is the shared fold in `kh-agent-preset-registry/display`,
 // re-exported here so every surface in this plugin reads one path; the
 // Settings plugin list inlines the same fold over this plugin's dictionaries.
 export { isBuiltInPreset, presetDisplayText } from '@kinetick-labs/kh-agent-preset-registry/display'
 export type { PresetDisplaySource, PresetDisplayText } from '@kinetick-labs/kh-agent-preset-registry/types'
-
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -120,7 +167,7 @@ export const ja = {
   'presetStandardDescription': 'コード、ファイル、情報を扱います。検索、編集、ターミナルコマンドなどのツールを必要に応じて利用でき、ほとんどのタスクに適しています。',
   'presetChatName': 'チャットモード',
   'presetChatDescription':
-    'Kinetick ウェブ版に近い会話体験です。必要に応じてウェブ検索やリンクの読み取りを行って回答します。ファイルの読み書きやコマンドの実行は行いません。',
+    'DeepSeek ウェブ版に近い会話体験です。必要に応じてウェブ検索やリンクの読み取りを行って回答します。ファイルの読み書きやコマンドの実行は行いません。',
   'presetPtcName': 'PTC モード',
   'presetPtcDescription': '標準モードのすべての機能を含みます。ツールを一括で呼び出し、その結果を絞り込み、整理、重複排除、集計、要約するタスクに適しています。',
   'presetMinimalName': '最小モード',
@@ -140,7 +187,6 @@ export const ja = {
   'createPluginUnavailable': '一時的に利用できません。このメニューを開き直して再試行してください',
   'createPluginMissing': 'この構成にはクリエイターモードが含まれていません',
 } satisfies Record<keyof typeof en, string>
-
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
@@ -165,7 +211,7 @@ export const es = {
     'Trabaje con código, archivos e información. Adecuado para la mayoría de las tareas, con búsqueda, edición, comandos de terminal y otras herramientas disponibles según sea necesario.',
   presetChatName: 'Modo chat',
   presetChatDescription:
-    'Una conversación parecida a la de Kinetick en la web. El agente busca en la web y lee enlaces cuando hace falta; no lee ni modifica archivos ni ejecuta comandos.',
+    'Una conversación parecida a la de DeepSeek en la web. El agente busca en la web y lee enlaces cuando hace falta; no lee ni modifica archivos ni ejecuta comandos.',
   presetPtcName: 'Modo PTC',
   presetPtcDescription:
     'Incluye todas las capacidades del modo Estándar. Más adecuado para tareas que llaman a herramientas en lotes y luego filtran, organizan, deduplican, cuentan o resumen los resultados.',
@@ -195,7 +241,6 @@ export const es = {
 
 } satisfies Record<keyof typeof en, string>
 
-
 /** French dictionary, checked against the English keys. */
 export const fr = {
   ...guideFr,
@@ -219,7 +264,7 @@ export const fr = {
     'Travaillez avec du code, des fichiers et des informations. Convient à la plupart des tâches, avec recherche, édition, commandes de terminal et autres outils disponibles selon les besoins.',
   presetChatName: 'Mode discussion',
   presetChatDescription:
-    "Une conversation proche de celle de Kinetick sur le web. L'agent recherche sur le web et lit des liens au besoin ; il ne lit ni ne modifie de fichiers et n'exécute aucune commande.",
+    "Une conversation proche de celle de DeepSeek sur le web. L'agent recherche sur le web et lit des liens au besoin ; il ne lit ni ne modifie de fichiers et n'exécute aucune commande.",
   presetPtcName: 'Mode PTC',
   presetPtcDescription:
     'Inclut toutes les fonctionnalités du mode Standard. Mieux adapté aux tâches qui appellent des outils par lots, puis filtrent, organisent, dédupliquent, comptent ou résument les résultats.',
@@ -249,7 +294,6 @@ export const fr = {
 
 } satisfies Record<keyof typeof en, string>
 
-
 /** German dictionary, checked against the English keys. */
 export const de = {
   ...guideDe,
@@ -273,7 +317,7 @@ export const de = {
     'Arbeiten Sie mit Code, Dateien und Informationen. Geeignet für die meisten Aufgaben, da bei Bedarf Suche, Bearbeitung, Terminalbefehle und andere Tools verfügbar sind.',
   presetChatName: 'Chatmodus',
   presetChatDescription:
-    'Eine Unterhaltung ähnlich wie mit Kinetick im Web. Der Agent sucht bei Bedarf im Web und liest Links; er liest und ändert keine Dateien und führt keine Befehle aus.',
+    'Eine Unterhaltung ähnlich wie mit DeepSeek im Web. Der Agent sucht bei Bedarf im Web und liest Links; er liest und ändert keine Dateien und führt keine Befehle aus.',
   presetPtcName: 'PTC-Modus',
   presetPtcDescription:
     'Beinhaltet alle Funktionen des Standardmodus. Besser geeignet für Aufgaben, bei denen Tools stapelweise aufgerufen und die Ergebnisse dann gefiltert, organisiert, dedupliziert, gezählt oder zusammengefasst werden.',
@@ -303,42 +347,41 @@ export const de = {
 
 } satisfies Record<keyof typeof en, string>
 
-
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   ...guideRu,
   builtInGroup: 'Встроенный', customGroup: 'Пользовательский',
-  sectionIntro: 'Выбирайте инструменты агента и то, как они работают. Используйте стандартный режим для повседневных задач или режим Creator, чтобы расширить возможности KH.',
+  sectionIntro: 'Выберите инструменты агента и то, как он работает. Используйте стандартный режим для повседневных задач или режим создателя, чтобы расширить возможности KH.',
 
-  seatHint: 'Выберите предустановку агента для вашей новой задачи',
-  composerSeatHint: 'Выберите предустановку агента, с которой продолжится эта задача',
-  composerSeatLabel: 'Предустановка агента: {name}',
+  seatHint: 'Выберите пресет агента для вашей новой задачи',
+  composerSeatHint: 'Выберите пресет агента, с которым продолжится эта задача',
+  composerSeatLabel: 'Пресет агента: {name}',
   composerNoticeTitle: 'Перед началом диалога можно сменить режим',
   composerNoticeBody:
     'Режим определяет инструменты агента и то, как он работает. Используйте стандартный режим для выполнения задач или режим чата для общения и повседневного поиска.',
-  headerHint: 'Предварительная настройка агента, выбранная при запуске этой задачи',
-  nav: 'Настройки агента',
+  headerHint: 'Пресет агента, выбранный при запуске этой задачи',
+  nav: 'Пресеты агента',
 
-  setDefault: 'Установить в качестве новой задачи по умолчанию',
+  setDefault: 'Сделать по умолчанию для новых задач',
   view: 'Посмотреть конфигурацию',
 
   presetStandardName: 'Стандартный режим',
   presetStandardDescription:
-    'Работайте с кодом, файлами и информацией. Подходит для большинства задач, с поиском, редактированием, командами терминала и другими инструментами, доступными по мере необходимости.',
+    'Работает с кодом, файлами и информацией. Подходит для большинства задач: поиск, редактирование, команды терминала и другие инструменты доступны по мере необходимости.',
   presetChatName: 'Режим чата',
   presetChatDescription:
-    'Диалог, близкий к Kinetick в веб-версии. Агент при необходимости ищет в интернете и читает ссылки; он не читает и не изменяет файлы и не выполняет команды.',
+    'Диалог, близкий к веб-версии DeepSeek. Агент при необходимости ищет в интернете и читает ссылки; он не читает и не изменяет файлы и не выполняет команды.',
   presetPtcName: 'Режим PTC',
   presetPtcDescription:
-    'Включает все возможности стандартного режима. Лучше подходит для задач, которые вызывают инструменты в пакетном режиме, а затем фильтруют, организуют, дедуплицируют, подсчитывают или суммируют результаты.',
+    'Включает все возможности стандартного режима. Лучше подходит для задач, которые вызывают инструменты в пакетном режиме, а затем фильтруют, упорядочивают, очищают от дубликатов, подсчитывают или обобщают результаты.',
   presetMinimalName: 'Минимальный режим',
   presetMinimalDescription:
-    'Агент использует терминал и чтение изображений со сжатием контекста. Полезно для тестирования и сравнения его базовой производительности.',
-  presetCordisName: 'Режим автора',
+    'Агент использует терминал и чтение изображений, а также поддерживает сжатие контекста. Полезно для тестирования и сравнения его базовой производительности.',
+  presetCordisName: 'Режим создателя',
   presetCordisDescription:
-    'Настройте KH через разговор. Позвольте агенту писать плагины, которые добавляют функции или пользовательский интерфейс, или комбинируйте инструменты и подсказки для создания собственного режима.',
+    'Позволяет настраивать KH в диалоге. Агент может писать плагины, которые добавляют функции или элементы интерфейса, а также комбинировать инструменты и промпты, чтобы создать ваш собственный режим.',
 
-  inUse: 'Новая задача по умолчанию',
+  inUse: 'По умолчанию для новых задач',
 
   noDescription: 'Нет описания.',
   brokenBadge: 'Не удалось загрузить',
@@ -348,15 +391,14 @@ export const ru = {
 
   close: 'Закрыть',
 
-  creatorDraft: 'Позвольте агенту помочь мне создать пресет',
-  createPlugin: 'Позвольте агенту создать плагин',
-  createPluginDescription: 'Войдите в режим Creator и создайте свой собственный плагин KH.',
-  createPluginChecking: 'Проверка доступности режима Creator',
-  createPluginUnavailable: 'Временно недоступен. Откройте это меню еще раз, чтобы повторить попытку.',
-  createPluginMissing: 'Режим Creator не включен в эту конфигурацию.',
+  creatorDraft: 'Создать пресет с помощью агента',
+  createPlugin: 'Создать плагин с помощью агента',
+  createPluginDescription: 'Войдите в режим создателя и создайте свой собственный плагин KH',
+  createPluginChecking: 'Проверка доступности режима создателя',
+  createPluginUnavailable: 'Временно недоступно. Откройте это меню еще раз, чтобы повторить попытку',
+  createPluginMissing: 'Режим создателя не включен в эту конфигурацию',
 
 } satisfies Record<keyof typeof en, string>
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
@@ -381,7 +423,7 @@ export const pt = {
     'Trabalhe com código, arquivos e informações. Adequado para a maioria das tarefas, com pesquisa, edição, comandos de terminal e outras ferramentas disponíveis conforme necessário.',
   presetChatName: 'Modo de conversa',
   presetChatDescription:
-    'Uma conversa parecida com a do Kinetick na web. O agente pesquisa na web e lê links quando necessário; ele não lê nem altera arquivos e não executa comandos.',
+    'Uma conversa parecida com a do DeepSeek na web. O agente pesquisa na web e lê links quando necessário; ele não lê nem altera arquivos e não executa comandos.',
   presetPtcName: 'modo PTC',
   presetPtcDescription:
     'Inclui todos os recursos do modo Padrão. Mais adequado para tarefas que chamam ferramentas em lotes e depois filtram, organizam, desduplicam, contam ou resumem os resultados.',

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-session-search",
   "description": "Give agents tools to search and read earlier sessions from the current workspace.",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -43,7 +43,6 @@
     }
   },
   "dependencies": {
-    "@kinetick-labs/kh-session-query-sqlite": "workspace:*",
     "@kinetick-labs/kh-tool-session-query": "workspace:*"
   },
   "peerDependencies": {

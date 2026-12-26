@@ -18,9 +18,9 @@ import { remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import { WorkspaceFiles, type Config, type WorkspaceFileScope } from '../src/index.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
-/** Build the header-derived scope that direct service calls receive after Typert lookup. */
-function fileScope(workspaceRoot: string): WorkspaceFileScope {
-  return { sessionId: brandString<SessionId>('s-test'), workspaceRoot }
+/** Build the scope that direct service calls receive after Typert lookup. */
+function fileScope(rootDir: string): WorkspaceFileScope {
+  return { sessionId: brandString<SessionId>('s-test'), roots: [{ host: { kind: 'local' }, rootDir }] }
 }
 
 export const signal = (): AbortSignal => new AbortController().signal

@@ -1,13 +1,8 @@
 /**
- * Schedules one assistant step's tool calls. Exclusive calls form barriers;
- * parallel calls use a bounded rolling pool and are reclassified before start.
- * Dispatch may overlap, while policy, results, and result context remain
- * model-ordered. Abort or an internal scheduler failure stops replenishment
- * and drains started calls.
- *
- * Abort records synthetic error results for skipped calls so replay stays
- * valid. A terminal scheduler failure rejects after draining; the owning step
- * records conservative recovery results before closing.
+ * Dispatch may overlap but policy and results stay in model order. On abort or scheduler failure stop
+ * scheduling and drain started calls. Abort fills skipped results. Terminal failures leave recovery to the
+ * step.
+ * @see [Execution and cancellation](../README.md#execution-and-cancellation)
  * @module kh-tools/batch
  */
 
@@ -59,21 +54,17 @@ export async function executeToolBatch(input: ToolBatchInput, pipeline: ToolExec
   const settlement = new BatchSettlement(input)
   try {
     // Inputs are distinct because tools/execute wrappers may replace `exec.signal`.
-    const planned: PlannedCall[] = toolCalls.map((block) => {
-      const invalidArguments = invalidArgumentsError(block)
-      return {
-        block,
-        exec: {
-          callId: block.id,
-          name: block.name,
-          arguments: parseArguments(block.arguments),
-          ...invalidArguments === undefined ? {} : { invalidArguments },
-          ...agent === undefined ? {} : { agent },
-          ...toolStep === undefined ? {} : { toolStep },
-          signal,
-        },
-      }
-    })
+    const planned: PlannedCall[] = toolCalls.map(block => ({
+      block,
+      exec: {
+        callId: block.id,
+        name: block.name,
+        arguments: parseArguments(block.arguments),
+        ...agent === undefined ? {} : { agent },
+        ...toolStep === undefined ? {} : { toolStep },
+        signal,
+      },
+    }))
 
     let next = 0
     let concluded = false
@@ -97,28 +88,6 @@ export async function executeToolBatch(input: ToolBatchInput, pipeline: ToolExec
   } catch (error: unknown) {
     throw new ToolBatchExecutionError(error, settlement.result())
   }
-}
-
-/**
- * Describe completed model arguments that are not one JSON object, so the call is
- * answered with an error result instead of running the tool. Empty input means `{}`.
- * @param block - the model tool call with its raw arguments text.
- * @returns the model-facing error, or undefined when the arguments are a JSON object.
- */
-function invalidArgumentsError(block: ToolCallBlock): string | undefined {
-  const raw = block.arguments
-  if (!raw.trim()) return undefined
-  let problem = 'Tool arguments must be a JSON object'
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) return undefined
-  } catch (error) {
-    problem = error instanceof Error ? error.message : String(error)
-  }
-  return `Invalid arguments for tool "${block.name}": ${problem}
-
-Received arguments:
-${raw}\n\nThe tool was not executed. Send the call again with arguments that are one valid JSON object.`
 }
 
 /** Parse model arguments, preserving invalid JSON as text and mapping empty input to `{}`. */

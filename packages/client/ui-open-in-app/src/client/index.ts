@@ -1,3 +1,4 @@
+import { listedWorkingDirectory } from '@kinetick-labs/kh-util-workspace-path'
 import { IconFolderOpenOutlineRegular, IconCopyOutlineRegular, IconPanelLeftOutlineRegular, IconRightUpOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { ContextMenuApplicationIcon, registerContextMenus } from './context-menus.tsx'
 import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
@@ -18,7 +19,6 @@ import type {} from '@kinetick-labs/kh-client-ui-sidebar-documentpreview/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar-files/client'
 import type {} from '@kinetick-labs/kh-api-gateway/client'
 import type {} from '@kinetick-labs/kh-api-remotes/client'
-import { selectSessionDirectory } from '@kinetick-labs/kh-api-session-controller/client/directories'
 import type {} from '@kinetick-labs/kh-api-workspace-files/remote'
 import { OPEN_IN_APP_ICON_PREFIX_ROUTE } from '@kinetick-labs/kh-host-open-in-app/shared'
 import { OpenInAppController } from './controller.ts'
@@ -29,7 +29,7 @@ import { OpenPathAction, type OpenPathInjected } from './OpenPathAction.tsx'
 import { FileRouteAction } from './FileRouteAction.tsx'
 import { OpenPathEmptyAction } from './OpenPathEmptyAction.tsx'
 import type { OpenTargetReporter } from './OpenTargetButton.tsx'
-import { en, ja, es, fr, de, ru, pt, NS, type OpenInAppKey } from './locales.ts'
+import { en, ja, es, fr, de, ru, pt, NS, zh, type OpenInAppKey } from './locales.ts'
 import { createOpenInAppToastSource, OpenInAppToast } from './open-toast.tsx'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
@@ -46,7 +46,7 @@ export type { OpenPathActionProps, OpenPathInjected } from './OpenPathAction.tsx
 export type { OpenPathEmptyActionProps } from './OpenPathEmptyAction.tsx'
 
 /** Required services: sessions, layout selection, the slot registry, copy, Remote calls, and shortcuts. */
-export const inject = ['contextMenus', 'sidebarRight', 'sidebarRightTabs', 'sessions', 'slots', 'locale', 'remote', 'remote.desktopFiles', 'remote.workspaceFiles', 'shortcuts', 'layout']
+export const inject = ['contextMenus', 'sidebarRight', 'sidebarRightTabs', 'sessions', 'slots', 'locale', 'remote', 'remote:desktopFiles', 'remote:workspaceFiles', 'shortcuts', 'layout']
 
 /**
  * Client plugin body: register dictionaries, workspace directory controls, and
@@ -58,7 +58,7 @@ export function apply(ctx: ClientContext): void {
   void controller.load()
   const paths = new OpenInAppPathController(ctx.remote)
   ctx.effect(() => () => { paths.dispose() }, 'open-in-app: association refreshes')
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'open-in-app: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'open-in-app: dictionaries')
   const t = ctx.locale.bind(NS)
   // Keep operation feedback visible after its initiating panel closes.
   const announcement = createOpenInAppToastSource()
@@ -79,7 +79,7 @@ export function apply(ctx: ClientContext): void {
     if (ctx.layout.panelInfo.getSnapshot().activePanelId !== null) return undefined
     const list = ctx.sessions.list.getSnapshot()
     const session = Object.values(list.byId).find(row => (row.retainedBy.mainView ?? 0) > 0)
-    const root = session === undefined ? undefined : selectSessionDirectory(list, session.id)
+    const root = session === undefined ? undefined : listedWorkingDirectory(list, session.id)
     const appId = controller.currentApp()
     return root && appId !== undefined ? { appId, path: root } : undefined
   }

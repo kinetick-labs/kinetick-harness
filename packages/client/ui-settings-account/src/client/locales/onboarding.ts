@@ -1,7 +1,48 @@
-
+/** Chinese first-run copy from the onboarding requirements. */
+export const onboardingZh = {
+  onboardingArtworkLocale: 'zh',
+  onboardingWelcome: '欢迎使用',
+  onboardingBrand: 'Kinetick Harness',
+  onboardingIntroduction: 'Kinetick Harness 会以本地文件夹作为工作区，通过调用各种工具，读写本机文件，完成搜索整理资料、制作文档表格、编写代码、排查问题等各种任务。',
+  onboardingStart: '开始设置',
+  onboardingCredit: '准备可用额度',
+  onboardingCreditDescription: 'Kinetick Harness 执行任务时，会根据模型与工具使用的 token 量扣除额度。请提前添加额度，避免任务在执行过程中被迫中断。你的余额只会在 Agent 实际执行任务时消耗。',
+  onboardingTopUp: '去充值',
+  onboardingLater: '下一步',
+  onboardingFundedTopUp: '去充值',
+  onboardingPurposePrefix: '你希望',
+  onboardingPurposeSuffix: '帮你做什么？',
+  onboardingPurposeDescription: '我们会根据你的选择调整界面和工具，以更适合你的工作方式。',
+  onboardingOffice: '办公与创作',
+  onboardingOfficeDescription: '编辑文档、整理数据和制作演示文稿等',
+  onboardingDevelopment: '代码与开发',
+  onboardingDevelopmentDescription: '修改代码、调试问题、运行命令和管理项目文件等',
+  onboardingContinue: '继续',
+  onboardingProcess: '你希望看到多少工作过程？',
+  onboardingProcessDescription: '这只会影响工作过程的展示方式，不会影响 Kinetick Harness 的工作能力。',
+  onboardingCompact: '聚焦结果',
+  onboardingCompactDescription: '只看结果，保持界面简洁明了',
+  onboardingStandard: '关键细节',
+  onboardingStandardDescription: '结果优先，仅展示重要步骤和关键操作',
+  onboardingDetailed: '完整过程',
+  onboardingDetailedDescription: '查看完整工作过程，方便调试和排查问题',
+  onboardingEnter: '进入应用',
+  onboardingBack: '上一步',
+  onboardingSkip: '跳过',
+  onboardingSkipTitle: '跳过设置？',
+  onboardingSkipDescription: '你可以随时前往 设置 → 通用设置 中调整工作过程、性能与用量展示方式或开启代码工作工具。',
+  onboardingKeepSetting: '继续设置',
+  onboardingNoCreditTitle: '暂时跳过充值？',
+  onboardingNoCreditDescription: '没有可用额度时，Kinetick Harness 将无法开始新的任务。你可以稍后前往 设置 → 账号与余额 进行充值。',
+  onboardingUnderstood: '我知道了',
+  onboardingGoTopUp: '前往充值',
+  onboardingSaveFailed: '未能保存设置，请重试。',
+  onboardingRetry: '重试',
+  onboardingLoading: '正在加载设置…',
+} as const
 
 /** English first-run copy with the same keys as the Chinese dictionary. */
-export const onboardingEn = {
+export const onboardingEn: Record<keyof typeof onboardingZh, string> = {
   onboardingArtworkLocale: 'en',
   onboardingWelcome: 'Welcome to',
   onboardingBrand: 'Kinetick Harness',
@@ -42,7 +83,6 @@ export const onboardingEn = {
   onboardingRetry: 'Retry',
   onboardingLoading: 'Loading settings…',
 }
-
 
 /** Japanese copy, checked against the English keys. */
 export const onboardingJa = {
@@ -87,7 +127,6 @@ export const onboardingJa = {
   'onboardingLoading': '設定を読み込んでいます…',
 } satisfies Record<keyof typeof onboardingEn, string>
 
-
 /** Spanish dictionary, checked against the English keys. */
 export const onboardingEs = {
   onboardingArtworkLocale: 'en',
@@ -130,7 +169,6 @@ export const onboardingEs = {
   onboardingRetry: 'Reintentar',
   onboardingLoading: 'Cargando configuración…',
 } satisfies typeof onboardingEn
-
 
 /** French dictionary, checked against the English keys. */
 export const onboardingFr = {
@@ -175,7 +213,6 @@ export const onboardingFr = {
   onboardingLoading: 'Chargement des paramètres…',
 } satisfies typeof onboardingEn
 
-
 /** German dictionary, checked against the English keys. */
 export const onboardingDe = {
   onboardingArtworkLocale: 'en',
@@ -219,50 +256,48 @@ export const onboardingDe = {
   onboardingLoading: 'Einstellungen werden geladen…',
 } satisfies typeof onboardingEn
 
-
 /** Russian dictionary, checked against the English keys. */
 export const onboardingRu = {
   onboardingArtworkLocale: 'en',
   onboardingWelcome: 'Добро пожаловать в',
   onboardingBrand: 'Kinetick Harness',
-  onboardingIntroduction: 'Kinetick Harness работает в локальной папке и использует инструменты для чтения и записи файлов на вашем компьютере. Он может помочь вам исследовать и систематизировать информацию, создавать документы и таблицы, писать код, устранять неполадки и многое другое.',
+  onboardingIntroduction: 'Kinetick Harness работает в локальной папке и использует инструменты для чтения и записи файлов на вашем компьютере. Он может помочь вам искать и систематизировать информацию, создавать документы и таблицы, писать код, устранять неполадки и многое другое.',
   onboardingStart: 'Начать',
   onboardingCredit: 'Добавить кредиты',
-  onboardingCreditDescription: 'Kinetick Harness взимает кредиты на основе токенов, используемых моделями и инструментами. Добавляйте кредиты заранее, чтобы ваши задачи выполнялись без перебоев. Ваш баланс используется только пока агент работает над задачей.',
+  onboardingCreditDescription: 'Kinetick Harness списывает кредиты по количеству токенов, использованных моделями и инструментами. Добавьте кредиты заранее, чтобы ваши задачи выполнялись без перебоев. Ваш баланс расходуется, только пока агент работает над задачей.',
   onboardingTopUp: 'Добавить кредиты',
   onboardingLater: 'Далее',
   onboardingFundedTopUp: 'Добавить кредиты',
   onboardingPurposePrefix: 'С чем ',
   onboardingPurposeSuffix: ' должен вам помочь?',
   onboardingPurposeDescription: 'Мы адаптируем интерфейс и инструменты под ваш стиль работы.',
-  onboardingOffice: 'Офис и творческая работа',
-  onboardingOfficeDescription: 'Редактируйте документы, систематизируйте данные, создавайте презентации и многое другое.',
-  onboardingDevelopment: 'Кодирование и разработка',
-  onboardingDevelopmentDescription: 'Редактируйте код, устраняйте проблемы, запускайте команды, управляйте файлами проекта и многое другое.',
+  onboardingOffice: 'Офисная и творческая работа',
+  onboardingOfficeDescription: 'Редактирование документов, систематизация данных, создание презентаций и многое другое',
+  onboardingDevelopment: 'Программирование и разработка',
+  onboardingDevelopmentDescription: 'Редактирование кода, отладка, выполнение команд, управление файлами проекта и многое другое',
   onboardingContinue: 'Продолжить',
   onboardingProcess: 'Насколько подробно показывать процесс работы?',
-  onboardingProcessDescription: 'Это меняет только способ отображения прогресса, а не возможности Kinetick Harness.',
+  onboardingProcessDescription: 'Это меняет только способ отображения процесса работы, а не возможности Kinetick Harness.',
   onboardingCompact: 'Только результаты',
-  onboardingCompactDescription: 'Смотрите только результаты в понятном и простом интерфейсе',
+  onboardingCompactDescription: 'Показывает только результаты в понятном и простом интерфейсе',
   onboardingStandard: 'Ключевые детали',
-  onboardingStandardDescription: 'Сосредоточьтесь на результатах, показывая только самые важные шаги и действия.',
+  onboardingStandardDescription: 'Делает упор на результаты и показывает только самые важные шаги и действия',
   onboardingDetailed: 'Полная информация',
-  onboardingDetailedDescription: 'Ознакомьтесь с полным процессом для упрощения отладки и устранения неполадок.',
+  onboardingDetailedDescription: 'Показывает весь процесс работы для упрощения отладки и устранения неполадок',
   onboardingEnter: 'Открыть приложение',
   onboardingBack: 'Назад',
   onboardingSkip: 'Пропустить',
   onboardingSkipTitle: 'Пропустить настройку?',
-  onboardingSkipDescription: 'Вы можете изменить способ отображения прогресса, производительности и использования или включить инструменты программирования в любое время в «Настройки» → «Основные».',
+  onboardingSkipDescription: 'Вы можете в любое время изменить способ отображения процесса работы, производительности и использования или включить инструменты для работы с кодом в разделе «Настройки» → «Общие».',
   onboardingKeepSetting: 'Продолжить настройку',
   onboardingNoCreditTitle: 'Пропустить добавление кредитов?',
-  onboardingNoCreditDescription: 'Kinetick Harness не может начинать новые задачи без кредитов. Вы можете добавить их позже в «Настройки» → «Аккаунт».',
-  onboardingUnderstood: 'понял',
+  onboardingNoCreditDescription: 'Kinetick Harness не может начинать новые задачи без кредитов. Вы можете добавить их позже в разделе «Настройки» → «Аккаунт».',
+  onboardingUnderstood: 'Понятно',
   onboardingGoTopUp: 'Добавить кредиты',
   onboardingSaveFailed: 'Не удалось сохранить настройки. Попробуйте еще раз.',
   onboardingRetry: 'Повторить',
   onboardingLoading: 'Загрузка настроек…',
 } satisfies typeof onboardingEn
-
 
 /** Portuguese dictionary, checked against the English keys. */
 export const onboardingPt = {

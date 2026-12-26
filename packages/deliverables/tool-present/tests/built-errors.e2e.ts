@@ -10,20 +10,20 @@ const bundle = fileURLToPath(new URL('../lib/index.js', import.meta.url))
 const execFileAsync = promisify(execFile)
 const probe = String.raw`
 import assert from 'node:assert/strict'
-import {Context} from './vendor/cordis/lib/index.js'
+import { Context } from './vendor/cordis/lib/index.js'
 import AgentRegistry from './packages/core/agent/lib/index.js'
 import SessionProjectionRegistry from './packages/session/session-projection/lib/index.js'
 import LocalFileSystem from './packages/fs/fs-local/lib/index.js'
 import SystemPrompt from './packages/core/system-prompt/lib/index.js'
 import ToolRuntime from './packages/core/tools/lib/index.js'
-import {NativeToolRegistry} from './packages/core/tools/lib/pipeline.js'
-import {executeToolFixture} from './packages/test-support/tool-testkit/lib/index.js'
-import {SESSION_FORMAT_VERSION} from './packages/core/session/lib/index.js'
-import {createUnpublishedSession, MemorySessionDataService, registerTestAgent} from './packages/test-support/agent-loop-testkit/lib/index.js'
+import { NativeToolRegistry } from './packages/core/tools/lib/pipeline.js'
+import { executeToolFixture } from './packages/test-support/tool-testkit/lib/index.js'
+import { SESSION_FORMAT_VERSION } from './packages/core/session/lib/index.js'
+import { createUnpublishedSession, MemorySessionDataService, registerTestAgent } from './packages/test-support/agent-loop-testkit/lib/index.js'
 import * as Present from './packages/deliverables/tool-present/lib/index.js'
-import {mkdtemp, rm} from 'node:fs/promises'
-import {tmpdir} from 'node:os'
-import {join} from 'node:path'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 const root = await mkdtemp(join(tmpdir(), 'present-built-'))
 const ctx = new Context()
 ctx.provide('workingDirectory', { ensure: () => Promise.resolve(root) })

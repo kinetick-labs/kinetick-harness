@@ -5,7 +5,10 @@
 
 import { useCallback, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconWarningTriangleOutlineRegular, Menu, MenuItemButton, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  IconGitBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular,
+  IconWarningTriangleOutlineRegular, Menu, MenuItemButton, Tooltip,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import { useBranchSearch, type BranchSearch } from './branch-search.tsx'
 import css from './BaseMenu.module.css'
@@ -110,7 +113,7 @@ function PickerRow<T>({ option, chosen, choose, close }: {
     if (option.key !== chosen) choose(option.value)
   }, [chosen, choose, close, option])
   return (
-    <MenuItemButton icon={<IconBranchOutlineRegular size={14} />} current={selected} onSelect={select}>
+    <MenuItemButton icon={<IconGitBranchOutlineRegular size={14} />} current={selected} onSelect={select}>
       <span className={css.option} title={option.title}>
         <span className={css.name}>{option.name}</span>
         {option.tag !== undefined && <span className={css.tag}>{option.tag}</span>}

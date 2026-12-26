@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { Service } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-client-connection'
+import type {} from '@kinetick-labs/kh-host-webserver'
 import type {} from '@kinetick-labs/kh-session-persistence'
 import { appendPluginRecord } from '@kinetick-labs/kh-session-store'
 import type { PluginRecordMap, Session } from '@kinetick-labs/kh-session'
@@ -16,7 +17,13 @@ import { foldRecord } from './projection.ts'
 import type { TimelineReader, TimelineState } from './projection.ts'
 import { newId, requestRecordSchema, treeId } from './records.ts'
 import type { Annotation, TimelineRecordMap } from './records.ts'
-import { browserLanguageSchema, editRequestSchema, TIMELINE_CHANNEL, TIMELINE_EDIT, TIMELINE_LOCALE } from './protocol.ts'
+import {
+  browserLanguageSchema,
+  editRequestSchema,
+  TIMELINE_CHANNEL,
+  TIMELINE_EDIT,
+  TIMELINE_LOCALE,
+} from './protocol.ts'
 import type { UserEdit, UserEditResult } from './protocol.ts'
 import { measureAll, prioritiesOf } from './tasks.ts'
 import { pendingControl } from './controls.ts'

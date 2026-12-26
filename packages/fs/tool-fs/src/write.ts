@@ -7,6 +7,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { ToolArgsError, defineTool } from '@kinetick-labs/kh-tools'
+import { ESCALATION_SCHEMA_FIELDS } from '@kinetick-labs/kh-sandbox'
 import type { DiffCallView, DiffResultView, ToolResult } from '@kinetick-labs/kh-tools'
 import type { FsWriteOutcome } from '@kinetick-labs/kh-fs'
 import type {} from '@kinetick-labs/kh-fs'
@@ -77,7 +78,7 @@ export function applyWriteTool(ctx: Context, sandbox: FsSandboxController, withE
           + 'Provide `file_path` before `content` in the arguments.',
       },
       content: { type: 'string', required: true, description: 'Full UTF-8 text content to write.' },
-      ...sandbox.escalationModes.length > 0 ? sandbox.schemaFields() : {},
+      ...sandbox.escalationModes.length > 0 ? ESCALATION_SCHEMA_FIELDS.operation : {},
     },
     output: {
       schema: {

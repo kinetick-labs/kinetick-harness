@@ -1,7 +1,12 @@
 /** Header row of a program call: what its sub-calls do, their count, and its description, above the rows it discloses. */
 import { useMemo, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { DisclosureRow, IconAgentsOutlineRegular, IconApiOutlineRegular, IconBranchOutlineRegular, IconBrowseOutlineRegular, IconChecklistOutlineRegular, IconClockOutlineRegular, IconCordisPluginOutlineRegular, IconCursorOutlineRegular, IconDeliverDocRegular, IconEditOutlineRegular, IconGlobeOutlineRegular, IconHubOutlineRegular, IconQuestionOutlineRegular, IconSearchOutlineRegular, IconSkillOutlineRegular, IconSparkleRegular, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  DisclosureRow, IconAgentsOutlineRegular, IconApiOutlineRegular, IconBrowseOutlineRegular,
+  IconChecklistOutlineRegular, IconClockOutlineRegular, IconCordisPluginOutlineRegular, IconCursorOutlineRegular,
+  IconDeliverDocRegular, IconEditOutlineRegular, IconGlobeOutlineRegular, IconHubOutlineRegular,
+  IconQuestionOutlineRegular, IconSearchOutlineRegular, IconSkillOutlineRegular, IconSparkleRegular, TextShimmer,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ToolCallBlock } from '@kinetick-labs/kh-client-ui-chat/client'
 import { localizeAutoReviewDenial } from '../models/auto-review-denial.ts'
 import { sharedSubCallActivity, type SubCallActivity } from '../models/sub-call-activity.ts'
@@ -37,7 +42,6 @@ const ACTIVITY_ICONS: Record<SubCallActivity, ReactNode> = {
   skills: <IconSkillOutlineRegular size={14} />,
   deliverables: <IconDeliverDocRegular size={14} />,
   plugins: <IconCordisPluginOutlineRegular size={14} />,
-  workflows: <IconBranchOutlineRegular size={14} />,
 }
 
 type ProgramCallRowProps = Pick<ToolRowProps, 't'> & {

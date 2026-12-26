@@ -11,7 +11,7 @@ import { Context, type Fiber } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import CommandRuntime from '@kinetick-labs/kh-commands'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import WorkingDirectory from '@kinetick-labs/kh-working-directory'
@@ -126,7 +126,7 @@ async function harness(
   ctx.llm.registerAdapter(['mock'], adapter)
   return {
     ctx, adapter, workspace, mods, info, warn,
-    agent: id => ctx.agentLoop.create(brandString<SessionId>(id ?? 'a1'), { provider: 'mock', model: 'mock' }, { cwd: workspace }),
+    agent: id => createTestAgent(ctx, brandString<SessionId>(id ?? 'a1'), { provider: 'mock', model: 'mock' }, { cwd: workspace }),
     async turn(agent, text) {
       agent.followup(createUserMessage({ content: [{ type: 'text', text }], source: { kind: 'user' } }))
       await agent.whenIdle()
@@ -804,22 +804,21 @@ describe('subagents, programmatic calls, and malformed tool arguments', () => {
     await child.dispose()
     await h.turn(root, 'root task')
     const lines = () => h.info.mock.calls.map(call => String(call[0])).filter(line => line.startsWith('watch-mod: '))
-    // The malformed call is refused by the tool pipeline before `tools/execute` runs, so no `tool.call`
-    // hook sees it; its input still reads as an empty object on the turn's recorded tool use.
-    await waitFor(() => lines().length === 6)
+    await waitFor(() => lines().length === 7)
     expect(lines()).toEqual([
       'watch-mod: session.start a1',
       'watch-mod: turn.start agent=child-1',
       'watch-mod: tool.call echo agent=child-1 n=1',
       'watch-mod: turn.complete agent=child-1 inputs=[{"command":"child"}]',
       'watch-mod: turn.start agent=root',
+      'watch-mod: tool.call echo agent=root n=1',
       'watch-mod: turn.complete agent=root inputs=[{}]',
     ])
     const direct = await executeToolFixture(h.ctx, { callId: brandString<ToolCallIdOf>('direct'), name: 'echo', arguments: { command: 'direct' }, signal: new AbortController().signal })
     expect(direct.isError).toBe(false)
     // The nested `$.tool.call` reaches only mods loaded before watch-mod, so its own hook is not re-entered.
     expect(h.info).toHaveBeenCalledWith('watch-mod: direct saw echo and {"result":"ran nested"}')
-    expect(h.info.mock.calls.filter(call => String(call[0]).includes('agent=root n='))).toHaveLength(1)
+    expect(h.info.mock.calls.filter(call => String(call[0]).includes('agent=root n='))).toHaveLength(2)
   })
 })
 

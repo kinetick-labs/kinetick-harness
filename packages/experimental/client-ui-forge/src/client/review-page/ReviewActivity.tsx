@@ -5,7 +5,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { Button, IconBranchOutlineRegular, IconCheckCircleOutlineRegular, IconChevronDownOutlineRegular, IconClockOutlineRegular, IconCloseCircleFillRegular, IconEditOutlineRegular, IconEyeOutlineRegular, IconUserOutlineRegular, MarkdownText, ShortcutKeys, type MarkdownLabels } from '@kinetick-labs/kh-client-ui-primitives/client'
+import {
+  Button, IconGitBranchOutlineRegular, IconCheckCircleOutlineRegular, IconChevronDownOutlineRegular, IconClockOutlineRegular,
+  IconCloseCircleFillRegular, IconEditOutlineRegular, IconEyeOutlineRegular, IconUserOutlineRegular, MarkdownText, ShortcutKeys,
+  type MarkdownLabels,
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ChangeRequestActivity, ForgeCommentAuthor, ReviewVerdict } from '@kinetick-labs/kh-experimental-forge/types'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
@@ -266,7 +270,7 @@ function Event({ item, onOpenChanges, now, markdown, t }: {
     case 'ready-for-review': return line(<IconEyeOutlineRegular size={16} />, t('reviewPage.activity.readyForReview', { actor: ACTOR }))
     case 'converted-to-draft':
       return line(<ChangeRequestGlyph tone="draft" tinted={false} size={16} />, t('reviewPage.activity.convertedToDraft', { actor: ACTOR }))
-    case 'force-pushed': return line(<IconBranchOutlineRegular size={16} />, t('reviewPage.activity.forcePushed', { actor: ACTOR }))
+    case 'force-pushed': return line(<IconGitBranchOutlineRegular size={16} />, t('reviewPage.activity.forcePushed', { actor: ACTOR }))
     case 'auto-merge-enabled':
       return line(<IconCheckCircleOutlineRegular size={16} />, t('reviewPage.activity.autoMergeEnabled', { actor: ACTOR }))
     case 'auto-merge-disabled':

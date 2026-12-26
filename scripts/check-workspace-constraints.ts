@@ -9,13 +9,25 @@ import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { load as loadYaml } from 'js-yaml'
-import { isPublicExperimentalPackageDirectory, isExperimentalPackageName, hasExperimentalPackageReference, EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS, EXPERIMENTAL_PACKAGE_NAME_PREFIX, LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES, PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES } from './experimental-package-policy.ts'
+import {
+  isPublicExperimentalPackageDirectory,
+  isExperimentalPackageName,
+  hasExperimentalPackageReference,
+  EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS,
+  EXPERIMENTAL_PACKAGE_NAME_PREFIX,
+  LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES,
+  PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES,
+} from './experimental-package-policy.ts'
 import { hasTypertRemoteNavigation } from './publication-payload.ts'
 import type { KhBundleManifest } from '../packages/util/package-manifest/src/types.ts'
 import { detailPath } from '../packages/util/plugin-detail/src/document.ts'
 import { bundlePatchFiles } from '../packages/boot/app-boot/src/profile.ts'
 import { OPTIONAL_BUNDLES } from '../packages/util/official-bundles/src/bundles.ts'
-import { PACKAGE_ASSET_EXPORT, PACKAGE_ASSET_EXPORT_TARGET, PACKAGE_ASSET_FILES_ENTRY } from '../packages/client/modules/src/assets.ts'
+import {
+  PACKAGE_ASSET_EXPORT,
+  PACKAGE_ASSET_EXPORT_TARGET,
+  PACKAGE_ASSET_FILES_ENTRY,
+} from '../packages/client/modules/src/assets.ts'
 import { collectProjectReferenceFaceViolations } from './project-reference-faces.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -182,6 +194,13 @@ export function readWorkspaceManifests(repositoryRoot: string): WorkspaceManifes
   }))
 }
 
+/** Independently mountable Loader entries and their module filenames. */
+const loaderRows = new Map([
+  ['@kinetick-labs/kh-auxiliary-model', { subpath: 'slot', entry: 'slot' }],
+  ['@kinetick-labs/kh-llm-pi-ai', { subpath: 'provider', entry: 'provider-row' }],
+  ['@kinetick-labs/kh-mcp-manager', { subpath: 'server', entry: 'server-row' }],
+])
+
 const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   // Tools entry points share error classes and invocation stages through runtime chunks.
   '@kinetick-labs/kh-tools': ['lib/pipeline.js', 'lib/shared-*.js'],
@@ -189,9 +208,9 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-experimental-subagent-oar': ['LICENSE-OAR'],
   // CUA publishes its client API and attributed native source for local macOS builds, and the rules its skill loads.
   '@kinetick-labs/kh-cua': ['lib/remote-types.js', 'lib/api.js', 'lib/bridge.js', 'lib/native-client.js', 'lib/protocol.js', 'lib/config.js', 'lib/native-schema.js', 'lib/native-build.js', 'lib/guidance.js', 'lib/runtime-group.js', 'assets'],
-  '@kinetick-labs/kh-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/KHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/README.zh.md', 'native/protocol.schema.json'],
+  '@kinetick-labs/kh-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/DSHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/README.zh.md', 'native/protocol.schema.json'],
   '@kinetick-labs/kh-cua-windows': ['native/bin'],
-  '@kinetick-labs/kh-app-cast': ['native/macos', 'native/windows', 'native/build.mjs', 'native/bin/win32-*/kh-app-cast-helper*'],
+  '@kinetick-labs/kh-app-cast': ['native/macos', 'native/windows', 'native/build.mjs'],
   // The animator builds from these sources; SwiftPM reads the test target that Package.swift names.
   '@kinetick-labs/kh-cua-animations': ['native/macos', 'native/windows', 'native/window-border', 'native/Package.swift', 'native/tests/swift', 'native/build.mjs'],
   '@kinetick-labs/kh-webhook-github': ['examples/github-review/cordis.yml', 'examples/github-review/github-ready-review-rule.mjs'],
@@ -205,6 +224,7 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   ],
   // Owned Worker bundles import this public bootstrap before their business entry.
   '@kinetick-labs/kh-app-boot': ['lib/worker/profile-resolution-bootstrap.js'],
+  '@kinetick-labs/kh-client-ui-code-viewer': ['lib/client.*.js'],
   '@kinetick-labs/kh-client-ui-primitives': ['lib/client.*.js'],
   // The providing row publishes one chunk file per module id its entry registration provides.
   '@kinetick-labs/kh-client-ui-react': ['lib/client.*.js'],
@@ -226,7 +246,7 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-dingtalk': ['skills'],
   '@kinetick-labs/kh-experimental-speech-to-text-sensevoice': ['runtime/assets.json'],
   // Node profile configuration and process bootstraps have separate bundles.
-  '@kinetick-labs/kh-ptc-runtime-node': ['lib/configuration.js', 'lib/process.js', 'lib/persistent-process.js'],
+  '@kinetick-labs/kh-ptc-runtime-node': ['lib/process.js', 'lib/persistent-process.js'],
   // The Inspector owns a Worker, a mirrored frontend, and its agent skill outside package export paths.
   '@kinetick-labs/kh-experimental-inspector': ['lib/client.*.js', 'lib/worker.js', 'lib/devtools/**', 'skills'],
   // Creator's composition guidance travels with the declaration package.
@@ -237,13 +257,11 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-plugin-recommendations': ['skills/*.md'],
   // The SQLite Session provider path-loads its compactor and reads packaged SQL at run time.
   '@kinetick-labs/kh-session-persistence-sqlite': ['lib/worker.cjs', 'resources/sql/**/*.sql'],
+  // The SQLite search provider reads its packaged SQL at run time.
+  '@kinetick-labs/kh-session-search-sqlite': ['resources/sql/**/*.sql'],
   // The Web Host mounts the default-off settings owner independently of the
   // delegation-tool instances.
   '@kinetick-labs/kh-tool-subagent': ['lib/model-selection-settings.js'],
-  // A provider row is a separate Loader entry of the adapter package.
-  '@kinetick-labs/kh-llm-pi-ai': ['lib/provider-row.js'],
-  // A server row is a separate Loader entry of the manager package.
-  '@kinetick-labs/kh-mcp-manager': ['lib/server-row.js'],
   // The JSONL backend resolves its private verification Worker relative to
   // import.meta.url; it is shipped without a public package subpath.
   '@kinetick-labs/kh-session-persistence-jsonl': ['lib/worker.cjs'],
@@ -325,7 +343,7 @@ export function detailDocumentFiles(packageDir: string): readonly string[] {
  * @param detailFiles - entries from {@link detailDocumentFiles}.
  * @returns the icon, deduplicated locale targets, and detail documents followed by runtime, package-asset, and declaration payloads.
  */
-export function expectedKhPackageFiles(manifest: PackageManifest, detailFiles: readonly string[] = []): readonly string[] {
+export function expectedDshPackageFiles(manifest: PackageManifest, detailFiles: readonly string[] = []): readonly string[] {
   const localeFiles = new Set<string>()
   for (const resource of Object.keys(manifest.exports ?? {})) {
     if (!/^\.\/(?:.+\/)?locale\/[^/]+\.json$/u.test(resource)) continue
@@ -335,8 +353,10 @@ export function expectedKhPackageFiles(manifest: PackageManifest, detailFiles: r
   const browserClient = exportDefault(manifest, './client')
   const bundle = manifest.kh?.bundle
   const bundleFiles = bundle === undefined ? [] : bundlePatchFiles(bundle).map(file => file.replace(/^\.\//, ''))
+  const row = loaderRows.get(manifest.name ?? '')
   const extras = [
     ...bundleFiles,
+    ...row ? [`lib/${row.entry}.js`] : [],
     ...(manifest.name ? packageFileExtras[manifest.name] ?? [] : []),
   ]
   const targets = (value: ExportTarget | undefined): string[] => typeof value === 'string' ? [value]
@@ -508,7 +528,7 @@ function isReleaseMemberDirectory(dir: string): boolean {
  * @returns one violation naming the manifest and the expected version, or
  * undefined when the manifest is compliant or not in the family.
  */
-export function checkKhFamilyVersion(manifest: PackageManifest, expected: string | undefined): string | undefined {
+export function checkDshFamilyVersion(manifest: PackageManifest, expected: string | undefined): string | undefined {
   const name = manifest.name
   if (name !== '@kinetick-labs/kh' && name?.startsWith('@kinetick-labs/kh-') !== true) return undefined
   if (manifest.version !== expected) {
@@ -525,7 +545,7 @@ export function checkKhFamilyVersion(manifest: PackageManifest, expected: string
 export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): string[] {
   const errors = checkExperimentalManifest({ dir, manifest })
   const label = manifest.name ?? dir
-  const familyVersionError = checkKhFamilyVersion(manifest, repositoryVersion)
+  const familyVersionError = checkDshFamilyVersion(manifest, repositoryVersion)
   if (familyVersionError !== undefined) errors.push(familyVersionError)
   const isNativePackageDir = dir.startsWith('native/system/packages/')
   const isPublicNativePackage = isNativePackageDir
@@ -574,7 +594,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     return errors
   }
 
-  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && dir !== pluginMarketGeneratorDirectory && dir !== desktopPublisherDirectory && manifest.name?.startsWith('@kinetick-labs/')) {
+  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && dir !== pluginMarketGeneratorDirectory && dir !== desktopPublisherDirectory && manifest.name?.startsWith('@deepseek-ai/')) {
     const expectedFiles = appPackageFiles[manifest.name]
     if (expectedFiles === undefined) {
       errors.push(`${label}: app package has no publication files policy`)
@@ -624,23 +644,21 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
       && !hasExportPair(manifest, './pipeline', './lib/types/pipeline.d.ts', './lib/pipeline.js')) {
       errors.push(`${label}: exports["./pipeline"] must expose lib/types/pipeline.d.ts and lib/pipeline.js`)
     }
-    if (manifest.name === '@kinetick-labs/kh-llm-pi-ai') {
-      if (!hasExportPair(manifest, './provider', './lib/types/provider-row.d.ts', './lib/provider-row.js')) {
-        errors.push(`${label}: exports["./provider"] must expose lib/types/provider-row.d.ts and lib/provider-row.js`)
+    const row = loaderRows.get(manifest.name)
+    if (row) {
+      const key = `./${row.subpath}`
+      const types = `lib/types/${row.entry}.d.ts`
+      const runtime = `lib/${row.entry}.js`
+      if (!hasExportPair(manifest, key, `./${types}`, `./${runtime}`)) {
+        errors.push(`${label}: exports["${key}"] must expose ${types} and ${runtime}`)
       }
-      if (manifest.exports?.['./provider/locale/*.json'] !== './locale/provider/*.json') {
-        errors.push(`${label}: exports["./provider/locale/*.json"] must be "./locale/provider/*.json"`)
-      }
-    }
-    if (manifest.name === '@kinetick-labs/kh-mcp-manager') {
-      if (!hasExportPair(manifest, './server', './lib/types/server-row.d.ts', './lib/server-row.js')) {
-        errors.push(`${label}: exports["./server"] must expose lib/types/server-row.d.ts and lib/server-row.js`)
-      }
-      if (manifest.exports?.['./server/locale/*.json'] !== './locale/server/*.json') {
-        errors.push(`${label}: exports["./server/locale/*.json"] must be "./locale/server/*.json"`)
+      const locale = `${key}/locale/*.json`
+      const target = `./locale/${row.subpath}/*.json`
+      if (manifest.exports?.[locale] !== target) {
+        errors.push(`${label}: exports["${locale}"] must be "${target}"`)
       }
     }
-    const expectedFiles = expectedKhPackageFiles(manifest, detailDocumentFiles(join(root, dir)))
+    const expectedFiles = expectedDshPackageFiles(manifest, detailDocumentFiles(join(root, dir)))
     if (!sameStringList(manifest.files, expectedFiles)) {
       errors.push(`${label}: package.json files must be ${JSON.stringify(expectedFiles)}`)
     }
