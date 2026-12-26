@@ -30,6 +30,9 @@
       "path": "../../experimental/exec-host-policy"
     },
     {
+      "path": "../../experimental/tool-exec-host"
+    },
+    {
       "path": "../../fs/fs-exec-host"
     },
     {

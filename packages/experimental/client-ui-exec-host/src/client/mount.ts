@@ -11,9 +11,12 @@ import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
 import type {} from '@kinetick-labs/kh-client-ui-session-panel/client'
 // Type-only: the header action list's declaration.
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { RemoteError, remoteErrorOf, type TypertRemoteContribution } from '@kinetick-labs/kh-typert-protocol'
 import type { ExecHostOptionHost } from '../types.ts'
 import { AddRemoteWorkspace, type AddRemoteWorkspaceFace } from './AddRemoteWorkspace.tsx'
+import { ExecHostController } from './controller.ts'
+import { ExecHostOption } from './ExecHostOption.tsx'
 import { ExecHostMark } from './ExecHostMark.tsx'
 import { ExecHostRow } from './ExecHostRow.tsx'
 import { ExecHostList } from './hosts.ts'
@@ -28,6 +31,8 @@ const MARK_ID = 'exec-host.host'
 const ROW_ID = 'exec-host.execution'
 /** The action's id in the sidebar header's action list. */
 const ACTION_ID = 'exec-host.add'
+/** The option's id in the New Session options. */
+const OPTION_ID = 'remote-exec-host'
 
 /**
  * Register the action "Add a folder on another machine" in the sidebar header while the Host lists at least one
@@ -84,6 +89,23 @@ function registerUi(ctx: Context): void {
   const hosts = new ExecHostList(ctx)
   ctx.effect(() => async () => { await hosts.dispose() }, 'execHost: host list')
   offerRemoteWorkspaces(ctx, hosts.store)
+  const controllers = new Map<SessionId, ExecHostController>()
+  ctx.effect(() => () => {
+    for (const controller of controllers.values()) controller.dispose()
+    controllers.clear()
+  }, 'execHost: Session state')
+  const controllerOf = (sessionId: SessionId): ExecHostController => {
+    let found = controllers.get(sessionId)
+    if (found === undefined) {
+      found = new ExecHostController(ctx, sessionId)
+      controllers.set(sessionId, found)
+    }
+    return found
+  }
+  ctx.slots.inject('conversation.hero.options', () => ctx.slots.register({
+    name: 'conversation.hero.options', id: OPTION_ID, locale: NS,
+    inject: (sessionId: SessionId) => controllerOf(sessionId).face(),
+  }, ExecHostOption))
   ctx.slots.inject('conversation.hero.workspace.mark', () => ctx.slots.register({
     name: 'conversation.hero.workspace.mark', id: MARK_ID, locale: NS, inject: () => hosts.face,
   }, ExecHostMark))

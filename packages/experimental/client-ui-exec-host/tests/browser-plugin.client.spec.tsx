@@ -12,6 +12,7 @@ import { RemoteError, type TypertRemoteContribution } from '@kinetick-labs/kh-ty
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { inject, mountExecHost } from '../src/client/mount.ts'
 import { AddRemoteWorkspace, type AddRemoteWorkspaceFace } from '../src/client/AddRemoteWorkspace.tsx'
+import { ExecHostOption } from '../src/client/ExecHostOption.tsx'
 import { ExecHostMark } from '../src/client/ExecHostMark.tsx'
 import { ExecHostRow } from '../src/client/ExecHostRow.tsx'
 import type { ExecHostListFace } from '../src/client/hosts.ts'
@@ -197,8 +198,9 @@ it('contributes the workspace control\'s mark and the Session panel row over the
   const [mark] = slots.entries('conversation.hero.workspace.mark')
   expect(mark).toMatchObject({ locale: 'execHost', component: ExecHostMark })
   expect(mark?.options).toMatchObject({ id: 'exec-host.host' })
-  // Nothing of the plugin is left beside the workspace and preset controls.
-  expect(slots.entries('conversation.hero.options')).toEqual([])
+  const [option] = slots.entries('conversation.hero.options')
+  expect(option).toMatchObject({ locale: 'execHost', component: ExecHostOption })
+  expect(option?.options).toMatchObject({ id: 'remote-exec-host' })
   // The mark and the row read the hosts the page already follows for the header action, for every Session alike,
   // so neither asks the Host anything.
   const marked = mark?.inject?.(SESSION as never) as ExecHostListFace | undefined
@@ -216,6 +218,7 @@ it('contributes the workspace control\'s mark and the Session panel row over the
   await fiber.dispose()
   expect(slots.entries('conversation.session.panel.environment.row')).toEqual([])
   expect(slots.entries('conversation.hero.workspace.mark')).toEqual([])
+  expect(slots.entries('conversation.hero.options')).toEqual([])
   expect(remote.unmounted).toHaveBeenCalledOnce()
 })
 

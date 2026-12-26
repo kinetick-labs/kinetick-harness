@@ -97,6 +97,7 @@
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
     "@testing-library/react": "^16.3.3",

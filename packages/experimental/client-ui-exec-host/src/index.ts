@@ -14,11 +14,14 @@ import type { ExecHostRegistry } from '@kinetick-labs/kh-exec-host'
 import { HarnessError } from '@kinetick-labs/kh-error'
 import { ExecHostFiles } from '@kinetick-labs/kh-fs-exec-host'
 import type { AllowedHost } from '@kinetick-labs/kh-exec-host-policy'
+import type { Session } from '@kinetick-labs/kh-session'
+import type { ToolExecHostService } from '@kinetick-labs/kh-tool-exec-host'
 import { Remote, RemoteError, TypertRemoteService } from '@kinetick-labs/kh-typert-protocol'
 import z from '@deepseek-ai/schemastery'
 import type {
   ExecHostOptionConnectProgress, ExecHostOptionDirectory, ExecHostOptionHost, ExecHostOptionListing,
-  ExecHostOptionUnavailableReason, ExecHostOptionWorkspace,
+  ExecHostOptionRefusedReason, ExecHostOptionSelection, ExecHostOptionState, ExecHostOptionUnavailableReason,
+  ExecHostOptionWorkspace,
 } from './types.ts'
 import { ensureRemoteWorkspace, ExecHostWorkspaceError, remoteWorkspaceOf } from './workspaces.ts'
 
@@ -59,8 +62,14 @@ const UNAVAILABLE_REASONS: ReadonlyMap<string, ExecHostOptionUnavailableReason> 
   ['EXEC_HOST_SSH_BOOTSTRAP_FAILED', 'bootstrapFailed'],
 ])
 
+const SELECTION_REFUSALS: ReadonlyMap<string, ExecHostOptionRefusedReason> = new Map([
+  ['HOST_SWITCH_AFTER_WORKTREE', 'sessionLocked'],
+  ['TOOL_EXEC_HOST_SELECTION_INVALID', 'invalidSelection'],
+  ['EXEC_HOST_ALIAS_CONFLICT', 'aliasConflict'],
+])
+
 /** Preserve a known setup failure across Remote calls, including when the filesystem adapter wraps it. */
-function unavailableFailure(host: string, error: unknown): RemoteError<'execHostOption/unavailable'> {
+function unavailableFailure(host: string | null, error: unknown): RemoteError<'execHostOption/unavailable'> {
   const seen = new Set<Error>()
   for (let cause = error; cause instanceof Error && !seen.has(cause); cause = cause.cause) {
     seen.add(cause)
@@ -70,6 +79,14 @@ function unavailableFailure(host: string, error: unknown): RemoteError<'execHost
     }
   }
   return new RemoteError('execHostOption/unavailable', messageOf(error), { host }, { cause: error })
+}
+
+/** Preserve a selection refusal raised by the tool-exec-host service. */
+function selectionFailure(host: string | null, error: unknown): RemoteError {
+  const reason = error instanceof HarnessError ? SELECTION_REFUSALS.get(error.code) : undefined
+  return reason !== undefined
+    ? new RemoteError('execHostOption/refused', messageOf(error), { host, reason }, { cause: error })
+    : unavailableFailure(host, error)
 }
 
 /**
@@ -286,6 +303,63 @@ export class ExecHostOptionService extends TypertRemoteService {
   }
 
   /**
+   * Read the execution hosts and selection of one Session for the fork's New Session option.
+   * @param session - Session whose tool execution the option describes.
+   * @param signal - request cancellation.
+   * @returns the execution hosts and the selection.
+   */
+  @Remote
+  // oxlint-disable-next-line typescript/require-await -- async keeps a refused or cancelled request a rejection
+  async state(session: Session, signal: AbortSignal): Promise<ExecHostOptionState> {
+    signal.throwIfAborted()
+    const service = this.host.get('toolExecHosts')
+    return {
+      hosts: service === undefined ? [] : this.listedSelectionHosts(service),
+      selection: service?.selectionOf(session) ?? null,
+    }
+  }
+
+  /**
+   * Record the execution host and directory one Session's following tool calls run on.
+   * @param session - Session whose tool calls move.
+   * @param handle - execution host handle from {@link ExecHostOptionState.hosts}.
+   * @param cwd - absolute directory on that execution host.
+   * @param signal - request cancellation.
+   * @returns the committed selection.
+   */
+  @Remote
+  async setSelection(session: Session, handle: string, cwd: string, signal: AbortSignal): Promise<ExecHostOptionSelection> {
+    signal.throwIfAborted()
+    const service = this.selectionTargeting(handle)
+    try {
+      const committed = await service.set(session, { host: handle, cwd })
+      /* v8 ignore next -- set() answers undefined only for the local target, which this call never names */
+      if (committed === undefined) throw new RemoteError('execHostOption/unavailable', `host ${JSON.stringify(handle)} recorded no selection`, { host: handle })
+      return { host: committed.host, cwd: committed.cwd }
+    } catch (error) {
+      if (signal.aborted) throw signal.reason
+      throw selectionFailure(handle, error)
+    }
+  }
+
+  /**
+   * Return one Session's following tool calls to the local machine.
+   * @param session - Session whose tool calls return to the local machine.
+   * @param signal - request cancellation.
+   */
+  @Remote
+  async clearSelection(session: Session, signal: AbortSignal): Promise<void> {
+    signal.throwIfAborted()
+    const service = this.selectionService(null)
+    try {
+      await service.set(session, undefined)
+    } catch (error) {
+      if (signal.aborted) throw signal.reason
+      throw selectionFailure(null, error)
+    }
+  }
+
+  /**
    * Create the workspace directory of one directory on an execution host, or find the one created before. The
    * directory is checked on the host first, without listing it. The returned local directory is empty and stands for
    * the remote one: a caller registers it with the workspace registry like any folder, and each new Session started
@@ -390,7 +464,9 @@ export class ExecHostOptionService extends TypertRemoteService {
     readonly host: ExecHostOptionHost
   } {
     const execHosts = this.registry(handle)
-    if (this.host.get('execHostPolicy') === undefined) {
+    const execHostPolicy = this.host.get('execHostPolicy')
+    const toolExecHosts = this.host.get('toolExecHosts')
+    if (execHostPolicy === undefined && toolExecHosts === undefined) {
       throw new RemoteError('execHostOption/unavailable', 'this Host runs no exec-host-policy service', { host: handle })
     }
     const host = this.hosts().find(entry => entry.handle === handle)
@@ -400,15 +476,38 @@ export class ExecHostOptionService extends TypertRemoteService {
     return { execHosts, execHostHandle: execHosts.handle(handle), host }
   }
 
+  /** The execution hosts a Session's tool calls can run on, without the local machine. */
+  private listedSelectionHosts(service: ToolExecHostService): ExecHostOptionHost[] {
+    return service.hosts().flatMap(host => host.local ? [] : [{ handle: host.handle, displayName: host.displayName }])
+  }
+
+  /** The tool-exec-host service, or the failure that the Host runs none. */
+  private selectionService(host: string | null): ToolExecHostService {
+    const service = this.host.get('toolExecHosts')
+    if (service === undefined) throw new RemoteError('execHostOption/unavailable', 'this Host runs no tool-exec-host service', { host })
+    return service
+  }
+
+  /** The tool-exec-host service, once the handle names an execution host it lists. */
+  private selectionTargeting(handle: string): ToolExecHostService {
+    const service = this.selectionService(handle)
+    if (!service.hosts().some(host => !host.local && host.handle === handle)) {
+      throw new RemoteError('execHostOption/unknown-host', `unknown host ${JSON.stringify(handle)}`, { handle })
+    }
+    return service
+  }
+
   /**
    * The registered execution hosts a person can choose, without one that carries the local host's name; none while
    * the Host runs no exec-host-policy service.
    */
   private hosts(): ExecHostOptionHost[] {
     const service = this.host.get('execHostPolicy')
-    if (service === undefined) return []
+    const toolExecHosts = this.host.get('toolExecHosts')
+    if (service === undefined && toolExecHosts === undefined) return []
     const registered = this.host.get('execHosts')?.list() ?? []
-    return registered.flatMap(({ handle, displayName }) => handle === service.localAlias ? [] : [{ handle, displayName }])
+    const localAlias = service?.localAlias ?? toolExecHosts?.localAlias
+    return registered.flatMap(({ handle, displayName }) => handle === localAlias ? [] : [{ handle, displayName }])
   }
 
   /** The execution-host registry, or the failure that the Host runs none. */

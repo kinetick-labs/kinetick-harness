@@ -27,6 +27,7 @@ import { inProcessRegistry, runFailure } from './fixtures/in-process-registry.ts
 const contexts: Context[] = []
 let directory: string | undefined
 let sessions = 0
+const NO_STORE = join(tmpdir(), 'kh-client-ui-exec-host-no-store')
 
 afterEach(async () => {
   for (const ctx of contexts.splice(0).reverse()) await ctx.fiber.dispose()
@@ -58,8 +59,9 @@ async function boot(services: {
   contexts.push(ctx)
   await ctx.plugin(MemorySessionDataService)
   if (services.toolExecHosts !== undefined) ctx.provide('toolExecHosts', services.toolExecHosts)
+  else if (services.execHosts !== undefined) ctx.provide('toolExecHosts', { localAlias: 'local' })
   if (services.execHosts !== undefined) ctx.provide('execHosts', services.execHosts)
-  await ctx.plugin(ExecHostOptionService)
+  await ctx.plugin(ExecHostOptionService, { workspaces: NO_STORE })
   const remote = ctx.get('execHostOption')
   if (remote === undefined) throw new Error('the execution-host service did not register')
   return remote
@@ -508,7 +510,7 @@ describe('a Session\'s recorded selection', () => {
     await ctx.plugin(LocalFileSystem, { cwd: directory })
     await ctx.plugin(WorkingDirectory, { defaultDirectory: directory })
     await ctx.plugin(ToolExecHostPlugin, ToolExecHostPlugin.Config({}))
-    await ctx.plugin(ExecHostOptionService)
+    await ctx.plugin(ExecHostOptionService, { workspaces: NO_STORE })
     const remote = ctx.get('execHostOption')
     if (remote === undefined) throw new Error('the execution-host service did not register')
     const session = await newSession()

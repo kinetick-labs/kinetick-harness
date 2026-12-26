@@ -227,7 +227,7 @@ function ReadyOption({ state, listDirectories, select, clear, t, renderFactorySl
   const tip = tipOf(chosen, listed, t)
   const entries: MenuEntry[] = [
     { type: 'label', id: 'current', text: chosen === undefined ? t('tipLocal') : t('current', { host: chosen.name, cwd: chosen.cwd }) },
-    { id: LOCAL, label: t('label'), icon: hostIcon, disabled: working },
+    { id: LOCAL, label: t('localLabel'), icon: hostIcon, disabled: working },
   ]
   if (hosts.length > 0) {
     entries.push({ type: 'separator', id: 'hosts' })

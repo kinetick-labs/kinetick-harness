@@ -13,6 +13,14 @@ export interface ExecHostOptionHost {
   readonly displayName: string
 }
 
+/** The execution host and directory one Session's tool calls run on. */
+export interface ExecHostOptionSelection {
+  /** Handle of {@link ExecHostOptionHost}. */
+  readonly host: string
+  /** Absolute directory on that execution host, which relative tool paths resolve against. */
+  readonly cwd: string
+}
+
 /** One direct subdirectory of a listed directory, or one crumb of its ancestry. */
 export interface ExecHostOptionDirectory {
   /** Basename inside the listed directory; a root crumb carries its full path. */
@@ -45,6 +53,14 @@ export interface ExecHostOptionWorkspace {
   readonly path: string
 }
 
+/** What the execution-host option shows for one Session. */
+export interface ExecHostOptionState {
+  /** Execution hosts the Session's tool calls can run on, in registration order. */
+  readonly hosts: readonly ExecHostOptionHost[]
+  /** The Session's selection, or null while its tool calls run on the local machine. */
+  readonly selection: ExecHostOptionSelection | null
+}
+
 /** A stage an opening connection enters, as the execution-host registry names it. */
 export type ExecHostOptionConnectStage = 'connect' | 'platform' | 'node' | 'daemon' | 'ripgrep' | 'start'
 
@@ -57,6 +73,9 @@ export type ExecHostOptionConnectProgress =
 /** Setup and connection failures for which the browser can offer specific recovery instructions. */
 export type ExecHostOptionUnavailableReason = 'unreachable' | 'nodeNotFound' | 'nodeUnsupported' | 'nodeBootstrapFailed' | 'sshDependencyMissing'
   | 'sshHostKeyUntrusted' | 'daemonIncompatible' | 'bootstrapFailed'
+
+/** Reasons the tool-exec-host service refuses a selection. */
+export type ExecHostOptionRefusedReason = 'sessionLocked' | 'invalidSelection' | 'aliasConflict'
 
 declare module '@kinetick-labs/kh-typert-protocol' {
   interface RemoteErrorDetailsMap {
@@ -71,8 +90,10 @@ declare module '@kinetick-labs/kh-typert-protocol' {
      * The execution host `host` or a required Host service is unavailable. `reason` identifies a known connection or
      * setup failure so the Client can localize its recovery instructions.
      */
-    'execHostOption/unavailable': { readonly host: string; readonly reason?: ExecHostOptionUnavailableReason }
+    'execHostOption/unavailable': { readonly host: string | null; readonly reason?: ExecHostOptionUnavailableReason }
     /** The Host could not create the local directory that stands for `cwd` on the execution host `host`. */
     'execHostOption/workspace-failed': { readonly host: string; readonly cwd: string }
+    /** The Host refused the selection. `host` is null for a return to the local machine. */
+    'execHostOption/refused': { readonly host: string | null; readonly reason: ExecHostOptionRefusedReason }
   }
 }
