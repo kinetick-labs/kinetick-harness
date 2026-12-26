@@ -31,7 +31,7 @@ export const en = {
   'load.failed': 'The page could not load; reload or open it in the system browser.',
   'load.failed.detail': 'Page load failed ({code}): {description}',
   'address.unknown': 'The page navigated; this carrier cannot read its new URL.',
-} satisfies Record<SidebarBrowserKey, string>
+}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {

@@ -7,7 +7,7 @@ import type {} from '@kinetick-labs/kh-api-remotes/client'
 import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { CuaActionRow, type CuaActionRowFace, type CuaHostView } from './ActionRow.tsx'
-import { de, en, es, fr, ja, NS, pt, ru, type CuaActionLocaleKey } from './locales.ts'
+import { de, en, es, fr, NS, pt, ru, type CuaActionLocaleKey } from './locales.ts'
 import { readNativePlatforms } from '../native-provider.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
@@ -27,7 +27,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
  * @param ctx Browser plugin context providing `slots` and `locale`.
  */
 export function registerCuaActionRows(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'cua-actions.dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'cua-actions.dictionaries')
   const host = createSnapshotStore<CuaHostView>({ platform: null })
   ctx.inject(['remote:pluginInventory'], (scope) => {
     let current = true

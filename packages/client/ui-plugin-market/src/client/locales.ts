@@ -101,7 +101,7 @@ export const en = {
   detailInvalid: 'The plugin declares an invalid details file.',
   detailFailed: 'Could not read the details.',
   footnotes: 'Footnotes',
-} satisfies Record<PluginMarketLocaleKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

@@ -67,7 +67,7 @@ import { SessionRenameDialog } from './session-actions/RenameSession.tsx'
 import { RowActionToast } from './session-actions/RowActionToast.tsx'
 import { registerToasts } from './toast/register.ts'
 import { WorkspacePicker, WorkspacePickerFactory } from './WorkspacePicker.tsx'
-import { en, ja, es, fr, de, ru, pt, type WorkspaceKey } from './locales.ts'
+import { en, es, fr, de, ru, pt, type WorkspaceKey } from './locales.ts'
 
 export type { StartSessionOptions, UiWorkspace } from './navigation.ts'
 export type {
@@ -195,7 +195,7 @@ export function apply(ctx: Context, config: SyncedConfig<WorkspaceNavigationConf
         : ctx.remoteAccess.source('workspace', workspaceId, action),
     },
   })
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'ui-workspace: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'ui-workspace: dictionaries')
   const shortcutControls = createWorkspaceShortcutControls()
 
   const searchSessions: WorkspaceBrowserInjected['searchSessions'] = (request, signal) => sessions.searchStream(request, signal)

@@ -3,10 +3,7 @@
 export const en = { toggle: 'Toggle left sidebar' }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'toggle': '左サイドバーを切り替え',
-} satisfies Record<keyof typeof en, string>
+
 
 
 /** Spanish dictionary, checked against the English keys. */

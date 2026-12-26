@@ -7,7 +7,7 @@ import { platformClientHeaders } from '@kinetick-labs/kh-deepseek-account/client
 /** Installed release identity; no field is supplied by a renderer. */
 export interface DesktopPolicyIdentity {
   readonly platform: 'win32' | 'darwin' | 'linux'
-  readonly bundledDshVersion: string
+  readonly bundledKhVersion: string
   readonly arch: 'x64' | 'arm64'
   readonly channel: 'nightly' | 'stable' | 'develop'
 }
@@ -153,7 +153,7 @@ export class DesktopMandatoryUpdatePolicy {
     private readonly client: () => AccountClientMetadata,
     private readonly random: () => number = Math.random,
   ) {
-    if (valid(this.client().version) === null || valid(identity.bundledDshVersion) === null
+    if (valid(this.client().version) === null || valid(identity.bundledKhVersion) === null
       || (identity.platform === 'linux' && identity.arch !== 'x64')) throw new Error('desktop policy: invalid installed client identity')
   }
 
@@ -162,7 +162,7 @@ export class DesktopMandatoryUpdatePolicy {
     return {
       ...platformClientHeaders(this.identity.platform, this.client()),
       'x-client-arch': this.identity.arch, 'x-client-update-channel': channel,
-      'x-client-bundled-kh-version': this.identity.bundledDshVersion,
+      'x-client-bundled-kh-version': this.identity.bundledKhVersion,
     }
   }
 

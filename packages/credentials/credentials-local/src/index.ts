@@ -13,7 +13,7 @@ import { mkdir, readFile, stat } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { Document, isAlias, isMap, isNode, isScalar, LineCounter, parseDocument, type YAMLError } from 'yaml'
 import { withFileLock, writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
-import { canonicalizeWatchPath, resolveDshHome } from '@kinetick-labs/kh-home-paths'
+import { canonicalizeWatchPath, resolveKhHome } from '@kinetick-labs/kh-home-paths'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import {
@@ -62,7 +62,7 @@ interface ResolvedSpec {
  */
 export function resolveSpec(config: Config): ResolvedSpec {
   return {
-    filename: resolve(config.path ?? join(resolveDshHome(config.khHome), CREDENTIALS_FILENAME)),
+    filename: resolve(config.path ?? join(resolveKhHome(config.khHome), CREDENTIALS_FILENAME)),
     watch: config.watch ?? true,
     debounceMs: config.debounceMs ?? 100,
   }

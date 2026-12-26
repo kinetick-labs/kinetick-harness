@@ -1,5 +1,5 @@
 
-export const onboardingEn: Record<keyof typeof onboardingEn, string> = {
+export const onboardingEn = {
   onboardingArtworkLocale: 'en',
   onboardingWelcome: 'Welcome to',
   onboardingBrand: 'Kinetick Harness',

@@ -31,7 +31,7 @@ import {
   abbreviateHomePath, fileAddressFor, listedWorkingDirectory, resolveWorkspacePath,
 } from '@kinetick-labs/kh-util-workspace-path'
 import type { WorkingDirectoryHost } from '@kinetick-labs/kh-working-directory/types'
-import { en, ja, es, fr, de, ru, pt, NS, zh, type ReferenceKey } from './locales.ts'
+import { en, es, fr, de, ru, pt, NS, type ReferenceKey } from './locales.ts'
 import { registerReferenceMenu } from './context-menu.ts'
 import { registerSessionDrop } from './session-drop.ts'
 
@@ -53,7 +53,7 @@ export const inject = [
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-reference: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'ui-reference: dictionaries')
   const t = ctx.locale.bind(NS)
   ctx.inject(['contextMenus', 'conversation'], (menuCtx) => { registerReferenceMenu(menuCtx, t) })
   ctx.inject(['conversation'], (dropCtx) => { registerSessionDrop(dropCtx, t) })

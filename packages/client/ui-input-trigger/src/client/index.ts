@@ -8,7 +8,7 @@ import type {} from '@kinetick-labs/kh-client-ui-session/client'
 import type {} from '@kinetick-labs/kh-client-input-trigger/client'
 import type { MenuViewInjected } from './slots.ts'
 import { MenuView } from './MenuView.tsx'
-import { en, ja, es, fr, de, ru, pt, zh, type MenuKey } from './locales.ts'
+import { en, es, fr, de, ru, pt, type MenuKey } from './locales.ts'
 
 export type { MenuViewInjected } from './slots.ts'
 export type { MenuViewProps } from './MenuView.tsx'
@@ -41,7 +41,7 @@ export const inject = ['sessions', 'locale']
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(MENU_NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-input-trigger: menu dictionaries')
+  ctx.effect(() => ctx.locale.register(MENU_NS, { en, es, fr, de, ru, pt }), 'ui-input-trigger: menu dictionaries')
   ctx.inject(['slots', 'inputTriggers', 'sessions'], (scope: ClientContext) => {
     const inputTriggers = scope.inputTriggers
     const sessions = scope.sessions

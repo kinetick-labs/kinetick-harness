@@ -236,4 +236,4 @@ const pt: Record<DeviceLocaleKey, string> = {
 }
 
 /** Locale dictionaries for the device-management panel, keyed by shipped UI language. */
-export const deviceLocales = { en, en, es, fr, de, ru, pt }
+export const deviceLocales = { en, es, fr, de, ru, pt }

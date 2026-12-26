@@ -26,7 +26,7 @@ export const en = {
   noResults: 'No results',
   partial: 'Search includes loaded content only',
   highlightFailed: 'Syntax highlighting failed to load.',
-} satisfies Record<CodeViewerLocaleKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

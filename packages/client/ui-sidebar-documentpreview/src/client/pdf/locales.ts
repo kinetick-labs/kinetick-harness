@@ -22,7 +22,7 @@ export const en = {
   workerFailed: 'The PDF rendering process could not continue. Please retry.',
   unsupported: 'PDF preview requires the complete file contents.',
   retry: 'Retry',
-} satisfies Record<PdfLocaleKey, string>
+}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {

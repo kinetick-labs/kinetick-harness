@@ -14,7 +14,7 @@ export const en = {
   allowOnce: 'Allow once',
   rememberChoice: 'Remember my choice',
   rememberChoiceForApp: 'Remember my choice for this app',
-} satisfies Record<ApprovalKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

@@ -26,12 +26,7 @@ export function escalationDisplayReason(
 }
 
 
-/** Japanese escalation messages. */
-export const ja = {
-  escalation: (mode: string, justification: string): string => `${mode} 権限でこの操作を許可します：${justification}`,
-  escalationIn: (mode: string, host: string, directory: string, justification: string): string =>
-    `${mode} 権限で ${host} の ${directory} におけるこの操作を許可します：${justification}`,
-} satisfies typeof en
+
 
 
 /** Spanish dictionary, checked against the English keys. */

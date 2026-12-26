@@ -16,7 +16,7 @@ import { TeamModePane, TeamModeToggle, type TeamModePaneInjected } from './TeamM
 import { TeamModelIcon } from './TeamModelIcon.tsx'
 import { teamActivities, TeamTaskContent } from './TeamBoard.tsx'
 import { TeamCommandRow } from './TeamCommandRow.tsx'
-import { en, ja, es, fr, de, ru, pt, NS, zh, type TeamKey } from './locales.ts'
+import { en, es, fr, de, ru, pt, NS, type TeamKey } from './locales.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -34,7 +34,7 @@ export const inject = ['slots', 'locale']
  * @param ctx - Client Context carrying the injected locale and slot services.
  */
 export function registerAgentTeamUi(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'client-ui-agent-team: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'client-ui-agent-team: dictionaries')
   const t = ctx.locale.bind(NS)
   ctx.slots.inject('conversation.chat.commandview', () => ctx.slots.register({
     name: 'conversation.chat.commandview', key: 'team', locale: NS,

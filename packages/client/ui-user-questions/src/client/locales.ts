@@ -38,7 +38,7 @@ export const en = {
   'plan.approve': 'Approve',
   'plan.decline': 'Refuse',
   'plan.discuss': 'Request changes',
-} satisfies Record<QuestionKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

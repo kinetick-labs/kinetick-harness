@@ -34,7 +34,7 @@ export const en = {
   'status.pending': 'Pending',
   'status.in_progress': 'In progress',
   'status.completed': 'Completed',
-} satisfies Record<TeamKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

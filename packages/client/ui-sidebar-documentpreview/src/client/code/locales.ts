@@ -16,12 +16,7 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  title: 'コード',
-  'copy': 'コピー',
-  'copied': 'コピーしました',
-} satisfies Record<keyof typeof en, string>
+
 
 
 /** Spanish dictionary, checked against the English keys. */

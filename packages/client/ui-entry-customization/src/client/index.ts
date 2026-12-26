@@ -9,7 +9,7 @@ import type {} from '@kinetick-labs/kh-client-ui-sidebar-right/client'
 import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
 import { EntryMenuContent, type EntryMenuInjected, type EntryRegion } from './EntryMenuContent.tsx'
-import { en, ja, es, fr, de, ru, pt } from './locales.ts'
+import { en, es, fr, de, ru, pt } from './locales.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -26,7 +26,7 @@ export const inject = ['slots', 'locale', 'uiWorkspace']
  * @param ctx - Browser context with slot, locale, and Workspace services, and the optional plugin navigation.
  */
 export function apply(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register('entryCustomization', { en, ja, es, fr, de, ru, pt }))
+  ctx.effect(() => ctx.locale.register('entryCustomization', { en, es, fr, de, ru, pt }))
   const t = ctx.locale.bind('entryCustomization')
   // The Plugins page provides its navigation only while the current Peer may use it.
   const pluginNavigation = createSnapshotStore(false)

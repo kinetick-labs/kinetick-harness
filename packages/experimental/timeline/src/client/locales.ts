@@ -1392,4 +1392,4 @@ export const pt: Record<TimelineKey, string> = {
 }
 
 /** Register dictionaries without adding languages to the app's own selector. */
-export const dictionaries = { en, en, en, es, fr, de, ru, pt }
+export const dictionaries = { en, es, fr, de, ru, pt }

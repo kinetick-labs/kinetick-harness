@@ -23,14 +23,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese dictionary. */
-export const ja: Record<ConnectorAccountKey, string> = {
-  close: '閉じる',
-  'action.cancel': 'キャンセル',
-  'activation.later': '後で',
-  'failure.details': '診断情報：{details}',
-  'notice.action-failed': '操作が完了しませんでした。もう一度お試しください。',
-}
+
 
 
 /** Spanish dictionary. */

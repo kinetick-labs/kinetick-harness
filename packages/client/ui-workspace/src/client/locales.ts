@@ -160,7 +160,7 @@ export const en = {
   'project.error.foldersInvalid': 'A folder in the list is missing or is not a folder. Remove it and try again.',
   'project.error.gone': 'This workspace no longer exists.',
   'project.error.saveFailed': 'Could not save the workspace. Try again.',
-} satisfies Record<WorkspaceKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

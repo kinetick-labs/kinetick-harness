@@ -38,7 +38,7 @@ export const en = {
   'search.empty': 'No matching models.',
   'empty.models': 'No models available.',
   'empty.efforts': 'This model provides no reasoning effort levels.',
-} satisfies Record<ModelKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

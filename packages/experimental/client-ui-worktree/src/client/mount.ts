@@ -13,7 +13,7 @@ import type {} from '@kinetick-labs/kh-client-ui-worktree/remote'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { RemoteResult, TypertRemoteContribution } from '@kinetick-labs/kh-typert-protocol'
 import type { WorktreeUiState } from '../types.ts'
-import { de, en, es, fr, ja, NS, pt, ru, zh, type WorktreeUiKey } from './locales.ts'
+import { de, en, es, fr, NS, pt, ru, type WorktreeUiKey } from './locales.ts'
 import { createWorktreeNotices } from './notices.ts'
 import { SessionHoverWorktree } from './SessionListWorktree.tsx'
 import { createWorktreeSource, type WorktreeSource, type WorktreeStream } from './source.ts'
@@ -42,7 +42,7 @@ const HOST_BUNDLE = '@kinetick-labs/kh-experimental-forge-bundle'
 const WORKTREE_ENTRY = 'worktree'
 
 function registerUi(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'worktree-ui: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'worktree-ui: dictionaries')
   const t = ctx.locale.bind(NS)
   const notices = createWorktreeNotices()
   const lifetime = new AbortController()

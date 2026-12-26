@@ -339,7 +339,7 @@ export const en = {
   unifiedDisablePlugin: 'Disable',
   unifiedPreviewFor: 'Preview of {name}',
   unifiedPreviewMissing: 'Preview unavailable',
-} satisfies Record<PluginManagerLocaleKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

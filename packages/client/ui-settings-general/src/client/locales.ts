@@ -81,7 +81,7 @@ export const en = {
   'hostRelease.unknown': 'Unknown',
   'hostRelease.reload': 'Reload to load the new version',
   'hostRelease.later': 'Not now',
-} satisfies Record<SettingsKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

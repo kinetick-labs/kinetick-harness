@@ -19,7 +19,7 @@ export const en = {
   timeout: 'Office conversion timed out. Try again.',
   busy: 'Office preview is busy. Try again shortly.',
   changed: 'The file changed while being read. Reopen the preview.',
-} satisfies Record<OfficePreviewKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

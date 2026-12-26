@@ -23,7 +23,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import { disposeRuntimeProcess } from './dispose.ts'
-import { resolveDshLaunch, type RuntimeProcessOptions } from './launch.ts'
+import { resolveKhLaunch, type RuntimeProcessOptions } from './launch.ts'
 import type { HarnessClientOptions, HarnessNotification, NotificationFilter } from './types.ts'
 
 /** Retained stderr lines used to diagnose an unexpected runtime death. */
@@ -205,7 +205,7 @@ export class HarnessClient {
   constructor(options?: HarnessClientOptions)
   constructor(options: HarnessClientOptions = {}, runtime?: RuntimeProcessOptions) {
     this.options = options
-    this.runtime = runtime ?? resolveDshLaunch(options)
+    this.runtime = runtime ?? resolveKhLaunch(options)
   }
 
   /**

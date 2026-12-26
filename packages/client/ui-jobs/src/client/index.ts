@@ -14,7 +14,7 @@ import { jobActivities, JobHoverCommand, JobOutputPanel, type JobHoverCommandInj
 import type {} from '@kinetick-labs/kh-client-locale/client'
 import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
 import type {} from '@kinetick-labs/kh-client-ui-session/client'
-import { en, ja, es, fr, de, ru, pt, NS, type JobKey } from './locales.ts'
+import { en, es, fr, de, ru, pt, NS, type JobKey } from './locales.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -40,7 +40,7 @@ function JobsActivityIcon(): ReactNode {
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'ui-jobs: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'ui-jobs: dictionaries')
   const t = ctx.locale.bind(NS)
   const jobs = ctx.jobs
   // The Session panel and Session shell provide these services; slot registrations below do not wait for them.

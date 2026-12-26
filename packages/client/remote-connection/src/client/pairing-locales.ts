@@ -21,15 +21,7 @@ export const en = {
 export type PairingLocaleKey = keyof typeof en
 
 
-/** Japanese pairing copy. */
-export const ja: Record<PairingLocaleKey, string> = {
-  'pairing.sourceIp': '接続元 IP', 'pairing.sourceIpUnknown': '不明',
-  'pairing.title': 'ペアリング申請', 'pairing.description': '別のデバイスでこのアプリを開き、ペアリングを申請してください。承認する前に両方のコードを照合してください。',
-  'pairing.permission': '承認すると、そのブラウザーはこのアプリへのフルアクセス権を得て、他のデバイスも承認できます。',
-  'pairing.code': 'ペアリングコード', 'pairing.approve': '承認', 'pairing.deny': '拒否', 'pairing.retry': '再試行', 'pairing.loading': 'ペアリング申請を読み込み中',
-  'pairing.readFailed': '申請を読み込めませんでした。再試行して一覧を更新してください。', 'pairing.approved': '申請を承認しました', 'pairing.denied': '申請を拒否しました',
-  'pairing.unavailable': 'この申請は承認待ちではありません', 'pairing.failed': '審査結果を確認できませんでした。一覧を更新してから再試行してください。',
-}
+
 
 
 /** Spanish pairing copy. */

@@ -10,7 +10,7 @@ import { WebError } from '@kinetick-labs/kh-web'
 const USER_AGENT = 'kinetick-harness/0.0.1'
 
 /** One credential an operation can send, bound to the endpoint it is sent to. */
-export type DeepSeekWebAuthSource =
+export type KinetickWebAuthSource =
   /**
    * A credential kind `ctx.deepseekAuth` bound to the operation's endpoint. It answers presence and releases the
    * request headers per use; read failures reject.
@@ -28,15 +28,15 @@ export type DeepSeekWebAuthSource =
  * with the first that is present; a later source is not read once an earlier one is present, fails to read, or is
  * misconfigured. Request failures never move to another source.
  */
-export interface DeepSeekWebAuth {
+export interface KinetickWebAuth {
   /** Candidate credentials, first preferred. */
-  sources: readonly DeepSeekWebAuthSource[]
+  sources: readonly KinetickWebAuthSource[]
   /** Model-facing `WEB_PROVIDER_CREDENTIAL_MISSING` diagnostic; omitted uses a generic missing-credential message. */
   missingCredentialMessage?: string
 }
 
 /** User-owned endpoint settings named by dispatch failures. */
-export interface DeepSeekWebGuidance {
+export interface KinetickWebGuidance {
   /** Capability whose endpoint failed. */
   subject: 'Search' | 'Fetch'
   /** Plugin configuration namespace. */
@@ -50,7 +50,7 @@ export interface DeepSeekWebGuidance {
 }
 
 /** One fully resolved web API request. */
-interface DeepSeekWebRequest<T> {
+interface KinetickWebRequest<T> {
   /** JSON request body. */
   body: object
   /** Protocol headers without credentials. */
@@ -58,7 +58,7 @@ interface DeepSeekWebRequest<T> {
   /** Validate and project the response. */
   decode: (payload: unknown) => T
   /** Endpoint recovery settings. */
-  guidance: DeepSeekWebGuidance
+  guidance: KinetickWebGuidance
   /** Record model input before dispatch; a throw prevents dispatch. */
   recordRequest?: (endpoint: string) => void
   /** Wait for permission to send after credentials resolve; a rejection prevents dispatch. */
@@ -71,19 +71,19 @@ interface DeepSeekWebRequest<T> {
  * @returns Whether any source exists: a credential kind bound to the endpoint, or a misconfigured source the
  *   operation reports.
  */
-export function hasDeepSeekWebCredential(auth: DeepSeekWebAuth): boolean {
+export function hasKinetickWebCredential(auth: KinetickWebAuth): boolean {
   return auth.sources.length > 0
 }
 
 /**
- * Check whether an operation would find a credential, reading the sources in the order {@link dispatchDeepSeekWeb}
+ * Check whether an operation would find a credential, reading the sources in the order {@link dispatchKinetickWeb}
  * does. Each source is only asked whether a credential is configured, so a malformed or wrong key counts as ready. A
  * misconfigured source or a failed read answers false without reading later sources, because the operation fails there
  * too. Nothing is sent and nothing is retained.
  * @param auth - Sources for the operation.
  * @returns Whether a source before any misconfigured or unreadable one is present.
  */
-export async function isDeepSeekWebAuthReady(auth: DeepSeekWebAuth): Promise<boolean> {
+export async function isKinetickWebAuthReady(auth: KinetickWebAuth): Promise<boolean> {
   for (const source of auth.sources) {
     if (source.kind === 'misconfigured') return false
     try { if (await source.configured()) return true }
@@ -104,7 +104,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
  * @returns The stable provider error.
  */
 export function invalidResponse(): WebError {
-  return new WebError('DeepSeek returned an invalid response body', 'WEB_PROVIDER_ERROR')
+  return new WebError('Kinetick returned an invalid response body', 'WEB_PROVIDER_ERROR')
 }
 
 /** Dispatch one operation using a single settings and credential snapshot: one request, with the first present source.
@@ -113,8 +113,8 @@ export function invalidResponse(): WebError {
  * @param signal - Caller cancellation signal.
  * @returns The validated provider result.
  */
-export async function dispatchDeepSeekWeb<T>(
-  options: DeepSeekWebAuth, request: DeepSeekWebRequest<T>, signal?: AbortSignal,
+export async function dispatchKinetickWeb<T>(
+  options: KinetickWebAuth, request: KinetickWebRequest<T>, signal?: AbortSignal,
 ): Promise<T> {
   const { body, decode, recordRequest, guidance } = request
   const auth = await authorize(options, signal)
@@ -154,14 +154,14 @@ export async function dispatchDeepSeekWeb<T>(
     throw interrupted(error) ?? searchEndpointError(
       guidance,
       endpoint,
-      `DeepSeek web request failed: ${String(error)}`,
+      `Kinetick web request failed: ${String(error)}`,
       error,
     )
   }
 
   if (!response.ok) {
     const status = response.status
-    let message = `DeepSeek API error (HTTP ${status})`
+    let message = `Kinetick API error (HTTP ${status})`
     let aborted: WebError | undefined
     try {
       const parsed: unknown = await response.json()
@@ -202,7 +202,7 @@ export async function dispatchDeepSeekWeb<T>(
     if (stopped !== undefined) throw stopped
     const message = error instanceof WebError
       ? error.message
-      : `DeepSeek returned an unprocessable response body: ${String(error)}`
+      : `Kinetick returned an unprocessable response body: ${String(error)}`
     throw searchEndpointError(guidance, endpoint, message, error)
   }
 }
@@ -228,7 +228,7 @@ function requestSignal(signal: AbortSignal | undefined, revoked: AbortSignal | u
 function credentialWithdrawnError(kind: KinetickAuthKind, cause: unknown): WebError {
   return new WebError(
     kind === 'account'
-      ? 'The DeepSeek account signed out before this web request finished. Guide the user to sign in to DeepSeek again;'
+      ? 'The Kinetick account signed out before this web request finished. Guide the user to sign in to Kinetick again;'
         + ' the endpoint does not need changing.'
       : 'The credential this web request carried was withdrawn before the request finished. Guide the user to check that'
         + ' credential on the Models page.',
@@ -237,11 +237,11 @@ function credentialWithdrawnError(kind: KinetickAuthKind, cause: unknown): WebEr
   )
 }
 
-/** Replace endpoint guidance with sign-in guidance when DeepSeek rejects the account token. */
+/** Replace endpoint guidance with sign-in guidance when Kinetick rejects the account token. */
 function accountRejectedError(message: string): WebError {
   return new WebError(
-    `${message}\n\nDeepSeek rejected the account sign-in used for this web request. `
-    + 'Guide the user to sign in to DeepSeek again; the endpoint does not need changing.',
+    `${message}\n\nKinetick rejected the account sign-in used for this web request. `
+    + 'Guide the user to sign in to Kinetick again; the endpoint does not need changing.',
     'WEB_PROVIDER_ERROR',
   )
 }
@@ -255,17 +255,17 @@ function accountRejectedError(message: string): WebError {
  * @returns the provider failure with recovery instructions.
  */
 function searchEndpointError(
-  options: DeepSeekWebGuidance, endpoint: string, message: string, cause?: unknown,
+  options: KinetickWebGuidance, endpoint: string, message: string, cause?: unknown,
 ): WebError {
   const { subject, plugin } = options
   const baseURLField = `${plugin}.${options.baseURLField}`, apiKeyEnvField = `${plugin}.${options.apiKeyEnvField}`
   const recovery = options.custom
     ? `${subject} sends the API key under ${apiKeyEnvField} to ${baseURLField}. If that endpoint is not intended, guide the`
-      + ` user to correct ${baseURLField} and ${apiKeyEnvField}, or to remove both so ${subject} uses the DeepSeek`
+      + ` user to correct ${baseURLField} and ${apiKeyEnvField}, or to remove both so ${subject} uses the Kinetick`
       + ' credential of the conversation.'
-    : `${subject} derives this endpoint from the base URL of the DeepSeek model provider whose credential it uses. If that`
+    : `${subject} derives this endpoint from the base URL of the Kinetick model provider whose credential it uses. If that`
       + ' endpoint is not intended, guide the user to check that provider\'s base URL on the Models page, or to set'
-      + ` ${baseURLField} to a trusted DeepSeek endpoint and ${apiKeyEnvField} to the credential reference of its API key.`
+      + ` ${baseURLField} to a trusted Kinetick endpoint and ${apiKeyEnvField} to the credential reference of its API key.`
   return new WebError(
     `${message}\n\nThe web request used endpoint ${JSON.stringify(endpoint)}. ${recovery} Only the user should choose or`
     + ' change the endpoint.',
@@ -282,7 +282,7 @@ function searchEndpointError(
  * @throws {@link WebError} `WEB_PROVIDER_MISCONFIGURED` at a misconfigured source, `WEB_PROVIDER_ERROR` when a read
  *   fails, `WEB_ABORTED` on cancellation, and `WEB_PROVIDER_CREDENTIAL_MISSING` when no source is present.
  */
-async function authorize(auth: DeepSeekWebAuth, signal?: AbortSignal): Promise<KinetickAuthorization> {
+async function authorize(auth: KinetickWebAuth, signal?: AbortSignal): Promise<KinetickAuthorization> {
   throwIfSearchAborted(signal)
   for (const source of auth.sources) {
     throwIfSearchAborted(signal)
@@ -291,7 +291,7 @@ async function authorize(auth: DeepSeekWebAuth, signal?: AbortSignal): Promise<K
     if (authorization !== undefined) return authorization
   }
   throw new WebError(
-    auth.missingCredentialMessage ?? 'DeepSeek web access has no credential to send',
+    auth.missingCredentialMessage ?? 'Kinetick web access has no credential to send',
     'WEB_PROVIDER_CREDENTIAL_MISSING',
   )
 }
@@ -312,7 +312,7 @@ async function resolveCredential<T>(resolve: () => Promise<T>, signal?: AbortSig
   } catch (error: unknown) {
     if (signal?.aborted === true || isAbortError(error)) throw searchAborted(signal, error)
     throw new WebError(
-      `DeepSeek web credential resolution failed: ${String(error)}`,
+      `Kinetick web credential resolution failed: ${String(error)}`,
       'WEB_PROVIDER_ERROR',
       { cause: error },
     )
@@ -360,7 +360,7 @@ function throwIfSearchAborted(signal?: AbortSignal): void {
  * @returns a `WEB_ABORTED` error.
  */
 export function searchAborted(signal?: AbortSignal, fallback?: unknown): WebError {
-  return new WebError('DeepSeek web request aborted', 'WEB_ABORTED', {
+  return new WebError('Kinetick web request aborted', 'WEB_ABORTED', {
     cause: signal?.aborted === true ? signal.reason : fallback,
   })
 }

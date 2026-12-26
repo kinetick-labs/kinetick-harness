@@ -3,7 +3,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import { CODE_HIGHLIGHT_EXTENSIONS } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {} from '../index.ts'
 import { CodeBody } from './CodeBody.tsx'
-import { en, ja, es, fr, de, ru, pt } from './locales.ts'
+import { en, es, fr, de, ru, pt } from './locales.ts'
 
 const ID = '@kinetick-labs/kh-client-ui-sidebar-documentpreview/code'
 const NS = 'sidebarCodePreview'
@@ -13,7 +13,7 @@ const NS = 'sidebarCodePreview'
  * @param ctx - owning plugin context.
  */
 export function apply(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }))
+  ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }))
   const t = ctx.locale.bind(NS)
   ctx.effect(() => ctx.documentPreviews.register({
     id: ID,

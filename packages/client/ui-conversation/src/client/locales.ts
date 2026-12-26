@@ -429,7 +429,7 @@ export const en = {
   // aligned with these English values.
   'terminal.sendInput': '(send input)',
   'terminal.session': 'Terminal {sessionId}',
-} satisfies Record<ConversationKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

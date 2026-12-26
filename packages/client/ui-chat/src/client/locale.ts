@@ -230,7 +230,7 @@ export const en = {
   'json.truncated': '… truncated, {total} characters total',
   'clock.md': '{m}/{d}',
   'clock.ymd': '{y}-{m}-{d}',
-} satisfies Record<ChatKey, string>
+}
 
 
 /** Spanish dictionary, checked against the English keys. */

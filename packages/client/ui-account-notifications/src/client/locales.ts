@@ -3,8 +3,7 @@ export const en = { close: 'Close' }
 /** Localized notification control keys. */
 export type NotificationKey = keyof typeof en
 
-/** Japanese notification controls. */
-export const ja = { close: '閉じる' }
+
 
 /** Spanish notification controls. */
 export const es = { close: 'Cerrar' }

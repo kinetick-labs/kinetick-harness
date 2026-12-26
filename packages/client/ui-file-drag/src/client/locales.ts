@@ -11,8 +11,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese file drag failure copy. */
-export const ja = { failed: 'ドラッグ＆ドロップに失敗しました。もう一度お試しください。' } satisfies Record<keyof typeof en, string>
+
 
 
 /** Spanish dictionary, checked against the English keys. */
