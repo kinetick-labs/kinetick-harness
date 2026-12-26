@@ -1,6 +1,7 @@
-# Sandbox CI: the keyless real-kernel confinement proofs on hosted Linux only.
-# This master-only reference stays outside the pull-request verdict; see
-# .agents/notes/implemented/process/2026-12-01-linux-only-ci.md.
+# Sandbox CI: the keyless real-kernel confinement proofs, plus the darwin
+# unit-parity job (unit-darwin) that needs the matrix's macOS image. This
+# master-only reference stays outside the pull-request verdict; historical rationale in
+# .agents/notes/archived/process/2026-07-21-serial-cross-platform-ci-reference.md.
 # A separate workflow from ci.yml because the axis is different — the e2e jobs
 # fan out over OS×runner (kernel capabilities), not node versions. The Landlock
 # launcher is built from native/system on each Landlock leg and installed
@@ -10,10 +11,6 @@ name: Sandbox
 on:
   push:
     branches: [master]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -110,10 +107,12 @@ jobs:
 
       # Publish-path rehearsal, Landlock legs only. Build the launcher on its
       # native architecture, then install the local native and harness tarballs
-      # together so registry state cannot mask source/package drift.
+      # together so registry state cannot mask source/package drift. The build
+      # emits artifacts only: these standard runners lack the memory for the
+      # Host aggregate check, which ci.yml runs on the same push.
       - name: Build packages for the pack rehearsal
         if: matrix.runner == 'landlock'
-        run: pnpm run build:official
+        run: pnpm run build:artifacts --profile official --stage-kh-docs
 
       - name: Packed-distribution e2e (pack → install → confine)
         if: matrix.runner == 'landlock'

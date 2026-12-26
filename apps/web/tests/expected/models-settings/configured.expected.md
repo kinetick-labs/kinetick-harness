@@ -17,3 +17,9 @@
       - button "Edit minimax-cn": Edit
       - button "Delete minimax-cn": Delete
   - button "Add model provider"
+  - region "Auxiliary model":
+    - heading "Auxiliary model" [level=3]
+    - paragraph: The auxiliary model generates session titles, automatic reviews, and other tasks. You can choose a model for each task in the corresponding plugin settings.
+    - text: Default auxiliary model
+    - button "Default auxiliary model": Auto
+    - button "Default auxiliary model · reasoning effort" [disabled]: Default

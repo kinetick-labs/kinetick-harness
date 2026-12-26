@@ -1,4 +1,4 @@
-- alert: Some plugins could not sync on this page. Host enablement is unchanged.
+- alert:
 - button "Retry this page"
 - list:
   - listitem: "@kinetick-labs/kh-client-modules client-modules: replacing bootstrap module @kinetick-labs/kh-client-modules requires a page reload"

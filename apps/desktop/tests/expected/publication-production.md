@@ -11,8 +11,8 @@ After verifying the following information, Click **Review deployments**, select 
 | publishGoalchannel | <code>stable</code> |
 | Rollout percentage | Full (Not set） |
 | Platform | <code>win-x64</code> |
-| DownloadaddressPreview | <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。 |
-| upgrade YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。 |
+| DownloadaddressPreview | <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload. |
+| upgrade YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion. |
 | packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/20/attempts/3">InspectpackageRun #20 · the 3 time attempt</a><br>source code:<code>kh-v1.0.0 @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Packaging machine:<code>windows-publisher</code> |
 | signature and notarization | EXE signature verificationPassed |
 | Git tag | <code>desktop-v1.0.0</code> |
@@ -29,9 +29,9 @@ After verifying the following information, Click **Review deployments**, select 
 
 COS Bucket:<code>production-1234567890</code>
 
-ApprovalSummary SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
+ApprovalSummary SHA-256: <code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
 
-Shared 2 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。
+Shared 2 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content.
 
 | file | Size | SHA-256 |
 | --- | --- | --- |

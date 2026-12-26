@@ -66,22 +66,6 @@ export async function desktopPublicationSummary(
   }
   const runUrl = `https://github.com/${source.repository}/actions/runs/${source.runId}/attempts/${source.attempt}`
   const automatic = environment === 'desktop-production-nightly'
-  const tag = plans.length > 0 && environmentName === 'production'
-    ? code(`desktop-v${version}`)
-    : environmentName === 'test' ? 'Do not Create (test Environment)' : 'Do not Create (only official website Install package is released)'
-  const productionStep = environmentName === 'production'
-    ? ['4. Create the above Git tag for actual packaging commit; if tag creation fails, log "Released, pending tag supplement".']
-    : []
-  const stepLines = plans.length > 0
-    ? [
-      '1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.',
-      '2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.',
-      '3. Update the above upgrade YAML and save independent release records per single channel.',
-      ...productionStep,
-    ]
-    : [
-      '1. SkipAutomaticUpdate channel release, verified by subsequent official website job checking production install package SHA-512, then replace official fixed download package and reload cache.',
-    ]
   return [
     '', '## Pre-release checklist', '',
     automatic ? `PassedValidated by ${code(environment)} Automaticpublish.`
@@ -101,7 +85,7 @@ export async function desktopPublicationSummary(
     row('packageSource', `${link(runUrl, `InspectpackageRun #${source.runId} · the ${source.attempt} time attempt`)}<br>source code:${code(`${source.sourceRef} @ ${source.commit}`)}<br>Packaging machine:${code(source.runnerName)}`),
     row('signature and notarization', target === 'win-x64' ? 'EXE signature verificationPassed' : 'DMG ValidatePassed<br>ZIP Internal application validationPassed'),
     ...(uploadWebsite && environmentName === 'production' ? [row('Official website fixed Install package',
-      `${link(desktopWebsiteInstallerUrl(target))}<br>replaceForVersion ${code(version)}; haveInstallPackage will bereplace，Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。`)] : []),
+      `${link(desktopWebsiteInstallerUrl(target))}<br>replaceForVersion ${code(version)}; haveInstallPackage will bereplace, Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。`)] : []),
     row('Git tag', tag), '', automatic ? '### AutomaticpublishStep' : '### Approvewill execute afterlines', '',
     ...stepLines, '',
     ...(environmentName === 'test' ? ['**This release is for test only, production won’t be modified.**', ''] : []),
@@ -114,7 +98,7 @@ export async function desktopPublicationSummary(
     ...(files.length > 0 ? [
       `Shared ${files.length} onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。`, '',
       '| file | Size | SHA-256 |', '| --- | --- | --- |', ...files, '',
-    ] : ['this time uncheckedAutomaticUpdate channel，NonechannelfileUpload list.', '']),
+    ] : ['this time uncheckedAutomaticUpdate channel, NonechannelfileUpload list.', '']),
     '</details>', '',
     'If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.', '',
   ].join('\n')

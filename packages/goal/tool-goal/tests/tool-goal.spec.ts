@@ -24,7 +24,11 @@ import ToolRuntime from '@kinetick-labs/kh-tools'
 import type { ToolExecutionResult } from '@kinetick-labs/kh-tools'
 import * as toolGoal from '@kinetick-labs/kh-tool-goal'
 import { goalToolTurnProjectionDefinition } from '@kinetick-labs/kh-tool-goal/src/projection.ts'
-import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, unsupportedModel, createInboxStub, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import {
+  checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession,
+  unsupportedModel, createInboxStub,
+  registerTestAgent,
+} from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows } from '@kinetick-labs/kh-agent-loop-testkit'
 import { z } from 'zod'
 
@@ -85,6 +89,7 @@ async function stubAgent(rawId: string, supplied?: SessionInterface, suppliedCtx
     ctx: agentCtx,
     send: () => {},
     followup: () => {},
+    wake: () => {},
     steer: () => ({ outcome: Promise.resolve({ status: 'rejected' as const }) }),
     inject(input) {
       this.inbox.append('next-step', input)

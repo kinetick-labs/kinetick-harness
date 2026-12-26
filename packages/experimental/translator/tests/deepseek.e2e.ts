@@ -1,6 +1,8 @@
 /** Explicitly enabled billed Flash smoke through the actual native official provider. */
 import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import { boot } from '@kinetick-labs/kh-app-boot'
+import AuxiliaryModel from '@kinetick-labs/kh-auxiliary-model'
+import * as ModelSlot from '@kinetick-labs/kh-auxiliary-model/slot'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
@@ -26,13 +28,18 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, JSON.stringify([
       { id: 'llm', name: '@kinetick-labs/kh-llm' },
+      { id: 'auxiliary-model', name: '@kinetick-labs/kh-auxiliary-model' },
+      { id: 'auxiliary-model-translation', name: '@kinetick-labs/kh-auxiliary-model/slot',
+        config: { model: { provider: 'deepseek-official', model: 'deepseek-flash' }, reasoningEffort: 'off' } },
       { id: 'sessions', name: '@kinetick-labs/kh-session-store' },
       { id: 'storage', name: '@kinetick-labs/kh-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
       { id: 'deepseek-auth', name: '@kinetick-labs/kh-deepseek-auth' },
       { id: 'official-live-owner', name: '@kinetick-labs/kh-llm-deepseek-api-key' },
-      { id: 'translator', name: '@kinetick-labs/kh-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
+      { id: 'translator', name: '@kinetick-labs/kh-experimental-translator', config: { llmMaxOutputTokens: 128 } },
     ]))
     const modules = new Map<string, unknown>([
+      ['@kinetick-labs/kh-auxiliary-model', AuxiliaryModel],
+      ['@kinetick-labs/kh-auxiliary-model/slot', ModelSlot],
       ['@kinetick-labs/kh-llm', LlmRuntime], ['@kinetick-labs/kh-session-store', SessionStore],
       ['@kinetick-labs/kh-session-persistence-jsonl', JsonlPersistence],
       ['@kinetick-labs/kh-deepseek-auth', KinetickAuth],
@@ -56,8 +63,8 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
     await ctx.plugin(MemorySessionDataService)
     const session = await createLiveSession(ctx, { id: brandString<SessionId>('paid-live-translation'), meta: { cwd: root } })
     await using _writer = await ctx.sessionPersistence.create(session.header)
-    expect(await ctx.translator.availableProviders()).toContain('deepseek-official')
-    const result = await ctx.translator.translate(ctx.translator.resolve({ provider: 'deepseek-official', text: 'Hello world.',
+    expect(await ctx.translator.availableProviders()).toContain('llm')
+    const result = await ctx.translator.translate(ctx.translator.resolve({ provider: 'llm', text: 'Hello world.',
       targetLanguage: 'zh', sourceLanguage: 'en', sessionId: session.id }))
     expect(result).toContain('world')
     expect(session.deriveMessages()).toEqual([])

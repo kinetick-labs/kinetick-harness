@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-remotes",
   "description": "Remote BFF assembly for application-selected Host capabilities",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -80,6 +80,7 @@
     "@kinetick-labs/kh-file-reference": "workspace:*",
     "@kinetick-labs/kh-goal": "workspace:*",
     "@kinetick-labs/kh-host-plugin-inventory": "workspace:*",
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-message-feedback": "workspace:*",
     "@kinetick-labs/kh-permission-presets": "workspace:*",

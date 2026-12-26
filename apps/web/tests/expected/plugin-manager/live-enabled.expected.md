@@ -6,8 +6,8 @@
   - button "Add plugin"
   - button "Choose how to add a plugin"
 - heading "Built-in plugin settings" [level=3]
-- list:
-  - listitem:
+  - button "@fixture/bundle"
+  - button "kh-web-scaffold-defaults"
     - button "View Subagent": Subagent
     - text: Set Subagent recursion depth, count, and models.
   - listitem:
@@ -22,44 +22,44 @@
 - heading "Experimental plugins" [level=3]
 - button "More"
 - list:
-  - listitem:
-    - button "View Voice input": Voice input
-    - text: Experimental Dictate with Kinetick cloud recognition through a Kinetick account or API key, or download the local SenseVoice model.
-    - status
+- heading "@fixture/bundle" [level=3]
+- text: v0.0.1
+- paragraph: Registry description for the fixture bundle.
+- status
     - switch "Enable Voice input"
   - listitem:
-    - button "View Read aloud": Read aloud
+- tablist "@fixture/bundle":
     - text: Experimental Read assistant replies aloud with Kinetick cloud speech synthesis through a Kinetick account or API key. Synthesis is billed per character.
     - status
     - switch "Enable Read aloud"
   - listitem:
     - button "View Custom plugin indexes": Custom plugin indexes
-    - text: Experimental Adds a Discover tab to Plugins, where you browse and install plugins from plugin indexes you add.
-    - status
-    - switch "Enable Custom plugin indexes"
-  - listitem:
+  - list:
+    - listitem:
+      - text: "@fixture/bundle Registry description for the fixture bundle."
+      - code: fixture-row
     - button "View Auto authorization review": Auto authorization review
     - text: "Experimental Adds an Auto review access mode: before each tool call, a model checks it against what you asked for, runs allowed calls at once, and holds denied calls for your approval."
-    - status
+    - listitem:
     - switch "Enable Auto authorization review"
-  - listitem:
-    - button "View Change requests & worktrees": Change requests & worktrees
+      - code: fixture-search
+      - code: "@fixture/bundle/search"
     - text: "Experimental Keep linked change requests beside your conversation, both GitHub pull requests and GitLab merge requests: follow checks and reviews, inspect diffs, and send feedback to the agent. Review local changes and use a separate worktree to isolate each task. GitHub features require the gh CLI installed and signed in on the host. GitLab merge requests require the glab CLI signed in on the host."
     - status
-    - switch "Enable Change requests & worktrees"
+    - listitem:
   - listitem:
-    - button "View Connectors": Connectors
-    - text: Experimental Adds a Connectors tab to Plugins for viewing, installing, and opening the official connectors.
+      - code: fixture-review
+      - code: "@fixture/bundle/review"
     - status
     - switch "Enable Connectors"
-- heading "Installed plugins" [level=3]
+- complementary:
 - list:
   - listitem:
-    - button "View @fixture/bundle": "@fixture/bundle"
+  - definition: 0.0.1
     - text: Registry description for the fixture bundle.
-    - status
-    - switch "Enable @fixture/bundle" [checked]
+  - definition:
+    - code: file:{{fixtures}}/fixture-bundle
   - listitem:
-    - button "View kh-web-scaffold-defaults": kh-web-scaffold-defaults
-    - status
+  - definition:
+    - code: "@fixture/bundle"
     - switch "Enable kh-web-scaffold-defaults" [checked]

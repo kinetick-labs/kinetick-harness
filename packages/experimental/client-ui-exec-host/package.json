@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-exec-host",
-  "description": "New Session option that chooses the execution host and directory the Session's tool calls run on",
-  "version": "0.2.3-alpha.6",
+  "description": "Workspaces of folders on registered execution hosts, whose Sessions run their tool calls there",
+  "version": "0.4.0-alpha.2",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
@@ -62,12 +62,14 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-atomic-write": "workspace:*",
     "@kinetick-labs/kh-exec-host": "workspace:*",
     "@kinetick-labs/kh-exec-host-ssh": "workspace:*",
     "@kinetick-labs/kh-exec-host-ssh-config": "workspace:*",
     "@kinetick-labs/kh-fs-exec-host": "workspace:*",
-    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
+    "@kinetick-labs/kh-exec-host-policy": "workspace:*",
     "@kinetick-labs/kh-typert-protocol": "workspace:*",
+    "@deepseek-ai/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
@@ -76,6 +78,8 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-agent": "workspace:*",
+    "@kinetick-labs/kh-api-gateway": "workspace:*",
     "@kinetick-labs/kh-api-remotes": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
@@ -87,11 +91,13 @@
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
     "@kinetick-labs/kh-client-ui-session-panel": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-ui-workspace": "workspace:*",
     "@kinetick-labs/kh-error": "workspace:*",
     "@kinetick-labs/kh-fs": "workspace:*",
     "@kinetick-labs/kh-fs-local": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-working-directory": "workspace:*",
     "@testing-library/react": "^16.3.3",
     "react": "^19.3.1",
@@ -107,7 +113,8 @@
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-conversation",
         "@kinetick-labs/kh-client-ui-primitives",
-        "@kinetick-labs/kh-client-ui-session-panel"
+        "@kinetick-labs/kh-client-ui-session-panel",
+        "@kinetick-labs/kh-client-ui-workspace"
       ],
       "platform": "web"
     }

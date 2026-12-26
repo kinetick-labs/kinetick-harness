@@ -211,8 +211,8 @@ it('keeps the automation page on screen with its text fields at the touch step',
 
 it.each([
   { locale: 'en-US', tasks: 'Automation tasks', sidebar: 'Collapse sidebar', openSidebar: 'Open sidebar', close: 'Close details',
-    methods: 'Choose a creation method', manual: 'Create manually', title: 'Automation task name', discard: 'Discard',
-    instruction: 'Automation task instruction', create: 'Create',
+    methods: 'Choose a creation method', manual: 'Create manually', title: 'Name', discard: 'Discard', cancel: 'Cancel',
+    instruction: 'Instruction', create: 'Create',
     repeat: /^Repeat /, frequencies: ['Every month', 'Weekly', 'Once'] },
   { locale: 'zh-CN', tasks: 'Automation tasks', sidebar: 'Collapse sidebar', openSidebar: 'Open sidebar', close: 'Close details',
     methods: 'Choose a creation method', manual: 'Create manually', title: 'Automation task name', discard: 'Discard',
@@ -258,7 +258,7 @@ it.each([
         expect(await editor.getByRole('button', { name: copy.create, exact: true }).isDisabled()).toBe(true)
       }
       await title.fill('Retained draft through resizing')
-      await editor.getByRole('button', { name: copy.discard, exact: true }).waitFor()
+      await editor.getByRole('button', { name: mode === 'create' ? copy.cancel : copy.discard, exact: true }).waitFor()
       for (const width of [1280, 1100, 1024, 900, 800]) {
         await title.focus()
         await page.setViewportSize({ width, height: 844 })

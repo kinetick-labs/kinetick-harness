@@ -6,6 +6,9 @@
   - button "Deselect all"
   - list:
     - listitem:
+      - checkbox "DeepSeek-Flash" [checked]
+      - text: DeepSeek-Flash
+    - listitem:
       - checkbox "MiniMax-M2.7" [checked]
       - text: MiniMax-M2.7
     - listitem:

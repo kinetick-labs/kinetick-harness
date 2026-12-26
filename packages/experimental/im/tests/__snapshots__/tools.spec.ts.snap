@@ -25,7 +25,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "message": {
@@ -53,7 +53,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
           "type": "integer",
         },
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "limit": {
@@ -70,7 +70,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "query": {
@@ -87,7 +87,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "id": {
@@ -107,15 +107,11 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "text": {
           "description": "Complete markdown to publish as one message.",
-          "type": "string",
-        },
-        "thread": {
-          "description": "Thread id to publish into; omit to answer in the thread this session answered last, or the chat itself when none.",
           "type": "string",
         },
       },
@@ -126,12 +122,12 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     },
   },
   {
-    "description": "Publish one markdown reply to a message of an IM chat you may write; a reply to a message inside a thread or topic stays there.",
+    "description": "Publish one markdown reply quoting a message of an IM chat you may write.",
     "name": "im_reply",
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "message": {
@@ -141,10 +137,6 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
         "text": {
           "description": "Complete markdown reply.",
           "type": "string",
-        },
-        "thread": {
-          "description": "Also answer inside that message thread.",
-          "type": "boolean",
         },
       },
       "required": [
@@ -160,7 +152,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "id": {
@@ -180,7 +172,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
     "parameters": {
       "properties": {
         "chat": {
-          "description": "Chat key (bot|chatId) or bare chat id; omit to use your home chat.",
+          "description": "Chat key (bot|chatId) or bare chat id; omit to use your default chat.",
           "type": "string",
         },
         "path": {
@@ -188,7 +180,7 @@ exports[`model-visible surface > pins the schema of every registered IM tool 1`]
           "type": "string",
         },
         "quote": {
-          "description": "Message to answer, by key or seq; omit to publish in the thread this session answered last, or the chat itself when none.",
+          "description": "Message to answer, by key or seq; omit to publish without quoting.",
           "type": "string",
         },
       },

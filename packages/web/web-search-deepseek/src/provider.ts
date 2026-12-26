@@ -1,5 +1,5 @@
 /**
- * Kinetick search through an Anthropic-compatible Messages model call with the native
+ * DeepSeek search through an Anthropic-compatible Messages model call with the native
  * `web_search_20250305` server tool. Each search costs a model turn, but returns structured
  * result blocks; absence of those blocks is an error rather than a prose-scraping fallback.
  * The wire format and native `fetch` client are provider-private and do not use `ctx.llm`.
@@ -14,7 +14,7 @@ import type {
   WebSearchSource,
 } from '@kinetick-labs/kh-web'
 import type { CredentialRef } from '@kinetick-labs/kh-credentials'
-import type { KinetickAuthorization } from '@kinetick-labs/kh-deepseek-auth'
+import type { DeepSeekAuthorization } from '@kinetick-labs/kh-deepseek-auth'
 import type {} from '@kinetick-labs/kh-session'
 import type {
   AnthropicError,
@@ -34,7 +34,7 @@ export const DEEPSEEK_PROVIDER_ID = 'deepseek-official'
  */
 export const DEEPSEEK_DEFAULT_BASE_URL = 'https://api.deepseek.com/anthropic/v1'
 
-/** Default Anthropic-format model name (aligned with the repo's Kinetick model vocabulary). */
+/** Default Anthropic-format model name (aligned with the repo's DeepSeek model vocabulary). */
 export const DEEPSEEK_DEFAULT_MODEL = 'deepseek-v4-flash'
 
 /** Default `anthropic-version` header value. */
@@ -50,7 +50,7 @@ export const DEEPSEEK_DEFAULT_MAX_USES = 5
 const USER_AGENT = 'kinetick-harness/0.0.1'
 
 /**
- * Exact secret-free Kinetick Messages request recorded immediately before one
+ * Exact secret-free DeepSeek Messages request recorded immediately before one
  * auxiliary search dispatch.
  */
 export interface DeepSeekSearchLlmRequest {
@@ -86,7 +86,7 @@ export interface DeepSeekSearchLlmRequest {
 
 declare module '@kinetick-labs/kh-session/types' {
   interface SessionEventMap {
-    /** Secret-free auxiliary Kinetick search request recorded before dispatch. */
+    /** Secret-free auxiliary DeepSeek search request recorded before dispatch. */
     'web/deepseek-search-llm-request': DeepSeekSearchLlmRequest
   }
 }
@@ -102,7 +102,7 @@ export interface DeepSeekSearchProviderOptions {
    * the account signs out. `undefined` selects the literal key.
    */
   authorize?: (endpoint: string, signal?: AbortSignal) => Promise<SearchAuth | undefined>
-  /** Literal Kinetick API key, sent when {@link authorize} releases no credential. */
+  /** Literal DeepSeek API key, sent when {@link authorize} releases no credential. */
   apiKey?: string
   /** Credential reference named by missing-credential diagnostics. */
   apiKeyEnv?: CredentialRef
@@ -146,7 +146,7 @@ export function citationSnippets(blocks: readonly ContentBlock[]): Map<string, s
 }
 
 /**
- * Map a Kinetick Anthropic Messages response to a normalized search result. Walks
+ * Map a DeepSeek Anthropic Messages response to a normalized search result. Walks
  * `web_search_tool_result` blocks for citeable `web_search_result` items, takes each item's own
  * `snippet` or else its citation excerpt as `snippet`, and dedupes by `url` (a `max_uses > 1`
  * request can surface the same URL across searches). The web service owns the final `maxResults`
@@ -163,7 +163,7 @@ export function mapAnthropicResponse(response: AnthropicResponse): WebSearchResu
   )
   if (resultBlocks.length === 0) {
     throw new WebError(
-      'Kinetick returned no web_search_tool_result blocks; the request may not have triggered native web search',
+      'DeepSeek returned no web_search_tool_result blocks; the request may not have triggered native web search',
       'WEB_PROVIDER_ERROR',
     )
   }
@@ -191,17 +191,17 @@ export function mapAnthropicResponse(response: AnthropicResponse): WebSearchResu
  * The credential one search sends, tagged by its kind: the fields the search reads of an authorization
  * `ctx.deepseekAuth` releases. `reject` invalidates a sent account sign-in, and `revoked` ends the request at sign-out.
  */
-type SearchAuth = Pick<KinetickAuthorization, 'kind' | 'headers' | 'reject' | 'revoked'>
+type SearchAuth = Pick<DeepSeekAuthorization, 'kind' | 'headers' | 'reject' | 'revoked'>
 
 /**
- * The Kinetick-backed search provider. HTTP redirects fail as `WEB_PROVIDER_ERROR`;
+ * The DeepSeek-backed search provider. HTTP redirects fail as `WEB_PROVIDER_ERROR`;
  * failures after dispatch name the endpoint and tell the model how the user can configure it.
  */
 export class DeepSeekSearchProvider implements WebSearchProvider {
   readonly id = DEEPSEEK_PROVIDER_ID
   /** Picker description: what this provider suits and what it costs or cannot do. */
   readonly description: NonNullable<WebSearchProvider['description']> = {
-    en: 'No per-search charge, but every search uses extra model tokens. Requires a Kinetick account or API key.',
+    en: 'No per-search charge, but every search uses extra model tokens. Requires a DeepSeek account or API key.',
   }
 
   /**
@@ -274,14 +274,14 @@ export class DeepSeekSearchProvider implements WebSearchProvider {
     } catch (error: unknown) {
       throw interrupted(error) ?? searchEndpointError(
         endpoint,
-        `Kinetick search request failed: ${String(error)}`,
+        `DeepSeek search request failed: ${String(error)}`,
         error,
       )
     }
 
     if (!response.ok) {
       const status = response.status
-      let message = `Kinetick API error (HTTP ${status})`
+      let message = `DeepSeek API error (HTTP ${status})`
       let aborted: WebError | undefined
       try {
         const parsed = await response.json() as AnthropicError
@@ -317,7 +317,7 @@ export class DeepSeekSearchProvider implements WebSearchProvider {
       if (stopped !== undefined) throw stopped
       const message = error instanceof WebError
         ? error.message
-        : `Kinetick returned an unprocessable response body: ${String(error)}`
+        : `DeepSeek returned an unprocessable response body: ${String(error)}`
       throw searchEndpointError(endpoint, message, error)
     }
   }
@@ -338,14 +338,14 @@ export class DeepSeekSearchProvider implements WebSearchProvider {
       : await resolveCredential(() => authorize(endpoint, signal), signal)
     if (released !== undefined) return released
     throwIfSearchAborted(signal)
-    // Official Kinetick expects `x-api-key`; an Anthropic-compatible proxy
+    // Official DeepSeek expects `x-api-key`; an Anthropic-compatible proxy
     // may expect `Authorization: Bearer` — send both so either resolves.
     if (apiKey !== undefined && apiKey.length > 0) return { kind: 'api-key', headers: { 'x-api-key': apiKey, 'authorization': `Bearer ${apiKey}` } }
     const ref = options.apiKeyEnv ?? 'DEEPSEEK_API_KEY'
     throw new WebError(
-      `Kinetick search has no API key for "${ref}"; store it through the credentials service`
+      `DeepSeek search has no API key for "${ref}"; store it through the credentials service`
       + ' (the web Models page writes it), export it in the launching environment, or set a literal'
-      + ' "apiKey" in the web-search-deepseek config; a conversation using a Kinetick Account model'
+      + ' "apiKey" in the web-search-deepseek config; a conversation using a DeepSeek Account model'
       + ' searches with the account sign-in instead',
       'WEB_PROVIDER_CREDENTIAL_MISSING',
     )
@@ -367,7 +367,7 @@ async function resolveCredential<T>(resolve: () => Promise<T>, signal?: AbortSig
   } catch (error: unknown) {
     if (signal?.aborted === true || isAbortError(error)) throw searchAborted(signal, error)
     throw new WebError(
-      `Kinetick search credential resolution failed: ${String(error)}`,
+      `DeepSeek search credential resolution failed: ${String(error)}`,
       'WEB_PROVIDER_ERROR',
       { cause: error },
     )
@@ -393,18 +393,18 @@ function requestSignal(signal: AbortSignal | undefined, revoked: AbortSignal | u
  */
 function accountSignedOutError(cause: unknown): WebError {
   return new WebError(
-    'The Kinetick account signed out before this web search finished. Guide the user to sign in to Kinetick again;'
+    'The DeepSeek account signed out before this web search finished. Guide the user to sign in to DeepSeek again;'
     + ' the search endpoint does not need changing.',
     'WEB_PROVIDER_ERROR',
     { cause },
   )
 }
 
-/** Replace endpoint guidance with sign-in guidance when Kinetick rejects the account token. */
+/** Replace endpoint guidance with sign-in guidance when DeepSeek rejects the account token. */
 function accountRejectedError(message: string): WebError {
   return new WebError(
-    `${message}\n\nKinetick rejected the account sign-in used for this web search. `
-    + 'Guide the user to sign in to Kinetick again; the search endpoint does not need changing.',
+    `${message}\n\nDeepSeek rejected the account sign-in used for this web search. `
+    + 'Guide the user to sign in to DeepSeek again; the search endpoint does not need changing.',
     'WEB_PROVIDER_ERROR',
   )
 }
@@ -414,9 +414,9 @@ function searchEndpointError(endpoint: string, message: string, cause?: unknown)
   return new WebError(
     `${message}\n\nThe web request used endpoint ${JSON.stringify(endpoint)}. `
     + 'Search endpoint configuration is separate from chat. If that endpoint is not intended, '
-    + 'guide the user to Plugins > Built-in plugin settings > Web search and fetch, select Kinetick server-side search under Search, '
+    + 'guide the user to Plugins > Built-in plugin settings > Web search and fetch, select DeepSeek server-side search under Search, '
     + 'and change and save its Base URL. If that settings page is unavailable, the user can set '
-    + 'web-search-deepseek.baseURL to a trusted Kinetick endpoint. Only the user should choose or change the endpoint.',
+    + 'web-search-deepseek.baseURL to a trusted DeepSeek endpoint. Only the user should choose or change the endpoint.',
     'WEB_PROVIDER_ERROR',
     cause === undefined ? undefined : { cause },
   )
@@ -458,7 +458,7 @@ function throwIfSearchAborted(signal?: AbortSignal): void {
 
 /** Build the provider's stable cancellation error while retaining the caller's reason. */
 function searchAborted(signal?: AbortSignal, fallback?: unknown): WebError {
-  return new WebError('Kinetick search aborted', 'WEB_ABORTED', {
+  return new WebError('DeepSeek search aborted', 'WEB_ABORTED', {
     cause: signal?.aborted === true ? signal.reason : fallback,
   })
 }
@@ -475,7 +475,7 @@ function dispatchable(baseURL: string): boolean {
   return username === '' && password === ''
 }
 
-/** True for Kinetick request limits that can be sent to the Messages API. */
+/** True for DeepSeek request limits that can be sent to the Messages API. */
 function isPositiveInteger(value: number): boolean {
   return Number.isInteger(value) && value > 0
 }

@@ -1,5 +1,6 @@
 - button "Back Experimental plugins": Experimental plugins
 - button "Uninstall Machine translation of reasoning" [disabled]: Uninstall
+- paragraph: When the agent outputs, expanded “thinking” lines are translated into your chosen language. Click “View original” to switch back to the original.
 - status
 - switch "Enable Machine translation of reasoning" [checked]
 - heading "Machine translation of reasoning" [level=3]
@@ -11,14 +12,14 @@
   - paragraph:
     - img "An expanded Think row translated from Chinese into English, with a View original button"
 - paragraph: Expanded reasoning is sent to the selected service. It may contain private code or conversation details.
-- paragraph: Each uncached fragment sends a separate paid Kinetick Flash request through the selected account or official API credentials. Reopening reasoning reuses saved results; changing the provider, language, source text, or request settings may send a new paid request.
-- text: Translation service Overridden
+    - option "Bing"
+    - option "Google"
 - button "Restore default"
 - combobox "Translation service":
   - option "Bing"
   - option "Google"
-  - option "Kinetick Flash — account (paid)" [selected]
-- text: Target language Overridden
+    - /placeholder: ""
+    - text: auto
 - button "Restore default"
 - textbox "Target language":
   - /placeholder: ""
@@ -29,19 +30,25 @@
 - text: Total 2 · 2 Running
 - list:
   - listitem:
-    - text: Translation service Translate text and reuse translations saved in the session.
-    - code: translator
+  - list:
+    - listitem:
     - code: "@kinetick-labs/kh-experimental-translator"
-    - text: Running
-    - switch "Enable Component Translation Service" [checked]
+      - code: translator
+      - code: "@kinetick-labs/kh-experimental-translator"
   - listitem:
     - text: Machine translation of reasoning Display expanded reasoning in another language using machine translation.
-    - code: cot-translation
+    - listitem:
     - code: "@kinetick-labs/kh-experimental-client-ui-cot-translation"
-    - text: Running
-    - switch "Enable Component Machine Translation of Reasoning" [checked]
+      - code: cot-translation
+      - code: "@kinetick-labs/kh-experimental-client-ui-cot-translation"
 - heading "Source" [level=4]
 - term: Code source
-- definition: Built in
+- complementary:
 - term: Current version
 - definition: {{version}}
+  - definition: {{version}}
+  - term: Code source
+  - definition: Built-in
+  - term: Package name
+  - definition:
+    - code: "@kinetick-labs/kh-experimental-cot-translation-bundle"

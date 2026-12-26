@@ -170,8 +170,7 @@ Read these pages when the package-level contract is not enough. They move from t
 - [Web package map](../README.md) — the six-package family and each role.
 - [kh-tool-web](../tool-web/README.md) — the model-facing `web_search` and `web_fetch` tools over this service.
 - [kh-web-fetch-http](../web-fetch-http/README.md) — the shipped anonymous HTTP(S) fetch backend.
-- [kh-web-rustxng](../web-rustxng/README.md) — the shipped self-hosted RustXNG metasearch search backend.
-- [Generated configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-web) — every accepted config field and its source declaration.
+- [Generated configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-web) — every accepted config field and its source declaration.
 
 -----
 

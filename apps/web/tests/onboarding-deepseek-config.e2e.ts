@@ -250,7 +250,7 @@ describe.skipIf(MODE === 'record')('web e2e: first-run Kinetick credential setup
     expect(await settings.getByRole('button', { name: 'Model options 1' }).getAttribute('aria-expanded')).toBe('true')
     await model.getByLabel('Context window 1').fill('131072')
     await model.getByLabel('Max output tokens 1').fill('64K')
-    // An added Kinetick row starts with image input selected.
+    // An added DeepSeek row starts with image input selected.
     expect(await settings.getByRole('group', { name: 'Input types 1' }).getByRole('checkbox', { name: 'Image' }).isChecked()).toBe(true)
 
     await settings.getByText(`kh_onboa${'•'.repeat(31)}test`, { exact: true }).waitFor({ timeout: 10_000 })

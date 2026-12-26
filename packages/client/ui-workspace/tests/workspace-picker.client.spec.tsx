@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/client'
 import type {
-  WorkspaceId, WorkspaceSnapshot, WorkspaceView,
+  EnvironmentId, WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type {} from '@kinetick-labs/kh-client-locale/client'
 import { allowAllAccess, bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
@@ -28,7 +28,7 @@ const t: WorkspacePickerProps['t'] = makeTranslate(en, commonEn)
 const wid = (id: string) => id as WorkspaceId
 function workspace(id: string, title = id): WorkspaceView {
   return {
-    workspaceId: wid(id), path: `/projects/${id}`, title, sessionIds: [],
+    workspaceId: wid(id), defaultEnvironmentId: `env-${id}` as EnvironmentId, path: `/projects/${id}`, title, sessionIds: [],
     createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z',
   }
 }

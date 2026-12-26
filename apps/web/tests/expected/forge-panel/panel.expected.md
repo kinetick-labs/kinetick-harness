@@ -2,8 +2,10 @@
   - region "Environment":
     - heading "Environment" [level=2]:
       - button "Environment" [expanded]
-    - text: kh-{{worktree}} {{cwd}}/workspace/.agents/worktrees kh-{{worktree}} Worktree · From release
+    - text: workspace
     - button "Local changes · 0 files, Added 0 lines, Deleted 0 lines": Local changes
+    - text: workspace {{cwd}} kh-{{worktree}} Worktree · based on release
+    - button "Local changes · 0 files, 0 additions, 0 deletions": Local changes
     - text: +0 −0
     - button "Local changes actions"
   - region "Change requests":
@@ -12,8 +14,8 @@
     - text: "1"
     - list:
       - listitem:
-        - button "Change requestsStatus：Needs attention Add the pull request panel":
-          - img "Change requestsStatus：Needs attention"
+        - button "Change requestsStatus: Needs attention Add the pull request panel":
+          - img "Change requestsStatus: Needs attention"
           - text: Add the pull request panel
         - text: "#7"
         - button "Action #7"

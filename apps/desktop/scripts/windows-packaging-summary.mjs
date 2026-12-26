@@ -13,7 +13,9 @@ function text(value) {
  * @returns {string} Markdown parameter tables; no signature or publication success claim.
  */
 export function windowsPackagingSummary(environment) {
-  const row = (label, value, fallback = 'not provided') => `| ${label} | ${value ? `<code>${text(value)}</code>` : fallback} |`
+  const arch = environment.KH_DESKTOP_TARGET_ARCH
+  const target = arch === 'x64' || arch === 'arm64' ? `win-${arch}` : undefined
+  const row = (label, value, fallback = 'Not provided') => `| ${label} | ${value ? `<code>${text(value)}</code>` : fallback} |`
   return [
     '## Windows Packaging Arguments', '',
     'The Following RecordsINArgumentswith parsingResult, does not represent build, signing or Published successfully; execlinesResultBy EachStepStatusas standard.', '',

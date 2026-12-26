@@ -149,13 +149,13 @@ it.each([
   await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
   await page.getByRole('button', { name: copy.plugins, exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
-  const card = panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-inspector-profile"]')
-  await card.getByText(copy.description, { exact: true }).waitFor()
+  await panel.getByRole('button', { name: copy.open, exact: true }).click()
+  const detail = panel.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-inspector-profile"]')
+  await detail.getByText(copy.description, { exact: true }).waitFor()
   const snapshot = [
-    `- bundle: ${await card.getByText(copy.bundle, { exact: true }).innerText()}`,
-    `  description: ${await card.getByText(copy.description, { exact: true }).innerText()}`,
+    `- bundle: ${await detail.getByRole('heading', { name: copy.bundle, level: 3, exact: true }).innerText()}`,
+    `  description: ${await detail.getByText(copy.description, { exact: true }).innerText()}`,
   ]
-  await card.getByRole('button', { name: copy.open, exact: true }).click()
   for (const [id, title, description] of [
     ['experimental-inspector', copy.inspector, copy.inspectorDescription],
     ['session-inspector', copy.session, copy.sessionDescription],

@@ -349,6 +349,10 @@ it('keeps a failed client download local and retries without changing Host enabl
     const entryId = await scaffold.ctx.loader.create({ name: '@fixture/live-client' })
     const failure = page.locator('[data-client-sync-failure]')
     await failure.waitFor()
+    const summary = failure.getByRole('button', { name: 'Some plugins not synced', exact: true })
+    expect(await summary.getAttribute('aria-expanded')).toBe('false')
+    await summary.click()
+    await failure.getByText('@fixture/live-client', { exact: true }).waitFor()
     expect(scaffold.ctx.loader.resolve(entryId).fiber?.state).toBe(2)
     expect(await page.locator('[data-live-client]').count()).toBe(0)
     expect(scaffold.ctx.clientModules.graph().entries.some(row => row.id === '@fixture/live-client')).toBe(true)
@@ -383,19 +387,25 @@ it('keeps the sync failure retry label on one line inside its button at desktop 
     // The frame turns the docked sidebar into a drawer after the resize, so the page's width settles later.
     await expect.poll(() => retry.evaluate((button) => {
       const range = document.createRange()
-      range.selectNodeContents(button)
+      range.selectNodeContents(document.createTreeWalker(button, NodeFilter.SHOW_TEXT).nextNode()!)
       const label = [...range.getClientRects()]
       const box = button.getBoundingClientRect()
       const notice = button.closest('[data-client-sync-failure]')!
       const noticeBox = notice.getBoundingClientRect()
+      const summary = notice.querySelector('button[aria-expanded]')!.getBoundingClientRect()
+      const arrow = notice.querySelector('button[aria-expanded] svg')!.getBoundingClientRect()
       return {
+        retryBelowSummary: box.top > summary.bottom && box.left === summary.left,
+        arrowAtEnd: Math.abs(arrow.right - summary.right) < 1,
         labelLines: new Set(label.map(rect => Math.round(rect.top))).size,
         labelInsideButton: label.every(rect =>
           rect.top >= box.top && rect.bottom <= box.bottom && rect.left >= box.left && rect.right <= box.right),
         buttonInsideNotice: box.left >= noticeBox.left && box.right <= noticeBox.right,
         noticeOverflow: notice.scrollWidth - notice.clientWidth,
       }
-    }), { message: `viewport width ${width}` }).toEqual({ labelLines: 1, labelInsideButton: true, buttonInsideNotice: true, noticeOverflow: 0 })
+    }), { message: `viewport width ${width}` }).toEqual({
+      retryBelowSummary: true, arrowAtEnd: true, labelLines: 1, labelInsideButton: true, buttonInsideNotice: true, noticeOverflow: 0,
+    })
   }
 }, 90_000)
 
@@ -462,7 +472,7 @@ it('reports bootstrap rebuilds without remounting the settings page or navigatin
     await utimes(clientPath, originalStat.atime, new Date(originalStat.mtimeMs + 1_000))
     scaffold.ctx.clientModules.rebuilt('@kinetick-labs/kh-client-modules')
     const failure = page.locator('[data-client-sync-failure]')
-    await failure.getByText(/replacing bootstrap module .* requires a page reload/).waitFor()
+    await failure.getByText(/replacing bootstrap module .* requires a page reload/).waitFor({ state: 'attached' })
     // The Settings dialog holding the draft covers the Plugins page, so the retry is dispatched to its button.
     await failure.getByRole('button', { name: 'Retry this page' }).dispatchEvent('click')
     await failure.getByText(/replacing bootstrap module .* requires a page reload/).waitFor()

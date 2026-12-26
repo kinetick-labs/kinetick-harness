@@ -129,7 +129,7 @@ it.skipIf(MODE === 'record')('reuses saved native Account Flash translations acr
   await writeFile(overlay, JSON.stringify([
     { id: 'llm-deepseek-account', config: { baseURL: `${origin}/anthropic`, reasoningEffort: 'high' } },
     { id: 'translator', config: { bingEndpoint: `${origin}/unexpected-free`, googleEndpoint: `${origin}/unexpected-free`,
-      deepseekTimeoutMs: 120_000 } },
+      llmTimeoutMs: 120_000 } },
   ]))
   const scaffold = await launchWebScaffold({ profile: { packages: [{ dir: BUNDLE }] }, extraOverlayPath: overlay,
     replayFixture: FIXTURE, compareReplaySession: false })
@@ -175,8 +175,9 @@ it.skipIf(MODE === 'record')('reuses saved native Account Flash translations acr
   await settings.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
   await settings.getByRole('button', { name: 'Plugin', exact: true }).click()
   const panel = settings.locator('[data-plugin-panel]'), card = panel.locator(`[data-plugin-package="${BUNDLE_NAME}"]`)
-  await panel.getByRole('button', { name: 'More', exact: true }).click()
-  const toggle = card.getByRole('switch'); await toggle.waitFor()
+  await panel.locator('[data-mine-group="experimental"] button[aria-expanded]').click()
+  await card.getByRole('button').first().click()
+  const toggle = panel.locator(`[data-plugin-detail="${BUNDLE_NAME}"]`).getByRole('switch').first(); await card.waitFor(); await card.hover()
   expect(await toggle.getAttribute('aria-checked')).toBe('false')
   await toggle.click()
   await expect.poll(() => toggle.getAttribute('aria-checked'), { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toBe('true')
@@ -186,20 +187,22 @@ it.skipIf(MODE === 'record')('reuses saved native Account Flash translations acr
   await provider.getByRole('option', { name: 'Kinetick Flash — account (paid)', exact: true }).waitFor({ state: 'attached' })
   expect(await provider.getByRole('option', { name: /Official API(paid)/ }).count()).toBe(0)
   expect(calls).toEqual([])
-  await provider.selectOption('deepseek-account')
+  await provider.selectOption('llm')
   await panel.getByText(COST, { exact: true }).waitFor()
+  const modelHint = panel.getByText('After setting the translation service to “Selected model” and saving, the translation model settings will take effect', { exact: true })
+  await modelHint.waitFor()
   expect(calls).toEqual([])
   const save = panel.getByRole('button', { name: 'Save', exact: true })
   await save.click(); await expect.poll(() => save.isDisabled()).toBe(true)
+  await modelHint.waitFor({ state: 'detached' })
   expect(calls).toEqual([])
   await panel.getByText(`v${bundleVersion}`, { exact: true }).waitFor()
   await panel.getByText(bundleVersion, { exact: true }).waitFor()
-  // The bundle's detail document is shown between its components and its source.
-  await panel.locator('[data-detail-document]').getByRole('img', { name: 'An expanded Think row translated from Chinese into English, with a View original button', exact: true }).waitFor()
   await compareOrRefreshGolden(join(EXPECTED, 'paid-choices.expected.md'),
-    await captureStableAria(settings, '[data-plugin-panel]', scaffold.workspaceCwd, {
+    await captureStableAria(settings, '[data-plugin-detail]', scaffold.workspaceCwd, {
       replacements: [[BUNDLE, '{{bundle}}'], [bundleVersion, '{{version}}']],
     }), MODE)
+  await panel.locator('[data-plugin-preview]').getByRole('img', { name: 'Expanded reasoning lines translated from English, with a “View original” button', exact: true }).waitFor()
   await reasoning.locator('[data-disclosure-row]').first().click()
   const translated = reasoning.locator('[data-cot-translation]')
   await translated.getByText(TRANSLATED, { exact: true }).waitFor()

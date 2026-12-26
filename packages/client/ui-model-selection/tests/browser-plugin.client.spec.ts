@@ -21,7 +21,7 @@ import type { SessionSelectModelRequest } from '@kinetick-labs/kh-api-session-co
 import type { ModelSelectionProjection } from '@kinetick-labs/kh-agent/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm/types'
-import type { CommandContribution, PopupSelectSpec, SelectOption } from '@kinetick-labs/kh-client-ui-commands/client'
+import type { CommandContribution, PopupSelectSpec, SelectOption } from '@kinetick-labs/kh-client-commands/client'
 import type { SubagentAddress, SubagentSelectModelRequest } from '@kinetick-labs/kh-subagent/client'
 import type { ModelSelectInjected } from '../src/client/slots.ts'
 import { apply, inject } from '../src/client/index.ts'
@@ -131,9 +131,9 @@ async function bench(locale: 'zh' | 'en' = 'zh') {
     },
   }
   const remote = Object.assign(new TestRemote(ctx), { session: sessionRemote, subagents: subagentRemote, models: modelsRemote })
-  ctx.reflect.provide('remote.models', modelsRemote)
-  ctx.reflect.provide('remote.session', sessionRemote)
-  ctx.reflect.provide('remote.subagents', subagentRemote)
+  ctx.reflect.provide('remote:models', modelsRemote)
+  ctx.reflect.provide('remote:session', sessionRemote)
+  ctx.reflect.provide('remote:subagents', subagentRemote)
   const blocks = new Map<SessionId, { reason: string } | undefined>()
   ctx.provide('conversation', {
     blocks: {
@@ -249,6 +249,22 @@ describe('ui-model-selection dual entry', () => {
     expect(b.ctx.modelDirectories.directoryFor(sid('owned')).store.getSnapshot()).toMatchObject({
       status: 'error', pending: null, error: 'session/writer-held: writer held',
     })
+  })
+
+  it('refreshes the shared catalog when plugins change their task declarations', async () => {
+    const b = await bench()
+    const state = b.ctx.modelDirectories.catalogState
+    const initial = await b.ctx.modelDirectories.readCatalog()
+    expect(initial.status).toBe('ready')
+    expect(b.calls.models).toBe(1)
+    b.remote.emit('auxiliary-model/changed', [])
+    const changed = await b.ctx.modelDirectories.readCatalog()
+    expect(changed.value).not.toBe(initial.value)
+    expect(changed).toBe(state.getSnapshot())
+    expect(b.calls.models).toBe(2)
+    await b.ctx.modelDirectories.refreshCatalog()
+    expect(state.getSnapshot().value).not.toBe(changed.value)
+    expect(b.calls.models).toBe(3)
   })
 
   it('registers the /model contribution and the composer model seat', async () => {

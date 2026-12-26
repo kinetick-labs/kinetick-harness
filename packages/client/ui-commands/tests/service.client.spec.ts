@@ -16,8 +16,8 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { RemoteError, TestRemote, TestSessions } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionFixture } from '@kinetick-labs/kh-client-test-runtime'
 import { IconGoalOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
-import type { ClientSessionContext, ConsumeTokenRequest, InputTriggerPick, InputTriggerSource, SubmitAttachment } from '@kinetick-labs/kh-client-ui-input-trigger/client'
-import type { CommandContribution, CommandDecoration, PopupSelectSpec, SelectOption } from '../src/client/contract.ts'
+import type { ClientSessionContext, ConsumeTokenRequest, InputTriggerPick, InputTriggerSource, SubmitAttachment } from '@kinetick-labs/kh-client-input-trigger/client'
+import type { CommandContribution, CommandDecoration, PopupSelectSpec, SelectOption } from '@kinetick-labs/kh-client-commands/client'
 import type { CommandDescriptor } from '../src/client/directory.ts'
 import { CommandUiRuntime } from '../src/client/service.ts'
 import { en, type CommandKey } from '../src/client/locales.ts'
@@ -133,7 +133,7 @@ async function bench(opts: BenchOptions = {}) {
   mint('s2')
   if (opts.addressed !== undefined) mint(opts.addressed)
   const remote = Object.assign(new TestRemote(ctx), { commands: commandsRemote })
-  ctx.provide('remote.commands', commandsRemote)
+  ctx.provide('remote:commands', commandsRemote)
   const executions: Array<{ sessionId: SessionId; name: string; result: CommandResult }> = []
   ctx.on('command/executed', (sessionId, name, result) => {
     executions.push({ sessionId, name, result })
@@ -154,7 +154,8 @@ async function bench(opts: BenchOptions = {}) {
   })
   const fiber = ctx.plugin(CommandUiRuntime)
   await fiber.await()
-  const command = ctx.get('commandUi') as CommandUiRuntime
+  const command = ctx.get('commandUi')
+  if (!(command instanceof CommandUiRuntime)) throw new Error('command provider not mounted')
   const source = registered.get('/ command')
   if (source === undefined) throw new Error('command source not registered')
   /** Warm one session's catalog through the source's own candidate pull. */

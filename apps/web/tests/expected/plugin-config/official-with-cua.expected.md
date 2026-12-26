@@ -6,8 +6,8 @@
   - button "Add plugin"
   - button "Choose how to add a plugin"
 - heading "Built-in plugin settings" [level=3]
-- list:
-  - listitem:
+  - button "@fixture/live-client"
+  - button "kh-web-scaffold-defaults"
     - button "Inspect Subagents": Subagents
     - text: Set Subagent recursion depth, count, and models.
   - listitem:

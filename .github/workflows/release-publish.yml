@@ -12,6 +12,11 @@ on:
         type: boolean
         required: false
         default: false
+      skip-windows-signing-ref-check:
+        description: Sign the Windows CUA helper from the selected ref even when it is neither master nor the matching kh-v* tag.
+        type: boolean
+        required: false
+        default: false
       publish-python:
         description: Publish the Python SDK and runtime to public PyPI from the selected kh-v* tag.
         type: boolean
@@ -72,9 +77,27 @@ jobs:
           }
           printf 'Started [Deploy documentation](%s) for `%s`.\n' "$run_url" "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
 
+  cua-helper-macos:
+    if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
+    uses: ./.github/workflows/cua-helper-package-macos.yml
+    with:
+      reuse: true
+      preset: production
+      cua_macos_run_id: ${{ inputs.cua_macos_run_id }}
+
+  cua-helper-windows:
+    if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
+    uses: ./.github/workflows/cua-helper-package-windows.yml
+    with:
+      sign: true
+      skip-signing-ref-check: ${{ inputs.skip-windows-signing-ref-check }}
+      cua_windows_run_id: ${{ inputs.cua_windows_run_id }}
+
   pack:
     name: Pack npm tarballs
-    runs-on: ubuntu-24.04
+    needs: [cua-helper-macos, cua-helper-windows]
+    # The Host aggregate check needs more memory than a standard runner has.
+    runs-on: kh-ubuntu-24-04-8core
     permissions:
       contents: read
     steps:

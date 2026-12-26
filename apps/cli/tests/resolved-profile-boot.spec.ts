@@ -5,7 +5,10 @@ import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
-import { boot, composeEntries, createRuntimeResolution, PluginPackages, type Profile } from '@kinetick-labs/kh-app-boot'
+import {
+  boot, composeEntries, createRuntimeResolution, getDshRuntimeVersion,
+  PluginPackages, type Profile,
+} from '@kinetick-labs/kh-app-boot'
 import { installProxyFromEnvironment } from '@kinetick-labs/kh-http-proxy'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { runProfile, userAgentProfile } from '../src/profile-boot.ts'
@@ -160,6 +163,7 @@ describe('runProfile with an application-owned profile', () => {
       ])
       expect(rows.find(row => row.id === 'target')?.config).toEqual({ overlay: true, priority: 'overlay' })
       expect(ctx.profileContext).toMatchObject({
+        runtimeVersion: getDshRuntimeVersion(), telemetryModeEnv: 'FEEDBACK_ONLY',
         dir: home, patchPath: profilePatch, installAnchor: runtime.installAnchor, overlayPaths: [overlay],
       })
       await shutdown.shutdown(0)

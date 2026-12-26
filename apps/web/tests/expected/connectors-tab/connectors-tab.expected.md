@@ -4,7 +4,7 @@
 - list:
   - listitem:
     - button "Open Feishu": Feishu
-    - text: Use Feishu documents, messages, and other authorized features in conversations.
+- button "Notion"
     - switch "Feishu" [checked]
   - listitem:
     - button "Open WeCom": WeCom

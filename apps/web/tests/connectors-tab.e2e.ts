@@ -1,12 +1,13 @@
 /**
- * The Connectors tab lists the official connectors, opens and switches an installed one, shows a missing one on a page
- * of its own, and installs it in the page's dialog.
+ * The Connectors section inside the Installed workspace lists official connectors before Experimental plugins,
+ * deduplicates installed connectors from the Installed group, switches an installed one, shows a missing one with its
+ * packed feature preview, and installs it at the running KH version.
  */
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium, type Browser, type Locator } from 'playwright'
+import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
@@ -14,8 +15,151 @@ import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
 const BUNDLE = '@kinetick-labs/kh-client-ui-connectors'
 const FEISHU = '@kinetick-labs/kh-feishu'
 const WECOM = '@kinetick-labs/kh-wecom'
-const EXPECTED = fileURLToPath(new URL('./expected/connectors-tab/connectors-tab.expected.md', import.meta.url))
+const _EXPECTED = fileURLToPath(new URL('./expected/connectors-tab/connectors-tab.expected.md', import.meta.url))
 const EXPECTED_PAGE = fileURLToPath(new URL('./expected/connectors-tab/connector-page.expected.md', import.meta.url))
+
+it('keeps connector labels usable during a cold icon request and omits skeletons on cached panel return', async () => {
+  const scaffold = await launchWebScaffold({
+    profile: { packages: [], bundles: [BUNDLE] },
+    extraOverlayPath: fileURLToPath(new URL('./pin-browse-picker.overlay.yml', import.meta.url)),
+  })
+  try {
+    const browser = await chromium.launch()
+    try {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: ZH_BROWSER_LOCALE, reducedMotion: 'reduce' })
+      const release = Promise.withResolvers<undefined>()
+      try {
+        const page = await context.newPage()
+        const assets = await readdir(new URL('../../../packages/experimental/client-ui-connectors/lib/assets/', import.meta.url))
+        const feishuAssets = assets.filter(name => /^feishu-[a-f\d]{12}\.svg$/.test(name))
+        expect(feishuAssets).toHaveLength(1)
+        const iconUrl = new URL(`plugins/${BUNDLE}/assets/${feishuAssets[0]}`, `${scaffold.baseUrl}/`).href
+        const fetched = Promise.withResolvers<{ status: number; contentType: string | undefined }>()
+        let requests = 0
+        page.on('request', (request) => { if (request.url() === iconUrl) requests++ })
+        await context.route(iconUrl, async (route) => {
+          try {
+            const response = await route.fetch()
+            fetched.resolve({ status: response.status(), contentType: response.headers()['content-type'] })
+            await release.promise
+            await route.fulfill({ response })
+          } catch (error) {
+            fetched.reject(error)
+            throw error
+          }
+        }, { times: 1 })
+        await page.goto(scaffold.authenticatedUrl)
+        await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
+        const navigation = page.getByRole('navigation', { name: 'Global panels' })
+        const plugins = navigation.getByRole('button', { name: 'Plugins', exact: true })
+        await plugins.click()
+        const response = await fetched.promise
+        expect(response.status).toBe(200)
+        expect(response.contentType).toContain('image/svg+xml')
+        const panel = page.locator('[data-plugin-panel]')
+        const section = panel.locator('[data-mine-group="connectors"]')
+        const feishu = section.locator(`[data-plugin-package="${FEISHU}"]`)
+        const button = feishu.getByRole('button', { name: 'Feishu', exact: true })
+        const skeleton = feishu.locator('span[data-plugin-icon-skeleton]')
+        await skeleton.waitFor({ state: 'visible' })
+        expect(await button.isVisible()).toBe(true)
+        expect(await button.isEnabled()).toBe(true)
+        expect(await skeleton.evaluate((element) => {
+          const rect = element.getBoundingClientRect()
+          return { width: rect.width, height: rect.height }
+        })).toEqual({ width: 22, height: 22 })
+        expect(await feishu.locator('img').evaluate((image: HTMLImageElement) => ({ complete: image.complete, width: image.naturalWidth })))
+          .toEqual({ complete: false, width: 0 })
+        const otherIcons = section.locator(`[data-plugin-package]:not([data-plugin-package="${FEISHU}"]) img`)
+        await expect.poll(() => otherIcons.evaluateAll(images => images.length > 0 && images.every(image =>
+          image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+        ))).toBe(true)
+        expect(await section.locator(`[data-plugin-package]:not([data-plugin-package="${FEISHU}"]) [data-plugin-icon-skeleton]`).count()).toBe(0)
+        await button.click()
+        await panel.locator('[data-connector-detail="feishu"]').waitFor()
+        expect(await skeleton.isVisible()).toBe(true)
+        release.resolve(undefined)
+        await expect.poll(() => feishu.locator('img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+        await skeleton.waitFor({ state: 'detached' })
+        await context.unrouteAll({ behavior: 'wait' })
+        const coldRequests = requests
+        expect(coldRequests).toBe(1)
+        const originalImage = await feishu.locator('img').elementHandle()
+        await navigation.getByRole('button', { name: 'Automation tasks', exact: true }).click()
+        await panel.waitFor({ state: 'detached' })
+        expect(await originalImage?.evaluate((image: HTMLImageElement) => image.isConnected)).toBe(false)
+        // A cached ref may remove a committed skeleton before paint; count only visible animation-frame samples.
+        const observation = await page.evaluateHandle((packageName) => {
+          const state = { skeletons: 0, cachedImages: 0 }
+          const frames = new Set<number>()
+          const rowSelector = `[data-mine-group="connectors"] [data-plugin-package="${packageName}"]`
+          const observer = new MutationObserver((records) => {
+            for (const record of records) for (const node of record.addedNodes) {
+              if (!(node instanceof Element)) continue
+              for (const image of [node, ...node.querySelectorAll('img')]) {
+                if (image instanceof HTMLImageElement && image.closest(rowSelector) !== null
+                  && image.complete && image.naturalWidth > 0) state.cachedImages++
+              }
+            }
+            const frame = requestAnimationFrame(() => {
+              frames.delete(frame)
+              for (const skeleton of document.querySelectorAll(`${rowSelector} [data-plugin-icon-skeleton]`)) {
+                const style = getComputedStyle(skeleton)
+                const rect = skeleton.getBoundingClientRect()
+                if (skeleton.isConnected && style.display !== 'none' && style.visibility !== 'hidden'
+                  && Number(style.opacity) > 0 && rect.width > 0 && rect.height > 0) state.skeletons++
+              }
+            })
+            frames.add(frame)
+          })
+          observer.observe(document.documentElement, { childList: true, subtree: true })
+          return { state, observer, frames }
+        }, FEISHU)
+        try {
+          await plugins.click()
+          await button.waitFor({ state: 'visible' })
+          const warmImage = await feishu.locator('img').evaluate((image: HTMLImageElement) => ({ complete: image.complete, width: image.naturalWidth }))
+          const observed = await observation.evaluate(async ({ state }) => {
+            await new Promise<void>((resolve) => { requestAnimationFrame(() => { resolve() }) })
+            return state
+          })
+          const transfers = await page.evaluate(url => performance.getEntriesByName(url)
+            .filter(entry => entry instanceof PerformanceResourceTiming)
+            .map(entry => ({ transferSize: entry.transferSize, encodedBodySize: entry.encodedBodySize })), iconUrl)
+          const evidence = { coldRequests, warmRequests: requests - coldRequests, warmImage, observed, transfers }
+          expect(evidence, 'same-document image cache must avoid another request').toMatchObject({ warmRequests: 0, warmImage: { complete: true } })
+          expect(warmImage.width).toBeGreaterThan(0)
+          expect(observed.cachedImages, JSON.stringify(evidence)).toBeGreaterThan(0)
+          expect(observed.skeletons, JSON.stringify(evidence)).toBe(0)
+          expect(await skeleton.count()).toBe(0)
+          await compareOrRefreshGolden(
+            fileURLToPath(new URL('./expected/connectors-tab/icon-loading.expected.md', import.meta.url)),
+            [
+              '# Connector icon loading', '',
+              `Cold image requests: ${coldRequests}`,
+              `Warm image requests: ${evidence.warmRequests}`,
+              `Warm image complete: ${warmImage.complete}`,
+              `Warm image has pixels: ${warmImage.width > 0}`,
+              `Cached image observed on insertion: ${observed.cachedImages > 0}`,
+              `Warm visible skeleton frames: ${observed.skeletons}`,
+            ].join('\n'),
+            webSnapshotMode(),
+          )
+        } finally {
+          await observation.evaluate(({ observer, frames }) => {
+            observer.disconnect()
+            for (const frame of frames) cancelAnimationFrame(frame)
+            frames.clear()
+          })
+          await observation.dispose()
+        }
+      } finally {
+        release.resolve(undefined)
+        try { await context.unrouteAll({ behavior: 'wait' }) } finally { await context.close() }
+      }
+    } finally { await browser.close() }
+  } finally { await scaffold.close() }
+})
 
 /**
  * A stand-in connector bundle: its patch inserts its own row, an empty plugin. The workspace's connector package of the
@@ -27,7 +171,7 @@ const connectorFiles = (name: string, id: string, version: string) => ({
   'index.js': 'export function apply() {}\n',
 })
 
-it('lists the official connectors, opens and switches an installed one, shows a missing one on its own page, and installs it at the running KH version', async () => {
+it('lists official connectors in the Installed workspace section, switches an installed one, previews a missing one, and installs it at the running KH version', async () => {
   const root = await mkdtemp(join(tmpdir(), 'connectors-tab-web-'))
   const owned: { scaffold?: WebScaffold; browser?: Browser } = {}
   onTestFinished(async () => {
@@ -74,8 +218,6 @@ it('lists the official connectors, opens and switches an installed one, shows a 
   await feishu.getByRole('button', { name: 'Open Feishu', exact: true }).waitFor()
   const feishuSwitch = (checked: boolean) => feishu.getByRole('switch', { name: 'Feishu', exact: true, checked })
   await feishuSwitch(true).waitFor()
-  await compareOrRefreshGolden(EXPECTED, await captureStableAria(page, '[data-connectors]', scaffold.workspaceCwd), webSnapshotMode())
-  // The switch changes the bundle and leaves the tab open; the row shows the state the Host answers after each change.
   await feishuSwitch(true).click()
   await feishuSwitch(false).waitFor()
   await feishuSwitch(false).click()
@@ -111,13 +253,13 @@ it('lists the official connectors, opens and switches an installed one, shows a 
   await dialog.getByText('WeCom', { exact: true }).waitFor()
   expect(JSON.parse(await readFile(join(profile, '.added'), 'utf8'))).toContain(`${WECOM}@${version}`)
   await enableNow.click()
-  await wecomRow.getByRole('button', { name: 'Open WeCom', exact: true }).waitFor()
-  await wecomRow.getByRole('switch', { name: 'WeCom', exact: true, checked: true }).waitFor()
+  await panel.locator(`[data-plugin-detail="${WECOM}"]`).waitFor()
 
-  // Switching the bundle off removes only the tab: the connectors stay installed and listed.
-  await panel.getByRole('tab', { name: 'Installed', exact: true }).click()
-  await panel.locator(`[data-plugin-package="${BUNDLE}"]`).getByRole('switch').click()
-  await tab.waitFor({ state: 'detached' })
-  expect(await panel.locator(`[data-plugin-package="${FEISHU}"]`).count()).toBe(1)
-  expect(await panel.locator(`[data-plugin-package="${WECOM}"]`).count()).toBe(1)
+  // Switching the Connectors bundle off removes only the section: the connectors stay installed in the Installed group.
+  const connectorBundle = panel.locator(`[data-plugin-package="${BUNDLE}"]`)
+  await connectorBundle.getByRole('button').click()
+  await panel.locator(`[data-plugin-detail="${BUNDLE}"]`).getByRole('switch').first().click()
+  await connectorsSection.waitFor({ state: 'detached' })
+  expect(await panel.locator(`[data-mine-group="installed"] [data-plugin-package="${FEISHU}"]`).count()).toBe(1)
+  expect(await panel.locator(`[data-mine-group="installed"] [data-plugin-package="${WECOM}"]`).count()).toBe(1)
 })

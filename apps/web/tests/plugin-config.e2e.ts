@@ -74,9 +74,9 @@ describe('web e2e: plugin configuration pages', () => {
     return panel
   }
 
-  /** Open one official plugin's page from its card and wait for its form. */
+  /** Open one official plugin's page from its sidebar row and wait for its form. */
   async function openPage(panel: Locator, title: string): Promise<void> {
-    await panel.getByRole('button', { name: `View ${title}`, exact: true }).click()
+    await panel.getByRole('button', { name: title, exact: true }).click()
     await panel.locator('[data-plugin-config]').waitFor({ timeout: 10_000 })
   }
 
@@ -85,7 +85,7 @@ describe('web e2e: plugin configuration pages', () => {
     return readFile(join(scaffold.harnessHome, 'profiles', 'scaffold', 'cordis.patch.yml'), 'utf8').catch(() => '')
   }
 
-  it('keeps configuration pages first and opens the full experimental plugin list separately', async () => {
+  it('keeps configuration pages first and expands the full experimental plugin list in place', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-config-cards'))
     const panel = await openPlugins()
 
@@ -94,7 +94,7 @@ describe('web e2e: plugin configuration pages', () => {
     await panel.getByRole('button', { name: 'View Web search and fetch', exact: true }).waitFor({ timeout: 20_000 })
     const basic = panel.locator('[data-plugin-group="basic"]')
     expect(await basic.locator('[data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
-    expect(await basic.locator('[data-plugin-item]').evaluateAll(cards => cards.map(card => card.getAttribute('data-plugin-item'))))
+    expect(await basic.locator('[data-plugin-item]').evaluateAll(rows => rows.map(row => row.getAttribute('data-plugin-item'))))
       .toEqual(['subagent', 'web-search', 'agent-loop', 'shell', ...cuaSupported ? ['ui-cua'] : []])
     for (const title of ['Subagent', 'Web search and fetch', 'Agent loop', 'Shell']) {
       expect(await basic.getByRole('button', { name: `View ${title}`, exact: true }).count()).toBe(1)
@@ -115,7 +115,7 @@ describe('web e2e: plugin configuration pages', () => {
     // The More list omits desktop-only bundles in Web and shipped bundles whose own rows do not run (the
     // visibility rule lives in ui-plugin-manager), so it holds fewer cards than the installed optional-bundle list.
     const bundles = await scaffold.ctx.pluginManager.listBundles()
-    expect(await panel.locator('[data-plugin-group="more"] [data-plugin-package]').count())
+    expect(await extensions.locator('[data-plugin-package]').count())
       .toBe(bundles.filter(bundle => !HIDDEN_BUNDLES.has(bundle.name)
         && !DESKTOP_ONLY_BUNDLES.has(bundle.name)
         && bundle.name !== '@kinetick-labs/kh-experimental-liveshare'
@@ -129,13 +129,14 @@ describe('web e2e: plugin configuration pages', () => {
     await panel.getByRole('heading', { name: 'Experimental plugins', exact: true, level: 1 }).waitFor()
     await panel.getByRole('button', { name: 'Back to plugins', exact: true }).focus()
     await page.keyboard.press('Space')
-    expect(await extensions.getByRole('list').isVisible()).toBe(true)
-    expect(await panel.locator('[data-plugin-group="more"]').count()).toBe(0)
-    await more.click()
+    expect(await expand.getAttribute('aria-expanded')).toBe('false')
+    expect(await extensions.locator('[data-plugin-package]').first().isVisible()).toBe(true)
+    await expand.click()
+    expect(await expand.getAttribute('aria-expanded')).toBe('true')
     await page.reload({ waitUntil: 'load' })
     await openPlugins()
-    expect(await extensions.getByRole('list').isVisible()).toBe(true)
-    expect(await panel.locator('[data-plugin-group="more"]').count()).toBe(0)
+    expect(await extensions.locator('[data-plugin-package]').first().isVisible()).toBe(true)
+    expect(await expand.getAttribute('aria-expanded')).toBe('false')
 
     const snapshot = await captureStableAria(page, '[data-plugin-panel]', scaffold.workspaceCwd)
     await compareOrRefreshGolden(OFFICIAL_EXPECTED, snapshot, MODE)
@@ -302,7 +303,6 @@ describe('web e2e: plugin configuration pages', () => {
     await openPage(panel, 'Subagent')
     expect(await depth.inputValue()).toBe('1')
     expect(await capacity.inputValue()).toBe('8')
-    await panel.getByRole('button', { name: 'Back to plugins', exact: true }).click()
   })
 
   it('opens field explanations with the keyboard and retains unsaved edits', async () => {
@@ -465,7 +465,7 @@ describe('web e2e: plugin configuration pages', () => {
     const panel = await openPlugins()
 
     // Off, the bundle's browser half is not loaded and the row has no configuration to open.
-    await panel.getByRole('button', { name: 'View @fixture/live-client', exact: true }).click()
+    await panel.getByRole('button', { name: '@fixture/live-client', exact: true }).click()
     const row = panel.locator('[data-plugin-row]', { hasText: 'fixture-live-client' })
     await row.waitFor({ timeout: 10_000 })
     expect(await panel.getByRole('button', { name: 'Configure @fixture/live-client' }).count()).toBe(0)
@@ -510,7 +510,7 @@ describe('web e2e: plugin configuration pages', () => {
     await form.getByRole('button', { name: 'Save' }).click()
     await expect.poll(() => page.evaluate(() => document.documentElement.dataset.liveSaves), { timeout: 5_000 }).toBe('1')
 
-    const snapshot = await captureStableAria(page, '[data-plugin-panel]', scaffold.workspaceCwd)
+    const snapshot = await captureStableAria(page, '[data-plugin-row-detail]', scaffold.workspaceCwd)
     await compareOrRefreshGolden(ROW_EXPECTED, snapshot, MODE)
     await rowPage.getByRole('button', { name: 'Back to @fixture/live-client' }).click()
     await bundlePage.waitFor({ timeout: 10_000 })
@@ -545,7 +545,7 @@ describe('web e2e: a community plugin settings page', () => {
     await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
     await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
     const panel = page.locator('[data-plugin-panel]')
-    await panel.getByRole('button', { name: 'View @fixture/settings-section', exact: true }).click({ timeout: 20_000 })
+    await panel.getByRole('button', { name: '@fixture/settings-section', exact: true }).click({ timeout: 20_000 })
     const row = panel.locator('[data-plugin-row]', { hasText: 'fixture-settings-section' })
     await row.waitFor({ timeout: 10_000 })
     const configure = panel.getByRole('button', { name: 'Configure @fixture/settings-section' })

@@ -12,6 +12,9 @@ export type DocsLocale = 'root' | 'en'
 
 /** Sidebar collection rendered for one locale and top-level module. */
 export type DocsSidebar =
+  | 'zh-guide'
+  | 'zh-develop'
+  | 'zh-reference'
   | 'en-guide'
   | 'en-develop'
   | 'en-reference'
@@ -53,7 +56,7 @@ interface MirroredPage {
 }
 
 type PairedPage = Omit<MirroredPage, 'source' | 'contentLocale' | 'sourceAliases'> & {
-  /** English Markdown source projected on the root and `/en/` routes. */
+  /** English side of a sibling `foo.md` / `foo.zh.md` pair. */
   source: string
   /** Language-neutral repository aliases, such as the directory of an index page. */
   sourceAliases?: string[]
@@ -87,15 +90,16 @@ function mirroredPages(pages: MirroredPage[]): DocsPage[] {
 
 function pairedPages(pages: PairedPage[]): DocsPage[] {
   return mirroredPages(pages.map((page) => {
+    const chineseSource = page.source.replace(/\.md$/, '.zh.md')
     const sharedAliases = page.sourceAliases ?? []
     return {
       ...page,
-      label: { root: page.label.en, en: page.label.en },
-      section: { root: page.section.en, en: page.section.en },
-      sidebar: { root: page.sidebar.en, en: page.sidebar.en },
-      source: { root: page.source, en: page.source },
+      source: { root: chineseSource, en: page.source },
       contentLocale: { root: 'en-US', en: 'en-US' },
-      sourceAliases: { root: sharedAliases, en: sharedAliases },
+      sourceAliases: {
+        root: [...sharedAliases, page.source],
+        en: [...sharedAliases, chineseSource],
+      },
     }
   }))
 }
@@ -104,7 +108,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/index.md',
     route: 'index.md',
-    label: { root: 'KinetickHarness', en: 'KinetickHarness' },
+    label: { root: 'Kinetick Harness', en: 'Kinetick Harness' },
     sidebar: { root: null, en: null },
     section: { root: 'Home', en: 'Home' },
     order: 0,
@@ -112,7 +116,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/index.md',
     route: 'guide/quickstart.md',
-    label: { root: 'Use Web UI', en: 'Use the Web UI' },
+    label: { root: 'Use the Web UI', en: 'Use the Web UI' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 1,
@@ -121,34 +125,42 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/providers.md',
     route: 'guide/providers.md',
-    label: { root: 'ConfigurationModel', en: 'Configure models' },
+    label: { root: 'Configure models', en: 'Configure models' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 2,
   },
   {
-    source: 'docs/user/guide/network-proxy.md',
-    route: 'guide/network-proxy.md',
-    label: { root: 'Networkproxy', en: 'Network proxy' },
+    source: 'docs/user/guide/deepseek-chat-import.md',
+    route: 'guide/deepseek-chat-import.md',
+    label: { root: 'Import DeepSeek chats', en: 'Import DeepSeek chats' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 3,
   },
   {
-    source: 'docs/user/guide/public-deployments.md',
-    route: 'guide/public-deployments.md',
-    label: { root: 'Public deployment', en: 'Public deployments' },
+    source: 'docs/user/guide/network-proxy.md',
+    route: 'guide/network-proxy.md',
+    label: { root: 'Network proxy', en: 'Network proxy' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 4,
   },
   {
-    source: 'docs/user/guide/privacy.md',
-    route: 'guide/privacy.md',
-    label: { root: 'DataandNetwork', en: 'Data and network' },
+    source: 'docs/user/guide/public-deployments.md',
+    route: 'guide/public-deployments.md',
+    label: { root: 'Public deployments', en: 'Public deployments' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 5,
+  },
+  {
+    source: 'docs/user/guide/desktop-uninstall-cleanup.md',
+    route: 'guide/desktop-uninstall-cleanup.md',
+    label: { root: 'Uninstall KH Desktop', en: 'Uninstall KH Desktop' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Guide', en: 'Guide' },
+    order: 6,
   },
   {
     source: 'docs/user/guide/python-sdk.md',
@@ -161,7 +173,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/github-review.md',
     route: 'guide/github-review.md',
-    label: { root: 'GitHub ReviewSessions', en: 'GitHub review sessions' },
+    label: { root: 'GitHub review sessions', en: 'GitHub review sessions' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Automation', en: 'Automation' },
     order: 1,
@@ -169,10 +181,34 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/schedule.md',
     route: 'guide/schedule.md',
-    label: { root: 'SessionsInternal reminder', en: 'Session reminders' },
+    label: { root: 'Session reminders', en: 'Session reminders' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Automation', en: 'Automation' },
     order: 2,
+  },
+  {
+    source: 'docs/user/session-control.md',
+    route: 'guide/session-control.md',
+    label: { root: 'Cross-Session messages', en: 'Cross-Session messages' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Automation', en: 'Automation' },
+    order: 3,
+  },
+  {
+    source: 'docs/user/guide/computer-use.md',
+    route: 'guide/computer-use.md',
+    label: { root: 'Computer use', en: 'Computer use' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Automation', en: 'Automation' },
+    order: 4,
+  },
+  {
+    source: 'docs/user/guide/plugin-market.md',
+    route: 'guide/plugin-market.md',
+    label: { root: 'Plugin indexes', en: 'Plugin indexes' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Integrations', en: 'Integrations' },
+    order: 3,
   },
   {
     source: 'docs/user/guide/mcp-memory.md',
@@ -182,13 +218,21 @@ const homeAndGuide = pairedPages([
     section: { root: 'Integrations', en: 'Integrations' },
     order: 1,
   },
+  {
+    source: 'docs/user/guide/computer-use-mcp.md',
+    route: 'guide/computer-use-mcp.md',
+    label: { root: 'Computer use MCP', en: 'Computer use MCP' },
+    sidebar: { root: 'en-guide', en: 'en-guide' },
+    section: { root: 'Integrations', en: 'Integrations' },
+    order: 2,
+  },
 ])
 
 const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/index.md',
     route: 'develop/basic/index.md',
-    label: { root: 'theMonone Harness Plugin', en: 'Your first Harness plugin' },
+    label: { root: 'Your first Harness plugin', en: 'Your first Harness plugin' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 1,
@@ -197,7 +241,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/tool.md',
     route: 'develop/basic/tool.md',
-    label: { root: 'developmentMonone Tool', en: 'Build a tool' },
+    label: { root: 'Build a tool', en: 'Build a tool' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 2,
@@ -205,7 +249,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/config.md',
     route: 'develop/basic/config.md',
-    label: { root: 'PluginConfiguration', en: 'Plugin configuration' },
+    label: { root: 'Plugin configuration', en: 'Plugin configuration' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 3,
@@ -213,7 +257,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/publish.md',
     route: 'develop/basic/publish.md',
-    label: { root: 'packaging andInstall plugin', en: 'Package and install' },
+    label: { root: 'Package and install', en: 'Package and install' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 4,
@@ -221,7 +265,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/framework/index.md',
     route: 'develop/framework/index.md',
-    label: { root: 'Pluginand lifecycle', en: 'Plugin lifecycle' },
+    label: { root: 'Plugin lifecycle', en: 'Plugin lifecycle' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Framework', en: 'Framework' },
     order: 1,
@@ -230,7 +274,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/framework/service.md',
     route: 'develop/framework/service.md',
-    label: { root: 'Serviceand dependencies', en: 'Services and dependencies' },
+    label: { root: 'Services and dependencies', en: 'Services and dependencies' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Framework', en: 'Framework' },
     order: 2,
@@ -238,7 +282,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/framework/events.md',
     route: 'develop/framework/events.md',
-    label: { root: 'eventSYSTEM', en: 'Event system' },
+    label: { root: 'Event system', en: 'Event system' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Framework', en: 'Framework' },
     order: 3,
@@ -246,7 +290,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/practice/index.md',
     route: 'develop/practice/index.md',
-    label: { root: 'of abilityWedLayer splitMinute', en: 'Capability layering' },
+    label: { root: 'Capability layering', en: 'Capability layering' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Practice', en: 'Practice' },
     order: 1,
@@ -263,7 +307,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/practice/dynamic-cordis.md',
     route: 'develop/practice/dynamic-cordis.md',
-    label: { root: 'Persist Harness Plugin', en: 'Persistent Harness plugins' },
+    label: { root: 'Persistent Harness plugins', en: 'Persistent Harness plugins' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Practice', en: 'Practice' },
     order: 3,
@@ -271,14 +315,14 @@ const develop = pairedPages([
 ])
 
 const cordisTutorial = pairedPages(([
-  ['index.md', 'overview', 'Overview'],
-  ['01-first-plugin.md', '1. theMononePlugin', '1. Your first plugin'],
-  ['02-lifecycle-and-effects.md', '2. Lifecycle and side effects', '2. Lifecycle and effects'],
-  ['03-services.md', '3. Service', '3. Services'],
-  ['04-events.md', '4. event', '4. Events'],
+  ['index.md', 'Overview', 'Overview'],
+  ['01-first-plugin.md', '1. Your first plugin', '1. Your first plugin'],
+  ['02-lifecycle-and-effects.md', '2. Lifecycle and effects', '2. Lifecycle and effects'],
+  ['03-services.md', '3. Services', '3. Services'],
+  ['04-events.md', '4. Events', '4. Events'],
   ['05-config.md', '5. Configuration', '5. Configuration'],
-  ['06-composition-and-hmr.md', '6. Composition and hot reload', '6. Composition and HMR'],
-  ['07-into-the-harness.md', '7. enter Harness', '7. Into the harness'],
+  ['06-composition-and-hmr.md', '6. Composition and HMR', '6. Composition and HMR'],
+  ['07-into-the-harness.md', '7. Into the harness', '7. Into the harness'],
 ] as const).map(([file, rootLabel, enLabel], order): PairedPage => ({
   source: `docs/cordis-tutorial/${file}`,
   route: `develop/cordis-tutorial/${file}`,
@@ -293,7 +337,7 @@ const cordisPrimerReference = pairedPages([
   {
     source: 'docs/cordis-primer.md',
     route: 'reference/cordis-primer.md',
-    label: { root: 'Cordis Introductory', en: 'Cordis primer' },
+    label: { root: 'Cordis primer', en: 'Cordis primer' },
     sidebar: { root: 'en-reference', en: 'en-reference' },
     section: { root: 'Concepts', en: 'Concepts' },
     order: 1,
@@ -306,65 +350,67 @@ const cordisPrimerReference = pairedPages([
  * the reference sidebar below the fold.
  */
 const subsystemGroups = [
-  ['overview', 'Overview', [
-    ['README.md', 'ChildSYSTEM', 'Subsystems'],
+  ['Overview', 'Overview', [
+    ['README.md', 'Subsystems', 'Subsystems'],
   ]],
-  ['Core andScope', 'Core and scopes', [
-    ['core.md', 'core', 'Core'],
-    ['scope.md', 'Scope', 'Scopes'],
+  ['Core and scopes', 'Core and scopes', [
+    ['core.md', 'Core', 'Core'],
+    ['scope.md', 'Scopes', 'Scopes'],
   ]],
-  ['Sessionsand persistence', 'Sessions and persistence', [
+  ['Sessions and persistence', 'Sessions and persistence', [
     ['session.md', 'Sessions', 'Sessions'],
-    ['session-query.md', 'SessionsQuery', 'Session query'],
-    ['session-reference.md', 'Sessionsquote', 'Session references'],
-    ['session-title.md', 'SessionsTitle', 'Session titles'],
-    ['session-projection.md', 'SessionsProject', 'Session projections'],
-    ['persistence.md', 'SessionsPersist', 'Session persistence'],
-    ['spill.md', 'Spill Storage', 'Spill storage'],
+    ['session-query.md', 'Session query', 'Session query'],
+    ['session-search.md', 'Session search', 'Session search'],
+    ['session-reference.md', 'Session references', 'Session references'],
+    ['session-title.md', 'Session titles', 'Session titles'],
+    ['session-projection.md', 'Session projections', 'Session projections'],
+    ['persistence.md', 'Session persistence', 'Session persistence'],
+    ['spill.md', 'Spill storage', 'Spill storage'],
+    ['session-telemetry.md', 'SessionTelemetryBackend', 'SessionTelemetryBackend'],
   ]],
-  ['ModelandContext', 'Model and context', [
-    ['llm-streaming.md', 'LLM streaming response', 'LLM streaming'],
-    ['token-meter.md', 'Token Measure', 'Token metering'],
-    ['system-prompt.md', 'System prompt', 'System prompts'],
-    ['compaction.md', 'ContextCompaction', 'Compaction'],
+  ['Model and context', 'Model and context', [
+    ['llm-streaming.md', 'LLM streaming', 'LLM streaming'],
+    ['token-meter.md', 'Token metering', 'Token metering'],
+    ['system-prompt.md', 'System prompts', 'System prompts'],
+    ['compaction.md', 'Compaction', 'Compaction'],
   ]],
-  ['ExecutelinesandTool', 'Execution and tools', [
-    ['tools.md', 'Tool', 'Tools'],
-    ['shell.md', 'Bash Executelines', 'Bash execution'],
-    ['subprocess.md', 'Subprocess', 'Subprocesses'],
-    ['terminal.md', 'PTY Sessions', 'PTY sessions'],
-    ['jobs.md', 'Background job', 'Background jobs'],
-    ['filesystem.md', 'fileSYSTEM', 'Filesystem'],
-    ['lsp.md', 'LSP Navigation', 'LSP navigation'],
-    ['ptc-runtime.md', 'PTC RunHour', 'PTC runtime'],
-    ['web.md', 'Web Access', 'Web access'],
+  ['Execution and tools', 'Execution and tools', [
+    ['tools.md', 'Tools', 'Tools'],
+    ['shell.md', 'Bash execution', 'Bash execution'],
+    ['subprocess.md', 'Subprocesses', 'Subprocesses'],
+    ['terminal.md', 'PTY sessions', 'PTY sessions'],
+    ['jobs.md', 'Background jobs', 'Background jobs'],
+    ['filesystem.md', 'Filesystem', 'Filesystem'],
+    ['lsp.md', 'LSP navigation', 'LSP navigation'],
+    ['ptc-runtime.md', 'PTC runtime', 'PTC runtime'],
+    ['web.md', 'Web access', 'Web access'],
+    ['computer-use.md', 'Computer use', 'Computer use'],
     ['skills.md', 'Skills', 'Skills'],
-    ['workflow.md', 'Workflow', 'Workflows'],
     ['subagent.md', 'Subagents', 'Subagents'],
   ]],
-  ['strategy and interaction', 'Policy and interaction', [
-    ['approval.md', 'Approval', 'Approvals'],
-    ['permission-presets.md', 'Permissionpreset', 'Permission presets'],
-    ['sandbox.md', 'Sandbox', 'Sandboxing'],
-    ['plan.md', 'Planmode', 'Plan mode'],
-    ['user-questions.md', 'Userinteraction', 'User interaction'],
-    ['commands.md', 'command', 'Human commands'],
-    ['goal.md', 'Goal', 'Goals'],
-    ['schedule.md', 'FixedHourRemind', 'Scheduled reminders'],
+  ['Policy and interaction', 'Policy and interaction', [
+    ['approval.md', 'Approvals', 'Approvals'],
+    ['permission-presets.md', 'Permission presets', 'Permission presets'],
+    ['sandbox.md', 'Sandboxing', 'Sandboxing'],
+    ['plan.md', 'Plan mode', 'Plan mode'],
+    ['user-questions.md', 'User interaction', 'User interaction'],
+    ['commands.md', 'Human commands', 'Human commands'],
+    ['goal.md', 'Goals', 'Goals'],
+    ['schedule.md', 'Scheduled reminders', 'Scheduled reminders'],
   ]],
-  ['Platformand access', 'Platform and access', [
-    ['web-server.md', 'HTTP Servicedevice', 'HTTP server'],
-    ['web-client.md', 'Web Client Architecture', 'Web Client architecture'],
-    ['client-modules.md', 'clientModule', 'Client modules'],
-    ['slots.md', 'client Slots', 'Client slots'],
-    ['client-resources.md', 'client resources', 'Client resources'],
-    ['sidebar-right.md', 'right side Sidebar', 'Right Sidebar'],
-    ['conversation.md', 'Conversation Assembly', 'Conversation assembly'],
+  ['Platform and access', 'Platform and access', [
+    ['web-server.md', 'HTTP server', 'HTTP server'],
+    ['web-client.md', 'Web Client architecture', 'Web Client architecture'],
+    ['client-modules.md', 'Client modules', 'Client modules'],
+    ['slots.md', 'Client slots', 'Client slots'],
+    ['client-resources.md', 'Client resources', 'Client resources'],
+    ['sidebar-right.md', 'Right Sidebar', 'Right Sidebar'],
+    ['conversation.md', 'Conversation assembly', 'Conversation assembly'],
     ['typert.md', 'Typert', 'Typert'],
     ['storage.md', 'Storage', 'Storage'],
     ['workspace.md', 'Workspaces', 'Workspaces'],
-    ['settings.md', 'UserSettings', 'User settings'],
-    ['credentials.md', 'UserCredentials', 'User credentials'],
+    ['settings.md', 'User settings', 'User settings'],
+    ['credentials.md', 'User credentials', 'User credentials'],
   ]],
 ] as const
 
@@ -396,9 +442,9 @@ const reference = [
     order,
   }))),
   ...pairedPages(([
-    ['docs/capability-seams.md', 'reference/capability-seams.md', 'abilityService', 'Capability services', 2],
-    ['docs/agent-lifecycle.md', 'reference/agent-lifecycle.md', 'Agent Lifecycle', 'Agent lifecycle', 3],
-    ['docs/tool-execution-pipeline.md', 'reference/tool-execution-pipeline.md', 'Tool Executelines', 'Tool execution', 4],
+    ['docs/capability-seams.md', 'reference/capability-seams.md', 'Capability services', 'Capability services', 2],
+    ['docs/agent-lifecycle.md', 'reference/agent-lifecycle.md', 'Agent lifecycle', 'Agent lifecycle', 3],
+    ['docs/tool-execution-pipeline.md', 'reference/tool-execution-pipeline.md', 'Tool execution', 'Tool execution', 4],
     ['docs/api-gateway.md', 'reference/api-gateway.md', 'API Gateway', 'API Gateway', 5],
   ] as const).map(([source, route, rootLabel, enLabel, order]): PairedPage => ({
     source,
@@ -409,9 +455,10 @@ const reference = [
     order,
   }))),
   ...pairedPages(([
-    ['docs/config-catalog.md', 'reference/config-catalog.md', 'PluginConfiguration', 'Plugin configuration'],
+    ['docs/config-catalog.md', 'reference/config-catalog.md', 'Plugin configuration', 'Plugin configuration'],
     ['docs/tool-catalog.md', 'reference/tool-catalog.md', 'Tool Schema', 'Tool schemas'],
-    ['docs/persistence-catalog.md', 'reference/persistence-catalog.md', 'Persistence event', 'Persistence events', 'deep'],
+    ['docs/persistence-catalog.md', 'reference/persistence-catalog.md', 'deep', 'Persistence events', 'deep'],
+    ['docs/experimental-persistence-catalog.md', 'reference/experimental-persistence-catalog.md', 'Experimental persistence', 'Experimental persistence'],
   ] as const).map(([source, route, rootLabel, enLabel, outline], order): PairedPage => ({
     source,
     route,
@@ -436,7 +483,7 @@ const reference = [
     order,
   }))),
   ...mirroredPages(([
-    ['inherited.md', 'InheritedInterfaceFace', 'Inherited surface'],
+    ['inherited.md', 'Inherited surface', 'Inherited surface'],
   ] as const).map(([file, rootLabel, enLabel], order): MirroredPage => ({
     source: `docs/cordis-api/${file}`,
     route: `reference/cordis-api/${file}`,
@@ -447,11 +494,12 @@ const reference = [
     order: order + 5,
   }))),
   ...pairedPages(([
-    ['adding-a-package.md', 'Added Package', 'Adding a package'],
-    ['adding-a-tool.md', 'Added Tool', 'Adding a tool'],
-    ['adding-an-llm-adapter.md', 'Added LLM Adapter', 'Adding an LLM adapter'],
-    ['adding-a-settings-card.md', 'AddedSettingsPage', 'Adding a settings page'],
-    ['extension-cookbook.md', 'Extension mode', 'Extension patterns'],
+    ['adding-a-package.md', 'Adding a package', 'Adding a package'],
+    ['adding-a-tool.md', 'Adding a tool', 'Adding a tool'],
+    ['contributing-system-messages.md', 'Contributing system messages', 'Contributing system messages'],
+    ['adding-an-llm-adapter.md', 'Adding an LLM adapter', 'Adding an LLM adapter'],
+    ['adding-a-settings-card.md', 'Adding a settings page', 'Adding a settings page'],
+    ['extension-cookbook.md', 'Extension patterns', 'Extension patterns'],
   ] as const).map(([file, rootLabel, enLabel], order): PairedPage => ({
     source: `docs/cookbook/${file}`,
     route: `reference/cookbook/${file}`,
@@ -468,7 +516,7 @@ const reference = [
  * sequence, so a new collection lands in both surfaces together.
  */
 export const localeCollections = {
-  root: ['en-guide', 'en-develop', 'en-reference'],
+  root: ['zh-guide', 'zh-develop', 'zh-reference'],
   en: ['en-guide', 'en-develop', 'en-reference'],
 } as const satisfies Record<DocsLocale, readonly DocsSidebar[]>
 
@@ -486,7 +534,7 @@ export interface DocsSection {
  * The subsystem groups collapse because together they outnumber the rest of the
  * reference sidebar; expanded, they push every other group below the fold.
  */
-const englishSections: readonly DocsSection[] = [
+const englishSections = [
   { label: 'Guide' }, { label: 'SDK' }, { label: 'Automation' }, { label: 'Integrations' },
   { label: 'Basics' }, { label: 'Framework' }, { label: 'Practice' }, { label: 'Cordis framework tutorial' },
   { label: 'Concepts' }, { label: 'Generated reference' }, { label: 'Cordis Core API' }, { label: 'Cookbook' },
@@ -499,7 +547,6 @@ const englishSections: readonly DocsSection[] = [
   { label: 'Platform and access', collapsed: true },
 ]
 
-/** Sidebar groups for both route trees. The site publishes English at each tree. */
 const sections: Record<DocsLocale, readonly DocsSection[]> = {
   root: englishSections,
   en: englishSections,

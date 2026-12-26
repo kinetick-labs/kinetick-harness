@@ -3,7 +3,9 @@ import { fileURLToPath } from 'node:url'
 import { chromium, type Locator } from 'playwright'
 import { expect, it } from 'vitest'
 import type { ScheduleTiming } from '@kinetick-labs/kh-schedule/client'
-import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode } from './scaffold.ts'
+import {
+  captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, workspaceMainDirectory,
+} from './scaffold.ts'
 import { revealNavigationDrawer, writeComposerDraft } from './support.ts'
 
 it.each([
@@ -284,7 +286,8 @@ it('creates from a paused empty state, selects the task, and saves an inline edi
     await expect.poll(() => workspace.textContent()).toContain('Default workspace')
     await page.keyboard.press('Escape')
     // The workspace menu states each directory, so the default workspace names its folder.
-    const defaultPath = scaffold.ctx.workspaceRegistry.list()[0]?.path
+    const [firstWorkspace] = scaffold.ctx.workspaceRegistry.list()
+    const defaultPath = firstWorkspace === undefined ? undefined : workspaceMainDirectory(scaffold, firstWorkspace)
     if (defaultPath === undefined) throw new Error('first use did not register the default workspace')
     await workspace.click()
     await page.getByRole('menuitem').getByTitle(defaultPath, { exact: true }).waitFor()

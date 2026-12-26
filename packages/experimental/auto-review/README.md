@@ -1,5 +1,5 @@
 ---
-description: "Add experimental per-call Auto review to a Web or headless profile, using the current agent's model before tools execute with Full access."
+description: "Use Auto review in a Web or headless profile to check each tool call before it can run with Full access."
 kind: "package-bundle"
 ---
 
@@ -7,7 +7,7 @@ kind: "package-bundle"
 
 ## Summary
 
-Add Auto review to a Web or headless profile. Web exposes it through the current-session permission pickers; headless selects it explicitly per invocation. Before each native or PTC inner tool call, the current agent's provider and model assess the pending action; an allowed call executes with Full access, and a denied call asks the user. The kh installation ships this layer switched off; default Web keeps its three permission modes until it is switched on from the Web sidebar's Plugins page or installed explicitly. Auto review is experimental: it can allow unsafe actions, deny useful work, and spend additional tokens.
+Add Auto review to a Web or headless profile. Web exposes it through the current-session permission pickers; headless selects it explicitly per invocation. Before each native or PTC inner tool call, the selected review model assesses the pending action; an allowed call executes with Full access, and a denied call asks the user. The kh installation ships this layer switched off; default Web keeps its three permission modes until it is switched on from the Web sidebar's Plugins page or installed explicitly. Auto review is experimental: it can allow unsafe actions, deny useful work, and spend additional tokens.
 
 ## Table of Contents
 
@@ -23,7 +23,7 @@ Add Auto review to a Web or headless profile. Web exposes it through the current
 <a id="use-this-package"></a>
 ## Use this package
 
-The review environment records the Session's current working directory for the pending action.
+The [`auto-review` slot](../../llm/auxiliary-model/README.md) defaults to the primary model. To change the review model or reasoning effort, open the **Settings** tab of **Auto authorization review** in **Plugins**. Choose a reviewer you trust with the working directory, retained history and pending action. Its decision can authorize Full access.
 
 ### Install into a profile
 
@@ -99,7 +99,7 @@ Unloading closes selection and review admission. If the application root remains
 
 #### What the model sees
 
-The reviewer uses the latest `request/header.config` provider and model with the shipped adapter's default reasoning. Its fixed `REVIEW_POLICY` replaces human approval for exactly one action: allow executes immediately with Full access. The user messages contain only the retained facts described above. It returns one strict JSON text object with `risk` and `decision`; deny may include a string `reason`. Reasoning blocks may precede that single text block. Only `low + allow`, `medium + allow/deny`, and `high + deny` are valid.
+The primary model comes from the latest `request/header.config`. An unsupported effort explicitly set for Auto review blocks the tool call. Without a task-specific effort, the reviewer inherits a supported shared effort only when following the auxiliary model. Otherwise the adapter supplies the default. Its fixed `REVIEW_POLICY` replaces human approval for exactly one action: allow executes immediately with Full access. The user messages contain only the retained facts described above. It returns one strict JSON text object with `risk` and `decision`; deny may include a string `reason`. Reasoning blocks may precede that single text block. Only `low + allow`, `medium + allow/deny`, and `high + deny` are valid.
 
 #### Token effect
 

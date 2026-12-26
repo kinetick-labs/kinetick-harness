@@ -15,7 +15,7 @@ After verifying the following information, Click **Review deployments**, select 
 | upgrade YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。 |
 | packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/20/attempts/3">InspectpackageRun #20 · the 3 time attempt</a><br>source code:<code>kh-v1.0.0 @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Packaging machine:<code>windows-publisher</code> |
 | signature and notarization | EXE signature verificationPassed |
-| Official website fixed Install package | <a href="https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe">https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe</a><br>replaceForVersion <code>1.0.0</code>; haveInstallPackage will bereplace，Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。 |
+| Official website fixed Install package | <a href="https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe">https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe</a><br>replaceForVersion <code>1.0.0</code>; haveInstallPackage will bereplace, Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。 |
 | Git tag | <code>desktop-v1.0.0</code> |
 
 ### Approvewill execute afterlines

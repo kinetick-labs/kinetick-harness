@@ -15,8 +15,16 @@
               prefix: ThatAssistantForKinetick, Created by DeepSeek.
               complete: true
               includeRuntimeContext: false
+          - id: optional-working-directory-context
+            name: '@kinetick-labs/kh-working-directory-context'
+            config:
+              required: false
           - id: latest-reminder
             name: '@kinetick-labs/kh-latest-reminder'
+          - id: tool-registry-native
+            name: '@kinetick-labs/kh-tool-registry-native'
+            config:
+              allow: [web_search, web_fetch]
           - id: tool-web
             name: '@kinetick-labs/kh-tool-web'
             config:

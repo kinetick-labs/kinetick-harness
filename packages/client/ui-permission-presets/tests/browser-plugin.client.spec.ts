@@ -16,7 +16,7 @@ import { TestRemote } from '@kinetick-labs/kh-client-test-runtime'
 import { remoteDefaultResponses } from '@kinetick-labs/kh-client-test-runtime/src/assembly/remote-default-responses.ts'
 import { RemoteMock } from '@kinetick-labs/kh-remote-mock'
 import { apply as settingsApply, inject as settingsInject } from '@kinetick-labs/kh-client-ui-settings/client'
-import type { CommandDecoration, PopupSelectSpec } from '@kinetick-labs/kh-client-ui-commands/client'
+import type { CommandDecoration, PopupSelectSpec } from '@kinetick-labs/kh-client-commands/client'
 import { PopupSelectController } from '@kinetick-labs/kh-client-ui-commands/client'
 import type {
   PermissionCatalog, PermissionSelection,

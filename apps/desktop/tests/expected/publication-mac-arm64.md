@@ -12,8 +12,8 @@ After verifying the following information, Click **Review deployments**, select 
 | Rollout percentage | Full (Not set） |
 | Platform | <code>mac-arm64</code> |
 | Tests release ID | <code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Random prefix for TestsDownload path to reduce the likelihood of Low address being guessed; use the same Value for continuous Tests upgrades. |
-| DownloadaddressPreview | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/mac-arm64/kinetick-harness-1.0.0-mac-arm64.dmg">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/mac-arm64/kinetick-harness-1.0.0-mac-arm64.dmg</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。 |
-| upgrade YAML | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/mac-arm64/nightly-mac.yml">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/mac-arm64/nightly-mac.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。 |
+| DownloadaddressPreview | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/mac-arm64/kinetick-harness-1.0.0-mac-arm64.dmg">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/mac-arm64/kinetick-harness-1.0.0-mac-arm64.dmg</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload. |
+| upgrade YAML | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/mac-arm64/nightly-mac.yml">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/mac-arm64/nightly-mac.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion. |
 | packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/10/attempts/2">InspectpackageRun #10 · the 2 time attempt</a><br>source code:<code>master @ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code><br>Packaging machine:<code>fixture-runner</code> |
 | signature and notarization | DMG ValidatePassed<br>ZIP Internal application validationPassed |
 | Git tag | Do not Create (test Environment) |
@@ -33,9 +33,9 @@ COS Bucket:<code>fixture-1250000000</code>
 
 release ID is taken from the original packaged artifact list. The packaging hour prioritizes using the form `test_release_id`; if left empty, it uses the machine `presets/test.env` Medium’s `DOWNLOAD_TEST_RELEASE_ID`. The release hour does not choose again.
 
-ApprovalSummary SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
+ApprovalSummary SHA-256: <code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
 
-Shared 4 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。
+Shared 4 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content.
 
 | file | Size | SHA-256 |
 | --- | --- | --- |

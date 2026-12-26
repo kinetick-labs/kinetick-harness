@@ -1,5 +1,26 @@
 - listitem:
   - button "Show auto authorization review": Auto authorization review
   - text: "Experimental Adds an Auto review access mode: before each tool call, the model checks it against your request, executes allowed calls immediately, and holds denied calls for your approval."
-  - status
+- status
   - switch "Enable Auto authorization review"
+- img "Auto review chosen in the access mode menu, and an approval request for a call it denied"
+- tablist "Auto authorization review":
+  - tab "Settings" [selected]
+- tabpanel "Settings":
+  - heading "コンポーネント" [level=4]
+  - text: 1 total
+  - list:
+    - listitem:
+      - text: Auto authorization review Adds an Auto review access mode. Before each tool call, the model checks it against your request, executes allowed calls immediately, and waits for your approval for denied calls.
+      - code: auto-review
+      - code: "@kinetick-labs/kh-experimental-auto-review"
+      - text: オフ
+- complementary:
+  - heading "Version information" [level=4]
+  - term: Current version
+  - definition: {{version}}
+  - term: コードソース
+  - definition: Built-in
+  - term: Package name
+  - definition:
+    - code: "@kinetick-labs/kh-experimental-auto-review"

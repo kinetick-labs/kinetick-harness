@@ -6,8 +6,8 @@
   - button "Add plugin"
   - button "Choose how to add a plugin"
 - heading "Built-in plugin settings" [level=3]
-- list:
-  - listitem:
+  - button "@fixture/bundle"
+  - button "kh-web-scaffold-defaults"
     - button "Inspect Subagents": Subagents
     - text: Set Subagent recursion depth, count, and models.
   - listitem:
@@ -23,46 +23,46 @@
     - button "Inspect Computer use": Computer use
     - text: Allow the agent to directly control applications on your computer.
     - switch "Enable computer use"
-- heading "Experimental plugins" [level=3]
-- button "More"
-- list:
-  - listitem:
+- heading "@fixture/bundle" [level=3]
+- text: v0.0.1
+- paragraph: Registry description for the fixture bundle.
+- status
     - button "Inspect Voice IN": Voice IN
     - text: "Experimental Sign in to Kinetick Account or configure API Key to use cloud-based transcription for recordings, or download local SenseVoice Model."
-    - status
+- tablist "@fixture/bundle":
     - switch "Enable Voice IN"
   - listitem:
     - button "Inspect Voice Read aloud": Voice Read aloud
     - text: "Experimental Sign in to Kinetick Account or configure API Key to enable Read aloud Assistant Reply. Uses Kinetick cloud speech synthesis, billed per character."
     - status
-    - switch "Enable Voice Read Aloud"
-  - listitem:
-    - button "Inspect CustomPlugin index": CustomPlugin index
-    - text: "Experimental Added 'Discover' Labels page on Plugin page to browse and install plugins from your added Plugin indexMedium."
+  - list:
+    - listitem:
+      - text: "@fixture/bundle Registry description for the fixture bundle."
+      - code: fixture-row
     - status
     - switch "Enable CustomPlugin index"
-  - listitem:
+    - listitem:
     - button "Inspect automatic authorization review": Automatic authorization review
-    - text: Experimental: Provides "Auto review" access mode - before each tool call, the model checks against your requirements. Approved calls run immediately; declined calls await your approval.
-    - status
+      - code: fixture-search
+      - code: "@fixture/bundle/search"
     - switch "Enable Automatic Authorization Review"
   - listitem:
-    - button "Inspect Change requests and Worktree": Change requests and Worktree
+    - listitem:
     - text: Experimental: In the Sessions sidebar, track Medium-related Code Change requests, supporting GitHub PRs and GitLab MRs: inspect check status, review comments, and code diffs, then submit suggested modifications to AgentResume for processing. Also inspect local changes using an isolated worktree for tasks. GitHub features require local machine installation of `gh` and sign-in. GitLab merge requests require local installation of `glab` and sign-in.
-    - status
-    - switch "Enable Change Requests and Worktree"
+      - code: fixture-review
+      - code: "@fixture/bundle/review"
   - listitem:
     - button "Inspect Connectors": Connectors
-    - text: Experimental: Added "Connectors" label on the "Plugin" page. You can inspect, install, and open official connectors.
+- complementary:
     - status
     - switch "Enable Connectors"
-- heading "Installed plugins" [level=3]
+  - definition: 0.0.1
 - list:
-  - listitem:
-    - button "Inspect @fixture/bundle": "@fixture/bundle"
+  - definition:
+    - code: file:{{fixtures}}/fixture-bundle
     - text: Registry description for the fixture bundle.
-    - status
-    - switch "Enable @fixture/bundle" [checked]
+  - definition:
+    - code: "@fixture/bundle"
   - listitem:
     - button "Inspect kh-web-scaffold-defaults": kh-web-scaffold-defaults
     - status

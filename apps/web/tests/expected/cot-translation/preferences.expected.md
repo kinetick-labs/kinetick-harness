@@ -1,5 +1,6 @@
 - button "Back to Experimental plugins": Experimental plugins
 - button "Uninstall Machine translation of reasoning" [disabled]: Uninstall
+- paragraph: When the agent outputs, expanded “thinking” lines are translated into your chosen language. Click “View original” to switch back to the original.
 - status
 - switch "Enable Machine translation of reasoning" [checked]
 - heading "Machine translation of reasoning" [level=3]
@@ -10,14 +11,14 @@
 - region "Details":
   - paragraph:
     - img "An expanded Think row translated from Chinese into English, with a View original button"
-- paragraph: Expanded reasoning is sent to the selected service. It may contain private code or conversation details.
-- paragraph: Bing and Google need no translation login or API key. Their anonymous endpoints may reject or limit requests.
+    - option "Bing" [selected]
+    - option "Google"
 - text: Translation service
 - combobox "Translation service":
   - option "Bing" [selected]
   - option "Google"
-- text: Target language
-- textbox "Target language":
+    - /placeholder: ""
+    - text: auto
   - /placeholder: ""
   - text: auto
 - paragraph: auto follows the UI language; language codes such as zh, en, and ja also work.
@@ -28,17 +29,25 @@
   - listitem:
     - text: Translation service Translate text and reuse translations saved in the session.
     - code: translator
-    - code: "@kinetick-labs/kh-experimental-translator"
-    - text: Running
+  - list:
+    - listitem:
     - switch "Enable component Translation service" [checked]
-  - listitem:
-    - text: Machine translation of reasoning Display expanded reasoning in another language using machine translation.
+      - code: translator
+      - code: "@kinetick-labs/kh-experimental-translator"
     - code: cot-translation
     - code: "@kinetick-labs/kh-experimental-client-ui-cot-translation"
-    - text: Running
+    - listitem:
     - switch "Enable component Machine translation of reasoning" [checked]
-- heading "Source" [level=4]
-- term: Code source
+      - code: cot-translation
+      - code: "@kinetick-labs/kh-experimental-client-ui-cot-translation"
 - definition: Built in
 - term: Current version
-- definition: {{version}}
+- complementary:
+  - heading "Version information" [level=4]
+  - term: Current version
+  - definition: {{version}}
+  - term: Code source
+  - definition: Built-in
+  - term: Package name
+  - definition:
+    - code: "@kinetick-labs/kh-experimental-cot-translation-bundle"

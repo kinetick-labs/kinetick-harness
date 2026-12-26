@@ -72,6 +72,16 @@
             - text: high
           - button "Delete level high"
           - button "Add level"
+            - option "off" [selected]
+            - option "minimal"
+            - option "medium"
+            - option "xhigh"
+            - option "max"
+          - textbox "off API value":
+            - /placeholder: Optional
+            - text: none
+          - button "Delete level off"
+          - button "Add level"
         - button "Add model"
       - region "Advanced settings":
         - button "Advanced settings" [expanded]
@@ -98,3 +108,9 @@
       - button "Cancel"
       - button "Apply"
   - button "Add model provider"
+  - region "Auxiliary model":
+    - heading "Auxiliary model" [level=3]
+    - paragraph: The auxiliary model generates session titles, automatic reviews, and other tasks. You can choose a model for each task in the corresponding plugin settings.
+    - text: Default auxiliary model
+    - button "Default auxiliary model": Auto
+    - button "Default auxiliary model · reasoning effort" [disabled]: Default

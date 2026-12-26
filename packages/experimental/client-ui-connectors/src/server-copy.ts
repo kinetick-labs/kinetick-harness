@@ -22,7 +22,7 @@ const TEMPLATES = {
     signOut: { title: 'Sign out of {name}?', body: 'This deletes the authorization of {name} that KH saved, so conversations can no longer use its tools.' },
     notice: { connected: '{name} connected', signedOut: 'Signed out of {name}' },
   },
-}
+} satisfies Record<'en', Templates>
 
 /**
  * Build the copy of one configured server's account in every language this file carries.

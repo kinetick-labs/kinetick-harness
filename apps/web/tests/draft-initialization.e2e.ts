@@ -9,7 +9,6 @@ import type { ClientModuleLoaderTarget } from '@kinetick-labs/kh-client-modules/
 import { formatSessionReferenceMention } from '@kinetick-labs/kh-session-reference'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, writeComposerDraft } from './support.ts'
-
 const SCREENSHOTS = fileURLToPath(new URL('../../../.artifacts/screenshots', import.meta.url))
 const FILE_NAME = 'notes Snow.md'
 const FILE_BODY = '# Draft reference preview\n\nUnsubmitted file reference: Snow 🧭.\n'
@@ -461,8 +460,8 @@ it('reads a legacy string from the existing conversation key and saves ordinary 
   expect(await composer(page).locator('[data-composer-chip]').count()).toBe(0)
   await composer(page).click()
   await page.keyboard.press(EDITOR_END)
-  await page.keyboard.insertText('，ResumeEdit')
-  await assertDraft(page, firstId, { text: `${legacy}，ResumeEdit`, references: [] })
+  await page.keyboard.insertText(', ResumeEdit')
+  await assertDraft(page, firstId, { text: `${legacy}, ResumeEdit`, references: [] })
   await assertUnsubmitted(scaffold, [firstId])
   expect(console.pageErrors).toEqual([])
   expect(console.warnings).toEqual([])

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
+import { createTestAgent, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, StreamChunk, UserMessage } from '@kinetick-labs/kh-llm'
@@ -39,7 +39,7 @@ async function harness(config: Config, script: ConstructorParameters<typeof Mock
   const adapter = new MockAdapter(script)
   ctx.llm.registerAdapter(['mock'], adapter)
   const fiber = await ctx.plugin(latestReminder, config)
-  const agent = await ctx.agentLoop.create(brandString<SessionId>('reminder'), { provider: 'mock', model: 'mock' })
+  const agent = await createTestAgent(ctx, brandString<SessionId>('reminder'), { provider: 'mock', model: 'mock' })
   return { ctx, adapter, agent, fiber }
 }
 

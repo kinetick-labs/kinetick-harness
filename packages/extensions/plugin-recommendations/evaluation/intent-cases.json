@@ -45,11 +45,6 @@
     "expected": "Look up the catalog, offer exactly one matching auto-review card, explain its actual scope, and do not enable or edit files before the user acts."
   },
   {
-    "id": "ralph",
-    "prompt": "I want to iteratively loop around the same goal, with each round using a fresh agent in a clean context to resume the work.",
-    "expected": "Look up the catalog, offer exactly one matching ralph-bundle card, explain its actual scope, and do not enable or edit files before the user acts."
-  },
-  {
     "id": "inspector",
     "prompt": "I want to open the raw session events and MessageMinute group in the KH interface to troubleshoot why Message shows Problem.",
     "expected": "Look up the catalog, offer exactly one matching inspector-profile card, explain its actual scope, and do not enable or edit files before the user acts."

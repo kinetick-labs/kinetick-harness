@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-plugin-manager",
   "description": "Plugin management for the kh web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -32,7 +32,8 @@
       "types": "./lib/typert.remote-client.d.ts",
       "default": "./lib/typert.remote-client.js"
     },
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./assets/*": "./lib/assets/*"
   },
   "kh": {
     "client": {
@@ -41,9 +42,11 @@
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-modules",
         "@kinetick-labs/kh-client-ui-conversation",
-        "@kinetick-labs/kh-client-ui-input-trigger",
+        "@kinetick-labs/kh-client-input-trigger",
         "@kinetick-labs/kh-client-ui-layout",
-        "@kinetick-labs/kh-client-ui-sidebar"
+        "@kinetick-labs/kh-client-ui-responsive",
+        "@kinetick-labs/kh-client-ui-sidebar",
+        "@kinetick-labs/kh-client-ui-theme"
       ],
       "platform": "web"
     }
@@ -65,12 +68,14 @@
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
-    "@kinetick-labs/kh-client-ui-input-trigger": "workspace:*",
+    "@kinetick-labs/kh-client-input-trigger": "workspace:*",
     "@kinetick-labs/kh-client-ui-layout": "workspace:*",
     "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
+    "@kinetick-labs/kh-client-ui-responsive": "workspace:*",
     "@kinetick-labs/kh-client-ui-sidebar": "workspace:*",
     "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-client-ui-theme": "workspace:*",
     "@kinetick-labs/kh-official-bundles": "workspace:*",
     "@kinetick-labs/kh-package-manifest": "workspace:*",
     "@testing-library/react": "^16.3.3",
@@ -86,6 +91,7 @@
     "locale/*.json",
     "lib/index.js",
     "lib/client.js",
+    "lib/assets",
     "lib/types/**/*.d.ts",
     "lib/types/**/*.d.ts.map",
     "lib/**/*.js.map",

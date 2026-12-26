@@ -14,6 +14,8 @@ export interface ProfilePnpmInvocation {
 /** Current profile facts; scheduling and mutation belong to their callers. */
 export interface ProfileContext {
   readonly name: string
+  /** Running kh release when provided by the launcher. */
+  readonly runtimeVersion?: string
   /** Packaged applications supply their bundled runtime instead of a PATH executable. */
   readonly packageManager?: ProfilePnpmInvocation
   readonly dir: string
@@ -45,14 +47,18 @@ export function readBundlePatches(binName: string, context: ProfileContext, init
   return profile.layers.flatMap(layer => layer.patches)
 }
 
+
 /** Read current bundle, user, and command-line overlay layers.
  * @param binName Diagnostic prefix for malformed or missing configuration.
  * @param context Data supplied by the profile launcher.
  * @param initialProfile Already loaded startup profile; omitted reads the current files.
+ * @param _warn - Optional diagnostic sink retained for launcher compatibility.
  * @returns Detached ordered patches; this function does not update the Loader.
  * @throws When a present patch file or any overlay file is missing, unreadable, or not a patch list.
  */
-export function readProfilePatches(binName: string, context: ProfileContext, initialProfile?: Profile): PatchOptions[] {
+export function readProfilePatches(
+  binName: string, context: ProfileContext, initialProfile?: Profile, _warn?: (message: string) => void,
+): PatchOptions[] {
   const patches = structuredClone([
     ...readBundlePatches(binName, context, initialProfile),
     ...(initialProfile?.patches ?? loadOptionalPatches(binName, context.patchPath) ?? []),

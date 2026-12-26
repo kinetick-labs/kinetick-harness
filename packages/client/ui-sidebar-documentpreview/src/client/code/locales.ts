@@ -1,4 +1,4 @@
-/** Locale-owned code renderer name and CodeBlock controls. */
+/** Locale-owned code document renderer title across shipped languages. */
 import type {} from '@kinetick-labs/kh-client-ui-slots/client'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
@@ -18,7 +18,7 @@ export const en = {
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
-  'title': 'コード',
+  title: 'コード',
   'copy': 'コピー',
   'copied': 'コピーしました',
 } satisfies Record<keyof typeof en, string>

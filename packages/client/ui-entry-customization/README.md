@@ -6,6 +6,8 @@ kind: "package-reference"
 # @kinetick-labs/kh-client-ui-entry-customization
 
 
+Desktop and Web interactions follow the [product analytics policy](../product-analytics/README.md).
+
 ## Summary
 
 Browse plugins and prepare a reviewable Creator draft from the More menus of the left sidebar, Conversation View tabs, and right-sidebar guide. The Web app loads this package by default. Each region draws its own More button; this package stores nothing.

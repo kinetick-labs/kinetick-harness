@@ -1,11 +1,16 @@
 /** Japanese package resources reach the real plugin manager through Host metadata and Client locale resolution. */
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { experimentalBundleDescription, saveFailureShot } from './support.ts'
 
-it('falls back to English plugin metadata while Japanese UI labels render', async () => {
+const { version: _autoReviewVersion } = JSON.parse(await readFile(
+  new URL('../../../packages/experimental/auto-review/package.json', import.meta.url), 'utf8',
+)) as { version: string }
+
+it('displays Japanese plugin titles and descriptions from package metadata', async () => {
   const resources: { scaffold?: WebScaffold; browser?: Browser } = {}
   onTestFinished(async () => {
     try { await resources.browser?.close() } finally { await resources.scaffold?.close() }

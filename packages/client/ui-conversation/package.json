@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-conversation",
   "description": "Target-neutral Conversation assembly, shell, composer, queue, and view navigation",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -30,7 +30,9 @@
     "client": {
       "inject": [
         "@kinetick-labs/kh-api-session-controller",
+        "@kinetick-labs/kh-client-commands",
         "@kinetick-labs/kh-client-file-upload",
+        "@kinetick-labs/kh-client-input-trigger",
         "@kinetick-labs/kh-client-locale",
         "@kinetick-labs/kh-client-ui-layout",
         "@kinetick-labs/kh-client-ui-renderer",
@@ -61,8 +63,10 @@
     "@kinetick-labs/kh-api-session-controller": "workspace:*",
     "@kinetick-labs/kh-api-workspace-controller": "workspace:*",
     "@kinetick-labs/kh-attachment": "workspace:*",
+    "@kinetick-labs/kh-client-commands": "workspace:*",
     "@kinetick-labs/kh-client-locale": "workspace:*",
     "@kinetick-labs/kh-client-file-upload": "workspace:*",
+    "@kinetick-labs/kh-client-input-trigger": "workspace:*",
     "@kinetick-labs/kh-client-store": "workspace:*",
     "@kinetick-labs/kh-client-test-runtime": "workspace:*",
     "@kinetick-labs/kh-client-ui-layout": "workspace:*",

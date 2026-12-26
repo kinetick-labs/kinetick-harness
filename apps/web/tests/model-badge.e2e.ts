@@ -4,13 +4,16 @@ import { LlmAdapter, type LlmModelBadge, type StreamChunk } from '@kinetick-labs
 import { parseModelListing } from '@kinetick-labs/kh-llm-deepseek'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
-
-const NAME = 'Kinetick-V4.1-Flash'
-const LONG_NAME = 'Kinetick model with a very long release and capability description that exceeds the selector width'
+import {
+  captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
+} from './scaffold.ts'
+import { writeComposerDraft, ZH_BROWSER_LOCALE } from './support.ts'
+const NAME = 'DeepSeek-V4.1-Flash'
+const LONG_NAME = 'DeepSeek model with a very long release and capability description that exceeds the selector width'
+const LONG_EFFORT = 'Extended deliberation with additional verification of the proposed solution'
 const FIXTURE = fileURLToPath(new URL('./fixtures/model-badge/session.v4.jsonl', import.meta.url))
 const EXPECTED = fileURLToPath(new URL('./expected/model-badge/models.expected.md', import.meta.url))
+const TEAM_EXPECTED = fileURLToPath(new URL('./expected/model-badge/team.expected.md', import.meta.url))
 const MODE = webSnapshotMode()
 
 /** Kinetick fixture declarations pass through the production wire decoder before replay. */
@@ -31,8 +34,11 @@ describe.skipIf(MODE === 'record')('web e2e: catalog model badges', () => {
       replayFixture: FIXTURE,
       replayProvidersOnly: true,
       replayProviders: [
-        { id: 'deepseek-account', name: 'Kinetick Account', models: [
-          listedModel('deepseek-flash', NAME, { text: ' 1017 ', tone: 'info' }),
+        { id: 'deepseek-account', name: 'DeepSeek Account', models: [
+          {
+            ...listedModel('deepseek-flash', NAME, { text: ' 1017 ', tone: 'info' }),
+            reasoningEfforts: ['High', 'Max', LONG_EFFORT], defaultReasoningEffort: 'High',
+          },
         ] },
         { id: 'deepseek-official', name: 'Kinetick', models: [
           listedModel('deepseek-flash', NAME, { text: { en: ' New ' }, tone: 'success' }),
@@ -82,6 +88,54 @@ describe.skipIf(MODE === 'record')('web e2e: catalog model badges', () => {
       await page.keyboard.press('Escape')
       await page.keyboard.press('Escape')
     }
+  })
+
+  it('keeps the Team icon visible and the send button clickable with a long effort name', async () => {
+    const trigger = page.getByRole('button', { name: /^Select model/ })
+    const menu = page.locator('[data-model-menu]')
+    const summary = menu.getByRole('menuitem', { name: /^Agent team collaboration/ })
+    const toggle = menu.getByRole('switch', { name: 'Enable agent team collaboration', disabled: false })
+    const effort = menu.getByRole('menuitem', { name: /^Reasoning effort/ })
+    await trigger.click()
+    await menu.getByRole('menuitem', { name: /^Model/ }).click()
+    await page.getByRole('menuitemradio', { name: `${NAME} 1017`, exact: true }).click()
+    await trigger.getByText('High', { exact: true }).waitFor()
+    await trigger.click()
+    await summary.click()
+    await toggle.click()
+    await expect.poll(() => trigger.getAttribute('aria-label')).toBe('Select model, current DeepSeek-V4.1-Flash · High · Team')
+    await toggle.press('Escape')
+    await effort.waitFor()
+    const enabled = await trigger.ariaSnapshot()
+    const settings = await captureStableAria(page, '[data-model-menu]', scaffold.workspaceCwd)
+
+    await effort.click()
+    await menu.getByRole('menuitemradio', { name: LONG_EFFORT, exact: true }).click()
+    await expect.poll(() => trigger.getAttribute('title')).toBe(`${NAME} · ${LONG_EFFORT} · Team`)
+    expect(await trigger.evaluate(button => button.scrollWidth <= button.clientWidth)).toBe(true)
+    expect(await trigger.getByText(LONG_EFFORT, { exact: true }).evaluate(text =>
+      text.clientWidth > 0 && text.scrollWidth > text.clientWidth && getComputedStyle(text).textOverflow === 'ellipsis')).toBe(true)
+    expect((await trigger.locator('svg[data-icon="dsw-icon-agents-outline-regular"]:visible').boundingBox())!.width).toBe(14)
+    const longEffort = await trigger.ariaSnapshot()
+    const input = page.locator('[data-composer-input]').first()
+    try {
+      await writeComposerDraft(page, input, 'Test draft')
+      await page.getByRole('button', { name: 'Send message', exact: true }).click({ trial: true })
+    } finally {
+      await writeComposerDraft(page, input, '')
+    }
+
+    await trigger.click()
+    await effort.click()
+    await menu.getByRole('menuitemradio', { name: 'High', exact: true }).click()
+    await menu.waitFor({ state: 'hidden' })
+    await trigger.click()
+    await summary.click()
+    await toggle.click()
+    await expect.poll(() => trigger.getAttribute('aria-label')).toBe('Select model, current DeepSeek-V4.1-Flash, reasoning effort High')
+    await trigger.click()
+    await compareOrRefreshGolden(TEAM_EXPECTED,
+      `## Enabled\n\n${enabled}\n${settings}\n\n## Long effort\n\n${longEffort}\n\n## Disabled\n\n${await trigger.ariaSnapshot()}`, MODE)
   })
 
   it('updates and clears badges in an already-open page and model menu', async () => {
@@ -140,7 +194,30 @@ describe.skipIf(MODE === 'record')('web e2e: catalog model badges', () => {
       const triggerName = trigger.getByText(LONG_NAME, { exact: true })
       expect(await triggerName.evaluate(node => node.scrollWidth > node.clientWidth && getComputedStyle(node).textOverflow === 'ellipsis')).toBe(true)
 
+      await trigger.click()
+      await page.getByRole('menuitem', { name: /^Agent team collaboration / }).click()
+      await page.getByRole('switch', { name: 'Enable agent team collaboration' }).click()
+      await expect.poll(() => trigger.getAttribute('aria-label')).toBe(`Select model, current ${LONG_NAME} · Team`)
+      await trigger.click()
+      await page.locator('[data-model-menu]').waitFor({ state: 'hidden' })
+      const teamIcon = trigger.locator('svg[data-icon="dsw-icon-agents-outline-regular"]:visible')
+      await expect.poll(() => teamIcon.count()).toBe(1)
+      expect((await teamIcon.boundingBox())!.width).toBeGreaterThan(0)
+      expect((await trigger.boundingBox())!.width).toBeLessThanOrEqual(360)
+      expect(await triggerName.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true)
+      const teamColor = await teamIcon.evaluate(node => getComputedStyle(node).color)
+      const sendColor = await page.getByRole('button', { name: 'Send message', exact: true })
+        .evaluate(node => getComputedStyle(node).backgroundColor)
+      expect(teamColor).toBe(sendColor)
+      const wideIconColors = await trigger.locator('svg[data-icon]:visible').evaluateAll(nodes =>
+        nodes.map(node => getComputedStyle(node).color))
+      expect(new Set(wideIconColors)).toEqual(new Set([teamColor]))
+
       await page.setViewportSize({ width: 390, height: 844 })
+      await expect.poll(() => triggerName.isVisible()).toBe(false)
+      const compactIcon = trigger.locator('svg[data-icon="dsw-icon-agents-outline-regular"]:visible')
+      await expect.poll(() => compactIcon.count()).toBe(1)
+      expect(await compactIcon.evaluate(node => getComputedStyle(node).color)).toBe(teamColor)
       await trigger.click()
       const current = page.getByRole('menuitem', { name: /^Model/ })
       const rootBadgeBox = (await current.getByText('Preview', { exact: true }).boundingBox())!

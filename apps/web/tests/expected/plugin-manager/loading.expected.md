@@ -7,8 +7,8 @@
   - button "Choose how to add a plugin" [disabled]
 - status "Reading plugins…"
 
-1680px: 4 rows; page/group headers, rows, icons and text line origins align within 0.1px
-1000px: 4 rows; page/group headers, rows, icons and text line origins align within 0.1px
-Loading: header actions disabled; action spaces are empty 36×20 areas, with no switch placeholders
-Loaded: skeleton removed; header actions enabled
-Motion: 13 opacity-only pulses, 2000ms; reduced motion stops all pulses
+1680px: page header and welcome artwork, title, and hint retain their bounds within 0.5px and DOM identity
+1000px: page header and welcome artwork, title, and hint retain their bounds within 0.5px and DOM identity
+Loading: header actions disabled; sidebar skeleton announces loading; the default welcome is visible without a detail skeleton
+Loaded: sidebar skeleton removed; header actions enabled; no automatic selection; the same welcome remains
+Motion: sidebar opacity-only pulses, 2000ms; reduced motion stops sidebar pulses

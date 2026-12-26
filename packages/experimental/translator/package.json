@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-translator",
   "description": "Machine translation with reusable Session results",
-  "version": "0.2.3-alpha.6",
+  "version": "0.4.0-alpha.2",
   "publishConfig": {
     "access": "public"
   },
@@ -37,7 +37,6 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@kinetick-labs/kh-brand": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "peerDependencies": {
@@ -45,12 +44,11 @@
     "@kinetick-labs/kh-timeout": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-credentials": "workspace:*",
-    "@kinetick-labs/kh-launch-environment": "workspace:*"
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
@@ -58,14 +56,13 @@
     "@kinetick-labs/kh-timeout": "workspace:*",
     "@kinetick-labs/kh-util-values": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
+    "@kinetick-labs/kh-session-data": "workspace:*",
     "@kinetick-labs/kh-session-store": "workspace:*",
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-persistence-jsonl": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@kinetick-labs/kh-credentials": "workspace:*",
     "@kinetick-labs/kh-launch-environment": "workspace:*",
-    "@kinetick-labs/kh-llm-deepseek": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",
     "@kinetick-labs/kh-llm-deepseek-account": "workspace:*",
     "@kinetick-labs/kh-deepseek-account": "workspace:*",
@@ -74,6 +71,8 @@
     "@kinetick-labs/kh-session-query-sqlite": "workspace:*",
     "@kinetick-labs/kh-deepseek-auth": "workspace:*",
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
-    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*"
+    "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
+    "@kinetick-labs/kh-brand": "workspace:*",
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*"
   }
 }

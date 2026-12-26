@@ -22,8 +22,8 @@ permissions:
 env:
   # CI runs must never report to the production telemetry endpoint baked
   # into apps/cli/cordis.yml (AppCLIEntry disables the row when set).
-  # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
-  KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  # Legacy TypeScript 6 compiler switch (docs/development.md#typescript-project-layout).
+  KH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.KH_LEGACY_TYPESCRIPT_COMPILER }}
 
 jobs:
   e2e:

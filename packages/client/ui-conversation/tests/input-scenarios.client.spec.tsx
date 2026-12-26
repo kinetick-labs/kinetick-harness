@@ -19,10 +19,10 @@ import {
 } from 'lexical'
 import type { SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
-import { InputTriggerService } from '@kinetick-labs/kh-client-ui-input-trigger/client'
+import { InputTriggerService } from '@kinetick-labs/kh-client-input-trigger/client'
 import type {
   ClientSessionContext, SubmitEnvelope,
-} from '@kinetick-labs/kh-client-ui-input-trigger/client'
+} from '@kinetick-labs/kh-client-input-trigger/client'
 import type {
   CommandClaim, PickOutcome, SubmitAttachment, SubmitOutcome,
 } from '../src/client/contract/input.ts'
@@ -179,6 +179,7 @@ async function scopedBench(register?: (inputTriggers: InputTriggerService) => vo
     inputActions: shell.actions,
     keyboard: shell,
     addFiles: () => null,
+    resumeQueue: undefined,
     useFileUploads: bindSnapshotSelector(createSnapshotStore({})),
     retryFileUpload: undefined,
     registerFileIntake: createComposerFileIntake(),

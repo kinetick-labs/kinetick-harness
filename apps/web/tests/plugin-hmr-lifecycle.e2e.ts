@@ -153,9 +153,8 @@ export function apply(ctx) {
     expect(upgraded, JSON.stringify(upgraded)).toMatchObject({ application: 'applied' })
     await traced(['stop:v1', 'start:v2'])
     // The page reads the upgrade from the Host's change announcement.
-    await panel.getByRole('button', { name: `Inspect ${NAME}`, exact: true }).click()
-    await panel.getByText('v2.0.0', { exact: true }).waitFor({ timeout: 10_000 })
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
+    await panel.getByRole('button', { name: NAME, exact: true }).click()
+    await detail.getByText('v2.0.0', { exact: true }).waitFor({ timeout: 10_000 })
   }, 90_000)
 
   it('stops the running version and names the load error when the upgrade cannot load, then applies the fix', async () => {

@@ -20,3 +20,9 @@
       - button "Edit Acme Gateway (acme-gateway)" [disabled]: Edit
       - button "Delete Acme Gateway (acme-gateway)" [disabled]: Delete
   - button "Add model provider" [disabled]
+  - region "Auxiliary model":
+    - heading "Auxiliary model" [level=3]
+    - paragraph: The auxiliary model generates session titles, automatic reviews, and other tasks. You can choose a model for each task in the corresponding plugin settings.
+    - text: Default auxiliary model
+    - button "Default auxiliary model" [disabled]: Auto
+    - button "Default auxiliary model · reasoning effort" [disabled]: Default

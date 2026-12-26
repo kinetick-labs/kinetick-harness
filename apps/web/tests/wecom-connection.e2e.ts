@@ -109,13 +109,13 @@ describe.skipIf(process.platform === 'win32')('web e2e: WeCom plugin authorizati
     expect(opened.map(popup => popup.url())).toEqual([qrUrl(1), qrUrl(2)])
     await section.getByText('Ask the agent to use WeCom directly in a conversation.', { exact: true }).waitFor({ timeout: 10_000 })
     await page.getByText('WeCom authorized', { exact: true }).waitFor({ timeout: 10_000 })
-    await section.getByText('BindBots：bot-e2e-1', { exact: true }).waitFor({ timeout: 10_000 })
+    await section.getByText('BindBots: bot-e2e-1', { exact: true }).waitFor({ timeout: 10_000 })
 
     // Changing the bot asks first, then runs the same QR-code binding; the stand-in reports the next bot afterwards.
     await rm(join(binDir, 'qr-visited'))
     await section.getByRole('button', { name: 'Change bot', exact: true }).click()
     await page.getByRole('dialog', { name: 'Change the bot?' }).getByRole('button', { name: 'Change bot', exact: true }).click()
-    await section.getByText('BindBots：bot-e2e-2', { exact: true }).waitFor({ timeout: 20_000 })
+    await section.getByText('BindBots: bot-e2e-2', { exact: true }).waitFor({ timeout: 20_000 })
     expect(await section.getAttribute('data-connector-account')).toBe('connected')
     expect(opened.map(popup => popup.url())).toEqual([qrUrl(1), qrUrl(2), qrUrl(3)])
     expect(tripwire.pageErrors).toEqual([])

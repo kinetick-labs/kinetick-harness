@@ -1,7 +1,7 @@
 /**
- * A remote server added on its Connectors tab page is an MCP server row of the profile patch whose token stays in
- * credentials: the row follows its switch, the manager probes with the stored token, and the removal deletes both.
- * The server's page stands in place of the Plugins page's title and tabs, under the crumb back to the Connectors tab.
+ * A remote server added from the Connectors section's `+` header action is an MCP server row of the profile patch
+ * whose token stays in credentials: the row follows its sidebar switch, the manager probes with the stored token,
+ * and removal deletes both.
  */
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -10,18 +10,16 @@ import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { startHttpMcpFixture, type HttpMcpFixture } from '../../../packages/mcp/mcp-client/tests/http-fixture.ts'
 import { launchWebScaffold, type WebScaffold } from './scaffold.ts'
-import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
-
+import { ZH_BROWSER_LOCALE } from './support.ts'
 const BUNDLE = '@kinetick-labs/kh-client-ui-connectors'
 const ROW = 'mcp-server-fixture'
-
 /** One item of a profile patch: an override that names a row, or the rows the patch adds. */
 interface PatchItem {
   readonly id?: string
   readonly insert?: readonly { readonly id: string }[]
 }
 
-it('opens a server\'s page under the Plugins page\'s crumb, adds a remote server with a bearer token as a server row, switches the row off and on, tests it with the stored token, and removes the row and the token', async () => {
+it('opens the new server form from the Connectors section `+` button, adds a remote server with a bearer token, switches it off and on, replaces the token, tests it, and removes the row and token', async () => {
   const owned: { scaffold?: WebScaffold; browser?: Browser; fixture?: HttpMcpFixture } = {}
   onTestFinished(async () => {
     try { await owned.browser?.close() } finally {

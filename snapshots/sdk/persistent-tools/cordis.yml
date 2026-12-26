@@ -96,10 +96,6 @@
   name: '@kinetick-labs/kh-tool-subagent'
   disabled: true
 
-- id: tool-workflow
-  name: '@kinetick-labs/kh-tool-workflow'
-  disabled: true
-
 - id: tool-todo
   name: '@kinetick-labs/kh-tool-todo'
   disabled: true
@@ -114,6 +110,9 @@
 
 - id: plan-mode
   name: '@kinetick-labs/kh-plan-mode'
+  disabled: true
+
+- id: progress-updates
   disabled: true
 
 - id: system-prompt

@@ -9,6 +9,7 @@ it.each([
     [`macos-${arch}-unnotarized-debug-1.0.0-42-2${suffix}`, 'skipped notarization'])),
   ['windows-x64-unsigned-1.0.0-42-2.zip', 'unsigned'],
   ['windows-x64-unsigned-1.0.0-42-2', 'unsigned'],
+  ['windows-x64-unsigned-1.0.0-42-2', 'Unsigned'],
 ])('rejects %s from paginated artifact metadata with rebuilding instructions', (name, reason) => {
   const paths: string[] = []
   expect(() => preflightDesktopPublish('owner/repo', { package_run_id: '42' }, (path, paginate) => {

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { ClientSessionContext, InputTriggerSource } from '@kinetick-labs/kh-client-ui-input-trigger/client'
+import type { ClientSessionContext, InputTriggerSource } from '@kinetick-labs/kh-client-input-trigger/client'
 import { Context } from '@deepseek-ai/cordis'
 import type { BundleInfo, RemoteFailure } from '@kinetick-labs/kh-api-remotes/client'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'

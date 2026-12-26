@@ -2,8 +2,10 @@
   - region "Environment":
     - heading "Environment" [level=2]:
       - button "Environment" [expanded]
-    - text: workspace {{cwd}} feat Project directory
+    - text: workspace
     - button "Local changes · 4 files, Added 4 lines, Deleted 1 line": Local changes · 4 files
+    - text: workspace {{cwd}} feat Project directory
+    - button "Local changes · 4 files, 4 additions, 1 deletion": Local changes · 4 files
     - text: +4 −1
     - button "Local changes actions"
   - region "Change requests":
@@ -12,8 +14,8 @@
     - text: "1"
     - list:
       - listitem:
-        - button "Change requestsStatus：Needs attention Add the pull request panel":
-          - img "Change requestsStatus：Needs attention"
+        - button "Change requestsStatus: Needs attention Add the pull request panel":
+          - img "Change requestsStatus: Needs attention"
           - text: Add the pull request panel
         - text: "#7"
         - button "Action #7"

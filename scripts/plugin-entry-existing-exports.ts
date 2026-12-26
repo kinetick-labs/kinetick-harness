@@ -10,7 +10,7 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-acp-app': ['ACP_APP_STARTUP_SERVICE'],
   '@kinetick-labs/kh-action-cards': ['isPluginStopping'],
   '@kinetick-labs/kh-agent': [
-    'AgentModel', 'agentCarrier', 'agentEvents', 'assembleContextFor', 'emitAgentEvent', 'foldConsumedWork',
+    'AgentModel', 'agentEvents', 'assembleContextFor', 'emitAgentEvent', 'foldConsumedWork',
     'foldConsumedWorkForEvent', 'installModelSelection', 'modelSelectionProjectionDefinition',
   ],
   '@kinetick-labs/kh-agent-instructions': [
@@ -68,9 +68,6 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   ],
   '@kinetick-labs/kh-experimental-forge': ['changeRequestKey'],
   '@kinetick-labs/kh-experimental-inspector': ['resolveInspectorOptions', 'startInspector'],
-  '@kinetick-labs/kh-experimental-worktree': [
-    'CREATED_RECORD', 'createdWorktreeSchema', 'generatedWorktreeName', 'worktreeProjection',
-  ],
   '@kinetick-labs/kh-goal': [
     'GOAL_CHANGE_VERSION', 'GoalId', 'applyGoalProjection', 'decodeGoalChange', 'foldGoal', 'goalChangeRef',
     'goalProjectionDefinition',
@@ -171,11 +168,11 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
   '@kinetick-labs/kh-storage-json': ['JsonStorageBackend'],
   '@kinetick-labs/kh-storage-sqlite': ['STORAGE_SQLITE_SCHEMA_VERSION', 'SqliteStorageBackend'],
   '@kinetick-labs/kh-subagent': [
-    'AssistantOutputFold', 'NO_START_CAPABILITIES', 'ROOT_AGENT_NAME', 'STRUCTURED_OUTPUT_TOOL',
+    'AssistantOutputFold', 'NO_START_CAPABILITIES', 'ROOT_AGENT_NAME',
     'SUBAGENT_DESCRIPTOR_VERSION', 'SubagentRunId', 'appendDelegatedPolicyOverrides', 'applyChildComposition',
     'assertPositiveFinite', 'assertSubagentMaxDepth', 'assertUsableCwd', 'captureDelegatedPolicyOverrides',
     'childSessionMeta', 'delegationDepthOf', 'finalAssistantOutput', 'foldSubagentDescriptor',
-    'parentAgentOptionsForDelegation', 'resolveChildAgentOptions', 'resolveChildDepth', 'settleRunResult',
+    'resolveChildAgentOptions', 'resolveChildDepth', 'settleRunResult',
     'snapshotSubagentDescriptor', 'subprocessRunHandle',
   ],
   '@kinetick-labs/kh-system-prompt': [
@@ -235,7 +232,6 @@ export const EXISTING_PLUGIN_ENTRY_EXPORTS = {
     'WEB_SEARCH_DEEPSEEK_SETTINGS_NAMESPACE',
   ],
   '@kinetick-labs/kh-webhook': ['WebhookDeliveryId', 'WebhookRuleId', 'WebhookSourceId'],
-  '@kinetick-labs/kh-workflow-ptc': ['materializeFromRealm', 'validateMeta'],
   '@kinetick-labs/kh-workspace': [
     'WorkspaceId', 'realpathNormalize', 'workspaceDomainSpec', 'workspaceDomainState', 'workspaceRecord',
   ],

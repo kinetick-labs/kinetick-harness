@@ -39,8 +39,12 @@ function catalog() {
 }
 
 function props(decision?: { phase: string; data?: ActionCardFields }, details: RecommendationDetails = available, store = catalog()) {
+  const isConnector = details.status === 'installable' || (details.status === 'available' && details.connector)
   return {
-    proposal, decision: decision === undefined ? undefined : { cardId, action: ACTION, ...decision },
+    proposal: isConnector ? { ...proposal, details: { name: '@kinetick-labs/kh-feishu' } } : proposal,
+    reportFailure: vi.fn(), connected: vi.fn(() => true), subscribeReset: () => () => {},
+    useConnectorPreview: vi.fn<PluginCardProps['useConnectorPreview']>(() => details.status === 'installable' ? undefined : vi.fn()),
+    decision: decision === undefined ? undefined : { cardId, action: ACTION, ...decision },
     sessionId: brandString<SessionId>('session-1'), fallback: <p>frame fallback</p>,
     summary: <><strong>{proposal.title}</strong><FoldedText text={proposal.brief} expandLabel="Show" collapseLabel="Collapse" /></>,
     Folded: FoldedText, act: vi.fn<Act>(async () => ({ status: 'settled', decision: { cardId, action: ACTION, phase: 'enabled' } })),
@@ -62,6 +66,10 @@ function description(element: HTMLElement) {
   return element.getAttribute('aria-describedby')?.split(' ').map(id => document.getElementById(id)?.textContent)
 }
 
+function buttonLabels() {
+  return screen.getAllByRole('button').map(button => button.getAttribute('aria-label') ?? button.textContent)
+}
+
 it('keeps every dictionary aligned', () => {
   for (const dictionary of [ja, es, fr, de, ru, pt]) expect(Object.keys(dictionary).sort()).toEqual(Object.keys(en).sort())
 })
@@ -75,6 +83,20 @@ it('asks for install-script permission in the words the Plugins page uses in eve
       [page.installApprovalDescription, page.installApprovalConsequence, page.installApprovalCaution].join(separator))
     expect(dictionary.approveBuilds).toBe(page.installApproveAndRetry.replace(/\.$/, ''))
   }
+})
+
+it('shows decorative artwork inside the details target and falls back if the image fails', async () => {
+  const icon = 'data:image/svg+xml,%3Csvg/%3E'
+  await shown(props(undefined, { ...available, icon }))
+  const details = screen.getByRole('button', { name: 'View details: Session search' })
+  const image = within(details).getByAltText('')
+  expect(image.getAttribute('src')).toBe(icon)
+  expect(image.getAttribute('width')).toBe('30')
+  expect(image.getAttribute('height')).toBe('30')
+  fireEvent.error(image)
+  expect(within(details).queryByAltText('')).toBeNull()
+  expect(details.querySelector('svg')?.getAttribute('width')).toBe('30')
+  expect(details.querySelector('svg')?.getAttribute('height')).toBe('30')
 })
 
 it('shows the catalog title and description as one details target with the official badge, and enables only on click', async () => {
@@ -131,20 +153,32 @@ it('names no status for a phase it does not know, and offers no action', async (
 })
 
 it.each([
-  [{ phase: 'failed' }, en.failed, undefined],
-  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, en.failed, en['version-error']],
-  [{ phase: 'failed', data: { errorCode: 'operation-error' } }, en.failed, en['management-error']],
-  [{ phase: 'unconfirmed' }, en.unconfirmed, undefined],
+  [{ phase: 'failed' }, undefined, undefined],
+  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, undefined, zh['version-error']],
+  [{ phase: 'failed', data: { errorCode: 'operation-error' } }, undefined, undefined],
+  [{ phase: 'unconfirmed' }, zh.unconfirmed, undefined],
 ] as const)('offers a retry after %j', async (decision, status, alert) => {
   const value = props(decision)
   await shown(value)
-  expect(screen.getByRole('status').textContent).toBe(status)
+  expect(value.reportFailure).not.toHaveBeenCalled()
+  expect(screen.queryByRole('status')?.textContent).toBe(status)
   expect(screen.queryByRole('alert')?.textContent).toBe(alert)
   fireEvent.click(screen.getByRole('button', { name: 'Retry enabling' }))
   await waitFor(() => { expect(value.act).toHaveBeenCalledWith('enable') })
 })
 
-it('shows a plugin already selected in Plugins as enabled without actions', async () => {
+it.each([
+  ['operation-error', ['enableFailedToast']],
+  ['incompatible-version', []],
+] as const)('reports a retry result once unless it needs inline recovery (%s)', async (errorCode, messages) => {
+  const value = props({ phase: 'failed' })
+  value.act.mockResolvedValue({ status: 'settled', decision: { cardId, action: ACTION, phase: 'failed', data: { errorCode } } })
+  await shown(value)
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retry enable' })) })
+  expect(value.reportFailure.mock.calls.flat()).toEqual(messages)
+})
+
+it('omits the activation source and enable actions for an already selected plugin', async () => {
   await shown(props(undefined, { ...available, enabled: true }))
   expect(screen.getByRole('status').textContent).toBe(en['already-enabled'])
   expect(screen.queryByRole('button', { name: 'Enable' })).toBeNull()
@@ -158,10 +192,7 @@ it.each([
   ['offline', en['lookup-failed']],
 ] as const)('offers Not now and a retry of the lookup, but not Enable, after the lookup answers %j', async (answer, message) => {
   const value = props()
-  value.describe = vi.fn<Describe>(async () => available).mockImplementationOnce(async () => {
-    if (answer === 'offline') throw new Error('offline')
-    return answer
-  })
+  value.describe.mockResolvedValueOnce(answer)
   await shown(value)
   expect(screen.getByRole('alert').textContent).toBe(message)
   const details = screen.getByRole('button', { name: 'View details: Search old sessions' })
@@ -177,9 +208,9 @@ it.each([
   await waitFor(() => { expect(value.act).toHaveBeenCalledExactlyOnceWith('dismiss') })
 })
 
-it('keeps the recorded outcome of an enabled card whose plugin has left the catalog', async () => {
+it('keeps a settled card without an enabled badge when the plugin leaves the catalog', async () => {
   await shown(props({ phase: 'enabled' }, { status: 'refused', reason: 'unavailable' }))
-  expect(screen.getByRole('status').textContent).toBe(en.enabled)
+  expect(screen.queryByRole('status')).toBeNull()
   expect(screen.queryByRole('alert')).toBeNull()
   expect(screen.getByRole('button', { name: 'View details: Search old sessions' })).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull()
@@ -195,9 +226,8 @@ it('holds the description and action lines while the first catalog lookup is pen
   const details = screen.getByRole('button', { name: 'View details: Search old sessions' })
   expect(within(details).getByText('Search old sessions')).toBeTruthy()
   expect(description(details)).toBeUndefined()
-  expect(container.querySelectorAll('button span > span')).toHaveLength(1)
-  expect(screen.getByText('Available in all conversations when enabled')).toBeTruthy()
-  for (const name of ['Not now', 'Enable']) expect(screen.getByRole('button', { name }).hasAttribute('disabled')).toBe(true)
+  expect(details.querySelector('span[id] > span')?.textContent).toBe('')
+  for (const name of [zh.dismiss, zh.enable]) expect(screen.getByRole('button', { name }).hasAttribute('disabled')).toBe(true)
   await act(async () => { lookup.resolve(available) })
   expect(body!.hasAttribute('aria-busy')).toBe(false)
   expect(within(screen.getByRole('button', { name: 'View details: Session search' })).getByText('Search past conversations')).toBeTruthy()
@@ -229,11 +259,80 @@ it('renders a remembered plugin at once on a later card while refusals and lost 
   expect(within(screen.getByRole('button', { name: 'View details: Session search' })).getByText('Search past conversations')).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Enable' }).hasAttribute('disabled')).toBe(false)
   await act(async () => { lookup.resolve({ ...available, enabled: true }) })
-  expect(screen.getByRole('status').textContent).toBe(en['already-enabled'])
+  expect(screen.queryByRole('status')).toBeNull()
   cleanup()
   await shown(props(undefined, { status: 'refused', reason: 'unavailable' }, shared))
   expect(screen.getByRole('alert').textContent).toBe(en.unavailable)
   expect(screen.queryByRole('button', { name: 'Enable' })).toBeNull()
+})
+
+it.each([undefined, 'enabled', 'dismissed'])('keeps only safe connector navigation after a lost read (%s)', async (phase) => {
+  const shared = catalog()
+  await shown(props(undefined, connector, shared))
+  cleanup()
+  const value = props(phase ? { phase } : undefined, connector, shared)
+  value.describe.mockResolvedValue(undefined)
+  await shown(value)
+  expect(screen.getByText('Use Feishu Docs')).toBeTruthy()
+  expect(buttonLabels()).toEqual(phase === 'dismissed' ? ['View details: Feishu'] : ['View details: Feishu', zh.connect])
+  if (phase !== 'dismissed') {
+    fireEvent.click(screen.getByRole('button', { name: zh.connect }))
+    expect(value.openDetails).toHaveBeenCalledOnce()
+  }
+  expect(value.act).not.toHaveBeenCalled()
+})
+
+it('keeps an unconfirmed action visible when the follow-up lookup is refused during reload', async () => {
+  await shown(props({ phase: 'unconfirmed' }, { status: 'refused', reason: 'closing' }))
+  expect(screen.getByRole('alert').textContent).toBe(zh.unconfirmed)
+  expect(screen.queryByText(zh.closing)).toBeNull()
+  expect(screen.getByRole('button', { name: zh.retryLookup })).toBeTruthy()
+})
+
+it.each([true, false])('shows only the proposal identity without a cached lookup or a reply (throws: %s)', async (throws) => {
+  const value = props()
+  if (throws) value.describe.mockRejectedValue(new Error('connection reset'))
+  else value.describe.mockResolvedValue(undefined)
+  await shown(value)
+  expect(screen.getByText(proposal.title)).toBeTruthy()
+  expect(screen.getByText(zh.official)).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(screen.queryByRole('button')).toBeNull()
+})
+
+it.each([
+  [zh.install, 'installFailedToast'],
+  [zh.approveBuilds, 'installFailedToast'],
+  [zh.dismiss, 'dismissFailedToast'],
+  [zh.enable, 'enableFailedToast'],
+  [zh.retry, 'enableFailedToast'],
+] as const)('preserves %s offline and reports a click without sending it', async (label, key) => {
+  const details = label === zh.enable || label === zh.retry ? available : installable
+  const retry = label === zh.retry ? { phase: 'failed' } : undefined
+  const decision = label === zh.approveBuilds ? { phase: 'failed', data: { pendingBuilds: BUILDS } } : retry
+  const value = props(decision, details)
+  value.connected.mockReturnValue(false)
+  value.describe.mockResolvedValue(undefined)
+  value.catalog.set({ [value.proposal.details.name]: details })
+  await shown(value)
+  const before = buttonLabels()
+  fireEvent.click(screen.getByRole('button', { name: label }))
+  expect(value.reportFailure).toHaveBeenCalledExactlyOnceWith(key)
+  expect(value.act).not.toHaveBeenCalled()
+  expect(buttonLabels()).toEqual(before)
+  expect(screen.queryByRole('alert')).toBeNull()
+  if (label === zh.approveBuilds) expect(screen.getByRole('listitem').textContent).toBe(BUILDS[0])
+})
+
+it('keeps installable artwork and actions after a lost read', async () => {
+  const shared = catalog()
+  await shown(props(undefined, installable, shared))
+  cleanup()
+  const value = props(undefined, installable, shared)
+  value.describe.mockResolvedValue(undefined)
+  await shown(value)
+  expect(screen.getByText('Use Feishu Docs, messages, and other authorized features in the conversation.')).toBeTruthy()
+  expect(buttonLabels()).toEqual([zh.dismiss, zh.install])
 })
 
 it('shows only the frame fallback when the card names no plugin', () => {
@@ -246,10 +345,9 @@ it('shows only the frame fallback when the card names no plugin', () => {
 })
 
 it.each([
-  [undefined, en.transport],
-  [{ status: 'refused', reason: 'access-denied' }, en['access-denied']],
-  [{ status: 'refused', reason: 'read-only' }, en.unavailable],
-  [{ status: 'unconfirmed', reason: 'closing' }, en.closing],
+  [{ status: 'refused', reason: 'access-denied' }, zh['access-denied']],
+  [{ status: 'refused', reason: 'read-only' }, zh.unavailable],
+  [{ status: 'unconfirmed', reason: 'closing' }, zh.unconfirmed],
 ] as const)('explains an unsuccessful click: %j', async (result, message) => {
   const value = props()
   value.act = vi.fn<Act>(async () => result)
@@ -258,9 +356,86 @@ it.each([
   expect((await screen.findByRole('alert')).textContent).toBe(message)
 })
 
-it('treats a lost reply as unconfirmed rather than failed', async () => {
+it('clears a local refusal only after a successful reconnect lookup without replaying the action', async () => {
   const value = props()
-  value.act = vi.fn<Act>(async () => { throw new Error('connection reset') })
+  const subscribeReset = vi.fn<PluginCardProps['subscribeReset']>(() => () => {})
+  value.act.mockResolvedValue({ status: 'refused', reason: 'access-denied' })
+  await shown({ ...value, subscribeReset })
+  const reset = subscribeReset.mock.calls[0]![0]
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh.enable })) })
+  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  value.describe.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ status: 'refused', reason: 'closing' })
+  await act(async () => { reset() })
+  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  await act(async () => { reset() })
+  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  await act(async () => { reset() })
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(screen.getByRole('button', { name: zh.enable }).hasAttribute('disabled')).toBe(false)
+  expect(value.describe).toHaveBeenCalledTimes(5)
+  expect(value.act).toHaveBeenCalledTimes(1)
+})
+
+it.each([true, false])('keeps a repeated refusal across reconnect (lookup finishes first: %s)', async (lookupFirst) => {
+  const value = props()
+  const subscribeReset = vi.fn<PluginCardProps['subscribeReset']>(() => () => {})
+  const lookup = Promise.withResolvers<RecommendationDetails>()
+  await shown({ ...value, subscribeReset })
+  value.act.mockResolvedValue({ status: 'refused', reason: 'access-denied' })
+  const enable = screen.getByRole('button', { name: zh.enable })
+  await act(async () => { fireEvent.click(enable) })
+  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+  value.describe.mockReturnValueOnce(lookup.promise)
+  await act(async () => { subscribeReset.mock.calls[0]![0]() })
+  const action = Promise.withResolvers<ActionCardResult>()
+  value.act.mockReturnValueOnce(action.promise)
+  await act(async () => {
+    fireEvent.click(enable)
+    if (lookupFirst) lookup.resolve(available)
+    action.resolve({ status: 'refused', reason: 'access-denied' })
+    if (!lookupFirst) lookup.resolve(available)
+  })
+  expect(screen.getByRole('alert').textContent).toBe(zh['access-denied'])
+})
+
+it.each([
+  [{ status: 'refused', reason: 'access-denied' }, 'access-denied'],
+  [{ status: 'unconfirmed', reason: 'closing' }, 'unconfirmed'],
+] as const)('keeps the version warning and announces a new %s outcome once', async (result, key) => {
+  const value = props({ phase: 'failed', data: { errorCode: 'incompatible-version' } })
+  value.act.mockResolvedValue(result)
+  await shown(value)
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: zh.retry })) })
+  expect(value.reportFailure).toHaveBeenCalledExactlyOnceWith(key)
+  expect(screen.getByRole('alert').textContent).toBe(zh['version-error'])
+})
+
+it.each([[zh.enable, true], [zh.enable, false], [zh.dismiss, false]] as const)('reads once after a reload refusal without replaying %s (recovered: %s)', async (label, recovered) => {
+  const value = props(undefined, { ...connector, enabled: false })
+  value.act.mockResolvedValue({ status: 'refused', reason: 'closing' })
+  await shown(value)
+  const lookup = Promise.withResolvers<RecommendationDetails | undefined>()
+  value.describe.mockReturnValueOnce(lookup.promise)
+  vi.useFakeTimers()
+  try {
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: label })) })
+    expect(screen.getByRole('button', { name: zh.enable }).hasAttribute('disabled')).toBe(true)
+    await act(async () => { lookup.resolve(recovered ? connector : undefined) })
+    await act(async () => { await vi.runAllTimersAsync() })
+    expect(value.describe).toHaveBeenCalledTimes(2)
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(buttonLabels()).toContain(recovered ? zh.connect : zh.enable)
+    expect(value.act).toHaveBeenCalledTimes(1)
+    expect(value.reportFailure).toHaveBeenCalledExactlyOnceWith('closing')
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it.each([true, false])('reports a lost reply once without assuming failure (throws: %s)', async (throws) => {
+  const value = props()
+  if (throws) value.act.mockRejectedValue(new Error('connection reset'))
+  else value.act.mockResolvedValue(undefined)
   await shown(value)
   fireEvent.click(screen.getByRole('button', { name: 'Enable' }))
   expect((await screen.findByRole('alert')).textContent).toBe(en.transport)
@@ -274,6 +449,7 @@ it('shows a connector the profile does not hold by its copied text without a det
   expect(screen.getByText('Feishu')).toBeTruthy()
   expect(screen.getByText('Use Feishu documents, messages, and other authorized features in conversations.')).toBeTruthy()
   expect(screen.queryByText(proposal.title)).toBeNull()
+  expect(screen.getByAltText('').getAttribute('src')).toBe(installable.icon)
   expect(screen.queryByText(proposal.brief)).toBeNull()
   expect(container.querySelector('[aria-busy]')).toBeNull()
   expect(screen.queryByRole('status')).toBeNull()
@@ -285,6 +461,7 @@ it('shows a connector the profile does not hold by its copied text without a det
   expect(screen.getByRole('button', { name: 'Installing…' }).hasAttribute('disabled')).toBe(true)
   expect(screen.getByRole('button', { name: 'Not now' }).hasAttribute('disabled')).toBe(true)
   await act(async () => { pending.resolve({ status: 'settled', decision: { cardId, action: ACTION, phase: 'failed' } }) })
+  expect(value.reportFailure).toHaveBeenCalledExactlyOnceWith('installFailedToast')
   expect(value.openDetails).not.toHaveBeenCalled()
 })
 
@@ -304,13 +481,13 @@ it('lists the install scripts a failed installation reported and allows them on 
 })
 
 it.each([
-  [{ phase: 'failed', data: { errorCode: 'unexpected-package' } }, en['install-failed'], undefined],
-  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, en['install-failed'], en['version-error']],
-  [{ phase: 'unconfirmed' }, en.unconfirmed, undefined],
+  [{ phase: 'failed', data: { errorCode: 'unexpected-package' } }, zh['install-failed'], undefined],
+  [{ phase: 'failed', data: { errorCode: 'incompatible-version' } }, undefined, zh['version-error']],
+  [{ phase: 'unconfirmed' }, zh.unconfirmed, undefined],
 ] as const)('offers to install again after %j', async (decision, status, alert) => {
   const value = props(decision, installable)
   await shown(value)
-  expect(screen.getByRole('status').textContent).toBe(status)
+  expect(screen.queryByRole('status')?.textContent).toBe(status)
   expect(screen.queryByRole('alert')?.textContent).toBe(alert)
   expect(screen.queryByRole('list')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Install and enable' }))
@@ -329,7 +506,7 @@ it.each([
   expect(screen.getByRole('status').parentElement).toBe(connect.closest('footer'))
   expect(screen.getAllByRole('button').map(button => button.textContent)).toEqual(['FeishuUse Feishu documents', 'Connect account'])
   fireEvent.click(connect)
-  expect(value.openDetails).toHaveBeenCalledExactlyOnceWith('official-search')
+  expect(value.openDetails).toHaveBeenCalledExactlyOnceWith('@kinetick-labs/kh-feishu')
   expect(value.act).not.toHaveBeenCalled()
 })
 
@@ -338,6 +515,7 @@ it('looks the plugin up again after an action whose recorded decision stays fail
   await shown(value)
   expect(screen.getByText('Use Feishu documents, messages, and other authorized features in conversations.')).toBeTruthy()
   // The allowed scripts let the installation land, but the connector failed to start, so the decision is failed again.
+  value.useConnectorPreview.mockReturnValue(vi.fn())
   value.describe.mockResolvedValue(connector)
   value.act.mockResolvedValue({ status: 'settled', decision: { cardId, action: ACTION, phase: 'failed', data: { errorCode: 'operation-error' } } })
   fireEvent.click(screen.getByRole('button', { name: 'Allow these scripts and retry' }))

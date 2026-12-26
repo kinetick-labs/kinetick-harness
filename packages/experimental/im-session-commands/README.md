@@ -8,7 +8,7 @@ kind: "package-reference"
 
 ## Summary
 
-Execute slash commands in IM chats without sending the command text to the model. `/stop` cancels running turns bound to the chat, `/clear` and `/new` reset the session whose home is the chat to a fresh context, `/status` reports session identity, model, run state, queued messages, and last activity age, `/help` lists available commands, and configured passthrough commands such as `/compact` run against the `kh` command registry. The plugin registers at the head of the `im/message` waterfall, replies directly in the chat, and forwards non-command messages to the next listener. Privileged commands can be restricted to configured administrator user ids.
+Execute slash commands in IM chats without sending the command text to the model. `/stop` cancels running turns for the current chat and its source dispatcher, `/clear` and `/new` reset `resettable` sessions targeting the chat, `/status` reports session identity, model, state, queue, and activity age, `/help` lists commands, and passthrough commands such as `/compact` run via `ctx.commands`. Because threads are child chats, commands naturally scope to the current chat or thread. The plugin prepends to `im/message`, replies directly, and restricts privileged commands to configured admins.
 
 ## Table of Contents
 
@@ -76,7 +76,7 @@ The plugin handles a message only when `message.addressed` is `true` and `messag
 
 `SessionCommands` coordinates four services: `ctx.im` (session lookup, `stop`, and `reset`), `ctx.commands` (passthrough command listing and execution), `ctx.agents` (live agent status and inbox queue inspection), and `ctx.storageDomain` (the `im_session_commands` domain). Execution is serialized per `message.key`. Command receipts follow a two-phase `pending` → side effects → `done` lifecycle in `im_session_commands`: before running side-effecting work (`/stop`, `/clear`, `/new`, or a `passthrough` command), `SessionCommands` persists a `pending` receipt with the target session list, then runs the command (passing a message-keyed `operationId` and `expectedGeneration` on resets so re-running an unsettled `/clear` or `/new` neither advances a later generation nor resets twice), and settles the receipt to `done` with the reply text before calling `event.reply` and returning `{ kind: 'handled', by: 'session-commands', sessions }`. If a passthrough `execute()` returns `undefined`, the `pending` receipt is rolled back so retries still pass through. If a retry or restart re-enters `im/message`, a `done` receipt is replayed directly without recomputing, while an interrupted `pending` receipt is settled to `done` with the `interrupted` reply without re-running side effects; both `done` and `pending` receipts expire after `retentionMs`.
 
-Target sessions are selected from `ctx.im.sessions.forChat(chat)`: if the message arrived in a thread and at least one session bound to the chat is confined to that thread (`binding.thread === message.thread.id`), only those thread-bound sessions are targeted; otherwise all sessions bound to the chat are targeted. `/clear` and `/new` further filter targets to sessions where `binding.home === true` and `resettable` includes `record.owner`.
+Because threads are modeled as separate child chats, `ctx.im.sessions.forChat(chat)` directly returns the sessions whose default `chat` equals `message.chat.key` (whether a top-level chat or a child thread chat). `/clear`, `/new`, `/status`, and passthrough commands target those sessions, with `/clear` and `/new` further filtering to records whose `owner` is listed in `resettable`. `/stop` targets those sessions plus the admitting source's dispatcher session (`im:dispatcher:<source id>`) when active, so `/stop` works from any chat served by a multi-chat dispatcher even when that chat is not the dispatcher's default `chat`.
 
 ### Source map
 
@@ -117,9 +117,9 @@ Independent for built-in commands: they start no model request, and a reset only
 The following constraints apply to `@kinetick-labs/kh-im-session-commands`:
 
 - **Group commands require addressing the bot** — an unaddressed `/stop` in a group chat is ignored by this plugin and passed to downstream listeners.
-- **`/stop` cancels all running sessions targeted in the chat or thread** — it does not accept a session id or task number argument to stop a single session selectively.
+- **`/stop` cancels all running sessions targeted in the chat** — it stops every running session whose default `chat` is the current chat (or thread chat) as well as the source's active dispatcher session, and does not accept a session id or task number argument to stop one selectively.
 - **`/clear` and `/new` are identical** — both reset the session generation immediately without archiving or exporting the prior transcript.
-- **Only `resettable` owners are reset** — with the default `resettable: ['dispatcher']`, sessions owned by other plugins are not reset by `/clear` or `/new`. The shared dispatcher session's home is the first chat it heard, so only that chat can reset it.
+- **Only `resettable` owners are reset** — with the default `resettable: ['dispatcher']`, sessions owned by other plugins are not reset by `/clear` or `/new`. A shared dispatcher session's default `chat` is the first chat it heard, so only that chat can reset it.
 - **Resetting a session changes its `sessionId`** — any background tasks started by the previous `sessionId` remain linked to the old id and will not appear in the new session's `task_list`.
 - **`/status` requires a `home` session** — if no session is marked `home: true` for the chat, `/status` responds `No active sessions in this chat.`; for sessions with agents not loaded in memory, `queued` shows `0`.
 - **Unregistered `passthrough` names fall through** — if a command name in `passthrough` is not registered in `ctx.commands`, the message is passed to downstream routing strategies as regular text.
