@@ -10208,6 +10208,9 @@ importers:
       '@kinetick-labs/kh-exec-host':
         specifier: workspace:*
         version: link:../../experimental/exec-host
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-fs':
         specifier: workspace:*
         version: link:../../fs/fs
@@ -10241,6 +10244,9 @@ importers:
       '@kinetick-labs/kh-system-prompt':
         specifier: workspace:*
         version: link:../../core/system-prompt
+      '@kinetick-labs/kh-tool-exec-host':
+        specifier: workspace:*
+        version: link:../../experimental/tool-exec-host
       '@kinetick-labs/kh-tool-fs':
         specifier: workspace:*
         version: link:../../fs/tool-fs
@@ -10665,6 +10671,9 @@ importers:
       '@kinetick-labs/kh-brand':
         specifier: workspace:*
         version: link:../../util/brand
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-fs-local':
         specifier: workspace:*
         version: link:../../fs/fs-local
@@ -10689,6 +10698,9 @@ importers:
       '@kinetick-labs/kh-system-prompt':
         specifier: workspace:*
         version: link:../../core/system-prompt
+      '@kinetick-labs/kh-tool-exec-host':
+        specifier: workspace:*
+        version: link:../../experimental/tool-exec-host
       '@kinetick-labs/kh-tool-registry-native':
         specifier: workspace:*
         version: link:../../core/tool-registry-native
@@ -15676,6 +15688,136 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
+
+  packages/experimental/tool-exec-host:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      '@kinetick-labs/kh-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@kinetick-labs/kh-session-store':
+        specifier: workspace:*
+        version: link:../../core/session-store
+      zod:
+        specifier: 4.6.6
+        version: 4.6.6
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/cordis-plugin-include':
+        specifier: workspace:~
+        version: link:../../../vendor/include
+      '@deepseek-ai/cordis-plugin-loader':
+        specifier: workspace:~
+        version: link:../../../vendor/loader
+      '@kinetick-labs/kh-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@kinetick-labs/kh-agent-loop-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/agent-loop-testkit
+      '@kinetick-labs/kh-attachment-local':
+        specifier: workspace:*
+        version: link:../../attachment/attachment-local
+      '@kinetick-labs/kh-bash-local':
+        specifier: workspace:*
+        version: link:../../shell/bash-local
+      '@kinetick-labs/kh-exec-host':
+        specifier: workspace:*
+        version: link:../exec-host
+      '@kinetick-labs/kh-exec-host-local':
+        specifier: workspace:*
+        version: link:../exec-host-local
+      '@kinetick-labs/kh-experimental-worktree':
+        specifier: workspace:*
+        version: link:../worktree
+      '@kinetick-labs/kh-fs':
+        specifier: workspace:*
+        version: link:../../fs/fs
+      '@kinetick-labs/kh-fs-local':
+        specifier: workspace:*
+        version: link:../../fs/fs-local
+      '@kinetick-labs/kh-fs-observation-policy':
+        specifier: workspace:*
+        version: link:../../fs/fs-observation-policy
+      '@kinetick-labs/kh-jobs-local':
+        specifier: workspace:*
+        version: link:../../jobs/jobs-local
+      '@kinetick-labs/kh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@kinetick-labs/kh-loader-smoke':
+        specifier: workspace:*
+        version: link:../../test-support/loader-smoke
+      '@kinetick-labs/kh-ptc-runtime':
+        specifier: workspace:*
+        version: link:../../ptc-runtime/ptc-runtime
+      '@kinetick-labs/kh-sandbox':
+        specifier: workspace:*
+        version: link:../../sandbox/sandbox
+      '@kinetick-labs/kh-sandbox-local':
+        specifier: workspace:*
+        version: link:../../sandbox/sandbox-local
+      '@kinetick-labs/kh-sandbox-policy':
+        specifier: workspace:*
+        version: link:../../sandbox/sandbox-policy
+      '@kinetick-labs/kh-scope':
+        specifier: workspace:*
+        version: link:../../core/scope
+      '@kinetick-labs/kh-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@kinetick-labs/kh-session-data-persisted':
+        specifier: workspace:*
+        version: link:../../session/session-data-persisted
+      '@kinetick-labs/kh-session-projection':
+        specifier: workspace:*
+        version: link:../../session/session-projection
+      '@kinetick-labs/kh-shell-env':
+        specifier: workspace:*
+        version: link:../../shell/shell-env
+      '@kinetick-labs/kh-subprocess':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess
+      '@kinetick-labs/kh-subprocess-local':
+        specifier: workspace:*
+        version: link:../../subprocess/subprocess-local
+      '@kinetick-labs/kh-system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+      '@kinetick-labs/kh-tool-bash':
+        specifier: workspace:*
+        version: link:../../shell/tool-bash
+      '@kinetick-labs/kh-tool-fs':
+        specifier: workspace:*
+        version: link:../../fs/tool-fs
+      '@kinetick-labs/kh-tool-fs-search':
+        specifier: workspace:*
+        version: link:../../fs/tool-fs-search
+      '@kinetick-labs/kh-tool-jobs':
+        specifier: workspace:*
+        version: link:../../jobs/tool-jobs
+      '@kinetick-labs/kh-tool-registry-native':
+        specifier: workspace:*
+        version: link:../../core/tool-registry-native
+      '@kinetick-labs/kh-tool-registry-ptc':
+        specifier: workspace:*
+        version: link:../../core/tool-registry-ptc
+      '@kinetick-labs/kh-tool-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/tool-testkit
+      '@kinetick-labs/kh-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+      '@kinetick-labs/kh-working-directory':
+        specifier: workspace:*
+        version: link:../../session/working-directory
+      '@kinetick-labs/kh-working-directory-context':
+        specifier: workspace:*
+        version: link:../../context/working-directory-context
 
   packages/experimental/tool-session-query:
     dependencies:
@@ -21643,6 +21785,9 @@ importers:
       '@kinetick-labs/kh-brand':
         specifier: workspace:*
         version: link:../../util/brand
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-llm':
         specifier: workspace:*
         version: link:../../llm/llm
@@ -21664,6 +21809,9 @@ importers:
       '@kinetick-labs/kh-skill-filesystem':
         specifier: workspace:*
         version: link:../skill-filesystem
+      '@kinetick-labs/kh-tool-exec-host':
+        specifier: workspace:*
+        version: link:../../experimental/tool-exec-host
       '@kinetick-labs/kh-tool-registry-native':
         specifier: workspace:*
         version: link:../../core/tool-registry-native

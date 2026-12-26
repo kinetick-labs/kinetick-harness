@@ -6,6 +6,7 @@
 
 import type {} from '@kinetick-labs/kh-working-directory'
 import type {} from '@kinetick-labs/kh-exec-host-policy'
+import type {} from '@kinetick-labs/kh-tool-exec-host'
 import { createHash } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
@@ -106,7 +107,9 @@ export function apply(ctx: Context, config: Config = {}): void {
   // host-switch decision is taken once, so a list recorded while the lookup awaits changes neither the filter
   // nor the rendered directory of its results.
   const lookupFor = async (agent: Agent, signal: AbortSignal): Promise<SkillLookup> => {
-    const canSwitch = ctx.get('execHostPolicy')?.canSwitchHosts(agent.session)
+    const execHostPolicy = ctx.get('execHostPolicy')
+    const toolExecHosts = ctx.get('toolExecHosts')
+    const canSwitch = execHostPolicy?.canSwitchHosts(agent.session) ?? toolExecHosts?.allowHostSwitch
     // Without the service nothing reports a switch, so no host is treated as the agent's only machine.
     const switchable = canSwitch === true
     const hostIsOnlyMachine = canSwitch === false
@@ -128,8 +131,9 @@ export function apply(ctx: Context, config: Config = {}): void {
     if (base === undefined) return {}
     if (base.kind !== 'directory') return { resourceBase: { ...base } }
     const execHostPolicy = ctx.get('execHostPolicy')
-    if (!lookup.switchable || execHostPolicy === undefined) return { resourceBase: { kind: 'directory', path: base.path } }
-    return { resourceBase: { kind: 'directory', path: base.path, host: base.host ?? execHostPolicy.localAlias } }
+    const localAlias = execHostPolicy?.localAlias ?? ctx.get('toolExecHosts')?.localAlias
+    if (!lookup.switchable || localAlias === undefined) return { resourceBase: { kind: 'directory', path: base.path } }
+    return { resourceBase: { kind: 'directory', path: base.path, host: base.host ?? localAlias } }
   }
 
   const skillTool = defineTool({

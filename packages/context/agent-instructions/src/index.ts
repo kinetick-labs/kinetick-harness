@@ -15,6 +15,7 @@ import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { Session, UserMessage } from '@kinetick-labs/kh-session'
 import type { ToolHostTarget, ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@kinetick-labs/kh-tools'
 import type {} from '@kinetick-labs/kh-exec-host-policy'
+import type {} from '@kinetick-labs/kh-tool-exec-host'
 import { Config, resolveConfig, workspaceBaselineIdentity, type ResolvedConfig } from './config.ts'
 import { executionHostHomeFiles, loadBaselineInstructionSet, type ExecutionHostFiles } from './files.ts'
 import { trimmedInstructionDigest } from './digest.ts'
@@ -241,10 +242,12 @@ export function apply(ctx: Context, config: Config): void {
     if (prepared === undefined) instructionVersions.delete(agent.session)
     // While the model can switch hosts, headings name the host of each instruction file.
     const execHostPolicy = ctx.get('execHostPolicy')
-    const canSwitchHosts = execHostPolicy?.canSwitchHosts(agent.session)
+    const toolExecHosts = ctx.get('toolExecHosts')
+    const canSwitchHosts = execHostPolicy?.canSwitchHosts(agent.session) ?? toolExecHosts?.allowHostSwitch
+    const localAlias = execHostPolicy?.localAlias ?? toolExecHosts?.localAlias
     let hosts: InstructionHosts | undefined
-    if (execHostPolicy !== undefined && canSwitchHosts === true) {
-      hosts = { userGlobal: execHostPolicy.localAlias, project: host?.id ?? execHostPolicy.localAlias }
+    if (localAlias !== undefined && canSwitchHosts === true) {
+      hosts = { userGlobal: localAlias, project: host?.id ?? localAlias }
     }
     const touchedPaths = touches.filter(touch => inCheckout(touch, host)).map(touch => touch.path)
     const cwd = host === undefined ? await ctx.workingDirectory.ensure(agent, signal) : host.cwd

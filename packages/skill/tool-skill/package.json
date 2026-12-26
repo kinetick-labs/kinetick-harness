@@ -53,6 +53,8 @@
     "@kinetick-labs/kh-skill": "workspace:*",
     "@kinetick-labs/kh-skill-filesystem": "workspace:*",
     "@kinetick-labs/kh-tool-registry-native": "workspace:*",
+    "@kinetick-labs/kh-exec-host-policy": "workspace:*",
+    "@kinetick-labs/kh-tool-exec-host": "workspace:*",
     "@kinetick-labs/kh-tool-testkit": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~",

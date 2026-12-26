@@ -9,6 +9,7 @@ import type { Agent } from '@kinetick-labs/kh-agent'
 import { scopeOf } from '@kinetick-labs/kh-scope'
 import type {} from '@kinetick-labs/kh-system-prompt'
 import type {} from '@kinetick-labs/kh-exec-host-policy'
+import type {} from '@kinetick-labs/kh-tool-exec-host'
 import { WorkingDirectoryError } from '@kinetick-labs/kh-working-directory'
 
 /** Cordis plugin name. */
@@ -43,7 +44,8 @@ export function apply(ctx: Context, config?: Config): void {
   const text = (agent: Agent): string => {
     let directory = ctx.workingDirectory.get(agent.session)
     // While the model cannot switch hosts, a selected execution host is the Agent's only machine.
-    if (ctx.get('execHostPolicy')?.canSwitchHosts(agent.session) === false) directory = ctx.workingDirectory.host(agent.session)?.cwd ?? directory
+    const canSwitchHosts = ctx.get('execHostPolicy')?.canSwitchHosts(agent.session) ?? ctx.get('toolExecHosts')?.allowHostSwitch
+    if (canSwitchHosts === false) directory = ctx.workingDirectory.host(agent.session)?.cwd ?? directory
     return `Current working directory: ${JSON.stringify(directory)}.`
   }
   ctx.systemPrompt.context({

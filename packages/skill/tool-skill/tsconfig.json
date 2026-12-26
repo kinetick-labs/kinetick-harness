@@ -37,6 +37,9 @@
     },
     {
       "path": "../../experimental/exec-host-policy"
+    },
+    {
+      "path": "../../experimental/tool-exec-host"
     }
   ]
 }
