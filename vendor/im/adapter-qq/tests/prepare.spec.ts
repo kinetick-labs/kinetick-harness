@@ -146,7 +146,7 @@ describe('uploadResource', () => {
     expect(calls[0]!.url).toBe('https://api.sgroup.qq.com/v2/users/DD8246C68EC19CAF8D2AA76941180EA4/files')
   })
 
-  it('fetches any other source and sends it as base64 file_data', async () => {
+  it('fetches any other source and sends it as base64 file_data with file_name', async () => {
     const { bot, calls } = await mount()
     const fetched: string[] = []
     const signal = new AbortController().signal
@@ -157,7 +157,7 @@ describe('uploadResource', () => {
     ctx.signal = signal
     const resolved = await uploadResource(bot, new ResourceRef('image', 'data:image/png;base64,aGk='), GROUP, ctx)
     expect(fetched).toEqual(['data:image/png;base64,aGk='])
-    expect(calls[0]!.data).toEqual({ file_type: 1, file_data: 'aGk=', srv_send_msg: false })
+    expect(calls[0]!.data).toEqual({ file_type: 1, file_data: 'aGk=', file_name: 'image.png', srv_send_msg: false })
     // The upload carries the cancellation of the prepare stage.
     expect(calls[0]!.signal).toBeDefined()
     expect(resolved.key).toBe('FILE_INFO')

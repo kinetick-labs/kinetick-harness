@@ -74,8 +74,13 @@ export function keyboardButton(el: Element<'button'>, label: string): QqKeyboard
   const shown = truncateLabel(label)
   const visited = attrs.visitedLabel !== undefined ? clampVisitedLabel(attrs.visitedLabel) : shown
   const button: QqKeyboardButton = {
-    render_data: { label: shown, visited_label: shown, style: STYLE[attrs.theme ?? 'default'] ?? 0 },
-    action: { type: 0, permission: { type: 2 }, data: '', unsupport_tips: `${label}(This button is not supported in the current QQ version)` },
+    render_data: { label: shown, visited_label: visited, style: STYLE[attrs.theme ?? 'default'] ?? 0 },
+    action: {
+      type: 0,
+      permission: wirePermission(attrs.permission),
+      data: '',
+      unsupport_tips: `${label}(This button is not supported in the current QQ version)`,
+    },
   }
   const action = button.action!
   switch (attrs.type) {

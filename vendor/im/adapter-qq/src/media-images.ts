@@ -260,7 +260,7 @@ export function isMediaImageQuotaError(error: unknown): boolean {
   const isHttpError = status >= 400 && status < 600
   if (!isHttpError && (error.code === undefined || error.code === 0)) return false
   const combined = `${error.message} ${extractBodyText(error.body)}`
-  if (status === 429 && /rate\s*limit|qps|too\s+many\s+requests/i.test(combined) && !/limit|quota|100|image/i.test(combined)) {
+  if (status === 429 && /rate\s*limit|qps|too\s+many\s+requests/i.test(combined) && !/quota|100|image/i.test(combined)) {
     return false
   }
   return /limit|quota|exceed|100|max|image/i.test(combined)
