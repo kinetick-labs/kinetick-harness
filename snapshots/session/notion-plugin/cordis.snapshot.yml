@@ -5,8 +5,6 @@
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
 
-  disabled: true
-
 - id: session-title-llm
   disabled: true
 

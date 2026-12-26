@@ -15,7 +15,6 @@
   disabled: true
 - id: llm-deepseek
   disabled: true
-  disabled: true
 - id: tool-web
   config:
     search: false

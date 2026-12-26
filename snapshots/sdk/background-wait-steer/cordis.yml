@@ -13,9 +13,6 @@
     root: !!js khHomePath('sessions')
     compression: none
 
-  config:
-    enabled: false
-
 - id: session-title-llm
   disabled: true
 

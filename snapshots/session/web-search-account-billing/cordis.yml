@@ -8,8 +8,6 @@
 - id: llm-deepseek-account
   disabled: true
 
-  disabled: true
-
 - insert:
     - id: web-search-billing-fixture
       name: './web-search-billing-fixture.mjs'

@@ -4,8 +4,6 @@
   name: '@kinetick-labs/kh-llm-deepseek-api-key'
   disabled: true
 
-  disabled: true
-
 - insert:
     - id: llm-replay
       name: '@kinetick-labs/kh-llm-replay'
