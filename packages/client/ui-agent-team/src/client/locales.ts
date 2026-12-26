@@ -3,40 +3,10 @@
 /** Locale namespace owned by the Agent teamwork Web UI. */
 export const NS = 'agent-team'
 
-/** Simplified Chinese dictionary and key source. */
-export const zh = {
-  'command.title': '智能体团队协作',
-  'command.running': '执行中',
-  'command.done': '已完成',
-  'command.failed': '执行失败',
-  'command.failedReason': '执行失败：{reason}',
-  'mode.label': '开启智能体团队协作',
-  'mode.on': '开启',
-  'mode.off': '关闭',
-  'mode.description': '通过共享任务板协调多个智能体的分工与进度，复杂任务表现更佳，token 开销也相应更高。',
-  'mode.failed': '无法确认智能体团队协作设置已保存，请重试：{message}',
-  'mode.defaultFailed': '本次会话已切换，无法确认新会话的默认值是否已保存',
-  'disable.title': '确认关闭智能体团队协作？',
-  'disable.description': '对话过程中关闭智能体团队协作，将停止共享任务工具和团队协调指令。',
-  'disable.warning': '关闭后可能影响缓存复用、增加后续 token 用量与开销，并影响当前任务的协作效果。',
-  'disable.cancel': '取消',
-  'disable.confirm': '确认关闭',
-  'disable.close': '关闭',
-  failure: '任务记录无效：{message}',
-  tasks: '共享任务',
-  owner: '负责人',
-  unowned: '未分配',
-  'hover.owner': '负责人：{name}',
-  blocked: '被依赖阻塞',
-  'status.pending': '待处理',
-  'status.in_progress': '进行中',
-  'status.completed': '已完成',
-} satisfies Record<string, string>
 
 /** Agent teamwork locale key union. */
-export type TeamKey = keyof typeof zh
+export type TeamKey = keyof typeof en
 
-/** English dictionary checked against the Chinese key set. */
 export const en = {
   'command.title': 'Agent teamwork',
   'command.running': 'Running',
@@ -66,35 +36,6 @@ export const en = {
   'status.completed': 'Completed',
 } satisfies Record<TeamKey, string>
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'command.title': 'エージェント連携',
-  'command.running': '実行中',
-  'command.done': '完了',
-  'command.failed': '実行失敗',
-  'command.failedReason': '実行失敗: {reason}',
-  'mode.label': 'エージェント連携を有効にする',
-  'mode.on': 'オン',
-  'mode.off': 'オフ',
-  'mode.description': '共有タスクボードで複数のエージェントの分担と進捗を調整します。複雑なタスクでより良い結果が得られますが、その分トークンのコストも高くなります。',
-  'mode.failed': 'エージェント連携の設定が保存されたことを確認できませんでした。再試行してください: {message}',
-  'mode.defaultFailed': 'このセッションの設定は変更されました。新しいセッションの既定値が保存されたか確認できません。',
-  'disable.title': 'エージェント連携を無効にしますか？',
-  'disable.description': '会話中にエージェント連携を無効にすると、共有タスクツールとチーム調整用の指示の使用が停止されます。',
-  'disable.warning': '無効にすると、キャッシュの再利用に影響し、その後のトークン使用量や費用が増加する可能性があります。また、現在のタスクでの連携に影響する可能性があります。',
-  'disable.cancel': 'キャンセル',
-  'disable.confirm': '無効にする',
-  'disable.close': '閉じる',
-  'failure': '保存されたタスクレコードが無効です: {message}',
-  'tasks': '共有タスク',
-  'owner': 'オーナー',
-  'unowned': 'オーナーなし',
-  'hover.owner': '担当：{name}',
-  'blocked': '依存関係によりブロック中',
-  'status.pending': '保留中',
-  'status.in_progress': '進行中',
-  'status.completed': '完了',
-} satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {

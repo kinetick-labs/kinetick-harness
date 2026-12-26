@@ -24,21 +24,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  launcher: 'NodeJS インスペクターと Host CPU キャプチャ',
-  launcherUnread: 'NodeJS インスペクターと Host CPU キャプチャ、未確認 {count} 件',
-  heading: 'キャプチャ済みのストール',
-  empty: 'キャプチャ済みのストールはありません',
-  loading: 'キャプチャを読み込み中',
-  failed: 'キャプチャを読み込めませんでした',
-  refresh: '更新',
-  openPanel: 'NodeJS インスペクターを開く',
-  capturedAt: '{date} {time}',
-  date: '{year}年{month}月{day}日',
-  time: '{hour}:{minute}:{second}',
-  milliseconds: 'ms',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

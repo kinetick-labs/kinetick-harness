@@ -6,7 +6,6 @@ export const NS = 'claude-code-mods'
 /** Mods band locale key union. */
 export type ModsBandKey = keyof typeof en
 
-/** English dictionary checked against the Chinese key set. */
 export const en = {
   band: 'Claude Code mods',
   pressing: 'Working…',
@@ -15,13 +14,6 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'band': 'Claude Code の改造',
-  'pressing': '実行中…',
-  'press.failed': 'ボタンが失敗しました: {message}',
-  'press.stale': 'そのボタンは以前の描画のものです。バンドは更新されました',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

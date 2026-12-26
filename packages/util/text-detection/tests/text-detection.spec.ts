@@ -7,7 +7,7 @@ describe('isBinary', () => {
   it.each([
     ['empty content', new Uint8Array(0), false],
     ['ASCII text', encode('one\ntwo\n'), false],
-    ['multi-byte UTF-8 text', encode('中文 and émoji 🙂'), false],
+    ['multi-byte UTF-8 text', encode('é and émoji 🙂'), false],
     ['bytes that are not UTF-8 but hold no NUL', Uint8Array.of(0xff, 0xfe, 0x61), false],
     ['a NUL byte at the start', Uint8Array.of(0, 0x61), true],
     ['a NUL byte between text bytes', Uint8Array.of(0x61, 0, 0x62), true],
@@ -35,7 +35,7 @@ describe('isBinary', () => {
 
 describe('decodeText', () => {
   it('returns the text of UTF-8 content', () => {
-    expect(decodeText(encode('one\r\ntwo\n中文 🙂'))).toBe('one\r\ntwo\n中文 🙂')
+    expect(decodeText(encode('one\r\ntwo\né 🙂'))).toBe('one\r\ntwo\né 🙂')
     expect(decodeText(new Uint8Array(0))).toBe('')
   })
 

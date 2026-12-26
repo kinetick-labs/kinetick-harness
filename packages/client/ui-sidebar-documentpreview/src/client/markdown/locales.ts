@@ -3,7 +3,6 @@
 /** Markdown namespace keys. */
 export type MarkdownPreviewKey = keyof typeof en
 
-/** English labels, paired with the Chinese key set. */
 export const en = {
   'viewer.label': 'Markdown',
   'summary.title': 'Context summary',
@@ -21,15 +20,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'viewer.label': 'Markdown',
-  'summary.title': 'コンテキストの要約',
-  'summary.expired': 'このプレビューは利用できなくなりました。以前のウィンドウで開いた内容は再読み込み後に保持されません。',
-  'code.copy': 'コピー',
-  'code.copied': 'コピーしました',
-  'footnotes': '脚注',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

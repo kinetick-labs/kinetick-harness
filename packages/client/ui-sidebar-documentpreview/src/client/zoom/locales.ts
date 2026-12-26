@@ -14,15 +14,6 @@ export const zoomEn = {
 export type ZoomLocaleKey = keyof typeof zoomEn
 
 
-/** Japanese copy, checked against the English keys. */
-export const zoomJa = {
-  'zoomControls': 'ズーム操作',
-  'zoomMenu': 'ズームを選択',
-  'zoomOut': '縮小',
-  'zoomIn': '拡大',
-  'zoomFitWidth': '幅に合わせる',
-  'zoomValue': '{percent}%',
-} satisfies Record<keyof typeof zoomEn, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

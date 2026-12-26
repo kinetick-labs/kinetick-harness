@@ -7,7 +7,7 @@ import { bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { ExecHostMark, type ExecHostMarkProps } from '../src/client/ExecHostMark.tsx'
 import type { ExecHostListStatus } from '../src/client/hosts.ts'
-import { en, zh, type ExecHostLocaleKey } from '../src/client/locales.ts'
+import { en, type ExecHostLocaleKey } from '../src/client/locales.ts'
 import type { ExecHostOptionHost } from '../src/types.ts'
 
 beforeEach(() => {
@@ -107,8 +107,8 @@ it('states the host once in the control\'s name, whole, whatever the row leaves 
   // The visible name is hidden from assistive technology, so the name reads the statement and then the control's own label.
   expect(screen.getByRole('button', { name: 'Runs on Build machine Choose workspace' })).toBeTruthy()
   cleanup()
-  renderMark(ON_BUILD, { dictionary: zh })
-  expect(screen.getByRole('button', { name: '在 Build machine 上运行 Choose workspace' })).toBeTruthy()
+  renderMark(ON_BUILD, { dictionary: en })
+  expect(screen.getByRole('button', { name: 'Runs on Build machine Choose workspace' })).toBeTruthy()
 })
 
 it('is content of the control\'s one button: nothing in it takes focus or a click of its own', () => {

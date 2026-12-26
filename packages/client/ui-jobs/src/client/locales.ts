@@ -3,7 +3,6 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'job'
 
-/** English dictionary, key-identical to the Chinese source of truth. */
 export const en = {
   'list.aria': 'Background jobs',
   'hover.title.bash': 'Bash job',
@@ -32,38 +31,10 @@ export const en = {
   'terminal.expandAria': 'Expand {n} collapsed output lines',
 }
 
-/** Key domain of the `job` namespace (zh is the source of truth). */
+/** Key domain of the `job` namespace (en is the source of truth). */
 export type JobKey = keyof typeof en
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'list.aria': 'バックグラウンドジョブ',
-  'hover.title.bash': 'Bash ジョブ',
-  'hover.title.pwsh': 'PowerShell ジョブ',
-  'hover.title.other': '{kind} ジョブ',
-  'status.running': '実行中',
-  'status.stopping': '停止中',
-  'status.completed': '完了',
-  'status.killed': 'キャンセル済み',
-  'status.failed': '失敗',
-  'output.gap': '…以前の出力は破棄されました…',
-  'output.error': 'ライブ出力ストリームが中断されました: {error}',
-  'terminal.signal': 'シグナル {signal}',
-  'terminal.exitCode': '終了コード {code}',
-  'terminal.noExitCode': '終了コードなし',
-  'terminal.commandLine': 'コマンドライン {n}',
-  'terminal.running': '実行中',
-  'terminal.failed': '失敗',
-  'terminal.done': '完了',
-  'terminal.copy': 'コピー',
-  'terminal.copied': 'コピーしました',
-  'terminal.noOutput': '（出力なし）',
-  'terminal.collapse': '折りたたむ',
-  'terminal.collapseAria': '出力を折りたたむ',
-  'terminal.expand': '残り {n} 行を表示',
-  'terminal.expandAria': '折りたたまれた出力 {n} 行を展開',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

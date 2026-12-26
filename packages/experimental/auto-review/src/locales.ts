@@ -20,11 +20,6 @@ export function deniedDisplayReason(reason?: string): Record<'en', string> {
 }
 
 
-/** Japanese approval messages. */
-export const ja = {
-  denied: '自動認可レビューがこの呼び出しを拒否しました。',
-  deniedWithReason: (reason: string): string => `自動認可レビューがこの呼び出しを拒否しました：${reason}`,
-} satisfies typeof en
 
 
 /** Spanish dictionary, checked against the English keys. */

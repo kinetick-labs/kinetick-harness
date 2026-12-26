@@ -12,10 +12,6 @@ export const en = {
 }
 
 
-/** Japanese dictionary. */
-export const ja = {
-  'quote.add': 'テキストを引用',
-} satisfies Record<MessageQuotesKey, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

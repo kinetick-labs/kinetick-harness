@@ -23,23 +23,6 @@ export const en = {
 export type SessionLogDownloadKey = keyof typeof en
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'menu.copyMarkdown': 'セッションを Markdown としてコピー',
-  'menu.download': 'セッションログをダウンロード',
-  'menu.feedback': 'フィードバック',
-  'toast.copied': 'セッションを Markdown としてコピーしました',
-  'toast.preparationFailed': 'コピーするセッションを読み取れませんでした。再試行してください。',
-  'toast.clipboardFailed': 'クリップボードに書き込めませんでした。クリップボードの権限を確認して再試行してください。',
-  'dialog.session': 'セッション: {sessionId}',
-  'dialog.preparingTitle': 'セッションをエクスポート中',
-  'dialog.preparingDescription': '指定のセッション、そのサブセッション、添付ファイルを含むZIPを準備しています。',
-  'dialog.successTitle': 'セッションのダウンロードを開始しました',
-  'dialog.successDescription': 'ブラウザがセッションZIPをダウンロードしています。',
-  'dialog.errorTitle': 'セッションのエクスポートに失敗しました',
-  'dialog.close': '閉じる',
-  'dialog.commandFailed': 'セッションのエクスポートを開始できませんでした。',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

@@ -264,9 +264,9 @@ describe('single Session with dual host (local + dev-01) and multi-dir roots thr
       roots: [{ host: { kind: 'exec-host', id: 'dev-01' }, rootDir: ordersRoot }],
     }
     const path = join(ordersRoot, 'large.txt')
-    await writeFile(path, 'a'.repeat(65535) + '雪\nnext\n' + 'b'.repeat(1024 * 1024 + 1))
+    await writeFile(path, 'a'.repeat(65535) + 'é\nnext\n' + 'b'.repeat(1024 * 1024 + 1))
     await expect(files.read(scope, { hostId: 'dev-01', path }, { limit: 1 }, signal))
-      .resolves.toMatchObject({ text: 'a'.repeat(65535) + '雪', eof: false })
+      .resolves.toMatchObject({ text: 'a'.repeat(65535) + 'é', eof: false })
     await expect(files.read(scope, { hostId: 'dev-01', path }, { offset: 2, limit: 1 }, signal))
       .resolves.toMatchObject({ text: 'next', eof: false })
     await expect(files.read(scope, { hostId: 'dev-01', path }, { offset: 3 }, signal))

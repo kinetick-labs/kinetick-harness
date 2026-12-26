@@ -3,7 +3,6 @@
 /** HTML renderer dictionary keys. */
 export type HtmlPreviewKey = keyof typeof en
 
-/** English dictionary with the same keys as the Chinese dictionary. */
 export const en = {
   title: 'HTML',
   frame: 'HTML document preview',
@@ -19,13 +18,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'title': 'HTML',
-  'frame': 'HTMLドキュメントのプレビュー',
-  'loading': 'ドキュメントをレンダリング中...',
-  'failed': 'このHTMLドキュメントをプレビューできませんでした。',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

@@ -1,45 +1,10 @@
 /** `question` namespace dictionaries. */
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'error.incomplete': '请先完成这道问题。',
-  'error.unanswered': '请选择一个选项或填写自定义答案。',
-  'error.unavailable': '当前无法提交，请稍候再试。',
-  'error.resubmit': '回答未送达，工作已继续，请再提交一次。',
-  'status.sent': '回答已发送；面板未能关闭。',
-  'wait.takeTime': '慢慢回答',
-  'wait.countdown': '{seconds} 秒后继续工作',
-  'wait.rejectCountdown': '{seconds} 秒后超时拒绝',
-  'wait.paused': '已暂停 · 剩余 {seconds} 秒',
-  'wait.held': '会一直等你回答',
-  'wait.continued': '已继续工作，仍可回答',
-  'review.status': '已回答',
-  'review.skipped': '这道问题当时被跳过。',
-  'reply.label': '问题与回答',
-  'reply.answerLabel': '回答：',
-  'reply.skipped': '已跳过',
-  'nav.prev': '上一题',
-  'nav.next': '下一题',
-  'nav.minimize': '收起问题卡片',
-  'nav.maximize': '展开问题卡片',
-  'nav.cancel': '放弃整组问题',
-  'nav.close': '收起问题面板，可从工具调用重新打开',
-  'text.expand': '展开',
-  'text.collapse': '收起',
-  'option.recommended': '推荐',
-  'custom.placeholder': '输入你的答案',
-  'action.skip': '跳过',
-  'action.next': '下一题',
-  'plan.header': '计划待审',
-  'plan.approve': '同意执行',
-  'plan.decline': '拒绝',
-  'plan.discuss': '要求修改',
-} satisfies Record<string, string>
 
 /** The question namespace key union. */
-export type QuestionKey = keyof typeof zh
+export type QuestionKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary, checked complete against the en key set. */
 export const en = {
   'error.incomplete': 'Please complete this question first.',
   'error.unanswered': 'Please select an option or enter a custom answer.',
@@ -75,41 +40,6 @@ export const en = {
   'plan.discuss': 'Request changes',
 } satisfies Record<QuestionKey, string>
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'error.incomplete': '先にこの質問に回答してください。',
-  'error.unanswered': 'オプションを選択するか、カスタム回答を入力してください。',
-  'error.unavailable': '現在送信できません。しばらくしてからもう一度お試しください。',
-  'error.resubmit': '作業が続行される前に回答が届きませんでした。もう一度送信してください。',
-  'status.sent': '返信は送信されましたが、パネルを閉じられませんでした。',
-  'wait.takeTime': '時間をかける',
-  'wait.countdown': '{seconds}秒後に続行',
-  'wait.rejectCountdown': '{seconds}秒後に拒否',
-  'wait.paused': '一時停止中 · 残り{seconds}秒',
-  'wait.held': '回答するまで待機中',
-  'wait.continued': '作業は続行されました — まだ回答できます',
-  'review.status': '回答済み',
-  'review.skipped': 'この質問はスキップされました。',
-  'reply.label': '質問と回答',
-  'reply.answerLabel': '回答: ',
-  'reply.skipped': 'スキップ済み',
-  'nav.prev': '前の質問',
-  'nav.next': '次の質問',
-  'nav.minimize': '質問カードを折りたたむ',
-  'nav.maximize': '質問カードを展開',
-  'nav.cancel': 'すべての質問を閉じる',
-  'nav.close': 'パネルを閉じる — ツール呼び出しから再度開けます',
-  'text.expand': '展開',
-  'text.collapse': '折りたたむ',
-  'option.recommended': '推奨',
-  'custom.placeholder': '回答を入力',
-  'action.skip': 'スキップ',
-  'action.next': '次へ',
-  'plan.header': '計画のレビュー',
-  'plan.approve': '承認',
-  'plan.decline': '拒否',
-  'plan.discuss': '変更を依頼',
-} satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {

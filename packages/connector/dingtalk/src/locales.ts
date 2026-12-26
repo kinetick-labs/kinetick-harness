@@ -46,44 +46,7 @@ export const en = {
 export const dictionaries = { en }
 
 
-/** Japanese dictionary. */
-export const ja: Record<DingtalkTextKey, string> = {
-  'section.title': 'DingTalk アカウント',
-  'status.checking': '接続を確認中',
-  'status.disconnected': '未接続',
-  'status.unavailable': '現在サインイン状態を確認できません',
-  'status.connected': '接続済み',
-  'step.downloading': 'dws とそのスキルをダウンロード中',
-  'step.authorizing': 'DingTalk ページでの認可を待っています',
-  'step.connecting': '接続中',
-  'step.signing-out': 'サインアウト中',
-  'detail.disconnected': '組織に所属する DingTalk アカウントでサインインすると、会話の中でカレンダー、ToDo、ドキュメント、AI テーブル、グループチャット、連絡先などを使用できます。先に組織の管理者が DingTalk 開発者コンソールで CLI アクセスを有効にする必要があります。有効になるまでは、認可ページで申請できます。',
-  'detail.unavailable': '現在のサインイン状態は保持されています。しばらくしてから再試行してください。',
-  'detail.missing': 'dws またはそのスキルをダウンロードできませんでした。ネットワークまたはプロキシを確認してから再試行してください。',
-  'detail.connected': '会話の中でエージェントに DingTalk の使用を直接依頼できます。',
-  'detail.connectedAs': '{name} としてサインインしています。会話の中でエージェントに DingTalk の使用を直接依頼できます。',
-  'detail.connectedIn': '{org} の {name} としてサインインしています。会話の中でエージェントに DingTalk の使用を直接依頼できます。',
-  'detail.authorizing': '開いた DingTalk ページでスキャンして確定し、完了したらここに戻って結果を確認してください。ページが開かない場合は、「認可ページを開く」を選択してください。',
-  hint: 'DingTalk アカウントは、このコンピューターのターミナルにある dws と共有されます。プラグインをオフにしてもサインアウトはされません。',
-  failed: '操作が完了しませんでした。もう一度お試しください。',
-  'failed.signIn': 'サインインが完了しませんでした。もう一度お試しください。組織で CLI アクセスが有効になっていない場合は、組織の管理者に有効化を依頼するか、認可ページで申請してください。',
-  'action.connect': 'DingTalk を接続',
-  'action.open': '認可ページを開く',
-  'action.cancel': 'キャンセル',
-  'action.signOut': 'サインアウト',
-  'action.addAccount': '別の組織にログイン',
-  'action.retry': '再試行',
-  'badge.connected': '接続済み',
-  'badge.disconnected': '未接続',
-  'badge.connecting': '接続中',
-  'badge.unavailable': '未確認',
-  'signOut.title': 'DingTalk からサインアウトしますか？',
-  'signOut.body': '現在の DingTalk アカウントからサインアウトします。このコンピューターのターミナルにある dws でもこのアカウントからサインアウトされます。このコンピューターでサインインしている他の組織のアカウントには影響しません。',
-  'activation.title': 'DingTalk アカウントを接続',
-  'activation.body': 'DingTalk プラグインがオンになりました。DingTalk アカウントを接続すると、会話の中で使用できます。',
-  'notice.connected': 'DingTalk を接続しました',
-  'notice.signed-out': 'DingTalk からサインアウトしました',
-}
+
 
 
 /** Spanish dictionary. */

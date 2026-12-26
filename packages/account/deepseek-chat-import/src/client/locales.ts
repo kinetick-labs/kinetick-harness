@@ -6,7 +6,7 @@ export const NS = 'deepseekChatImport'
 /** The namespace key union. */
 export type DeepseekChatImportKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary, checked complete against the en key set. */
 export const en = {
   'settings.title': 'Import DeepSeek chats',
   'settings.description': 'Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in Kinetick Harness.',
@@ -67,68 +67,9 @@ export const en = {
 }
 
 
-/** Japanese dictionary, checked complete against the zh key set. */
-export const ja = {
-  'settings.title': 'DeepSeek のチャットをインポート',
-  'settings.description': 'DeepSeek アカウント、または DeepSeek の Web サイトからエクスポートした ZIP ファイルからチャット履歴をインポートし、Kinetick Harness で続けられます。',
-  'settings.action': 'インポート',
-  'dialog.title': 'DeepSeek のチャットをインポート',
-  'dialog.drop': 'ZIP ファイルをここにドロップするか、クリックして選択',
-  'dialog.dropActive': 'ドロップしてこのファイルを選択',
-  'dialog.dropHint': 'DeepSeek の Web サイトからエクスポートした deepseek_data-*.zip',
-  'dialog.source': 'インポート方法',
-  'dialog.sourceAccount': 'アカウントから',
-  'dialog.sourceFile': 'ZIP ファイルをアップロード',
-  'dialog.accountFallback': 'DeepSeek アカウント',
-  'dialog.accountSignedOut': 'DeepSeek にログインすると、チャット履歴を直接インポートできます。',
-  'dialog.signIn': 'ログイン',
-  'dialog.file': 'エクスポートファイル',
-  'dialog.changeFile': '変更',
-  'dialog.workspace': 'インポート先',
-  'dialog.chooseWorkspace': 'ワークスペースを選択',
-  'dialog.oneTimeNote': 'インポートは 1 回限りです。その後の DeepSeek Web サイトでのチャットは自動的に同期されません。',
-  'dialog.limitNote': 'インポートするのは最近更新された会話で、上限は {count} 件です。再度インポートするとセッションが重複する可能性があります。',
-  'dialog.cancel': 'キャンセル',
-  'dialog.close': '閉じる',
-  'dialog.import': 'インポート',
-  'dialog.importing': 'インポート中…',
-  'dialog.importingCount': 'インポート中 {done}/{total}',
-  'dialog.uploading': 'アップロード中 {percent}%',
-  'dialog.requestingExport': 'チャット履歴のエクスポートをリクエスト中…',
-  'dialog.waitingExport': 'DeepSeek がチャット履歴をエクスポート中…',
-  'dialog.waitingExportHint': '履歴が多い場合は数分かかります。このダイアログを閉じてもエクスポートは続行され、もう一度「インポート」をクリックすると再開できます。',
-  'dialog.downloading': 'ダウンロード中 {percent}%',
-  'dialog.downloadingSize': 'ダウンロード中（{size} 受信済み）',
-  'dialog.done': '完了',
-  'result.imported.one': '{count} 件のセッションを「{name}」にインポートしました。',
-  'result.imported.other': '{count} 件のセッションを「{name}」にインポートしました。',
-  'result.omitted.one': '古い {count} 件の会話はインポート上限を超えたため、インポートされませんでした。',
-  'result.omitted.other': '古い {count} 件の会話はインポート上限を超えたため、インポートされませんでした。',
-  'result.skipped.one': '{count} 件の会話をインポートできませんでした。',
-  'result.skipped.other': '{count} 件の会話をインポートできませんでした。',
-  'result.reusedExport': 'このエクスポートは {time} に作成されました。それ以降の会話は含まれません。',
-  'error.missing-manifest': 'DeepSeek のエクスポートではありません: manifest.json がありません。',
-  'error.missing-index': 'DeepSeek のエクスポートではありません: chat_session_index.json がないか、読み取れません。',
-  'error.unsupported-version': 'このエクスポート形式のバージョンには対応していません。',
-  'error.unreadable-archive': 'このファイルは読み取り可能な ZIP アーカイブではありません。',
-  'error.no-conversations': 'エクスポートにインポートできる会話がありません。',
-  'error.too-large': 'ファイルが大きすぎます。上限は {limit} です。',
-  'error.workspace-not-found': '選択したワークスペースはもう存在しません。別のワークスペースを選択してください。',
-  'error.busy': '別のインポートが実行中です。しばらくしてからやり直してください。',
-  'error.signed-out': 'DeepSeek のログインの有効期限が切れました。もう一度ログインしてください。',
-  'error.no-chat-account': 'ログイン中の DeepSeek アカウントにはチャット履歴がありません。',
-  'error.account-request-failed': 'DeepSeek に接続できませんでした。しばらくしてからやり直してください。',
-  'error.export-failed': 'DeepSeek がチャット履歴をエクスポートできませんでした。しばらくしてからやり直してください。',
-  'error.export-timeout': 'エクスポートがまだ完了していません。あとでもう一度「インポート」をクリックすると、このエクスポートの完了を引き続き待ちます。',
-  'error.download-failed': 'エクスポートをダウンロードできませんでした。やり直してください。',
-  'error.staging-failed': 'エクスポートをディスクに保存できませんでした。空き容量を確認して、やり直してください。',
-  'error.upload-failed': 'アップロードに失敗しました: {message}',
-  'error.request-failed': 'インポートのリクエストに失敗しました: {message}',
-  'error.unknown': 'インポートに失敗しました: {message}',
-} satisfies Record<DeepseekChatImportKey, string>
 
 
-/** Spanish dictionary, checked complete against the zh key set. */
+/** Spanish dictionary, checked complete against the en key set. */
 export const es = {
   'settings.title': 'Importar chats de DeepSeek',
   'settings.description': 'Importa tus chats desde tu cuenta de DeepSeek o desde un ZIP exportado del sitio web de DeepSeek y continúalos en Kinetick Harness.',
@@ -189,7 +130,7 @@ export const es = {
 } satisfies Record<DeepseekChatImportKey, string>
 
 
-/** French dictionary, checked complete against the zh key set. */
+/** French dictionary, checked complete against the en key set. */
 export const fr = {
   'settings.title': 'Importer des discussions DeepSeek',
   'settings.description': 'Importez vos discussions depuis votre compte DeepSeek ou depuis un ZIP exporté du site DeepSeek, puis poursuivez-les dans Kinetick Harness.',
@@ -250,7 +191,7 @@ export const fr = {
 } satisfies Record<DeepseekChatImportKey, string>
 
 
-/** German dictionary, checked complete against the zh key set. */
+/** German dictionary, checked complete against the en key set. */
 export const de = {
   'settings.title': 'DeepSeek-Chats importieren',
   'settings.description': 'Importiere deine Chats aus deinem DeepSeek-Konto oder aus einem ZIP-Export der DeepSeek-Website und setze sie in Kinetick Harness fort.',
@@ -311,7 +252,7 @@ export const de = {
 } satisfies Record<DeepseekChatImportKey, string>
 
 
-/** Russian dictionary, checked complete against the zh key set. */
+/** Russian dictionary, checked complete against the en key set. */
 export const ru = {
   'settings.title': 'Импорт чатов DeepSeek',
   'settings.description': 'Импортируйте чаты из аккаунта DeepSeek или из ZIP-экспорта с сайта DeepSeek и продолжайте их в Kinetick Harness.',
@@ -372,7 +313,7 @@ export const ru = {
 } satisfies Record<DeepseekChatImportKey, string>
 
 
-/** Portuguese dictionary, checked complete against the zh key set. */
+/** Portuguese dictionary, checked complete against the en key set. */
 export const pt = {
   'settings.title': 'Importar conversas do DeepSeek',
   'settings.description': 'Importe suas conversas da sua conta DeepSeek ou de um ZIP exportado do site do DeepSeek e continue-as no Kinetick Harness.',

@@ -46,11 +46,11 @@ describe('CredentialScanner recognition', () => {
     ['a Stripe webhook secret', join('wh', 'sec_', mixed(32))],
     ['a JSON Web Token', join('ey', 'J', mixed(17), '.', 'ey', 'J', mixed(30), '.', mixed(43))],
   ])('reports %s inside a sentence as a prefixed key', (_name, sample) => {
-    expect(scan(`用 ${sample} 试试`)).toEqual([{ text: sample, kind: 'prefixed-key', privateKey: false }])
+    expect(scan(`Use ${sample} now`)).toEqual([{ text: sample, kind: 'prefixed-key', privateKey: false }])
   })
 
   it.each([
-    ['ordinary prose', '把密码改一下，token 用量也看看，password=hunter2'],
+    ['ordinary prose', 'Change the password, check token usage, password=hunter2'],
     ['a hyphenated identifier without digits', 'sk-button-primary-large-rounded'],
     ['a key prefix that is too short', 'sk-12345'],
     ['a key prefix inside a longer word', join('task', '-', hex(32))],
@@ -94,7 +94,7 @@ describe('CredentialScanner recognition', () => {
 
   it('reports a private key block through its END line', () => {
     const block = [begin('OPENSSH '), 'b3BlbnNzaC1rZXk', 'AAAAB3NzaC1yc2E=', end('OPENSSH ')].join('\n')
-    expect(scan(`私钥在这\n${block}\n帮我配一下`)).toEqual([{ text: block, kind: 'private-key', privateKey: true }])
+    expect(scan(`Private key here\n${block}\nHelp me configure it`)).toEqual([{ text: block, kind: 'private-key', privateKey: true }])
   })
 
   it('reports a private key block that is cut off through the end of the text', () => {
@@ -104,18 +104,18 @@ describe('CredentialScanner recognition', () => {
 
   it('reports each one-line private key block on its own', () => {
     const block = join(begin(), 'abcd', end())
-    expect(texts(`${block} ${block} 完`)).toEqual([block, block])
+    expect(texts(`${block} ${block} done`)).toEqual([block, block])
   })
 
   it('reports an address and a key inside a private key block as part of the block', () => {
     const block = [begin(), 'https://u:p4ss@host', join('sk', '-', hex(32)), end()].join('\n')
-    expect(scan(`${block}\n用这个`)).toEqual([{ text: block, kind: 'private-key', privateKey: true }])
+    expect(scan(`${block}\nUse this`)).toEqual([{ text: block, kind: 'private-key', privateKey: true }])
   })
 
   it('joins an overlapping later candidate to the earliest one, whose format names the range', () => {
     const slack = join('xo', 'xb-', '1234567890-')
     const key = join('sk', '-abc_', mixed(20))
-    expect(scan(`${slack}${key} 完`)).toEqual([{ text: slack + key, kind: 'prefixed-key', privateKey: false }])
+    expect(scan(`${slack}${key} done`)).toEqual([{ text: slack + key, kind: 'prefixed-key', privateKey: false }])
   })
 
   it('marks a prefixed range that a private key block joins', () => {
@@ -134,7 +134,7 @@ describe('CredentialScanner queries', () => {
   it('finds the nearest credential at or after the query offset', () => {
     const first = join('gh', 'p_', mixed(36))
     const second = join('sk', '-', hex(32))
-    const text = `${first} 和 ${second}`
+    const text = `${first} and ${second}`
     const scanner = new CredentialScanner()
     expect(scanner.find(text, 0)).toBe(true)
     expect([scanner.start, scanner.end]).toEqual([0, first.length])

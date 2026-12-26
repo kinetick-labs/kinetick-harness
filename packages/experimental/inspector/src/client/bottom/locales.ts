@@ -21,18 +21,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'title': 'NodeJS インスペクター',
-  'toggle': 'NodeJS インスペクターの表示切り替え',
-  'close': '折りたたむ',
-  'resize': 'NodeJS インスペクターパネルのサイズ変更',
-  'frameTitle': 'NodeJS インスペクター',
-  'tabsLabel': '開発者ツールのビュー',
-  'tabError': 'このタブを表示できませんでした',
-  'panelError': 'このパネルを表示できませんでした',
-  'retry': '再試行',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

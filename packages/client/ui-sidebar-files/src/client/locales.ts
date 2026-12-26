@@ -21,7 +21,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 /** Files dictionary key union. */
 export type SidebarFilesKey = keyof typeof en
 
-/** English dictionary, checked against the Chinese key set. */
 export const en = {
   'shortcut.noSession': 'Select a session first',
   'type.label': 'Files',
@@ -79,62 +78,6 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'shortcut.noSession': '先にセッションを選択してください',
-  'type.label': 'ファイル',
-  'guide.title': 'ワークスペースのファイル',
-  'guide.description': 'このセッションのワークスペース内のファイルを参照',
-  'loading': '読み取り中…',
-  'empty': '空のディレクトリ',
-  'emptyHidden': '隠し項目は表示されていません',
-  'truncated': 'エントリが多すぎるため、一部のみ表示しています。',
-  'noWorkspace': 'このセッションにはワークスペースディレクトリがありません。',
-  'reload': '再読み込み',
-  'autoRefresh': '自動更新',
-  'autoRefresh.enable': '自動更新を有効にする',
-  'autoRefresh.disable': '自動更新を無効にする',
-  'entry.other': 'ファイルでもディレクトリでもないため、開けません。',
-  'entry.noViewer': 'このファイルを開けるビューアーがありません。',
-  'navigator.show': 'ファイルツリーを表示',
-  'navigator.hide': 'ファイルツリーを非表示',
-  'navigator.resize': 'ファイルツリーの幅を調整',
-  'error.notFound': 'そのディレクトリは存在しません。移動または削除された可能性があります。',
-  'error.outsideWorkspace': 'そのディレクトリはワークスペース外のため、サイドバーでは読み取りません。',
-  'error.notDirectory': 'それはディレクトリではありません。',
-  'error.unavailable': '読み取りに失敗しました: {message}',
-  'search.placeholder': 'ファイルを検索',
-  'search.settings': '検索設定',
-  'search.clear': '検索をクリア',
-  'search.showHidden': '隠し項目を表示',
-  'search.results': '結果: {count} 件',
-  'search.empty': '一致する項目はありません',
-  'search.emptyHint.hidden': '隠し項目は表示されません。',
-  'search.emptyHint.excluded': '除外したファイルとディレクトリは表示されません。',
-  'search.emptyHint.both': '隠し項目と、除外したファイルとディレクトリは表示されません。',
-  'search.emptyHint.ignored': '.gitignore などの無視ファイルで無視されたファイルとディレクトリは表示されません。',
-  'search.emptyHint.hiddenIgnored': '隠し項目と、.gitignore などの無視ファイルで無視されたファイルとディレクトリは表示されません。',
-  'search.emptyHint.excludedIgnored': '除外したファイルとディレクトリ、および .gitignore などの無視ファイルで無視された項目は表示されません。',
-  'search.emptyHint.all': '隠し項目、除外したファイルとディレクトリ、および .gitignore などの無視ファイルで無視された項目は表示されません。',
-  'search.emptyHint.label': '一致する項目がない理由',
-  'search.truncated': '最初の {count} 件のみ表示しています。検索範囲を絞り込んでください。',
-  'search.incomplete': 'ファイル数が検索上限を超えたか、一部のディレクトリを読み取れなかったため、結果が不完全な可能性があります。',
-  'search.failed': '検索に失敗しました: {message}',
-  'search.retry': '再試行',
-  'settings.title': '除外するファイルとディレクトリ',
-  'settings.description': '検索結果にのみ適用され、ファイルツリーには影響しません。',
-  'settings.respectGitignore': '無視ファイル（.gitignore など）に従う',
-  'settings.add': 'ファイルまたはディレクトリを追加',
-  'settings.close': '閉じる',
-  'settings.restore': '既定のリストに戻す',
-  'settings.remove': '{path} を削除',
-  'settings.toggle': '{path} を除外',
-  'settings.invalid.empty': '名前または相対パスを入力してください。',
-  'settings.invalid.nul': 'パスに NUL 文字は使用できません。',
-  'settings.invalid.absolute': 'ワークスペースからの相対パスを使用してください。',
-  'settings.invalid.parent': 'パスに . や .. のセグメントは使用できません。',
-  'settings.invalid.glob': 'パスにワイルドカード * ? [ ] { } ! は使用できません。',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

@@ -15,7 +15,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
   }
 }
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary, checked complete against the en key set. */
 export const en = {
   'menu.addToChat': 'Add to chat',
   'menu.addToChatFailed': 'Couldn’t add file. Return to the chat and try again.',
@@ -39,28 +39,6 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'menu.addToChat': 'チャットに追加',
-  'menu.addToChatFailed': 'ファイルを追加できませんでした。チャットに戻って再試行してください。',
-  'drop.reference': 'このセッションを参照',
-  'drop.referenceFailed': 'このセッションを参照できませんでした。再試行してください。',
-  'section.files': 'ファイルとフォルダ',
-  'section.subagents': 'サブエージェント',
-  'section.sessions': 'セッション',
-  'candidate.noCwd': '（cwdなし）',
-  'crumb.root': 'ワークスペース',
-  'fileOpen.title': 'ファイルを開けませんでした',
-  'fileOpen.failed': '「{path}」を開けませんでした。再試行するか、このメッセージを閉じてください。',
-  'fileOpen.close': '閉じる',
-  'fileOpen.retry': '再試行',
-  'time.now': '今',
-  'time.minutes': '{n}分',
-  'time.hours': '{n}時間',
-  'time.days': '{n}日',
-  'time.months': '{n}か月',
-  'time.years': '{n}年',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

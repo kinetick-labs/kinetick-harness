@@ -134,7 +134,7 @@ describe('isMediaImageQuotaError', () => {
     expect(isMediaImageQuotaError(new QqApiError('POST /v2/media-images/prepare answered 400', {
       status: 400,
       code: 10001,
-      body: { code: 10001, message: '图片数量已达上限 100' },
+      body: { code: 10001, message: 'Image count limit reached 100' },
     }))).toBe(true)
     expect(isMediaImageQuotaError(new QqApiError('quota exceeded', { status: 403, body: { error: 'quota exceeded' } }))).toBe(true)
     expect(isMediaImageQuotaError(new QqApiError('too many requests', {
@@ -250,10 +250,10 @@ describe('MediaImageUploader', () => {
       prepareMediaImage: vi.fn<QqApi['prepareMediaImage']>(async () => {
         prepareAttempts++
         if (prepareAttempts === 2) {
-          throw new QqApiError('POST /v2/media-images/prepare answered 400 (code 10001: 图片数量已达上限)', {
+          throw new QqApiError('POST /v2/media-images/prepare answered 400 (code 10001: Image count limit reached)', {
             status: 400,
             code: 10001,
-            body: { code: 10001, message: '图片数量已达上限' },
+            body: { code: 10001, message: 'Image count limit reached' },
           })
         }
         return { upload_id: `up-${prepareAttempts}`, presigned_url: `https://cos.example.com/${prepareAttempts}` }

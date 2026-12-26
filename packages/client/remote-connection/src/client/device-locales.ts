@@ -48,41 +48,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 
 
 
-const ja: Record<DeviceLocaleKey, string> = {
-  title: 'デバイス管理',
-  list: 'デバイス一覧',
-  order: '現在のデバイスを確認できた場合は最初に表示し、ほかは最終ログインの新しい順に並べます。記録のないデバイスは最後に表示します。',
-  loading: 'デバイス一覧を読み込み中',
-  loadFailed: 'デバイス一覧を読み込めませんでした',
-  reload: '再読み込み',
-  current: 'このデバイス',
-  phone: 'モバイルデバイス',
-  desktop: 'デスクトップクライアント',
-  browser: 'ブラウザー',
-  unknownDevice: '不明なデバイス',
-  browserOnPlatform: '{platform} の {browser}',
-  kindOnPlatform: '{platform} の{kind}',
-  recent: '最終ログイン',
-  live: 'オンライン',
-  pairing: 'ペアリング中',
-  waitingForConnection: '接続待ち',
-  disconnected: 'オフライン',
-  unknownPresence: '接続状態不明',
-  logout: 'ログアウト',
-  'confirm.logout': '{name} でログアウトしますか？',
-  'impact.logout': 'ログアウト後、このデバイスが接続するには再度ログインする必要があります。',
-  actionFor: '{name}：{action}',
-  'logout.completed': '{name} に関連するログインを終了しました',
-  'logout.partial': '{name} の一部のログインのみ終了しました',
-  'logout.failed': '{name} のすべてのログインを終了できませんでした',
-  'logout.unknown': '{name} のログアウト結果を確認できませんでした',
-  'logout.not-found': '{name} はデバイス一覧にありません',
-  'logout.in-progress': '{name} ではログアウト処理中です',
-  'logout.no-known-issuer': '{name} に関連するログインが見つかりません',
-  'logout.unsupported': '{name} はリモートログアウトに対応していません',
-  'logout.current-device': '別のデバイスから {name} をログアウトしてください',
-  'logout.device-required': '{name} をログアウトするには現在のブラウザーの識別が必要です',
-}
+
 
 
 const es: Record<DeviceLocaleKey, string> = {
@@ -270,4 +236,4 @@ const pt: Record<DeviceLocaleKey, string> = {
 }
 
 /** Locale dictionaries for the device-management panel, keyed by shipped UI language. */
-export const deviceLocales = { en, ja, es, fr, de, ru, pt }
+export const deviceLocales = { en, en, es, fr, de, ru, pt }

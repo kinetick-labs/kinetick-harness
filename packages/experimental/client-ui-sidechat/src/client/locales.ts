@@ -1,54 +1,10 @@
 /** Localized `/side` command, tab text, Session panel section, row actions and operation feedback. */
 export const NS = 'sidechat'
 
-/** Chinese side conversation copy. */
-export const zh = {
-  'command': '侧边对话',
-  'command.description': '从当前位置分支，在右侧栏继续',
-  'guide.description': '基于当前上下文开启对话',
-  'shortcut.noSession': '请先打开一个会话',
-  'title': '侧边对话',
-  'loading': '正在打开对话…',
-  'openFailed': '无法打开对话',
-  'createFailed': '无法创建侧边对话，请稍后再试',
-  'noTurn': '当前会话还没有开始的轮次',
-  'subagentSource': '子智能体会话不能创建侧边对话',
-  'sideSource': '侧边对话里不能再创建侧边对话',
-  'action.insertToMain': '引用到主对话',
-  'action.insertedToMain': '已引用到主对话',
-  'insertUnavailable': '主对话输入框当前不可编辑',
-  'section.title': '侧边对话',
-  'menu.rename': '重命名',
-  'menu.copySessionId': '复制 Session ID',
-  'menu.archive': '归档',
-  'rename.title': '重命名侧边对话',
-  'rename.field': '侧边对话名称',
-  'sessionIdCopied': 'Session ID 已复制',
-  'sessionIdCopyFailed': '复制失败，请重试',
-  'archived': '侧边对话已归档，可',
-  'stoppedAndArchived': '已停止并归档，可',
-  'archive.undo': '撤销',
-  'archiveFailed': '归档失败，请稍后再试',
-  'unarchiveFailed': '恢复失败，请稍后再试',
-  'archive.confirm.title': '停止并归档此侧边对话？',
-  'archive.confirm.desc': '“{title}”仍有正在进行的工作。归档会先停止这些工作；侧边对话归档后只能通过归档通知中的“撤销”恢复，被停止的工作不会自动继续。',
-  'archive.confirm.activity': '将被停止的工作',
-  'archive.confirm.turn': '进行中的回合',
-  'archive.confirm.subagents.one': '{n} 个运行中的子智能体：{names}',
-  'archive.confirm.subagents.other': '{n} 个运行中的子智能体：{names}',
-  'archive.confirm.jobs.one': '{n} 个后台任务：{names}',
-  'archive.confirm.jobs.other': '{n} 个后台任务：{names}',
-  'archive.confirm.schedules.one': '{n} 条定时提醒：{names}',
-  'archive.confirm.schedules.other': '{n} 条定时提醒：{names}',
-  'archive.confirm.other.one': '{n} 项其他工作（{kind}）',
-  'archive.confirm.other.other': '{n} 项其他工作（{kind}）',
-  'archive.confirm.listSeparator': '、',
-  'archive.confirm.action': '停止并归档',
-  'archive.confirm.pending': '正在停止并归档…',
-}
+
 
 /** English side conversation copy. */
-export const en: Record<keyof typeof zh, string> = {
+export const en= {
   'command': 'Side conversation',
   'command.description': 'Branch from the current point and continue in the right sidebar',
   'guide.description': 'Start a conversation from the current context',
@@ -93,54 +49,10 @@ export const en: Record<keyof typeof zh, string> = {
   'archive.confirm.pending': 'Stopping and archiving…',
 }
 
-/** Japanese side conversation copy. */
-export const ja: Record<keyof typeof zh, string> = {
-  'command': 'サイド会話',
-  'command.description': '現在の位置から分岐し、右サイドバーで続ける',
-  'guide.description': '現在のコンテキストから会話を開始',
-  'shortcut.noSession': '先にセッションを開いてください',
-  'title': 'サイド会話',
-  'loading': '会話を開いています…',
-  'openFailed': '会話を開けませんでした',
-  'createFailed': 'サイド会話を作成できませんでした。後でもう一度お試しください。',
-  'noTurn': 'このセッションにはまだ開始したターンがありません',
-  'subagentSource': 'サブエージェントの会話からはサイド会話を作成できません。',
-  'sideSource': 'サイド会話の中では別のサイド会話を作成できません。',
-  'action.insertToMain': 'メイン会話に引用',
-  'action.insertedToMain': 'メイン会話に引用しました',
-  'insertUnavailable': 'メイン会話の入力欄は現在編集できません',
-  'section.title': 'サイド会話',
-  'menu.rename': '名前を変更',
-  'menu.copySessionId': 'セッションIDをコピー',
-  'menu.archive': 'アーカイブ',
-  'rename.title': 'サイド会話の名前を変更',
-  'rename.field': 'サイド会話の名前',
-  'sessionIdCopied': 'セッションIDをコピーしました',
-  'sessionIdCopyFailed': 'コピーに失敗しました。もう一度お試しください。',
-  'archived': 'サイド会話をアーカイブしました。',
-  'stoppedAndArchived': 'サイド会話を停止してアーカイブしました。',
-  'archive.undo': '元に戻す',
-  'archiveFailed': 'サイド会話をアーカイブできませんでした。後でもう一度お試しください。',
-  'unarchiveFailed': 'サイド会話を復元できませんでした。後でもう一度お試しください。',
-  'archive.confirm.title': 'このサイド会話を停止してアーカイブしますか？',
-  'archive.confirm.desc': '「{title}」には進行中の作業があります。アーカイブするとまず停止されます。サイド会話はアーカイブ通知の「元に戻す」からのみ復元でき、停止された作業は自動的に再開されません。',
-  'archive.confirm.activity': '停止される作業',
-  'archive.confirm.turn': '進行中のターン',
-  'archive.confirm.subagents.one': '実行中のサブエージェント {n} 件: {names}',
-  'archive.confirm.subagents.other': '実行中のサブエージェント {n} 件: {names}',
-  'archive.confirm.jobs.one': 'バックグラウンドジョブ {n} 件: {names}',
-  'archive.confirm.jobs.other': 'バックグラウンドジョブ {n} 件: {names}',
-  'archive.confirm.schedules.one': 'スケジュールされたリマインダー {n} 件: {names}',
-  'archive.confirm.schedules.other': 'スケジュールされたリマインダー {n} 件: {names}',
-  'archive.confirm.other.one': 'その他の作業 {n} 件（{kind}）',
-  'archive.confirm.other.other': 'その他の作業 {n} 件（{kind}）',
-  'archive.confirm.listSeparator': '、',
-  'archive.confirm.action': '停止してアーカイブ',
-  'archive.confirm.pending': '停止してアーカイブ中…',
-}
+
 
 /** Spanish side conversation copy. */
-export const es: Record<keyof typeof zh, string> = {
+export const es: Record<keyof typeof en, string> = {
   'command': 'Conversación lateral',
   'command.description': 'Crear una rama desde el punto actual y continuar en la barra lateral derecha',
   'guide.description': 'Iniciar una conversación desde el contexto actual',
@@ -186,7 +98,7 @@ export const es: Record<keyof typeof zh, string> = {
 }
 
 /** French side conversation copy. */
-export const fr: Record<keyof typeof zh, string> = {
+export const fr: Record<keyof typeof en, string> = {
   'command': 'Conversation latérale',
   'command.description': 'Créer une branche depuis le point actuel et continuer dans la barre latérale droite',
   'guide.description': 'Démarrer une conversation à partir du contexte actuel',
@@ -232,7 +144,7 @@ export const fr: Record<keyof typeof zh, string> = {
 }
 
 /** German side conversation copy. */
-export const de: Record<keyof typeof zh, string> = {
+export const de: Record<keyof typeof en, string> = {
   'command': 'Seitengespräch',
   'command.description': 'Vom aktuellen Punkt verzweigen und in der rechten Seitenleiste fortsetzen',
   'guide.description': 'Gespräch aus dem aktuellen Kontext starten',
@@ -278,7 +190,7 @@ export const de: Record<keyof typeof zh, string> = {
 }
 
 /** Russian side conversation copy. */
-export const ru: Record<keyof typeof zh, string> = {
+export const ru: Record<keyof typeof en, string> = {
   'command': 'Боковой диалог',
   'command.description': 'Создать ответвление от текущей точки и продолжить на правой боковой панели',
   'guide.description': 'Новый диалог на основе текущего контекста',
@@ -324,7 +236,7 @@ export const ru: Record<keyof typeof zh, string> = {
 }
 
 /** Portuguese side conversation copy. */
-export const pt: Record<keyof typeof zh, string> = {
+export const pt: Record<keyof typeof en, string> = {
   'command': 'Conversa lateral',
   'command.description': 'Criar uma ramificação a partir do ponto atual e continuar na barra lateral direita',
   'guide.description': 'Iniciar uma conversa a partir do contexto atual',
@@ -371,6 +283,6 @@ export const pt: Record<keyof typeof zh, string> = {
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
-    [NS]: keyof typeof zh
+    [NS]: keyof typeof en
   }
 }

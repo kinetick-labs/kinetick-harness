@@ -4,52 +4,52 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: '打包源码：test 支持仓库内分支或 kh-v* tag；production 仅支持 master 或 kh-v* tag；源码须包含 CI 适配脚本'
+        description: 'Source repository: test supports repository branches or kh-v* tags; production supports only master or kh-v* tags; the source must include CI adaptation scripts'
         type: string
         default: master
         required: true
       preset:
-        description: '打包环境：选择机器上的 test 或 production 配置；同时决定后续发布环境'
+        description: 'Packaging environment: choose the test or production configuration on this machine; it determines subsequent release environments'
         type: choice
         options: [test, production]
         default: test
         required: true
       update_channel:
-        description: '升级通道：包内渠道标记（stable、develop 或 nightly，与版本后缀无关；不自动改变用户选择或解锁 nightly）'
+        description: 'Upgrade channel: package channel marker (stable, develop, or nightly; unrelated to the version suffix; does not automatically change the user selection or unlock nightly)'
         type: choice
         options: [stable, develop, nightly]
         default: stable
         required: true
       version_mode:
-        description: '版本模式：default 按环境自动选择（test 取 build-number，production 取 follow-kh）；follow-kh 跟随 kh 包版本号；build-number 自动追加构建编号；manual 手填'
+        description: 'Version mode: default selects automatically by environment (test uses build-number, production uses follow-kh); follow-kh follows the kh package version; build-number automatically appends a build number; manual enters it manually'
         type: choice
         options: [default, follow-kh, build-number, manual]
         default: default
         required: true
       build_version:
-        description: '手动版本号：仅 manual 时填写完整版本；须为产品原版本或受支持的预发布后缀'
+        description: 'Manual version number: only manual fills the complete version; it must be the product original version or a supported prerelease suffix'
         type: string
         default: ''
         required: false
       test_release_id:
-        description: '测试 release ID：32 位小写十六进制随机前缀（非鉴权）；留空使用机器默认值，连续升级测试须保持相同值'
+        description: 'Test release ID: 32 lowercase hexadecimal random prefix characters (not authentication); leave blank to use the machine default; continuous upgrade tests must keep the same value'
         type: string
         default: ''
         required: false
       compression_level:
-        description: '安装器压缩等级：3 打包较快，7 压缩更强；覆盖本轮机器配置'
+        description: 'Installer compression level: 3 packs faster, 7 compresses more; overrides this run machine configuration'
         type: choice
         options: ['3', '7']
         default: '3'
         required: true
       signing:
-        description: '签名方式：unsigned 仅限内部调试，禁止发布到 test / production 或用于自动更新；需要发布请选择 signed（EV 硬件令牌）'
+        description: 'Signing method: unsigned is for internal debugging only and must not be published to test/production or used for automatic updates; choose signed (EV hardware token) for release'
         type: choice
         options: [signed, unsigned]
         default: signed
         required: true
       cache_namespace:
-        description: '缓存测量命名空间：留空使用共享缓存；新名称用于冷缓存，再次使用同名测热缓存，不清除现有缓存'
+        description: 'Cache measurement namespace: leave blank to use shared cache; a new name is used for cold cache, the same name for warm cache; existing cache is not cleared'
         type: string
         default: ''
         required: false

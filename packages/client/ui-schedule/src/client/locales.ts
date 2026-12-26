@@ -2,12 +2,11 @@
  * `schedule.catalog` namespace dictionaries: the Session header catalog and the
  * Sidebar row mark with its hover-card task section.
  */
-import { frequencyEn, frequencyJa, frequencyEs, frequencyFr, frequencyDe, frequencyRu, frequencyPt } from './frequency-locales.ts'
+import { frequencyEn, frequencyEs, frequencyFr, frequencyDe, frequencyRu, frequencyPt } from './frequency-locales.ts'
 
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'schedule.catalog'
 
-/** English dictionary, key-identical to the Chinese source of truth. */
 export const en = {
   'trigger.label': 'Automation tasks',
   'list.loading': 'Loading automation tasks…',
@@ -32,26 +31,6 @@ export const en = {
 export type ScheduleCatalogKey = keyof typeof en
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  ...frequencyJa,
-  'trigger.label': '自動化タスク',
-  'list.loading': '自動化タスクを読み込み中…',
-  'list.error': '自動化タスクを読み込めませんでした。',
-  'list.retry': '再試行',
-  'delete.action': '削除',
-  'delete.pending': '削除中…',
-  'delete.label': '自動化タスクを削除: {title}',
-  'list.open': '自動化タスクの詳細を開く: {title}',
-  'trigger.one': '{count}件の自動化タスク',
-  'trigger.other': '{count}件の自動化タスク',
-  'list.aria': '有効な自動化タスク',
-  'list.nextRun': '次回実行',
-  'frequency.once': '1回のみ',
-  'frequency.every': '{value}{unit}ごと',
-  'mark.aria': '自動化タスク {count}件',
-  'hover.more': '他 {count}件',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

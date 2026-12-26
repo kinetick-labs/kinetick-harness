@@ -15,18 +15,7 @@ export const en = {
 export type ActionCardKey = keyof typeof en
 
 
-/** Japanese card frame, fallback and settings copy. */
-export const ja: Record<ActionCardKey, string> = {
-  expandBrief: 'すべて表示', collapseBrief: '折りたたむ',
-  dismiss: '今はしない', dismissed: '却下済み',
-  unavailable: 'この操作は利用できません。プラグイン画面でプラグインを確認してください。',
-  transport: '結果を確認できませんでした。再接続してカードを確認してから再試行してください。',
-  'settings.title': 'パーソナライズされたおすすめ',
-  'settings.description': 'KH に対するあなた個人のニーズに合わせて、回答の下におすすめカードを表示します',
-  'settings.details': '長く使えるページや小さなツールが欲しいときは新しいパーソナルページを提案し、「作成」をクリックするとバックグラウンドで生成します。このアプリで何かをする方法を尋ねたときや機能が足りないと言ったときは、それを提供する内蔵プラグインを推薦し、「有効にする」をクリックすると有効になります。',
-  'settings.detailsLabel': 'パーソナライズされたおすすめについて',
-  'settings.error': '保存できませんでした。再試行してください。',
-}
+
 
 
 /** Spanish card frame, fallback and settings copy. */

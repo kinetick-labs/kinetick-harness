@@ -2,7 +2,6 @@
 
 export const NS = 'slotInspector' as const
 
-/** English labels checked against the Chinese dictionary. */
 export const en = {
   'tab.title': 'Slots',
   'tree.label': 'Slot tree',
@@ -57,52 +56,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese copy checked against the English keys. */
-export const ja = {
-  'tab.title': 'スロット',
-  'tree.label': 'スロットツリー',
-  'tree.empty': 'スロットはありません',
-  'tree.expand': '展開',
-  'tree.collapse': '折りたたむ',
-  'tree.factory': 'Factory',
-  'tree.resize': 'ツリーとプロパティの幅を調整',
-  'tree.registeredShort': '登録',
-  'tree.instancesShort': 'インスタンス',
-  'tree.registeredTitle': '登録済み項目: {count}',
-  'tree.instancesTitle': 'インスタンス: {count}',
-  'action.pick': 'ページでスロットを選択',
-  'action.boxes': 'すべてのスロット境界を表示',
-  'action.reveal': 'この DOM 要素までスクロールして強調',
-  'picker.instructions': 'ページ上を移動してスロットをクリックします。Esc でキャンセルします。',
-  'status.notMounted': 'このスロットは DOM に描画されていません。',
-  'details.title': 'プロパティ',
-  'details.empty': 'ツリーまたはページで Slot または Factory を選択して確認します。',
-  'details.declaration': '宣言',
-  'details.dom': 'DOM',
-  'details.kind': '種類',
-  'details.scope': 'スコープ',
-  'details.declaredBy': '宣言元',
-  'details.registrant': '登録元',
-  'details.children': '子スロット',
-  'details.occupants': '登録項目',
-  'details.noOccupants': '登録はありません',
-  'details.notRendered': '描画された DOM 要素はありません',
-  'details.active': '有効',
-  'details.shadowed': 'シャドウ',
-  'details.order': '順序',
-  'details.priority': '優先度',
-  'details.slot': 'Slot',
-  'details.factory': 'Factory',
-  'details.id': 'ID',
-  'details.key': 'キー',
-  'details.plugin': 'プラグイン',
-  'details.ownerModule': 'レンダー所有者',
-  'details.module': 'モジュール',
-  'details.renderProps': 'レンダー Props',
-  'details.entry': '登録項目',
-  'details.noEntry': 'レンダーされた登録項目はありません',
-  'details.runtimeUnavailable': 'この DOM インスタンスの実行時データを取得できません',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish copy checked against the English keys. */

@@ -54,52 +54,7 @@ export const en = {
 export const dictionaries = { en }
 
 
-/** Japanese dictionary. */
-export const ja: Record<FeishuTextKey, string> = {
-  'section.title': 'Feishu アカウント',
-  'status.checking': '接続を確認中',
-  'status.disconnected': '未接続',
-  'status.unavailable': '現在サインイン状態を確認できません',
-  'status.connected': '接続済み',
-  'step.downloading': 'Feishu CLI をダウンロード中',
-  'step.configuring': 'ステップ 1：Feishu アプリを関連付ける',
-  'step.authorizing': 'ステップ 2：Feishu にサインイン',
-  'step.connecting': '接続中',
-  'step.signing-out': 'サインアウト中',
-  'detail.no-app': 'まず Feishu アプリを関連付け（新規作成または既存のアプリを選択）、次に Feishu にサインインしてください。その後、会話の中で Feishu のドキュメント、メッセージ、その他の承認した機能を使用できます。',
-  'detail.signed-out': 'Feishu アプリは関連付け済みです。Feishu にサインインすると、会話の中で使用できます。',
-  'detail.unavailable': '現在の設定とサインイン状態は保持されています。しばらくしてから再試行してください。',
-  'detail.missing': 'Feishu CLI をダウンロードできませんでした。ネットワークまたはプロキシを確認してから再試行してください。',
-  'detail.connected': '会話の中でエージェントに Feishu の使用を直接依頼できます。',
-  'detail.connectedAs': '{name} としてサインインしています。会話の中でエージェントに Feishu の使用を直接依頼できます。',
-  'detail.configuring': '開いた Feishu ページでアプリを作成または選択し、完了したらここに戻ってサインインしてください。ページが開かない場合は、「Feishu ページを開く」を選択してください。',
-  'detail.authorizing': '開いた Feishu ページで認可を確定し、完了したらここに戻って結果を確認してください。ページが開かない場合は、「Feishu ページを開く」を選択してください。',
-  hint: 'Feishu アカウントは、このコンピューターのターミナルにある Feishu CLI と共有されます。',
-  'app.linked': 'Feishu アプリ：{id}',
-  failed: '操作が完了しませんでした。もう一度お試しください。',
-  'failed.linkApp': 'Feishu アプリの関連付けが完了しませんでした。Feishu ページに成功と表示された場合は、KH がローカル設定とシステムの認証情報にアクセスできるか確認し、再度関連付けるときは既存のアプリを選択してください。',
-  'action.connect': 'Feishu を接続',
-  'action.linkApp': 'Feishu アプリを関連付ける',
-  'action.signIn': 'Feishu にサインイン',
-  'action.open': 'Feishu ページを開く',
-  'action.cancel': 'キャンセル',
-  'action.signOut': 'サインアウト',
-  'action.replaceApp': 'アプリを変更',
-  'action.retry': '再試行',
-  'badge.connected': '接続済み',
-  'badge.disconnected': '未接続',
-  'badge.connecting': '接続中',
-  'badge.unavailable': '未確認',
-  'signOut.title': 'Feishu からサインアウトしますか？',
-  'signOut.body': 'Feishu CLI の既定のアカウントからサインアウトします。このコンピューターのターミナルにある lark-cli もサインアウトされます。関連付けた Feishu アプリは保持されます。',
-  'replaceApp.title': 'Feishu アプリを変更しますか？',
-  'replaceApp.body': 'Feishu ページが開くので、アプリを作成または選択します。このコンピューターの Feishu CLI（ターミナルの lark-cli を含む）の設定はそのアプリに置き換わり、Feishu に再度サインインする必要があります。',
-  'activation.title': 'Feishu アカウントを接続',
-  'activation.body': 'Feishu プラグインがオンになりました。Feishu アカウントを接続すると、会話の中で使用できます。',
-  'notice.app-linked': 'Feishu アプリを関連付けました。次に Feishu にサインインしてください。',
-  'notice.connected': 'Feishu を接続しました',
-  'notice.signed-out': 'Feishu からサインアウトしました',
-}
+
 
 
 /** Spanish dictionary. */

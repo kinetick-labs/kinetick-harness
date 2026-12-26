@@ -187,7 +187,7 @@ test('SVG previews use the full committed image on each side, including lines ou
   const { commit, compare } = example(f)
   const svg = (color: string) => [
     '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">',
-    '<title>图标</title>', '<g>', '<g>', '<g>',
+    '<title>Icon</title>', '<g>', '<g>', '<g>',
     `<circle cx="40" cy="40" r="12" fill="${color}"/>`,
     '</g>', '</g>', '</g>', '</svg>',
   ].join('\n')

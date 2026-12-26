@@ -38,42 +38,7 @@ export const recommendationEn = {
 } as const
 
 
-/** Japanese recommendation copy. */
-export const recommendationJa: Record<keyof typeof recommendationEn, string> = {
-  'recommend.heading': 'おすすめ',
-  'recommend.dailyBrief.title': 'デイリーブリーフィング',
-  'recommend.dailyBrief.description': 'ワークスペースの最近の変化とフォローが必要なことをまとめ、今日最初にやることを挙げます。',
-  'recommend.dailyBrief.schedule': '平日 9:00',
-  'recommend.dailyBrief.prompt': '「デイリーブリーフィング」という名前の自動化タスクを作成してください。平日は毎日 9:00 に、現在のワークスペースの過去24時間の変化を確認し、私がフォローすべきことと今日最初にやることを挙げてください。ワークスペースがコードリポジトリの場合は、新しいコミット、私のレビュー待ちのプルリクエスト、失敗した CI も確認してください。',
-  'recommend.weeklyReview.title': '週次レビュー',
-  'recommend.weeklyReview.description': '今週ワークスペースで自分がしたことを振り返り、やり残したことと来週最初にやることを挙げます。',
-  'recommend.weeklyReview.schedule': '毎週金曜日 16:00',
-  'recommend.weeklyReview.prompt': '「週次レビュー」という名前の自動化タスクを作成してください。毎週金曜日の 16:00 に、今週私が現在のワークスペースでしたことを振り返り、まだ終わっていないことと来週最初にやることを挙げてください。ワークスペースがコードリポジトリの場合は、今週の私のコミットと、私が作成したプルリクエストのうち今週マージされたものとまだオープンのものだけを確認してください。まとめはここでだけ行い、ワークスペースのファイルは変更しないでください。',
-  'recommend.issueScan.title': 'Issue スキャン',
-  'recommend.issueScan.description': '新しい Issue をバグ・要望・質問に分類し、重複しているものと返信が必要なものを指摘します。',
-  'recommend.issueScan.schedule': '平日 10:00',
-  'recommend.issueScan.prompt': '「Issue スキャン」という名前の自動化タスクを作成してください。平日は毎日 10:00 に、現在のワークスペースのリポジトリで新しい Issue をスキャンし、バグ・要望・質問に分類して、重複しているものと私の返信が必要なものを指摘してください。まとめはここでだけ行い、GitHub では返信しないでください。',
-  'recommend.pluginCompat.title': 'プラグイン互換性チェック',
-  'recommend.pluginCompat.description': 'KH の新しいバージョンが出たら、インストール済みのプラグインや自作のプラグインに変更が必要か確認します。',
-  'recommend.pluginCompat.schedule': '毎日 10:00',
-  'recommend.pluginCompat.prompt': '「プラグイン互換性チェック」という名前の自動化タスクを作成してください。毎日 10:00 に KH の新しいバージョンが出ているか確認し、出ていればそのアップグレードガイドを読んで、私がインストールした非公式プラグインや自作プラグインが影響を受けるかを一つずつ調べ、変更が必要な箇所と変更方法を挙げてください。',
-  'recommend.topicTracking.title': 'トピックと論文の追跡',
-  'recommend.topicTracking.description': '選んだトピックのニュースと arXiv の新しい論文を検索し、要点を挙げます。',
-  'recommend.topicTracking.schedule': '毎日 9:00',
-  'recommend.topicTracking.prompt': '「トピックと論文の追跡」という名前の自動化タスクを作成してください。毎日 9:00 に、私がフォローしているトピックについて新しい記事と arXiv の新しい論文を検索し、それぞれ要点をいくつか挙げてください。作成する前に、トピック、キーワード、情報源を私に聞いてください。',
-  'recommend.branchCleanup.title': 'ブランチと worktree の整理',
-  'recommend.branchCleanup.description': 'プルリクエストがマージまたはクローズされたローカルブランチと worktree を一覧にし、確認後に削除します。',
-  'recommend.branchCleanup.schedule': '毎週金曜日 17:00',
-  'recommend.branchCleanup.prompt': '「ブランチと worktree の整理」という名前の自動化タスクを作成してください。毎週金曜日の 17:00 に、現在のワークスペースで、プルリクエストがマージ済みまたはクローズ済みのローカルブランチと worktree を一覧にし、削除は私が確認してから行ってください。',
-  'recommend.weather.title': '天気とお出かけ',
-  'recommend.weather.description': '今日と今後3日間の天気を伝え、傘や暖かい服装が必要なときはひと言添えます。',
-  'recommend.weather.schedule': '毎日 7:30',
-  'recommend.weather.prompt': '「天気とお出かけ」という名前の自動化タスクを作成してください。毎日 7:30 に、私のいる都市の今日と今後3日間の天気を教えてください。傘を持っていくべきとき、暖かい服装にすべきとき、交通の乱れが予想されるときは、そのことをひと言添えてください。作成する前に、私のいる都市を聞いてください。',
-  'recommend.workout.title': '1週間の運動プラン',
-  'recommend.workout.description': '目標と運動できる曜日に合わせて、翌週の運動プランを立てます。',
-  'recommend.workout.schedule': '毎週日曜日 20:00',
-  'recommend.workout.prompt': '「1週間の運動プラン」という名前の自動化タスクを作成してください。毎週日曜日の 20:00 に、私の目標と運動できる曜日に合わせて翌週の運動プランを立ててください。実行時には私に質問しないでください。作成する前に、目標、週に何日運動できるか、何曜日が空いているか、どこで運動するかを私に聞いてください。',
-}
+
 
 
 /** Spanish recommendation copy. */
@@ -170,7 +135,7 @@ export const recommendationDe: Record<keyof typeof recommendationEn, string> = {
   'recommend.pluginCompat.title': 'Plugin-Kompatibilitätsprüfung',
   'recommend.pluginCompat.description': 'Prüft, sobald eine neue KH-Version erscheint, ob installierte und selbst erstellte Plugins angepasst werden müssen.',
   'recommend.pluginCompat.schedule': 'Täglich um 10:00',
-  'recommend.pluginCompat.prompt': 'Erstelle eine Automatisierungsaufgabe namens „Plugin-Kompatibilitätsprüfung“: Prüfe täglich um 10:00 Uhr, ob eine neue KH-Version verfügbar ist; falls ja, lies die zugehörige Upgrade-Anleitung, prüfe für jedes nicht offizielle oder selbst erstellte Plugin, das ich installiert habe, ob es betroffen ist, und liste auf, was zu ändern ist und wie.',
+  'recommend.pluginCompat.prompt': 'Erstelle eine Automatisierungsaufgabe namens „Plugin-Kompatibilitätsprüfung“: Prüfe täglich um 10:00 Uhr, ob eine neue KH-Version verfügbar ist; falls en, lies die zugehörige Upgrade-Anleitung, prüfe für jedes nicht offizielle oder selbst erstellte Plugin, das ich installiert habe, ob es betroffen ist, und liste auf, was zu ändern ist und wie.',
   'recommend.topicTracking.title': 'Themen- und Paper-Tracking',
   'recommend.topicTracking.description': 'Sucht Neuigkeiten und neue arXiv-Paper zu ausgewählten Themen und listet die wichtigsten Punkte auf.',
   'recommend.topicTracking.schedule': 'Täglich um 9:00',

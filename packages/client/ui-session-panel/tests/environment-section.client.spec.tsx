@@ -97,20 +97,20 @@ describe('Environment section', () => {
     expect(rows()).toEqual(['folder: app · ~'])
     await runtime.workspaces.update((draft) => { draft.items = [project('docs', []), project('app', [SID], 'Storefront')] })
     expect(rows()).toEqual(['environment: Storefront', 'folder: app · ~'])
-    expect(section.view.getAllByRole('button', { name: '编辑工作区' })).toHaveLength(1)
+    expect(section.view.getAllByRole('button', { name: 'Edit workspace' })).toHaveLength(1)
     await runtime.workspaces.update((draft) => { draft.items = [project('docs', []), project('app', [])] })
     expect(rows()).toEqual(['folder: app · ~'])
-    expect(section.view.queryByRole('button', { name: '编辑工作区' })).toBeNull()
+    expect(section.view.queryByRole('button', { name: 'Edit workspace' })).toBeNull()
   })
 
   it('names an automatically titled Workspace in the reader\'s language', async () => {
     const { runtime, locale, section, rows } = await bench()
     await runtime.workspaces.update((draft) => { draft.items = [project('app', [SID], 'default-workspace')] })
-    expect(rows()).toEqual(['environment: 默认工作区', 'folder: app · ~'])
+    expect(rows()).toEqual(['environment: Default workspace', 'folder: app · ~'])
     fireEvent.keyDown(document.body, { key: 'Tab' })
     const name = section.container.querySelector<HTMLElement>('[data-session-panel-environment] [tabindex="0"]')!
     fireEvent.focus(name)
-    expect(section.view.getByRole('tooltip', { hidden: true }).textContent).toBe('工作区环境\n默认工作区')
+    expect(section.view.getByRole('tooltip', { hidden: true }).textContent).toBe('Workspace environment\nDefault workspace')
     fireEvent.blur(name)
     act(() => { locale.setLocale('en') })
     expect(rows()).toEqual(['environment: Default workspace', 'folder: app · ~'])
@@ -120,12 +120,12 @@ describe('Environment section', () => {
   it('opens the Edit workspace dialog of the Workspace that lists the Session from the row\'s button', async () => {
     const { runtime, section, rows, editProject } = await bench()
     await runtime.workspaces.update((draft) => { draft.items = [project('docs', []), project('app', [SID])] })
-    fireEvent.click(section.view.getByRole('button', { name: '编辑工作区' }))
+    fireEvent.click(section.view.getByRole('button', { name: 'Edit workspace' }))
     expect(editProject).toHaveBeenCalledExactlyOnceWith('app')
     // The Session listed by another Workspace names and edits that one.
     await runtime.workspaces.update((draft) => { draft.items = [project('docs', [SID]), project('app', [])] })
     expect(rows()).toEqual(['environment: docs', 'folder: app · ~'])
-    fireEvent.click(section.view.getByRole('button', { name: '编辑工作区' }))
+    fireEvent.click(section.view.getByRole('button', { name: 'Edit workspace' }))
     expect(editProject).toHaveBeenLastCalledWith('docs')
   })
 
@@ -133,7 +133,7 @@ describe('Environment section', () => {
     const { runtime, section, rows, editProject } = await bench({ refused: ['workspace/rename'] })
     await runtime.workspaces.update((draft) => { draft.items = [project('app', [SID])] })
     expect(rows()).toEqual(['environment: app', 'folder: app · ~'])
-    expect(section.view.queryByRole('button', { name: '编辑工作区' })).toBeNull()
+    expect(section.view.queryByRole('button', { name: 'Edit workspace' })).toBeNull()
     expect(editProject).not.toHaveBeenCalled()
   })
 
@@ -141,7 +141,7 @@ describe('Environment section', () => {
     const { runtime, section, rows } = await bench({ workspaceUi: false })
     await runtime.workspaces.update((draft) => { draft.items = [project('app', [SID])] })
     expect(rows()).toEqual(['folder: app · ~'])
-    expect(section.view.queryByRole('button', { name: '编辑工作区' })).toBeNull()
+    expect(section.view.queryByRole('button', { name: 'Edit workspace' })).toBeNull()
     // The row arrives with the service, without a reload.
     const editProject = vi.fn<(workspaceId: WorkspaceId) => void>()
     runtime.ctx.provide('uiWorkspace', { editProject } as never)
@@ -149,7 +149,7 @@ describe('Environment section', () => {
       await runtime.flush()
       expect(rows()).toEqual(['environment: app', 'folder: app · ~'])
     })
-    fireEvent.click(section.view.getByRole('button', { name: '编辑工作区' }))
+    fireEvent.click(section.view.getByRole('button', { name: 'Edit workspace' }))
     expect(editProject).toHaveBeenCalledExactlyOnceWith('app')
   })
 
@@ -165,10 +165,10 @@ describe('Environment section', () => {
     await runtime.workspaces.update((draft) => { draft.items = [{ ...project('app', [SID]), path: '/Users/me/elsewhere' }] })
     await runtime.sessions.setProjection(SID, 'workingDirectory', '/Users/me/app/.worktrees/fix')
     expect(rows()).toEqual(['environment: app', 'folder: app · ~'])
-    expect(section.view.getAllByRole('button').map(button => button.getAttribute('aria-label'))).toEqual(['编辑工作区', '主目录操作'])
+    expect(section.view.getAllByRole('button').map(button => button.getAttribute('aria-label'))).toEqual(['Edit workspace', 'Main folder actions'])
     fireEvent.keyDown(document.body, { key: 'Tab' })
     fireEvent.focus(section.container.querySelector<HTMLElement>('[data-session-panel-project] [tabindex="0"]')!)
-    expect(section.view.getByRole('tooltip', { hidden: true }).textContent).toBe('主目录\n~/app')
+    expect(section.view.getByRole('tooltip', { hidden: true }).textContent).toBe('Main folder\n~/app')
   })
 
   const resources = (...paths: string[]) => paths.map(path => ({ kind: 'dir' as const, path }))
@@ -186,7 +186,7 @@ describe('Environment section', () => {
     await runtime.workspaces.setEnvironments([environment('/Users/me/app', '/Users/me/api')])
     await runtime.flush()
     expect(rows()).toEqual(['environment: app', 'folder: app · +1'])
-    fireEvent.click(section.view.getByRole('button', { name: '主目录 app，另有 1 个目录' }))
+    fireEvent.click(section.view.getByRole('button', { name: 'Main folder app, with 1 other folder' }))
     expect(rows()).toEqual(['environment: app', 'folder: app · +1', 'folder: api · ~'])
     // A folder added elsewhere joins the open list; one folder left closes it into the plain row.
     await runtime.workspaces.setEnvironments([environment('/Users/me/app', '/Users/me/api', '/srv/shared')])
@@ -209,12 +209,12 @@ describe('Environment section', () => {
     // The Controller's answer reaches the rows: the list opens, and the folder is marked on its own row.
     await runtime.workspaces.setUnavailableDirectories(['/Users/me/api'])
     await runtime.flush()
-    expect(rows()).toEqual(['environment: app', 'folder: app · +1', 'folder: api · 不可用'])
-    expect(section.view.getByRole('button', { name: '主目录 app，另有 1 个目录，其中 1 个不可用' }).getAttribute('aria-expanded')).toBe('true')
+    expect(rows()).toEqual(['environment: app', 'folder: app · +1', 'folder: api · Unavailable'])
+    expect(section.view.getByRole('button', { name: 'Main folder app, with 1 other folder, 1 unavailable' }).getAttribute('aria-expanded')).toBe('true')
     // With the main folder alone unavailable the list closes again: nobody pressed the row.
     await runtime.workspaces.setUnavailableDirectories(['/Users/me/app'])
     await runtime.flush()
-    expect(rows()).toEqual(['environment: app', 'folder: app · 不可用 · +1'])
+    expect(rows()).toEqual(['environment: app', 'folder: app · Unavailable · +1'])
     await runtime.workspaces.setUnavailableDirectories([])
     await runtime.flush()
     expect(rows()).toEqual(['environment: app', 'folder: app · +1'])

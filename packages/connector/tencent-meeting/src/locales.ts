@@ -43,41 +43,7 @@ export const en = {
 export const dictionaries = { en }
 
 
-/** Japanese dictionary. */
-export const ja: Record<TencentMeetingTextKey, string> = {
-  'section.title': 'Tencent Meeting アカウント',
-  'status.checking': '接続を確認中',
-  'status.disconnected': '未接続',
-  'status.unavailable': '現在サインイン状態を確認できません',
-  'status.connected': '接続済み',
-  'step.downloading': 'Tencent Meeting のスキルをダウンロード中',
-  'step.authorizing': 'Tencent Meeting ページでの認可を待っています',
-  'step.connecting': '接続中',
-  'step.signing-out': 'サインアウト中',
-  'detail.disconnected': 'Tencent Meeting にサインインすると、会話の中で会議、録画、議事録、会議レポートなどの機能を使用できます。',
-  'detail.unavailable': '現在のサインイン状態は保持されています。しばらくしてから再試行してください。',
-  'detail.missing': 'Tencent Meeting のスキルをダウンロードできませんでした。このコンピューターから GitHub にアクセスできることを確認してから、再試行してください。',
-  'detail.connected': '会話の中でエージェントに Tencent Meeting の使用を直接依頼できます。',
-  'detail.connectedAs': '{name} としてサインインしています。会話の中でエージェントに Tencent Meeting の使用を直接依頼できます。',
-  'detail.authorizing': '開いた Tencent Meeting ページで認可を確定し、完了したらここに戻って結果を確認してください。ページが開かない場合は、「Tencent Meeting ページを開く」を選択してください。',
-  hint: 'Tencent Meeting アカウントは、このコンピューターのターミナルにある tmeet と共有されます。プラグインをオフにしてもサインアウトはされません。',
-  failed: '操作が完了しませんでした。もう一度お試しください。',
-  'action.connect': 'Tencent Meeting を接続',
-  'action.open': 'Tencent Meeting ページを開く',
-  'action.cancel': 'キャンセル',
-  'action.signOut': 'サインアウト',
-  'action.retry': '再試行',
-  'badge.connected': '接続済み',
-  'badge.disconnected': '未接続',
-  'badge.connecting': '接続中',
-  'badge.unavailable': '未確認',
-  'signOut.title': 'Tencent Meeting からサインアウトしますか？',
-  'signOut.body': 'tmeet からサインアウトします。このコンピューターのターミナルにある tmeet もサインアウトされます。',
-  'activation.title': 'Tencent Meeting アカウントを接続',
-  'activation.body': 'Tencent Meeting プラグインがオンになりました。Tencent Meeting アカウントを接続すると、会話の中で使用できます。',
-  'notice.connected': 'Tencent Meeting を接続しました',
-  'notice.signed-out': 'Tencent Meeting からサインアウトしました',
-}
+
 
 
 /** Spanish dictionary. */

@@ -60,7 +60,7 @@ The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-a
 
 - Whitespace separates terms, and every term must occur in the same text, in any order.
 - A quoted span is one term that may contain spaces; an unclosed quote runs to the end of the query.
-- A term matches anywhere inside a word: `edle-1973` finds `rare-needle-19739`, `0.2.3` finds `v0.2.3-alpha.4`, and `好世界` finds `你好世界`.
+- A term matches anywhere inside a word: `edle-1973` finds `rare-needle-19739`, and `0.2.3` finds `v0.2.3-alpha.4`.
 - Case and compatibility forms fold: `STRASSE` finds `Straße`, `api` finds `ＡＰＩ`, and `σίσυφος` finds `ΣΊΣΥΦΟΣ`.
 - Accents stay significant: `cafe` does not find `café`, and `istanbul` does not find `İstanbul`.
 - Whitespace runs compare as one space, but other punctuation is literal: `prerelease` does not find `pre-release`.

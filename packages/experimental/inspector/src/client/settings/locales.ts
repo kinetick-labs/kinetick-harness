@@ -56,39 +56,6 @@ export function formLabels(t: (key: InspectorSettingsLocaleKey) => string): Sett
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  summary: 'インスペクターが記録する内容と、Host のストールをキャプチャする方法を選択します。',
-  networkSection: 'ネットワーク',
-  stallSection: 'ストールのキャプチャ',
-  invalidHeartbeatOrder: 'ストールのしきい値より小さくする必要があります。この値を下げるか、しきい値を上げてください。',
-  invalidThresholdOrder: 'ハートビート間隔より大きくする必要があります。この値を上げるか、間隔を下げてください。',
-  captureFetch: 'Host の fetch リクエストを記録',
-  captureFetchHint: 'Host の fetch 呼び出しを、リクエストとレスポンスのヘッダーおよび本文を含めてすべて記録し、Network パネルに表示します。オフにしても記録済みのリクエストは残ります。',
-  traceSkill: 'inspector-trace スキルを提供',
-  traceSkillHint: 'キャプチャ済みのストールを読み取る inspector-trace スキルを、すべての Agent のスキルカタログに追加します。',
-  profileStalls: 'Host のストールをキャプチャ',
-  profileStallsHint: 'Host メインスレッドを継続的にプロファイルし、各ストールを含む CPU プロファイルをキャプチャとして保持します。下の各値はオンの間だけ適用されます。オフにすると保持済みのキャプチャは削除されます。',
-  stallThreshold: 'ストールのしきい値（ミリ秒）',
-  stallThresholdHint: 'Host メインスレッドがこの時間を超えて応答しない場合にストールと見なします。',
-  stallHeartbeat: 'ハートビート間隔（ミリ秒）',
-  stallHeartbeatHint: 'Host メインスレッドのストールを確認する間隔です。ストールのしきい値より小さくする必要があります。間隔が小さいほどストールの長さを正確に測定できます。',
-  stallWindow: 'プロファイルウィンドウ（ミリ秒）',
-  stallWindowHint: 'ストールが発生しない間、プロファイルはこの時間ごとに再開されるため、キャプチャに含まれるストール前の時間は最大でおよそこの長さです。',
-  stallMaxCapture: '継続中のストールをキャプチャするまでの時間（ミリ秒）',
-  stallMaxCaptureHint: 'ストールは通常、終了時にキャプチャされます。この時間が過ぎても続いているストールは、終了を待たずにその時点でキャプチャされます。',
-  maxStallProfiles: '保持するキャプチャ数',
-  maxStallProfilesHint: 'インスペクターが保持するキャプチャの数です（最大 {max}）。減らすと古いキャプチャから削除されます。',
-  invalidDuration: '1 以上の整数をミリ秒単位で入力するか、空欄のままにするとデフォルトが使用されます。',
-  invalidMaxProfiles: '1 から {max} までの整数を入力するか、空欄のままにするとデフォルトが使用されます。',
-  overridden: '上書き済み',
-  reset: 'デフォルトにリセット',
-  readOnly: 'このデプロイメントでは設定は読み取り専用で保存されます。',
-  unavailable: 'このプラグインは読み込まれていないため、現在設定できません。',
-  save: '保存',
-  saving: '保存中…',
-  saveFailed: 'デプロイがこれらの値を受け付けませんでした。修正のために残されています。',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

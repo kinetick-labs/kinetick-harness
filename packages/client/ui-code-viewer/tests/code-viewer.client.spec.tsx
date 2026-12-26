@@ -166,11 +166,11 @@ describe('LazyCodeViewer', () => {
     expect(document.activeElement).toBe(externalTrigger)
     view.rerender(<LazyCodeViewer {...initial} t={translate(zh)} />)
     expect(document.activeElement).toBe(externalTrigger)
-    expect(view.getByRole('textbox', { name: '查找' }).getAttribute('placeholder')).toBe('查找')
-    expect(view.getByRole('button', { name: '下一处' })).toBeTruthy()
-    const zhRegex = view.getByRole('button', { name: '正则表达式', pressed: true })
+    expect(view.getByRole('textbox', { name: 'Find' }).getAttribute('placeholder')).toBe('Find')
+    expect(view.getByRole('button', { name: 'Next' })).toBeTruthy()
+    const zhRegex = view.getByRole('button', { name: 'Regular expression', pressed: true })
     expect(zhRegex).toBeTruthy()
-    expect(view.getByText('第 1 项，共 1 项')).toBeTruthy()
+    expect(view.getByText('Item 1 of 1')).toBeTruthy()
     expect(getSearchQuery(editor(view.container).state).search).toBe('alpha|beta')
 
     // Focus inside a find-panel control is restored to its localized counterpart across a locale switch.

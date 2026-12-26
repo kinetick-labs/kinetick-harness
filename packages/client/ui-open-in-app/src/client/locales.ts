@@ -37,7 +37,6 @@ const PRODUCT_NAMES = {
   'app.konsole': 'Konsole',
 } as const
 
-/** English dictionary, key-identical to the Chinese source of truth. */
 export const en = {
   'menu.openIn': 'Open in',
   'menu.openInSidebar': 'Open in sidebar',
@@ -72,44 +71,10 @@ export const en = {
   'app.terminal': 'Terminal',
 }
 
-/** Key domain of the `open-in-app` namespace (zh is the source of truth). */
+/** Key domain of the `open-in-app` namespace (en is the source of truth). */
 export type OpenInAppKey = keyof typeof en
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'menu.openIn': 'アプリケーションで開く',
-  'menu.openInSidebar': 'サイドバーで開く',
-  'menu.openInFloat': 'フローティングパネルで開く',
-  'menu.finder': 'Finder に表示',
-  'menu.reveal': 'フォルダーに表示',
-  'menu.defaultApp': '既定のアプリで開く',
-  'menu.external': '外部ブラウザーで開く',
-  'menu.copyLink': 'リンクアドレスをコピー',
-  'menu.copyPath': 'ファイルパスをコピー',
-  'menu.copyDirectoryPath': 'フォルダーパスをコピー',
-  'menu.copied': 'コピーしました',
-  'menu.copyFailed': 'コピーできません。内容を確認して再試行してください。',
-
-  ...PRODUCT_NAMES,
-  'open.title': '{app}で開く',
-  'path.appDefault': '{app}（デフォルト）',
-  'path.appsError': 'アプリケーションを読み込めませんでした',
-  'shortcut.busy': 'ワークスペースを開いています',
-  'shortcut.unavailable': '現在のワークスペースまたはローカルアプリケーションを利用できません',
-  'open.tooltip': 'ローカルで開く',
-  'path.open': '開く',
-  'path.more': 'その他の開き方',
-  'path.reveal': 'ファイルの場所を表示',
-  'path.opened': '別のデバイスで開きました',
-  'path.revealed': '別のデバイスでファイルの場所を表示しました',
-  'path.openError': '開けませんでした。もう一度お試しください。',
-  'path.revealError': 'ファイルの場所を表示できませんでした。もう一度お試しください。',
-  'app.finder': 'Finder',
-  'app.explorer': 'エクスプローラー',
-  'app.filemanager': 'ファイル',
-  'app.terminal': 'ターミナル',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

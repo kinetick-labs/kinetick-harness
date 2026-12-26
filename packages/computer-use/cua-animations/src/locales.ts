@@ -18,7 +18,7 @@ export interface HintCopy {
 }
 
 /** Supported baseline locale identifiers for the window hint pill. */
-export type HintLocale = 'en' | 'zh' | 'ja' | 'es' | 'fr' | 'de' | 'ru' | 'pt'
+export type HintLocale = 'en' | 'es' | 'fr' | 'de' | 'ru' | 'pt'
 
 /** Default English hint copy used when no locale preference or matching system locale applies. */
 export const DEFAULT_HINT_LOCALE: HintLocale = 'en'
@@ -30,18 +30,6 @@ export const HINT_COPY: Readonly<Record<HintLocale, HintCopy>> = {
     automatingShort: 'Operating',
     paused: 'Kinetick Harness is paused',
     pausedShort: 'Paused',
-  },
-  zh: {
-    automating: 'Kinetick Harness 正在操作',
-    automatingShort: '操作中',
-    paused: 'Kinetick Harness 已暂停',
-    pausedShort: '已暂停',
-  },
-  ja: {
-    automating: 'Kinetick Harness が操作中です',
-    automatingShort: '操作中',
-    paused: 'Kinetick Harness は一時停止中です',
-    pausedShort: '一時停止中',
   },
   es: {
     automating: 'Kinetick Harness está operando',
@@ -76,7 +64,7 @@ export const HINT_COPY: Readonly<Record<HintLocale, HintCopy>> = {
 }
 
 /**
- * Resolve a BCP 47 language tag (such as `zh-CN` or `en-US`) to its matching
+ * Resolve a BCP 47 language tag (such as `en-CN` or `en-US`) to its matching
  * supported {@link HintLocale}, falling back to `'en'` when unsupported.
  * @param tag - Candidate BCP 47 language tag, or `undefined`.
  * @returns The matched baseline locale id.

@@ -41,39 +41,7 @@ export const en = {
 export const dictionaries = { en }
 
 
-/** Japanese dictionary. */
-export const ja: Record<WecomTextKey, string> = {
-  'section.title': 'WeCom の認可',
-  'status.checking': '認可を確認中',
-  'status.disconnected': '未認可',
-  'status.unavailable': '現在認可状態を読み取れません',
-  'status.connected': '認可済み',
-  'step.downloading': 'WeCom のスキルをダウンロード中',
-  'step.authorizing': 'QR コードのスキャン待ち',
-  'step.connecting': '認可を確定中',
-  'detail.disconnected': 'WeCom で QR コードをスキャンしてスマートボットを紐付けます。その後、会話の中でこのボットを通じて WeCom のドキュメント、カレンダー、会議、ToDo、メッセージなどの機能を使用できます。',
-  'detail.unavailable': 'wecom-cli の認可状態を読み取れませんでした。しばらくしてから再試行してください。',
-  'detail.missing': 'WeCom のスキルをダウンロードできませんでした。このコンピューターから GitHub にアクセスできることを確認してから、再試行してください。',
-  'detail.connected': '会話の中でエージェントに WeCom の使用を直接依頼できます。',
-  'detail.authorizing': '開いたページで WeCom を使って QR コードをスキャンして確定し、完了したらここに戻って結果を確認してください。ページが開かない場合は、「QR コードページを開く」を選択してください。',
-  hint: '認可は、このコンピューターのターミナルにある wecom-cli と共有されます。プラグインをオフにしても認可は解除されません。',
-  failed: '操作が完了しませんでした。もう一度お試しください。',
-  'action.connect': 'WeCom を接続',
-  'action.rebind': 'ボットを変更',
-  'rebind.title': 'ボットを変更しますか？',
-  'rebind.body': 'QR コードを再度スキャンして別のスマートボットをバインドします。このコンピューター上の wecom-cli が現在バインドしているボットは、ターミナルの wecom-cli も含めて置き換えられます。',
-  'bot.bound': 'バインド済みボット：{id}',
-  'action.open': 'QR コードページを開く',
-  'action.cancel': 'キャンセル',
-  'action.retry': '再試行',
-  'badge.connected': '認可済み',
-  'badge.disconnected': '未認可',
-  'badge.connecting': '認可中',
-  'badge.unavailable': '未確認',
-  'activation.title': 'WeCom を接続',
-  'activation.body': 'WeCom プラグインがオンになりました。QR コードをスキャンして認可すると、会話の中で使用できます。',
-  'notice.connected': 'WeCom を認可しました',
-}
+
 
 
 /** Spanish dictionary. */

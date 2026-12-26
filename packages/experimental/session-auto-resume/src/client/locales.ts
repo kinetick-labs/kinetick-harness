@@ -6,7 +6,7 @@ export const NS = 'sessionAutoResume'
 /** The namespace key union. */
 export type SessionAutoResumeKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary, checked complete against the en key set. */
 export const en = {
   'panel.label': 'Session recovery',
   'ask.heading.one': '{count} session was interrupted by a restart',
@@ -37,38 +37,9 @@ export const en = {
 }
 
 
-/** Japanese dictionary, checked complete against the zh key set. */
-export const ja = {
-  'panel.label': 'セッションの復旧',
-  'ask.heading.one': '再起動により {count} 件のセッションが中断されました',
-  'ask.heading.other': '再起動により {count} 件のセッションが中断されました',
-  'ask.hint.settled': '続行したセッションでは、再起動があったことをモデルに伝えます。',
-  'ask.hint.unsettled': '前回アプリが起動後すぐに終了したため、セッションを自動で続行しませんでした。続行するセッションを選んでください。',
-  'ask.resume': '選択したセッションを続行（{count}）',
-  'ask.selectAll': 'すべて選択',
-  'ask.bulkHint': 'セッションが多いため、すべて続行するか、すべて続行しないかのどちらかのみ選べます。',
-  'ask.resumeAll': 'すべて続行',
-  'ask.dismiss': '続行しない',
-  'progress.running': 'セッションを続行しています {done}/{total}',
-  'progress.done.one': '{count} 件のセッションを続行しました',
-  'progress.done.other': '{count} 件のセッションを続行しました',
-  'progress.partial': '{total} 件中 {resumed} 件のセッションを続行し、{failed} 件が失敗しました',
-  'progress.close': '閉じる',
-  'earlier.title': '{time} の再起動',
-  'status.queued': '待機中',
-  'status.resuming': '続行中',
-  'status.resumed': '続行済み',
-  'status.failed': '失敗',
-  'failure.session/agent-busy': 'セッションは処理中です。後でもう一度続行してください。',
-  'failure.session/writer-held': 'アプリの別のインスタンスがこのセッションを使用しています。',
-  'failure.SESSION_AUTO_RESUME_UNFLUSHED': '続行メッセージが保存されていない可能性があります。',
-  'failure.other': '続行できませんでした：{message}',
-  'session.untitled': '無題のセッション',
-  'session.open': 'セッションを開く：{title}',
-} satisfies Record<SessionAutoResumeKey, string>
 
 
-/** Spanish dictionary, checked complete against the zh key set. */
+/** Spanish dictionary, checked complete against the en key set. */
 export const es = {
   'panel.label': 'Recuperación de sesiones',
   'ask.heading.one': '{count} sesión se interrumpió por un reinicio',
@@ -99,7 +70,7 @@ export const es = {
 } satisfies Record<SessionAutoResumeKey, string>
 
 
-/** French dictionary, checked complete against the zh key set. */
+/** French dictionary, checked complete against the en key set. */
 export const fr = {
   'panel.label': 'Récupération des sessions',
   'ask.heading.one': '{count} session a été interrompue par un redémarrage',
@@ -130,7 +101,7 @@ export const fr = {
 } satisfies Record<SessionAutoResumeKey, string>
 
 
-/** German dictionary, checked complete against the zh key set. */
+/** German dictionary, checked complete against the en key set. */
 export const de = {
   'panel.label': 'Sitzungswiederherstellung',
   'ask.heading.one': '{count} Sitzung wurde durch einen Neustart unterbrochen',
@@ -161,7 +132,7 @@ export const de = {
 } satisfies Record<SessionAutoResumeKey, string>
 
 
-/** Russian dictionary, checked complete against the zh key set. */
+/** Russian dictionary, checked complete against the en key set. */
 export const ru = {
   'panel.label': 'Восстановление сессий',
   'ask.heading.one': '{count} сессия прервана перезапуском',
@@ -192,7 +163,7 @@ export const ru = {
 } satisfies Record<SessionAutoResumeKey, string>
 
 
-/** Portuguese dictionary, checked complete against the zh key set. */
+/** Portuguese dictionary, checked complete against the en key set. */
 export const pt = {
   'panel.label': 'Recuperação de sessões',
   'ask.heading.one': '{count} sessão foi interrompida por um reinício',

@@ -21,11 +21,10 @@ const excludedPackages = packages.filter(pkg => HIDDEN_BUNDLES.has(pkg.name))
 const expectedPath = fileURLToPath(new URL('./expected/official-previews/inventory.expected.md', import.meta.url))
 const labels = {
   en: { plugins: 'Plugins', settings: 'Settings', general: 'General', light: 'Light', dark: 'Dark' },
-  zh: { plugins: '插件', settings: '设置', general: '通用设置', light: '浅色', dark: '深色' },
 } as const
 
 /** Select the product theme through Settings rather than mutating CSS or settings storage. */
-async function selectTheme(page: Page, locale: 'en' | 'zh', theme: 'light' | 'dark'): Promise<void> {
+async function selectTheme(page: Page, locale: 'en', theme: 'light' | 'dark'): Promise<void> {
   const copy = labels[locale]
   await openSettings(page, locale)
   const settings = page.getByRole('dialog', { name: copy.settings, exact: true })
@@ -88,7 +87,7 @@ async function previewFacts(page: Page, name: string) {
 }
 
 describe('web e2e: official feature previews', () => {
-  it('checks every bilingual asset and explicitly separates bundles with no Plugin Manager page', async () => {
+  it('checks every English asset and explicitly separates bundles with no Plugin Manager page', async () => {
     expect(packages.length).toBeGreaterThan(0)
     expect(new Set(packages.map(pkg => pkg.name)).size).toBe(packages.length)
     expect(excludedPackages.map(pkg => pkg.name)).toEqual(['@kinetick-labs/kh-experimental-tool-worktree'])
@@ -96,7 +95,7 @@ describe('web e2e: official feature previews', () => {
     try {
       const parser = new xml.window.DOMParser()
       for (const pkg of packages) {
-        for (const suffix of ['', '.zh']) {
+        for (const suffix of ['']) {
           const path = `${pkg.path.slice(0, -4)}${suffix}.svg`
           const document = parser.parseFromString(readFileSync(join(REPO_ROOT, path), 'utf8'), 'image/svg+xml')
           expect(document.querySelector('parsererror'), path).toBeNull()
@@ -201,7 +200,7 @@ describe('web e2e: official feature previews', () => {
     } finally { await scaffold.close() }
   })
 
-  for (const locale of ['en', 'zh'] as const) {
+  for (const locale of ['en'] as const) {
     it(`loads all visible official previews in ${locale}, both themes and narrow viewports, before activation`, async () => {
       // Each locale owns a fresh home: theme settings are persisted by the Host, while language starts from the browser locale.
       const scaffold = await launchWebScaffold({
@@ -216,7 +215,7 @@ describe('web e2e: official feature previews', () => {
         }
         const browser = await chromium.launch()
         try {
-          const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: locale === 'en' ? 'en-US' : 'zh-CN' })
+          const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'en-US' })
           try {
             const page = await context.newPage()
             const consoleWatch = watchConsole(page)
@@ -240,7 +239,7 @@ describe('web e2e: official feature previews', () => {
                   const facts = await previewFacts(page, pkg.name)
                   const scope = `${pkg.name} ${locale} ${theme} ${width}px`
                   expect(facts.natural, scope).toEqual([640, 360])
-                  expect(facts.sourceFile, scope).toBe(locale === 'zh' ? 'preview.zh.svg' : 'preview.svg')
+                  expect(facts.sourceFile, scope).toBe('preview.svg')
                   expect(facts.objectFit, scope).toBe('contain')
                   expect(facts.aspectRatio, scope).toBe('16 / 9')
                   expect(facts.frameRatio, scope).toBeCloseTo(16 / 9, 2)

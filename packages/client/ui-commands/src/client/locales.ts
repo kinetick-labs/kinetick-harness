@@ -10,7 +10,7 @@ import { builtinCommandTokens } from '@kinetick-labs/kh-commands/builtin'
 /** The command namespace key union. */
 export type CommandKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary, checked complete against the en key set. */
 export const en = {
   'section.add': 'Add',
   'section.commands': 'Commands',
@@ -43,37 +43,6 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'section.add': '追加',
-  'section.commands': 'コマンド',
-  'label.goal': '目標',
-  'label.plan': '計画',
-  'label.feedback': 'フィードバック',
-  'label.compact': '圧縮',
-  'label.permission': '権限',
-  'label.export': 'エクスポート',
-  'description.goal': '長時間実行するタスクの目標を設定または表示',
-  'description.plan': '計画モードに入るまたは終了する',
-  'description.feedback': 'このセッションに関するフィードバックを記録',
-  'description.compact': '古い会話履歴を圧縮',
-  'description.permission': '権限プリセットを切り替える (サンドボックスモード + 承認ポリシー)',
-  'description.export': 'このセッションログを ZIP アーカイブとしてダウンロード',
-  'token.goal': 'goal',
-  'token.plan': 'plan',
-  'token.feedback': 'feedback',
-  'token.compact': 'compact',
-  'token.permission': 'permission',
-  'token.export': 'export',
-  'search.placeholder': '検索…',
-  'search.aria': 'オプションを絞り込む',
-  'status.loading': 'オプションを読み込み中…',
-  'status.applying': '適用中…',
-  'status.empty': 'オプションなし',
-  'overlay.aria': '/{command} のオプション',
-  'listbox.aria': '/{command} の一致項目',
-  'notice.attachmentsUnsupported': '/{command} は添付ファイルを受け付けません。先に削除してください',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

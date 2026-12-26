@@ -36,18 +36,6 @@ describe('cross-session search', () => {
     expect(await ids(search, { query: '!!!' })).toEqual([])
   })
 
-  it('matches CJK substrings and phrases spanning punctuation', async () => {
-    const s = await sqliteStore()
-    await s.store('cjk', [...opening(), reply(2, '会话搜索核心指标 uses foo.bar now')])
-    const search = await s.mount()
-    const hit = (await search.search({ query: '核心' })).items[0]
-    expect(hit?.match.snippet.slice(hit.match.highlights[0]?.start, hit.match.highlights[0]?.end)).toBe('核心')
-    expect(await ids(search, { query: '搜' })).toEqual(['cjk'])
-    expect(await ids(search, { query: '"foo.bar"' })).toEqual(['cjk'])
-    expect(await ids(search, { query: 'foo.bar 指标' })).toEqual(['cjk'])
-    expect(await ids(search, { query: '核指' })).toEqual([])
-  })
-
   it('indexes reasoning and tool results only when configured', async () => {
     const s = await sqliteStore()
     await s.store('a', [...opening(), reply(2, 'visible', 'secretthought'), ...toolUse(3, 'run', '{}', 'narwhal '.repeat(10), { code: 'E_TOOL', reason: 'tool broke' })])

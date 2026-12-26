@@ -1,6 +1,6 @@
 /** Locale bundles for the agent-preset hero chip, header label, and management section. */
 
-import { guideEn, guideJa, guideEs, guideFr, guideDe, guideRu, guidePt, guideZh, type PresetGuideKey } from './guide-locales.ts'
+import { guideEn, guideEs, guideFr, guideDe, guideRu, guidePt, type PresetGuideKey } from './guide-locales.ts'
 
 /** Locale keys these surfaces render. */
 export type AgentPresetSettingsKey =
@@ -41,7 +41,7 @@ export type AgentPresetSettingsKey =
   | 'createPluginMissing'
 
 /** English copy. */
-export const en: Record<AgentPresetSettingsKey, string> = {
+export const en= {
   ...guideEn,
   builtInGroup: 'Built-in', customGroup: 'Custom',
   sectionIntro: 'Choose the agent’s tools and how it works. Use Standard mode for everyday tasks, or Creator mode to add capabilities to KH.',
@@ -93,53 +93,7 @@ export const en: Record<AgentPresetSettingsKey, string> = {
 
 }
 
-/** Simplified Chinese copy. */
-export const zh: Record<AgentPresetSettingsKey, string> = {
-  ...guideZh,
-  builtInGroup: '内置', customGroup: '自定义',
-  sectionIntro: '选择 Agent 的工具和工作方式。日常任务用「标准模式」，扩展 KH 的能力用「创造模式」。',
 
-  seatHint: '选择新任务使用的 Agent 预设',
-  composerSeatHint: '选择继续本任务使用的 Agent 预设',
-  composerSeatLabel: 'Agent 预设：{name}',
-  composerNoticeTitle: '开始对话前可以切换模式',
-  composerNoticeBody: '会话模式会影响工具调用、工作方式等，执行任务可选用「标准模式」，聊天和日常搜索可用「聊天模式」。',
-  headerHint: '本任务的 Agent 预设，在任务开始时确定',
-  nav: 'Agent 预设',
-
-  setDefault: '设为新任务默认',
-  view: '查看配置',
-
-  presetStandardName: '标准模式',
-  presetStandardDescription: '处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。',
-  presetChatName: '聊天模式',
-  presetChatDescription:
-    '接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。',
-  presetPtcName: 'PTC 模式',
-  presetPtcDescription: '包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。',
-  presetMinimalName: '极简模式',
-  presetMinimalDescription: 'Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。',
-  presetCordisName: '创造模式',
-  presetCordisDescription: '用对话定制 KH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。',
-
-  inUse: '新任务默认',
-
-  noDescription: '暂无描述。',
-  brokenBadge: '加载失败',
-
-  switchRefused: '无法切换到「{name}」：{reason}',
-  standardUnavailable: '标准模式不可用，请恢复该模式或选择其他可用模式。',
-
-  close: '关闭',
-
-  creatorDraft: '让 Agent 帮我创建预设模式',
-  createPlugin: '让 Agent 创建插件',
-  createPluginDescription: '进入创造模式，制作属于你的 KH 插件',
-  createPluginChecking: '正在确认创造模式是否可用',
-  createPluginUnavailable: '暂时不可用，请重新打开菜单重试',
-  createPluginMissing: '当前配置未提供创造模式',
-
-}
 
 // The resolution itself is the shared fold in `kh-agent-preset-registry/display`,
 // re-exported here so every surface in this plugin reads one path; the
@@ -147,46 +101,6 @@ export const zh: Record<AgentPresetSettingsKey, string> = {
 export { isBuiltInPreset, presetDisplayText } from '@kinetick-labs/kh-agent-preset-registry/display'
 export type { PresetDisplaySource, PresetDisplayText } from '@kinetick-labs/kh-agent-preset-registry/types'
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  ...guideJa,
-  'builtInGroup': '組み込み',
-  'customGroup': 'カスタム',
-  'sectionIntro': 'エージェントのツールと動作を選択します。日々のタスクには標準モードを、KH に機能を追加するにはクリエイターモードを使用してください。',
-  'seatHint': '新しいタスクで使用するエージェントプリセットを選択',
-  'composerSeatHint': 'このタスクを続けるエージェントプリセットを選択',
-  'composerSeatLabel': 'エージェントプリセット: {name}',
-  'composerNoticeTitle': '会話を始める前にモードを切り替えられます',
-  'composerNoticeBody':
-    'モードによって、エージェントのツールと動作が変わります。タスクの実行には標準モードを、会話や日常の検索にはチャットモードを使用してください。',
-  'headerHint': 'このタスクの開始時に選択されたエージェントプリセット',
-  'nav': 'エージェントプリセット',
-  'setDefault': '新しいタスクの既定に設定',
-  'view': '設定を表示',
-  'presetStandardName': '標準モード',
-  'presetStandardDescription': 'コード、ファイル、情報を扱います。検索、編集、ターミナルコマンドなどのツールを必要に応じて利用でき、ほとんどのタスクに適しています。',
-  'presetChatName': 'チャットモード',
-  'presetChatDescription':
-    'DeepSeek ウェブ版に近い会話体験です。必要に応じてウェブ検索やリンクの読み取りを行って回答します。ファイルの読み書きやコマンドの実行は行いません。',
-  'presetPtcName': 'PTC モード',
-  'presetPtcDescription': '標準モードのすべての機能を含みます。ツールを一括で呼び出し、その結果を絞り込み、整理、重複排除、集計、要約するタスクに適しています。',
-  'presetMinimalName': '最小モード',
-  'presetMinimalDescription': 'エージェントはターミナルと画像読み取りを使用し、コンテキスト圧縮にも対応します。基本的な性能のテストや比較に役立ちます。',
-  'presetCordisName': 'クリエイターモード',
-  'presetCordisDescription': '会話を通じて KH をカスタマイズします。機能や UI を追加するプラグインをエージェントに書かせたり、ツールとプロンプトを組み合わせて独自のモードを作成したりできます。',
-  'inUse': '新しいタスクの既定',
-  'noDescription': '説明はありません。',
-  'brokenBadge': '読み込みに失敗',
-  'switchRefused': '{name} に切り替えられませんでした: {reason}',
-  'standardUnavailable': '標準モードは利用できません。復元するか、利用可能な別のモードを選択してください。',
-  'close': '閉じる',
-  'creatorDraft': 'エージェントにプリセット作成を手伝ってもらう',
-  'createPlugin': 'エージェントにプラグインを作成してもらう',
-  'createPluginDescription': 'クリエイターモードに入り、独自の KH プラグインを作成',
-  'createPluginChecking': 'クリエイターモードが利用可能か確認中',
-  'createPluginUnavailable': '一時的に利用できません。このメニューを開き直して再試行してください',
-  'createPluginMissing': 'この構成にはクリエイターモードが含まれていません',
-} satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {

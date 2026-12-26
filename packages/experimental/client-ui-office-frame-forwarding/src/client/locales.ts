@@ -40,44 +40,7 @@ export const en = {
 /** Locale keys supplied to the Office slot. */
 export type OfficeKey = keyof typeof en
 
-/** Japanese dictionary with the same controls. */
-export const ja: Record<keyof typeof en, string> = {
-  selection: 'ドキュメントの選択範囲',
-  zoom: 'ズーム',
-  viewControls: 'ドキュメント表示コントロール',
-  zoomOut: '縮小',
-  zoomIn: '拡大',
-  zoomValue: '{percent}%',
-  play: '再生',
-  playbackControls: 'スライドショーのコントロール',
-  stop: 'スライドショーを終了',
-  previous: '戻る',
-  next: '進む',
-  pause: '一時停止',
-  resume: '再開',
-  fitWidth: '幅に合わせる',
-  fitPage: 'ページに合わせる',
-  editor: 'Office ドキュメント',
-  loading: 'ドキュメントを開いています…',
-  loadingFonts: 'フォントを準備しています…',
-  loadingEngine: 'エンジンを起動しています…',
-  loadingDocument: 'ドキュメントを読み込んでいます…',
-  loadingPaint: 'ページを描画しています…',
-  retry: '再試行',
-  reconnect: '再接続',
-  reconnecting: 'ドキュメントの表示を復元しています…',
-  waitingForFrames: 'グラフィックメモリを待っています。ほかのビューが解放すると描画を再開します…',
-  channelPaused: 'ドキュメントの表示を一時停止しました: {message}',
-  reload: '再読み込み',
-  failure: 'ドキュメントの操作に失敗しました: {message}',
-  sheet: 'シート',
-  sheetList: 'シート一覧',
-  selectRow: '{label} 行を選択',
-  selectColumn: '{label} 列を選択',
-  selectSheet: 'シート全体を選択',
-  slide: 'スライド',
-  slideList: 'スライド一覧',
-}
+
 
 /** Spanish dictionary with the same controls. */
 export const es: Record<keyof typeof en, string> = {

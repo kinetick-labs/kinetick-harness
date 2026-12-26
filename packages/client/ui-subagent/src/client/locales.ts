@@ -3,7 +3,6 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'subagent'
 
-/** English dictionary, key-identical to the Chinese source of truth. */
 export const en = {
   'section.title': 'Subagents',
   'duration.seconds': '{seconds}s',
@@ -45,51 +44,10 @@ export const en = {
   'readonly.oneShot.body': 'One-shot tasks do not accept follow-ups; review the full execution record here.',
 }
 
-/** Key domain of the `subagent` namespace (zh is the source of truth). */
+/** Key domain of the `subagent` namespace (en is the source of truth). */
 export type SubagentKey = keyof typeof en
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'section.title': 'サブエージェント',
-  'duration.seconds': '{seconds}秒',
-  'duration.minutes': '{minutes}分{seconds}秒',
-  'duration.hours': '{hours}時間{minutes}分{seconds}秒',
-  'duration.days': '{days}日',
-  'duration.daysHours': '{days}日{hours}時間',
-  'duration.months': '約{months}ヶ月',
-  'duration.monthsDays': '約{months}ヶ月{days}日',
-  'duration.years': '約{years}年',
-  'duration.yearsMonths': '約{years}年{months}ヶ月',
-  'duration.exactDays': '{days}日{hours}時間{minutes}分{seconds}秒',
-  'tokens.thousand': '{value}K',
-  'tokens.million': '{value}M',
-  'tokens.total': '{value} tok',
-  'hover.name': '名前: {name}',
-  'hover.from': '作成元: {path}',
-  'loading.label': 'サブエージェントを読み込み中…',
-  'load.idle': 'サブエージェントは未読み込みです',
-  'load.error': 'サブエージェントを読み込めません',
-  'retry': '再試行',
-  'mode.external': '外部タスク',
-  'mode.oneShot': '単発',
-  'mode.continuable': '継続可能',
-  'mode.unknown': '不明なモード',
-  'readonly.unknown.body': '子セッションを確認して、継続できるかどうかを判断してください。',
-  'activity.running': '実行中',
-  'activity.completed': '完了',
-  'activity.inactive': '停止中',
-  'branch.collapse': '{label}の子孫を折りたたむ',
-  'branch.expand': '{label}の子孫を展開',
-  'switcher.aria': 'サブエージェントを切り替え: {title}',
-  'tree.aria': 'サブエージェントセッション',
-  'open.sidebar': 'サイドバーで開く',
-  'open.sidebar.aria': '{label}をサイドバーで開く',
-  'sidebar.chat': 'チャット',
-  'readonly.oneShot.title': '単発サブエージェントの記録',
-  'readonly.title': 'このサブエージェントは現在読み取り専用です',
-  'readonly.oneShot.body': '単発タスクは追加のメッセージを受け付けません。ここで実行記録の全体を確認できます。',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

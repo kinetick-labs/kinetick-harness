@@ -4,43 +4,13 @@ import type {} from '@kinetick-labs/kh-client-ui-slots/client'
 /** Dictionary namespace for every read-aloud control. */
 export const NS = 'read-aloud'
 
-/** Chinese dictionary and key source. */
-export const zh = {
-  'read': '朗读',
-  'stop': '停止朗读',
-  'notice.no-text': '这条回复没有可朗读的文字',
-  'notice.failed': '朗读中断，再次点击朗读按钮可继续',
-  'notice.rate-limited': '语音合成请求过于频繁，稍后再次点击朗读按钮可继续',
-  'notice.service-unavailable': '语音合成服务暂时不可用，稍后再次点击朗读按钮可继续',
-  'notice.timeout': '语音合成超时，再次点击朗读按钮可继续',
-  'notice.service-error': '语音合成出错，再次点击朗读按钮可继续',
-  'notice.sign-in-required': '朗读需要登录 DeepSeek 账号或配置 API Key',
-  'notice.api-key-invalid': 'DeepSeek API Key 无效，请在模型设置中更换',
-  'notice.quota-exceeded': 'DeepSeek 账户余额不足，无法继续朗读',
-  'notice.text-rejected': '这段内容无法朗读',
-  'settings.signInRequired': '登录 DeepSeek 账号或配置 API Key 后，回复下方会显示朗读按钮',
-  'settings.signIn': '登录 DeepSeek',
-  'settings.unavailable': '语音合成服务尚未就绪，暂时无法朗读',
-  'settings.billing': '朗读使用 DeepSeek 云端语音合成，按提交合成的字符计费，由 DeepSeek 账号或 API Key 支付。回复按段提交，停止朗读后不再提交后面的段落。',
-  'settings.languages': '朗读支持普通话、粤语、英语、日语、韩语、马来语、阿拉伯语、印尼语、泰语和越南语，按回复的文字自动识别语种。',
-  'settings.guide': '语音合成指南',
-  'settings.guideUrl': 'https://api-docs.deepseek.com/zh-cn/guides/tts',
-  'settings.voice': '音色',
-  'settings.sample': '试听',
-  'settings.sampleStop': '停止试听',
-  'settings.sampleLanguage': 'zh',
-  'settings.voiceFailed': '音色没有保存，请稍后再试',
-  'voice.stella': '海星（女声）',
-  'voice.tide': '暗潮（男声）',
-  'sample.unavailable': '试听失败，语音合成服务暂时不可用',
-  'sample.credential': '试听失败，请检查 DeepSeek 账号登录、API Key 或账户余额',
-}
+
 
 /** Every dictionary key. */
-export type ReadAloudKey = keyof typeof zh
+export type ReadAloudKey = keyof typeof en
 
 /** English dictionary with the same complete key set. */
-export const en: Record<ReadAloudKey, string> = {
+export const en= {
   'read': 'Read aloud',
   'stop': 'Stop reading',
   'notice.no-text': 'This reply has no text to read aloud',
@@ -78,37 +48,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
   }
 }
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'read': '読み上げ',
-  'stop': '読み上げを停止',
-  'notice.no-text': 'この返信には読み上げできるテキストがありません',
-  'notice.failed': '読み上げが中断されました。もう一度読み上げボタンを押すと続きから再開します',
-  'notice.rate-limited': '音声合成のリクエストが多すぎます。しばらくしてからもう一度読み上げボタンを押すと続きから再開します',
-  'notice.service-unavailable': '音声合成サービスは現在利用できません。しばらくしてからもう一度読み上げボタンを押すと続きから再開します',
-  'notice.timeout': '音声合成がタイムアウトしました。もう一度読み上げボタンを押すと続きから再開します',
-  'notice.service-error': '音声合成でエラーが発生しました。もう一度読み上げボタンを押すと続きから再開します',
-  'notice.sign-in-required': '読み上げには DeepSeek アカウントへのサインインまたは API Key が必要です',
-  'notice.api-key-invalid': 'DeepSeek API Key が無効です。モデル設定で変更してください',
-  'notice.quota-exceeded': 'DeepSeek アカウントの残高が不足しているため、読み上げを続けられません',
-  'notice.text-rejected': 'この内容は読み上げできません',
-  'settings.signInRequired': 'DeepSeek にサインインするか API Key を設定すると、返信の下に読み上げボタンが表示されます',
-  'settings.signIn': 'DeepSeek にサインイン',
-  'settings.unavailable': '音声合成サービスの準備ができていないため、まだ読み上げできません',
-  'settings.billing': '読み上げは DeepSeek のクラウド音声合成を使用し、送信した文字数に応じて DeepSeek アカウントまたは API Key に課金されます。返信は区間ごとに送信され、読み上げを停止すると以降の区間は送信されません。',
-  'settings.languages': '読み上げは標準中国語、広東語、英語、日本語、韓国語、マレー語、アラビア語、インドネシア語、タイ語、ベトナム語に対応し、言語は返信の文章から自動で判別されます。',
-  'settings.guide': '音声合成ガイド',
-  'settings.guideUrl': 'https://api-docs.deepseek.com/guides/tts',
-  'settings.voice': '音声',
-  'settings.sample': '試聴',
-  'settings.sampleStop': '試聴を停止',
-  'settings.sampleLanguage': 'ja',
-  'settings.voiceFailed': '音声を保存できませんでした。しばらくしてからもう一度お試しください',
-  'voice.stella': 'Stella（女性）',
-  'voice.tide': 'Tide（男性）',
-  'sample.unavailable': '試聴できませんでした。音声合成サービスは現在利用できません',
-  'sample.credential': '試聴できませんでした。DeepSeek のサインイン、API Key、残高を確認してください',
-} satisfies Record<keyof typeof en, string>
 
 /** Spanish copy, checked against the English keys. */
 export const es = {

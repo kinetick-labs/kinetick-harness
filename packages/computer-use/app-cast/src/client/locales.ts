@@ -16,18 +16,8 @@ export const en = {
 }
 /** Registered preview strings. */
 export type AppCastKey = keyof typeof en
-/** zh preview controls. */
-export const zh: Record<AppCastKey, string> = {
-  title: '应用投屏',
-  active: '操作中',
-  close: '关闭 {name}',
-  openPermissions: '打开权限设置',
-  retry: '重试',
-  failureScreenRecordingRequired: '需要允许「KH Computer Use」录制屏幕才能显示预览',
-  failureUnavailable: '当前 Desktop 不支持实时预览',
-  failureCapture: '预览无法开始',
-  failureDisplay: '无法显示预览画面',
-}
+/** en preview controls. */
+
 /** de preview controls. */
 export const de: Record<AppCastKey, string> = {
   title: 'Anwendungsansicht',
@@ -64,18 +54,8 @@ export const fr: Record<AppCastKey, string> = {
   failureCapture: 'L’aperçu n’a pas pu démarrer',
   failureDisplay: 'L’image de l’aperçu n’a pas pu être affichée',
 }
-/** ja preview controls. */
-export const ja: Record<AppCastKey, string> = {
-  title: 'アプリの投影',
-  active: '操作中',
-  close: '{name} を閉じる',
-  openPermissions: '権限を開く',
-  retry: '再試行',
-  failureScreenRecordingRequired: 'ウィンドウを表示するには KH Computer Use の画面収録を許可してください',
-  failureUnavailable: 'この Desktop ではライブプレビューを利用できません',
-  failureCapture: 'プレビューを開始できませんでした',
-  failureDisplay: 'プレビュー画像を表示できませんでした',
-}
+/** en preview controls. */
+
 /** pt preview controls. */
 export const pt: Record<AppCastKey, string> = {
   title: 'Vista da aplicação',

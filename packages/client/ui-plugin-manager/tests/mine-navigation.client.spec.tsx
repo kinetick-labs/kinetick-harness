@@ -356,13 +356,13 @@ describe('Mine name search', () => {
     id: 'installed',
     label: 'Installed',
     entries: [
-      { id: 'qq', label: 'QQ 机器人', packageName: '@tencent-connect/kh-qqbot', enabled: false },
-      { id: 'board', label: '会话看板', packageName: 'kh-session-board', enabled: true },
+      { id: 'qq', label: 'QQ bot', packageName: '@tencent-connect/kh-qqbot', enabled: false },
+      { id: 'board', label: 'Sessions dashboard', packageName: 'kh-session-board', enabled: true },
     ],
   }, {
     id: 'builtin',
     label: 'Built-in settings',
-    entries: [{ id: 'subagent', label: '子智能体', itemId: 'subagent' }],
+    entries: [{ id: 'subagent', label: 'Subagent', itemId: 'subagent' }],
   }]
   const search = () => screen.getByRole('searchbox', { name: t('mineSearchNames') })
   const enter = (value: string) => { fireEvent.change(search(), { target: { value } }) }
@@ -371,22 +371,22 @@ describe('Mine name search', () => {
     const onSelect = vi.fn()
     render(<MyPluginsWorkspace groups={namedGroups} selected="board" onSelect={onSelect} t={t} compact={false} hidden={false} loading={false} />)
     enter('qq')
-    expect(screen.getByRole('button', { name: 'QQ 机器人' })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: '会话看板' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'QQ bot' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Sessions dashboard' })).toBeNull()
     enter(' @TENCENT-CONNECT/KH-QQBOT ')
-    expect(screen.getByRole('button', { name: 'QQ 机器人' })).toBeTruthy()
-    enter('qq 机器人')
-    expect(screen.getByRole('button', { name: 'QQ 机器人' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'QQ bot' })).toBeTruthy()
+    enter('qq bot')
+    expect(screen.getByRole('button', { name: 'QQ bot' })).toBeTruthy()
     for (const value of ['Built-in settings', 'nonexistent']) {
       enter(value)
-      expect(screen.queryByRole('button', { name: 'QQ 机器人' })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'QQ bot' })).toBeNull()
       expect(screen.getByRole('status').textContent).toBe(t('mineSearchEmpty'))
     }
-    enter('子智能体')
-    expect(screen.getByRole('button', { name: '子智能体' })).toBeTruthy()
+    enter('Subagent')
+    expect(screen.getByRole('button', { name: 'Subagent' })).toBeTruthy()
     expect(document.querySelector('[data-plugin-item="subagent"]')).not.toBeNull()
     enter('')
-    expect(screen.getByRole('button', { name: '会话看板' }).getAttribute('aria-current')).toBe('page')
+    expect(screen.getByRole('button', { name: 'Sessions dashboard' }).getAttribute('aria-current')).toBe('page')
     expect(onSelect).not.toHaveBeenCalled()
   })
 
@@ -417,7 +417,7 @@ describe('Mine name search', () => {
     fireEvent.click(clear)
     expect((field as HTMLInputElement).value).toBe('')
     expect(document.activeElement).toBe(field)
-    expect(screen.getByRole('button', { name: '会话看板' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Sessions dashboard' })).toBeTruthy()
     enter('qq')
     fireEvent.keyDown(field, { key: 'a' })
     expect((field as HTMLInputElement).value).toBe('qq')
@@ -432,7 +432,7 @@ describe('Mine name search', () => {
       label: 'Built-in',
       entries: [
         { id: 'web', label: 'Recherche et récupération web', itemId: 'web-search' },
-        { id: 'compact', label: 'Compact summary', packageName: '@kinetick-labs/kh-compact', searchTitles: ['上下文压缩'] },
+        { id: 'compact', label: 'Compact summary', packageName: '@kinetick-labs/kh-compact', searchTitles: ['Context compression'] },
       ],
     }]
     render(
@@ -452,7 +452,7 @@ describe('Mine name search', () => {
     enter('cpt')
     expect(screen.getByRole('button', { name: 'Compact summary' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Recherche et récupération web' })).toBeNull()
-    enter('上下文压缩')
+    enter('Context compression')
     expect(screen.getByRole('button', { name: 'Compact summary' })).toBeTruthy()
   })
 

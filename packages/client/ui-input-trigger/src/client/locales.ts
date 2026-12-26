@@ -3,7 +3,7 @@
 /** The slash.menu namespace key union. */
 export type MenuKey = keyof typeof en
 
-/** English dictionary, checked complete against the zh key set. */
+/** English dictionary, checked complete against the en key set. */
 export const en = {
   'command': 'Commands',
   'skill': 'Skills',
@@ -17,18 +17,6 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'command': 'コマンド',
-  'skill': 'スキル',
-  'subagent': 'サブエージェント',
-  'loading': '読み込み中…',
-  'drill.aria': 'フォルダを参照',
-  'drill.hint': 'フォルダを参照',
-  'drill.key': 'Tab',
-  'crumbs.aria': 'フォルダナビゲーション',
-  'suggestions.aria': '候補を表示',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

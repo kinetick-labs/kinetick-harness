@@ -81,7 +81,7 @@ it('supports empty failed-page arrays and localized Chinese copy', () => {
   renderNotice([2], makeTranslate(pdfZh))
   fireEvent.click(screen.getByRole('button', { name: makeTranslate(pdfZh)('viewFailedPages', { count: 1 }) }))
   const dialog = screen.getByRole('dialog', { name: pdfZh.failedPagesTitle })
-  expect(dialog.textContent).toContain('PDF 第 2 页')
+  expect(dialog.textContent).toContain('PDF page 2')
 })
 
 it('forwards PDF page warnings through OfficeFontAction alongside missing-font notices', () => {

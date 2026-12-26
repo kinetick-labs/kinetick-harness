@@ -34,46 +34,6 @@ export const en = {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'shortcut.noSession': '先にセッションを選択してください',
-  'recoveryFailed': 'ターミナルの復元に失敗しました: {message}',
-  'retryRecovery': 'ターミナルの復元を再試行',
-  'shell': 'シェルを選択',
-  'shellLoading': 'シェルを読み込み中…',
-  'shellEmpty': '利用可能なシェルがありません',
-  'description': 'セッションのワークスペースでコマンドを実行',
-  'title': 'ターミナル',
-  'new': '新しいターミナル',
-  'loading': 'ターミナル環境を読み込み中…',
-  'creating': '起動中…',
-  'connecting': '接続中…',
-  'disconnected': '切断されました。',
-  'reconnect': '再接続',
-  'readonly': 'このビューは読み取り専用です。',
-  'control': '制御を取得',
-  'closed': 'ターミナルが閉じられました。',
-  'exited': 'プロセスが終了しました（{code}）',
-  'failed': 'ターミナルエラー: {message}',
-  'rename': 'ターミナル名',
-  'unavailable': '利用不可',
-  'retry': '再試行',
-  'cleanupFailed': 'ターミナル「{title}」を終了できませんでした: {message}',
-  'missingTerminal': 'このターミナルはすでに存在しません。新しいターミナルを開いてください。',
-  'inputFull': '入力バッファがいっぱいです。再接続して再試行してください。',
-  'attachmentEnded': 'ターミナル接続が終了しました。続行するには再接続してください。',
-  'invalidOutput': 'ターミナル画面を受信できませんでした。再接続して復元してください。',
-  'terminalLimit': 'ターミナルの上限に達しました。未使用のターミナルを閉じて再試行してください。終了したターミナルも上限に含まれます。',
-  'badge.agent': 'エージェント',
-  'badge.agentHint': 'エージェントが開きました。ここで入力すると操作を引き継ぎ、戻すまでエージェントは読み取りのみ可能になります。',
-  'badge.sandbox': 'サンドボックス',
-  'badge.readOnlyHint': 'コマンドはエージェントの読み取り専用サンドボックスで実行されます（ここで入力したコマンドも含みます）。',
-  'badge.workspaceWriteHint': 'コマンドはエージェントのワークスペースサンドボックスで実行されます（ここで入力したコマンドも含みます）。',
-  'handBack.action': 'エージェントに戻す', 'handBack.hint': 'エージェントが再びこのターミナルに入力できるようになります。ここで入力すると、もう一度操作を引き継ぎます。',
-  'handBack.confirmTitle': 'このターミナルをエージェントに戻しますか？',
-  'handBack.confirmBody': 'このターミナルでプログラムが実行中の可能性があります。戻すと、エージェントの入力はそのプログラムに直接送られます。',
-  'handBack.cancel': 'キャンセル', 'handBack.close': '閉じる',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */

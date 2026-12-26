@@ -1,7 +1,7 @@
 /** Folding, query terms, verification, scoring, and excerpts. @module */
 import { describe, expect, it } from 'vitest'
 import { buildExcerpt, compileQuery, matchScore, matchText, type QueryTerm } from '../src/match.ts'
-import { cjkGrams, cleanText, codePointLength, decodeStoredText, encodeStoredText, isCjk, TextFolder } from '../src/text.ts'
+import { cleanText, codePointLength, decodeStoredText, encodeStoredText, TextFolder } from '../src/text.ts'
 
 const folder = new TextFolder()
 const foldText = (text: string): string => folder.foldText(text)
@@ -18,7 +18,7 @@ describe('folding', () => {
     expect(foldText('İ')).toBe('i\u0307')
     expect(foldText('sık SIK')).toBe('sık sik')
     expect(foldText('Ꭰꭰ')).toBe('ᎠᎠ')
-    expect(foldText('Hello 你好')).toBe('hello 你好')
+    expect(foldText('Hello world')).toBe('hello world')
     expect(foldText('')).toBe('')
   })
 
@@ -30,17 +30,10 @@ describe('folding', () => {
 
   it('reports text whose fold differs from its native lowercase', () => {
     expect(folder.foldsBeyondLowercase('Plain ASCII')).toBe(false)
-    expect(folder.foldsBeyondLowercase('你好 Café')).toBe(false)
+    expect(folder.foldsBeyondLowercase('Hello Café')).toBe(false)
     expect(folder.foldsBeyondLowercase('Straße')).toBe(true)
     expect(folder.foldsBeyondLowercase('ΟΔΟΣ')).toBe(true)
     expect(folder.foldsBeyondLowercase('é😀')).toBe(true)
-  })
-
-  it('indexes CJK runs as bigrams plus the last character', () => {
-    expect(cjkGrams('ab 会话搜索 x 好')).toBe('会话 话搜 搜索 索 好')
-    expect(cjkGrams('no cjk')).toBe('')
-    expect(isCjk('会话')).toBe(true)
-    expect(isCjk('会a')).toBe(false)
   })
 
   it('compresses long stored text', () => {
@@ -71,7 +64,6 @@ describe('query terms', () => {
     expect(compile('   ')).toBeUndefined()
     expect(compile('""')).toBeUndefined()
     expect(compile('Foo foo "exact  one" "open phrase')?.terms.map(term => term.folded)).toEqual(['foo', 'exact one', 'open phrase'])
-    expect(compile('会话 ab')).toEqual({ terms: [{ folded: '会话', length: 2 }, { folded: 'ab', length: 2 }], trigrams: undefined })
     expect(compile('a "b"c')?.trigrams).toBeUndefined()
   })
 
@@ -104,7 +96,6 @@ describe('verification and scoring', () => {
     expect(hit('x😀y', '😀')).toMatchObject({ words: [2] })
     expect(hit('😀b c', 'b')).toMatchObject({ words: [2] })
     expect(hit('𝒜b', 'b')).toMatchObject({ words: [0] })
-    expect(hit('你好世界', '好世')).toMatchObject({ words: [0] })
     // One term opening a word does not credit another term found only inside a word.
     expect(hit('missingDescription', 'missing script')).toMatchObject({ words: [1, 0] })
     expect(hit('Missing Script', 'missing script')).toMatchObject({ whole: true, words: [2, 2] })

@@ -41,40 +41,7 @@ export const en = {
 export type RemoteConnectionLocaleKey = keyof typeof en
 
 
-/** Japanese dictionary. */
-export const ja: Record<RemoteConnectionLocaleKey, string> = {
-  ...pairing.ja,
-  title: 'リモート接続',
-  qrTitle: 'QRコードでログイン',
-  addressTitle: 'アクセスアドレス',
-  addressDescription: '以下の方法で別の端末から Kinetick Harness にログインしてください。',
-  copyLink: 'リンクをコピー',
-  linkWarningTitle: 'ログインリンクを公開しないでください',
-  linkWarning: 'このリンクにはログイン認証情報が含まれており、このアドレスにアクセスできる人はリンクを使ってログインできます。自分の端末にのみ送り、公開しないでください。サーバーを再起動するとリンクは無効になります。',
-  linkCopied: 'リンクをコピーしました',
-  copyFailed: 'ログインリンクをコピーできませんでした。クリップボードの権限を確認して再試行してください。',
-  generate: 'QRコードを生成',
-  regenerate: '再生成',
-  cancel: 'キャンセル',
-  retry: '再試行',
-  qr: '使い捨てログイン用QRコード',
-  warningTitle: 'このコードを共有しないでください',
-  warning: '使用済みになるか有効期限が切れるまで、このコードを持つ人は誰でもログインできます。共有しないでください。',
-  httpWarning: 'HTTPはログイン情報を暗号化せずに送信します。信頼できるネットワークでのみ使用してください。',
-  expires: 'あと{seconds}秒で期限切れ',
-  used: 'コードは使用済みです。スマートフォンでログインを確認してください。',
-  expired: 'コードの有効期限が切れました。新しいコードを生成してください。',
-  replaced: '別のコードに置き換えられました。新しいコードを生成してください。',
-  loading: 'リモート接続を読み込み中',
-  creating: 'ログイン用コードを生成中',
-  cancelling: 'ログイン用コードをキャンセル中',
-  'unreachable-host': 'このアドレスでは別の端末からログインできないため、アクセス可能な LAN アドレスや設定済みの公開アドレスまたは VPN アドレスなど、別の端末からアクセス可能なアドレスを設定してください。',
-  'untrusted-host': 'どちらのログイン方法を使う場合も、先にこのアドレスを Host の信頼するホストに追加してください。',
-  loadFailed: 'リモート接続設定を読み込めませんでした。再試行してください。',
-  createFailed: 'コードの生成を確認できませんでした。有効なコードが残っている可能性があります。新しく生成すると置き換わります。',
-  cancelFailed: 'キャンセルを確認できませんでした。このコードはまだ有効かもしれません。再度キャンセルしてください。',
-  statusFailed: 'コードの状態を確認できませんでした。まだ有効かもしれません。再試行するかキャンセルしてください。',
-}
+
 
 
 /** Spanish dictionary. */

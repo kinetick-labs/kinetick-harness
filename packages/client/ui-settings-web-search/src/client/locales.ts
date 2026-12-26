@@ -18,7 +18,7 @@ export type WebSearchSettingsLocaleKey =
   | 'billingAdvancedOverride'
 
 /** English copy. */
-export const en: Record<WebSearchSettingsLocaleKey, string> = {
+export const en= {
   title: 'Web search and fetch',
   description: 'Choose the providers web search and web fetch use.',
   searchSection: 'Web search provider',
@@ -66,54 +66,7 @@ export const en: Record<WebSearchSettingsLocaleKey, string> = {
   billingAdvancedOverride: 'Overridden by {fields}',
 }
 
-/** Simplified Chinese copy. */
-export const zh: Record<WebSearchSettingsLocaleKey, string> = {
-  title: '网页搜索与获取',
-  description: '选择网页搜索与网页获取使用的提供方。',
-  searchSection: '网页搜索提供方',
-  fetchSection: '网页获取提供方',
-  providerDeepSeek: 'DeepSeek Search API',
-  providerLegacy: 'DeepSeek 服务端搜索',
-  legacyKeyHint: '账号模型发起的请求使用已登录账号；其他请求使用此 API Key（{ref}），默认与「模型」页共用',
-  maxUses: '单次请求最多搜索次数',
-  maxUsesHint: '每次 Messages 请求允许的服务端搜索次数上限，须为正整数，默认 5',
-  invalidMaxUses: '请填正整数；留空表示使用默认值',
-  providerLocal: '本机直接获取',
-  providerDeepSeekFetch: 'DeepSeek Fetch API',
-  providerMissing: '{id}（未加载）',
-  providerAuto: '自动选择',
-  searchAutoHint: '跟随当前会话的模型：DeepSeek 模型使用 DeepSeek 服务端搜索，搜索不按次收费；其他模型使用 DeepSeek Search API。',
-  providersFailed: '未能加载全部选项',
-  providersLoading: '正在加载选项…',
-  retry: '重试',
-  pluginProviderHint: '请在该插件自己的设置中配置',
-  credential: 'API Key',
-  baseUrl: 'Base URL',
-  baseUrlHint: '填写含 API 前缀的地址；留空时使用官方地址；程序追加 {path}',
-  apiKeyUnsetApi: '未配置密钥。',
-  searchGuide: '网页搜索与获取指南',
-  searchGuideUrl: 'https://api-docs.deepseek.com/zh-cn/guides/search',
-  apiKeySet: '已配置密钥。',
-  count: '每次搜索结果数',
-  countHint: '每次搜索返回的结果条数，1–50，默认 10。',
-  overridden: '已覆盖',
-  reset: '恢复默认',
-  readOnly: '本部署的设置为只读。',
-  unavailable: '该插件当前未加载，暂时无法配置。',
-  save: '保存',
-  saving: '保存中…',
-  saveFailed: '本部署没有接受这些值，已保留供你修改。',
-  invalidNumber: '请填数字；留空表示使用默认值。',
-  invalidCount: '请填 1–50 的整数；留空表示使用默认值。',
-  billing: '计费方式',
-  billingAuto: '自动',
-  billingAutoHint: '跟随当前会话的 DeepSeek 账号或 API Key；会话用其他模型时，优先用 API Key，没有则用已登录账号。',
-  billingAccount: '已登录的 DeepSeek 账号',
-  billingAccountHint: '需要先登录 DeepSeek 账号。',
-  billingApiKey: 'DeepSeek API Key',
-  billingApiKeyHint: '使用「模型」页配置的 API Key，需要先配置。',
-  billingAdvancedOverride: '已被 {fields} 覆盖',
-}
+
 
 /**
  * The form frame's copy, read from this page's dictionary.
@@ -124,54 +77,6 @@ export function formLabels(t: (key: WebSearchSettingsLocaleKey) => string): Sett
   return { unavailable: t('unavailable'), readOnly: t('readOnly'), saveFailed: t('saveFailed'), save: t('save'), saving: t('saving') }
 }
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  'title': 'Web 検索と取得',
-  'description': 'Web 検索と Web 取得に使用するプロバイダーを選択します。',
-  'searchSection': 'Web 検索プロバイダー',
-  'fetchSection': 'Web 取得プロバイダー',
-  'providerDeepSeek': 'DeepSeek Search API',
-  'providerLegacy': 'DeepSeek サーバー側検索',
-  'legacyKeyHint': 'アカウントモデルのリクエストではログイン中のアカウントを使い、それ以外ではこの API キー（{ref}、既定ではモデル設定と共有）を使います。',
-  'maxUses': 'リクエストごとの最大検索回数',
-  'maxUsesHint': 'Messages リクエストごとのサーバー側検索回数の上限です。正の整数で、既定値は 5 です。',
-  'invalidMaxUses': '正の整数を入力するか、既定値を使う場合は空欄にしてください。',
-  'providerLocal': '直接取得',
-  'providerDeepSeekFetch': 'DeepSeek Fetch API',
-  'providerMissing': '{id}（未読み込み）',
-  'providerAuto': '自動',
-  'searchAutoHint': '会話のモデルに従います。DeepSeek モデルでは検索ごとの料金がかからない DeepSeek サーバー側検索を、他のモデルでは DeepSeek Search API を使います。',
-  providersFailed: '一部の選択肢を読み込めません',
-  providersLoading: '選択肢を読み込み中…',
-  'retry': '再試行',
-  'pluginProviderHint': 'このプロバイダーは、そのプラグイン自身の設定で構成してください。',
-  'credential': 'API キー',
-  'baseUrl': 'ベース URL',
-  'baseUrlHint': 'API プレフィックスを含めてください。空欄の場合は公式アドレスを使用します。プロバイダーは {path} を追加します。',
-  'apiKeyUnsetApi': 'キーが設定されていません。',
-  'searchGuide': '検索と取得のガイド',
-  'searchGuideUrl': 'https://api-docs.deepseek.com/guides/search',
-  'apiKeySet': 'キーが設定されています。',
-  'count': '検索あたりの結果数',
-  'countHint': '検索ごとに返す結果数です。1〜50、既定値は 10 です。',
-  'overridden': '上書き済み',
-  'reset': 'デフォルトに戻す',
-  'readOnly': 'このデプロイでは設定は読み取り専用で保存されます。',
-  'unavailable': 'このプラグインは読み込まれていないため、現在設定できません。',
-  'save': '保存',
-  'saving': '保存中…',
-  'saveFailed': 'デプロイがこれらの値を受け入れませんでした。修正用に残されています。',
-  'invalidNumber': '数値を入力するか、デフォルトを使用するには空欄にしてください。',
-  'invalidCount': '1〜50 の整数を入力するか、デフォルトを使用するには空欄にしてください。',
-  'billing': '課金方法',
-  'billingAuto': '自動',
-  'billingAutoHint': '会話の DeepSeek アカウントまたは API キーに従います。他のモデルでは API キーを優先し、ない場合はログイン中のアカウントを使います。',
-  'billingAccount': 'ログイン中の DeepSeek アカウント',
-  'billingAccountHint': 'DeepSeek へのログインが必要です。',
-  'billingApiKey': 'DeepSeek API キー',
-  'billingApiKeyHint': 'モデルページの API キーを使います。先に設定してください。',
-  'billingAdvancedOverride': '{fields} により上書き済み',
-} satisfies Record<keyof typeof en, string>
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {

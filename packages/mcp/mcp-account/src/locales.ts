@@ -38,37 +38,11 @@ const en = {
  * @returns the text each browser resolves in its active language.
  */
 export function text(key: McpAccountKey): LocalizedText {
-  return { en: en[key], ja: ja[key], es: es[key], fr: fr[key], de: de[key], ru: ru[key], pt: pt[key] }
+  return { en: en[key],  es: es[key], fr: fr[key], de: de[key], ru: ru[key], pt: pt[key] }
 }
 
 
-/** Japanese dictionary. */
-const ja: Record<McpAccountKey, string> = {
-  'status.checking': '接続を確認中',
-  'status.disconnected': '未接続',
-  'status.waiting-browser': 'ブラウザーでの確認を待っています',
-  'status.authorizing': '接続中',
-  'status.connecting': '接続中',
-  'status.connected': '接続済み',
-  'status.reconnect': '再接続が必要です',
-  'status.unavailable': '現在接続できません',
-  'detail.reconnect.expired': '認可の有効期限が切れました。再度接続してください。',
-  'detail.reconnect.binding': '認可が現在の設定と一致しなくなりました。再度接続してください。',
-  'detail.unavailable': '現在の認可は保持されています。しばらくしてから再試行してください。',
-  hostBrowser: '認可は、KH を実行しているコンピューターのブラウザーで完了する必要があります。',
-  failed: '認可が完了しませんでした。もう一度お試しください。',
-  'action.reconnect': '再接続',
-  'action.open': '認可ページを開く',
-  'action.cancel': 'キャンセル',
-  'action.signOut': 'サインアウト',
-  'action.reauthorize': '再認可',
-  'action.retry': '再試行',
-  'badge.connected': '接続済み',
-  'badge.disconnected': '未接続',
-  'badge.reconnect': '要再接続',
-  'badge.unavailable': '利用不可',
-  'badge.connecting': '接続中',
-}
+
 
 
 /** Spanish dictionary. */

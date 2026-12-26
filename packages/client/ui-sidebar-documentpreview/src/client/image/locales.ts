@@ -1,9 +1,8 @@
-import { zoomEn, zoomJa, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt } from '../zoom/locales.ts'
+import { zoomEn, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt } from '../zoom/locales.ts'
 
 /** Image renderer dictionary keys. */
 export type ImagePreviewKey = keyof typeof en
 
-/** English dictionary with the same keys as the Chinese dictionary. */
 export const en = {
   ...zoomEn,
   title: 'Image',
@@ -21,15 +20,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 }
 
 
-/** Japanese copy, checked against the English keys. */
-export const ja = {
-  ...zoomJa,
-  'title': '画像',
-  'preview': '画像プレビュー: {name}',
-  'loading': 'ドキュメントをレンダリング中...',
-  'failed': 'この画像を表示できませんでした。',
-  'unsupported': '画像プレビューには完全なファイル内容が必要です。',
-} satisfies Record<keyof typeof en, string>
 
 
 /** Spanish dictionary, checked against the English keys. */
