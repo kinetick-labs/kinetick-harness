@@ -751,7 +751,7 @@ describe('headless runner', () => {
     expect(await test.run()).toMatchObject({
       code: 1,
       out: '\n',
-      err: 'kh: reasoning:\ntrying recovery\ndsh: SERVER: provider unavailable\n',
+      err: 'kh: reasoning:\ntrying recovery\nkh: SERVER: provider unavailable\n',
     })
     await test.ctx.fiber.dispose()
   })
@@ -1290,6 +1290,23 @@ describe('headless runner', () => {
     expect(JSON.parse(result.out.trim())).toMatchObject({ type: 'error' })
     expect(result.err).toContain('a task is required')
     await test.ctx.fiber.dispose()
+  })
+
+  it('refuses a task when no default model is configured', async () => {
+    const ctx = new Context()
+    let err = ''
+    internals.stdout = { write: () => true }
+    internals.stderr = { write: (chunk: string) => { err += chunk; return true } }
+    const exited = new Promise<number>((resolve) => {
+      ctx.provide('appExit', resolve)
+    })
+    ctx.provide('agentDefaultModel', { currentSelection: () => undefined } as never)
+    ctx.provide('sessions', { flush: () => Promise.resolve(true) } as never)
+    ctx.provide('agents', { create: () => Promise.reject(new Error('should not create')) } as never)
+    apply(ctx, { task: 't' })
+    expect(await exited).toBe(1)
+    expect(err).toContain('no default model is configured')
+    await ctx.fiber.dispose()
   })
 
   it('reports a direct Agent creation failure', async () => {

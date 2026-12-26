@@ -125,10 +125,10 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     description: 'Owns the default model selection independently of any Host or transport. Each operation reads the owning Config references.',
     methods: [
       {
-        signature: 'currentSelection(): ModelSelection',
+        signature: 'currentSelection(): ModelSelection | undefined',
         description: 'Read the current default model selection.',
         parameters: [],
-        returns: 'a detached provider, model, and optional reasoning selection.',
+        returns: 'a detached provider, model, and optional reasoning selection, or undefined when provider or model is omitted or blank.',
       },
       {
         signature: 'async saveSelection(next: ModelSelection): Promise<void>',
@@ -1398,8 +1398,8 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
   },
   {
     key: 'deepseekLlmApiExtensions',
-    summary: 'Registry of independently owned top-level fields and request headers for official DeepSeek requests.',
-    description: 'Registry of independently owned top-level fields and request headers for official DeepSeek requests.',
+    summary: 'Registry of independently owned top-level fields and request headers for official Kinetick requests.',
+    description: 'Registry of independently owned top-level fields and request headers for official Kinetick requests.',
     methods: [
       {
         signature: 'register<K extends keyof DeepSeekLlmApiExtensionMap>( field: K, provider: DeepSeekLlmApiExtensionProvider<DeepSeekLlmApiExtensionMap[K]>, ): () => Promise<void>',
@@ -1414,13 +1414,13 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         returns: 'detached fields and their idempotent joint acceptance transaction.',
       },
       {
-        signature: 'registerHeader<K extends keyof DeepSeekLlmApiHeaderMap>( name: K, provider: DeepSeekLlmApiHeaderProvider<DeepSeekLlmApiHeaderMap[K]>, ): () => Promise<void>',
+        signature: 'registerHeader<K extends keyof KinetickLlmApiHeaderMap>( name: K, provider: KinetickLlmApiHeaderProvider<KinetickLlmApiHeaderMap[K]>, ): () => Promise<void>',
         description: 'Register the sole provider of one request header for the calling fiber. The adapter reserves its user-id, session-id, and compact headers.',
-        parameters: [{ name: 'name', description: 'declaration-merged lowercase `x-deepseek-harness-` header of hyphen-separated ASCII letters and digits.' }, { name: 'provider', description: 'synchronous request-time value computation.' }],
+        parameters: [{ name: 'name', description: 'declaration-merged lowercase `x-kinetick-harness-` header of hyphen-separated ASCII letters and digits.' }, { name: 'provider', description: 'synchronous request-time value computation.' }],
         returns: 'disposer that releases the header.',
       },
       {
-        signature: 'headers(request: DeepSeekLlmApiHeaderRequest): Readonly<Record<string, string>>',
+        signature: 'headers(request: KinetickLlmApiHeaderRequest): Readonly<Record<string, string>>',
         description: 'Compute every currently registered header for one model request. A provider that returns `undefined` contributes nothing. A provider that throws, or returns a value other than non-empty printable ASCII without leading or trailing whitespace, is omitted from this request; the first such omission per header is logged.',
         parameters: [{ name: 'request', description: 'request identity and auxiliary purpose.' }],
         returns: 'frozen header names and values to add to the HTTP request.',
@@ -1645,6 +1645,23 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         parameters: [{ name: 'handle', description: 'execution host handle from {@link watchHosts}.' }, { name: 'path', description: 'absolute directory to list, or undefined for the execution host\'s home directory.' }, { name: 'signal', description: 'aborts the read.' }],
         returns: 'the canonical directory, the execution host\'s home anchor, its breadcrumb ancestry, and its direct subdirectories in name order.',
         throws: ['RemoteError `execHostOption/unknown-host` when no listed execution host has the handle, `execHostOption/not-a-directory` when the path is missing or is not a directory, or `execHostOption/unavailable` when the execution host cannot be reached or the Host runs no exec-host-policy service or execution-host registry.'],
+      },
+      {
+        signature: '@Remote // oxlint-disable-next-line typescript/require-await -- async keeps a refused or cancelled request a rejection, as Remote callers expect async state(session: Session, signal: AbortSignal): Promise<ExecHostOptionState>',
+        description: 'Read the execution hosts and selection of one Session for the fork\'s New Session option.',
+        parameters: [{ name: 'session', description: 'Session whose tool execution the option describes.' }, { name: 'signal', description: 'request cancellation.' }],
+        returns: 'the execution hosts and the selection.',
+      },
+      {
+        signature: '@Remote async setSelection(session: Session, handle: string, cwd: string, signal: AbortSignal): Promise<ExecHostOptionSelection>',
+        description: 'Record the execution host and directory one Session\'s following tool calls run on.',
+        parameters: [{ name: 'session', description: 'Session whose tool calls move.' }, { name: 'handle', description: 'execution host handle from {@link ExecHostOptionState.hosts}.' }, { name: 'cwd', description: 'absolute directory on that execution host.' }, { name: 'signal', description: 'request cancellation.' }],
+        returns: 'the committed selection.',
+      },
+      {
+        signature: '@Remote async clearSelection(session: Session, signal: AbortSignal): Promise<void>',
+        description: 'Return one Session\'s following tool calls to the local machine.',
+        parameters: [{ name: 'session', description: 'Session whose tool calls return to the local machine.' }, { name: 'signal', description: 'request cancellation.' }],
       },
       {
         signature: '@Remote async createWorkspace(handle: string, cwd: string, signal: AbortSignal): Promise<ExecHostOptionWorkspace>',
@@ -3975,31 +3992,6 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
-    key: 'productAnalytics',
-    summary: 'Authenticated event intake; disabled instances do not inspect identity or accept new events.',
-    description: 'Authenticated event intake; disabled instances do not inspect identity or accept new events.',
-    methods: [
-      {
-        signature: '@Remote enabled(): boolean',
-        description: 'Read the collection policy.',
-        parameters: [],
-        returns: 'whether this Host currently accepts analytics for its profile.',
-      },
-      {
-        signature: '@Remote({ mode: \'stream\' }) async *watchPolicy(signal: AbortSignal): AsyncIterable<boolean>',
-        description: 'Stream the effective policy initially and after live configuration edits.',
-        parameters: [{ name: 'signal', description: 'subscriber lifetime.' }],
-        returns: 'current policy values until cancellation or service disposal.',
-      },
-      {
-        signature: '@Remote async report(event: ProductEvent): Promise<void>',
-        description: 'Add the Host environment and available account identity to accepted events. The first intake waits for bounded environment queries; concurrent intakes share them. Missing identity is omitted; failed environment fields carry fixed reasons.',
-        parameters: [{ name: 'event', description: 'typed product event without message contents or credentials.' }],
-        returns: 'after local submission; no delivery or warehouse acknowledgement.',
-      },
-    ],
-  },
-  {
     key: 'profileContext',
     summary: 'Current profile facts; scheduling and mutation belong to their callers.',
     description: 'Current profile facts; scheduling and mutation belong to their callers.',
@@ -4602,19 +4594,6 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
-    key: 'sessionLogDeepSeek',
-    summary: 'Incremental Session-log contributor with caller-owned upload exclusions.',
-    description: 'Incremental Session-log contributor with caller-owned upload exclusions.',
-    methods: [
-      {
-        signature: 'registerExclusion(exclude: SessionLogUploadExclusion): () => Promise<void>',
-        description: 'Exclude matching requests before reading or preparing their log contribution. Any matching rule suppresses both the field and its acceptance callback. With no matching rules, normal upload eligibility applies. A throwing rule fails this contribution; the request-extension registry omits it and reports the error.',
-        parameters: [{ name: 'exclude', description: 'synchronous, side-effect-free predicate; `true` skips this upload.' }],
-        returns: 'effect disposer that removes this registration when called or when the caller unloads.',
-      },
-    ],
-  },
-  {
     key: 'sessionPersistence',
     summary: 'Durable append-only session storage addressed through per-session handles.',
     description: 'Durable append-only session storage addressed through per-session handles.\n\nStorage semantics shared by every backend: events are contiguous from seq 0 and never rewritten; a torn physical tail is never returned to a reader and is truncated by the write path before its first append; reads validate current-format records only and refuse unknown vocabulary fail-closed. `append` persists best-effort; `flush` — per handle or service-wide — is the durability barrier.\n\nVisibility: a created session is observable through `stat`/`list`/`open` in this process from the moment `create` resolves, even while a backend defers physical materialization (a pure optimization); other processes see the session only once it materializes, and a session that never materialized before a crash never existed. `SessionHandle.flush` forces materialization.\n\nFreshness: once an `append` or `flush` resolves, reads started afterwards on this backend instance observe at least that prefix.',
@@ -5008,34 +4987,6 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         parameters: [{ name: 'signal', description: 'generation cancellation.' }],
         returns: 'the baseline and whole-record changes, filtered by Session access.',
         throws: ['RemoteError when the service is closing.'],
-      },
-    ],
-  },
-  {
-    key: 'sessionTelemetry',
-    summary: 'Loadable form of the backend contract: one implementation per context — the cordis `Service` registration under the `telemetry` key throws on a duplicate, cordis\' standard behavior.',
-    description: 'Loadable form of the backend contract: one implementation per context — the cordis `Service` registration under the `telemetry` key throws on a duplicate, cordis\' standard behavior. A backend composes a SessionTelemetryCoordinator in its constructor to install the capture side.',
-    methods: [
-      {
-        signature: 'abstract readonly sharing: SessionTelemetrySharingStatus',
-        description: 'Deployment-selected sharing mode, independent of SDK delivery.',
-        parameters: [],
-      },
-      {
-        signature: 'abstract emit(record: SessionTelemetryRecord): void',
-        description: 'See SessionTelemetrySink.emit — that declaration is the contract\'s one home.',
-        parameters: [{ name: 'record', description: 'the logical record to report; owned by the backend after the call.' }],
-      },
-      {
-        signature: 'flush?(): void',
-        description: 'See SessionTelemetrySink.flush.',
-        parameters: [],
-      },
-      {
-        signature: 'abstract shutdown(): Promise<void>',
-        description: 'See SessionTelemetrySink.shutdown.',
-        parameters: [],
-        returns: 'resolves when the backend\'s pipeline has quiesced.',
       },
     ],
   },
@@ -5949,6 +5900,33 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         description: 'Heuristically price one model-visible message (instance face of the pure `estimateMessage` export from `estimate.ts`).',
         parameters: [{ name: 'message', description: 'message to price without mutation.' }],
         returns: 'content and role-framing tokens under the fixed service heuristic.',
+      },
+    ],
+  },
+  {
+    key: 'toolExecHosts',
+    summary: 'Reads and records the host a Session\'s tool calls run on, and reports whether the model can switch hosts.',
+    description: 'Reads and records the host a Session\'s tool calls run on, and reports whether the model can switch hosts.',
+    methods: [
+      {
+        signature: 'hosts(): readonly ToolExecHost[]',
+        description: 'List the hosts a Session\'s tool calls can run on, as configured right now.',
+        parameters: [],
+        returns: 'the local host first, then the registered execution hosts in registration order.',
+        throws: ['ExecHostAliasConflictError when a registered execution host handle equals the local alias.'],
+      },
+      {
+        signature: 'selectionOf(session: Session): ToolExecHostSelection | undefined',
+        description: 'Read the host one Session\'s following tool calls run on.',
+        parameters: [{ name: 'session', description: 'Session whose selection is read.' }],
+        returns: 'the selected host and directory, or undefined while the local host is selected.',
+      },
+      {
+        signature: 'async set(session: Session, target: ToolExecHostSelection | undefined): Promise<ToolExecHostSelection | undefined>',
+        description: 'Record the host one Session\'s following tool calls run on. The switch style reads it for every call prepared afterwards, so a Host plugin can select a host for a new Session; the Session\'s local working directory is kept.',
+        parameters: [{ name: 'session', description: 'Session whose selection changes.' }, { name: 'target', description: 'host and absolute directory in it, or undefined to select the local host.' }],
+        returns: 'the committed selection, or undefined for the local host.',
+        throws: ['WorktreeSessionError when the Session has used the worktree plugin, whose checkouts are local directories.', 'ToolExecHostSelectionError when the host is the local one, the directory is not absolute, or the host reports no such directory.', 'ExecHostAliasConflictError when a registered execution host handle equals the local alias.', 'the caller\'s abort reason.'],
       },
     ],
   },
@@ -7916,7 +7894,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'AgentOptions',
-    declaration: 'export interface AgentOptions {\n    provider?: string;\n    model?: string;\n    reasoningEffort?: ReasoningEffortId | undefined;\n    maxTokens?: number;\n}',
+    declaration: 'export interface AgentOptions {\n    provider?: string | undefined;\n    model?: string | undefined;\n    reasoningEffort?: ReasoningEffortId | undefined;\n    maxTokens?: number;\n}',
   },
   {
     name: 'AgentPauseId',
@@ -7993,10 +7971,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'AlwaysRetryPolicyConfig',
     declaration: 'export interface AlwaysRetryPolicyConfig {\n    mode: \'always\';\n    backoff?: BackoffConfig;\n}',
-  },
-  {
-    name: 'AnalyticsPreset',
-    declaration: 'export type AnalyticsPreset = \'creator\' | \'chat\' | \'ptc\' | \'minimal\' | \'standard\';',
   },
   {
     name: 'AnonymousTranslationProvider',
@@ -8532,7 +8506,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'CompactionAgentContext',
-    declaration: 'export interface CompactionAgentContext {\n    session: Session;\n    options: {\n        provider?: string;\n        model?: string;\n    };\n}',
+    declaration: 'export interface CompactionAgentContext {\n    session: Session;\n    options: {\n        provider?: string | undefined;\n        model?: string | undefined;\n    };\n}',
   },
   {
     name: 'CompactionId',
@@ -8927,42 +8901,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface DailyScheduleRecord {\n    readonly id: ScheduleId;\n    readonly kind: \'daily\';\n    readonly title: string;\n    readonly prompt: string;\n    readonly time: string;\n    readonly timeZone: string;\n    readonly scheduledAt: string;\n}',
   },
   {
-    name: 'DeepSeekApiKeyHeader',
-    declaration: 'export type DeepSeekApiKeyHeader = \'authorization\' | \'x-api-key\';',
-  },
-  {
-    name: 'KinetickAuthBilling',
-    declaration: 'export type KinetickAuthBilling = \'auto\' | KinetickAuthKind;',
-  },
-  {
-    name: 'KinetickAuthCandidate',
-    declaration: 'export interface KinetickAuthCandidate {\n    readonly kind: KinetickAuthKind;\n    readonly endpoint: string;\n    readonly reference?: CredentialRef;\n    configured(): Promise<boolean>;\n    resolve(signal?: AbortSignal): Promise<KinetickAuthorization | undefined>;\n}',
-  },
-  {
-    name: 'KinetickAuthConnection',
-    declaration: 'export interface KinetickAuthConnection {\n    readonly baseURL: string;\n    readonly reference?: CredentialRef;\n    readonly owner?: string;\n}',
-  },
-  {
-    name: 'KinetickAuthDestination',
-    declaration: 'export type KinetickAuthDestination = {\n    readonly path: string;\n} | {\n    readonly url: string;\n};',
-  },
-  {
-    name: 'KinetickAuthKind',
-    declaration: 'export type KinetickAuthKind = \'api-key\' | \'account\';',
-  },
-  {
-    name: 'KinetickAuthorization',
-    declaration: 'export interface KinetickAuthorization {\n    readonly kind: KinetickAuthKind;\n    readonly endpoint: string;\n    readonly headers: Readonly<Record<string, string>>;\n    readonly credentialHeaders?: Readonly<Record<string, string>> | undefined;\n    readonly reference?: CredentialRef;\n    reject?(): Promise<void>;\n    readonly revoked?: AbortSignal;\n}',
-  },
-  {
-    name: 'KinetickAuthRequest',
-    declaration: 'export interface KinetickAuthRequest {\n    readonly consumer: string;\n    readonly accepts: readonly KinetickAuthKind[];\n    readonly billing?: KinetickAuthBilling;\n    readonly route?: string | undefined;\n    readonly destination: KinetickAuthDestination;\n    readonly connections?: Readonly<Partial<Record<KinetickAuthKind, KinetickAuthConnection>>>;\n    readonly apiKeyHeaders?: readonly DeepSeekApiKeyHeader[];\n}',
-  },
-  {
-    name: 'KinetickAuthUnresolved',
-    declaration: 'export interface KinetickAuthUnresolved {\n    readonly kind: KinetickAuthKind;\n    readonly unresolved: \'connection\' | \'deployment\';\n    readonly error: unknown;\n}',
-  },
-  {
     name: 'DeepseekChatImportLimits',
     declaration: 'export interface DeepseekChatImportLimits {\n    maxUploadBytes: number;\n    maxSessions: number;\n    account: boolean;\n}',
   },
@@ -8976,19 +8914,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'DeepSeekLlmApiExtensionRequest',
-    declaration: 'export interface DeepSeekLlmApiExtensionRequest extends DeepSeekLlmApiHeaderRequest {\n    readonly hostname: string;\n    readonly body: Readonly<Record<string, DeepSeekLlmApiJson>>;\n    readonly signal: AbortSignal;\n}',
-  },
-  {
-    name: 'DeepSeekLlmApiHeaderMap',
-    declaration: 'export interface DeepSeekLlmApiHeaderMap {\n}',
-  },
-  {
-    name: 'DeepSeekLlmApiHeaderProvider',
-    declaration: 'export interface DeepSeekLlmApiHeaderProvider<T extends string> {\n    value(request: DeepSeekLlmApiHeaderRequest): T | undefined;\n}',
-  },
-  {
-    name: 'DeepSeekLlmApiHeaderRequest',
-    declaration: 'export interface DeepSeekLlmApiHeaderRequest {\n    readonly sessionId?: string;\n    readonly purpose?: string;\n}',
+    declaration: 'export interface DeepSeekLlmApiExtensionRequest extends KinetickLlmApiHeaderRequest {\n    readonly hostname: string;\n    readonly body: Readonly<Record<string, DeepSeekLlmApiJson>>;\n    readonly signal: AbortSignal;\n}',
   },
   {
     name: 'DeepSeekLlmApiJson',
@@ -9207,14 +9133,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface DraftRow {\n    readonly key: string;\n    readonly value: string;\n    readonly secret: boolean;\n    readonly ref?: string | undefined;\n}',
   },
   {
-    name: 'KhEnvironment',
-    declaration: 'export type KhEnvironment = Readonly<Record<KhEnvironmentKey, string>>;',
-  },
-  {
-    name: 'KhEnvironmentKey',
-    declaration: 'export type KhEnvironmentKey = `${typeof KH_ENV_PREFIX}${string}`;',
-  },
-  {
     name: 'DynamicCordisPackage',
     declaration: 'export interface DynamicCordisPackage {\n    pluginId: CordisDynamicPluginId;\n    packageId: CordisDynamicPackageId;\n    pluginRunId: CordisDynamicPluginRunId;\n    name: string;\n}',
   },
@@ -9411,6 +9329,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface ExecHostOptionListing {\n    readonly path: string;\n    readonly root: string;\n    readonly home: string;\n    readonly crumbs: readonly ExecHostOptionDirectory[];\n    readonly directories: readonly ExecHostOptionDirectory[];\n    readonly truncated: boolean;\n}',
   },
   {
+    name: 'ExecHostOptionSelection',
+    declaration: 'export interface ExecHostOptionSelection {\n    readonly host: string;\n    readonly cwd: string;\n}',
+  },
+  {
+    name: 'ExecHostOptionState',
+    declaration: 'export interface ExecHostOptionState {\n    readonly hosts: readonly ExecHostOptionHost[];\n    readonly selection: ExecHostOptionSelection | null;\n}',
+  },
+  {
     name: 'ExecHostOptionWorkspace',
     declaration: 'export interface ExecHostOptionWorkspace {\n    readonly path: string;\n}',
   },
@@ -9441,10 +9367,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'ExecHostValue',
     declaration: 'export type ExecHostValue = undefined | null | boolean | number | bigint | string | object;',
-  },
-  {
-    name: 'ExecutionEnvironmentSnapshot',
-    declaration: 'export interface ExecutionEnvironmentSnapshot {\n    readonly shellImpl?: ShellImplementation;\n    readonly shellVersion?: string;\n    readonly sandboxMode?: SandboxMode;\n    readonly sandboxRunner?: SandboxRunner;\n    readonly sandboxEnforcement?: SandboxEnforcement;\n}',
   },
   {
     name: 'FeedbackCategory',
@@ -10739,6 +10661,62 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type JsonValue = null | boolean | number | string | JsonValue[] | {\n    [key: string]: JsonValue;\n};',
   },
   {
+    name: 'KhEnvironment',
+    declaration: 'export type KhEnvironment = Readonly<Record<KhEnvironmentKey, string>>;',
+  },
+  {
+    name: 'KhEnvironmentKey',
+    declaration: 'export type KhEnvironmentKey = `${typeof KH_ENV_PREFIX}${string}`;',
+  },
+  {
+    name: 'KinetickApiKeyHeader',
+    declaration: 'export type KinetickApiKeyHeader = \'authorization\' | \'x-api-key\';',
+  },
+  {
+    name: 'KinetickAuthBilling',
+    declaration: 'export type KinetickAuthBilling = \'auto\' | KinetickAuthKind;',
+  },
+  {
+    name: 'KinetickAuthCandidate',
+    declaration: 'export interface KinetickAuthCandidate {\n    readonly kind: KinetickAuthKind;\n    readonly endpoint: string;\n    readonly reference?: CredentialRef;\n    configured(): Promise<boolean>;\n    resolve(signal?: AbortSignal): Promise<KinetickAuthorization | undefined>;\n}',
+  },
+  {
+    name: 'KinetickAuthConnection',
+    declaration: 'export interface KinetickAuthConnection {\n    readonly baseURL: string;\n    readonly reference?: CredentialRef;\n    readonly owner?: string;\n}',
+  },
+  {
+    name: 'KinetickAuthDestination',
+    declaration: 'export type KinetickAuthDestination = {\n    readonly path: string;\n} | {\n    readonly url: string;\n};',
+  },
+  {
+    name: 'KinetickAuthKind',
+    declaration: 'export type KinetickAuthKind = \'api-key\' | \'account\';',
+  },
+  {
+    name: 'KinetickAuthorization',
+    declaration: 'export interface KinetickAuthorization {\n    readonly kind: KinetickAuthKind;\n    readonly endpoint: string;\n    readonly headers: Readonly<Record<string, string>>;\n    readonly credentialHeaders?: Readonly<Record<string, string>> | undefined;\n    readonly reference?: CredentialRef;\n    reject?(): Promise<void>;\n    readonly revoked?: AbortSignal;\n}',
+  },
+  {
+    name: 'KinetickAuthRequest',
+    declaration: 'export interface KinetickAuthRequest {\n    readonly consumer: string;\n    readonly accepts: readonly KinetickAuthKind[];\n    readonly billing?: KinetickAuthBilling;\n    readonly route?: string | undefined;\n    readonly destination: KinetickAuthDestination;\n    readonly connections?: Readonly<Partial<Record<KinetickAuthKind, KinetickAuthConnection>>>;\n    readonly apiKeyHeaders?: readonly KinetickApiKeyHeader[];\n}',
+  },
+  {
+    name: 'KinetickAuthUnresolved',
+    declaration: 'export interface KinetickAuthUnresolved {\n    readonly kind: KinetickAuthKind;\n    readonly unresolved: \'connection\' | \'deployment\';\n    readonly error: unknown;\n}',
+  },
+  {
+    name: 'KinetickLlmApiHeaderMap',
+    declaration: 'export interface KinetickLlmApiHeaderMap {\n}',
+  },
+  {
+    name: 'KinetickLlmApiHeaderProvider',
+    declaration: 'export interface KinetickLlmApiHeaderProvider<T extends string> {\n    value(request: KinetickLlmApiHeaderRequest): T | undefined;\n}',
+  },
+  {
+    name: 'KinetickLlmApiHeaderRequest',
+    declaration: 'export interface KinetickLlmApiHeaderRequest {\n    readonly sessionId?: string;\n    readonly purpose?: string;\n}',
+  },
+  {
     name: 'KnownSubagentCatalogFields',
     declaration: 'export type KnownSubagentCatalogFields = {\n    readonly mode: \'one-shot\';\n    readonly label?: string;\n} | {\n    readonly mode: \'external\';\n    readonly label?: string;\n    readonly name?: string;\n} | {\n    readonly mode: \'continuable\';\n    readonly label: string;\n    readonly name?: string;\n};',
   },
@@ -11204,7 +11182,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'ModelCatalog',
-    declaration: 'export interface ModelCatalog {\n    readonly default: ModelCatalogSelection;\n    readonly auxiliarySlots?: readonly AuxiliarySlotDescriptor[];\n    readonly auxiliaryAutomatic?: ModelCatalogSelection | \'primary\' | null;\n    readonly routableProviders: readonly string[];\n    readonly groups: readonly ModelProviderGroup[];\n    readonly failures: readonly ModelCatalogFailure[];\n}',
+    declaration: 'export interface ModelCatalog {\n    readonly default?: ModelCatalogSelection;\n    readonly auxiliarySlots?: readonly AuxiliarySlotDescriptor[];\n    readonly auxiliaryAutomatic?: ModelCatalogSelection | \'primary\' | null;\n    readonly routableProviders: readonly string[];\n    readonly groups: readonly ModelProviderGroup[];\n    readonly failures: readonly ModelCatalogFailure[];\n}',
   },
   {
     name: 'ModelCatalogFailure',
@@ -11365,10 +11343,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'OfficeWorkbookExtension',
     declaration: 'export type OfficeWorkbookExtension = \'xls\' | \'xlsx\' | \'ods\';',
-  },
-  {
-    name: 'OnboardingPage',
-    declaration: 'export type OnboardingPage = \'onboarding_welcome\' | \'onboarding_recharge\' | \'onboarding_use_case\' | \'onboarding_process\';',
   },
   {
     name: 'OneShotScheduleRecord',
@@ -12707,40 +12681,12 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SessionLocation {\n    readonly kind: string;\n    readonly path: string;\n}',
   },
   {
-    name: 'SessionLogBatch',
-    declaration: 'export interface SessionLogBatch extends SessionLogBatchSessionFacts {\n    readonly sessionId: SessionId;\n    readonly formatVersion: number;\n    readonly afterSeq: number;\n    readonly throughSeq: number;\n    readonly environment?: Readonly<Record<string, string | number>>;\n    readonly batchId: string;\n    readonly purpose: string;\n    readonly events: readonly SessionLogBatchEvent[];\n    readonly severityNumber?: SeverityNumber;\n}',
-  },
-  {
-    name: 'SessionLogBatchEvent',
-    declaration: 'export type SessionLogBatchEvent = Omit<SessionEvent, \'data\'> & {\n    data: unknown;\n};',
-  },
-  {
-    name: 'SessionLogBatchSessionFacts',
-    declaration: 'export interface SessionLogBatchSessionFacts {\n    readonly cwd?: string;\n    readonly parentSessionId?: string;\n    readonly seedLength?: number;\n    readonly createdAt?: number;\n    readonly origin?: SessionOrigin;\n    readonly delegationDepth?: number;\n    readonly agentPreset?: string;\n    readonly modelName?: string;\n    readonly thinkingEffort?: string;\n}',
-  },
-  {
     name: 'SessionLogOffset',
     declaration: 'export type SessionLogOffset = BrandedNumber<\'SessionLogOffset\'>;',
   },
   {
-    name: 'SessionLogProcessorOptions',
-    declaration: 'export type SessionLogProcessorOptions = Omit<BatchLogRecordProcessorOptions, \'exporter\' | \'selfObsMeterProvider\'>;',
-  },
-  {
-    name: 'SessionLogReporter',
-    declaration: 'export class SessionLogReporter {\n    constructor(options: SessionLogOptions);\n    reportSessionLogBatch(batch: SessionLogBatch): void;\n    stopPending(): void;\n    shutdown(): Promise<void>;\n}',
-  },
-  {
     name: 'SessionLogSnapshot',
     declaration: 'export interface SessionLogSnapshot {\n    session: SessionHeader;\n    inheritedEventCount: SessionLogOffset;\n    events: SessionEvent[];\n}',
-  },
-  {
-    name: 'SessionLogUploadExclusion',
-    declaration: 'export type SessionLogUploadExclusion = (request: SessionLogUploadRequest) => boolean;',
-  },
-  {
-    name: 'SessionLogUploadRequest',
-    declaration: 'export interface SessionLogUploadRequest {\n    readonly sessionId: SessionId;\n    readonly purpose?: string;\n}',
   },
   {
     name: 'SessionMessage',
@@ -13127,18 +13073,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface SessionSurfaceSnapshot {\n    session: SessionHeader;\n    inheritedEventCount: SessionLogOffset;\n    capturedThroughSeq: OptionalSessionSeq;\n    events: SurfaceEvent[];\n}',
   },
   {
-    name: 'SessionTelemetryRecord',
-    declaration: 'export interface SessionTelemetryRecord {\n    sourceEvent?: {\n        sessionId: SessionId;\n        envelope: Omit<SessionEvent, \'data\'>;\n    };\n    channel: \'ledger\' | \'ops\';\n    time: number;\n    severity: SessionTelemetrySeverity;\n    attributes: Record<string, string | number>;\n    body: unknown;\n}',
-  },
-  {
-    name: 'SessionTelemetrySeverity',
-    declaration: 'export type SessionTelemetrySeverity = \'info\' | \'warn\' | \'error\';',
-  },
-  {
-    name: 'SessionTelemetrySharingStatus',
-    declaration: 'export type SessionTelemetrySharingStatus = \'full\' | \'feedback-only\' | \'disabled\';',
-  },
-  {
     name: 'SessionTitleAutomaticMode',
     declaration: 'export type SessionTitleAutomaticMode = \'first-prompt\' | \'all-prompts\';',
   },
@@ -13361,10 +13295,6 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'ShellExpiryPolicy',
     declaration: 'export type ShellExpiryPolicy = \'kill\' | \'none\';',
-  },
-  {
-    name: 'ShellImplementation',
-    declaration: 'export type ShellImplementation = \'gnu-bash\' | \'zsh\' | \'dash\' | \'busybox-ash\' | \'fish\' | \'mksh\' | \'pwsh-5\' | \'pwsh-6\' | \'pwsh-7\' | \'other\';',
   },
   {
     name: 'ShellObservedStreams',
@@ -14163,6 +14093,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface ToolErrorInfo {\n    name: string;\n    code: string;\n    reason?: string;\n}',
   },
   {
+    name: 'ToolExecHost',
+    declaration: 'export interface ToolExecHost {\n    readonly handle: string;\n    readonly displayName: string;\n    readonly local: boolean;\n    readonly platform?: string;\n}',
+  },
+  {
+    name: 'ToolExecHostSelection',
+    declaration: 'export interface ToolExecHostSelection {\n    readonly host: string;\n    readonly cwd: string;\n}',
+  },
+  {
     name: 'ToolExecution',
     declaration: 'export interface ToolExecution extends ToolExecutionInput {\n    readonly rootCallId: ToolCallId;\n    readonly token: ToolExecutionToken;\n    readonly definition?: ToolDefinition;\n    readonly host?: ToolHostTarget;\n}',
   },
@@ -14172,7 +14110,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'ToolExecutionInput',
-    declaration: 'export interface ToolExecutionInput {\n    readonly callId: ToolCallId;\n    readonly rootCallId?: ToolCallId;\n    readonly name: string;\n    readonly schema?: ToolSchema;\n    readonly arguments: unknown;\n    readonly agent?: Agent;\n    readonly toolStep?: ToolStep;\n    readonly parent?: ToolCallParent;\n    readonly signal: AbortSignal;\n}',
+    declaration: 'export interface ToolExecutionInput {\n    readonly callId: ToolCallId;\n    readonly rootCallId?: ToolCallId;\n    readonly name: string;\n    readonly schema?: ToolSchema;\n    readonly arguments: unknown;\n    readonly invalidArguments?: string;\n    readonly agent?: Agent;\n    readonly toolStep?: ToolStep;\n    readonly parent?: ToolCallParent;\n    readonly signal: AbortSignal;\n}',
   },
   {
     name: 'ToolExecutionResult',

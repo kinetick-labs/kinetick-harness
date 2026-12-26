@@ -478,7 +478,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-attachment-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-auxiliary-model -->
-<a id="deepseek-aidsh-auxiliary-model"></a>
+<a id="kinetick-labskh-auxiliary-model"></a>
 
 ## `@kinetick-labs/kh-auxiliary-model`
 
@@ -739,7 +739,7 @@ export interface ContextMenuConfig {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-context-menu -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-client-ui-exec-host -->
-<a id="deepseek-aidsh-client-ui-exec-host"></a>
+<a id="kinetick-labskh-client-ui-exec-host"></a>
 
 ## `@kinetick-labs/kh-client-ui-exec-host`
 
@@ -1493,7 +1493,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-exec-host-local -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-exec-host-policy -->
-<a id="deepseek-aidsh-exec-host-policy"></a>
+<a id="kinetick-labskh-exec-host-policy"></a>
 
 ## `@kinetick-labs/kh-exec-host-policy`
 
@@ -4551,6 +4551,118 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-session-reference -->
 
+<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-search-sqlite -->
+<a id="kinetick-labskh-session-search-sqlite"></a>
+
+## `@kinetick-labs/kh-session-search-sqlite`
+
+- `refs`: [`SessionSearchField`](subsystems/session-search.md)
+- `source`: [`packages/session-search/session-search-sqlite/src/index.ts`](../packages/session-search/session-search-sqlite/src/index.ts)
+
+```ts config-catalog
+/** Index location, field selection, ranking weights, result bounds, and indexing pace of the search provider. */
+export interface Config {
+  /**
+   * Disposable index file or `:memory:`.
+   * Omission shares a cache by store and extraction settings, or uses memory for an unidentified store.
+   */
+  indexPath?: string
+  /** Journal mode of the index. Defaults to `wal`. */
+  journalMode?: SearchJournalMode
+  /** Index assistant reasoning so `thinking` can be searched. Defaults to `true`. */
+  indexThinking?: boolean
+  /** Index tool result text so `tool-result` can be searched. Defaults to `false`. */
+  indexToolResults?: boolean
+  /** UTF-8 bytes of tool-call arguments kept per call; `0` keeps all. Defaults to 1048576. */
+  maxToolCallBytes?: number
+  /** UTF-8 bytes of tool-result text kept per result; `0` keeps all. Defaults to 4096. */
+  maxToolResultBytes?: number
+  /** UTF-8 bytes of each prompt, response, or reasoning text kept; `0` keeps all. Defaults to 1048576. */
+  maxMessageBytes?: number
+  /**
+   * Fields searched when a query omits `fields`; unindexed entries are dropped.
+   * Defaults to title, prompt, response, thinking, and tool calls.
+   */
+  defaultFields?: SessionSearchField[]
+  /** Relative ranking weight of each field. */
+  weights?: Partial<SearchWeights>
+  /** Hits returned when a query omits `limit`. Defaults to 20. */
+  defaultLimit?: number
+  /** Largest accepted `limit`. Defaults to 100. */
+  maxLimit?: number
+  /** Excerpt length in Unicode code points. Defaults to 160. */
+  snippetChars?: number
+  /** Texts one window of a scan for short non-CJK terms verifies. Defaults to 1024. */
+  candidateWindow?: number
+  /** Newest candidate texts one cross-Session search ranks together. Defaults to 4096. */
+  candidateLimit?: number
+  /**
+   * Candidate texts one cross-Session search verifies at most while no more Sessions than its limit matched;
+   * at least `candidateLimit`. Defaults to 65536.
+   */
+  candidateDepth?: number
+  /** Minimum milliseconds between fallback full-store reconciliations triggered by queries after startup. Defaults to 86400000. */
+  refreshIntervalMs?: number
+  /**
+   * Shorter minimum milliseconds between stoppable background reconciliations triggered while search is actively used
+   * (`0` disables opportunistic active-search scans and keeps `refreshIntervalMs` only). Defaults to 5000.
+   */
+  activeSearchRefreshMs?: number
+  /** Sessions one build slice reads before yielding to queries and the background cooldown. Defaults to 2. */
+  buildSessions?: number
+  /**
+   * Milliseconds of indexing after which one build slice stops, after at least one event; a longer Session continues
+   * in the next slices, and a read that must finish one Session commits it in transactions of about this duration.
+   * `0` indexes one event per slice. Defaults to 50.
+   */
+  buildSliceMs?: number
+  /**
+   * Milliseconds a query waits for outstanding indexing before it answers from the
+   * part already indexed and reports `complete: false`. Defaults to 250.
+   */
+  queryWaitMs?: number
+  /** Minimum pause in milliseconds between background indexing slices. Defaults to 5. */
+  backgroundPauseMs?: number
+  /**
+   * Rest-to-work multiplier applied to warmup slice duration to reduce average background CPU use
+   * (`0` uses `backgroundPauseMs` only). Defaults to 3.
+   */
+  warmupCooldownMultiplier?: number
+  /** Maximum adaptive pause in milliseconds between two warmup slices. Defaults to 2000. */
+  maxWarmupPauseMs?: number
+  /** Milliseconds after startup before warmup indexing begins. Defaults to 5000. */
+  warmupDelayMs?: number
+  /** Start indexing in the background after startup instead of waiting for the first query. Defaults to `true`. */
+  warmup?: boolean
+  /** Searchable live events one Session buffers in memory before falling back to persistence reads. Defaults to 10000. */
+  maxLiveBufferEvents?: number
+  /** Minimum UTF-8 byte length of stored doc text compressed as Zstandard (`0` stores plain text). Defaults to 2048. */
+  compressDocBytes?: number
+  /** Milliseconds SQLite waits on a concurrent index lock before failing. Defaults to 5000. */
+  busyTimeoutMs?: number
+}
+
+/** Supported SQLite journal modes for the derived search database. */
+export type SearchJournalMode = 'wal' | 'delete' | 'truncate' | 'persist'
+
+/** Relative weight of each field; a match's score is multiplied by its field's weight. */
+export interface SearchWeights {
+  /** Weight of title matches. Defaults to 4. */
+  readonly title: number
+  /** Weight of text the user sent. Defaults to 3. */
+  readonly prompt: number
+  /** Weight of assistant response text. Defaults to 2. */
+  readonly response: number
+  /** Weight of assistant reasoning. Defaults to 1. */
+  readonly thinking: number
+  /** Weight of tool names and arguments. Defaults to 1.5. */
+  readonly toolCall: number
+  /** Weight of tool result text. Defaults to 0.5. */
+  readonly toolResult: number
+}
+```
+<!-- END GENERATED config-catalog:@kinetick-labs/kh-session-search-sqlite -->
+
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-session-title -->
 <a id="kinetick-labskh-session-title"></a>
 
@@ -4659,7 +4771,7 @@ export interface Config {
   providerName?: string
   /** Whether project and user roots are included around custom roots. */
   includeDefaultRoots?: boolean
-  /** KinetickHarness config root. Defaults to `$KH_HOME` or `~/.kh`. */
+  /** Kinetick Harness config root. Defaults to `$KH_HOME` or `~/.kh`. */
   khHome?: string
   /** Shared agent config root. Defaults to `$KH_AGENTS_HOME` or `~/.agents`. */
   agentsHome?: string
@@ -5619,6 +5731,40 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-document -->
 
+<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-exec-host -->
+<a id="kinetick-labskh-tool-exec-host"></a>
+
+## `@kinetick-labs/kh-tool-exec-host`
+
+- `inject`: `tools` · `execHosts` · `sessionProjections` · `systemPrompt` · `workingDirectory`
+- `source`: [`packages/experimental/tool-exec-host/src/index.ts`](../packages/experimental/tool-exec-host/src/index.ts)
+
+```ts config-catalog
+/** Execution-host style, host names, and whether the model may switch hosts. */
+export interface Config {
+  /**
+   * How the model chooses an execution host. `switch`: the `change_host` tool selects the host of the
+   * following calls. `parameter`: bound tools take an optional parameter naming the host. `prefix`:
+   * each execution host receives a copy of every bound tool under a prefixed name.
+   */
+  style: 'switch' | 'parameter' | 'prefix'
+  /** Name of the host parameter of the `parameter` style. */
+  parameter: string
+  /** Separator between execution host name and tool name in the `prefix` style. */
+  separator: string
+  /** Name the model uses for the local host. */
+  localAlias: string
+  /**
+   * Whether the switch style offers `list_host` and `change_host`, shows the selected host in the model's runtime context,
+   * and lets workspace instructions and skills name the host of their paths. Without it, model context treats a selected
+   * execution host as the agent's only machine. False by default; a Host plugin can still select the host through
+   * `ctx.toolExecHosts`.
+   */
+  allowHostSwitch: boolean
+}
+```
+<!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-exec-host -->
+
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-fs -->
 <a id="kinetick-labskh-tool-fs"></a>
 
@@ -5844,7 +5990,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-tool-pwsh-persistent -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-tool-registry-native -->
-<a id="deepseek-aidsh-tool-registry-native"></a>
+<a id="kinetick-labskh-tool-registry-native"></a>
 
 ## `@kinetick-labs/kh-tool-registry-native`
 
@@ -6438,7 +6584,7 @@ export interface Config {
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-working-directory -->
 
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-working-directory-context -->
-<a id="deepseek-aidsh-working-directory-context"></a>
+<a id="kinetick-labskh-working-directory-context"></a>
 
 ## `@kinetick-labs/kh-working-directory-context`
 

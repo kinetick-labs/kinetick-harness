@@ -28,7 +28,7 @@ Mount this package wherever agents are created without an explicit model route. 
 
 ### Configure the default
 
-The composition requires a provider and model. Consumers read the live references even when no configuration editor is mounted.
+Provider and model are optional. Omitting either one, or leaving it blank, makes `currentSelection()` return undefined. Consumers read the live references even when no configuration editor is mounted.
 
 ```yaml
 - name: '@kinetick-labs/kh-agent-default-model'
@@ -39,14 +39,14 @@ The composition requires a provider and model. Consumers read the live reference
 
 | Field | Default | Meaning |
 |---|---|---|
-| `provider` | required | Registered provider route for fresh agents |
-| `model` | required | Provider-owned model id for fresh agents |
+| `provider` | omitted | Registered provider route for fresh agents; omission or blank means no default |
+| `model` | omitted | Provider-owned model id for fresh agents; omission or blank means no default |
 
 The generated [configuration catalog](../../../docs/config-catalog.md#kinetick-labskh-agent-default-model) lists every accepted field. `reasoningEffort` is optional; saving a selection without it removes that field from the profile’s complete config override.
 
 ### Read and change the default
 
-`currentSelection()` returns a detached `{ provider, model, reasoningEffort? }` for a newly created agent; `saveSelection()` stores the complete selection for later agents.
+`currentSelection()` returns a detached `{ provider, model, reasoningEffort? }` for a newly created agent, or undefined when provider or model is unset. `saveSelection()` stores the complete selection for later agents.
 
 ```text
 const selection = ctx.agentDefaultModel.currentSelection()

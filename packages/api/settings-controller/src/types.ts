@@ -86,7 +86,7 @@ export interface ModelCatalogSelection {
 
 /** Host-generation model catalog and the default used by unconfigured Sessions. */
 export interface ModelCatalog {
-  readonly default: ModelCatalogSelection
+  readonly default?: ModelCatalogSelection
   /** Tasks that offer model selection in this profile. Absent without the auxiliary service. */
   readonly auxiliarySlots?: readonly AuxiliarySlotDescriptor[]
   /** Automatic selection for these listings, 'primary' for fallback, or null when discovery failed. */
