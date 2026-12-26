@@ -3,10 +3,7 @@
 import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import {
-  launchWebScaffold, watchConsole, webSnapshotMode, WELCOME_NOTICE_COPY,
-  type WebConsoleTripwire, type WebScaffold,
-} from './scaffold.ts'
+import { launchWebScaffold, watchConsole, webSnapshotMode, WELCOME_NOTICE_COPY, type WebConsoleTripwire, type WebScaffold } from './scaffold.ts'
 import { ZH_BROWSER_LOCALE } from './support.ts'
 
 const MODE = webSnapshotMode()

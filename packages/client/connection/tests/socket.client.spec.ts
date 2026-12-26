@@ -1,11 +1,7 @@
 /** Physical WebSocket selection and Host mount resolution. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  openConnectionWebSocket,
-  type ConnectionWebSocket,
-  type ConnectionWebSocketFactory,
-} from '../src/client/socket.ts'
+import { openConnectionWebSocket, type ConnectionWebSocket, type ConnectionWebSocketFactory } from '../src/client/socket.ts'
 
 function socketProbe(): ConnectionWebSocket {
   return {

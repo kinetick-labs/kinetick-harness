@@ -7,10 +7,7 @@ import { createHash } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import { h, toText } from '@deepseek-ai/cordis-plugin-im-core'
 import type { Bot, ChatRef, Element, InboundMessage, SendResult, SentPart, Session } from '@deepseek-ai/cordis-plugin-im-core'
-import {
-  ImChatKey, ImMessageKey, ImSourceId, splitKey, type ImChat, type ImCommand, type ImConfig, type ImMessage,
-  type ImMessageEvent, type ImOutcome, type ImSourceConfig,
-} from './api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, splitKey, type ImChat, type ImCommand, type ImConfig, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSourceConfig } from './api.ts'
 import { ImError } from './error.ts'
 import type { ImSourceRegistry } from './sources.ts'
 import type { ImDispatchState, ImMessageDraft, ImStore } from './store.ts'

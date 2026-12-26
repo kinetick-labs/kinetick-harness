@@ -1,5 +1,8 @@
 # The replayed conversation runs on a Kinetick model route, where an unconfigured search selects
 # legacy Messages search. This scenario exercises the Kinetick Search API.
+- id: web-search-deepseek
+  disabled: false
+
 - id: web
   config:
     searchProvider: deepseek-search-api

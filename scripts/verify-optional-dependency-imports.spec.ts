@@ -63,12 +63,12 @@ const FIXTURE: Record<string, string> = {
     '',
   ].join('\n'),
   'packages/f/consumer/src/allowed-inline-type.ts': [
-    "import { type Shape } from '@f/opt'",
+    "import {type Shape} from '@f/opt'",
     'export const c: Shape = { a: 1 }',
     '',
   ].join('\n'),
   'packages/f/consumer/src/allowed-type-binding.ts': [
-    "import { Shape } from '@f/opt'",
+    "import {Shape} from '@f/opt'",
     'export const d: Shape = { a: 1 }',
     '',
   ].join('\n'),
@@ -78,7 +78,7 @@ const FIXTURE: Record<string, string> = {
   ].join('\n'),
   // A hard dependency may be loaded at module scope; only optional ones may not.
   'packages/f/consumer/src/allowed-hard-dependency.ts': [
-    "import { hardValue } from '@f/hard'",
+    "import {hardValue} from '@f/hard'",
     'export const e = hardValue',
     '',
   ].join('\n'),
@@ -90,7 +90,7 @@ const FIXTURE: Record<string, string> = {
     '',
   ].join('\n'),
   'packages/f/consumer/src/rejected-value.ts': [
-    "import { runtimeValue } from '@f/opt'",
+    "import {runtimeValue} from '@f/opt'",
     'export const g = runtimeValue',
     '',
   ].join('\n'),

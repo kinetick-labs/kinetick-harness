@@ -35,10 +35,7 @@ import { decodeFrames } from './fixtures/frames.ts'
 import * as StdioTransport from './fixtures/stdio-transport.ts'
 import { serveConnection } from '../src/daemon.ts'
 import { SANDBOX_UNAVAILABLE } from '../src/errors.ts'
-import {
-  asError, EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_UNSUPPORTED, EXEC_HOST_PROTOCOL_VERSION, EXEC_HOST_REQUIRED_CAPABILITIES,
-  RemoteRequestError, RpcPeer, type RpcHandler,
-} from '../src/protocol.ts'
+import { asError, EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_UNSUPPORTED, EXEC_HOST_PROTOCOL_VERSION, EXEC_HOST_REQUIRED_CAPABILITIES, RemoteRequestError, RpcPeer, type RpcHandler } from '../src/protocol.ts'
 import { daemonCapability, probeRunner } from '../src/sandbox.ts'
 import { shipped } from './fixtures/definitions.ts'
 import { exists } from './fixtures/processes.ts'

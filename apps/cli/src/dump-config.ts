@@ -8,13 +8,7 @@
 
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import {
-  loadOptionalPatches,
-  loadOverlayPatches,
-  renderConfigDump,
-  type ConfigDumpLayer,
-  type Profile,
-} from '@kinetick-labs/kh-app-boot'
+import { loadOptionalPatches, loadOverlayPatches, renderConfigDump, type ConfigDumpLayer, type Profile } from '@kinetick-labs/kh-app-boot'
 import { homePatchPath, prepareProfile, PROFILE_ROOT_FILENAME } from './profile-boot.ts'
 
 const NAME = 'kh'

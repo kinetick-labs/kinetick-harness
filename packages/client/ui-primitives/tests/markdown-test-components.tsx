@@ -1,10 +1,5 @@
 import type { ComponentProps } from 'react'
-import {
-  JsonBlock as LocalizedJsonBlock,
-  MarkdownText as LocalizedMarkdownText,
-  type MarkdownCodeLabels,
-  type MarkdownLabels,
-} from '../src/client/index.ts'
+import { JsonBlock as LocalizedJsonBlock, MarkdownText as LocalizedMarkdownText, type MarkdownCodeLabels, type MarkdownLabels } from '../src/client/index.ts'
 import { markdownLabels as defaultMarkdownLabels } from './labels.client.ts'
 
 type MarkdownTextProps = Omit<ComponentProps<typeof LocalizedMarkdownText>, 'labels'> & {

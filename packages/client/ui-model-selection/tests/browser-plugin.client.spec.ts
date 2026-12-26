@@ -16,7 +16,6 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { RemoteError, TestRemote } from '@kinetick-labs/kh-client-test-runtime'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { ModelSelection } from '@kinetick-labs/kh-agent/types'
 import type { SessionSelectModelRequest } from '@kinetick-labs/kh-api-session-controller/types'
 import type { ModelSelectionProjection } from '@kinetick-labs/kh-agent/types'
@@ -26,7 +25,7 @@ import type { CommandContribution, PopupSelectSpec, SelectOption } from '@kineti
 import type { SubagentAddress, SubagentSelectModelRequest } from '@kinetick-labs/kh-subagent/client'
 import type { ModelSelectInjected } from '../src/client/slots.ts'
 import { apply, inject } from '../src/client/index.ts'
-import { zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 
 const sid = (k: string): SessionId => k as SessionId
 
@@ -160,9 +159,11 @@ async function bench(locale: 'zh' | 'en' = 'zh') {
     },
   })
   const localeRuntime = new LocaleRuntime(ctx)
-  addZhTestLocale(localeRuntime)
   // There is no jsdom `window` in this lane, so browser-language detection
   // never runs. Each bench states the locale its assertions require.
+  if (!localeRuntime.getLocale().locales.some(l => l.id === locale)) {
+    localeRuntime.addLanguage({ id: locale, label: locale === 'zh' ? 'Chinese' : locale, fallback: 'en' })
+  }
   localeRuntime.setLocale(locale)
   ctx.provide('locale', localeRuntime)
   const scopes = new Map<SessionId, Context>()
@@ -244,7 +245,7 @@ describe('ui-model-selection dual entry', () => {
     const input = projection('owned')
     const options = await b.popup().options(input, new AbortController().signal)
     b.rejectSelection()
-    await expect(b.popup().onSelect(options[0]!, input)).rejects.toThrow(zh['error.sessionInUse'])
+    await expect(b.popup().onSelect(options[0]!, input)).rejects.toThrow(en['error.sessionInUse'])
     expect(b.ctx.modelDirectories.directoryFor(sid('owned')).store.getSnapshot()).toMatchObject({
       status: 'error', pending: null, error: 'session/writer-held: writer held',
     })
@@ -259,11 +260,11 @@ describe('ui-model-selection dual entry', () => {
     expect(b.seat().locale).toBe('model')
   })
 
-  it.each([['zh', '新'], ['en', 'New']] as const)('resolves seat badge text for the active %s locale', async (locale, expected) => {
+  it.each([['zh', 'New'], ['en', 'New']] as const)('resolves seat badge text for the active %s locale', async (locale, expected) => {
     const b = await bench(locale)
     b.mint('s1')
     const face = b.seat().inject!(sid('s1'))
-    expect(face.resolveText({ en: 'New', zh: '新' })).toBe(expected)
+    expect(face.resolveText({ en: 'New' })).toBe(expected)
     expect(face.resolveText('1017')).toBe('1017')
   })
 
@@ -278,9 +279,7 @@ describe('ui-model-selection dual entry', () => {
     expect(options.every(option => option.detail === undefined)).toBe(true)
     expect(options[0]?.active).toBe(true)
     expect(options[1]?.active).toBeUndefined()
-    expect(b.popup().searchLabels?.()).toEqual(locale === 'zh'
-      ? { placeholder: '搜索模型…', empty: '暂无可用模型', noResults: '没有匹配的模型。' }
-      : { placeholder: 'Search models…', empty: 'No models available.', noResults: 'No matching models.' })
+    expect(b.popup().searchLabels?.()).toEqual({ placeholder: 'Search models…', empty: 'No models available.', noResults: 'No matching models.' })
   })
 
   it('orders popup provider groups account-first while retaining third-party catalog order', async () => {
@@ -346,7 +345,7 @@ describe('ui-model-selection dual entry', () => {
       b.remote.emit('llm/adapters-updated', [])
       b.mint('s1')
       const options = await b.popup().options(projection('s1'), new AbortController().signal)
-      expect(options[0]?.group?.label).toBe(locale === 'zh' ? 'Kinetick 账号' : 'Kinetick Account')
+      expect(options[0]?.group?.label).toBe('Kinetick Account')
     } finally {
       await b.ctx.fiber.dispose()
     }

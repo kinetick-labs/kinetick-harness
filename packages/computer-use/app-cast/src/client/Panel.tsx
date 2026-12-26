@@ -6,9 +6,7 @@ import type { AttachDisplay } from './display.ts'
 import type { FloatLayerProps } from './FloatLayer.tsx'
 import type { CastPanel } from './floats.ts'
 import { failureKey } from './locales.ts'
-import {
-  drawnRect, movedFrame, resizedRect, sameRect, type DragFrame, type FloatBounds, type FloatCorner, type FloatRect,
-} from './float-geometry.ts'
+import { drawnRect, movedFrame, resizedRect, sameRect, type DragFrame, type FloatBounds, type FloatCorner, type FloatRect } from './float-geometry.ts'
 import css from './FloatLayer.module.css'
 
 /** One panel's capture, geometry and copy, with the layer operations it calls. */

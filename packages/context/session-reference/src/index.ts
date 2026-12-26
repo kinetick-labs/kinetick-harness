@@ -21,13 +21,7 @@ import type {} from '@kinetick-labs/kh-subagent'
 import type {} from '@kinetick-labs/kh-system-prompt'
 import type { SessionRecord, SessionSurfaceSnapshot } from '@kinetick-labs/kh-session-query'
 import { prepareReferenceOmission, REFERENCE_WARNING } from './spill.ts'
-import {
-  DEFAULT_CANDIDATE_LIMIT,
-  DEFAULT_MAX_REFERENCE_BYTES,
-  MAX_REFERENCES,
-  SessionReferenceError,
-  type Config,
-} from './config.ts'
+import { DEFAULT_CANDIDATE_LIMIT, DEFAULT_MAX_REFERENCE_BYTES, MAX_REFERENCES, SessionReferenceError, type Config } from './config.ts'
 import { retainReferencedSession, type ReferenceRetentionStats, type ReferencedSessionData } from './projection.ts'
 import { stringifyTagSafeJson } from './serialization.ts'
 import type {

@@ -35,8 +35,8 @@ async function fixture() {
   `)
   await file(join(root, 'node/node_modules/@kinetick-labs/kh-tool-workspace-dependencies/package.json'), '{"type":"module","exports":"./index.mjs"}')
   await file(join(root, 'node/node_modules/@kinetick-labs/kh-tool-workspace-dependencies/index.mjs'), `
-    import { readFile } from 'node:fs/promises';
-    import { join } from 'node:path';
+    import {readFile} from 'node:fs/promises';
+    import {join} from 'node:path';
     export async function resolvePrimaryRuntime(root) {
       const manifest = JSON.parse(await readFile(join(root, 'runtime.json'), 'utf8'));
       return {
@@ -46,8 +46,8 @@ async function fixture() {
     }
   `)
   await file(join(root, 'node/primary-runtime.mjs'), `
-    import { mkdir, writeFile } from 'node:fs/promises';
-    import { join } from 'node:path';
+    import {mkdir, writeFile} from 'node:fs/promises';
+    import {join} from 'node:path';
     export async function downloadNodeRuntime(target, destination) {
       if (process.env.KH_RUNTIME_DOWNLOAD !== undefined) throw new Error("private selector leaked");
       await mkdir(join(destination, 'bin'), { recursive: true });
@@ -60,8 +60,8 @@ async function fixture() {
     }
   `)
   await file(join(root, 'node/office-sidecar.mjs'), `
-    import { mkdir, writeFile } from 'node:fs/promises';
-    import { join } from 'node:path';
+    import {mkdir, writeFile} from 'node:fs/promises';
+    import {join} from 'node:path';
     export async function downloadOfficeSidecar(packages, destination) {
       const directory = join(destination, 'node_modules/@deepseek-ai/libreoffice-kit/lib');
       await mkdir(directory, { recursive: true });

@@ -1,11 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
-import {
-  Button,
-  IconCloseOutlineRegular,
-  IconRightUpOutlineRegular,
-  Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCloseOutlineRegular, IconRightUpOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot, PropsStore } from '@kinetick-labs/kh-client-store'
 import type { ConfigFormSnapshot } from '@kinetick-labs/kh-client-ui-settings/client'

@@ -1,10 +1,7 @@
 /** Staged form over the Host entry's live Inspector fields. */
 
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
-import {
-  SettingsFormModel,
-  type SettingsFieldSpec, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { SettingsFormModel, type SettingsFieldSpec, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { MAX_STALL_PROFILES } from '../../shared/stalls.ts'
 
 /** Switches of the Host entry. */

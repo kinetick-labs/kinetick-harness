@@ -9,9 +9,7 @@ import { assistantStreamFirstTokenTime } from '@kinetick-labs/kh-llm/assistant-s
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import { trajectoryNode } from './trajectory-definition-common.ts'
 import type { TrajectoryPartialAssistant } from './trajectory-contract.ts'
-import {
-  displayFailure, emptyAssistantBlock, isTokenDelta, toAssistantBlock, toAssistantBlocks,
-} from './trajectory-event-projection.ts'
+import { displayFailure, emptyAssistantBlock, isTokenDelta, toAssistantBlock, toAssistantBlocks } from './trajectory-event-projection.ts'
 
 /* jscpd:ignore-start -- Target-owned Definitions intentionally keep their event
  * state machines independent. See ../../../../../docs/subsystems/conversation.md. */

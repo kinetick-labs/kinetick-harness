@@ -1,10 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  GuideArtworkBrowser, GuideArtworkFiles,
-  PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { GuideArtworkBrowser, GuideArtworkFiles, PluginArtworkDefault, PluginArtworkLoop, PluginArtworkSearch, PluginArtworkSubagent, PluginArtworkTerminal } from '@kinetick-labs/kh-client-ui-primitives/client'
 
 afterEach(cleanup)
 

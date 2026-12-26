@@ -7,14 +7,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import {
-  createViewerDispatch,
-  requestedAddressSession,
-  requestedBoundary,
-  requestedOperationId,
-  requestedRpcId,
-  requestedSessionId,
-} from '../src/host/viewer-dispatch.ts'
+import { createViewerDispatch, requestedAddressSession, requestedBoundary, requestedOperationId, requestedRpcId, requestedSessionId } from '../src/host/viewer-dispatch.ts'
 import type { ViewerRequest } from '../src/viewer-channel.ts'
 
 const viewer: ShareRpcActor = { providerId: 'mock', tenantId: 'tenant', subjectId: 'alice' }

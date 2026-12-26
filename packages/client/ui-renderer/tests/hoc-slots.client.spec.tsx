@@ -7,10 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
 import { Component, useEffect, useState, type ReactNode } from 'react'
-import {
-  SlotCore, type PropsRenderSlots, type ScopedStandardSourceBinding, type SlotRendererHost,
-  type SlotScopeAdapter, type StandardSourceBinding,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import { SlotCore, type PropsRenderSlots, type ScopedStandardSourceBinding, type SlotRendererHost, type SlotScopeAdapter, type StandardSourceBinding } from '@kinetick-labs/kh-client-ui-slots/client'
 import { createSlotRenderer } from '../src/client/scoped-slots.tsx'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {

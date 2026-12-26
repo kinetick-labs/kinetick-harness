@@ -31,7 +31,7 @@ it('keeps the window visible until confirmation and remembers acknowledgement ac
   f.notice.close(f.hide)
   expect(f.hide).not.toHaveBeenCalled()
   expect(existsSync(f.markerPath)).toBe(false)
-  expect(f.show).toHaveBeenCalledExactlyOnceWith({ type: 'info', title: 'KinetickHarness',
+  expect(f.show).toHaveBeenCalledExactlyOnceWith({ type: 'info', title: 'Kinetick Harness',
     message: 'Running tasks will continue. You can reopen the window from the system tray.', buttons: ['Confirm'], defaultId: 0, cancelId: -1 })
   expect(f.focus).toHaveBeenCalledOnce()
   f.response.resolve({ response: 0, checkboxChecked: false })

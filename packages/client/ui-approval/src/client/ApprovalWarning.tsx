@@ -1,9 +1,6 @@
 /** Formatted hover notice that keeps the pending approval unanswered. */
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
-import {
-  Button, IconWarningOutlineRegular, MenuSurface, Tag,
-  isBehindModal, observeComposition, useDismissOnOutsidePointer, usePointerGrace,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconWarningOutlineRegular, MenuSurface, Tag, isBehindModal, observeComposition, useDismissOnOutsidePointer, usePointerGrace } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { GlobalStandardProps } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ApprovalCardInput } from './contract/slots.ts'
 import css from './ApprovalPanel.module.css'

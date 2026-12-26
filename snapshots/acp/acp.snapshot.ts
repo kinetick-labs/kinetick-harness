@@ -1,14 +1,9 @@
 /** Recorded ACP protocol behavior through the shipped `kh --profile acp` interface. */
 
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import {
-  defineAcpSnapshotSuite,
-  parseSnapshotManifest,
-  type Scenario,
-  type SnapshotSuiteOptions,
-} from '@kinetick-labs/kh-session-snapshot'
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {defineAcpSnapshotSuite, parseSnapshotManifest, type Scenario, type SnapshotSuiteOptions} from '@kinetick-labs/kh-session-snapshot'
 
 const corpusDir = fileURLToPath(new URL('./', import.meta.url))
 

@@ -10,7 +10,7 @@ function reasons(source: string, file = FILE): string[] {
 describe('bare dispatcher check', () => {
   it('rejects the shape that silently bypassed the proxy before this rule existed', () => {
     expect(reasons(`
-      import { Agent } from 'undici'
+import {Agent} from 'undici'
       const dispatcher = new Agent({ connect: { lookup } })
       const response = await fetch(url, { dispatcher })
     `)).toEqual(['constructs an undici agent', 'passes an explicit \`dispatcher\`'])
@@ -29,7 +29,7 @@ describe('bare dispatcher check', () => {
   })
 
   it('reports the offending line number and text', () => {
-    const source = "import { Agent } from 'undici'\nconst a = 1\nconst b = new Agent({})"
+    const source = "import {Agent} from 'undici'\nconst a = 1\nconst b = new Agent({})"
     expect(findDispatcherViolations(FILE, source)).toEqual([
       { file: FILE, line: 3, what: 'constructs an undici agent', text: 'const b = new Agent({})' },
     ])
@@ -54,7 +54,7 @@ describe('bare dispatcher check', () => {
 
   it('rejects construction through an import alias', () => {
     expect(reasons(`
-      import { Agent as CustomAgent } from 'undici'
+import {Agent as CustomAgent} from 'undici'
       const agent = new CustomAgent({})
     `)).toEqual(['constructs an undici agent'])
   })
@@ -98,7 +98,7 @@ describe('bare dispatcher check', () => {
 
   it('accepts an unrelated class that happens to be named Agent', () => {
     expect(reasons(`
-      import { Agent } from './our-own-agent.ts'
+import {Agent} from './our-own-agent.ts'
       const agent = new Agent({})
     `)).toEqual([])
   })
@@ -119,11 +119,11 @@ describe('bare dispatcher check', () => {
   })
 
   it('exempts the package that owns dispatcher construction', () => {
-    expect(reasons("import { EnvHttpProxyAgent } from 'undici'\nconst agent = new EnvHttpProxyAgent()", `${DISPATCHER_OWNER}src/install.ts`)).toEqual([])
+    expect(reasons("import {EnvHttpProxyAgent} from 'undici'\nconst agent = new EnvHttpProxyAgent()", `${DISPATCHER_OWNER}src/install.ts`)).toEqual([])
   })
 
   it('normalizes native separators before exempting the owning package', () => {
-    expect(reasons("import { Agent } from 'undici'\nconst agent = new Agent({})", DISPATCHER_OWNER.replaceAll('/', '\\') + 'src\\install.ts')).toEqual([])
+    expect(reasons("import {Agent} from 'undici'\nconst agent = new Agent({})", DISPATCHER_OWNER.replaceAll('/', '\\') + 'src\\install.ts')).toEqual([])
   })
 
   it('parses only a file naming undici or the dispatcher option', () => {

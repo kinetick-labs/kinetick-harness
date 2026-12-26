@@ -2,10 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { SessionId } from '@kinetick-labs/kh-session'
-import {
-  ImChatKey, ImMessageKey, ImSourceId, splitKey,
-  type ImActivity, type ImConfig, type ImOutcome, type ImOutputRenderer,
-} from '../src/api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, splitKey, type ImActivity, type ImConfig, type ImOutcome, type ImOutputRenderer } from '../src/api.ts'
 import { Config, SourceConfig } from '../src/config.ts'
 import { sessionIdOf } from '../src/hosting.ts'
 import { IM_TOOLS } from '../src/tools.ts'

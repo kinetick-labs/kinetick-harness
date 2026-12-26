@@ -4,10 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished } from 'vitest'
 import { getKhRuntimeVersion } from '../src/index.ts'
-import {
-  PROFILE_COMPATIBILITY_FILENAME, isExactPluginVersion,
-  readProfileCompatibility, readProfileVersionExemptions, setProfileVersionExemption, validatePluginVersionExemption,
-} from '../src/profile-compatibility.ts'
+import { PROFILE_COMPATIBILITY_FILENAME, isExactPluginVersion, readProfileCompatibility, readProfileVersionExemptions, setProfileVersionExemption, validatePluginVersionExemption } from '../src/profile-compatibility.ts'
 
 const runtime = getKhRuntimeVersion()
 

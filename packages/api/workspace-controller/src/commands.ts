@@ -5,14 +5,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
 import type { Workspace } from '@kinetick-labs/kh-workspace'
-import {
-  WorkspaceActiveSessionError,
-  WorkspaceActiveSessionsError,
-  WorkspaceArchivedSessionPinError,
-  WorkspaceMoveInvalidError,
-  WorkspaceOrderInvalidError,
-  WorkspaceUnknownSessionError,
-} from '@kinetick-labs/kh-workspace'
+import { WorkspaceActiveSessionError, WorkspaceActiveSessionsError, WorkspaceArchivedSessionPinError, WorkspaceMoveInvalidError, WorkspaceOrderInvalidError, WorkspaceUnknownSessionError } from '@kinetick-labs/kh-workspace'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import { RemoteError, remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import { workspaceView } from './feed.ts'

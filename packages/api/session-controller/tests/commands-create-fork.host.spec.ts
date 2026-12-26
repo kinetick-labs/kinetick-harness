@@ -13,12 +13,7 @@ import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import type { Workspace, WorkspaceId } from '@kinetick-labs/kh-workspace'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  ApiSessionAgentController,
-  ApiSessionCwdConflict,
-  type ApiSessionCreated,
-  type ApiSessionCreateRequest,
-} from '../src/agent.ts'
+import { ApiSessionAgentController, ApiSessionCwdConflict, type ApiSessionCreated, type ApiSessionCreateRequest } from '../src/agent.ts'
 import { SessionCommandController } from '../src/commands.ts'
 import { createServiceBackedSession, installSessionReadTestServices, testSessionPersistence } from './test-remote.ts'
 import { brandString } from '@kinetick-labs/kh-brand'

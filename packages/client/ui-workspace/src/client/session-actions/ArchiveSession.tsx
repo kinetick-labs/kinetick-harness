@@ -6,9 +6,7 @@ import type {} from '@kinetick-labs/kh-agent/types'
 import type {} from '@kinetick-labs/kh-jobs/view'
 import type {} from '@kinetick-labs/kh-schedule/client'
 import type {} from '@kinetick-labs/kh-subagent/client'
-import {
-  Button, IconArchiveOutlineRegular, IconUnarchiveOutlineRegular, Modal, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconArchiveOutlineRegular, IconUnarchiveOutlineRegular, Modal, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   ArchiveSessionInjected, SessionArchiveConfirmInjected, SessionArchiveConfirmProps, SessionArchiveConfirmRequest,
   SessionRowActionProps,

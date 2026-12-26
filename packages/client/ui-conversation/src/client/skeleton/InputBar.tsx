@@ -16,9 +16,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent, KeyboardEvent, MouseEvent } from 'react'
 import clsx from 'clsx'
-import {
-  focusWithoutRing, IconPlusOutlineMedium, IconTriangleRightFillRegular, IconWarningOutlineRegular, Toast, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { focusWithoutRing, IconPlusOutlineMedium, IconTriangleRightFillRegular, IconWarningOutlineRegular, Toast, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 // Type-only: the `useMobile` standard prop merge.
 import type {} from '@kinetick-labs/kh-client-ui-responsive/client'
 // Type-only: the `plan` projection key merge (the TodoDock posture — the
@@ -32,10 +30,7 @@ import type {} from '@kinetick-labs/kh-goal/client'
 import type { Translate } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ComposerBarProps, inputBarChildren } from '../contract/slots.ts'
 import { DraftEditor } from '../input/editor/DraftEditor.tsx'
-import {
-  focusDraftEditor, installDraftFilePicker, installDraftKeyboardDismissal, installDraftKeymap, installDraftWheel,
-  keepDraftFocus, revealDraftSelection,
-} from '../input/editor/view-binding.ts'
+import { focusDraftEditor, installDraftFilePicker, installDraftKeyboardDismissal, installDraftKeymap, installDraftWheel, keepDraftFocus, revealDraftSelection } from '../input/editor/view-binding.ts'
 import { resolveSubmitMode } from '../input/submission-policy.ts'
 import { attachmentErrorText, imageSizeText } from '../image-labels.ts'
 import { IMAGE_MEDIA_TYPES, isImageMediaType } from '../service.ts'

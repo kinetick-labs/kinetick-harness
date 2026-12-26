@@ -4,15 +4,7 @@
  */
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  apply,
-  type ClientConnectionRpc,
-  type ClientTransportHooks,
-  type ConnectionGenerationSource,
-  type RpcFetch,
-  type ConnectionHandle,
-  type ConnectionState,
-} from '../src/client/index.ts'
+import { apply, type ClientConnectionRpc, type ClientTransportHooks, type ConnectionGenerationSource, type RpcFetch, type ConnectionHandle, type ConnectionState } from '../src/client/index.ts'
 import type { ConnectionRecoveryConfig } from '../src/recovery-config.ts'
 import { syncedConnectionConfig as synced } from './synced-config.client.ts'
 

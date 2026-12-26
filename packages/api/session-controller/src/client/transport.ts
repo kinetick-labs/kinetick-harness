@@ -2,15 +2,7 @@
 
 import type {} from '@kinetick-labs/kh-api-session-controller/remote'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
-import {
-  RemoteJournalStream,
-  RemoteSnapshotStream,
-  RemoteStreamCarrierError,
-  type ClientRemote,
-  type RemoteStreamCarrierFailure,
-  type RemoteJournalChange,
-  type RemoteJournalFrame,
-} from '@kinetick-labs/kh-api-gateway/client'
+import { RemoteJournalStream, RemoteSnapshotStream, RemoteStreamCarrierError, type ClientRemote, type RemoteStreamCarrierFailure, type RemoteJournalChange, type RemoteJournalFrame } from '@kinetick-labs/kh-api-gateway/client'
 import type {
   SessionAddress,
   SessionAssistantStreamBaseline,
@@ -22,12 +14,7 @@ import type {
   SessionProjectionBaseline,
 } from '../types.ts'
 import { tailPageStart } from './sessions/buffered-pages.ts'
-import {
-  historyEntries,
-  historyRecordFirstSeq,
-  historyRecordLastSeq,
-  historyRecords,
-} from './sessions/history-records.ts'
+import { historyEntries, historyRecordFirstSeq, historyRecordLastSeq, historyRecords } from './sessions/history-records.ts'
 import type { SessionEventLikeEntry, SessionLiveEventEntry } from './contract/events.ts'
 import type { SessionRemotes } from './sessions/remotes.ts'
 import { assertSessionWireEvent } from './session-wire-event.ts'

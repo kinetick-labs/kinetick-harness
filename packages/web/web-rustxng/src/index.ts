@@ -8,12 +8,7 @@
 import type { Context, Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type {} from '@kinetick-labs/kh-web'
-import {
-  RUSTXNG_DEFAULT_BASE_URL,
-  RUSTXNG_DEFAULT_TIMEOUT_MS,
-  RUSTXNG_PROVIDER_ID,
-  RustxngSearchProvider,
-} from './provider.ts'
+import { RUSTXNG_DEFAULT_BASE_URL, RUSTXNG_DEFAULT_TIMEOUT_MS, RUSTXNG_PROVIDER_ID, RustxngSearchProvider } from './provider.ts'
 
 /** Cordis plugin name shown in loader diagnostics. */
 export const name = 'web-rustxng'

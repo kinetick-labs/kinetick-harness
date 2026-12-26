@@ -9,16 +9,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { createDeveloperMessage, createSystemMessage, createUserMessage, type ToolCallId, createMessage, createToolResultMessage, type MessageId, type ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import {
-  adoptSessionEvent,
-  checkSessionLog,
-  SESSION_FORMAT_VERSION,
-  SessionEvent,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  snapshotSessionEvent,
-} from '@kinetick-labs/kh-session'
+import { adoptSessionEvent, checkSessionLog, SESSION_FORMAT_VERSION, SessionEvent, type SessionId, SessionLogOffset, SessionSeq, snapshotSessionEvent } from '@kinetick-labs/kh-session'
 import type { SessionEventType, SessionHeader, SessionHeaderMeta, SessionSurface } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore, { Session } from '@kinetick-labs/kh-session-store'

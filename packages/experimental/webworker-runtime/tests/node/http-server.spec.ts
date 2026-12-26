@@ -12,9 +12,7 @@
  * observes the empty slot before anything fills it.
  */
 import { describe, expect, it } from 'vitest'
-import {
-  createServer, get, request, requestListener, ServerResponse, STATUS_CODES, whenRequestListener,
-} from '../../src/node/builtin_modules/implemented/http.ts'
+import { createServer, get, request, requestListener, ServerResponse, STATUS_CODES, whenRequestListener } from '../../src/node/builtin_modules/implemented/http.ts'
 import type { RequestListener } from '../../src/transport/synthetic-http.ts'
 
 const listener: RequestListener = () => {}

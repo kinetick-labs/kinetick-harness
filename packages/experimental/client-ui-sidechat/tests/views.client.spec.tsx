@@ -12,9 +12,7 @@ import { en as commonEn } from '../../../client/locale/src/locales/en.ts'
 import type { ShortcutCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { SidechatArchiveConfirm, SidechatNotice, SidechatRenameTarget } from '../src/client/control.ts'
 import { SIDECHAT_SHORTCUT_ID, SidechatGuideArtwork, SidechatGuideEntry } from '../src/client/guide.tsx'
-import {
-  SidechatConversation, SidechatInsertAction, SidechatSelectionAction, SidechatTab, SidechatTitle, SidechatToast,
-} from '../src/client/views.tsx'
+import { SidechatConversation, SidechatInsertAction, SidechatSelectionAction, SidechatTab, SidechatTitle, SidechatToast } from '../src/client/views.tsx'
 import { en } from '../src/client/locales.ts'
 
 const viewsCss = readFileSync(resolve(import.meta.dirname, '../src/client/views.module.css'), 'utf8')

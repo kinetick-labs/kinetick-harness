@@ -3,9 +3,7 @@
  * resolves submission gestures into queue/steer delivery modes; Host and
  * Agent keep the actual delivery-window authority.
  */
-import {
-  createSnapshotStore, type SnapshotStore,
-} from '@kinetick-labs/kh-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ConfigForm } from '@kinetick-labs/kh-client-ui-settings/client'
 import type {
   BusyEnterBehavior, ComposerSubmitGesture, InputSubmitMode,

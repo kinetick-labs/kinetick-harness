@@ -28,10 +28,8 @@ import { DeliverablesTail, type DeliverablesInjected } from './Deliverables.tsx'
 import { ReviewTab, type ReviewInjected } from './ReviewTab.tsx'
 import { CHANGES_REVIEW_ID, changesReviewDefinition } from './review-definition.ts'
 import { createReviewStore } from './review-store.ts'
-import { en, ja, es, fr, de, ru, pt, NS, zh, type DeliverablesKey } from './locales.ts'
-import {
-  deliverablesDefinition, presentedForClosing, producedFileMentions, selectProducedFiles,
-} from './turn-deliverables.ts'
+import { en, ja, es, fr, de, ru, pt, NS, type DeliverablesKey } from './locales.ts'
+import { deliverablesDefinition, presentedForClosing, producedFileMentions, selectProducedFiles } from './turn-deliverables.ts'
 
 export type { PresentedOpenOutcome, PresentedOpenFailure } from './present-open.ts'
 
@@ -60,7 +58,7 @@ export function apply(ctx: ClientContext): void {
     diffs.reset()
   })
   ctx.uiConversation.events.register(deliverablesDefinition)
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-deliverables: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'ui-deliverables: dictionaries')
   ctx.slots.inject(
     'conversation.chat.turnTail',
     () => ctx.slots.register({

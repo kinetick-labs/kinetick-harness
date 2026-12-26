@@ -6,11 +6,7 @@ import type { SessionId } from '@kinetick-labs/kh-session'
 import { afterEach, describe, expect, it } from 'vitest'
 import { SessionControlController } from '../src/control.ts'
 import type { SessionControlFrame } from '../src/types.ts'
-import {
-  createLiveSession,
-  mountAgentLoopTestDependencies,
-  mountAgentLoopTestHarness,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 declare module '@kinetick-labs/kh-llm' {

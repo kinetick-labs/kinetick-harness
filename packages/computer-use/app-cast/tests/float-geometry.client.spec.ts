@@ -1,9 +1,7 @@
 // @vitest-environment jsdom
 /** Panel geometry: sizes in the window aspect, drawing inside the viewport, placement, moves and corner resizes. */
 import { describe, expect, it } from 'vitest'
-import {
-  DEFAULT_RATIO, drawnRect, initialShape, movedFrame, placedRect, reshapedRect, resizedRect, sameRect, type FloatBounds,
-} from '../src/client/float-geometry.ts'
+import { DEFAULT_RATIO, drawnRect, initialShape, movedFrame, placedRect, reshapedRect, resizedRect, sameRect, type FloatBounds } from '../src/client/float-geometry.ts'
 
 const wide: FloatBounds = { top: 0, width: 1600, height: 1000 }
 const shape = { width: 360, height: 202.5 }

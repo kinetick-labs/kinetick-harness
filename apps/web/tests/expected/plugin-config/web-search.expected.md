@@ -1,26 +1,26 @@
-- button "返回插件": 插件
-- heading "网页搜索与获取" [level=3]
-- paragraph: 选择网页搜索与网页获取使用的提供方。
-- region "网页搜索提供方":
-  - heading "网页搜索提供方" [level=4]
-  - button "网页搜索提供方 Kinetick Search API": Kinetick Search API
-  - paragraph: 会产生费用，由「计费方式」选定的账号或 API Key 支付。
+- button "Back to plugins": Plugins
+- heading "Web search and fetch" [level=3]
+- paragraph: Choose the providers web search and web fetch use.
+- region "Web search provider":
+  - heading "Web search provider" [level=4]
+  - button "Web search provider Kinetick Search API": Kinetick Search API
+  - paragraph: Incurs charges, paid by the account or API key chosen under Billing.
   - paragraph:
-    - link "网页搜索与获取指南":
-      - /url: https://api-docs.deepseek.com/zh-cn/guides/search
-  - text: 每次搜索结果数
-  - textbox "每次搜索结果数":
+    - link "Search & Fetch guide":
+      - /url: https://api-docs.deepseek.com/guides/search
+  - text: Results per search
+  - textbox "Results per search":
     - /placeholder: ""
     - text: "10"
-  - paragraph: 每次搜索返回的结果条数，1–50，默认 10。
-  - text: 计费方式
-  - button "计费方式 自动": 自动
-  - paragraph: 跟随当前会话的 Kinetick 账号或 API Key；会话用其他模型时，优先用 API Key，没有则用已登录账号。
-- region "网页获取提供方":
-  - heading "网页获取提供方" [level=4]
-  - button "网页获取提供方 Kinetick Fetch API": Kinetick Fetch API
-  - paragraph: 无法访问内网和本机。会产生费用，由「计费方式」选定的账号或 API Key 支付。
-  - text: 计费方式
-  - button "计费方式 自动": 自动
-  - paragraph: 跟随当前会话的 Kinetick 账号或 API Key；会话用其他模型时，优先用 API Key，没有则用已登录账号。
-- button "保存" [disabled]
+  - paragraph: "Results returned per search: 1 to 50, default 10."
+  - text: Billing
+  - button "Billing Automatic": Automatic
+  - paragraph: Follows the conversation's Kinetick account or API key; with other models, uses the API key first, then the signed-in account.
+- region "Web fetch provider":
+  - heading "Web fetch provider" [level=4]
+  - button "Web fetch provider Kinetick Fetch API": Kinetick Fetch API
+  - paragraph: Can't reach intranet or local addresses. Incurs charges, paid by the account or API key chosen under Billing.
+  - text: Billing
+  - button "Billing Automatic": Automatic
+  - paragraph: Follows the conversation's Kinetick account or API key; with other models, uses the API key first, then the signed-in account.
+- button "Save" [disabled]

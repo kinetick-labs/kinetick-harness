@@ -26,8 +26,8 @@ afterEach(() => { vi.unstubAllGlobals() })
 
 const labels: AttachmentRailLabels = {
   group: 'Pending images',
-  scrollLeft: '向左滚动图片',
-  scrollRight: '向右滚动图片',
+  scrollLeft: 'leftScrollImage',
+  scrollRight: 'rightScrollImage',
 }
 
 function item(id: string): AttachmentRailItem {
@@ -68,23 +68,23 @@ describe('AttachmentRail', () => {
     const rail = view.getByRole('group', { name: 'Pending images' })
     const { scrollBy } = stubGeometry(rail, { scrollWidth: 400, clientWidth: 200 })
     // No arrows until geometry is observed (mount saw jsdom's zero metrics).
-    expect(view.queryByLabelText('向右滚动图片')).toBeNull()
+    expect(view.queryByLabelText('rightScrollImage')).toBeNull()
     fireEvent.scroll(rail)
     // Same-edges scroll takes the memoized-state path.
     fireEvent.scroll(rail)
-    expect(view.queryByLabelText('向左滚动图片')).toBeNull()
-    const right = view.getByLabelText('向右滚动图片')
+    expect(view.queryByLabelText('leftScrollImage')).toBeNull()
+    const right = view.getByLabelText('rightScrollImage')
     // clientWidth 200 - 64 < the 200 floor: pages by the floor.
     fireEvent.click(right)
     expect(scrollBy).toHaveBeenCalledWith({ left: 200, behavior: 'smooth' })
     fireEvent.scroll(rail)
     // Scrolled to the far edge: only the left arrow remains.
-    expect(view.queryByLabelText('向右滚动图片')).toBeNull()
-    fireEvent.click(view.getByLabelText('向左滚动图片'))
+    expect(view.queryByLabelText('rightScrollImage')).toBeNull()
+    fireEvent.click(view.getByLabelText('leftScrollImage'))
     expect(scrollBy).toHaveBeenCalledWith({ left: -200, behavior: 'smooth' })
     fireEvent.scroll(rail)
-    expect(view.queryByLabelText('向左滚动图片')).toBeNull()
-    expect(view.getByLabelText('向右滚动图片')).toBeTruthy()
+    expect(view.queryByLabelText('leftScrollImage')).toBeNull()
+    expect(view.getByLabelText('rightScrollImage')).toBeTruthy()
   })
 
   it('shows both arrows mid-scroll and recomputes when the rail itself resizes', () => {
@@ -98,8 +98,8 @@ describe('AttachmentRail', () => {
     // panel resize reaches it through the ResizeObserver callback.
     expect(observers.at(-1)?.observed).toContain(rail)
     act(() => { observers.at(-1)!.callback([], undefined as never) })
-    expect(view.getByLabelText('向左滚动图片')).toBeTruthy()
-    expect(view.getByLabelText('向右滚动图片')).toBeTruthy()
+    expect(view.getByLabelText('leftScrollImage')).toBeTruthy()
+    expect(view.getByLabelText('rightScrollImage')).toBeTruthy()
   })
 
   it('keeps scrolling available when ResizeObserver is unavailable', () => {
@@ -148,7 +148,7 @@ describe('AttachmentRail', () => {
       const rail = view.getByRole('group', { name: 'Pending images' })
       const { scrollBy } = stubGeometry(rail, { scrollWidth: 400, clientWidth: 200 })
       fireEvent.scroll(rail)
-      fireEvent.click(view.getByLabelText('向右滚动图片'))
+      fireEvent.click(view.getByLabelText('rightScrollImage'))
       expect(scrollBy).toHaveBeenCalledWith({ left: 200, behavior })
       view.unmount()
     }

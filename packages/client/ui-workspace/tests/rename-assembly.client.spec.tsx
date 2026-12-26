@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 import { syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 /**
@@ -49,7 +48,6 @@ async function createRuntime(): Promise<SlotTestRuntime> {
   const directoryPicker = {}
   runtime.remote.provideNamespaces({ directoryPicker })
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   await runtime.mount({ inject: [...injectMenus], apply: applyMenus }, syncedConfig({ resolutionTimeoutMs: 1000 }))
@@ -122,18 +120,18 @@ describe('session rename through the assembled browser', () => {
     const view = runtime.renderRoot()
 
     const row = (await view.findByText('Persisted title')).closest('[role="treeitem"]')!
-    const trigger = within(row as HTMLElement).getByLabelText('会话“Persisted title”的操作')
+    const trigger = within(row as HTMLElement).getByLabelText('Session actions for Persisted title')
     fireEvent.click(trigger)
-    await view.findByRole('menuitem', { name: '置顶会话' })
+    await view.findByRole('menuitem', { name: 'Pin session' })
     expect(view.getAllByRole('menuitem').map(item => item.textContent)).toEqual([
-      '置顶会话', '重命名', '标为未读', '分叉会话', '复制 Session ID', 'Export action', 'Last action', '归档会话',
+      'Pin session', 'Rename', 'Mark as unread', 'Fork session', 'Copy Session ID', 'Export action', 'Last action', 'Archive session',
     ])
     expect(view.getAllByRole('separator')).toHaveLength(3)
     const last = view.getByRole('menuitem', { name: 'Last action' })
     const exportRow = view.getByRole('menuitem', { name: 'Export action' })
     trigger.focus()
     fireEvent.keyDown(trigger, { key: 'End' })
-    const archive = view.getByRole('menuitem', { name: '归档会话' })
+    const archive = view.getByRole('menuitem', { name: 'Archive session' })
     expect(document.activeElement).toBe(archive)
     fireEvent.keyDown(archive, { key: 'ArrowUp' })
     expect(document.activeElement).toBe(last)
@@ -154,10 +152,10 @@ describe('session rename through the assembled browser', () => {
       else Object.defineProperty(navigator, 'clipboard', clipboard)
     })
     fireEvent.click(trigger)
-    fireEvent.click(await view.findByRole('menuitem', { name: '复制 Session ID' }))
+    fireEvent.click(await view.findByRole('menuitem', { name: 'Copy Session ID' }))
     expect(view.queryByRole('menu')).toBeNull()
     expect(writeText).toHaveBeenCalledExactlyOnceWith(SID)
-    await view.findByText('Session ID 已复制')
+    await view.findByText('Session ID copied')
     await runtime.dispose()
   })
 
@@ -168,7 +166,7 @@ describe('session rename through the assembled browser', () => {
     }))
     await runtime.sessions.add({
       id: SID,
-      summary: { title: '旧标题', displayTitle: '旧标题', cwd: '/w/alpha' },
+      summary: { title: 'Old title', displayTitle: 'Old title', cwd: '/w/alpha' },
       session: { rename },
     })
     await runtime.sessions.retainFor(runtime.ctx, SID, { source: 'mainView', facets: { conversation: true } }).ready
@@ -178,28 +176,28 @@ describe('session rename through the assembled browser', () => {
     const view = runtime.renderRoot()
 
     // The current session's group auto-expands; open the row's action menu.
-    const row = (await view.findByText('旧标题')).closest('[role="treeitem"]')!
-    fireEvent.click(within(row as HTMLElement).getByLabelText('会话“旧标题”的操作'))
-    fireEvent.click(await view.findByRole('menuitem', { name: '重命名' }))
+    const row = (await view.findByText('Old title')).closest('[role="treeitem"]')!
+    fireEvent.click(within(row as HTMLElement).getByLabelText('Session actions for Old title'))
+    fireEvent.click(await view.findByRole('menuitem', { name: 'Rename' }))
     // The rename row dismissed the menu; the dialog lives in the overlay list.
     expect(view.queryByRole('menu')).toBeNull()
 
     // The dialog seeds from the current title; submit a padded value.
-    const input = await view.findByLabelText('会话名称') as HTMLInputElement
-    expect(input.value).toBe('旧标题')
-    fireEvent.change(input, { target: { value: '  分叉  实验记录  ' } })
-    fireEvent.click(view.getByRole('button', { name: '重命名' }))
+    const input = await view.findByLabelText('Session name') as HTMLInputElement
+    expect(input.value).toBe('Old title')
+    fireEvent.change(input, { target: { value: '  Forked  Experiment record  ' } })
+    fireEvent.click(view.getByRole('button', { name: 'Rename' }))
 
     // The injected hop reached the session face with the edge-trimmed draft
     // (the dialog trims edges; interior normalization is host-side).
-    await waitFor(() => { expect(rename).toHaveBeenCalledWith('分叉  实验记录') })
+    await waitFor(() => { expect(rename).toHaveBeenCalledWith('Forked  Experiment record') })
     // Acceptance closes the dialog without any push-frame wait.
-    await waitFor(() => { expect(view.queryByLabelText('会话名称')).toBeNull() })
+    await waitFor(() => { expect(view.queryByLabelText('Session name')).toBeNull() })
     // The manager lands the unary echo in the list store (its own package
     // tests own that hop); the row re-labels from list state alone.
-    await runtime.sessions.updateSummary(SID, { displayTitle: '分叉 实验记录', title: '分叉 实验记录' })
-    await view.findByText('分叉 实验记录')
-    expect(view.queryByText('旧标题')).toBeNull()
+    await runtime.sessions.updateSummary(SID, { displayTitle: 'Forked Experiment record', title: 'Forked Experiment record' })
+    await view.findByText('Forked Experiment record')
+    expect(view.queryByText('Old title')).toBeNull()
     await runtime.dispose()
   })
 
@@ -210,7 +208,7 @@ describe('session rename through the assembled browser', () => {
     }))
     await runtime.sessions.add({
       id: SID,
-      summary: { title: '旧标题', displayTitle: '旧标题', cwd: '/w/alpha' },
+      summary: { title: 'Old title', displayTitle: 'Old title', cwd: '/w/alpha' },
       session: { rename },
     })
     await runtime.sessions.retainFor(runtime.ctx, SID, { source: 'mainView', facets: { conversation: true } }).ready
@@ -220,19 +218,19 @@ describe('session rename through the assembled browser', () => {
     const view = runtime.renderRoot()
     await runtime.flush()
 
-    const row = (await view.findByText('旧标题')).closest('[role="treeitem"]')!
-    fireEvent.click(within(row as HTMLElement).getByLabelText('会话“旧标题”的操作'))
-    fireEvent.click(await view.findByRole('menuitem', { name: '重命名' }))
-    const input = await view.findByLabelText('会话名称')
-    fireEvent.change(input, { target: { value: '新名' } })
-    fireEvent.click(view.getByRole('button', { name: '重命名' }))
+    const row = (await view.findByText('Old title')).closest('[role="treeitem"]')!
+    fireEvent.click(within(row as HTMLElement).getByLabelText('Session actions for Old title'))
+    fireEvent.click(await view.findByRole('menuitem', { name: 'Rename' }))
+    const input = await view.findByLabelText('Session name')
+    fireEvent.change(input, { target: { value: 'new name' } })
+    fireEvent.click(view.getByRole('button', { name: 'Rename' }))
 
     // Failure: the injected hop rethrows the business error; the dialog
     // stays open with the alert and the row keeps its title.
     const alert = await view.findByRole('alert')
     expect(alert.textContent).toContain('title write failed')
-    expect(view.getByLabelText('会话名称')).toBeTruthy()
-    expect(view.getByText('旧标题')).toBeTruthy()
+    expect(view.getByLabelText('Session name')).toBeTruthy()
+    expect(view.getByText('Old title')).toBeTruthy()
     await runtime.dispose()
   })
 })

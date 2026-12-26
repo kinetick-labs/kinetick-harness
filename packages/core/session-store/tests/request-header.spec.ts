@@ -5,9 +5,7 @@ import { fixtureSession } from './fixtures.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import type { EpochHeader, RequestContext, SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  canonicalHeader, headerEquals, requestContextStateDefinition, requestHeaderStateDefinition,
-} from '../src/request-header.ts'
+import { canonicalHeader, headerEquals, requestContextStateDefinition, requestHeaderStateDefinition } from '../src/request-header.ts'
 import { toolHistoryStateDefinition } from '../src/tool-history.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage, type ReasoningEffortId } from '@kinetick-labs/kh-llm'

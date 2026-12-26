@@ -10,18 +10,8 @@ import type { GenerateOptions, StreamChunk } from '@kinetick-labs/kh-llm'
 import type { SessionId, SessionId as SessionIdValue } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-subagent'
 import type {} from '@kinetick-labs/kh-workspace'
-import {
-  assertFixtureInventory,
-  captureStableAria,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
-import {
-  connectFreshWorkspace, dismissSessionPanel, newEnglishPage, saveFailureShot, sessionPanelToggle, showSessionPanel,
-} from './support.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
+import { connectFreshWorkspace, dismissSessionPanel, newEnglishPage, saveFailureShot, sessionPanelToggle, showSessionPanel } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/sidebar-subagent-activity', import.meta.url))

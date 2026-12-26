@@ -16,12 +16,7 @@ import type { SandboxExecutionPolicy } from '@kinetick-labs/kh-sandbox'
 import { ExecHostError, SANDBOX_UNAVAILABLE } from './errors.ts'
 import { ExecHostHandle } from './handle.ts'
 import { copyOnPeer } from './copy.ts'
-import {
-  asError, definitionHash, EXEC_HOST_PROTOCOL_UNSUPPORTED,
-  EXEC_HOST_PROTOCOL_VERSION, EXEC_HOST_REQUIRED_CAPABILITIES, MIN_LIMIT_BYTES, RemoteRequestError, RpcNotSentError,
-  RpcPeer, missingCapabilities, protocolUnsupportedMessage,
-  type RunDefinition,
-} from './protocol.ts'
+import { asError, definitionHash, EXEC_HOST_PROTOCOL_UNSUPPORTED, EXEC_HOST_PROTOCOL_VERSION, EXEC_HOST_REQUIRED_CAPABILITIES, MIN_LIMIT_BYTES, RemoteRequestError, RpcNotSentError, RpcPeer, missingCapabilities, protocolUnsupportedMessage, type RunDefinition } from './protocol.ts'
 import { packageVersion } from './version.ts'
 import type {
   ExecHostAuthMechanism, ExecHostCapabilities, ExecHostChannel, ExecHostChannelSecurity, ExecHostConfirmation,

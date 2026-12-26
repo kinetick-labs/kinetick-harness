@@ -290,7 +290,7 @@ it.each([
 
 it('ignores unrelated locale content without requiring metadata exports', () => {
   manifest({ exports: { '.': './lib/index.js' }, files: ['lib'] })
-  json('locale/zh.json', { buttons: { save: '保存' }, enabled: true, other: null })
+  json('locale/zh.json', { buttons: { save: 'Save' }, enabled: true, other: null })
   expect(packageMetaProblems(root)).toEqual([])
 })
 
@@ -304,7 +304,7 @@ it('ignores ordinary JSON metadata outside locale directories and resource expor
 it('accepts direct root metadata and per-field English fallback without built entries', () => {
   manifest()
   json('locale/en.json', { meta: { title: 'Plugin', description: '%literal%' }, buttons: { save: 'Save' } })
-  json('locale/zh.json', { meta: { title: '插件' }, nested: [1, null] })
+  json('locale/zh.json', { meta: { title: 'Plugin' }, nested: [1, null] })
   json('locale/pt-BR.json', { meta: { description: 'Descrição' } })
   file('locale/README.txt', 'Not a JSON resource.')
   expect(packageMetaProblems(root)).toEqual([])
@@ -319,7 +319,7 @@ it.each(['en', 'zh'])('rejects %s metadata resolved into build output without re
     },
   })
   json('locale/en.json', { meta: { title: 'Plugin' } })
-  json('locale/zh.json', { meta: { title: '插件' } })
+  json('locale/zh.json', { meta: { title: 'Plugin' } })
   file(`lib/locale/${language}.json`, '{')
   const problems = packageMetaProblems(root).join('\n')
   expect(problems).toContain(`${language}.json`)
@@ -353,7 +353,7 @@ it.each(['lib', 'tests'])('rejects an icon declaration when its only locale is e
 
 it('reads static metadata without evaluating the plugin entry', () => {
   manifest({ exports: { '.': './entry.js', './locale/*.json': './locale/*.json' } })
-  file('entry.js', "import { writeFileSync } from 'node:fs'; writeFileSync(new URL('./executed', import.meta.url), 'yes'); throw new Error('plugin entry executed')")
+  file('entry.js', "import {writeFileSync} from 'node:fs'; writeFileSync(new URL('./executed', import.meta.url), 'yes'); throw new Error('plugin entry executed')")
   json('locale/en.json', { meta: { title: 'Plugin' } })
   expect(packageMetaProblems(root)).toEqual([])
   expect(existsSync(join(dir, 'executed'))).toBe(false)
@@ -378,9 +378,9 @@ it('validates root and multiple exported plugins independently', () => {
   })
   json('locale/root/en.json', { meta: { title: 'Bundle' } })
   json('locale/search/en.json', { meta: { title: 'Search' } })
-  json('locale/search/zh.json', { meta: { title: '搜索' } })
+  json('locale/search/zh.json', { meta: { title: 'Search' } })
   json('locale/write/en.json', { meta: { description: 'Write files' } })
-  json('locale/write/zh.json', { meta: { description: '写入文件' } })
+  json('locale/write/zh.json', { meta: { description: 'Writefile' } })
   expect(packageMetaProblems(root)).toEqual([])
 })
 
@@ -395,7 +395,7 @@ it('accepts missing English fields in independently exported plugin metadata', (
   })
   json('locale/root/en.json', { meta: { description: 'Bundle description' } })
   json('locale/search/en.json', { meta: { title: 'Search' } })
-  json('locale/search/zh.json', { meta: { description: '搜索文件' } })
+  json('locale/search/zh.json', { meta: { description: 'Search files' } })
   expect(packageMetaProblems(root)).toEqual([])
 })
 
@@ -415,7 +415,7 @@ it.each([
 it('requires exports for every translated resource', () => {
   manifest({ exports: { '.': './lib/index.js', './locale/en.json': './locale/en.json' } })
   json('locale/en.json', { meta: { title: 'Plugin' } })
-  json('locale/zh.json', { meta: { title: '插件' } })
+  json('locale/zh.json', { meta: { title: 'Plugin' } })
   const problems = packageMetaProblems(root).join('\n')
   expect(problems).toContain('locale/zh.json')
   expect(problems).toContain('exports')
@@ -451,7 +451,7 @@ it.each([
     files: ['resources/search'],
   })
   json('resources/search/en.json', { meta: { title: 'Search' } })
-  json('resources/search/zh.json', { meta: { title: '搜索' } })
+  json('resources/search/zh.json', { meta: { title: 'Search' } })
   expect(packageMetaProblems(root)).toEqual([])
 })
 
@@ -465,7 +465,7 @@ it('accepts individually exported resources in an independent physical directory
     files: ['resources'],
   })
   json('resources/search/en.json', { meta: { title: 'Search' } })
-  json('resources/search/zh.json', { meta: { title: '搜索' } })
+  json('resources/search/zh.json', { meta: { title: 'Search' } })
   expect(packageMetaProblems(root)).toEqual([])
 })
 
@@ -541,8 +541,8 @@ it('rejects language resources mapped outside the English resource directory', (
     files: ['locale', 'elsewhere'],
   })
   json('locale/en.json', { meta: { title: 'Plugin' } })
-  json('locale/zh.json', { meta: { title: '插件' } })
-  json('elsewhere/zh.json', { meta: { title: '其他' } })
+  json('locale/zh.json', { meta: { title: 'Plugin' } })
+  json('elsewhere/zh.json', { meta: { title: 'Other' } })
   expect(packageMetaProblems(root).join('\n')).toContain('zh.json')
 })
 
@@ -552,7 +552,7 @@ it.each([undefined, ['.'], ['./'], ['locale'], ['locale/'], ['./locale'], ['loca
   (files) => {
     manifest({ files })
     json('locale/en.json', { meta: { title: 'Plugin' } })
-    json('locale/zh.json', { meta: { title: '插件' } })
+    json('locale/zh.json', { meta: { title: 'Plugin' } })
     expect(packageMetaProblems(root)).toEqual([])
   },
 )
@@ -567,7 +567,7 @@ it.each([
 ] as const)('rejects omitted or excluded publication files: %j', (files, language) => {
   manifest({ files })
   json('locale/en.json', { meta: { title: 'Plugin' } })
-  json('locale/zh.json', { meta: { title: '插件' } })
+  json('locale/zh.json', { meta: { title: 'Plugin' } })
   expect(packageMetaProblems(root).join('\n')).toContain(`files must include locale/${language}.json`)
 })
 
@@ -579,7 +579,7 @@ it.each([{ files: ['locale'] }, { files: ['resources', '!resources/search/zh.jso
       files,
     })
     json('resources/search/en.json', { meta: { title: 'Search' } })
-    json('resources/search/zh.json', { meta: { title: '搜索' } })
+    json('resources/search/zh.json', { meta: { title: 'Search' } })
     expect(packageMetaProblems(root).join('\n')).toContain('files must include resources/search/')
   },
 )
@@ -589,7 +589,7 @@ it.each(['locale', 'resources/search'])('rejects translated metadata without an 
     exports: { '.': './lib/index.js', './package.json': './package.json', './locale/*.json': `./${directory}/*.json` },
     files: [directory],
   })
-  json(`${directory}/zh.json`, { meta: { title: '插件' } })
+  json(`${directory}/zh.json`, { meta: { title: 'Plugin' } })
   expect(packageMetaProblems(root).join('\n')).toContain('en.json')
 })
 
@@ -607,7 +607,7 @@ it.each([
     },
   })
   json('locale/en.json', { meta: {} })
-  json('locale/zh.json', { meta: { [field]: '译文' } })
+  json('locale/zh.json', { meta: { [field]: 'Translation' } })
   expect(packageMetaProblems(root)).toEqual([])
 })
 
@@ -659,7 +659,7 @@ it('rejects case-equivalent language files when the filesystem can hold both', (
 it('accepts locale files without metadata alongside an English introduction', () => {
   manifest()
   json('locale/en.json', { meta: { title: 'Plugin' } })
-  json('locale/zh.json', { buttons: { save: '保存' }, other: null })
+  json('locale/zh.json', { buttons: { save: 'Save' }, other: null })
   expect(packageMetaProblems(root)).toEqual([])
 })
 

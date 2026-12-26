@@ -1,10 +1,7 @@
 /** Shipped profile templates, and the offline catalogs that do not depend on installed provider packages or registry requests. */
 
 import { describe, expect, it } from 'vitest'
-import {
-  CONNECTOR_BUNDLES, EXPERIMENTAL_BUNDLES, HIDDEN_BUNDLES, MORE_BUNDLES, OFFICIAL_CONNECTOR_CATALOG,
-  OFFICIAL_ON_DEMAND_CATALOG, ON_DEMAND_BUNDLES, OPTIONAL_BUNDLES, PROFILE_TEMPLATES,
-} from '../src/index.ts'
+import { CONNECTOR_BUNDLES, EXPERIMENTAL_BUNDLES, HIDDEN_BUNDLES, MORE_BUNDLES, OFFICIAL_CONNECTOR_CATALOG, OFFICIAL_ON_DEMAND_CATALOG, ON_DEMAND_BUNDLES, OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '../src/index.ts'
 
 describe('Official catalogs', () => {
   it('offers exactly the two native subagent integrations on demand', () => {
@@ -19,8 +16,9 @@ describe('Official catalogs', () => {
     for (const entry of catalog) {
       expect(entry.meta.icon).toMatch(/^data:image\/svg\+xml;base64,/)
       for (const text of [entry.meta.title, entry.meta.description]) {
+        // English is the only shipped language; every offline catalog text carries it.
+        expect(Object.keys(text)).toEqual(['en'])
         expect(text.en).toMatch(/\S/)
-        expect(text.zh).toMatch(/\S/)
       }
       expect(entry).not.toHaveProperty('version')
     }

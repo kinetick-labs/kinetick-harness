@@ -7,15 +7,7 @@
 
 import { randomUUID } from 'node:crypto'
 import { Readable as NodeReadable, Writable as NodeWritable } from 'node:stream'
-import {
-  client as createAcpClientApp,
-  methods,
-  ndJsonStream,
-  PROTOCOL_VERSION,
-  type ContentBlock as AcpContentBlock,
-  type StopReason,
-  type ToolKind,
-} from '@agentclientprotocol/sdk'
+import { client as createAcpClientApp, methods, ndJsonStream, PROTOCOL_VERSION, type ContentBlock as AcpContentBlock, type StopReason, type ToolKind } from '@agentclientprotocol/sdk'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionId } from '@kinetick-labs/kh-session'

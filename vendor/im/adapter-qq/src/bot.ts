@@ -14,20 +14,20 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/bot
  */
 
-import { Adapter, Inject, type MessageHandle, type Mode, type PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef, type SendContext, type SentPart, type Session, type StreamDriver, type Target } from '@deepseek-ai/cordis-plugin-im-core'
-import { type Context } from '@deepseek-ai/cordis'
-import { type Http } from '@deepseek-ai/cordis-plugin-http'
-import { type QqAddress, QqApi, parseChatId } from './api.ts'
-import { Config, type QQConfig, resolveBaseUrl } from './config.ts'
-import { decodeDispatch as decodeFrame } from './decode.ts'
-import { classify } from './errors.ts'
-import { createQQModes } from './modes/index.ts'
-import { PassiveManager, referrerOf } from './passive.ts'
-import { uploadResource } from './prepare.ts'
-import { deleteSentPart, sendMessagePayload } from './send.ts'
-import { createStreamDriver } from './stream.ts'
-import { AccessToken } from './token.ts'
-import { WsClient } from './ws.ts'
+import {Adapter, Inject, type MessageHandle, type Mode, type PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef, type SendContext, type SentPart, type Session, type StreamDriver, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {type Context} from '@deepseek-ai/cordis'
+import {type Http} from '@deepseek-ai/cordis-plugin-http'
+import {type QqAddress, QqApi, parseChatId} from './api.ts'
+import {Config, type QQConfig, resolveBaseUrl} from './config.ts'
+import {decodeDispatch as decodeFrame} from './decode.ts'
+import {classify} from './errors.ts'
+import {createQQModes} from './modes/index.ts'
+import {PassiveManager, referrerOf} from './passive.ts'
+import {uploadResource} from './prepare.ts'
+import {deleteSentPart, sendMessagePayload} from './send.ts'
+import {createStreamDriver} from './stream.ts'
+import {AccessToken} from './token.ts'
+import {WsClient} from './ws.ts'
 
 /** Mode ids: plain text (`msg_type: 0`) and markdown (`msg_type: 2`). */
 export type QQModeId = 'text' | 'markdown'
@@ -211,7 +211,7 @@ export class QQBot extends Adapter<QQConfig, QQModes> {
  * @returns the driver, or `undefined` for `final`.
  */
   override streamDriver(_mode: string, target: Target): StreamDriver | undefined {
- // `stream_messages` refuses 群消息, so a group buffers and publishes once at close.
+ // `stream_messages` rejects group messages, so a group buffers and publishes once at close.
     if (!this.config.stream || target.chat.type !== 'direct') return undefined
     return (this._stream ??= createStreamDriver(this))
   }

@@ -5,10 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { runCommandWithTimeout } from './benchmark-npm-resolution.ts'
-import {
-  collectDependencies, createNpmResolutionEnvironment,
-  deduplicateDependencies, renderDependencyCatalog,
-} from './gen-dependency-catalog.ts'
+import { collectDependencies, createNpmResolutionEnvironment, deduplicateDependencies, renderDependencyCatalog } from './gen-dependency-catalog.ts'
 
 const roots: string[] = []
 afterEach(() => {

@@ -5,13 +5,7 @@ import type { SessionHeader, SessionId } from '@kinetick-labs/kh-session'
 import type { SessionHandle } from '@kinetick-labs/kh-session-persistence'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
-import {
-  Config,
-  SESSION_LOG_FILENAME,
-  SESSION_LOG_EXPORT_PATH,
-  apply,
-  inject,
-} from '../src/index.ts'
+import { Config, SESSION_LOG_FILENAME, SESSION_LOG_EXPORT_PATH, apply, inject } from '../src/index.ts'
 
 const sid = (value: string): SessionId => value as SessionId
 

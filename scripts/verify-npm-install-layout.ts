@@ -6,13 +6,7 @@
 import { readFileSync } from 'node:fs'
 import { posix, resolve } from 'node:path'
 import { inc, maxSatisfying, rsort } from 'semver'
-import {
-  buildRegistryIndex,
-  resolveNpmPackageLock,
-  type NpmLockPackage,
-  type NpmPackageLock,
-  type RegistryIndex,
-} from './benchmark-npm-resolution.ts'
+import { buildRegistryIndex, resolveNpmPackageLock, type NpmLockPackage, type NpmPackageLock, type RegistryIndex } from './benchmark-npm-resolution.ts'
 
 const KH_PACKAGE = '@kinetick-labs/kh'
 const CORDIS_PACKAGE = '@deepseek-ai/cordis'

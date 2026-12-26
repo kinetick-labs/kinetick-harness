@@ -13,13 +13,7 @@ import { join } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import type { ShareAccessStateFrame, TunnelShareSpec, TunnelWorkerEvent } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { TunnelWorker } from '../src/host/tunnel-worker.ts'
-import {
-  INITIAL_RETRY_BACKOFF,
-  RESTART_BACKOFF_MAX_MS,
-  RETRY_BACKOFF_MAX_MS,
-  retryBackoffNext,
-  retryBackoffSettled,
-} from '../src/owner-gateway/retry-backoff.ts'
+import { INITIAL_RETRY_BACKOFF, RESTART_BACKOFF_MAX_MS, RETRY_BACKOFF_MAX_MS, retryBackoffNext, retryBackoffSettled } from '../src/owner-gateway/retry-backoff.ts'
 
 interface RecordedRegistration {
   readonly shareId: string

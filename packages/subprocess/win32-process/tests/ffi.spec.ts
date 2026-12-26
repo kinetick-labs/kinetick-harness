@@ -1,14 +1,7 @@
 import koffi from 'koffi'
 import { describe, expect, it, vi } from 'vitest'
 import { HarnessError } from '@kinetick-labs/kh-error'
-import {
-  WIN32_ERROR,
-  Win32Error,
-  allocPtrSlot,
-  decodePtr,
-  isNullPtr,
-  throwLastError,
-} from '../src/index.ts'
+import { WIN32_ERROR, Win32Error, allocPtrSlot, decodePtr, isNullPtr, throwLastError } from '../src/index.ts'
 import { PROCESS_INFORMATION_SIZE, STARTUPINFOW_SIZE } from '../src/abi.ts'
 import { errorText, processInformationType, startupInfoType } from '../src/ffi.ts'
 import type { NativePtr, Win32ProcessBindings } from '../src/index.ts'

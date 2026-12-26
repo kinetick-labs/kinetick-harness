@@ -1,24 +1,8 @@
 /** Desktop profile initialization and native recovery. */
 
-import {
-  existsSync,
-  fsyncSync,
-  lstatSync,
-  mkdirSync,
-  openSync,
-  realpathSync,
-  closeSync,
-  readFileSync,
-  unlinkSync,
-  writeFileSync,
-  writeSync,
-} from 'node:fs'
+import { existsSync, fsyncSync, lstatSync, mkdirSync, openSync, realpathSync, closeSync, readFileSync, unlinkSync, writeFileSync, writeSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  DESKTOP_HOST_PACKAGE,
-  desktopCorePackageOverrides,
-  verifyDesktopCorePackageSet,
-} from './core-package-set.ts'
+import { DESKTOP_HOST_PACKAGE, desktopCorePackageOverrides, verifyDesktopCorePackageSet } from './core-package-set.ts'
 import type { DesktopPaths } from './paths.ts'
 import type { DesktopRelease } from './release.ts'
 import { readDesktopRuntime } from './runtime-tree.ts'

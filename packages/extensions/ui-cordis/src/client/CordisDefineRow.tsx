@@ -1,9 +1,7 @@
 /** Read-only `cordis_define` card with Host and Client source tabs. */
 
 import { useCallback, useId, useState } from 'react'
-import {
-  CodeBlock, DisclosureRow, IconCodeOutlineRegular, InspectButton,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { CodeBlock, DisclosureRow, IconCodeOutlineRegular, InspectButton } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '@kinetick-labs/kh-client-ui-tool/client'
 import { cordisDefineCard, type CordisToolState } from './card-model.ts'

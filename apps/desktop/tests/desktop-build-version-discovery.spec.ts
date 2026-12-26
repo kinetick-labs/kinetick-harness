@@ -2,10 +2,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  desktopBuildDateSegment,
-  suggestDesktopBuildVersion,
-} from '../scripts/desktop-build-version-discovery.ts'
+import { desktopBuildDateSegment, suggestDesktopBuildVersion } from '../scripts/desktop-build-version-discovery.ts'
 
 const PRERELEASE = '0.1.6-alpha.2'
 const STABLE = '0.1.6'

@@ -9,9 +9,7 @@ import { type ToolCallId, createAssistantMessage, createToolResultMessage, creat
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
 const MODE = webSnapshotMode()

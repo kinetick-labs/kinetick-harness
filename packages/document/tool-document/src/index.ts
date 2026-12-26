@@ -19,17 +19,12 @@ import { SubagentError } from '@kinetick-labs/kh-subagent'
 import type {} from '@kinetick-labs/kh-skill'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { OfficeSourceKey } from '@kinetick-labs/kh-office-kit/types'
-import { OfficeKitError, type OfficeDocumentExtension, type OfficeImageInputExtension, type OfficeKit,
-  type OfficeKitSource, type DocumentRenderer, type OfficeWorkbookExtension } from '@kinetick-labs/kh-office-kit'
+import { OfficeKitError, type OfficeDocumentExtension, type OfficeImageInputExtension, type OfficeKit, type OfficeKitSource, type DocumentRenderer, type OfficeWorkbookExtension } from '@kinetick-labs/kh-office-kit'
 import { defineTool, ToolContextUnavailableError, type ToolExecution } from '@kinetick-labs/kh-tools'
 import { AgentToolRegistry } from '@kinetick-labs/kh-tools/pipeline'
 import type {} from '@kinetick-labs/kh-working-directory'
-import { checkParameterNames, checkRenderArguments, checkConversionArguments, extensionOf, inputFamily, OUTPUT_FORMATS,
-  RECALCULATION_FORMATS,
-  type OfficeRenderArgs, type OfficeConvertArgs, type OfficeRecalculateArgs, type OfficeFamily, type OfficeOperationName,
-  type OfficeToolName } from './formats.ts'
-import { renderFileContent, renderImagesContent, type OfficeFileFormats, type OfficeFileValue,
-  type OfficeRenderValue } from './content.ts'
+import { checkParameterNames, checkRenderArguments, checkConversionArguments, extensionOf, inputFamily, OUTPUT_FORMATS, RECALCULATION_FORMATS, type OfficeRenderArgs, type OfficeConvertArgs, type OfficeRecalculateArgs, type OfficeFamily, type OfficeOperationName, type OfficeToolName } from './formats.ts'
+import { renderFileContent, renderImagesContent, type OfficeFileFormats, type OfficeFileValue, type OfficeRenderValue } from './content.ts'
 import { OFFICE_KIT_FAILURE_CODES, OfficeToolError } from './error.ts'
 
 export type { OfficeToolErrorCode } from './error.ts'

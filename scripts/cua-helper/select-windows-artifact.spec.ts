@@ -27,7 +27,7 @@ function fixture() {
   const artifact = { id: 456, name: artifactName, size_in_bytes: 4096, expired: false }
   const artifacts = [artifact]
   const preload = join(root, 'github.mjs')
-  writeFileSync(preload, `import { readFileSync } from 'node:fs'
+  writeFileSync(preload, `import {readFileSync} from 'node:fs'
 const data = JSON.parse(readFileSync('data.json', 'utf8'))
 globalThis.fetch = async input => {
   const { pathname, searchParams } = new URL(input)

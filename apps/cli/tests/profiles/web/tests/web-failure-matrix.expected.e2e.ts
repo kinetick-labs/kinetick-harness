@@ -45,8 +45,8 @@ function fixture() {
   const observerPath = join(root, 'observer.mjs')
   // HMR reports through Cordis logger exporters; WARN is above their default INFO threshold.
   writeFileSync(observerPath, [
-    "import { appendFileSync, writeFileSync, renameSync, rmSync } from 'node:fs'",
-    "import { inspect } from 'node:util'",
+    "import {appendFileSync, writeFileSync, renameSync, rmSync} from 'node:fs'",
+    "import {inspect} from 'node:util'",
     'export function apply(ctx, config) {',
     '  const report = message => appendFileSync(config.path, message.args.map(arg => inspect(arg)).join(" ") + "\\n")',
     '  ctx.logger.buffer.forEach(report)',
@@ -75,7 +75,7 @@ function fixture() {
   } }
   const plugin = join(root, 'probe.mjs')
   writeFileSync(plugin, [
-    "import { appendFileSync, existsSync } from 'node:fs'",
+    "import {appendFileSync, existsSync} from 'node:fs'",
     'export const Config = { "~standard": { version: 1, vendor: "matrix", validate(value) {',
     '  return value.mode === "schema" ? { issues: [{ message: "matrix schema failure" }] } : { value }',
     '} } }',
@@ -183,8 +183,8 @@ describe.skipIf(!built)('Web process failure matrix', () => {
     const listenerProbe = join(f.root, 'listen-probe.mjs')
     const listening = join(f.root, 'listening')
     writeFileSync(listenerProbe, [
-      "import { Server } from 'node:net'",
-      "import { appendFileSync } from 'node:fs'",
+      "import {Server} from 'node:net'",
+      "import {appendFileSync} from 'node:fs'",
       'const listen = Server.prototype.listen',
       'Server.prototype.listen = function (...args) {',
       `  this.once('listening', () => appendFileSync(${JSON.stringify(listening)}, 'listening\\n'))`,
@@ -210,7 +210,7 @@ describe.skipIf(!built)('Web process failure matrix', () => {
     // Mock only the OS bind: the real WebServer retains its configured zone,
     // and the shipped runtime row, Loader dependencies, and boot audit stay real.
     writeFileSync(network, [
-      "import { Server } from 'node:net'",
+      "import {Server} from 'node:net'",
       'const listen = Server.prototype.listen',
       'Server.prototype.listen = function (...args) {',
       `  if (args[1] === ${JSON.stringify(host)}) {`,
@@ -431,7 +431,7 @@ export function apply(ctx, config) {
     try {
       const plugin = join(f.root, 'http.mjs')
       writeFileSync(plugin, [
-        'import { createServer } from "node:http"',
+        'import {createServer} from "node:http"',
         'export async function apply(ctx, config) {',
         '  const server = createServer()',
         '  ctx.effect(() => () => new Promise(resolve => server.close(() => resolve())))',

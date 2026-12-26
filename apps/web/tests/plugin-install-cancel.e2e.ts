@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url'
 import { chromium, type Locator, type Page, type Route } from 'playwright'
 import { expect, it } from 'vitest'
 import { launchWebScaffold, captureStableAria, compareOrRefreshGolden, webSnapshotMode, watchConsole, type WebScaffold } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
 
 async function invalidInputStyles(page: Page, input: Locator) {
   const styles = []
@@ -85,7 +84,7 @@ it('cancels installation, retries and highlights the enabled plugin at 40% alpha
         setInterval(() => {}, 1000);
         });
       `)
-      const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: ZH_BROWSER_LOCALE })
+      const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, locale: 'en-US' })
       const tripwire = watchConsole(page)
       // Hold request delivery and the real Host's cancellation reply independently.
       // Cancellation reaches the Host before the install it names.
@@ -109,7 +108,7 @@ it('cancels installation, retries and highlights the enabled plugin at 40% alpha
       await page.goto(scaffold.authenticatedUrl)
       await page.waitForSelector('[class*="frame"]')
       if (await page.getByRole('dialog', { name: 'Settings' }).count() > 0) await page.keyboard.press('Escape')
-      await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: '插件', exact: true }).click()
+      await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
       const panel = page.locator('[data-plugin-panel]')
       await panel.getByRole('button', { name: 'Add plugin', exact: true }).click()
       // The dialog is named after its current screen, so it is found by role alone.
@@ -142,7 +141,7 @@ it('cancels installation, retries and highlights the enabled plugin at 40% alpha
       await dialog.getByText('Preparing installation…', { exact: true }).waitFor()
       await compareOrRefreshGolden(fileURLToPath(new URL('./expected/plugin-install-cancel/preparing.expected.md', import.meta.url)),
         await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode())
-      await dialog.getByRole('button', { name: 'Cancel install and Close', exact: true }).click()
+      await dialog.getByRole('button', { name: 'Cancel install and close', exact: true }).click()
       await dialog.waitFor({ state: 'hidden' })
       await cancellationArrived.promise
       await panel.getByRole('button', { name: 'View installation', exact: true }).click()

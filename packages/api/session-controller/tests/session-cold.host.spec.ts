@@ -17,25 +17,13 @@ import { subagentIdentityProjectionDefinition } from '@kinetick-labs/kh-subagent
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import { createUserMessage, type MessageId } from '@kinetick-labs/kh-llm'
 import { snapshotSubagentDescriptor } from '@kinetick-labs/kh-subagent'
-import {
-  createInboxStub, createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-  registerTestAgent,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { createInboxStub, createLiveSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Agent, Inbox } from '@kinetick-labs/kh-agent'
 import type { Session, SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
 import AttachmentStore from '@kinetick-labs/kh-attachment'
 import type { SessionPromptRequest, SessionRequestId } from '../src/types.ts'
-import {
-  type SessionPersistenceRevision,
-  type SessionPersistenceSnapshot,
-  type SessionHandle, SessionAccess,
-} from '@kinetick-labs/kh-session-persistence'
-import {
-  createSessionTestRemote,
-  mountTestPersistence,
-  storeSession,
-  testSessionPersistence,
-} from './test-remote.ts'
+import { type SessionPersistenceRevision, type SessionPersistenceSnapshot, type SessionHandle, SessionAccess } from '@kinetick-labs/kh-session-persistence'
+import { createSessionTestRemote, mountTestPersistence, storeSession, testSessionPersistence } from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId
 

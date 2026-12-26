@@ -15,8 +15,8 @@
  * - adjacent text is merged, empty text dropped. The input is never mutated; the result is idempotent.
  */
 
-import { elementInfo, isReservedTag, isTag, tagAliases } from './elements.ts'
-import { make, toChildren } from './factory.ts'
+import {elementInfo, isReservedTag, isTag, tagAliases} from './elements.ts'
+import {make, toChildren} from './factory.ts'
 import type { Child, Element, Tag } from './vocabulary.ts'
 
 /** Thrown for content that violates the v4 structure. `path` locates the offending node (`message/ul[2]/li[0]`). */

@@ -3,13 +3,13 @@
 layout: doc
 ---
 
-# 快照说明
+# Snapshot Instructions
 
-agent（智能体）执行一个步骤。
+agent（Agent) executelinesMononeStep。
 </translation>
 
 <review>
-- 无修正
+- No fixes
 </review>
 
 <final>
@@ -17,7 +17,7 @@ agent（智能体）执行一个步骤。
 layout: doc
 ---
 
-# 快照说明
+# Snapshot Instructions
 
-agent（智能体）执行一个步骤。
+agent（Agent) executelinesMononeStep。
 </final>

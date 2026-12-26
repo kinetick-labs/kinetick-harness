@@ -6,10 +6,7 @@ import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } 
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import { createSessionFormatCatalog } from '@kinetick-labs/kh-session-format'
 import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec, sessionFormatV0ToV1 } from '@kinetick-labs/kh-session-format-v0-to-v1'
-import {
-  assertReleasedV2Header, RELEASED_V2_EVENT_TYPES, releasedV2SessionFormatCodec,
-  restoreReleasedV2Artifact, sessionFormatV1ToV2,
-} from '@kinetick-labs/kh-session-format-v1-to-v2'
+import { assertReleasedV2Header, RELEASED_V2_EVENT_TYPES, releasedV2SessionFormatCodec, restoreReleasedV2Artifact, sessionFormatV1ToV2 } from '@kinetick-labs/kh-session-format-v1-to-v2'
 import { SessionFormatUnsupportedError } from '@kinetick-labs/kh-session-persistence'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { appendFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'

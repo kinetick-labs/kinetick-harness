@@ -63,7 +63,7 @@ it('fetches the platform-declared CUA provider tarballs with an empty cache for 
   const packages = new Map<string, { manifest: Record<string, unknown>; bytes: Buffer }>()
   for (const manifest of manifests) {
     const name = String(manifest.name)
-    const directory = join(root, name.replace('@deepseek-ai/', ''))
+    const directory = join(root, name.replace('@kinetick-labs/', ''))
     await mkdir(directory)
     await writeFile(join(directory, 'package.json'), JSON.stringify(manifest))
     if (name === providerName) {

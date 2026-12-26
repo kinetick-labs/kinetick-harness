@@ -1,8 +1,8 @@
 import tsconfigPaths from 'vite-tsconfig-paths'
-import { configDefaults, defineConfig } from 'vitest/config'
+import {configDefaults, defineConfig} from 'vitest/config'
 import WebSnapshotSequencer from './scripts/web-snapshot-sequencer.ts'
-import { webSnapshotProjects } from './scripts/web-snapshot-projects.ts'
-import { standardDecoratorPlugin, vitestExecArgv } from './vitest.shared.ts'
+import {webSnapshotProjects} from './scripts/web-snapshot-projects.ts'
+import {standardDecoratorPlugin, vitestExecArgv} from './vitest.shared.ts'
 
 // Web browser lane: real host entry points, built-client interaction snapshots,
 // and replayed keyless e2e scenarios outside the unit/e2e includes. Linux PR CI

@@ -9,11 +9,7 @@ import { BasicCompactionEngine } from '@kinetick-labs/kh-compaction-basic'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
 import { isCompactCheckpointSource, ManualCompactionError } from '@kinetick-labs/kh-compaction'
 import type { CompactionResult } from '@kinetick-labs/kh-compaction'
-import {
-  createAssistantMessage,
-  createUserMessage,
-  LlmAdapter,
-} from '@kinetick-labs/kh-llm'
+import { createAssistantMessage, createUserMessage, LlmAdapter } from '@kinetick-labs/kh-llm'
 import type {
   ContentBlock,
   LlmResolvedModelInfo,

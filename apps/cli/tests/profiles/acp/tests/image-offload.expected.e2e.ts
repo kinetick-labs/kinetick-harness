@@ -4,10 +4,7 @@ import { createServer } from 'node:http'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { basename, dirname, join } from 'node:path'
 import { expect, it } from 'vitest'
-import {
-  runScenario,
-  type InputScript,
-} from '@kinetick-labs/kh-session-snapshot'
+import { runScenario, type InputScript } from '@kinetick-labs/kh-session-snapshot'
 
 const AGENT = {
   binScript: fileURLToPath(new URL('../../../../src/bin.ts', import.meta.url)),

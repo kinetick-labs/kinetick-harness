@@ -3,15 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  LIVESHARE_PROTOCOL_VERSION,
-  parseGatewayFrame,
-  parseRelayFrame,
-  parseTunnelWorkerCommand,
-  parseTunnelWorkerEvent,
-  rejectedCommandShareId,
-  unsupportedFrameRefusal,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { LIVESHARE_PROTOCOL_VERSION, parseGatewayFrame, parseRelayFrame, parseTunnelWorkerCommand, parseTunnelWorkerEvent, rejectedCommandShareId, unsupportedFrameRefusal } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 
 /** Which two endpoints exchanged a recorded frame, which also names the codec that reads it. */
 type Direction = 'relay->gateway' | 'gateway->relay' | 'host->worker' | 'worker->host'
@@ -191,7 +183,7 @@ describe('additive wire fields reject invalid values', () => {
   })
 
   it('accepts an actor display name and refuses blank or non-string ones', () => {
-    expect(request({ displayName: '许翰翔' })).toMatchObject({ actor: { displayName: '许翰翔' } })
+    expect(request({ displayName: 'Xu Hanxiang' })).toMatchObject({ actor: { displayName: 'Xu Hanxiang' } })
     expect(request({ displayName: '' })).toBeUndefined()
     expect(request({ displayName: 7 })).toBeUndefined()
   })

@@ -11,12 +11,7 @@ import { ComputerUseProviderName } from '../packages/computer-use/computer-use/s
 import { SessionId } from '../packages/core/session/src/types.ts'
 import { OfficeKitGeneration, OfficeKitKey, OfficeSourceKey } from '../packages/document/office-kit/src/identity.ts'
 import { WebhookDeliveryId, WebhookRuleId, WebhookSourceId } from '../packages/experimental/webhook/src/brand.ts'
-import {
-  ApprovalRequestId as CordisApprovalRequestId,
-  CordisDynamicPackageId,
-  CordisDynamicPluginId,
-  CordisDynamicPluginRunId,
-} from '../packages/extensions/cordis-host-runner/src/index.ts'
+import { ApprovalRequestId as CordisApprovalRequestId, CordisDynamicPackageId, CordisDynamicPluginId, CordisDynamicPluginRunId } from '../packages/extensions/cordis-host-runner/src/index.ts'
 import { FsTargetKey, FsVersion } from '../packages/fs/fs/src/types.ts'
 import { GoalId } from '../packages/goal/goal/src/runtime.ts'
 import { CommandDefinitionId, CommandId } from '../packages/interaction/commands/src/brand.ts'
@@ -24,13 +19,7 @@ import { ApprovalRequestId as UserApprovalRequestId } from '../packages/interact
 import { JobId } from '../packages/jobs/jobs/src/brand.ts'
 import { DeepSeekFileId, DeepSeekFileScope } from '../packages/llm/llm-deepseek/src/file-id.ts'
 import { RetryId } from '../packages/llm/llm-retry/src/brand.ts'
-import {
-  LlmAttemptId,
-  MessageId,
-  ProviderRequestId,
-  ReasoningEffortId,
-  ToolCallId,
-} from '../packages/llm/llm/src/brand.ts'
+import { LlmAttemptId, MessageId, ProviderRequestId, ReasoningEffortId, ToolCallId } from '../packages/llm/llm/src/brand.ts'
 import { LspProviderId } from '../packages/lsp/lsp/src/brand.ts'
 import { ScheduleId } from '../packages/schedule/schedule/src/domain.ts'
 import { SessionSearchCursor } from '../packages/session-query/session-query/src/cursor.ts'
@@ -91,7 +80,7 @@ describe('External compatibility API: retained string constructors', () => {
     ['workflow.WorkflowRunId', WorkflowRunId],
     ['workspace.WorkspaceId', WorkspaceId],
   ])('%s preserves the supplied string without validation or generation', (_name, constructor) => {
-    for (const value of ['', 'external-id:42', ' \t untrimmed \r\n', '标识/🔑:\u0000value']) {
+    for (const value of ['', 'external-id:42', ' \t untrimmed \r\n', 'Identifier/🔑:\u0000value']) {
       expect(constructor(value)).toBe(value)
     }
   })

@@ -21,7 +21,7 @@ function installSkillProbe(profile: string): void {
     name: SKILL_PROBE, version: '1.0.0', type: 'module', exports: './index.js', kh: { bundle: { patch: './bundle.yml' } },
   }))
   writeFileSync(join(plugin, 'index.js'), `
-import { readdir } from 'node:fs/promises'
+import {readdir} from 'node:fs/promises'
 
 export function apply(ctx) {
   ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/${SKILL_PROBE}', async handler(_request, response) {

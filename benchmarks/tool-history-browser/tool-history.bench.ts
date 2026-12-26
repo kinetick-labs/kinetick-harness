@@ -1,12 +1,12 @@
 /** Required browser budget for Cordis allocation while opening and paging a Tool-heavy history. */
-import { chromium, type CDPSession, type Page } from 'playwright'
-import { originalPositionFor, TraceMap } from '@jridgewell/trace-mapping'
-import { expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
-import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from '../../apps/web/tests/scaffold.ts'
-import { newEnglishPage } from '../../apps/web/tests/support.ts'
-import { HISTORY_TURNS, SESSION_ID, TOOL_RESULTS, syntheticHistory } from './synthetic-history.ts'
+import {chromium, type CDPSession, type Page} from 'playwright'
+import {originalPositionFor, TraceMap} from '@jridgewell/trace-mapping'
+import {expect, it} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
+import {MemorySessionDataService} from '@kinetick-labs/kh-agent-loop-testkit'
+import {launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold} from '../../apps/web/tests/scaffold.ts'
+import {newEnglishPage} from '../../apps/web/tests/support.ts'
+import {HISTORY_TURNS, SESSION_ID, TOOL_RESULTS, syntheticHistory} from './synthetic-history.ts'
 
 const SAMPLES = 2
 const TAIL = '[data-chat-flow-key^="9:turn-tail"]'

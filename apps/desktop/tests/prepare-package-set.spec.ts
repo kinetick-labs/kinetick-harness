@@ -45,10 +45,10 @@ describe('desktop package-set selection', () => {
     ])
     expect(selectDesktopPackageClosure(available, { platform: 'win32', arch: 'x64' }).map(entry => entry.manifest.name)).toEqual([
       '@deepseek-ai/cordis',
+      '@deepseek-ai/platform-package',
       '@kinetick-labs/kh',
       '@kinetick-labs/kh-base',
       '@kinetick-labs/kh-desktop-host',
-      '@deepseek-ai/platform-package',
     ])
   })
 
@@ -145,7 +145,7 @@ it('copies no macOS tarball into the Windows package set', () => {
   const inputs = join(root, 'inputs')
   mkdirSync(inputs)
   for (const [name, entry] of targetManifests()) {
-    const stem = name.replace('@deepseek-ai/', '')
+    const stem = name.replace('@kinetick-labs/', '')
     const folder = join(root, stem, 'package')
     mkdirSync(folder, { recursive: true })
     writeFileSync(join(folder, 'package.json'), JSON.stringify(entry.manifest))

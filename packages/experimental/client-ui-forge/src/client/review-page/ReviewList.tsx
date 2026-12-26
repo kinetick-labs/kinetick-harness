@@ -5,12 +5,7 @@
 
 import { useCallback, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  Button, HoverCard, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronsUpDownOutlineRegular, IconEditOutlineRegular,
-  IconFlatListOutlineRegular, IconFolderCloseRegular,
-  IconLayersOutlineRegular, IconSearchOutlineRegular, IconSlidersTwoOutlineRegular, IconUserOutlineRegular, IconUsersOutlineRegular,
-  Input, MarqueeText, Menu, Tooltip, useHoverMarquee, type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, HoverCard, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronsUpDownOutlineRegular, IconEditOutlineRegular, IconFlatListOutlineRegular, IconFolderCloseRegular, IconLayersOutlineRegular, IconSearchOutlineRegular, IconSlidersTwoOutlineRegular, IconUserOutlineRegular, IconUsersOutlineRegular, Input, MarqueeText, Menu, Tooltip, useHoverMarquee, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import { TextSearchIndex } from '@kinetick-labs/kh-util-text-search'
 import type { ChangeRequestState, ForgeViewerFilter, ForgeViewerOrder } from '@kinetick-labs/kh-experimental-forge/types'
@@ -21,11 +16,7 @@ import type { ForgePanelKey, NS } from '../locales.ts'
 import { RefreshGlyph } from '../RefreshGlyph.tsx'
 import { CopyCommandButton } from '../CopyCommandButton.tsx'
 import { toolMissingText } from '../forge-tools.ts'
-import {
-  mergeAuthors, mergeRepositories, pastedUrl, REVIEW_ORDERS, REVIEW_STATES, reviewAuthors, reviewFailures, reviewHint, reviewRepositories,
-  reviewSearchKeys, reviewSections, sameScope, scopeRepository, summaryChecks, summaryTime, summaryTone,
-  type ReviewHostFailure, type ReviewItem, type ReviewRepository, type ReviewScope, type ReviewSection,
-} from './review-lists.ts'
+import { mergeAuthors, mergeRepositories, pastedUrl, REVIEW_ORDERS, REVIEW_STATES, reviewAuthors, reviewFailures, reviewHint, reviewRepositories, reviewSearchKeys, reviewSections, sameScope, scopeRepository, summaryChecks, summaryTime, summaryTone, type ReviewHostFailure, type ReviewItem, type ReviewRepository, type ReviewScope, type ReviewSection } from './review-lists.ts'
 import type { ReviewView } from './review-store.ts'
 import loading from '../ChangesLoading.module.css'
 import css from './ReviewPage.module.css'

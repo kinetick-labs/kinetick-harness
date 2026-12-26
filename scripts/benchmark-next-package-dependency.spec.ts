@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  applyFactsToRegistry,
-  discoverBenchmarkCandidates,
-  parseNextPackageBenchmarkOptions,
-  type MutableRegistryManifest,
-} from './benchmark-next-package-dependency.ts'
+import { applyFactsToRegistry, discoverBenchmarkCandidates, parseNextPackageBenchmarkOptions, type MutableRegistryManifest } from './benchmark-next-package-dependency.ts'
 import type {
   PackageDependencyFacts,
   PackageDependencyManifest,
@@ -71,7 +66,7 @@ describe('next package benchmark graph', () => {
         sourcePath: 'packages/g/probe/src/index.ts',
         line: 1,
         column: 10,
-        sourceLine: "import { runtimeValue } from '@f/runtime'",
+        sourceLine: "import {runtimeValue} from '@f/runtime'",
       }],
       peerRequiredHostDependencies: new Set(),
       configurationOnlyDevDependencies: new Set(),

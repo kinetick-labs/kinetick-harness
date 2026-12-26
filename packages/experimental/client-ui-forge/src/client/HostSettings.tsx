@@ -1,8 +1,6 @@
 /** A provider row's page on the Plugins page: the hosts the provider serves, each with its sign-in state. */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import {
-  Button, IconRefreshOutlineRegular, IconTrashOutlineRegular, SettingsForm, StateDot, Tooltip, type StateDotState,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconRefreshOutlineRegular, IconTrashOutlineRegular, SettingsForm, StateDot, Tooltip, type StateDotState } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'

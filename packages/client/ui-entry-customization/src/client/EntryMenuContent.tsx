@@ -1,8 +1,6 @@
 /** Folded Conversation Views, plugin discovery while reachable, and creation. */
 import { useCallback } from 'react'
-import {
-  Button, IconCheckOutlineRegular, IconPinOutlineRegular, IconPluginPinwheelOutlineRegular, IconPlusOutlineRegular, MenuItemButton, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCheckOutlineRegular, IconPinOutlineRegular, IconPluginPinwheelOutlineRegular, IconPlusOutlineRegular, MenuItemButton, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-sidebar/client'
 import css from './EntryMenu.module.css'

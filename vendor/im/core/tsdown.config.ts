@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /**
  * Two published entries: the runtime package (`lib/index.js`) and the testkit behind its `./testing` subpath

@@ -2,9 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type {
   ComposerAttachment, ComposerAttachmentsProps, ComposerImageAttachment,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  IconCloseFillRegular, IconRefreshOutlineRegular, IconWarningOutlineRegular, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCloseFillRegular, IconRefreshOutlineRegular, IconWarningOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { AttachmentRail } from '../AttachmentRail.tsx'
 import type { AttachmentRailItem } from '../AttachmentRail.tsx'
 import { DropOverlay } from '../DropOverlay.tsx'

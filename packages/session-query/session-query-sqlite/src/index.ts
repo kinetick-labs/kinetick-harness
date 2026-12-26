@@ -37,27 +37,8 @@ import type {
   SessionSearchPage,
   SessionSearchRequest,
 } from '@kinetick-labs/kh-session-query'
-import {
-  type JournalMode,
-  openSearchDatabase,
-} from './schema.ts'
-import {
-  type NormalizedEventRequest,
-  type NormalizedSessionRequest,
-  FTS_HIGHLIGHT_END,
-  FTS_HIGHLIGHT_START,
-  assertFts5OuterPredicateCount,
-  assertPortableBindingCount,
-  buildEventWhere,
-  buildSessionWhere,
-  makeSnippet,
-  normalizeEventRequest,
-  normalizeSessionRequest,
-  quoteFtsData,
-  requestFingerprint,
-  sanitizeFtsText,
-  SQLITE_MAX_PAGE_LIMIT,
-} from './query.ts'
+import { type JournalMode, openSearchDatabase } from './schema.ts'
+import { type NormalizedEventRequest, type NormalizedSessionRequest, FTS_HIGHLIGHT_END, FTS_HIGHLIGHT_START, assertFts5OuterPredicateCount, assertPortableBindingCount, buildEventWhere, buildSessionWhere, makeSnippet, normalizeEventRequest, normalizeSessionRequest, quoteFtsData, requestFingerprint, sanitizeFtsText, SQLITE_MAX_PAGE_LIMIT } from './query.ts'
 
 export {
   SESSION_QUERY_SQLITE_APPLICATION_ID,

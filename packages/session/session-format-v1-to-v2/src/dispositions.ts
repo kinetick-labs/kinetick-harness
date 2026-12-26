@@ -1,8 +1,4 @@
-import {
-  RELEASED_V0_EVENT_DISPOSITIONS,
-  defineReleasedPayloadDisposition,
-  type ReleasedV0PayloadDisposition,
-} from '@kinetick-labs/kh-session-format-v0-to-v1'
+import { RELEASED_V0_EVENT_DISPOSITIONS, defineReleasedPayloadDisposition, type ReleasedV0PayloadDisposition } from '@kinetick-labs/kh-session-format-v0-to-v1'
 
 const retained = Object.fromEntries(
   Object.entries(RELEASED_V0_EVENT_DISPOSITIONS).filter(([type]) => (

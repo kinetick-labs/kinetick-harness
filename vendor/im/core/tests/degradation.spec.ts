@@ -4,12 +4,9 @@
  * The suite pins every rule of the table in `degradation.ts`: the severe tags, the once-per-message price of inline
  * formatting, the dropped entry, the per-mode override and the forbidden loss.
  */
-import { describe, expect, it } from 'vitest'
-import { type Tag } from '@deepseek-ai/satori-element'
-import {
-  COST_FORBIDDEN, COST_INLINE, COST_PLAIN, COST_SEVERE, type DegradationCosts, degradationScore, createRenderReport,
-  type RenderReport,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {describe, expect, it} from 'vitest'
+import {type Tag} from '@deepseek-ai/satori-element'
+import {COST_FORBIDDEN, COST_INLINE, COST_PLAIN, COST_SEVERE, type DegradationCosts, degradationScore, createRenderReport, type RenderReport} from '@deepseek-ai/cordis-plugin-im-core'
 
 /** A report that degrades `tags` and drops `dropped`. */
 function report(degraded: Tag[], dropped: string[] = []): RenderReport {

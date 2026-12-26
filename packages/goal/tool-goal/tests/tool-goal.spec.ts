@@ -14,13 +14,7 @@ import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { MessageSource } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import {
-  buildSessionHeader,
-  SESSION_FORMAT_VERSION,
-  type SessionEvent,
-  type SessionId,
-  SessionLogOffset,
-} from '@kinetick-labs/kh-session'
+import { buildSessionHeader, SESSION_FORMAT_VERSION, type SessionEvent, type SessionId, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore, { type Session } from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
@@ -30,11 +24,7 @@ import ToolRuntime from '@kinetick-labs/kh-tools'
 import type { ToolExecutionResult } from '@kinetick-labs/kh-tools'
 import * as toolGoal from '@kinetick-labs/kh-tool-goal'
 import { goalToolTurnProjectionDefinition } from '@kinetick-labs/kh-tool-goal/src/projection.ts'
-import {
-  checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession,
-  unsupportedModel, createInboxStub,
-  registerTestAgent,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, unsupportedModel, createInboxStub, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows } from '@kinetick-labs/kh-agent-loop-testkit'
 import { z } from 'zod'
 
@@ -373,7 +363,7 @@ describe('goal tool registration and presentation', () => {
 describe('goal tool execution authority', () => {
   it('lets a root model infer create intent from its accepted human turn', async () => {
     const { ctx, root } = await harness()
-    openTurn(root, { kind: 'user' }, '请持续工作直到这个功能完成')
+    openTurn(root, { kind: 'user' }, 'please keep working until this featureDone')
     const result = await execute(ctx, 'create_goal', {
       objective: 'Finish the feature', max_goal_rounds: 9,
     }, root.agent)
@@ -449,7 +439,7 @@ describe('goal tool execution authority', () => {
     await registerTestAgent(ctx, fork.agent)
     expect(ctx.goals.get(fork.agent)).toMatchObject({ id: created.id, activation: 'disarmed' })
 
-    openTurn(fork, { kind: 'user' }, '继续这个目标')
+    openTurn(fork, { kind: 'user' }, 'ResumethisGoal')
     const resumed = await execute(ctx, 'update_goal', {
       goal_id: created.id, revision: created.revision, action: 'resume',
     }, fork.agent)

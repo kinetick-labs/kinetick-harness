@@ -53,28 +53,20 @@
  * 9. **`render`** is the dry run (`skipUpload: true`, no event, no callback registration, no cache writes).
  */
 
-import { type Context, Service } from '@deepseek-ai/cordis'
-import { type Element, type Fragment, normalize } from '@deepseek-ai/satori-element'
-import { type ExtractParams } from 'path-to-regexp-typed'
-import { PartialSendError, PlatformError, StrictRenderError } from './errors.ts'
-import { type ContentDirectives, readDirectives, splitDirectives } from './directives.ts'
-import { degradationScore } from './degradation.ts'
+import {type Context, Service} from '@deepseek-ai/cordis'
+import {type Element, type Fragment, normalize} from '@deepseek-ai/satori-element'
+import {type ExtractParams} from 'path-to-regexp-typed'
+import {PartialSendError, PlatformError, StrictRenderError} from './errors.ts'
+import {type ContentDirectives, readDirectives, splitDirectives} from './directives.ts'
+import {degradationScore} from './degradation.ts'
 import type { RenderReport } from './fallback.ts'
-import { type InternalRouteCallback, InternalRouter } from './internal.ts'
+import {type InternalRouteCallback, InternalRouter} from './internal.ts'
 import type { Mode, TransformResult } from './mode.ts'
-import {
-  type ChatRef, type InboundMessage, type Login, type MembersPage, type MessageRef, Status, type Target, type User,
-} from './protocol.ts'
-import {
-  createResourceFetcher, MemoryResourceCache, type PrepareContext, prepare, type Prepared, type ResolvedResource,
-  type ResourceKind, type ResourceRef,
-} from './resource.ts'
-import { CallbackRegistry, Session, type SessionEvent } from './session.ts'
-import {
-  createMessageStream, type MessageStream, type StreamDriver, type StreamFrame, type StreamHost, type StreamOptions,
-  type StreamPhase, streamBackoff,
-} from './stream.ts'
-import { transform } from './transform.ts'
+import {type ChatRef, type InboundMessage, type Login, type MembersPage, type MessageRef, Status, type Target, type User} from './protocol.ts'
+import {createResourceFetcher, MemoryResourceCache, type PrepareContext, prepare, type Prepared, type ResolvedResource, type ResourceKind, type ResourceRef} from './resource.ts'
+import {CallbackRegistry, Session, type SessionEvent} from './session.ts'
+import {createMessageStream, type MessageStream, type StreamDriver, type StreamFrame, type StreamHost, type StreamOptions, type StreamPhase, streamBackoff} from './stream.ts'
+import {transform} from './transform.ts'
 
 export interface SendOptions {
   /** Lark uuid; QQ: local dedupe. */

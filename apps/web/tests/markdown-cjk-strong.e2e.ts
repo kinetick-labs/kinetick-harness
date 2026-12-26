@@ -6,16 +6,7 @@ import { createMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  assertFixtureInventory,
-  captureStableAria,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot, WEB_FIXTURE_TIME } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/markdown-cjk-strong', import.meta.url))
@@ -24,12 +15,12 @@ const MODE = webSnapshotMode()
 const SEED_ID = 'markdown-cjk-strong-web-e2e'
 const DONE = 'CJK_STRONG_DONE'
 const CASES = [
-  ['**注意：**Content', '注意：', '注意：Content'],
+  ['**Note:**Content', 'Note:', 'Note:Content'],
   ['**Notice:**Content', 'Notice:', 'Notice:Content'],
-  ['**事件中间件（waterfall）**实现', '事件中间件（waterfall）', '事件中间件（waterfall）实现'],
-  ['**事件中间件(waterfall)**实现', '事件中间件(waterfall)', '事件中间件(waterfall)实现'],
-  ['**句号。**后续', '句号。', '句号。后续'],
-  ['**Period.**后续', 'Period.', 'Period.后续'],
+  ['**eventMediumMiddleware (waterfall）**Implementation', 'eventMediumMiddleware (waterfall）', 'eventMediumMiddleware (waterfall）Implementation'],
+  ['**eventMediumMiddleware(waterfall)**Implementation', 'eventMediumMiddleware(waterfall)', 'eventMediumMiddleware(waterfall)Implementation'],
+  ['**period.**follow-up', 'period.', 'period. subsequent'],
+  ['**Period.**follow-up', 'Period.', 'Period.follow-up'],
   ['**Reminders！**Continue', 'Reminders！', 'Reminders！Continue'],
   ['**Warning!**Continue', 'Warning!', 'Warning!Continue'],
 ] as const

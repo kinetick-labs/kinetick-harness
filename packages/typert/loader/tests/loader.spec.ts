@@ -60,7 +60,7 @@ async function writePackage(
 
 function typertSource(pkgName: string, entryName: string): string {
   return [
-    'import { z } from \'zod\'',
+    'import {z} from \'zod\'',
     `export const ${entryName} = () => z.object({ id: z.string() })`,
     'export const TYPERT = {',
     `  package: '${pkgName}',`,
@@ -88,8 +88,8 @@ async function writeRemoteInfoRuntime(base: string): Promise<string> {
 
 function invocationTypertSource(pkgName: string, factoryUrl: string): string {
   return [
-    'import { z } from \'zod\'',
-    `import { createTypertRemoteInfo } from ${JSON.stringify(factoryUrl)}`,
+    'import {z} from \'zod\'',
+    `import {createTypertRemoteInfo} from ${JSON.stringify(factoryUrl)}`,
     'const Text = () => z.string()',
     'export const REMOTE_INFO = createTypertRemoteInfo({',
     `  package: '${pkgName}',`,
@@ -327,7 +327,7 @@ describe('typert loader', () => {
     })
     await writePackage(root, '@fixture/pending', {
       typertSource: [
-        'import { z } from \'zod\'',
+        'import {z} from \'zod\'',
         'globalThis.__khTypertLoaderGate.started()',
         'await globalThis.__khTypertLoaderGate.wait',
         'export const Pending = () => z.object({ id: z.string() })',
@@ -383,7 +383,7 @@ describe('typert loader', () => {
     root = await mkdtemp(join(tmpdir(), 'kh-typert-loader-'))
     await linkZod(root)
     await writePackage(root, '@fixture/no-module', {
-      typertSource: 'import { missing } from \'./nope.js\'\nexport const TYPERT = missing\n',
+      typertSource: 'import {missing} from \'./nope.js\'\nexport const TYPERT = missing\n',
     })
     const ctx = await boot()
     await ctx.loader.create({ name: '@fixture/no-module' })

@@ -7,10 +7,7 @@ import type { LlmAttemptId, ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type { StreamChunk } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
-import {
-  ConversationLocationIndex,
-  ConversationNodeAssembler as RuntimeConversationNodeAssembler,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { ConversationLocationIndex, ConversationNodeAssembler as RuntimeConversationNodeAssembler } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { ConversationUpdateError } from '../src/client/conversation/assembler.ts'
 import type {
   ConversationMatch, ConversationNodeContext,

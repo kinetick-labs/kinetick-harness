@@ -11,27 +11,14 @@ import { desktopNodeEnvironment } from '../src/node-environment.ts'
 import { createRuntimeProjectMetadata } from '../src/project-manager.ts'
 import { DESKTOP_HOST_PROTOCOL_VERSION } from '../src/host-protocol.ts'
 import { parseDesktopRelease, type DesktopRelease } from '../src/release.ts'
-import {
-  DESKTOP_HOST_PACKAGE,
-  DESKTOP_HOST_RUNTIME_FILES,
-  DESKTOP_PACKAGES_DIR,
-  DESKTOP_PACKAGE_SET_FILE,
-  readDesktopCorePackageSet,
-  verifyDesktopCoreLockfile,
-} from '../src/core-package-set.ts'
+import { DESKTOP_HOST_PACKAGE, DESKTOP_HOST_RUNTIME_FILES, DESKTOP_PACKAGES_DIR, DESKTOP_PACKAGE_SET_FILE, readDesktopCorePackageSet, verifyDesktopCoreLockfile } from '../src/core-package-set.ts'
 import { smokePrimaryRuntime } from './prepare-primary-runtime.ts'
 import { smokePreparedRuntime } from './smoke-prepared-runtime.ts'
 import { prepareRuntimeManifests } from './prepare-runtime-manifests.ts'
 import { prepareRuntimePatches, verifyRuntimePatches } from './prepare-runtime-patches.ts'
 import { writeDesktopRuntime, writeDesktopRuntimeAsync, verifyDesktopRuntime } from '../src/runtime-tree.ts'
-import {
-  resolveDesktopAppId,
-  resolveMacOSSigningEnvironment,
-  resolveNpmRegistry,
-} from './desktop-release-environment.mjs'
-import {
-  signMacOSRuntime,
-} from './macos-runtime.ts'
+import { resolveDesktopAppId, resolveMacOSSigningEnvironment, resolveNpmRegistry } from './desktop-release-environment.mjs'
+import { signMacOSRuntime } from './macos-runtime.ts'
 import { desktopTargetPlatform, resolveDesktopPackagingTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
 import { buildNativePackages, verifyNativePackages } from './native-package-builds.mjs'
 import { desktopRuntimeFileExclusion } from './runtime-file-policy.ts'

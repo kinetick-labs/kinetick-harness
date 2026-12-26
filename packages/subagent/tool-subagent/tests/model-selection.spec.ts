@@ -24,11 +24,7 @@ import { MockAdapter } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import * as mock from './scripted-provider.ts'
 import * as tool from '../src/index.ts'
 import SubagentModelSelectionConfig from '../src/model-selection-settings.ts'
-import {
-  assertAllowedModelRoutes,
-  assertAllowedModelSelection,
-  preflightChildLlmRoute,
-} from '../src/model-selection.ts'
+import { assertAllowedModelRoutes, assertAllowedModelSelection, preflightChildLlmRoute } from '../src/model-selection.ts'
 import { callSubagent, modelSelectionSetupAgent, setup, text } from './harness.ts'
 
 const REASONING = {

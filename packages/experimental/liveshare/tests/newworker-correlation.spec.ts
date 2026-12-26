@@ -6,16 +6,7 @@ import { once } from 'node:events'
 import { fileURLToPath } from 'node:url'
 import { WebSocket, WebSocketServer } from 'ws'
 import { describe, expect, it } from 'vitest'
-import {
-  parseGatewayFrame,
-  parseTunnelWorkerEvent,
-  rawText,
-  type ShareRpcResFrame,
-  type TunnelShareSpec,
-  type TunnelRegistrationToken,
-  type TunnelWorkerCommand,
-  type TunnelWorkerEvent,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { parseGatewayFrame, parseTunnelWorkerEvent, rawText, type ShareRpcResFrame, type TunnelShareSpec, type TunnelRegistrationToken, type TunnelWorkerCommand, type TunnelWorkerEvent } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 
 type RequestEvent = Extract<TunnelWorkerEvent, { type: 'share-rpc-request' }>
 

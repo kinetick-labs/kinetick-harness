@@ -82,8 +82,8 @@ function workerSpawn(request: VerificationRequest): { readonly entry: string | U
   }
   const workerEntry = new URL('./worker.ts', import.meta.url)
   const bootstrap = [
-    `import { register as registerEsm } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}`,
-    `import { register as registerCjs } from ${JSON.stringify(import.meta.resolve('tsx/cjs/api'))}`,
+    `import {register as registerEsm} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}`,
+    `import {register as registerCjs} from ${JSON.stringify(import.meta.resolve('tsx/cjs/api'))}`,
     'registerCjs()',
     'registerEsm()',
     `await import(${JSON.stringify(workerEntry.href)})`,

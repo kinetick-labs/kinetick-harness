@@ -10,8 +10,8 @@ it('reports malformed requests before exiting its real Worker', async () => {
   const hooks = new URL('../../../../snapshots/session/browser-use-stagehand-native/native-fixture.mjs', import.meta.url)
   const entry = new URL('../src/worker.ts', import.meta.url)
   const bootstrap = [
-    `import { register } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}; register();`,
-    `import { installExternalBrowserHooks } from ${JSON.stringify(hooks.href)}; installExternalBrowserHooks();`,
+    `import {register} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}; register();`,
+    `import {installExternalBrowserHooks} from ${JSON.stringify(hooks.href)}; installExternalBrowserHooks();`,
     `await import(${JSON.stringify(entry.href)});`,
   ].join('\n')
   const worker = new Worker(new URL(`data:text/javascript,${encodeURIComponent(bootstrap)}`), {

@@ -5,25 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { assertNever, type JsonValue } from '@kinetick-labs/kh-util-values'
 import type { WatchToolResult } from './watch-tool-result.ts'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import {
-  CodeBlock,
-  FileTypeIcon,
-  fileExtension,
-  fileSizeText,
-  IconCheckOutlineRegular,
-  IconChevronRightOutlineRegular,
-  IconCodeOutlineRegular,
-  IconWrapLinesOutlineRegular,
-  IconCopyOutlineRegular,
-  IconSettingsOutlineRegular,
-  IconSparkleRegular,
-  IconUserOutlineRegular,
-  JsonTree,
-  MarkdownText,
-  StateDot,
-  Tooltip,
-  writeClipboard,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { CodeBlock, FileTypeIcon, fileExtension, fileSizeText, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconCodeOutlineRegular, IconWrapLinesOutlineRegular, IconCopyOutlineRegular, IconSettingsOutlineRegular, IconSparkleRegular, IconUserOutlineRegular, JsonTree, MarkdownText, StateDot, Tooltip, writeClipboard } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { JsonTreeLabels, JsonTreeProps, MarkdownLabels } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { structuredPatch } from 'diff'
@@ -34,9 +16,7 @@ import type {
   AssistantMetricDetail, TrajectoryCellKind, TrajectoryCellProps, TrajectorySourceBlock,
 } from './trajectory-record.ts'
 import { formatElapsedSeconds, trajectoryRecordId } from './trajectory-record.ts'
-import {
-  groupTrajectoryVirtualRows, trajectoryVirtualRecordKey,
-} from './trajectory-virtual-rows.ts'
+import { groupTrajectoryVirtualRows, trajectoryVirtualRecordKey } from './trajectory-virtual-rows.ts'
 import type { TrajectoryVirtualRow } from './trajectory-virtual-rows.ts'
 import type { TrajectoryTurnModel } from './layout.ts'
 import { trajectoryPreviewText } from './trajectory-preview.ts'

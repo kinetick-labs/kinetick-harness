@@ -1,9 +1,7 @@
 import { imageOffloadProjection } from '@kinetick-labs/kh-compaction-image-offload/projection'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  LlmRuntime, LlmAdapter, createMessage, createToolResultMessage, createUserMessage, projectFilesToText, type ToolCallId,
-} from '@kinetick-labs/kh-llm'
+import { LlmRuntime, LlmAdapter, createMessage, createToolResultMessage, createUserMessage, projectFilesToText, type ToolCallId } from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, LlmImageRequestPricing, Message, StreamChunk, TokenUsage, UserMessage } from '@kinetick-labs/kh-llm'
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'

@@ -22,11 +22,7 @@ import type { RetryPolicyConfig } from '@kinetick-labs/kh-llm'
 import { deriveReplayScript, parseSessionLog } from '@kinetick-labs/kh-llm-replay'
 import type { ReplayEntry, ReplayOverrideDoc } from '@kinetick-labs/kh-llm-replay'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria,
-  compareOrRefreshGolden, fixtureUserPrompts,
-  launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/live-interactions', import.meta.url))

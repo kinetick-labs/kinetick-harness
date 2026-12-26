@@ -4,18 +4,9 @@
  * @module @kinetick-labs/kh-tool-session-query/input
  */
 
-import {
-  type SessionEventType,
-  type SessionId as SessionIdValue,
-} from '@kinetick-labs/kh-session'
+import { type SessionEventType, type SessionId as SessionIdValue } from '@kinetick-labs/kh-session'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  SessionQueryError,
-  type SessionAvailability,
-  type SessionEventMetadataFilter,
-  type SessionEventSurface,
-  type SessionResultFilter,
-} from '@kinetick-labs/kh-session-query'
+import { SessionQueryError, type SessionAvailability, type SessionEventMetadataFilter, type SessionEventSurface, type SessionResultFilter } from '@kinetick-labs/kh-session-query'
 
 interface SessionSearchArgs {
   query: string

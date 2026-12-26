@@ -1,15 +1,7 @@
 /** Read-only fork authorization: binding, boundary, and the ceiling a child may never exceed. */
 
 import { describe, expect, it } from 'vitest'
-import {
-  decideFork,
-  modeAllowsSessionWrite,
-  parseSessionMode,
-  READ_ONLY_FORK_CEILING,
-  WRITE_FORK_CEILING,
-  type ForkRequest,
-  type ForkShareState,
-} from '../src/host/fork-policy.ts'
+import { decideFork, modeAllowsSessionWrite, parseSessionMode, READ_ONLY_FORK_CEILING, WRITE_FORK_CEILING, type ForkRequest, type ForkShareState } from '../src/host/fork-policy.ts'
 
 const request: ForkRequest = {
   shareId: 'share-1',

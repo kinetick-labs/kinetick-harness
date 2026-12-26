@@ -4,12 +4,12 @@ import { File as NodeFile } from 'node:buffer'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { DraggableImage } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { FILE_DRAG_TOKEN_TYPE, type DesktopFileDrag, type FileDragHandle } from '@kinetick-labs/kh-util-file-drag'
 import * as plugin from '../src/client/index.ts'
 import { apply as applyHost } from '../src/index.ts'
+import { de, en, ja } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.useRealTimers() })
 const revokeUrl = vi.fn<(url: string) => void>()
@@ -23,15 +23,15 @@ function transfer(token = ''): DataTransfer {
   })
 }
 
-async function bench(language: 'zh' | 'en' | 'ja' = 'zh') {
+async function bench(language: 'en' | 'ja' | 'de' = 'en') {
   revokeUrl.mockReset()
   vi.stubGlobal('File', NodeFile)
   vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:transfer'), revokeObjectURL: revokeUrl }))
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
-  onTestFinished(locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' }))
-  addZhTestLocale(locale)
+  onTestFinished(locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' }))
+  onTestFinished(locale.addLanguage({ id: 'de', label: 'Deutsch', fallback: 'en' }))
   locale.setLocale(language)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
@@ -46,7 +46,7 @@ it('keeps the Host entry empty', () => { applyHost() })
 
 it('retains bytes after source unmount and releases on the detached node dragend', async () => {
   const { service, owner, runtime } = await bench()
-  const file = new File(['pdf-original'], '报告.pdf', { type: 'application/pdf' })
+  const file = new File(['pdf-original'], 'Report.pdf', { type: 'application/pdf' })
   const source = render(<DraggableImage fileDrag={service.actions} src="blob:original" name={file.name} original={file} alt="original" />)
   const node = source.getByRole('img')
   const data = transfer()
@@ -57,7 +57,7 @@ it('retains bytes after source unmount and releases on the detached node dragend
   const received = service.read(data)!
   expect(received.name).toBe(file.name)
   expect(await received.text()).toBe('pdf-original')
-  expect(data.getData('DownloadURL')).toBe('application/pdf:报告.pdf:blob:transfer')
+  expect(data.getData('DownloadURL')).toBe('application/pdf:Report.pdf:blob:transfer')
   expect(service.read(transfer('foreign'))).toBeUndefined()
   node.dispatchEvent(new Event('dragend'))
   expect(service.read(data)).toBeUndefined()
@@ -68,9 +68,9 @@ it('retains bytes after source unmount and releases on the detached node dragend
 })
 
 it.each([
-  ['zh', '拖放失败，请重试'],
-  ['en', 'Drag failed. Try again.'],
-  ['ja', 'ドラッグ＆ドロップに失敗しました。もう一度お試しください。'],
+  ['en', en.failed],
+  ['ja', ja.failed],
+  ['de', de.failed],
 ] as const)('reports a late native failure after source unmount in %s', async (language, message) => {
   const pending = Promise.withResolvers<boolean>()
   const handle = 'handle' as FileDragHandle

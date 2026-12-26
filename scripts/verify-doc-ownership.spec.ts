@@ -2,12 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import {
-  auditDocOwnership,
-  extractDirectReadmeLinks,
-  extractSubsystemLinks,
-  findDuplicatedPackageTreeInAgentsMd,
-} from './verify-doc-ownership.ts'
+import { auditDocOwnership, extractDirectReadmeLinks, extractSubsystemLinks, findDuplicatedPackageTreeInAgentsMd } from './verify-doc-ownership.ts'
 
 const repoRoot = resolve(import.meta.dirname, '..')
 
@@ -61,16 +56,16 @@ function makeValidRepo(): string {
     'docs/subsystems/README.md': [
       '# Subsystems',
       '',
-      'English | [中文](README.zh.md)',
+      'English | [Chinese](README.zh.md)',
       '',
       '- [core.md](core.md)',
       '- [session.md](./session.md#events)',
       '',
     ].join('\n'),
     'docs/subsystems/core.md': '# Core\n',
-    'docs/subsystems/core.zh.md': '# 核心\n',
+    'docs/subsystems/core.zh.md': '# Core\n',
     'docs/subsystems/session.md': '# Session\n',
-    'docs/subsystems/session.zh.md': '# 会话\n',
+    'docs/subsystems/session.zh.md': '# Sessions\n',
   })
   return dir
 }
@@ -97,7 +92,7 @@ describe('verify-doc-ownership helpers', () => {
 
   it('extracts direct English subsystem links including reference-style links while ignoring README, Chinese counterparts, unreferenced definitions, and external paths', () => {
     const md = [
-      'English | [中文](README.zh.md)',
+      'English | [Chinese](README.zh.md)',
       '[Core](core.md)',
       '[Tools](./tools.md#pipeline)',
       '[Sandbox][sandbox-doc]',

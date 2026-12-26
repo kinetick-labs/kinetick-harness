@@ -26,8 +26,8 @@ it.skipIf(!existsSync(new URL('../lib/types/', import.meta.url)))('appends opera
       limits: { bytes: 65536, recordBytes: 4096, records: 100, outputBytes: 65536 } }
     const script = join(directory, mode + '.mjs')
     await writeFile(script, mode === 'job'
-      ? `import { runOperationReportJob } from ${JSON.stringify(job.href)};\nconsole.log(JSON.stringify(await runOperationReportJob(${JSON.stringify(input)}, { timeoutMs: 10000, cancellationGraceMs: 100 }, new AbortController().signal)));\n`
-      : `import { Worker } from 'node:worker_threads';\nconst worker = new Worker(${JSON.stringify(fileURLToPath(worker))}, { workerData: ${JSON.stringify(input)} });\nworker.on('error', error => { throw error });\nworker.on('exit', code => { if (code !== 0) process.exitCode = 1 });\n`)
+      ? `import {runOperationReportJob} from ${JSON.stringify(job.href)};\nconsole.log(JSON.stringify(await runOperationReportJob(${JSON.stringify(input)}, { timeoutMs: 10000, cancellationGraceMs: 100 }, new AbortController().signal)));\n`
+      : `import {Worker} from 'node:worker_threads';\nconst worker = new Worker(${JSON.stringify(fileURLToPath(worker))}, { workerData: ${JSON.stringify(input)} });\nworker.on('error', error => { throw error });\nworker.on('exit', code => { if (code !== 0) process.exitCode = 1 });\n`)
     const result = await execa(process.execPath, [script], { timeout: 30000, reject: false })
     expect(result.timedOut).toBe(false)
     expect(result.signal).toBeUndefined()
@@ -49,8 +49,8 @@ it.skipIf(!existsSync(new URL('../lib/types/', import.meta.url)))('cancels the p
   await writeFile(join(directory, 'operations.jsonl'), '{}\n')
   const hook = join(directory, 'hook.mjs')
   await writeFile(hook, `import fs from 'node:fs/promises';
-import { syncBuiltinESMExports } from 'node:module';
-import { parentPort } from 'node:worker_threads';
+import {syncBuiltinESMExports} from 'node:module';
+import {parentPort} from 'node:worker_threads';
 const original = fs.open;
 fs.open = async (...args) => {
   const handle = await original(...args);
@@ -63,7 +63,7 @@ syncBuiltinESMExports();
   const input = { reportPath, directory, journal: null,
     limits: { bytes: 65536, recordBytes: 4096, records: 100, outputBytes: 65536 } }
   const script = join(directory, 'cancel.mjs')
-  await writeFile(script, `import { Worker } from 'node:worker_threads';
+  await writeFile(script, `import {Worker} from 'node:worker_threads';
 const worker = new Worker(${JSON.stringify(fileURLToPath(worker))}, {
   workerData: ${JSON.stringify(input)}, execArgv: ['--import', ${JSON.stringify(pathToFileURL(hook).href)}]
 });

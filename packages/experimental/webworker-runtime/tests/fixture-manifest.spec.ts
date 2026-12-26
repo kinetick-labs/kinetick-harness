@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  parsePreviewFixtureManifest, PREVIEW_FIXTURE_MANIFEST_VERSION,
-} from '../src/fixture-manifest.ts'
+import { parsePreviewFixtureManifest, PREVIEW_FIXTURE_MANIFEST_VERSION } from '../src/fixture-manifest.ts'
 
 describe('Preview fixture manifest', () => {
   it('accepts a unique named fixture with ordered overlays', () => {

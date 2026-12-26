@@ -1,17 +1,7 @@
-/** Locale-owned Excel preview controls and parser feedback. */
-export const zh = {
-  title: '表格', language: 'zh', loading: '文档渲染中...',
-  invalid: '无法打开此表格。请检查文件格式、内容或密码保护。',
-  tooLarge: '此表格超过预览大小限制。', timeout: '打开表格超时。请缩小文件后重试。',
-  encoding: '无法识别此文本文件的编码。请另存为 UTF-8 或带 BOM 的 UTF-16 后重试。',
-  formulaWarning: '此工作簿包含公式，显示结果可能缺失或不准确。',
-  unsupportedNotice: '当前预览不支持此工作簿中的{features}。请使用系统应用打开，以获得完整体验。',
-  charts: '图表', images: '图片', shapes: '形状', conditionalFormatting: '条件格式', featureSeparator: '、',
-  retry: '重试',
-} satisfies Record<string, string>
+
 
 /** Excel preview dictionary keys. */
-export type ExcelPreviewKey = keyof typeof zh
+export type ExcelPreviewKey = keyof typeof en
 
 /** English Excel preview copy. */
 export const en = {
@@ -23,7 +13,7 @@ export const en = {
   unsupportedNotice: 'This preview does not support {features} in this workbook. Open it in a system application for the full experience.',
   charts: 'charts', images: 'images', shapes: 'shapes', conditionalFormatting: 'conditional formatting', featureSeparator: ', ',
   retry: 'Retry',
-} satisfies Record<ExcelPreviewKey, string>
+}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -31,6 +21,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
     sidebarExcel: ExcelPreviewKey
   }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -51,6 +42,7 @@ export const ja = {
   'retry': '再試行',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   title: 'Hoja de cálculo', language: 'en', loading: 'Representando documento...',
@@ -62,6 +54,7 @@ export const es = {
   charts: 'gráficos', images: 'imágenes', shapes: 'formas', conditionalFormatting: 'formato condicional', featureSeparator: ', ',
   retry: 'Reintentar',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -75,6 +68,7 @@ export const fr = {
   retry: 'Réessayer',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   title: 'Tabellenkalkulation', language: 'en', loading: 'Dokument wird gerendert...',
@@ -87,6 +81,7 @@ export const de = {
   retry: 'Erneut versuchen',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   title: 'электронная таблица', language: 'en', loading: 'Оформление документа...',
@@ -98,6 +93,7 @@ export const ru = {
   charts: 'графики', images: 'изображения', shapes: 'формы', conditionalFormatting: 'условное форматирование', featureSeparator: ', ',
   retry: 'Повторить',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

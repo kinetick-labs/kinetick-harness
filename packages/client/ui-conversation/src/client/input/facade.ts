@@ -12,9 +12,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { InboxState } from '@kinetick-labs/kh-agent/types'
 import type { SessionEventLikeEntry, SessionEventSource, SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionSeq } from '@kinetick-labs/kh-session/types'
-import {
-  createSnapshotStore, type ObservableSnapshot, type SnapshotStore,
-} from '@kinetick-labs/kh-client-store'
+import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { LexicalEditor } from 'lexical'
 import type { QuoteSummary } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {

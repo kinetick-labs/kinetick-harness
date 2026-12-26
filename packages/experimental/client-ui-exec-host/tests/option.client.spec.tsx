@@ -10,7 +10,7 @@ import type { DirectoryBrowserDialogProps } from '@kinetick-labs/kh-client-ui-di
 import { DirectoryBrowserDialog } from '@kinetick-labs/kh-client-ui-directory-picker-browse/src/client/flow.ts'
 import { en as browserEn } from '@kinetick-labs/kh-client-ui-directory-picker-browse/src/client/locales.ts'
 import type { ExecHostFace, ExecHostSnapshot } from '../src/client/controller.ts'
-import { en, zh, type ExecHostLocaleKey } from '../src/client/locales.ts'
+import { en, type ExecHostLocaleKey } from '../src/client/locales.ts'
 import { ExecHostOption, type ExecHostOptionProps } from '../src/client/ExecHostOption.tsx'
 import type { ExecHostOptionListing, ExecHostOptionState, ExecHostOptionUnavailableReason } from '../src/types.ts'
 
@@ -283,9 +283,9 @@ it('shows the missing Node.js recovery instructions in Chinese when opening a re
   const failure = new RemoteError('execHostOption/unavailable', 'Node executable node was not found', {
     host: 'build', reason: 'nodeNotFound',
   })
-  renderOption(undefined, { dictionary: zh, listDirectories: async () => ({ ok: false, error: failure }) })
+  renderOption(undefined, { dictionary: en, listDirectories: async () => ({ ok: false, error: failure }) })
   await browse('Build host')
-  expect((await screen.findByRole('alert')).textContent).toBe(fill(zh.nodeNotFound, { host: 'Build host' }))
+  expect((await screen.findByRole('alert')).textContent).toBe(fill(en.nodeNotFound, { host: 'Build host' }))
 })
 
 it('shows a localized fallback when the home or directory failure has no known cause', async () => {

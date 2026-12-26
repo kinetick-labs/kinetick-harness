@@ -1,11 +1,7 @@
 /** Deterministic execution and cleanup outcomes for parent-notification snapshots. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  NO_START_CAPABILITIES,
-  type SubagentStartRequest,
-  type SubagentProvider,
-} from '@kinetick-labs/kh-subagent'
+import { NO_START_CAPABILITIES, type SubagentStartRequest, type SubagentProvider } from '@kinetick-labs/kh-subagent'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { brandString } from '@kinetick-labs/kh-brand'
 

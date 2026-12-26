@@ -39,15 +39,7 @@ import type {
   ThinkingLevel,
 } from '@earendil-works/pi-ai'
 import { estimateTextAndImageContentTokens } from '@earendil-works/pi-ai/utils/estimate'
-import {
-  attributionHeaders,
-  contentHasImage,
-  LlmAdapter,
-  LlmError,
-  offloadedImageText,
-  requestImageHandleText,
-  textOnlyImageText,
-} from '@kinetick-labs/kh-llm'
+import { attributionHeaders, contentHasImage, LlmAdapter, LlmError, offloadedImageText, requestImageHandleText, textOnlyImageText } from '@kinetick-labs/kh-llm'
 import type {
   GenerateOptions,
   ImageAttachmentAccess,

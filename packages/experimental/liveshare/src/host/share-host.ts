@@ -8,10 +8,7 @@ import type {} from '@kinetick-labs/kh-api-session-controller'
 import type {} from '@kinetick-labs/kh-client-connection'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type {} from '@kinetick-labs/kh-workspace'
-import {
-  loadOwnerState,
-  writeOwnerState,
-} from './owner-persistence.ts'
+import { loadOwnerState, writeOwnerState } from './owner-persistence.ts'
 import { normalizeRelayUrl } from './relay-url.ts'
 import { createRelayAuthority } from './relay-authority.ts'
 import { createOwnerShareOperations } from './owner-share-operations.ts'
@@ -22,40 +19,23 @@ import { activateSession, createSourceAccess, type SourceAccess } from './source
 import { LiveshareShares } from './share-remote.ts'
 import type { OwnerRelayState } from '../share-api-types.ts'
 import type { OwnerShare } from './owner-types.ts'
-import {
-  createViewerReadService,
-  type ViewerReadGateway,
-  type ViewerReadService,
-} from './viewer-read.ts'
+import { createViewerReadService, type ViewerReadGateway, type ViewerReadService } from './viewer-read.ts'
 import { createViewerAccessPolicy, readerWriteRefusal, type ViewerAccessFacts } from './viewer-access-policy.ts'
 import { bundleTitlesOf, type BundleTitleEntry, type BundleTitleSource } from './bundle-titles.ts'
 import { createRelayTransport, processRelayEnvironment } from './relay-fetch.ts'
-import {
-  EndpointOfferCache,
-  readPluginMetadata,
-  shareableViewerCatalog,
-  type PluginGroupingReader,
-} from './shareable-catalog.ts'
+import { EndpointOfferCache, readPluginMetadata, shareableViewerCatalog, type PluginGroupingReader } from './shareable-catalog.ts'
 import type { ShareableEndpointOffer, ShareablePluginCatalog } from './viewer-capability-types.ts'
 import { shareViewerOf } from './viewer-principal.ts'
 import { loadOwnerCredential } from './owner-credential-file.ts'
 import { ForkRegistry } from './fork-registry.ts'
 import { OwnerAuthorizations } from './owner-authorization.ts'
-import {
-  installHostForkEnforcement,
-  type ForkEnforcementFailure,
-  type ForkEnforcementHost,
-  preflightForkChild,
-} from './fork-enforcement.ts'
+import { installHostForkEnforcement, type ForkEnforcementFailure, type ForkEnforcementHost, preflightForkChild } from './fork-enforcement.ts'
 import { readViewerAsset } from './viewer-assets.ts'
 import { createViewerImageReader } from './viewer-image.ts'
 import type { ForkShareState } from './fork-policy.ts'
 import type { ForkToolExecution } from './fork-tool-guard.ts'
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import {
-  identityKeyOf,
-  type IdentityActor,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { identityKeyOf, type IdentityActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 
 export const name = 'liveshare-share-host'
 export const inject = ['connection']

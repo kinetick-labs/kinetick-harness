@@ -4,11 +4,7 @@ import { deepStrictEqual } from 'node:assert'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import {
-  decodeSeqRanges,
-  SessionLogOffset,
-  type SessionEvent,
-} from '@kinetick-labs/kh-session'
+import { decodeSeqRanges, SessionLogOffset, type SessionEvent } from '@kinetick-labs/kh-session'
 import type { SessionLogOffset as SessionLogOffsetType } from '@kinetick-labs/kh-session'
 import { sessionFormatCatalog } from '@kinetick-labs/kh-session-format-catalog'
 import { SessionFormatEventCollector, type SessionFormatArtifactDecoder, type SessionFormatCodec } from '@kinetick-labs/kh-session-format'

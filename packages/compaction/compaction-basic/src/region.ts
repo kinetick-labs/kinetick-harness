@@ -9,12 +9,7 @@ import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
-import {
-  ManualCompactionError,
-  compactCheckpointSource,
-  toolPairingBalancedAfter,
-  toolPairingBalancedBefore,
-} from '@kinetick-labs/kh-compaction'
+import { ManualCompactionError, compactCheckpointSource, toolPairingBalancedAfter, toolPairingBalancedBefore } from '@kinetick-labs/kh-compaction'
 import type { CompactionResult } from '@kinetick-labs/kh-compaction'
 import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import { createUserMessage, errorChain } from '@kinetick-labs/kh-llm'

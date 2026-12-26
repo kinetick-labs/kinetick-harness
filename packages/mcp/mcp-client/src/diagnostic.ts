@@ -3,9 +3,7 @@
  * secrets replace every known secret value before text leaves the instance.
  */
 
-import {
-  InsufficientScopeError, OAuthError, OAuthErrorCode, ProtocolError, SdkError, SdkErrorCode, SdkHttpError, UnauthorizedError,
-} from '@modelcontextprotocol/client'
+import { InsufficientScopeError, OAuthError, OAuthErrorCode, ProtocolError, SdkError, SdkErrorCode, SdkHttpError, UnauthorizedError } from '@modelcontextprotocol/client'
 import { HarnessError } from '@kinetick-labs/kh-error'
 import type { McpAuthorizationReason } from './types.ts'
 

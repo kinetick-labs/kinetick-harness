@@ -5,7 +5,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark
  */
 
-import { LarkBot } from './bot.ts'
+import {LarkBot} from './bot.ts'
 import * as Lark from './types/index.ts'
 
 export * from './config.ts'

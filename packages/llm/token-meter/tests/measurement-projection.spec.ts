@@ -9,9 +9,7 @@ import TokenMeter from '@kinetick-labs/kh-token-meter'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { measurementProjectionDefinition } from '../src/measurement-projection.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  MemorySessionDataService, checkpointRowsOf, createLiveSession, createUnpublishedSession, restoreCheckpoint,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, checkpointRowsOf, createLiveSession, createUnpublishedSession, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 
 async function harness() {

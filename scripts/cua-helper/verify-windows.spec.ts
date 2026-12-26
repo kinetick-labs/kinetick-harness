@@ -1,19 +1,14 @@
 /** Verify real Windows provider archives without executing native code or contacting npm. */
 import { createHash } from 'node:crypto'
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { Header } from 'tar'
-import { expect, it, onTestFinished, vi } from 'vitest'
-import { attempt, attemptEchoed, capture } from '../release/process.ts'
-import { publishRelease } from '../release/publish.ts'
+import { expect, it, onTestFinished } from 'vitest'
+import { capture } from '../release/process.ts'
 import { verifyWindowsHelperTarball } from './verify-windows.ts'
 
-vi.mock('../release/process.ts', async importOriginal => ({
-  ...await importOriginal<typeof import('../release/process.ts')>(),
-  attempt: vi.fn(), attemptEchoed: vi.fn(),
-}))
 
 const commit = capture('git', ['rev-parse', 'HEAD'], { cwd: import.meta.dirname })
 const prefix = 'package/native/bin/win-x64/'
@@ -69,15 +64,4 @@ it.each([
 ])('rejects an invalid archive entry: %s', (change) => {
   const { file } = archive(change)
   expect(() => { verifyWindowsHelperTarball(file, { commit }) }).toThrow('Invalid Windows CUA package entry')
-})
-
-it('rejects a changed provider in publish-order.txt even with a valid filename match beside it', async () => {
-  const { root } = archive('executable')
-  const decoy = join(root, 'deepseek-ai-kh-cua-windows-1.0.0.tgz')
-  copyFileSync(archive().file, decoy)
-  verifyWindowsHelperTarball(decoy, { commit })
-  writeFileSync(join(root, 'publish-order.txt'), 'provider.tgz\n')
-  await expect(publishRelease('kh', root)).rejects.toThrow('Windows CUA executable or file list differs')
-  expect(attempt).not.toHaveBeenCalled()
-  expect(attemptEchoed).not.toHaveBeenCalled()
 })

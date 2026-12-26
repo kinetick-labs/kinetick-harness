@@ -15,7 +15,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/decode
  */
 
-import { type Element, h, normalize } from '@deepseek-ai/satori-element'
+import {type Element, h, normalize} from '@deepseek-ai/satori-element'
 import type { ChatRef, InboundMessage, Session, UserRef } from '@deepseek-ai/cordis-plugin-im-core'
 import type { CallbackQuery, Message, MessageMedia, Peer, tl } from '@mtcute/core'
 import type { TelegramBot } from './bot.ts'

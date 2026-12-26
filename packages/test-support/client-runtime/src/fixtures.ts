@@ -4,14 +4,8 @@ import type {
 } from '@kinetick-labs/kh-api-session-controller/client'
 import type { WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import {
-  EMPTY_CONVERSATION_SNAPSHOT,
-  type ConversationSnapshot,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  EMPTY_CHAT_SNAPSHOT,
-  type ChatSnapshot,
-} from '@kinetick-labs/kh-client-ui-chat/client'
+import { EMPTY_CONVERSATION_SNAPSHOT, type ConversationSnapshot } from '@kinetick-labs/kh-client-ui-conversation/client'
+import { EMPTY_CHAT_SNAPSHOT, type ChatSnapshot } from '@kinetick-labs/kh-client-ui-chat/client'
 
 /**
  * Fixture overrides for the session behavior face: any subset of the

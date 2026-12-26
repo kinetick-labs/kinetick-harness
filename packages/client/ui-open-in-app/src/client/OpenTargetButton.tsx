@@ -1,9 +1,7 @@
 /** Shared file and directory opener: one default action, application menu, and one reported outcome per gesture. */
 import { useCallback, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import {
-  IconChevronDownOutlineRegular, IconFolderOpenOutlineRegular, IconRightUpOutlineRegular, Menu, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, IconFolderOpenOutlineRegular, IconRightUpOutlineRegular, Menu, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ShortcutCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { OpenInAppOutcome } from './outcome.ts'

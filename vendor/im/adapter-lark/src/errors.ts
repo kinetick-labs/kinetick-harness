@@ -25,7 +25,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/errors
  */
 
-import { PlatformError, type PlatformErrorKind } from '@deepseek-ai/cordis-plugin-im-core'
+import {PlatformError, type PlatformErrorKind} from '@deepseek-ai/cordis-plugin-im-core'
 
 const SECOND = 1000
 
@@ -106,7 +106,7 @@ export const LARK_ERRORS: Readonly<Record<number, LarkErrorRule>> = {
   230025: { kind: 'limit', message: 'the card has too many elements' },
   /** Urgent notifications are disabled in this chat. */
   230027: { kind: 'invalid', message: 'urgent notification is not supported in this chat' },
-  /** DLP/保密模式 blocks the read or write. */
+  /** DLP/confidential mode blocks the read or write. */
   230028: { kind: 'permission', message: 'the message is blocked by the tenant data-protection policy' },
   /** The bot was muted in the group. */
   230035: { kind: 'permission', message: 'the bot is muted in this chat' },
@@ -120,7 +120,7 @@ export const LARK_ERRORS: Readonly<Record<number, LarkErrorRule>> = {
   230066: { kind: 'invalid', message: 'this message cannot be forwarded' },
   /** `reply_in_thread` rejected for this chat. */
   230071: { kind: 'invalid', message: 'this chat rejects threaded replies' },
-  /** Editing is disabled in 密聊 / 密盾聊. */
+  /** Editing is disabled in secret chat / secret shield chat. */
   230073: { kind: 'permission', message: 'messages of this chat cannot be edited' },
   230074: { kind: 'permission', message: 'messages of this chat cannot be edited' },
   /**

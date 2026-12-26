@@ -86,10 +86,10 @@ describe('results', () => {
 
   it('rejects static imports with the scan error and runs nothing', async () => {
     const e = evaluator()
-    const error = await e.failure('globalThis.ran = true\nimport { join } from "node:path"')
+    const error = await e.failure('globalThis.ran = true\nimport {join} from "node:path"')
     expect(message(error)).toBe("SyntaxError: 'import' and 'export' may appear only with 'sourceType: module'")
     const stack = String((error as Error).stack)
-    expect(stack).toContain(`${programFile(1)}:2\nimport { join } from "node:path"\n^\n\nSyntaxError: `)
+    expect(stack).toContain(`${programFile(1)}:2\nimport {join} from "node:path"\n^\n\nSyntaxError: `)
     expect(stack).not.toContain('\n    at ')
     expect(await e.value('typeof ran')).toBe('undefined')
   })

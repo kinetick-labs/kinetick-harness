@@ -2,13 +2,7 @@ import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-direc
 import { startExternalActivation } from '../../subagent/tests/external-activation-helpers.ts'
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -22,10 +16,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { SubprocessHandle } from '@kinetick-labs/kh-subprocess'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as codex from '../src/index.ts'
-import {
-  startDeepSeekResponsesBridge,
-  type DeepSeekResponsesBridge,
-} from './deepseek-responses-bridge.ts'
+import { startDeepSeekResponsesBridge, type DeepSeekResponsesBridge } from './deepseek-responses-bridge.ts'
 
 const execFileAsync = promisify(execFile)
 const codexPackageJson = createRequire(import.meta.url).resolve('@openai/codex/package.json')

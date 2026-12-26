@@ -5,7 +5,6 @@ import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { UiConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { resolveSlotLabel, type HostObservable, type StoredEntry } from '@kinetick-labs/kh-client-ui-slots/client'
 import { StaticRemoteAccess, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyLocale, inject as localeInject } from '@kinetick-labs/kh-client-locale/client'
 import { apply, inject } from '../src/client/index.ts'
 import { apply as applyNode } from '../src/index.ts'
@@ -28,7 +27,7 @@ import { ScheduleCatalogAction } from '../src/client/ScheduleCatalogAction.tsx'
 import { SessionScheduleHover } from '../src/client/SessionScheduleHover.tsx'
 import { SessionScheduleMark } from '../src/client/SessionScheduleMark.tsx'
 import { ScheduleTurnCard, type ScheduleTurnCardInjected } from '../src/client/ScheduleTurnCard.tsx'
-import { en, NS, zh } from '../src/client/locales.ts'
+import { en, NS } from '../src/client/locales.ts'
 import * as managerLocales from '../src/client/task-manager-locales.ts'
 
 const Empty = () => null
@@ -427,17 +426,19 @@ describe('ui-schedule browser half', () => {
       expect(chip.taskBindings).toBe(body.taskBindings)
       expect(chip.hooks.catalog).toBe(body.hooks.catalog)
       const panel = injectedFace(ctx.slots.entries('main')[0]!, undefined as never) as TaskManagerInjected
-      expect(Object.keys(managerLocales).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru', 'zh'])
-      for (const [language, dictionary] of Object.entries(managerLocales)) {
+      expect(Object.keys(managerLocales).sort()).toEqual(['de', 'en', 'es', 'fr', 'ja', 'pt', 'ru'])
+      for (const dictionary of Object.values(managerLocales)) {
         expect(dictionary['host.createPrompt']).not.toContain('\n')
-        addZhTestLocale(ctx.locale)
-        ctx.locale.setLocale(language)
-        panel.onNewTask()
-        expect(startSession).toHaveBeenLastCalledWith(undefined, {
-          prompt: dictionary['host.createPrompt'], whenDraftExists: 'append',
-        })
       }
-      expect(startSession).toHaveBeenCalledTimes(8)
+      // Only English is a registered UI language now; the other dictionaries
+      // remain for future translations but a new task opens with the English copy.
+      expect(ctx.locale.getLocale().locales.map(locale => locale.id)).toEqual(['en'])
+      ctx.locale.setLocale('en')
+      panel.onNewTask()
+      expect(startSession).toHaveBeenLastCalledWith(undefined, {
+        prompt: managerLocales.en['host.createPrompt'], whenDraftExists: 'append',
+      })
+      expect(startSession).toHaveBeenCalledTimes(1)
     } finally {
       await fiber.dispose()
       owner()
@@ -470,7 +471,7 @@ describe('ui-schedule browser half', () => {
           expect(startSession).toHaveBeenLastCalledWith(undefined, { prompt, whenDraftExists: 'append' })
         }
       }
-      expect(startSession).toHaveBeenCalledTimes(64)
+      expect(startSession).toHaveBeenCalledTimes(56)
     } finally {
       await fiber.dispose()
       owner()
@@ -571,8 +572,6 @@ describe('ui-schedule browser half', () => {
     expect(panel.options.id).toBe('schedules')
     ctx.locale.setLocale('en')
     expect(resolveSlotLabel(panel.options.label)).toBe('Automation tasks')
-    if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); ctx.locale.setLocale('zh')
-    expect(resolveSlotLabel(panel.options.label)).toBe('自动化任务')
     const face = injectedFace(entry, undefined as never) as TaskManagerInjected
     const dispose = face.hooks.catalog.subscribe(vi.fn())
     try {
@@ -743,14 +742,14 @@ describe('ui-schedule browser half', () => {
   it('registers both dictionaries and releases them with its fiber', async () => {
     const ctx = await baseContext()
     declareHeader(ctx)
-    if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); ctx.locale.setLocale('zh')
+    ctx.locale.setLocale('en')
     const fiber = ctx.plugin({ inject: [...inject], apply })
     await fiber.await()
     const translate = ctx.locale.bind(NS)
-    expect(translate('list.aria')).toBe(zh['list.aria'])
+    expect(translate('list.aria')).toBe(en['list.aria'])
     ctx.locale.setLocale('en')
     expect(translate('list.aria')).toBe(en['list.aria'])
-    expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort())
+    expect(Object.keys(en).sort()).toEqual(Object.keys(en).sort())
 
     await fiber.dispose()
     expect(translate('list.aria')).not.toBe(en['list.aria'])

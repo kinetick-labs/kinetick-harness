@@ -29,7 +29,7 @@ function rejectChinese(file: string): void {
   const path = join(root, normalized)
   if (!existsSync(path) || !statSync(path).isFile()) return
   const text = readFileSync(path, 'utf8')
-  if (/English \| \[中文\]/.test(text) || /\]\([^)\s]*\.zh\.md/.test(text)) {
+  if (/English \| \[Chinese\]/.test(text) || /\]\([^)\s]*\.zh\.md/.test(text)) {
     errors.push(`${normalized}: links to a Chinese counterpart`)
   }
 }

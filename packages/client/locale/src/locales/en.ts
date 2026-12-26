@@ -41,7 +41,7 @@ export const en = {
   'markdown.truncatedCharacters': '… truncated at {total} characters',
   'number.thousand': '{value}K',
   'number.million': '{value}M',
-} satisfies Record<string, string>
+}
 
 /** Common vocabulary key union. */
 export type CommonKey = keyof typeof en

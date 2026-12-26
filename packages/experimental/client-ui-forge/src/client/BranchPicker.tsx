@@ -5,10 +5,7 @@
 
 import { useCallback, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular,
-  IconWarningTriangleOutlineRegular, Menu, MenuItemButton, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconWarningTriangleOutlineRegular, Menu, MenuItemButton, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import { useBranchSearch, type BranchSearch } from './branch-search.tsx'
 import css from './BaseMenu.module.css'

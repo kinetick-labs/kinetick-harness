@@ -130,13 +130,12 @@ describe('profile package metadata service', () => {
     }))
     file(join(packageDir, 'index.js'), 'throw new Error("must not execute")\n')
     file(join(packageDir, 'locale', 'en.json'), '{"meta":{"title":"Local plugin"}}')
-    file(join(packageDir, 'locale', 'zh.json'), '{"meta":{"title":"本地插件"}}')
+    file(join(packageDir, 'locale', 'fr.json'), '{"meta":{"title":"Plug-in local"}}')
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(PluginPackages)
     const parent = pathToFileURL(join(root, 'entry.mjs')).href
-    // Chinese locale content was dropped from the fork; zh locale files stay untranslated extras.
-    expect(ctx.pluginPackages.metaOf('localized/private', parent)).toEqual({ title: { en: 'Local plugin', zh: '本地插件' } })
+    expect(ctx.pluginPackages.metaOf('localized/private', parent)).toEqual({ title: { en: 'Local plugin', fr: 'Plug-in local' } })
     expect(ctx.pluginPackages.metaOf('localized', parent)).toBeUndefined()
     expect(ctx.pluginPackages.metaOf('node:fs', parent)).toBeUndefined()
     file(join(root, 'node_modules', 'invalid', 'package.json'), '{')

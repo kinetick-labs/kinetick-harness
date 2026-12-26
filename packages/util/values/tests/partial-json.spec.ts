@@ -1059,7 +1059,7 @@ describe('PartialArguments', () => {
 
     it('tracks a write call streamed in 3-character slices exactly as an independent oracle predicts', () => {
       const content = [
-        'import { a } from "./a.ts"',
+        'import {a} from "./a.ts"',
         '',
         'export const x = `${a}\\n`\t// "quoted" and C:\\path',
         'bell \u0007 Chinese 😀',

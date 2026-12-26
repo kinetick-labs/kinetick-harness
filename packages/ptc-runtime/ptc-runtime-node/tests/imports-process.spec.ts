@@ -18,8 +18,8 @@ async function customBootstrap(asyncDecisions = false) {
   const bootstrapPath = join(directory, 'runner.mjs')
   const subprocess = dirname(fileURLToPath(import.meta.resolve('@kinetick-labs/kh-subprocess/package.json')))
   await writeFile(bootstrapPath, `
-    import { openInheritedControlChannel } from ${JSON.stringify(pathToFileURL(join(subprocess, 'src/control.ts')).href)};
-    import { runNodeMain } from ${JSON.stringify(new URL('../src/process.ts', import.meta.url).href)};
+    import {openInheritedControlChannel} from ${JSON.stringify(pathToFileURL(join(subprocess, 'src/control.ts')).href)};
+    import {runNodeMain} from ${JSON.stringify(new URL('../src/process.ts', import.meta.url).href)};
     class Counter { #count = 0; next() { return ++this.#count } }
     const exports = { Counter, counter: new Counter(), pid: process.pid };
     await runNodeMain(openInheritedControlChannel(), Number(process.argv[2]), process, 'function-body',
@@ -32,7 +32,7 @@ it('intercepts a child ESM dependency and its later imports through an asynchron
   const bootstrapPath = await customBootstrap(true)
   const modulePath = join(dirname(bootstrapPath), 'dependency.mjs')
   await writeFile(modulePath, `
-    import { counter, Counter } from 'runner:counter';
+    import {counter, Counter} from 'runner:counter';
     export const first = () => [counter.next(), counter instanceof Counter];
     export const later = async () => (await import('runner:counter')).counter.next();
   `)

@@ -14,9 +14,7 @@ import { homedir } from 'node:os'
 import { basename, dirname, join, posix, resolve, win32 } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import {
-  DirectoryPicker, DirectoryPickerError,
-} from '@kinetick-labs/kh-host-directory-picker'
+import { DirectoryPicker, DirectoryPickerError } from '@kinetick-labs/kh-host-directory-picker'
 import type {
   DirectoryEntry, DirectoryListing, DirectoryPickerCapability,
 } from '@kinetick-labs/kh-host-directory-picker'

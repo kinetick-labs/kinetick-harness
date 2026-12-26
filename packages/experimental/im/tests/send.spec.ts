@@ -4,19 +4,13 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  Bot, createRenderReport, h, normalize, PartialSendError, PlatformError, StreamAbortError, StreamLimitError,
-  type Fragment, type MessageHandle, type MessageStream, type SendOptions, type SendResult, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { Bot, createRenderReport, h, normalize, PartialSendError, PlatformError, StreamAbortError, StreamLimitError, type Fragment, type MessageHandle, type MessageStream, type SendOptions, type SendResult, type Target } from '@deepseek-ai/cordis-plugin-im-core'
 import { createTextMode, mountFakeAdapter, type FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import { SessionId } from '@kinetick-labs/kh-session'
 import Storage from '@kinetick-labs/kh-storage'
 import { DomainFacility } from '@kinetick-labs/kh-storage-domain'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
-import {
-  ImChatKey, ImMessageKey, ImSourceId, splitKey, type ImBinding, type ImConfig, type ImMessage, type ImSessionRecord,
-  type ImSourceConfig,
-} from '../src/api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, splitKey, type ImBinding, type ImConfig, type ImMessage, type ImSessionRecord, type ImSourceConfig } from '../src/api.ts'
 import { Config, SourceConfig } from '../src/config.ts'
 import { ImError } from '../src/error.ts'
 import { grantChain, ImSender, operationId, type StoredReceipt } from '../src/send.ts'

@@ -15,9 +15,7 @@ import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
 } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  IconPauseOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular, PathLabel, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconPauseOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular, PathLabel, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { FilesInjected } from './face.ts'
 import type {} from './FileNavigator.tsx'
 import type {} from './locales.ts'

@@ -1,20 +1,13 @@
 /** Discover: search one plugin market index, read an entry's page, and install or update a version. */
 import { useCallback, useEffect, useMemo, useState, type ChangeEvent, type ReactNode } from 'react'
-import {
-  Button, IconChevronDownOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular,
-  IconSlidersTwoOutlineRegular, IconTrashOutlineRegular, IconWarningOutlineRegular, Input, Menu, Modal, Pill,
-  PluginArtworkDefault, StateDot, Tag, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronDownOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular, IconSlidersTwoOutlineRegular, IconTrashOutlineRegular, IconWarningOutlineRegular, Input, Menu, Modal, Pill, PluginArtworkDefault, StateDot, Tag, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
   MarketCompatibility, MarketIndexSummary, MarketListingEntry, MarketListingVersion, MarketSearchResult, MarketSort,
 } from '@kinetick-labs/kh-api-remotes/client'
 import { isGitMarketIndexSourceAddress } from '@kinetick-labs/kh-plugin-market-index/source'
 import type { DiscoverFace, DiscoverState, ListingFailure, ListingState, SourceFailure } from './market-store.ts'
-import {
-  displayDeclarations, indexLabel, indexMenuItems, presentedVersion, sourceFacts, withText,
-  type DiscoverQuery, type DisplayDeclaration, type SourceFact,
-} from './presentation.ts'
+import { displayDeclarations, indexLabel, indexMenuItems, presentedVersion, sourceFacts, withText, type DiscoverQuery, type DisplayDeclaration, type SourceFact } from './presentation.ts'
 import { PluginDetailSection } from './PluginDetailSection.tsx'
 import css from './DiscoverSection.module.css'
 

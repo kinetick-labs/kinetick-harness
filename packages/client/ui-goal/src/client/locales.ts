@@ -1,23 +1,7 @@
-/** `goal` namespace dictionaries. */
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'phase.active': '进行中的目标',
-  'phase.active.disarmed': '待继续的目标',
-  'phase.paused': '已暂停的目标',
-  'phase.blocked': '受阻的目标',
-  'objective.aria': '目标内容',
-  'commandInput.aria': '指令输入',
-  'action.save': '保存目标',
-  'action.cancel': '取消编辑',
-  'action.pause': '暂停目标',
-  'action.resume': '恢复目标',
-  'action.edit': '编辑目标',
-  'action.clear': '清除目标',
-} satisfies Record<string, string>
 
 /** The goal namespace key union. */
-export type GoalKey = keyof typeof zh
+export type GoalKey = keyof typeof en
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -33,7 +17,8 @@ export const en = {
   'action.resume': 'Resume goal',
   'action.edit': 'Edit goal',
   'action.clear': 'Clear goal',
-} satisfies Record<GoalKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -51,6 +36,7 @@ export const ja = {
   'action.clear': '目標をクリア',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'phase.active': 'Meta en curso',
@@ -66,6 +52,7 @@ export const es = {
   'action.edit': 'Editar objetivo',
   'action.clear': 'Objetivo claro',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -83,6 +70,7 @@ export const fr = {
   'action.clear': 'Objectif clair',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'phase.active': 'Fortlaufendes Ziel',
@@ -99,6 +87,7 @@ export const de = {
   'action.clear': 'Klares Ziel',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'phase.active': 'Текущая цель',
@@ -114,6 +103,7 @@ export const ru = {
   'action.edit': 'Изменить цель',
   'action.clear': 'Четкая цель',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

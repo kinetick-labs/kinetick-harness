@@ -2,20 +2,14 @@
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
-import {
-  Button, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, JsonTree,
-  IconCursorOutlineRegular, IconInspectOutlineRegular, IconScreenshotOutlineRegular, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, JsonTree, IconCursorOutlineRegular, IconInspectOutlineRegular, IconScreenshotOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { JsonTreeLabels } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   HostObservable, InjectFace, LiveCompositionNode, LiveSlotNode, PropsLocale,
 } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-layout/client'
 import type { DevtoolsTabProps } from '@kinetick-labs/kh-experimental-inspector/client'
-import {
-  SlotHighlightController, SlotOverlayController, SlotPickerSession,
-  revealOccurrence, sampleRenderedTargets, selectorOf, type SlotOccurrence, type SlotTarget,
-} from './slot-dom.ts'
+import { SlotHighlightController, SlotOverlayController, SlotPickerSession, revealOccurrence, sampleRenderedTargets, selectorOf, type SlotOccurrence, type SlotTarget } from './slot-dom.ts'
 import { inspectProps } from './inspect-value.ts'
 import { readOccurrenceDetails } from './react-occurrence.ts'
 import css from './slot-inspector.module.css'

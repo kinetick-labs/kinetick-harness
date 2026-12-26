@@ -11,10 +11,7 @@ import { runInNewContext } from 'node:vm'
 import { build } from 'tsdown'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest'
 import { clientBundle } from '../packages/client/tsdown.client.ts'
-import {
-  createClientModuleSystem,
-  type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget,
-} from '../packages/client/modules/src/client/index.ts'
+import { createClientModuleSystem, type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget } from '../packages/client/modules/src/client/index.ts'
 
 const PACKAGE = '@kinetick-labs/kh-client-chunk-fixture'
 const BATCH_URL = `plugins/??${PACKAGE}/client.js&rev=app`
@@ -28,8 +25,8 @@ const chunkUrl = (fileName: string, rev = '0'): string => `plugins/${PACKAGE}/${
  */
 const SOURCES: Readonly<Record<string, string>> = {
   'index.js': [
-    'import { shared } from "./shared.js"',
-    'import { marker } from "cjs-entry"',
+    'import {shared} from "./shared.js"',
+    'import {marker} from "cjs-entry"',
     'export const value = [shared, marker]',
     'export const loadA = () => import("./a.js")',
     'export const loadB = () => import("./b.js")',
@@ -37,11 +34,11 @@ const SOURCES: Readonly<Record<string, string>> = {
     'export const loadShared = () => import("./shared.js")',
   ].join('\n'),
   'shared.js': 'export const shared = "shared"',
-  'common.js': 'import { deep } from "./deep.js"\nexport const common = ["common", deep]',
+  'common.js': 'import {deep} from "./deep.js"\nexport const common = ["common", deep]',
   'deep.js': 'export const deep = "deep"',
-  'a.js': 'import { shared } from "./shared.js"\nimport { common } from "./common.js"\nexport const a = ["a", shared, common]',
-  'b.js': 'import { common } from "./common.js"\nimport { marker } from "cjs-b"\nexport const b = ["b", common, marker]',
-  'c.js': 'import { deep } from "./deep.js"\nexport const c = ["c", deep]',
+  'a.js': 'import {shared} from "./shared.js"\nimport {common} from "./common.js"\nexport const a = ["a", shared, common]',
+  'b.js': 'import {common} from "./common.js"\nimport {marker} from "cjs-b"\nexport const b = ["b", common, marker]',
+  'c.js': 'import {deep} from "./deep.js"\nexport const c = ["c", deep]',
 }
 
 /** Chunk group behind each lazy import, without the chunks the entry file carries. */
@@ -207,7 +204,7 @@ describe('package-local chunk dependency build', () => {
 
 describe('package entry requests', () => {
   it.each([
-    ['statically', 'import { value } from "./index.js"\nexport const late = value\n'],
+    ['statically', 'import {value} from "./index.js"\nexport const late = value\n'],
     ['dynamically', 'export const late = () => import("./index.js")\n'],
   ])('rejects a chunk that imports the package entry %s', async (_form, late) => {
     const entryRoot = mkdtempSync(join(tmpdir(), 'kh-client-entry-import-'))
@@ -341,16 +338,16 @@ const PROVIDED_PACKAGES: Readonly<Record<string, string>> = {
   'cjs-dom/package.json': JSON.stringify({ name: 'cjs-dom', main: 'index.js' }),
   'cjs-dom/index.js': 'const lib = require("cjs-lib")\nexports.state = lib.state\n',
   '@fixture/esm-lib/package.json': JSON.stringify({ name: '@fixture/esm-lib', type: 'module', exports: './index.js' }),
-  '@fixture/esm-lib/index.js': 'import lib, { marker } from "cjs-lib"\nimport { state } from "cjs-dom"\nexport const read = () => [marker, lib.state === state]\n',
+  '@fixture/esm-lib/index.js': 'import lib, { marker } from "cjs-lib"\nimport {state} from "cjs-dom"\nexport const read = () => [marker, lib.state === state]\n',
 }
 
 /** Consumer source: every import form a bundle uses for a module-table request. */
 const CONSUMER_SOURCE = [
   'import lib, { marker } from "cjs-lib"',
   'import * as namespace from "cjs-lib"',
-  'import { extra } from "cjs-lib/extra"',
-  'import { state } from "cjs-dom"',
-  'import { read } from "@fixture/esm-lib"',
+  'import {extra} from "cjs-lib/extra"',
+  'import {state} from "cjs-dom"',
+  'import {read} from "@fixture/esm-lib"',
   'export const seen = { default: lib, marker, namespaceMarker: namespace.marker, extra, sameState: lib.state === state, read: read() }',
 ].join('\n')
 

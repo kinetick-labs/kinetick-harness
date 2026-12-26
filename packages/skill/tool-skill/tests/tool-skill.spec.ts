@@ -11,9 +11,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage, type ToolCallId, type Message } from '@kinetick-labs/kh-llm'
 import type { ContextFormed, MessageSource } from '@kinetick-labs/kh-llm'
 import { createScope, type Scope } from '@kinetick-labs/kh-scope'
-import {
-  SESSION_FORMAT_VERSION, type SessionId, type SessionEvent, type UserMessage,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent, type UserMessage } from '@kinetick-labs/kh-session'
 import type { Session } from '@kinetick-labs/kh-session-store'
 import SystemPrompt, { renderPrompt } from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'

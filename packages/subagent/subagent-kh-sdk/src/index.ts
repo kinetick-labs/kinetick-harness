@@ -18,14 +18,7 @@ import z from '@deepseek-ai/schemastery'
 import type { AgentOptions } from '@kinetick-labs/kh-agent'
 import type { SubagentCapabilities, SubagentProvider, ResolvedSubagentStartRequest } from '@kinetick-labs/kh-subagent'
 import { assertPositiveFinite, NO_START_CAPABILITIES, assertUsableCwd } from '@kinetick-labs/kh-subagent'
-import {
-  DEFAULT_DISPOSE_EOF_GRACE_MS,
-  DEFAULT_DISPOSE_GRACE_MS,
-  DEFAULT_SHUTDOWN_TIMEOUT_MS,
-  sdkConfigurationFailure,
-  startSdkRun,
-  type SdkRunSpec,
-} from './run.ts'
+import { DEFAULT_DISPOSE_EOF_GRACE_MS, DEFAULT_DISPOSE_GRACE_MS, DEFAULT_SHUTDOWN_TIMEOUT_MS, sdkConfigurationFailure, startSdkRun, type SdkRunSpec } from './run.ts'
 
 export const name = 'subagent-kh-sdk'
 export const inject = ['subagents']

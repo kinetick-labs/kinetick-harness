@@ -41,9 +41,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/prepare
  */
 
-import {
-  PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef} from '@deepseek-ai/cordis-plugin-im-core'
 import type { LarkFileType } from './api/client.ts'
 import type { LarkBot } from './bot.ts'
 

@@ -333,8 +333,8 @@ export function remoteCommand(remote: RemoteDaemon): string {
   const windows = remote.shell === 'windows'
   const argv = windows ? `process.argv.push(...${JSON.stringify(args)});\n` : ''
   // A standalone ESM bundle must also run inside a destination's CommonJS package.
-  const launch = `import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+  const launch = `import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 ${argv}const source = readFileSync(process.argv[1]);
 if (createHash('sha256').update(source).digest('hex') !== ${JSON.stringify(remote.digest)}) {
   throw new Error('Execution daemon changed after bootstrap; retry the connection.');

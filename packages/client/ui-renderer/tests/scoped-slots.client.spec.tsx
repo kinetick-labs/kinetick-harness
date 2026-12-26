@@ -14,11 +14,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Context } from '@deepseek-ai/cordis'
 import type { SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
 import type {} from '@kinetick-labs/kh-client-ui-session/client'
-import {
-  SlotOwnershipError, StaleAuthorizationError,
-  type ActionsDecl, type SessionProviderComponent, type SlotEntryDef,
-  type SlotSpec, type StoreHandle, type StoredEntry,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import { SlotOwnershipError, StaleAuthorizationError, type ActionsDecl, type SessionProviderComponent, type SlotEntryDef, type SlotSpec, type StoreHandle, type StoredEntry } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
   RenderOpts, ScopedStandardSourceBinding, SlotRendererHost, SlotScopeAdapter,
   StandardSourceBinding, StoreInstanceLike,

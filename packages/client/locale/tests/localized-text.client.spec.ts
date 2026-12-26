@@ -11,9 +11,9 @@ function make() {
 describe('package text resolution', () => {
   it('keeps strings verbatim without common lookup or interpolation', () => {
     const { ctx, locale } = make()
-    ctx.effect(() => locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }), 'test: Chinese language')
+    ctx.effect(() => locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }), 'test: Chinese language')
     ctx.effect(() => locale.register('common', 'zh', { retry: 'Retry' }), 'test: common dictionary')
-    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh')
+    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); locale.setLocale('zh')
 
     expect(locale.resolveText('retry')).toBe('retry')
     expect(locale.resolveText('Hello, {name}')).toBe('Hello, {name}')
@@ -23,12 +23,12 @@ describe('package text resolution', () => {
 
   it('resolves each field in the current locale without registering map languages', () => {
     const { locale } = make()
-    locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
-    const title = { en: 'Tools', zh: '工具', ja: 'ツール' }
-    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh')
+    locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' })
+    const title = { en: 'Tools', zh: 'Tool' }
+    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); locale.setLocale('zh')
     const snapshot = locale.getSnapshot()
 
-    expect(locale.resolveText(title)).toBe('工具')
+    expect(locale.resolveText(title)).toBe('Tool')
     expect(locale.resolveText({ en: 'English description' })).toBe('English description')
     expect(locale.resolveText({ en: 'Fallback', zh: '' })).toBe('')
     expect(locale.getSnapshot()).toBe(snapshot)
@@ -44,7 +44,7 @@ describe('package text resolution', () => {
     ctx.effect(() => locale.addLanguage({ id: 'fr-CA', label: 'Français (Canada)', fallback: 'fr' }), 'test: Canadian French')
     locale.setLocale('FR-ca')
 
-    expect(locale.resolveText({ en: 'Tools', fr: 'Outils', 'fr-ca': 'Outils Québec' })).toBe('Outils Québec')
+    expect(locale.resolveText({ en: 'Tools', 'fr-ca': 'Outils Québec' })).toBe('Outils Québec')
     expect(locale.resolveText({ en: 'Tools', fr: 'Outils' })).toBe('Outils')
     expect(locale.resolveText({ en: 'Tools' })).toBe('Tools')
   })

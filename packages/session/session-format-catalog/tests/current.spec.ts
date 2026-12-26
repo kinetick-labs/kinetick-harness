@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import type { SessionFormatArtifact, SessionFormatHeader } from '@kinetick-labs/kh-session-format'
-import {
-  validateInstalledCurrentSessionArtifact,
-  validateInstalledCurrentSessionHeader,
-} from '../src/current.ts'
+import { validateInstalledCurrentSessionArtifact, validateInstalledCurrentSessionHeader } from '../src/current.ts'
 
 const currentHeader: SessionFormatHeader = {
   version: SESSION_FORMAT_VERSION,

@@ -97,7 +97,7 @@ Read these pages when the package-level contract is not enough.
 
 #### What the model sees
 
-Each injected message wraps one line in a `<system-reminder>` block. `<date>` is `YYYY-MM-DD`; `<weekday>` and `<language>` are written in the reminder language, as in `2026-11-25,星期三,,Web,中文`.
+Each injected message wraps one line in a `<system-reminder>` block. `<date>` is `YYYY-MM-DD`; `<weekday>` and `<language>` are written in the reminder language, as in `2026-11-25,WeekdayWed,,Web,Chinese`.
 
 ##### Reminder line
 

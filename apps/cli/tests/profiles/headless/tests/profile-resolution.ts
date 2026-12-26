@@ -126,7 +126,7 @@ export function testProfileResolution(mode: ExampleMode): void {
       })
       for (const [dir, version] of [[externalDir, '3.0.0'], [ancestorExternal, '9.0.0']] as const) {
         await writePackage(dir, { name: externalName, version, exports, dependencies: { [externalLeafName]: '*' } }, {
-          'index.mjs': `import { leaf } from '${externalLeafName}'\nexport const external = { version: '${version}', url: import.meta.url, leaf }`,
+          'index.mjs': `import {leaf} from '${externalLeafName}'\nexport const external = { version: '${version}', url: import.meta.url, leaf }`,
           'index.cjs': `exports.external = { version: '${version}', filename: __filename, leaf: require('${externalLeafName}').leaf }`,
         })
       }
@@ -150,7 +150,7 @@ export function testProfileResolution(mode: ExampleMode): void {
         name: 'source-package', version: '1.0.0', peerDependencies: { '@kinetick-labs/kh-tools': '*', [leafName]: '*' },
       }, {
         'src/query.mjs': [
-          "import { createRequire } from 'node:module'",
+          "import {createRequire} from 'node:module'",
           "import Tools from '@kinetick-labs/kh-tools'",
           'export { Tools as SourceTools }',
           'const require = createRequire(import.meta.url)',
@@ -181,15 +181,15 @@ export function testProfileResolution(mode: ExampleMode): void {
         kh: { profile: { bundles: ['@kinetick-labs/kh-base', '@kinetick-labs/kh-headless', bundleName] } },
       }, {
         'probe.mjs': [
-          "import { createRequire } from 'node:module'",
-          "import { getEnvironmentData } from 'node:worker_threads'",
+          "import {createRequire} from 'node:module'",
+          "import {getEnvironmentData} from 'node:worker_threads'",
           "import Tools from '@kinetick-labs/kh-tools'",
-          `import { leaf } from '${leafName}'`,
-          `import { leaf as bridgeLeaf } from '${bridgeName}'`,
-          `import { external } from '${externalName}'`,
-          `import { external as pluginExternal, PluginTools } from '${pluginName}'`,
-          `import { SourceTools, sourceToolsCjs, sourceLeafCjs, sourceLeafExplicitCjs } from '${sourceProbeName}/query.mjs'`,
-          `import { leaf as externalLeaf } from ${JSON.stringify(pathToFileURL(join(externalLeaf, 'index.mjs')).href)}`,
+          `import {leaf} from '${leafName}'`,
+          `import {leaf as bridgeLeaf} from '${bridgeName}'`,
+          `import {external} from '${externalName}'`,
+          `import {external as pluginExternal, PluginTools} from '${pluginName}'`,
+          `import {SourceTools, sourceToolsCjs, sourceLeafCjs, sourceLeafExplicitCjs} from '${sourceProbeName}/query.mjs'`,
+          `import {leaf as externalLeaf} from ${JSON.stringify(pathToFileURL(join(externalLeaf, 'index.mjs')).href)}`,
           'const require = createRequire(import.meta.url)',
           "export const inject = ['tools', 'agentLoop', 'loader']",
           'export function apply(ctx) {',

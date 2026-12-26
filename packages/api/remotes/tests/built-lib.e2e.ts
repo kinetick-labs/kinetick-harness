@@ -55,7 +55,7 @@ describe.skipIf(!requiredArtifacts)('Goal Remote built LIB chain', () => {
       agentLoopTestkit: 'packages/test-support/agent-loop-testkit/lib/index.js',
     }).map(([key, path]) => [key, artifactUrl(path)]))
     const script = `
-      import { createServer } from 'node:http'
+import {createServer} from 'node:http'
       import * as cordis from '@deepseek-ai/cordis'
       import * as zod from 'zod'
 

@@ -1,8 +1,6 @@
 /** Message store with per-chat monotonic `seq`, retention, and `ctx.im.history`. */
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  ImMessageKey, ImSourceId, type ImChat, type ImChatKey, type ImConfig, type ImHistory, type ImMessage, type ImOutcome,
-} from './api.ts'
+import { ImMessageKey, ImSourceId, type ImChat, type ImChatKey, type ImConfig, type ImHistory, type ImMessage, type ImOutcome } from './api.ts'
 import { ImError } from './error.ts'
 import { imDomain, type ImDomain, type StoredChat, type StoredEvent, type StoredMessage } from './state.ts'
 

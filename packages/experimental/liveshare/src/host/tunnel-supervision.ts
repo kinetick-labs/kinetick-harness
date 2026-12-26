@@ -27,12 +27,7 @@ import { parseViewerRequest } from '../viewer-channel.ts'
 import type { ViewerSessionMode } from './fork-policy.ts'
 import { primarySessionIdOf } from './source-sessions.ts'
 import type { PendingRelayRemoval } from './owner-persistence.ts'
-import {
-  ownerCredentialState,
-  reportedOwnerCredentialExpiry,
-  saveOwnerCredential,
-  type StoredOwnerCredential,
-} from './owner-credential-file.ts'
+import { ownerCredentialState, reportedOwnerCredentialExpiry, saveOwnerCredential, type StoredOwnerCredential } from './owner-credential-file.ts'
 import type { OwnerShare } from './owner-types.ts'
 import type { RelayAuthority } from './relay-authority.ts'
 import { normalizeRelayUrl } from './relay-url.ts'

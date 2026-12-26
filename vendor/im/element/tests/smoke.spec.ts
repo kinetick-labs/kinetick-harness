@@ -5,7 +5,7 @@
  * loads with exports, so every later rewrite of the vocabulary keeps this green.
  */
 
-import { describe, expect, it } from 'vitest'
+import {describe, expect, it} from 'vitest'
 import * as satoriElement from '@deepseek-ai/satori-element'
 
 describe('satori-element smoke', () => {

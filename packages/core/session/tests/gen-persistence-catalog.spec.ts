@@ -7,14 +7,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  annotateSurface,
-  collectEventEnvelopeTypes,
-  collectLogEvents,
-  collectSurfaceEventTypes,
-  render,
-  renderKnownEventTypes,
-} from '../../../../scripts/gen-persistence-catalog.ts'
+import { annotateSurface, collectEventEnvelopeTypes, collectLogEvents, collectSurfaceEventTypes, render, renderKnownEventTypes } from '../../../../scripts/gen-persistence-catalog.ts'
 
 /** Create a fixture scan root; `files` maps `packages/…`-relative paths to source. */
 function fixtureRoot(files: Record<string, string>): string {

@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Bundle the public entry with its internal reminder module. */
 export default defineConfig([

@@ -1,3 +1,6 @@
 - listbox "Trigger suggestions":
   - text: Commands
   - option "Compact Compact older conversation history" [selected]
+  - text: Skills
+  - option "editing-cordis-compositions Use when creating, changing, or validating an agent preset or other Cordis composition for this harness, including deciding host versus preset placement and checking that an authored preset mounts."
+  - option "cordis-composition-reference Use when writing or reading a Cordis bundle patch or agent preset for this harness and you need the Loader YAML dialect (insert, override by id, group, disabled, isolate, !!js) or the list of installable Harness plugin packages and what each provides."

@@ -1,23 +1,7 @@
-/** Original-file actions and completion feedback. */
 
-/** zh file-action labels. */
-export const zh = {
-  'menu.finder': '在 Finder 显示',
-  'menu.reveal': '在文件夹显示',
-  'menu.saveAs': '另存为…',
-  'menu.copied': '已复制',
-  'menu.copyImage': '复制图片',
-  'menu.download': '下载',
-  'menu.saveFailed': '无法保存文件，请检查源文件和目标位置后重试',
-  'menu.copyFailed': '无法复制，请检查内容是否可用后重试',
-  'menu.saved': '已保存',
-  'menu.downloadStarted': '已开始下载',
-  'menu.downloaded': '下载完成',
-  'path.revealError': '无法显示文件位置，请重试',
-} satisfies Record<string, string>
 
 /** File-action dictionary keys. */
-export type FileActionKey = keyof typeof zh
+export type FileActionKey = keyof typeof en
 
 /** en file-action labels. */
 export const en = {
@@ -33,7 +17,8 @@ export const en = {
   'menu.downloadStarted': 'Download started',
   'menu.downloaded': 'Download complete',
   'path.revealError': 'Could not show the file location. Try again.',
-} satisfies Record<FileActionKey, string>
+}
+
 
 /** ja file-action labels. */
 export const ja = {
@@ -51,6 +36,7 @@ export const ja = {
   'path.revealError': 'ファイルの場所を表示できませんでした。もう一度お試しください。',
 } satisfies Record<FileActionKey, string>
 
+
 /** es file-action labels. */
 export const es = {
   'menu.finder': 'Mostrar en Finder',
@@ -66,6 +52,7 @@ export const es = {
   'menu.downloaded': 'Descarga completada',
   'path.revealError': 'No se pudo mostrar la ubicación del archivo. Intentar otra vez.',
 } satisfies Record<FileActionKey, string>
+
 
 /** fr file-action labels. */
 export const fr = {
@@ -83,6 +70,7 @@ export const fr = {
   'path.revealError': "Impossible d'afficher l'emplacement du fichier. Essayer à nouveau.",
 } satisfies Record<FileActionKey, string>
 
+
 /** de file-action labels. */
 export const de = {
   'menu.finder': 'Im Finder anzeigen',
@@ -99,6 +87,7 @@ export const de = {
   'path.revealError': 'Der Dateispeicherort konnte nicht angezeigt werden. Versuchen Sie es erneut.',
 } satisfies Record<FileActionKey, string>
 
+
 /** ru file-action labels. */
 export const ru = {
   'menu.finder': 'Показать в Finder',
@@ -114,6 +103,7 @@ export const ru = {
   'menu.downloaded': 'Скачивание завершено',
   'path.revealError': 'Не удалось показать местоположение файла. Попробуйте еще раз.',
 } satisfies Record<FileActionKey, string>
+
 
 /** pt file-action labels. */
 export const pt = {

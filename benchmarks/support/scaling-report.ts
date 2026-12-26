@@ -17,10 +17,10 @@
  * with 4 GB and 8 GB of available memory; it does not run cases under an operating-system memory limit.
  */
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { availableParallelism, cpus } from 'node:os'
-import { join } from 'node:path'
-import { MACHINE_PROFILES, matchMachineProfile } from './machine-profiles.ts'
+import {appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {availableParallelism, cpus} from 'node:os'
+import {join} from 'node:path'
+import {MACHINE_PROFILES, matchMachineProfile} from './machine-profiles.ts'
 
 /** Directory owning `results.jsonl` and `report.html`; ignored by Git. */
 export const REPORT_DIRECTORY = join(import.meta.dirname, '..', '.kh-report')

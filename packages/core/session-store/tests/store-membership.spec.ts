@@ -3,11 +3,7 @@ import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { deepFreeze } from '@kinetick-labs/kh-util-values'
-import {
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore, { appendPluginRecord } from '@kinetick-labs/kh-session-store'

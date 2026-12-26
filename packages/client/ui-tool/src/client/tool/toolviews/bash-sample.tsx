@@ -1,21 +1,10 @@
 import { memo, useMemo } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
 import clsx from 'clsx'
-import {
-  CommandText, DisclosureRow, IconApiOutlineRegular, InspectButton, TerminalBlock, TextShimmer,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { CommandText, DisclosureRow, IconApiOutlineRegular, InspectButton, TerminalBlock, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
-import {
-  isBackgroundShellCall,
-  isSettledPersistentShellCall,
-  isSpilledShellCall,
-  localizeTerminalCardModel,
-  terminalBlockLabels,
-  terminalCardModel,
-  terminalFailed,
-  terminalExitLabel,
-} from '../models/terminal-card-model.ts'
+import { isBackgroundShellCall, isSettledPersistentShellCall, isSpilledShellCall, localizeTerminalCardModel, terminalBlockLabels, terminalCardModel, terminalFailed, terminalExitLabel } from '../models/terminal-card-model.ts'
 import { formatToolBody, toolRowModel, type ToolRowState } from '../models/tool-call-model.ts'
 import { CONVERSATION_NS as NS } from '../../locale.ts'
 import { ExitCodeBadge } from '../components/ExitCodeBadge.tsx'

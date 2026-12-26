@@ -22,9 +22,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import picomatch from 'picomatch'
 import { createNodeBuiltins, REPLACED_PREFIXES } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/builtins.ts'
-import {
-  setActiveModuleLoader, WorkerModuleLoader,
-} from '@kinetick-labs/kh-experimental-webworker-runtime/src/module-system/module-loader.ts'
+import { setActiveModuleLoader, WorkerModuleLoader } from '@kinetick-labs/kh-experimental-webworker-runtime/src/module-system/module-loader.ts'
 import { inflateImage } from '@kinetick-labs/kh-experimental-webworker-runtime/src/storage/image-gzip.ts'
 import { loadVfsImage } from '@kinetick-labs/kh-experimental-webworker-runtime/src/storage/memory.ts'
 import { setActiveVfs } from '@kinetick-labs/kh-experimental-webworker-runtime/src/storage/active.ts'

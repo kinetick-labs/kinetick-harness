@@ -3,21 +3,8 @@
 import { availableParallelism } from 'node:os'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import {
-  benchmarkNpmResolution,
-  buildRegistryIndex,
-  parsePositiveIntegerOption,
-  publishWorkspaceRange,
-  type RegistryIndex,
-} from './benchmark-npm-resolution.ts'
-import {
-  readPackageDependencyFacts,
-  readPackageDependencyState,
-  readWorkspacePackageManifests,
-  repairPackageDependencyManifest,
-  type PackageDependencyFacts,
-  type WorkspacePackageManifest,
-} from './verify-package-dependencies.ts'
+import { benchmarkNpmResolution, buildRegistryIndex, parsePositiveIntegerOption, publishWorkspaceRange, type RegistryIndex } from './benchmark-npm-resolution.ts'
+import { readPackageDependencyFacts, readPackageDependencyState, readWorkspacePackageManifests, repairPackageDependencyManifest, type PackageDependencyFacts, type WorkspacePackageManifest } from './verify-package-dependencies.ts'
 
 const TARGET_PACKAGE = '@kinetick-labs/kh'
 const CORDIS = '@deepseek-ai/cordis'

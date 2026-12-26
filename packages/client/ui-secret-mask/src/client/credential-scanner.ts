@@ -8,9 +8,7 @@
  * memoized per text across queries, so each is measured once per text.
  */
 import type { UserTextNode } from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  ADDRESS, ALNUM, ALNUM_DASH, BOUNDED, GOOGLE, KEY_BLOCK, LABEL, LOWER, PREFIXED, RUN, SCHEME, SK, UPPER_ALNUM, USER, WORD,
-} from './credential-formats.ts'
+import { ADDRESS, ALNUM, ALNUM_DASH, BOUNDED, GOOGLE, KEY_BLOCK, LABEL, LOWER, PREFIXED, RUN, SCHEME, SK, UPPER_ALNUM, USER, WORD } from './credential-formats.ts'
 import { CredentialMasks } from './credential-masks.ts'
 import type { FormatTables } from './format-tables.ts'
 

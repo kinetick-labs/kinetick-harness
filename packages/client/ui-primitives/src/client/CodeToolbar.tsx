@@ -1,7 +1,5 @@
 /** Shared language, wrapping, and clipboard controls for code cards. */
-import {
-  IconCheckOutlineRegular, IconCopyOutlineRegular, IconNowrapFillRegular, IconWrapFillRegular,
-} from './icons/index.tsx'
+import { IconCheckOutlineRegular, IconCopyOutlineRegular, IconNowrapFillRegular, IconWrapFillRegular } from './icons/index.tsx'
 import { Tooltip } from './Tooltip.tsx'
 import { supportsHighlighting } from './markdown/highlight.ts'
 import css from './CodeCard.module.css'

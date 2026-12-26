@@ -1,18 +1,7 @@
 /** Every wire helper and additive-field parser branch, exercised without a recorded frame. */
 
 import { describe, expect, it } from 'vitest'
-import {
-  LIVESHARE_OWNER_PLATFORMS,
-  parseRelayFrame,
-  parseShareAccessState,
-  parseTunnelWorkerCommand,
-  parseTunnelWorkerEvent,
-  rawText,
-  rejectedCommandShareId,
-  sendFrame,
-  unsupportedFrameRefusal,
-  viewerRequestFields,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { LIVESHARE_OWNER_PLATFORMS, parseRelayFrame, parseShareAccessState, parseTunnelWorkerCommand, parseTunnelWorkerEvent, rawText, rejectedCommandShareId, sendFrame, unsupportedFrameRefusal, viewerRequestFields } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 
 /** One registration token; the parsers accept only this UUID-v4 shape. */
 const REGISTRATION = '11111111-1111-4111-8111-111111111111'

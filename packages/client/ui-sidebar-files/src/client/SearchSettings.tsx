@@ -14,13 +14,9 @@ import { useId, useRef, useState } from 'react'
 import type { ReactNode, RefObject } from 'react'
 import clsx from 'clsx'
 import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  IconCloseOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, IconTrashOutlineRegular, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCloseOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, IconTrashOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {} from './locales.ts'
-import {
-  addRule, defaultRules, isDefaultRules, removeRule, setRuleEnabled, type ExclusionRule, type RuleInvalidReason,
-} from './search-rules.ts'
+import { addRule, defaultRules, isDefaultRules, removeRule, setRuleEnabled, type ExclusionRule, type RuleInvalidReason } from './search-rules.ts'
 import css from './FilesBody.module.css'
 
 /**

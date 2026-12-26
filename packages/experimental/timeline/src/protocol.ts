@@ -2,18 +2,7 @@ import { z } from 'zod'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { outputLanguages } from './policy.ts'
 import { CHECKPOINT_BYTES } from './checkpoint.ts'
-import {
-  annotationId,
-  annotationSchema,
-  annotationTargetSchema,
-  annotationText,
-  controlActionSchema,
-  controlDeliverySchema,
-  controlTargetSchema,
-  prioritySchema,
-  taskId,
-  treeId,
-} from './records.ts'
+import { annotationId, annotationSchema, annotationTargetSchema, annotationText, controlActionSchema, controlDeliverySchema, controlTargetSchema, prioritySchema, taskId, treeId } from './records.ts'
 
 /** Authenticated RPC channel for Timeline edits. */
 export const TIMELINE_CHANNEL = '/timeline'

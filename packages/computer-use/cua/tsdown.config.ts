@@ -1,5 +1,5 @@
 import type { UserConfig } from 'tsdown'
-import { clientBundle } from '../../client/tsdown.client.ts'
+import {clientBundle} from '../../client/tsdown.client.ts'
 
 const runtime: UserConfig[] = Object.entries({
   'runtime-group': 'lib/types/runtime-group.js',

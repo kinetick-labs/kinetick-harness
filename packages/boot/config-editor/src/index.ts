@@ -7,9 +7,7 @@ import { Context, FiberState, Service } from '@deepseek-ai/cordis'
 import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import type { Entry, EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@kinetick-labs/kh-hmr'
-import {
-  composeEntries, loadOptionalPatches, loadProfileDirectory, PROFILE_PATCH_FILENAME, readProfilePatches, reconcileProfilePatches,
-} from '@kinetick-labs/kh-app-boot'
+import { composeEntries, loadOptionalPatches, loadProfileDirectory, PROFILE_PATCH_FILENAME, readProfilePatches, reconcileProfilePatches } from '@kinetick-labs/kh-app-boot'
 import { withFileLock, writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
 import { isMap, isNode, isSeq, parseDocument, Scalar, visit, type Document, type YAMLSeq } from 'yaml'
 

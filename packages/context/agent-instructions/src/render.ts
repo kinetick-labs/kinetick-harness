@@ -5,12 +5,7 @@
  */
 
 import * as nodePath from 'node:path'
-import {
-  AGENTS_HOME_ENV,
-  DEFAULT_AGENTS_HOME_DISPLAY,
-  DEFAULT_KH_HOME_DISPLAY,
-  KH_HOME_ENV,
-} from '@kinetick-labs/kh-home-paths'
+import { AGENTS_HOME_ENV, DEFAULT_AGENTS_HOME_DISPLAY, DEFAULT_KH_HOME_DISPLAY, KH_HOME_ENV } from '@kinetick-labs/kh-home-paths'
 import type { InstructionFile, LoadedInstructionFile } from './files.ts'
 
 const SYSTEM_REMINDER_OPEN = '<system-reminder>'

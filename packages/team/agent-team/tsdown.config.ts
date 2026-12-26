@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Build the runtime as a self-contained package export. */
 export default defineConfig([

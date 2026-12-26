@@ -3,9 +3,7 @@ import { describe, expect, it } from 'vitest'
 import * as HostPlugin from '../src/index.ts'
 import { liveConfig, omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 import { plainConfig } from '../../../settings/settings/src/schema.ts'
-import {
-  Config, apply,
-} from '../src/index.ts'
+import { Config, apply } from '../src/index.ts'
 
 describe('ui-chat Host settings', () => {
   it('registers, validates, and disposes the transcript-view namespace', async () => {

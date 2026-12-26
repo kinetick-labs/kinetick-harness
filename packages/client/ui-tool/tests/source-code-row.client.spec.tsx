@@ -8,7 +8,7 @@ import { makeTranslate, SlotTestRuntime } from '@kinetick-labs/kh-client-test-ru
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type { ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
-import { en, zh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
+import { en } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import type { AttachmentId, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -56,7 +56,7 @@ describe('SourceCodeRow', () => {
     const runtime = await SlotTestRuntime.create()
     onTestFinished(() => runtime.dispose())
     const locale = new LocaleRuntime(runtime.ctx)
-    locale.register('conversation', { en, zh })
+    locale.register('conversation', { en })
     runtime.ctx.provide('locale', locale)
     runtime.slots.installLocale(locale)
     const fiber = await runtime.mount(sourceCodeToolview)

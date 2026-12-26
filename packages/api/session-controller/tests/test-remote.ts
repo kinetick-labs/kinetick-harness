@@ -17,28 +17,13 @@ import type {
 import type { Session, SessionEvent, SessionHeader, SessionHeaderMeta, SessionId } from '@kinetick-labs/kh-session'
 import type { SessionObservation } from '@kinetick-labs/kh-session-query'
 import type { SessionProjectionsValue } from '../src/types.ts'
-import {
-  SessionPersistenceNotFoundError,
-  type SessionPersistenceRevision,
-  SessionReadOnlyError,
-  type SessionAccess,
-  type SessionHandle,
-  type SessionHandleReadOptions,
-  type SessionPersistenceListOptions,
-  type SessionPersistenceOpenOptions,
-  type SessionPersistenceSnapshot,
-  type SessionPersistenceStatOptions,
-} from '@kinetick-labs/kh-session-persistence'
+import { SessionPersistenceNotFoundError, type SessionPersistenceRevision, SessionReadOnlyError, type SessionAccess, type SessionHandle, type SessionHandleReadOptions, type SessionPersistenceListOptions, type SessionPersistenceOpenOptions, type SessionPersistenceSnapshot, type SessionPersistenceStatOptions } from '@kinetick-labs/kh-session-persistence'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionQueryEngine from '@kinetick-labs/kh-session-query'
 import { vi } from 'vitest'
-import {
-  RemoteError,
-  remoteErrorOf,
-  type RemoteResult,
-} from '@kinetick-labs/kh-typert-protocol'
+import { RemoteError, remoteErrorOf, type RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
 import SessionController from '../src/index.ts'
 import type {

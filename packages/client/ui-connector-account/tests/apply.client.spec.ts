@@ -8,9 +8,7 @@ import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { RemoteError, type RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import { expect, it, onTestFinished, vi } from 'vitest'
-import {
-  ConnectorAccountActivationEntry, ConnectorAccountBadgeEntry, ConnectorAccountSectionEntry, ConnectorAccountToastEntry,
-} from '../src/client/components.tsx'
+import { ConnectorAccountActivationEntry, ConnectorAccountBadgeEntry, ConnectorAccountSectionEntry, ConnectorAccountToastEntry } from '../src/client/components.tsx'
 import { NS } from '../src/client/locales.ts'
 import { apply, inject } from '../src/client/index.ts'
 import type { ConnectorAccountFace, ConnectorBundleAccountFace } from '../src/client/types.ts'
@@ -125,7 +123,7 @@ it('shows one tag and one notice entry for the page and each bundle\'s section a
   expect(faceOf(badge).hooks.connectorAccounts).toBe(face.hooks.connectorAccounts)
   expect(faceOf(toast).hooks.connectorAccounts).toBe(face.hooks.connectorAccounts)
   expect([...face.hooks.connectorAccounts.getSnapshot().accounts.keys()]).toEqual([FIXTURE, OTHER, 'mcp:custom'])
-  expect(face.resolveText({ en: 'Connected', zh: '已连接' })).toBe('Connected')
+  expect(face.resolveText({ en: 'Connected', zh: 'Connected' })).toBe('Connected')
   expect(await face.start(FIXTURE, 'connect')).toEqual({ ok: true, value: OP })
   expect(b.start).toHaveBeenCalledWith(FIXTURE, 'connect')
   expect(await face.cancel(FIXTURE, OP)).toEqual({ ok: true, value: undefined })

@@ -1,13 +1,6 @@
 import { useCallback, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
-import {
-  Button,
-  IconPlusOutlineRegular,
-  IconQuestionOutlineRegular,
-  IconTrashOutlineRegular,
-  Switch,
-  Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconPlusOutlineRegular, IconQuestionOutlineRegular, IconTrashOutlineRegular, Switch, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot, PropsStore } from '@kinetick-labs/kh-client-store'
 import type { ConfigFormSnapshot } from '@kinetick-labs/kh-client-ui-settings/client'
@@ -15,15 +8,7 @@ import type { Config } from '../config.ts'
 import defaults from '../defaults.ts'
 import type { createSettingsStore } from './store.ts'
 import { formatPeriod, reportPeriods, validReportPeriods } from '../periods.ts'
-import {
-  HISTORY_MS,
-  languages,
-  languageText,
-  outputLanguages,
-  MINUTE_MS,
-  PROMPT_LIMIT,
-  progressPrecisions,
-} from '../policy.ts'
+import { HISTORY_MS, languages, languageText, outputLanguages, MINUTE_MS, PROMPT_LIMIT, progressPrecisions } from '../policy.ts'
 
 export type EditableSettings = Pick<
   Config,

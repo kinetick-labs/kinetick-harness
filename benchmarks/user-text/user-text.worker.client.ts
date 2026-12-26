@@ -1,18 +1,18 @@
 /** Compiled worker for sent-user-text evaluation cost and allocation with and without the credential matcher. */
 
-import { PerformanceObserver, performance } from 'node:perf_hooks'
-import { getHeapSpaceStatistics } from 'node:v8'
-import { Context } from '@deepseek-ai/cordis'
+import {PerformanceObserver, performance} from 'node:perf_hooks'
+import {getHeapSpaceStatistics} from 'node:v8'
+import {Context} from '@deepseek-ai/cordis'
 import type { UserTextFacts, UserTextRule, UserTextTransformContext } from '@kinetick-labs/kh-client-ui-conversation/client'
 // These Client-only UserText modules have no plain-Node package export and are compiled into this worker.
-import { UserTextRegistry } from '../../packages/client/ui-conversation/src/client/conversation/user-text-registry.ts'
-import { sessionReferenceRule } from '../../packages/client/ui-conversation/src/client/user-text/session-reference-rule.ts'
-import { collapseWhitespaceRule, trimWhitespaceRule } from '../../packages/client/ui-conversation/src/client/user-text/whitespace-rules.ts'
-import { fileReferenceRule, folderReferenceRule } from '../../packages/client/ui-reference/src/client/user-text-rules.ts'
-import { skillReferenceRule } from '../../packages/client/ui-skill/src/client/user-text-rules.ts'
-import { goalCommandReferenceRule } from '../../packages/client/ui-goal/src/client/user-text-rules.ts'
-import { createSecretRule } from '../../packages/client/ui-secret-mask/src/client/secret-rule.ts'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
+import {UserTextRegistry} from '../../packages/client/ui-conversation/src/client/conversation/user-text-registry.ts'
+import {sessionReferenceRule} from '../../packages/client/ui-conversation/src/client/user-text/session-reference-rule.ts'
+import {collapseWhitespaceRule, trimWhitespaceRule} from '../../packages/client/ui-conversation/src/client/user-text/whitespace-rules.ts'
+import {fileReferenceRule, folderReferenceRule} from '../../packages/client/ui-reference/src/client/user-text-rules.ts'
+import {skillReferenceRule} from '../../packages/client/ui-skill/src/client/user-text-rules.ts'
+import {goalCommandReferenceRule} from '../../packages/client/ui-goal/src/client/user-text-rules.ts'
+import {createSecretRule} from '../../packages/client/ui-secret-mask/src/client/secret-rule.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
 
 /** What a workload contains: no credential, real credentials, or input shaped against one format. */
 export type UserTextWorkloadGroup = 'unmatched' | 'matched' | 'adversarial'
@@ -77,20 +77,20 @@ const BASE_RULES: readonly UserTextRule[] = [
   goalCommandReferenceRule, collapseWhitespaceRule, trimWhitespaceRule,
 ]
 /** Facts a sent message bubble supplies. */
-const FACTS: Readonly<Partial<UserTextFacts>> = { sessionLabels: ['会话一'], skillNames: ['plan', 'review'] }
+const FACTS: Readonly<Partial<UserTextFacts>> = { sessionLabels: ['SessionsMon'], skillNames: ['plan', 'review'] }
 
 const KIB = 1024
 /** Exercise each workload's code paths before measuring sub-millisecond baseline evaluations. */
 const WARMUP_PAIRS = 10
 /** Base batch size; half-sized scaling inputs use twice as many evaluations. */
 const SINGLE_DOCUMENT_EVALUATIONS = 20
-const PROSE = '帮我看看这个函数为什么慢，顺便把 README 也更新一下。The quick brown fox jumps over the lazy dog, 1234 times. '
+const PROSE = 'Check why this function is slow for me, and also README alsoUpdatedMondown.The quick brown fox jumps over the lazy dog, 1234 times. '
 const CODE = 'const value = await fetch(`https://api.example.com/v1/items?id=${id}`); if (!value.ok) throw new Error("bad: " + value.status);\n'
 const BASE64 = 'QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVphYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NTY3ODkrLw'
 const MARKDOWN = [
-  '## 安装与配置', '', '- 运行 `pnpm install`，然后执行 `pnpm run build`。',
-  '- 详见 [文档](https://example.com/docs/setup?ref=readme#install)。', '',
-  '| 选项 | 默认值 | 说明 |', '|---|---|---|', '| `timeout` | 30s | 请求超时 |', '| `retries` | 3 | 失败重试次数 |', '',
+  '## Install and Configuration', '', '- Run `pnpm install`, then execute `pnpm run build`.',
+  '- See [documentation](https://example.com/docs/setup?ref=readme#install)。', '',
+  '| Options | DefaultValue | Instructions |', '|---|---|---|', '| `timeout` | 30s | Request Timeout |', '| `retries` | 3 | FailedRetry count |', '',
   '```ts', "const client = createClient({ baseUrl: 'https://api.example.com/v1', timeout: 30_000 })", '```', '', '',
 ].join('\n')
 const LOG = '2026-10-11T12:00:00.123Z INFO  [worker-3] GET https://api.example.com/v1/items?id=1234&page=2 200 12ms '
@@ -101,8 +101,8 @@ const SHELL = 'pnpm --filter @kinetick-labs/kh-client-ui-secret-mask run test --
   + ' && git push origin feat/user-text-secret-mask\n'
 /** Ordinary message fragments: prose, references, a slash skill, a URL without credentials, and code. */
 const MESSAGE_PARTS = [
-  PROSE, '参照 @src/app/main.ts 修复一下', ' /plan 先列计划', ' 见 https://example.com/docs/a?b=c#d ',
-  '`const total = items.reduce((a, b) => a + b, 0)`', ' 然后跑 pnpm run test -- --watch=false。',
+  PROSE, 'Refer to @src/app/main.ts repairMondown', ' /plan firstcolumnPlan', ' see https://example.com/docs/a?b=c#d ',
+  '`const total = items.reduce((a, b) => a + b, 0)`', ' Then run pnpm run test -- --watch=false.',
 ] as const
 
 const fill = (unit: string, characters: number): string => unit.repeat(Math.ceil(characters / unit.length)).slice(0, characters)
@@ -131,7 +131,7 @@ function messages(count: number): string[] {
 /** Ordinary 200-character messages, each carrying one credential whole. */
 function credentialMessages(count: number, credential: string): string[] {
   return Array.from({ length: count }, (_, index) => {
-    const head = `${String(index)} 帮我看看这个配置能不能用：`
+    const head = `${String(index)} Check if this configuration works for me:`
     const tail = `，${MESSAGE_PARTS[index % MESSAGE_PARTS.length]!}${PROSE}`
     return head + credential + tail.slice(0, Math.max(0, 200 - head.length - credential.length))
   })

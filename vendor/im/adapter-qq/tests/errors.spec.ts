@@ -2,9 +2,9 @@
  * Error classification of : the platform code table, the `304…` quota family, HTTP-status fallbacks and the
  * `published` verdict that kh-im receipts depend on.
  */
-import { describe, expect, it } from 'vitest'
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { classify, ruleFor, QQ_ERRORS, QqApiError } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+import {describe, expect, it} from 'vitest'
+import {PlatformError} from '@deepseek-ai/cordis-plugin-im-core'
+import {classify, ruleFor, QQ_ERRORS, QqApiError} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
 
 /** A QqApiError as the REST client raises one. */
 function apiError(code: number | undefined, status: number | undefined = 400) {
@@ -67,11 +67,11 @@ describe('QQ error table', () => {
   it('keeps the platform sentence for a code the table does not list', () => {
     // The client put the platform's code and text into the error; an unlisted code must reach the operator with them
     // instead of behind the anonymous status rule.
-    const sentence = 'POST /v2/groups/G/messages answered 400 (code 40034111: 主动消息失败, 无权限)'
+    const sentence = 'POST /v2/groups/G/messages answered 400 (code 40034111: ActiveMessageFailed, NonePermission)'
     const error = classify(new QqApiError(sentence, {
       code: 40034111,
       status: 400,
-      body: { code: 40034111, message: '主动消息失败, 无权限' },
+      body: { code: 40034111, message: 'ActiveMessageFailed, NonePermission' },
     }))
     expect(error.kind).toBe('invalid')
     expect(error.code).toBe(40034111)

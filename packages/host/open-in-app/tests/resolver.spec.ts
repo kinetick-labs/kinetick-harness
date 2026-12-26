@@ -11,11 +11,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { NativeCommandRunner } from '@kinetick-labs/kh-native-command'
 import { OPEN_IN_APP_CATALOG, type OpenInAppApp } from '../src/catalog.ts'
-import {
-  execCommand, launchDetachedApp, launchResolved, parseDesktopEntry, parseRegistryDump, resolveInternals,
-  resolveLaunch, resolveOpenInAppApps, xdgDataDirectories,
-  type OpenInAppInternals, type OpenInAppLauncher, type OpenInAppResolvedLaunch,
-} from '../src/resolver.ts'
+import { execCommand, launchDetachedApp, launchResolved, parseDesktopEntry, parseRegistryDump, resolveInternals, resolveLaunch, resolveOpenInAppApps, xdgDataDirectories, type OpenInAppInternals, type OpenInAppLauncher, type OpenInAppResolvedLaunch } from '../src/resolver.ts'
 
 const TIMEOUT_MS = 5_000
 
@@ -469,7 +465,7 @@ describe('registry and desktop parsing', () => {
     const dump = [
       'ignored preamble',
       'HKEY_CURRENT_USER\\...\\App Paths\\Code.exe',
-      '    (默认)    REG_SZ    C:\\Code.exe',
+      '    (Default)    REG_SZ    C:\\Code.exe',
       '    Path    REG_EXPAND_SZ    %LOCALAPPDATA%\\Code',
       '    Flags    REG_DWORD    0x1',
       '',

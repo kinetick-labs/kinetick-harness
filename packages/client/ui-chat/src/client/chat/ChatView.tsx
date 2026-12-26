@@ -7,10 +7,7 @@ import type {
 } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { InboxState } from '@kinetick-labs/kh-agent/types'
 import type { PendingSubmission } from '@kinetick-labs/kh-api-session-controller/client'
-import {
-  Button, FenceCodeBlock, IconChevronDownOutlineRegular, MarkdownDelegateProvider, Modal,
-  type MarkdownDelegateFenceInfo, type MarkdownMenuTarget,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, FenceCodeBlock, IconChevronDownOutlineRegular, MarkdownDelegateProvider, Modal, type MarkdownDelegateFenceInfo, type MarkdownMenuTarget } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { isAtOrOutside } from '../contract/group-tree.ts'
 import type { ChatFlowHookContext, ChatViewSlotProps, OpenFileOptions } from '../contract/slots.ts'
 import type { ChatSnapshot } from '../contract/snapshot.ts'

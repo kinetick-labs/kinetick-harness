@@ -4,26 +4,24 @@ import type {} from '@kinetick-labs/kh-client-ui-slots/client'
 /** Dictionary namespace of the shared account copy. */
 export const NS = 'connectorAccount'
 
-/** Chinese dictionary and key source. */
-export const zh = {
-  close: '关闭',
-  'action.cancel': '取消',
-  'activation.later': '稍后',
-  'failure.details': '排障信息：{details}',
-  'notice.action-failed': '操作未完成，请重试',
-}
-
 /** Every key the shared account surfaces translate. */
-export type ConnectorAccountKey = keyof typeof zh
+export type ConnectorAccountKey = keyof typeof en
 
 /** English dictionary. */
-export const en: Record<ConnectorAccountKey, string> = {
+export const en = {
   close: 'Close',
   'action.cancel': 'Cancel',
   'activation.later': 'Later',
   'failure.details': 'Diagnostic: {details}',
   'notice.action-failed': 'The action did not finish. Try again.',
 }
+
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
+  interface LocaleNamespaceMap {
+    connectorAccount: ConnectorAccountKey
+  }
+}
+
 
 /** Japanese dictionary. */
 export const ja: Record<ConnectorAccountKey, string> = {
@@ -34,6 +32,7 @@ export const ja: Record<ConnectorAccountKey, string> = {
   'notice.action-failed': '操作が完了しませんでした。もう一度お試しください。',
 }
 
+
 /** Spanish dictionary. */
 export const es: Record<ConnectorAccountKey, string> = {
   close: 'Cerrar',
@@ -42,6 +41,7 @@ export const es: Record<ConnectorAccountKey, string> = {
   'failure.details': 'Diagnóstico: {details}',
   'notice.action-failed': 'La acción no se completó. Inténtelo de nuevo.',
 }
+
 
 /** French dictionary. */
 export const fr: Record<ConnectorAccountKey, string> = {
@@ -52,6 +52,7 @@ export const fr: Record<ConnectorAccountKey, string> = {
   'notice.action-failed': 'L’action n’a pas abouti. Réessayez.',
 }
 
+
 /** German dictionary. */
 export const de: Record<ConnectorAccountKey, string> = {
   close: 'Schließen',
@@ -60,6 +61,7 @@ export const de: Record<ConnectorAccountKey, string> = {
   'failure.details': 'Diagnose: {details}',
   'notice.action-failed': 'Die Aktion wurde nicht abgeschlossen. Versuchen Sie es erneut.',
 }
+
 
 /** Russian dictionary. */
 export const ru: Record<ConnectorAccountKey, string> = {
@@ -70,6 +72,7 @@ export const ru: Record<ConnectorAccountKey, string> = {
   'notice.action-failed': 'Действие не завершено. Повторите попытку.',
 }
 
+
 /** Portuguese dictionary. */
 export const pt: Record<ConnectorAccountKey, string> = {
   close: 'Fechar',
@@ -77,10 +80,4 @@ export const pt: Record<ConnectorAccountKey, string> = {
   'activation.later': 'Mais tarde',
   'failure.details': 'Diagnóstico: {details}',
   'notice.action-failed': 'A ação não foi concluída. Tente novamente.',
-}
-
-declare module '@kinetick-labs/kh-client-ui-slots/client' {
-  interface LocaleNamespaceMap {
-    connectorAccount: ConnectorAccountKey
-  }
 }

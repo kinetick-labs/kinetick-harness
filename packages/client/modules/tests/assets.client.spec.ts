@@ -1,16 +1,7 @@
 /** Package-asset format: media types, content revisions, revisioned file names, and document-relative references. */
 
 import { describe, expect, it } from 'vitest'
-import {
-  PACKAGE_ASSET_EXPORT,
-  PACKAGE_ASSET_EXPORT_TARGET,
-  PACKAGE_ASSET_FILES_ENTRY,
-  PACKAGE_ASSET_SEGMENT,
-  packageAssetMediaType,
-  packageAssetReference,
-  packageAssetRevision,
-  packageAssetRevisionedPath,
-} from '../src/assets.ts'
+import { PACKAGE_ASSET_EXPORT, PACKAGE_ASSET_EXPORT_TARGET, PACKAGE_ASSET_FILES_ENTRY, PACKAGE_ASSET_SEGMENT, packageAssetMediaType, packageAssetReference, packageAssetRevision, packageAssetRevisionedPath } from '../src/assets.ts'
 
 describe('packageAssetMediaType', () => {
   it.each([

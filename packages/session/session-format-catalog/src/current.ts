@@ -1,9 +1,6 @@
 /** Current installed Session validation used after vocabulary-aware format restoration. */
 
-import {
-  SESSION_FORMAT_VERSION,
-  SessionLogOffset,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import { validateSessionLog } from '@kinetick-labs/kh-session-store'
 import type { SessionFormatArtifact, SessionFormatHeader } from '@kinetick-labs/kh-session-format'

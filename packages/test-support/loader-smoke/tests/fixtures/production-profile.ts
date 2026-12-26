@@ -8,15 +8,7 @@ import { homedir } from 'node:os'
 import type { Context } from '@deepseek-ai/cordis'
 import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import type { PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import {
-  boot,
-  createRuntimeResolution,
-  loadOverlayPatches,
-  loadProfile,
-  PluginPackages,
-  type ProfileContext,
-  type ProfileLayer,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, createRuntimeResolution, loadOverlayPatches, loadProfile, PluginPackages, type ProfileContext, type ProfileLayer } from '@kinetick-labs/kh-app-boot'
 
 const installAnchor = fileURLToPath(new URL('../../../../../apps/cli/package.json', import.meta.url))
 

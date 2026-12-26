@@ -21,7 +21,7 @@ it('mounts, requests, and cancels pairing from the source-launched classic scrip
   // The kh source launcher applies tsx name preservation that Vitest's transform does not.
   const entry = pathToFileURL(resolve(import.meta.dirname, '../src/anonymous/index.ts')).href
   const generated = spawnSync(process.execPath, ['--import', 'tsx/esm', '--input-type=module', '--eval',
-    `import { renderPairingScript } from ${JSON.stringify(entry)}; process.stdout.write(renderPairingScript(${JSON.stringify(recovery)}))`,
+    `import {renderPairingScript} from ${JSON.stringify(entry)}; process.stdout.write(renderPairingScript(${JSON.stringify(recovery)}))`,
   ], { encoding: 'utf8', timeout: task.timeout })
   expect(generated.error).toBeUndefined()
   expect(generated.signal).toBeNull()

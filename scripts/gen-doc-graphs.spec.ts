@@ -49,7 +49,7 @@ const FIXTURE: Record<string, string> = {
   // const is a value-position reference, so the proof fails and the global
   // fallback must find the cross-file call in pkgb.
   'packages/fix/pkga/src/index.ts': [
-    "import { EventsService } from '../../../../vendor/cordis/src/events.ts'",
+    "import {EventsService} from '../../../../vendor/cordis/src/events.ts'",
     'declare const events: EventsService',
     "function fireLocal(args: [string]): void { void events.dispatch('emit', args) }",
     "fireLocal(['pkga/local-event'])",
@@ -58,7 +58,7 @@ const FIXTURE: Record<string, string> = {
     '',
   ].join('\n'),
   'packages/fix/pkgb/src/index.ts': [
-    "import { aliased } from '../../pkga/src/index.ts'",
+    "import {aliased} from '../../pkga/src/index.ts'",
     "aliased(['pkgb/aliased-event'])",
     '',
   ].join('\n'),
@@ -72,13 +72,13 @@ const FIXTURE: Record<string, string> = {
     "function scriptFire(args: [string]): void { void gEvents.dispatch('emit', args) }\n",
   'packages/fix/pkgc/src/caller.ts': "scriptFire(['pkgc/script-event'])\n",
   'packages/fix/bailtypes/src/receiver.ts': [
-    "import { Context } from '../../../../vendor/cordis/src/context.ts'",
+    "import {Context} from '../../../../vendor/cordis/src/context.ts'",
     'export declare const application: Context',
     "export declare const event: 'bail/union-a' | 'bail/union-b'",
     '',
   ].join('\n'),
   'packages/fix/bailcalls/src/index.ts': [
-    "import { application as receiver, event } from '../../bailtypes/src/receiver.ts'",
+    "import {application as receiver, event} from '../../bailtypes/src/receiver.ts'",
     "receiver.bail('bail/direct')",
     "receiver.bail({}, 'bail/scoped')",
     'receiver.bail(event)',

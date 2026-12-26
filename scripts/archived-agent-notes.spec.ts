@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  extendArchiveManifest,
-  parseArchiveManifest,
-  renderArchiveManifest,
-  validateArchiveArtifacts,
-  validateArchiveManifestExtension,
-  type ArchiveManifest,
-} from './archived-agent-notes.ts'
+import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, validateArchiveArtifacts, validateArchiveManifestExtension, type ArchiveManifest } from './archived-agent-notes.ts'
 import { isArchivedAgentNotePath } from './repo-files.ts'
 
 function fixture(): Map<string, Buffer> {
@@ -25,7 +18,7 @@ describe('archived Agent Notes', () => {
     expect(validateArchiveArtifacts(fixture())).toEqual([])
   })
 
-  it.each(['# Agent Note：示例', '# Historical decision'])('preserves historical formatting: %s', (title) => {
+  it.each(['# Agent Note: example', '# Historical decision'])('preserves historical formatting: %s', (title) => {
     const artifacts = fixture()
     artifacts.set('process/2026-07-26-example.md', Buffer.from(`${title}\nStatus: implemented\nArchived: 2026-07-26\n\n## Problem\n\nExample.\n`))
     expect(validateArchiveArtifacts(artifacts)).toEqual([])
@@ -44,7 +37,7 @@ describe('archived Agent Notes', () => {
 
   it('rejects Chinese siblings and invalid archive headers', () => {
     const artifacts = fixture()
-    artifacts.set('process/2026-07-26-example.zh.md', Buffer.from('# 示例\n'))
+    artifacts.set('process/2026-07-26-example.zh.md', Buffer.from('# Example\n'))
     artifacts.set(
       'process/2026-07-26-example.md',
       Buffer.from('# Agent Note: Example\n\nStatus: proposed\nArchived: yesterday\n'),

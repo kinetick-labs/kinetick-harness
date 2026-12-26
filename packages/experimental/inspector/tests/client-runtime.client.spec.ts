@@ -7,9 +7,7 @@ import type {
   ClientRuntimeRequestFrame,
   ClientRuntimeResult,
 } from '../src/shared/bridge/messages/runtime/index.ts'
-import {
-  inspectorId,
-} from '../src/shared/bridge/ids.ts'
+import { inspectorId } from '../src/shared/bridge/ids.ts'
 
 const sourceId = inspectorId<'InspectorSourceId'>('client-test', 'sourceId')
 const generation = inspectorId<'InspectorSourceGeneration'>('generation-test', 'generation')

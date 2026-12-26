@@ -12,12 +12,7 @@
 import { useCallback, useEffect, useId, useRef, type MouseEvent } from 'react'
 import clsx from 'clsx'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  HoverCard, IconArchiveOutlineRegular, MarqueeText,
-  IconFolderCloseRegular, IconFolderOpenRegular,
-  IconNewChatOutlineRegular, IconPinFillRegular,
-  IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, relativeTime, StateDot, Tooltip, useHoverMarquee, useRowDragPreview,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { HoverCard, IconArchiveOutlineRegular, MarqueeText, IconFolderCloseRegular, IconFolderOpenRegular, IconNewChatOutlineRegular, IconPinFillRegular, IconTriangleRightFillRegular, IconUnarchiveOutlineRegular, relativeTime, StateDot, Tooltip, useHoverMarquee, useRowDragPreview } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ShortcutCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
 import type { StateDotState } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { abbreviateHomePath } from '@kinetick-labs/kh-util-workspace-path'
@@ -58,7 +53,7 @@ function displayTitle(node: SessionNode, t: RowTranslate): string {
   return node.blank ? t('session.new') : (node.title || t('session.untitled'))
 }
 
-/** Localized compact relative time ("刚刚"/"5分钟" in zh, "now"/"5min" in en). */
+/** Localized compact relative time ("now" / "5min" in English). */
 function timeLabel(updatedAt: number, now: number, t: RowTranslate): string {
   const { unit, n } = relativeTime(updatedAt, now)
   return unit === 'now' ? t('time.now') : t(`time.${unit}`, { n })

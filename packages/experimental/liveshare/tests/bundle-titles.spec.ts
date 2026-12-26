@@ -5,7 +5,7 @@ describe('bundleTitleMap', () => {
   it('maps a component row to its bundle identity and marks profile bundles as core', () => {
     const bundles: BundleTitleBundle[] = [
       { name: '@kinetick-labs/kh-base', meta: { title: 'KH' }, rows: [{ moduleName: '@fixture/base-component' }] },
-      { name: '@fixture/forge-bundle', meta: { title: { zh: '变更请求与工作树', en: 'Change requests' } },
+      { name: '@fixture/forge-bundle', meta: { title: { en: 'Change requests' } },
         rows: [{ moduleName: '@kinetick-labs/kh-experimental-client-ui-forge' }] },
     ]
     const titles = bundleTitleMap(bundles)
@@ -17,7 +17,7 @@ describe('bundleTitleMap', () => {
     expect(titles.get('@kinetick-labs/kh-experimental-client-ui-forge')).toEqual({
       name: '@fixture/forge-bundle',
       core: false,
-      titles: { zh: '变更请求与工作树', en: 'Change requests' },
+      titles: { en: 'Change requests' },
     })
   })
 
@@ -72,7 +72,7 @@ describe('bundleTitleMap', () => {
 
   it('keeps only the non-empty string entries of a localized title and drops one left with none', () => {
     const titles = bundleTitleMap([
-      { name: '@fixture/mixed-title', meta: { title: { en: 'Mixed', zh: '' } }, rows: [{ moduleName: '@fixture/mixed' }] },
+      { name: '@fixture/mixed-title', meta: { title: { en: 'Mixed' } }, rows: [{ moduleName: '@fixture/mixed' }] },
       { name: '@fixture/unusable-title', meta: { title: { zh: 3 } }, rows: [{ moduleName: '@fixture/unusable' }] },
     ])
     expect(titles.get('@fixture/mixed')).toEqual({

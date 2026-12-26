@@ -3,29 +3,11 @@ import type { Context } from '@deepseek-ai/cordis'
 import { fixtureRestored, fixtureSession } from './fixtures.ts'
 import { describe, expect, it } from 'vitest'
 import type { SessionEvent, SurfaceEvent, SurfaceEventType } from '@kinetick-labs/kh-session'
-import {
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  snapshotSessionEvent,
-  isAppendSurfaceEvent,
-  isReplacementSurfaceEvent,
-  isSurfaceEligibleType,
-  isSurfaceEvent,
-} from '@kinetick-labs/kh-session'
+import { type SessionId, SessionLogOffset, SessionSeq, snapshotSessionEvent, isAppendSurfaceEvent, isReplacementSurfaceEvent, isSurfaceEligibleType, isSurfaceEvent } from '@kinetick-labs/kh-session'
 import { Session, foldSurface } from '@kinetick-labs/kh-session-store'
 import { SurfaceManager } from '../src/surface.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  type MessageId,
-  type ToolCallId,
-  createMessage,
-  createDeveloperMessage,
-  createSystemMessage,
-  createToolResultMessage,
-  createUserMessage,
-  freezeMessage,
-} from '@kinetick-labs/kh-llm'
+import { type MessageId, type ToolCallId, createMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, freezeMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed, MessageSource } from '@kinetick-labs/kh-llm'
 
 declare module '@kinetick-labs/kh-llm' {

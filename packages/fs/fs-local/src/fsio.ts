@@ -11,10 +11,7 @@ import * as path from 'node:path'
 import { basename } from 'node:path'
 import { homedir } from 'node:os'
 import { FsError, type FsTargetKey, fsErrorFromErrno } from '@kinetick-labs/kh-fs'
-import {
-  fileOperation, fileOperationError,
-  type FileOperationHooks, type FileOperationRequest, type FileOperationResults,
-} from '@kinetick-labs/kh-util-file-operations'
+import { fileOperation, fileOperationError, type FileOperationHooks, type FileOperationRequest, type FileOperationResults } from '@kinetick-labs/kh-util-file-operations'
 import { copyFileDaclWin32, replaceFileWin32 } from './win32.ts'
 
 /** A resolved local path: the absolute path shown to callers and its realpath identity. */

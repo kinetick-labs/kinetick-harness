@@ -1,9 +1,5 @@
 import { SessionFormatError, SessionFormatUnsupportedMigrationError } from './error.ts'
-import {
-  snapshotSessionFormatHeader,
-  sessionFormatCount,
-  sessionFormatVersion,
-} from './json.ts'
+import { snapshotSessionFormatHeader, sessionFormatCount, sessionFormatVersion } from './json.ts'
 import type {
   SessionFormatChain,
   SessionFormatChainOptions,

@@ -10,10 +10,7 @@ import { describe, expect, it, vi } from 'vitest'
 import koffi from 'koffi'
 
 import { Win32Error } from '@kinetick-labs/kh-win32-process'
-import {
-  allocBytes, decodePtrAt, getTempPath,
-  isInvalidHandle, sameSidAt,
-} from '../src/ffi.ts'
+import { allocBytes, decodePtrAt, getTempPath, isInvalidHandle, sameSidAt } from '../src/ffi.ts'
 import type { NativePtr, Win32Bindings } from '../src/ffi.ts'
 import * as abi from '../src/win32-abi.ts'
 

@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Build the package root as a self-contained bundle. */
 export default defineConfig([

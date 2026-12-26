@@ -2,9 +2,7 @@
 import { memo } from 'react'
 import type {} from '@kinetick-labs/kh-client-ui-chat/client'
 import type { PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  IconCheckOutlineRegular, IconCopyOutlineRegular, Tooltip, UserMessageBubble, useClipboardCopy,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, IconCopyOutlineRegular, Tooltip, UserMessageBubble, useClipboardCopy } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { QuestionReplyData } from './question-reply.ts'
 import { replyAnswerValues, replyClipboardText } from './question-reply.ts'
 import css from './QuestionReplyView.module.css'

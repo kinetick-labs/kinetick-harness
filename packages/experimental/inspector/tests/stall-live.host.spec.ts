@@ -1,9 +1,7 @@
 /** Stall limits replaced on a running Inspector: a real Worker profiler started, reconfigured, and stopped by the Host. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  resolveInspectorOptions, startInspector, type InspectorHandle, type InspectorOptions,
-} from '../src/host/bridge/controller.ts'
+import { resolveInspectorOptions, startInspector, type InspectorHandle, type InspectorOptions } from '../src/host/bridge/controller.ts'
 import { createInspectorService } from '../src/shared/service.ts'
 import type { StallProfileSummary } from '../src/shared/stalls.ts'
 import { stallProfilePath, WORKER_STALL_PROFILE_PREFIX } from '../src/shared/web.ts'

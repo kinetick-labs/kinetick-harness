@@ -3,11 +3,7 @@
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ConfigForm } from '@kinetick-labs/kh-client-ui-settings/client'
 import type { CollapseTiming, FoldedReplies } from './presentation-policy.ts'
-import {
-  COLLAPSE_TIMING_FIELD, DEFAULT_COLLAPSE_TIMING, DEFAULT_FOLDED_REPLIES, FOLDED_REPLIES_FIELD,
-  DEFAULT_TRANSCRIPT_VIEW_MODE, LEGACY_TRANSCRIPT_VIEW_MODE, LEGACY_EXPANDED_TRANSCRIPT_VIEW_MODE, TRANSCRIPT_VIEW_FIELD,
-  type ChatSettings, type TranscriptViewMode,
-} from '../chat-settings.ts'
+import { COLLAPSE_TIMING_FIELD, DEFAULT_COLLAPSE_TIMING, DEFAULT_FOLDED_REPLIES, FOLDED_REPLIES_FIELD, DEFAULT_TRANSCRIPT_VIEW_MODE, LEGACY_TRANSCRIPT_VIEW_MODE, LEGACY_EXPANDED_TRANSCRIPT_VIEW_MODE, TRANSCRIPT_VIEW_FIELD, type ChatSettings, type TranscriptViewMode } from '../chat-settings.ts'
 
 /** Live work-details preference consumed by Chat and its Settings row. */
 export class TranscriptViewPolicy {

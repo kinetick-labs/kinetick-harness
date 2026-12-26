@@ -1,7 +1,5 @@
 /** Lookup tables derived from the credential formats, built once on first use. */
-import {
-  ALNUM, ALNUM_DASH, CREDENTIAL_FORMATS, KEY, LABEL, LOWER, PASSWORD, SCHEME, UPPER_ALNUM, USER, WORD,
-} from './credential-formats.ts'
+import { ALNUM, ALNUM_DASH, CREDENTIAL_FORMATS, KEY, LABEL, LOWER, PASSWORD, SCHEME, UPPER_ALNUM, USER, WORD } from './credential-formats.ts'
 
 /** Tables indexed by format position in `CREDENTIAL_FORMATS`, by ASCII code unit, or by a literal's last two code units. */
 export interface FormatTables {

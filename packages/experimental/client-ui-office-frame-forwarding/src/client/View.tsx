@@ -2,16 +2,7 @@
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import { assertNever } from '@kinetick-labs/kh-util-values'
-import {
-  useCallback, useMemo,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useId,
-  useState,
-  type ReactNode,
-  type KeyboardEvent,
-} from 'react'
+import { useCallback, useMemo, useEffect, useLayoutEffect, useRef, useId, useState, type ReactNode, type KeyboardEvent } from 'react'
 import type { PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import { createPortal } from 'react-dom'
 import { StateDot, ZoomControls, useModalLayer } from '@kinetick-labs/kh-client-ui-primitives/client'
@@ -19,10 +10,7 @@ import { useFloatingToolbar } from './primitives/use-floating-toolbar.ts'
 import type {} from '@kinetick-labs/kh-client-resources/client'
 import type {} from '@kinetick-labs/kh-api-workspace-files/client'
 import { parseFileAddress } from '@kinetick-labs/kh-util-workspace-path'
-import {
-  OfficeChannelError, OfficeConnection, type OfficeOpenFields, type OfficeRenderStop,
-  type OfficeViewEvent,
-} from './connection.ts'
+import { OfficeChannelError, OfficeConnection, type OfficeOpenFields, type OfficeRenderStop, type OfficeViewEvent } from './connection.ts'
 import { exitElementFullscreen, isOccludedByFullscreen, requestElementFullscreen } from './fullscreen.ts'
 import { bindPinchZoom, fitZoom, restoreZoomAnchor } from './zoom.ts'
 import { bindTouchSelection } from './touch-selection.ts'

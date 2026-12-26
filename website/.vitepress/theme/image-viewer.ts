@@ -3,7 +3,6 @@ import { labelButton, type MediaViewer, viewerButton } from './media-viewer.ts'
 
 const messages = {
   en: 'View image fullscreen: {alt}',
-  zh: '全屏查看图片：{alt}',
 }
 
 interface ImageEntry {
@@ -88,7 +87,7 @@ export class ImageViewer {
         this.#remove(image, entry)
       }
     }
-    const copy = this.language().startsWith('zh') ? messages.zh : messages.en
+    const copy = messages.en
     for (const image of images) {
       const label = copy.replace('{alt}', () => image.alt)
       const existing = this.#entries.get(image)

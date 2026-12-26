@@ -9,23 +9,8 @@
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
-import {
-  assertPositiveFinite,
-  NO_START_CAPABILITIES,
-  assertUsableCwd,
-  type ResolvedSubagentStartRequest,
-  type SubagentCapabilities,
-  type SubagentProvider,
-} from '@kinetick-labs/kh-subagent'
-import {
-  CLAUDE_CODE_PERMISSION_MODES,
-  DEFAULT_CLAUDE_CODE_PERMISSION_MODE,
-  DEFAULT_DISPOSE_GRACE_MS,
-  claudeCodeStartupFailure,
-  startClaudeCodeRun,
-  type ClaudeCodePermissionMode,
-  type ClaudeCodeRunSpec,
-} from './run.ts'
+import { assertPositiveFinite, NO_START_CAPABILITIES, assertUsableCwd, type ResolvedSubagentStartRequest, type SubagentCapabilities, type SubagentProvider } from '@kinetick-labs/kh-subagent'
+import { CLAUDE_CODE_PERMISSION_MODES, DEFAULT_CLAUDE_CODE_PERMISSION_MODE, DEFAULT_DISPOSE_GRACE_MS, claudeCodeStartupFailure, startClaudeCodeRun, type ClaudeCodePermissionMode, type ClaudeCodeRunSpec } from './run.ts'
 
 export const name = 'subagent-claude-code'
 export const inject = ['subagents', 'subprocess']

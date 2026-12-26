@@ -1,5 +1,5 @@
 - listitem:
-  - button "自動認可レビューを表示": 自動認可レビュー
-  - text: 実験的 「自動認可レビュー」アクセスモードを追加します。各ツール呼び出しの前に、モデルがその呼び出しをあなたの依頼内容と照らし合わせて確認し、許可された呼び出しは即座に実行され、拒否された呼び出しはあなたの承認を待ちます。
+  - button "Show auto authorization review": Auto authorization review
+  - text: "Experimental Adds an Auto review access mode: before each tool call, the model checks it against your request, executes allowed calls immediately, and holds denied calls for your approval."
   - status
-  - switch "自動認可レビューを有効化"
+  - switch "Enable Auto authorization review"

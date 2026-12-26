@@ -1,9 +1,6 @@
 /** Compact command buttons of the native Office view. */
 import { useCallback, type MouseEvent, type ReactNode } from 'react'
-import {
-  Button, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconCloseOutlineRegular, IconPauseOutlineRegular,
-  IconPlayOutlineRegular, IconRefreshOutlineRegular, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconCloseOutlineRegular, IconPauseOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { OfficeKey } from './locales.ts'
 import css from './Editor.module.css'
 

@@ -12,11 +12,8 @@ import type {} from '@kinetick-labs/kh-client-ui-settings/client'
 // Type-only: the Plugins page's `plugins.row.config` slot declaration.
 import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'
 import { MAX_STALL_PROFILES } from '../../shared/stalls.ts'
-import {
-  InspectorSettingsForm,
-  type InspectorNumberField, type InspectorSettings, type InspectorSettingsFace, type InspectorSwitchField,
-} from './form.ts'
-import { zh, en, ja, es, fr, de, ru, pt, formLabels } from './locales.ts'
+import { InspectorSettingsForm, type InspectorNumberField, type InspectorSettings, type InspectorSettingsFace, type InspectorSwitchField } from './form.ts'
+import { en, ja, es, fr, de, ru, pt, formLabels } from './locales.ts'
 import css from './settings.module.css'
 
 const NS = 'inspectorSettings'
@@ -120,7 +117,7 @@ function InspectorSettingsPage(props: PropsRuntime<'plugins.row.config'> & Local
  * @param ctx - Client context whose slots, locale, and configuration forms own the page.
  */
 export function registerInspectorSettings(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }))
+  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }))
   const form = new InspectorSettingsForm(ctx.configForms.get<InspectorSettings>(ENTRY_ID))
   ctx.effect(() => () => { form.dispose() })
   // The key names the only bundle that declares this row: the Developer tools bundle, under the row id `experimental-inspector`.

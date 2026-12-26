@@ -1,8 +1,6 @@
 /** Source-mode highlighter fixture; the parent owns termination during synchronous regex matching. */
 import { parentPort } from 'node:worker_threads'
-import {
-  highlightLines, highlightToHtml, StreamingHighlightSession, subscribeGrammarLoaded,
-} from '../src/client/markdown/highlight.ts'
+import { highlightLines, highlightToHtml, StreamingHighlightSession, subscribeGrammarLoaded } from '../src/client/markdown/highlight.ts'
 import { GO_SOURCE } from './go-source.ts'
 
 const ready = Promise.withResolvers<undefined>()

@@ -1,12 +1,7 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  MEMORY_PRESSURE_FILES,
-  memoryLimitViolation,
-  memoryPressureMachine,
-  memoryScopeCommand,
-} from './run-memory-pressure-bench.ts'
+import { MEMORY_PRESSURE_FILES, memoryLimitViolation, memoryPressureMachine, memoryScopeCommand } from './run-memory-pressure-bench.ts'
 
 const root = resolve(import.meta.dirname, '..')
 

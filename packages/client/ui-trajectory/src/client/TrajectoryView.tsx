@@ -8,23 +8,12 @@ import type {
 import type { InjectFace, PropsLocale, PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { JsonTreeProps } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  TrajectoryTable,
-  type TrajectoryRequestNumber,
-  type TrajectoryUsage,
-} from './TrajectoryTable.tsx'
+import { TrajectoryTable, type TrajectoryRequestNumber, type TrajectoryUsage } from './TrajectoryTable.tsx'
 import type { WatchToolResult } from './watch-tool-result.ts'
 import { TrajectoryToolbar } from './TrajectoryToolbar.tsx'
 import { TrajectoryTimeline } from './TrajectoryTimeline.tsx'
-import {
-  appendTrajectoryPartialLayout, deriveTrajectoryLayout,
-  type TrajectoryTurnModel,
-} from './layout.ts'
-import {
-  trajectoryTimelineFocusIndexes,
-  type TrajectoryTimelineMode,
-  type TrajectoryTimeRange,
-} from './timeline.ts'
+import { appendTrajectoryPartialLayout, deriveTrajectoryLayout, type TrajectoryTurnModel } from './layout.ts'
+import { trajectoryTimelineFocusIndexes, type TrajectoryTimelineMode, type TrajectoryTimeRange } from './timeline.ts'
 import { trajectoryRecordId } from './trajectory-record.ts'
 import { TrajectorySearchIndex } from './trajectory-search-index.ts'
 import type { TrajectorySnapshot } from './trajectory-contract.ts'

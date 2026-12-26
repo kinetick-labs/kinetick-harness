@@ -2,12 +2,7 @@ import { chmod, mkdir, mkdtemp, readdir, rename, rm, symlink, writeFile } from '
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  activeAtToken,
-  DEFAULT_FILE_SEARCH_EXCLUDED_DIRECTORIES,
-  formatFileMention,
-  WorkspaceFileSearch,
-} from '../src/search.ts'
+import { activeAtToken, DEFAULT_FILE_SEARCH_EXCLUDED_DIRECTORIES, formatFileMention, WorkspaceFileSearch } from '../src/search.ts'
 
 const fsControl = vi.hoisted(() => ({
   /** Absolute path whose `readdir` rejects; the injectable stand-in for chmod 0. */

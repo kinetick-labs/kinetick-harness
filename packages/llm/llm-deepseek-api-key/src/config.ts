@@ -3,10 +3,7 @@ import type { Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { credentialRef, type CredentialRef } from '@kinetick-labs/kh-credentials'
 import type { LaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
-import {
-  deepSeekConfigFields, isBuiltInCatalog, modelListingConfigFields, modelListingURL, plainOptions as protocolOptions, PUBLIC_BASE_URL,
-  resolveAdapterOptions as resolveProtocolOptions, resolveListingTiming,
-} from '@kinetick-labs/kh-llm-deepseek'
+import { deepSeekConfigFields, isBuiltInCatalog, modelListingConfigFields, modelListingURL, plainOptions as protocolOptions, PUBLIC_BASE_URL, resolveAdapterOptions as resolveProtocolOptions, resolveListingTiming } from '@kinetick-labs/kh-llm-deepseek'
 import type {
   Config as ProtocolConfig, DeepSeekConnectionOptions, ListingSettings, ModelListingConfig, ModelListingOptions, Options as ProtocolOptions,
 } from '@kinetick-labs/kh-llm-deepseek'

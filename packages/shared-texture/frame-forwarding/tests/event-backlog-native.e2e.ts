@@ -18,11 +18,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { FrameForwarder } from '../src/host/forwarder.ts'
 import type { FrameForwardingReceiver } from '../src/host/native.ts'
 import type { FrameChannelState, FrameConnectionId, FrameForwardingEvent } from '../src/types.ts'
-import {
-  blockUntil, corruptTx, createChannel, killProducers, nativeSupported, ofConnection, pendingLimit, pendingLimitText, sequence,
-  setupHarness, signalled, signalPrefix, startProducer, teardownHarness, within,
-  type Channel, type ChannelOptions, type Event, type Harness, type Producer,
-} from './backlog-harness.ts'
+import { blockUntil, corruptTx, createChannel, killProducers, nativeSupported, ofConnection, pendingLimit, pendingLimitText, sequence, setupHarness, signalled, signalPrefix, startProducer, teardownHarness, within, type Channel, type ChannelOptions, type Event, type Harness, type Producer } from './backlog-harness.ts'
 
 const connection = (value: number) => value as FrameConnectionId
 const range = (length: number) => Array.from({ length }, (_, index) => index)

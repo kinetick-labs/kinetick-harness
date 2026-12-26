@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 const shared = {
   outDir: 'lib',

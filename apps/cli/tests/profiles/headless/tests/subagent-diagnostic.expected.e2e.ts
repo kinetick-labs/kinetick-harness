@@ -7,13 +7,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  fixtureContext,
-  normalizeSessionSnapshot,
-  normalizeSessionSnapshots,
-  REPLAY_CREDENTIAL_ENV,
-  type NormalizeContext,
-} from '@kinetick-labs/kh-session-snapshot'
+import { fixtureContext, normalizeSessionSnapshot, normalizeSessionSnapshots, REPLAY_CREDENTIAL_ENV, type NormalizeContext } from '@kinetick-labs/kh-session-snapshot'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
 import { createMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import { SessionSeq, SESSION_FORMAT_VERSION, type SessionId, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'

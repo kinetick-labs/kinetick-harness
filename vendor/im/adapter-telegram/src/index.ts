@@ -5,7 +5,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram
  */
 
-import { TelegramBot } from './bot.ts'
+import {TelegramBot} from './bot.ts'
 
 export * from './config.ts'
 export * from './storage.ts'

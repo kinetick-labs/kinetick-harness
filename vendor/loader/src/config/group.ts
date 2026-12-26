@@ -1,8 +1,8 @@
-import { Context, Service } from '@deepseek-ai/cordis'
-import { isNullable } from '@deepseek-ai/cosmokit'
-import { Entry, type EntryOptions } from './entry.ts'
-import { EntryTree } from './tree.ts'
-import { EntryValidationError, formatIssues, formatLocation, relocate, validateOptions, type Issue } from './utils.ts'
+import {Context, Service} from '@deepseek-ai/cordis'
+import {isNullable} from '@deepseek-ai/cosmokit'
+import {Entry, type EntryOptions} from './entry.ts'
+import {EntryTree} from './tree.ts'
+import {EntryValidationError, formatIssues, formatLocation, relocate, validateOptions, type Issue} from './utils.ts'
 
 /** Runtime owner for a list of child loader entries. */
 export class EntryGroup {

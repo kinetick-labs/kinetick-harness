@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** The Node provider and its private process bootstraps are published bundles. */
 export default defineConfig([

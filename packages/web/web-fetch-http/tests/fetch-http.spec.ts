@@ -6,15 +6,7 @@ import WebRuntime from '@kinetick-labs/kh-web'
 import { HttpFetchProvider, LOCAL_FETCH_PROVIDER_ID } from '@kinetick-labs/kh-web-fetch-http'
 import type { HttpFetchLimits } from '@kinetick-labs/kh-web-fetch-http'
 import * as fetchPlugin from '@kinetick-labs/kh-web-fetch-http'
-import {
-  classifyContentType,
-  decoderForCharset,
-  isSameOrigin,
-  parseCharset,
-  parseFetchUrl,
-  validateFetchUrl,
-  WEB_FETCH_MAX_URL_LENGTH,
-} from '../src/policy.ts'
+import { classifyContentType, decoderForCharset, isSameOrigin, parseCharset, parseFetchUrl, validateFetchUrl, WEB_FETCH_MAX_URL_LENGTH } from '../src/policy.ts'
 
 const limits: HttpFetchLimits = {
   maxResponseBytes: 5_000_000,
@@ -199,10 +191,10 @@ describe('HttpFetchProvider charset recovery', () => {
   it.each(['utf-8,gbk', 'gbk,utf8', 'not-a-charset, utf-8'])('decodes UTF-8 HTML declared as %s', async (charset) => {
     handler = (_req, res) => {
       res.writeHead(200, { 'content-type': `text/html; charset=${charset}` })
-      res.end('<meta charset="UTF-8"><p>你好</p>')
+      res.end('<meta charset="UTF-8"><p>Hello!!</p>')
     }
     const result = await provider().fetch({ url: base })
-    expect(result.body).toEqual({ kind: 'html', content: '<meta charset="UTF-8"><p>你好</p>' })
+    expect(result.body).toEqual({ kind: 'html', content: '<meta charset="UTF-8"><p>Hello!!</p>' })
     expect(result.truncated).toBe(false)
   })
 

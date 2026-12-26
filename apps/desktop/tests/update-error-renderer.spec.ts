@@ -22,7 +22,7 @@ function page(name: string) {
   return { dom, document, element, run }
 }
 
-it.each(['en', 'zh-CN'])('keeps ordinary diagnostics folded, text-only, and keyboard-accessible: %s', async (language) => {
+it.each(['en'])('keeps ordinary diagnostics folded, text-only, and keyboard-accessible: %s', async (language) => {
   const p = page('update-dialog')
   const locale = resolveDesktopLocale(language)
   const state: UpdateDialogView = { revision: 1, locale: locale.id, title: locale.messages.updateFailedTitle,
@@ -77,7 +77,7 @@ it.each(['en', 'zh-CN'])('keeps ordinary diagnostics folded, text-only, and keyb
 
 it('keeps mandatory diagnostics expandable without clearing the block or authorizing installation', async () => {
   const p = page('mandatory-update')
-  const locale = resolveDesktopLocale('zh-CN')
+  const locale = resolveDesktopLocale('en')
   const initial: MandatoryUpdateView = { locale, deferred: false, policy: { blocking: true, checking: false },
     update: { phase: 'error', failedOperation: 'install', preparationFailure: 'stop-failed', version: '0.1.6-nightly.1',
       message: 'different shell locale', technicalDetails: 'exit 0; shutdown acknowledged false' } }
@@ -129,7 +129,7 @@ it('keeps mandatory diagnostics expandable without clearing the block or authori
 
 function mandatoryPage(update: MandatoryUpdateView['update']) {
   const p = page('mandatory-update')
-  const initial: MandatoryUpdateView = { locale: resolveDesktopLocale('zh'), deferred: false,
+  const initial: MandatoryUpdateView = { locale: resolveDesktopLocale('en'), deferred: false,
     policy: { blocking: true, checking: false, title: 'Update required', page: 'https://downloads.example.com/desktop' }, update }
   const action = vi.fn(async () => {})
   let publish!: (view: MandatoryUpdateView) => void
@@ -216,7 +216,7 @@ it('renders server markup literally in a dedicated safety case', async () => {
   expect(p.element('detail').childElementCount).toBe(0)
 })
 
-it.each(['en', 'zh-CN'])('records mandatory update guidance and actions across its states: %s', async (language) => {
+it.each(['en'])('records mandatory update guidance and actions across its states: %s', async (language) => {
   const p = page('mandatory-update')
   const locale = resolveDesktopLocale(language)
   const base: MandatoryUpdateView = { locale, deferred: false, policy: { blocking: true, checking: false,
@@ -244,7 +244,7 @@ it.each(['en', 'zh-CN'])('records mandatory update guidance and actions across i
   await expect(JSON.stringify(snapshots, null, 2) + '\n').toMatchFileSnapshot(`./expected/update-guidance-${language}.json`)
 })
 
-it.each(['en', 'zh-CN'])('shows fullscreen recovery guidance directly in the mandatory update page: %s', async (language) => {
+it.each(['en'])('shows fullscreen recovery guidance directly in the mandatory update page: %s', async (language) => {
   const p = page('mandatory-update')
   const locale = resolveDesktopLocale(language)
   const state: MandatoryUpdateView = { locale, deferred: false, policy: { blocking: true, checking: false },
@@ -262,7 +262,7 @@ it.each(['en', 'zh-CN'])('shows fullscreen recovery guidance directly in the man
 
 it('offers configuration recovery from a mandatory update error', async () => {
   const p = page('mandatory-update')
-  const locale = resolveDesktopLocale('zh-CN')
+  const locale = resolveDesktopLocale('en')
   const state: MandatoryUpdateView = { locale, deferred: false, policy: { blocking: true, checking: false },
     update: { phase: 'error', failedOperation: 'configuration', message: 'settings parse failure', technicalDetails: 'diagnostic' } }
   const action = vi.fn(async () => {})
@@ -281,7 +281,7 @@ it('offers configuration recovery from a mandatory update error', async () => {
 
 it('accepts another response after a keep-open action publishes its next revision', async () => {
   const p = page('update-dialog')
-  const locale = resolveDesktopLocale('zh-CN')
+  const locale = resolveDesktopLocale('en')
   let state: UpdateDialogView = { revision: 1, locale: locale.id, title: 'Settings', message: 'Settings error', detail: '',
     buttons: ['Reload', 'Show file', 'Close'], cancelId: 2, closeLabel: 'Close', technicalDetails: '', technicalDetailsLabel: '' }
   let publish!: (view: UpdateDialogView | null) => void

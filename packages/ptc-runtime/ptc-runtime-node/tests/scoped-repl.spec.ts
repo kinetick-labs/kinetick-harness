@@ -1,10 +1,7 @@
 import { sep } from 'node:path'
 import { Script, constants, createContext } from 'node:vm'
 import { describe, expect, it } from 'vitest'
-import {
-  BINDING_GETTERS, BINDING_VALUES, RESERVED_PREFIX, buildProgramSource, scanProgram, ScopedReplScopes,
-  type ScopedReplBinding, type ScopedReplRedeclaration,
-} from '../src/evaluators/scoped-repl.ts'
+import { BINDING_GETTERS, BINDING_VALUES, RESERVED_PREFIX, buildProgramSource, scanProgram, ScopedReplScopes, type ScopedReplBinding, type ScopedReplRedeclaration } from '../src/evaluators/scoped-repl.ts'
 
 const filename = '/work/ptc-program-1.js'
 const scan = (code: string) => scanProgram(code, { filename })
@@ -138,7 +135,7 @@ describe('syntax errors', () => {
   it.each<[string, string]>([
     ['using r = make()', 'Using declaration cannot appear in the top level when source type is `script` or in the bare case statement'],
     ['await using r = make()', 'Using declaration cannot appear in the top level when source type is `script` or in the bare case statement'],
-    ['import { join } from "node:path"', "'import' and 'export' may appear only with 'sourceType: module'"],
+    ['import {join} from "node:path"', "'import' and 'export' may appear only with 'sourceType: module'"],
     ['export const shared = 1', "'import' and 'export' may appear only with 'sourceType: module'"],
     ['typeof new.target', "'new.target' can only be used in functions and class static block"],
   ])('rejects what script rules reject at the top level: %s', (code, expected) => {

@@ -1,8 +1,6 @@
 /** Pre-boot filesystem-source chooser for static WebWorker previews. */
 
-import {
-  parsePreviewFixtureManifest, type PreviewFixtureManifestEntry,
-} from '../fixture-manifest.ts'
+import { parsePreviewFixtureManifest, type PreviewFixtureManifestEntry } from '../fixture-manifest.ts'
 
 const EMPTY_SOURCE = 'none'
 const WEBFS_SOURCE = 'webfs'

@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Separate bundles keep the attachment Worker loadable without source files. */
 export default defineConfig(['index', 'worker'].map(entry => ({

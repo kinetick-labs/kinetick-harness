@@ -2,23 +2,9 @@
  * React renderer for declarative slots. Per-entry bindings enforce child
  * authorization, and entry boundaries contain registrant failures.
  */
-import {
-  Component, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore,
-  type FC, type ReactNode,
-} from 'react'
-import {
-  SlotOwnershipError, StaleAuthorizationError, standardHookPropName,
-  type ChainRenderOpts, type HocRenderOpts, type HostObservable, type KeyedStandardSource, type LocaleFace,
-  type RenderFactorySlot, type RenderOpts,
-  type ScopedStandardSourceBinding, type SessionAreaProps, type SessionProviderComponent, type SlotRenderer,
-  type SlotEntryDef, type SlotRendererHost, type SlotScope, type SlotScopeAdapter, type SlotSpec, type StandardSourceBinding,
-  type StoredEntry, type StoredFactory, type Translate,
-} from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  HostContext, RootStandardProvider, ScopeBindingProvider, ScopeProvider,
-  keyedObservableHook, maybeObservableHook, observableHook, useHost, useRootBinding,
-  useScopeBinding,
-} from './bindings.tsx'
+import { Component, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FC, type ReactNode } from 'react'
+import { SlotOwnershipError, StaleAuthorizationError, standardHookPropName, type ChainRenderOpts, type HocRenderOpts, type HostObservable, type KeyedStandardSource, type LocaleFace, type RenderFactorySlot, type RenderOpts, type ScopedStandardSourceBinding, type SessionAreaProps, type SessionProviderComponent, type SlotRenderer, type SlotEntryDef, type SlotRendererHost, type SlotScope, type SlotScopeAdapter, type SlotSpec, type StandardSourceBinding, type StoredEntry, type StoredFactory, type Translate } from '@kinetick-labs/kh-client-ui-slots/client'
+import { HostContext, RootStandardProvider, ScopeBindingProvider, ScopeProvider, keyedObservableHook, maybeObservableHook, observableHook, useHost, useRootBinding, useScopeBinding } from './bindings.tsx'
 import { SlotAssemblyError } from './errors.ts'
 
 type InjectedProps = Record<string, unknown>

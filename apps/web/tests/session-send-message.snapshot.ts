@@ -8,18 +8,10 @@ import { prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-ll
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { Session, SessionId } from '@kinetick-labs/kh-session'
-import {
-  fixtureContext, formatSystemPromptSnapshot, formatToolSchemasSnapshot, normalizeSessionSnapshots,
-  normalizedSystemPrompts, normalizedToolSchemas, parseSnapshotManifest, redactSessionSnapshotIds,
-  refreshFixtureReplacements, scrubSessionSnapshot, stabilizeFixtureMessageIds, stabilizeRefreshLog,
-  tokenizeSessionFixtureCwd,
-} from '@kinetick-labs/kh-session-snapshot'
+import { fixtureContext, formatSystemPromptSnapshot, formatToolSchemasSnapshot, normalizeSessionSnapshots, normalizedSystemPrompts, normalizedToolSchemas, parseSnapshotManifest, redactSessionSnapshotIds, refreshFixtureReplacements, scrubSessionSnapshot, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd } from '@kinetick-labs/kh-session-snapshot'
 import type {} from '@kinetick-labs/kh-api-session-controller'
 import type {} from '@kinetick-labs/kh-workspace'
-import {
-  launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents,
-  recordedSessionFixturePath, resolveWebSidecar, selectedSessionFixture, webSnapshotMode,
-} from './scaffold.ts'
+import { launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents, recordedSessionFixturePath, resolveWebSidecar, selectedSessionFixture, webSnapshotMode } from './scaffold.ts'
 import { REPO_ROOT } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/session-send-message', import.meta.url))

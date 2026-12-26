@@ -2,11 +2,7 @@
 import { readRelease } from '../src/client/manifest.ts'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  apply, createClientModuleSystem, parseBootManifest,
-  type BootModuleRow, type ClientBundleRegistration, type ClientModuleCreateOptions,
-  type ClientModuleLoader, type ClientModuleLoaderTarget, type KhWindow,
-} from '../src/client/index.ts'
+import { apply, createClientModuleSystem, parseBootManifest, type BootModuleRow, type ClientBundleRegistration, type ClientModuleCreateOptions, type ClientModuleLoader, type ClientModuleLoaderTarget, type KhWindow } from '../src/client/index.ts'
 
 const MODULES_ID = '@kinetick-labs/kh-client-modules'
 

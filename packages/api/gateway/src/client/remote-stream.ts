@@ -2,11 +2,7 @@
 
 import { RemoteError, remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import type { ConnectionHandle } from '@kinetick-labs/kh-client-connection/client'
-import {
-  isRemoteStreamCarrierFailure,
-  RemoteStreamSocketLostError,
-  type RemoteStreamCarrierFailure,
-} from './stream-client.ts'
+import { isRemoteStreamCarrierFailure, RemoteStreamSocketLostError, type RemoteStreamCarrierFailure } from './stream-client.ts'
 
 /** One item annotated with the physical Remote-stream generation that delivered it. */
 export interface RemoteStreamItem<Item> {

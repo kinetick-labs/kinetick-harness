@@ -8,13 +8,7 @@ import type { InspectorRealmDescriptor } from '../../../inspection/realm.ts'
 import type { RuntimeDomainSession } from '../runtime/index.ts'
 import type { RuntimeObjectPresentation } from '../runtime/object-table.ts'
 import type { CordisDomBackend, CordisDomChange, CordisDomMutation, CordisDomNode } from './model.ts'
-import {
-  cdpNumericId,
-  cdpStringId,
-  type CdpBackendNodeId,
-  type CdpNodeId,
-  type CdpRemoteObjectId,
-} from '../../ids.ts'
+import { cdpNumericId, cdpStringId, type CdpBackendNodeId, type CdpNodeId, type CdpRemoteObjectId } from '../../ids.ts'
 
 const READ_ONLY_METHODS = new Set([
   'DOM.setAttributeValue', 'DOM.setAttributesAsText', 'DOM.setNodeName', 'DOM.setNodeValue',

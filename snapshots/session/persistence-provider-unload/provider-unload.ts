@@ -3,7 +3,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Session } from '@kinetick-labs/kh-session'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@kinetick-labs/kh-tool-todo'
-import { scheduler } from 'node:timers/promises'
+import {scheduler} from 'node:timers/promises'
 
 export const name = 'snapshot-persistence-provider-unload'
 export const inject = ['loader', 'sessions']

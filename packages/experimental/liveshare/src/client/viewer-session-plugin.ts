@@ -18,12 +18,7 @@ import type {} from '@kinetick-labs/kh-api-remote-access/client'
 // Type-only: pulls the `locale` Client service merge.
 import type {} from '@kinetick-labs/kh-client-locale/client'
 import { openSharedSession } from './viewer-session.ts'
-import {
-  PAGE_WIDE_REFUSALS,
-  resetViewerCapabilities,
-  viewerCapabilities,
-  type ViewerCapabilities,
-} from './viewer-capabilities.ts'
+import { PAGE_WIDE_REFUSALS, resetViewerCapabilities, viewerCapabilities, type ViewerCapabilities } from './viewer-capabilities.ts'
 import { readViewerContext, resetViewerContext } from './viewer-context.ts'
 import { NS, viewerReasonText, type ViewerTranslate } from './locales.ts'
 import { noteViewerStatusFacts, resetViewerStatus, viewerStatus } from './viewer-status.ts'

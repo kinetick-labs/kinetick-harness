@@ -2,9 +2,7 @@ import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createAssistantMessage, createUserMessage, type ContentBlock } from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, type SessionEvent, type SessionHeader,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
 import { appendPluginRecord } from '@kinetick-labs/kh-session-store'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'

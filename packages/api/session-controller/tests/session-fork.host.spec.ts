@@ -1,13 +1,5 @@
 /** Session Controller fork boundaries, lineage, and inherited model routing. */
-import {
-  prepareStoredSession,
-  MemorySessionDataService,
-  createLiveSession,
-  createUnpublishedSession,
-  mountAgentLoopTestDependencies,
-  mountAgentLoopTestHarness,
-  registerTestAgent,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { prepareStoredSession, MemorySessionDataService, createLiveSession, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
@@ -29,9 +21,7 @@ import type { SessionPersistenceRevision, SessionPersistenceSnapshot } from '@ki
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import type { Workspace } from '@kinetick-labs/kh-workspace'
-import {
-  createServiceBackedSession, createSessionTestRemote, installSessionReadTestServices, testSessionPersistence,
-} from './test-remote.ts'
+import { createServiceBackedSession, createSessionTestRemote, installSessionReadTestServices, testSessionPersistence } from './test-remote.ts'
 
 const sid = (id: string): SessionId => id as SessionId
 const message = (text: string) => createUserMessage({

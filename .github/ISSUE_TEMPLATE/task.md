@@ -1,13 +1,13 @@
 ---
 name: Task
-about: 明确的非 Feature、非 Bug 工作
+about: Explicit negative Featureand non- Bug Work
 type: Task
 ---
 
 ## Summary
 
-<!-- 简要说明需要完成的工作。 -->
+<!-- Brief instructions for the work that needs to be done. -->
 
 ## Deliverables
 
-<!-- 列出需要提交或更新的代码、文档、配置或结论。 -->
+<!-- Column out the Code, documentation, configuration or conclusion that needs to be Committed or Updated. -->

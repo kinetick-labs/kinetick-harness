@@ -10,28 +10,11 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
   }
 }
 
-/** Simplified Chinese dictionary and key source of truth. */
-export const zh = {
-  'browser.title': '选择工作区目录',
-  'browser.home': '主目录',
-  'browser.newFolder': '新建文件夹',
-  'browser.folderName': '文件夹名称',
-  'browser.createIn': '在"{name}"中新建文件夹',
-  'browser.untitledFolder': '未命名文件夹',
-  'browser.create': '创建',
-  'browser.cancel': '取消',
-  'browser.open': '打开',
-  'browser.editPath': '编辑路径',
-  'browser.loading': '加载中…',
-  'browser.truncated': '文件夹过多，仅显示开头部分。',
-  'browser.showHidden': '显示隐藏文件',
-}
-
 /** Every key the dialog translates. */
-export type DirectoryBrowserLocaleKey = keyof typeof zh
+export type DirectoryBrowserLocaleKey = keyof typeof en
 
 /** English dictionary. */
-export const en: Record<DirectoryBrowserLocaleKey, string> = {
+export const en = {
   'browser.title': 'Select Workspace Directory',
   'browser.home': 'Home',
   'browser.newFolder': 'New folder',
@@ -46,6 +29,7 @@ export const en: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.truncated': 'Too many folders to list; only the beginning is shown.',
   'browser.showHidden': 'Show hidden files',
 }
+
 
 /** Japanese dictionary. */
 export const ja: Record<DirectoryBrowserLocaleKey, string> = {
@@ -64,6 +48,7 @@ export const ja: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': '隠しファイルを表示',
 }
 
+
 /** Spanish dictionary. */
 export const es: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.title': 'Seleccionar carpeta de trabajo',
@@ -80,6 +65,7 @@ export const es: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.truncated': 'Hay demasiadas carpetas; solo se muestra el principio.',
   'browser.showHidden': 'Mostrar archivos ocultos',
 }
+
 
 /** French dictionary. */
 export const fr: Record<DirectoryBrowserLocaleKey, string> = {
@@ -98,6 +84,7 @@ export const fr: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': 'Afficher les fichiers cachés',
 }
 
+
 /** German dictionary. */
 export const de: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.title': 'Arbeitsverzeichnis auswählen',
@@ -115,6 +102,7 @@ export const de: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.showHidden': 'Versteckte Dateien anzeigen',
 }
 
+
 /** Russian dictionary. */
 export const ru: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.title': 'Выбрать рабочую папку',
@@ -131,6 +119,7 @@ export const ru: Record<DirectoryBrowserLocaleKey, string> = {
   'browser.truncated': 'Папок слишком много; показана только начальная часть списка.',
   'browser.showHidden': 'Показать скрытые файлы',
 }
+
 
 /** Portuguese dictionary. */
 export const pt: Record<DirectoryBrowserLocaleKey, string> = {

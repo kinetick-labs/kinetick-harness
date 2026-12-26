@@ -22,24 +22,10 @@ import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, delimiter } from 'node:path'
 import { vi } from 'vitest'
-import {
-  PROTOCOL_VERSION,
-  type ContentBlock as AcpContentBlock,
-  type RequestPermissionRequest,
-  type RequestPermissionResponse,
-  type SessionNotification,
-} from '@agentclientprotocol/sdk'
-import {
-  launchAcpTestAgent,
-  type AcpTestClient,
-  type AgentUnderTest,
-  type LaunchedAcpTestAgent,
-} from './launcher.ts'
+import { PROTOCOL_VERSION, type ContentBlock as AcpContentBlock, type RequestPermissionRequest, type RequestPermissionResponse, type SessionNotification } from '@agentclientprotocol/sdk'
+import { launchAcpTestAgent, type AcpTestClient, type AgentUnderTest, type LaunchedAcpTestAgent } from './launcher.ts'
 import { clearedProxyEnv } from '@kinetick-labs/kh-http-proxy'
-import {
-  assertPersistedSessionVersion,
-  latestPersistedSessionPaths,
-} from './session-files.ts'
+import { assertPersistedSessionVersion, latestPersistedSessionPaths } from './session-files.ts'
 import { captureWorkspaceSnapshot, type WorkspaceSnapshotEntry } from './workspace.ts'
 
 export type { AgentUnderTest } from './launcher.ts'

@@ -1,10 +1,10 @@
-- menu "模型":
-  - group "Kinetick 账号":
-    - text: Kinetick 账号
+- menu "Model":
+  - group "Kinetick Account":
+    - text: Kinetick Account
     - menuitemradio "Kinetick-V4.1-Flash 1017"
   - group "Kinetick":
     - text: Kinetick
-    - menuitemradio "Kinetick-V4.1-Flash 新" [checked]
+    - menuitemradio "Kinetick-V4.1-Flash New" [checked]
     - menuitemradio "Kinetick-V4-Pro"
     - menuitemradio "Kinetick model with a very long release and capability description that exceeds the selector width Preview"
     - menuitemradio "Invalid badge model"

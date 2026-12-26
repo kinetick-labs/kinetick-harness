@@ -33,7 +33,7 @@ describe('managed subprocess control pipe', () => {
     await ctx.plugin(LocalSubprocessRuntime)
     handle = ctx.subprocess.spawn({
       argv: [process.execPath, '--input-type=module', '-e',
-        'import { Socket } from "node:net"; const c = new Socket({fd:7,readable:true,writable:true}); c.write(Buffer.alloc(4096),()=>c.destroy())'],
+        'import {Socket} from "node:net"; const c = new Socket({fd:7,readable:true,writable:true}); c.write(Buffer.alloc(4096),()=>c.destroy())'],
       cwd: process.cwd(),
       stdio: { stdin: 'ignore', stdout: { maxBytes: 32 }, stderr: { maxBytes: 32 }, control: 'pipe' },
       graceMs: 1000,
@@ -54,7 +54,7 @@ describe('managed subprocess control pipe', () => {
     await ctx.plugin(LocalSubprocessRuntime)
     handle = ctx.subprocess.spawn({
       argv: [process.execPath, '--input-type=module', '-e',
-        'import { Socket } from "node:net"; const c = new Socket({fd:7,readable:true,writable:true}); c.write("ready"); setInterval(()=>{},60000)'],
+        'import {Socket} from "node:net"; const c = new Socket({fd:7,readable:true,writable:true}); c.write("ready"); setInterval(()=>{},60000)'],
       cwd: process.cwd(),
       stdio: { stdin: 'ignore', stdout: { maxBytes: 32 }, stderr: { maxBytes: 32 }, control: 'pipe' },
       graceMs: 1000,

@@ -1,9 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import {
-  downloadUrl, SessionLogDownloadController, sessionLogZipFilename,
-} from '../src/client/controller.ts'
+import { downloadUrl, SessionLogDownloadController, sessionLogZipFilename } from '../src/client/controller.ts'
 
 const SID = 'session-export-controller' as SessionId
 

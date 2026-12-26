@@ -1,12 +1,12 @@
 /** Isolated worker for cold Session phase, first-history, and Agent-resume benchmarks. */
 
-import { brandString } from '@kinetick-labs/kh-brand'
-import { performance } from 'node:perf_hooks'
-import { scheduler } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {performance} from 'node:perf_hooks'
+import {scheduler} from 'node:timers/promises'
+import {Context} from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@kinetick-labs/kh-agent-preset-registry'
+import {mountAgentLoopTestDependencies} from '@kinetick-labs/kh-agent-loop-testkit'
+import {agentPresetProjectionDefinition} from '@kinetick-labs/kh-agent-preset-registry'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionStore, { Session, SessionPreparation } from '@kinetick-labs/kh-session-store'
@@ -28,10 +28,10 @@ import SessionTitleService from '@kinetick-labs/kh-session-title'
 import * as SessionTurnOutlinePlugin from '@kinetick-labs/kh-session-turn-outline'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 // These Host-only adapters have no public Node export and are compiled into the benchmark worker.
-import { HistoryController } from '../../packages/api/session-controller/src/history/controller.ts'
-import { WebController } from '../../packages/api/session-controller/src/web/controller.ts'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { SYNTHETIC_SESSION_ID } from './session-open.constants.ts'
+import {HistoryController} from '../../packages/api/session-controller/src/history/controller.ts'
+import {WebController} from '../../packages/api/session-controller/src/web/controller.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {SYNTHETIC_SESSION_ID} from './session-open.constants.ts'
 
 /** Worker scenario selected by the parent benchmark. */
 export type SessionOpenBenchmarkScenario =

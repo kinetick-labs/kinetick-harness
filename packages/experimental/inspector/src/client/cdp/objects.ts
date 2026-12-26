@@ -1,9 +1,6 @@
 /** Client-local object handles and CDP-compatible RemoteObject serialization. */
 
-import {
-  inspectorId,
-  type ClientRemoteObjectHandle,
-} from '../../shared/bridge/ids.ts'
+import { inspectorId, type ClientRemoteObjectHandle } from '../../shared/bridge/ids.ts'
 import { isJsonValue, type InspectorJsonValue } from '../../shared/json.ts'
 import type { ClientRuntimeRemoteObject } from '../../shared/bridge/messages/runtime/index.ts'
 import type {

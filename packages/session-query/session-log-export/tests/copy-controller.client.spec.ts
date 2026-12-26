@@ -1,10 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import {
-  SessionMarkdownCopyController,
-  type SessionMarkdownClipboard,
-} from '../src/client/copy-controller.ts'
+import { SessionMarkdownCopyController, type SessionMarkdownClipboard } from '../src/client/copy-controller.ts'
 
 const SID = 'session-copy-controller' as SessionId
 const OTHER = 'session-copy-other' as SessionId

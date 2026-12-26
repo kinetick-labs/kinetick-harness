@@ -72,12 +72,11 @@ it('loads both tarballs through plain Node and mounts their base image and overl
   }
   const script = `
     import assert from 'node:assert/strict'
-    import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-    import { fileURLToPath } from 'node:url'
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
     import * as packer from '@kinetick-labs/kh-experimental-webworker-packer'
     import * as runtime from '@kinetick-labs/kh-experimental-webworker-runtime'
     import * as client from '@kinetick-labs/kh-experimental-webworker-runtime/client'
-    import { sessionFormatCatalog } from '@kinetick-labs/kh-session-format-catalog'
+import {sessionFormatCatalog} from '@kinetick-labs/kh-session-format-catalog'
     for (const name of ['webworker-packer', 'webworker-runtime']) {
       assert.equal(import.meta.resolve('@kinetick-labs/kh-experimental-' + name),
         new URL('./node_modules/@kinetick-labs/kh-experimental-' + name + '/lib/index.js', import.meta.url).href)

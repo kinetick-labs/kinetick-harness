@@ -1,5 +1,5 @@
 /** Retained Feishu OpenAPI declarations from satori@662c3daff128b4b610ebbc393bac388679e60010. */
-import { type BaseResponse, Internal } from '../internal.ts'
+import {type BaseResponse, Internal} from '../internal.ts'
 
 declare module '../internal.ts' {
   interface Internal {
@@ -10,94 +10,94 @@ declare module '../internal.ts' {
 export namespace Auth {
   export interface Methods {
     /**
-     * 自建应用获取 tenant_access_token
+     * Self-built app obtains tenant_access_token
      * @see https://open.feishu.cn/document/ukTMukTMukTM/ukDNz4SO0MjL5QzM/auth-v3/auth/tenant_access_token_internal
      */
     tenantAccessTokenInternal(body: TenantAccessTokenInternalRequest): Promise<Auth.TenantAccessTokenInternalResponse>
     /**
-     * 自建应用获取 app_access_token
+     * Self-built app obtains app_access_token
      * @see https://open.feishu.cn/document/ukTMukTMukTM/ukDNz4SO0MjL5QzM/auth-v3/auth/app_access_token_internal
      */
     appAccessTokenInternal(body: AppAccessTokenInternalRequest): Promise<Auth.AppAccessTokenInternalResponse>
     /**
-     * 重新获取 app_ticket
+     * Reacquire app_ticket
      * @see https://open.feishu.cn/document/ukTMukTMukTM/ukDNz4SO0MjL5QzM/auth-v3/auth/app_ticket_resend
      */
     appTicketResend(body: AppTicketResendRequest): Promise<void>
     /**
-     * 商店应用获取 app_access_token
+     * Store app gets app_access_token
      * @see https://open.feishu.cn/document/ukTMukTMukTM/ukDNz4SO0MjL5QzM/auth-v3/auth/app_access_token
      */
     appAccessToken(body: AppAccessTokenRequest): Promise<Auth.AppAccessTokenResponse>
     /**
-     * 商店应用获取 tenant_access_token
+     * Store app gets tenant_access_token
      * @see https://open.feishu.cn/document/ukTMukTMukTM/ukDNz4SO0MjL5QzM/auth-v3/auth/tenant_access_token
      */
     tenantAccessToken(body: TenantAccessTokenRequest): Promise<Auth.TenantAccessTokenResponse>
   }
 
   export interface TenantAccessTokenInternalRequest {
-    /** 应用唯一标识，创建应用后获得 */
+    /** Application unique Mon identifier, obtained after creating the application */
     app_id: string
-    /** 应用秘钥，创建应用后获得 */
+    /** Application secret key, obtained after creating an application */
     app_secret: string
   }
 
   export interface TenantAccessTokenInternalResponse extends BaseResponse {
-    /** 访问 token */
+    //** Access token */
     tenant_access_token?: string
-    /** app_access_token 过期时间 */
+    /** app_access_token expiration time */
     expire?: number
   }
 
   export interface AppAccessTokenInternalRequest {
-    /** 应用唯一标识，创建应用后获得 */
+    /** Application unique Mon identifier, obtained after creating the application */
     app_id: string
-    /** 应用秘钥，创建应用后获得 */
+    /** Application secret key, obtained after creating an application */
     app_secret: string
   }
 
   export interface AppAccessTokenInternalResponse extends BaseResponse {
-    /** 访问 token */
+    //** Access token */
     app_access_token?: string
-    /** app_access_token 过期时间 */
+    /** app_access_token expiration time */
     expire?: number
   }
 
   export interface AppTicketResendRequest {
-    /** 应用唯一标识，创建应用后获得 */
+    /** Application unique Mon identifier, obtained after creating the application */
     app_id: string
-    /** 应用秘钥，创建应用后获得 */
+    /** Application secret key, obtained after creating an application */
     app_secret: string
   }
 
   export interface AppAccessTokenRequest {
-    /** 应用唯一标识，创建应用后获得 */
+    /** Application unique Mon identifier, obtained after creating the application */
     app_id: string
-    /** 应用秘钥，创建应用后获得 */
+    /** Application secret key, obtained after creating an application */
     app_secret: string
-    /** 平台定时推送给应用的临时凭证，通过事件监听机制获得 */
+    /** Temporary credentials pushed to the app by the Platform on an hourly basis, obtained through the Passed event listening mechanism */
     app_ticket: string
   }
 
   export interface AppAccessTokenResponse extends BaseResponse {
-    /** 访问 token */
+    //** Access token */
     app_access_token?: string
-    /** app_access_token 过期时间 */
+    /** app_access_token expiration time */
     expire?: number
   }
 
   export interface TenantAccessTokenRequest {
-    /** 应用唯一标识，创建应用 */
+    /** Application unique Mon identifier, create application */
     app_access_token: string
-    /** 应用秘钥，创建应用后获得 */
+    /** Application secret key, obtained after creating an application */
     tenant_key: string
   }
 
   export interface TenantAccessTokenResponse extends BaseResponse {
-    /** 访问 token */
+    //** Access token */
     tenant_access_token?: string
-    /** app_access_token 过期时间 */
+    /** app_access_token expiration time */
     expire?: number
   }
 }

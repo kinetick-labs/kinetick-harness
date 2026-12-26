@@ -7,10 +7,7 @@ import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import {
-  acknowledgeReloadConnectionLoss, launchWebScaffold,
-  seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot, scrollIntoView } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

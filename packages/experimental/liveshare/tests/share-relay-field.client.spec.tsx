@@ -9,9 +9,7 @@ import { en } from '../src/client/locales.ts'
 import type {
   OwnerIdentityStatus, OwnerRelayState, RelayConnectivityView, RelayPublishView,
 } from '../src/share-api-types.ts'
-import {
-  accepted, DOUBLE_RELAY, ownerSharesDouble, refused, type OwnerSharesCall, type OwnerSharesDouble,
-} from './owner-shares-double.client.ts'
+import { accepted, DOUBLE_RELAY, ownerSharesDouble, refused, type OwnerSharesCall, type OwnerSharesDouble } from './owner-shares-double.client.ts'
 
 afterEach(() => {
   cleanup()
@@ -207,10 +205,10 @@ describe('Liveshare relay URL field', () => {
 
   it('warns that a changed address has to be verified again before creating', async () => {
     await showDialog({
-      identity: relay => ({ state: 'verified', relay, displayName: '许翰翔' }),
+      identity: relay => ({ state: 'verified', relay, displayName: 'Xu Hanxiang' }),
       postBody: { effective: 'https://new.example.test' },
     })
-    expect(await screen.findByText('许翰翔')).toBeDefined()
+    expect(await screen.findByText('Xu Hanxiang')).toBeDefined()
     fireEvent.change(screen.getByLabelText('Share service address'), { target: { value: 'https://new.example.test' } })
     await saveAddress()
 
@@ -235,9 +233,9 @@ describe('Liveshare relay URL field', () => {
 
   it('offers to verify again on the address in force for a verified owner', async () => {
     await showDialog({
-      identity: relay => ({ state: 'verified', relay, displayName: '许翰翔' }),
+      identity: relay => ({ state: 'verified', relay, displayName: 'Xu Hanxiang' }),
     })
-    expect(await screen.findByText('许翰翔')).toBeDefined()
+    expect(await screen.findByText('Xu Hanxiang')).toBeDefined()
     expect(screen.getByRole('button', { name: 'Sign in again' })).toHaveProperty('disabled', false)
     expect(screen.getByRole('tab', { name: 'Read only' })).toHaveProperty('disabled', false)
     expect(screen.getByRole('switch', { name: en['dialog.allowsFork'] })).toHaveProperty('disabled', false)

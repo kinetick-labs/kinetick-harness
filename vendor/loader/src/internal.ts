@@ -1,4 +1,4 @@
-import { createRequire, type LoadHookContext } from 'node:module'
+import {createRequire, type LoadHookContext} from 'node:module'
 import type { Dict } from '@deepseek-ai/cosmokit'
 
 /** Node internal module format names handled by loader hooks. */

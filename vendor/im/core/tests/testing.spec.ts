@@ -6,20 +6,13 @@
  * failures, stream drivers); the corpus block checks the shared corpus.
  */
 
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterEach, describe, expect, it } from 'vitest'
-import { h, normalize, type Tag, tags, toText, variantTable } from '@deepseek-ai/satori-element'
-import {
-  createRenderReport, ElementRegistry, type Mode, PlatformError, type Satori, Status, StreamLimitError,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import {
-  containsText, corpusCases, corpusInput, corpusKeys, createPlainMode, createTextMode,
-  elementsText, expectGolden, expectedDegradations, FakeAdapter, type FakeAdapterConfig, goldenFile,
-  goldenUpdateRequested, minimalContent, minimalParents, mountFakeAdapter, payloadText, renderCorpus, runConformance,
-  streamingScripts,
-} from '../src/testing.ts'
+import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {afterEach, describe, expect, it} from 'vitest'
+import {h, normalize, type Tag, tags, toText, variantTable} from '@deepseek-ai/satori-element'
+import {createRenderReport, ElementRegistry, type Mode, PlatformError, type Satori, Status, StreamLimitError} from '@deepseek-ai/cordis-plugin-im-core'
+import {containsText, corpusCases, corpusInput, corpusKeys, createPlainMode, createTextMode, elementsText, expectGolden, expectedDegradations, FakeAdapter, type FakeAdapterConfig, goldenFile, goldenUpdateRequested, minimalContent, minimalParents, mountFakeAdapter, payloadText, renderCorpus, runConformance, streamingScripts} from '../src/testing.ts'
 
 // ---- fixtures -----------------------------------------------------------------------------------------------------
 

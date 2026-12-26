@@ -10,10 +10,7 @@
 import type {
   ApplyResult, FloatRect, LayoutOp, LayoutState, NodeId, PaneId, PaneNode, TabId,
 } from '../contract/types.ts'
-import {
-  assertNever, entriesOf, findParent, findTabPane, firstDockPaneId, floatIndex, floatRect, getPane, getSplit, getTab,
-  insertAt, keysOf, neighbourTabId, normalizeSizes, onlyTabId, paneWithTabs, removeAt, replaceInParent, withNodes, withTabs,
-} from './tree.ts'
+import { assertNever, entriesOf, findParent, findTabPane, firstDockPaneId, floatIndex, floatRect, getPane, getSplit, getTab, insertAt, keysOf, neighbourTabId, normalizeSizes, onlyTabId, paneWithTabs, removeAt, replaceInParent, withNodes, withTabs } from './tree.ts'
 
 /** Capture the focus facts of `paneIds` plus global focus, as the operation that restores them. */
 function focusSnapshot(state: LayoutState, paneIds: readonly PaneId[]): LayoutOp {

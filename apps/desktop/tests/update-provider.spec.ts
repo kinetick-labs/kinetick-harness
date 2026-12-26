@@ -2,14 +2,7 @@ import type { RequestOptions } from 'node:http'
 import type { AppUpdater } from 'electron-updater'
 import type { ElectronHttpExecutor } from 'electron-updater/out/electronHttpExecutor.js'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  buildDesktopFeedHeaders,
-  DesktopUpdateProvider,
-  installDesktopUpdateProvider,
-  resolveDesktopFeedArch,
-  resolveDesktopFeedPlatform,
-  type DesktopFeedMetadata,
-} from '../src/updates/electron-updater/provider.ts'
+import { buildDesktopFeedHeaders, DesktopUpdateProvider, installDesktopUpdateProvider, resolveDesktopFeedArch, resolveDesktopFeedPlatform, type DesktopFeedMetadata } from '../src/updates/electron-updater/provider.ts'
 
 describe('desktop feed metadata headers', () => {
   it('formats all non-secret source headers for macOS and Windows', () => {

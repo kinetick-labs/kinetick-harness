@@ -2,14 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import {
-  assertFixtureInventory,
-  compareOrRefreshGolden,
-  fixtureIdentity,
-  launchWebScaffold,
-  seedSession,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, compareOrRefreshGolden, fixtureIdentity, launchWebScaffold, seedSession, type WebScaffold } from './scaffold.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/message-feedback-protocol', import.meta.url))
 const SESSION_FIXTURE = join(SNAPSHOT_DIR, 'session.v3.jsonl')

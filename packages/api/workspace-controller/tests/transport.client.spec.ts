@@ -10,14 +10,7 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { frames, openStream, type RemoteMock, type StreamScript } from '@kinetick-labs/kh-remote-mock'
 import { createClientTest, type TestClient, webApp } from '@kinetick-labs/kh-client-test-runtime/src/assembly/index.ts'
-import {
-  ClientWorkspaceModel,
-  createWorkspaceStateStream,
-  WorkspaceArchiveError,
-  WorkspaceController,
-  WorkspaceCreateError,
-  type WorkspaceFollowSink,
-} from '../src/client/index.ts'
+import { ClientWorkspaceModel, createWorkspaceStateStream, WorkspaceArchiveError, WorkspaceController, WorkspaceCreateError, type WorkspaceFollowSink } from '../src/client/index.ts'
 import type { WorkspaceFollowFrame, WorkspaceId } from '../src/types.ts'
 import { FOLLOW, baseline, err, followGenerations, workspace, workspaceWorld } from './remote/workspace.client.ts'
 import { brandString } from '@kinetick-labs/kh-brand'

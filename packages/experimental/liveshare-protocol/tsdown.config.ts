@@ -1,5 +1,5 @@
 import type { UserConfig } from 'tsdown'
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /**
  * Dependency-free code shared by the owner bundle and the Relay. The package carries two compiler

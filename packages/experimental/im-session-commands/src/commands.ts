@@ -13,9 +13,7 @@ import type { SessionId } from '@kinetick-labs/kh-session'
 import { defineDomain, domainTable, type Domain } from '@kinetick-labs/kh-storage-domain'
 import type { ImChatKey, ImMessage, ImMessageEvent, ImMessageKey, ImOutcome, ImSessionRecord } from '@kinetick-labs/kh-im'
 import type { SessionCommandsConfig } from './config.ts'
-import {
-  describeAge, fill, stringsOf, type BuiltinCommandName, type SessionCommandStrings,
-} from './locale.ts'
+import { describeAge, fill, stringsOf, type BuiltinCommandName, type SessionCommandStrings } from './locale.ts'
 
 /** Command names the plugin answers itself. */
 export const BUILTIN_ORDER: readonly BuiltinCommandName[] = ['stop', 'clear', 'new', 'status', 'help']

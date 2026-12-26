@@ -12,9 +12,7 @@ import { describe, expect } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-api-remotes/client'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import { ok, type RemoteMock } from '@kinetick-labs/kh-remote-mock'
-import {
-  createClientTest, type ClientTestFixtures, webApp,
-} from '@kinetick-labs/kh-client-test-runtime/src/assembly/index.ts'
+import { createClientTest, type ClientTestFixtures, webApp } from '@kinetick-labs/kh-client-test-runtime/src/assembly/index.ts'
 import { ProjectionValueStore } from '../src/client/sessions/projection-store.ts'
 import { SessionManager } from '../src/client/sessions/manager.ts'
 import type { SessionRemotes } from '../src/client/sessions/remotes.ts'
@@ -193,7 +191,7 @@ describe('Session tail-page seeding', () => {
   it('seeds the store from a history response carrying a projections block', async ({ mock, start }) => {
     const session = await sessionBench(mock, start, SID)
     mock.stream(FOLLOW, followScript(ok({
-      records: entries(plainTurn(SessionSeq(0), 0, '问', '答')) as never[], hasMore: false,
+      records: entries(plainTurn(SessionSeq(0), 0, 'Ask', 'answer')) as never[], hasMore: false,
       projections: { asOfSeq: 5, values: { 'test/marks': { marks: ['from-baseline'] } } },
     } as never)))
     await session.open()

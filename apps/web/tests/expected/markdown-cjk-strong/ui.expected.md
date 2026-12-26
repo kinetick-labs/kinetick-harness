@@ -13,29 +13,29 @@
 - button "Completed in {{duration}}" [disabled]
 - heading "CJK strong emphasis" [level=2]
 - paragraph:
-  - strong: 注意：
-  - text: 内容
+  - strong: Note:
+  - text: Content
 - paragraph:
   - strong: "Notice:"
-  - text: 内容
+  - text: Content
 - paragraph:
-  - strong: 事件中间件（waterfall）
-  - text: 实现
+  - strong: Event Middleware (waterfall)
+  - text: Implementation
 - paragraph:
-  - strong: 事件中间件(waterfall)
-  - text: 实现
-- paragraph:
-  - strong: 句号。
-  - text: 后续
+  - strong: Event Middleware (waterfall)
+  - text: Implementation
 - paragraph:
   - strong: Period.
-  - text: 后续
+  - text: Follow-up
 - paragraph:
-  - strong: 提醒！
-  - text: 继续
+  - strong: Period.
+  - text: Follow-up
+- paragraph:
+  - strong: Reminder!
+  - text: Resume
 - paragraph:
   - strong: Warning!
-  - text: 继续
+  - text: Resume
 - paragraph: CJK_STRONG_DONE
 - button "Copy"
 - button "Good response"

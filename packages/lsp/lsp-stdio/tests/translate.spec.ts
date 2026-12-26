@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  negotiatePositionEncoding,
-  normalizeHover,
-  normalizeLocations,
-  requestMethod,
-  supportsOperation,
-  supportsTransientOpen,
-} from '../src/translate.ts'
+import { negotiatePositionEncoding, normalizeHover, normalizeLocations, requestMethod, supportsOperation, supportsTransientOpen } from '../src/translate.ts'
 import type { WireServerCapabilities } from '@kinetick-labs/kh-lsp-stdio/src/protocol.ts'
 
 const RANGE = { start: { line: 1, character: 2 }, end: { line: 1, character: 5 } }

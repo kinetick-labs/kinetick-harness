@@ -2,11 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { PassThrough, Transform, Writable } from 'node:stream'
 import { serialize } from 'node:v8'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  asError, minPartBytes, missingCapabilities, protocolUnsupportedMessage, RemoteRequestError,
-  RpcDisconnectedError, RpcNotSentError, RpcPeer,
-  type RpcHandler, type RpcLimits,
-} from '../src/protocol.ts'
+import { asError, minPartBytes, missingCapabilities, protocolUnsupportedMessage, RemoteRequestError, RpcDisconnectedError, RpcNotSentError, RpcPeer, type RpcHandler, type RpcLimits } from '../src/protocol.ts'
 import { decodeFrames, frame, type WireFrame } from './fixtures/frames.ts'
 
 const limits: RpcLimits = { maxFrameBytes: 1024, maxMessageBytes: 8192, maxPending: 2, cancelGraceMs: 10_000 }

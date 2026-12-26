@@ -17,14 +17,7 @@ import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import type {} from '@kinetick-labs/kh-client-connection'
 import { readBundleDocument, readBundleImage, type BundleDetailOptions } from './bundle-detail.ts'
 import { pluginEntryId, readPluginInventory } from '@kinetick-labs/kh-host-plugin-inventory'
-import {
-  readPluginMeta, readProfileManifest, resolveBundleDir, loadOverlayPatches, composeEntries,
-  readProfilePatches, bundlePatchPaths,
-  evaluatePluginCompatibility, readProfileCompatibility, readProfileVersionExemptions,
-  setProfileVersionExemption, validatePluginVersionExemption, PROFILE_COMPATIBILITY_FILENAME,
-  getKhRuntimeVersion, ResolutionRestartRequired,
-  assertBundlePlatform, UnsupportedBundlePlatformError,
-} from '@kinetick-labs/kh-app-boot'
+import { readPluginMeta, readProfileManifest, resolveBundleDir, loadOverlayPatches, composeEntries, readProfilePatches, bundlePatchPaths, evaluatePluginCompatibility, readProfileCompatibility, readProfileVersionExemptions, setProfileVersionExemption, validatePluginVersionExemption, PROFILE_COMPATIBILITY_FILENAME, getKhRuntimeVersion, ResolutionRestartRequired, assertBundlePlatform, UnsupportedBundlePlatformError } from '@kinetick-labs/kh-app-boot'
 import { OPTIONAL_BUNDLES, OFFICIAL_ON_DEMAND_CATALOG, PROTECTED_PLUGINS } from '@kinetick-labs/kh-official-bundles'
 import type {} from '@kinetick-labs/kh-hmr'
 import type { ProfileContext, ProfileManifest, RuntimeResolution } from '@kinetick-labs/kh-app-boot'

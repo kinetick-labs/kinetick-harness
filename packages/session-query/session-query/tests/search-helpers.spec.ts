@@ -3,27 +3,13 @@ import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage, type ToolCallId, createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
-import {
-  buildSessionEventRecords,
-  buildSessionEventSearchDocuments,
-  compileSessionTextFilter,
-  extractSessionEventText,
-  filterSessionEventDocuments,
-  filterSessionResults,
-  materializeSessionEventResultFilters,
-  materializeSessionResultFilters,
-  type SessionQueryErrorCode,
-} from '@kinetick-labs/kh-session-query'
+import { buildSessionEventRecords, buildSessionEventSearchDocuments, compileSessionTextFilter, extractSessionEventText, filterSessionEventDocuments, filterSessionResults, materializeSessionEventResultFilters, materializeSessionResultFilters, type SessionQueryErrorCode } from '@kinetick-labs/kh-session-query'
 import { TestSessionQueryEngine } from './test-service.ts'
 
 declare module '@kinetick-labs/kh-llm' {

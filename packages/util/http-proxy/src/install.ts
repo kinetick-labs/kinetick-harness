@@ -8,15 +8,7 @@
  */
 
 import type { Dispatcher, Pool } from 'undici'
-import {
-  isSupportedProxyUrl,
-  POLICY_ENV_NAMES,
-  PROXY_ENV_NAMES,
-  proxyForUrl,
-  resolveProxyPolicy,
-  type EnvLookup,
-  type ProxyPolicy,
-} from './policy.ts'
+import { isSupportedProxyUrl, POLICY_ENV_NAMES, PROXY_ENV_NAMES, proxyForUrl, resolveProxyPolicy, type EnvLookup, type ProxyPolicy } from './policy.ts'
 
 /** The active policy, or `undefined` until one is installed. Process-wide, like the dispatcher it tracks. */
 let active: ProxyPolicy | undefined

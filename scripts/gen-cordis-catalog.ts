@@ -13,20 +13,11 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import {
-  projectCordisCatalog,
-  renderInheritedPage,
-  renderPageRegion,
-  REGION_BEGIN,
-  REGION_END,
-} from '@kinetick-labs/kh-typert-generator'
+import { projectCordisCatalog, renderInheritedPage, renderPageRegion, REGION_BEGIN, REGION_END } from '@kinetick-labs/kh-typert-generator'
 import type { CordisCatalogPolicy } from '@kinetick-labs/kh-typert-generator'
 import { renderCordisCoreApiPages } from './cordis-core-api.ts'
 import { contextKeyMap, contextMergeFiles, eventNameList } from './cordis-walk.ts'
-import {
-  parseTranslationPairingManifest,
-  translationPairSourcePredicate,
-} from './translation-pairing.ts'
+import { parseTranslationPairingManifest, translationPairSourcePredicate } from './translation-pairing.ts'
 import { rewriteTranslationLinkLocales } from './translation-links.ts'
 
 const root = resolve(import.meta.dirname, '..')

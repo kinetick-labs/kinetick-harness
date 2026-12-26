@@ -4,9 +4,7 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
-import { type ToolCallId,
-  LlmAdapter, type ReasoningEffortId,
-} from '@kinetick-labs/kh-llm'
+import { type ToolCallId, LlmAdapter, type ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import type {
   GenerateOptions,
   LlmModelInfo,

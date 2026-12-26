@@ -148,23 +148,23 @@ export async function publishDesktopRolloutCi(mode: 'check' | 'apply' | 'website
     }
     if (env.GITHUB_STEP_SUMMARY && !env.DESKTOP_ROLLOUT_APPROVAL) {
       const targetLine = rolloutRequested
-        ? `${target}%（执行时从 COS 核对当前比例，不允许降低比例）`
-        : '不适用（仅发布官网安装包）'
+        ? `${target}%（Execute linesHour from COS to verify current ratio, do not Allow lowering the ratio）`
+        : 'Not applicable (only official website Install package is released)'
       const websiteNote = website
-        ? '官网安装包面向所有下载用户，不受自动更新放量比例限制，也不要求先行发布自动更新渠道或放量达到 100%。固定下载地址无防降级保护，发布较早版本会替换较新安装包。'
+        ? 'Official website Install packages are available to all DownloadUser, not subject to AutomaticUpdated rollout ratio limits, nor require prior lines release on AutomaticUpdate channel or rollout reaching 100%. Fixed Download address has no downgrade protection, and earlier Version releases will replace newer Install packages.'
         : ''
       const checkLine = rolloutRequested
-        ? '已按所选渠道确认首次 COS 发布记录；不重新计算全部安装包哈希或校验签名。'
-        : '仅官网发布跳过渠道首次发布记录校验；执行上传时校验生产安装包大小与 SHA-512。'
+        ? 'Confirm the first COS release record based on the selected channel; do not recalculate AllInstall package hashes or verify signatures.'
+        : 'Only official website release Skip channel first release record verification; execute lines upload Hour verification production Install package size and SHA-512.'
       await appendFile(env.GITHUB_STEP_SUMMARY, [
-        '## 桌面放量与官网发布确认',
+        '## Desktop Release Volume and Official Website Release Confirmation',
         '',
-        `打包运行：${route.runId} / 第 ${route.attempt} 次；版本：${manifest.source.version}；平台：${route.target}；环境：${route.preset}；`
-          + `包内渠道标记：${manifest.source.channel}；放量目标渠道：${rolloutRequested ? channels.join('、') : '不调整渠道（仅发布官网）'}。`,
+        `packageRun：${route.runId} / the ${route.attempt} time;Version：${manifest.source.version}；Platform：${route.target}；Environment：${route.preset}；`
+          + `package channel marker:${manifest.source.channel}"; release target channel:${rolloutRequested ? channels.join('、') : 'do not adjust channels (publish on official website only)'}。`,
         '',
-        `目标放量比例：${targetLine}。`,
+        `GoalVolume ratio:${targetLine}。`,
         '',
-        `官网：${website ? `${desktopWebsiteInstallerUrl(route.target)}（上传安装包并刷新缓存）` : '不变'}。${websiteNote}`,
+        `Official site:${website ? `${desktopWebsiteInstallerUrl(route.target)}(uploadInstallPackage andReloadCache)` : 'Unchanged'}。${websiteNote}`,
         '',
         checkLine,
         '',

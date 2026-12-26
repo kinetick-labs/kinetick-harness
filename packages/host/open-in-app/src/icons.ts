@@ -14,10 +14,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { desktopApplicationIcon } from '@kinetick-labs/kh-native-command'
 import type { OpenInAppApp } from './catalog.ts'
-import {
-  findDesktopEntry, output, resolveInternals, specFor, xdgDataDirectories,
-  type OpenInAppInternals, type OpenInAppResolvedLaunch, type ResolvedInternals,
-} from './resolver.ts'
+import { findDesktopEntry, output, resolveInternals, specFor, xdgDataDirectories, type OpenInAppInternals, type OpenInAppResolvedLaunch, type ResolvedInternals } from './resolver.ts'
 
 /** One extracted icon: raw bytes plus the media type the route serves. */
 export interface OpenInAppIcon {

@@ -1,33 +1,14 @@
 /** Runtime profile resolution uses one eager resolution for ESM and CommonJS. */
 
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  realpathSync,
-  rmSync,
-  symlinkSync,
-  unlinkSync,
-  writeFileSync,
-} from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { getEnvironmentData } from 'node:worker_threads'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  installRuntimeInterception,
-  ResolutionRestartRequired,
-  registerWorkerResolution,
-  type RuntimeInterception,
-} from '../src/profile-resolution/resolver.ts'
-import {
-  createRuntimeResolution,
-  loadProfile,
-  type Profile,
-  type RuntimeResolution,
-} from '../src/profile.ts'
+import { installRuntimeInterception, ResolutionRestartRequired, registerWorkerResolution, type RuntimeInterception } from '../src/profile-resolution/resolver.ts'
+import { createRuntimeResolution, loadProfile, type Profile, type RuntimeResolution } from '../src/profile.ts'
 import { registerHooksThreadStacks } from './hooks-thread-stack.ts'
 
 const roots: string[] = []

@@ -6,11 +6,7 @@ import type {
   SessionFormatJsonObject,
   SessionFormatJsonValue,
 } from '@kinetick-labs/kh-session-format'
-import {
-  RELEASED_V2_EVENT_TYPES,
-  assertReleasedV2Header,
-  restoreReleasedV2Artifact,
-} from '@kinetick-labs/kh-session-format-v1-to-v2'
+import { RELEASED_V2_EVENT_TYPES, assertReleasedV2Header, restoreReleasedV2Artifact } from '@kinetick-labs/kh-session-format-v1-to-v2'
 import { assertReleasedV2Artifact } from '../src/testing/validation.ts'
 
 const textBlock = { type: 'text', text: 'hello' } as const

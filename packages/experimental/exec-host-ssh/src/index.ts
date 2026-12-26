@@ -15,10 +15,7 @@ import { khPath, expandHomePath } from '@kinetick-labs/kh-home-paths'
 import { HarnessError } from '@kinetick-labs/kh-llm'
 import schema from '@deepseek-ai/schemastery'
 import { z } from 'zod'
-import {
-  commandRunner, describeEnd, fetchHostKeys, isKnownHost, remoteCommand, resolveDestination, sshOptionQuote,
-  type CommandRunner, type RemoteDaemon, type ScannedKey, type SshDestination,
-} from './openssh.ts'
+import { commandRunner, describeEnd, fetchHostKeys, isKnownHost, remoteCommand, resolveDestination, sshOptionQuote, type CommandRunner, type RemoteDaemon, type ScannedKey, type SshDestination } from './openssh.ts'
 import { bootstrapDaemon, loadDaemon, type Installation } from './bootstrap/daemon.ts'
 import { SshExecHostError } from './errors.ts'
 import { provisionNode } from './bootstrap/node-runtime.ts'

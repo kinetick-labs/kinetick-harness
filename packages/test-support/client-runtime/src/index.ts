@@ -26,12 +26,8 @@ import type { BoundFunctions } from '@testing-library/dom'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { bindSnapshotSelector as bindRendererSnapshotSelector } from '@kinetick-labs/kh-client-ui-renderer/src/client/bind.ts'
 import { createSlotRenderer as createRenderer } from '@kinetick-labs/kh-client-ui-renderer/src/client/scoped-slots.tsx'
-import {
-  apply as applyUiSession, inject as uiSessionInject,
-} from '@kinetick-labs/kh-client-ui-session/client'
-import {
-  apply as applySessionStatus, inject as sessionStatusInject,
-} from '@kinetick-labs/kh-client-ui-session-status/client'
+import { apply as applyUiSession, inject as uiSessionInject } from '@kinetick-labs/kh-client-ui-session/client'
+import { apply as applySessionStatus, inject as sessionStatusInject } from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
@@ -70,7 +66,6 @@ export { makeTranslate } from './translate.ts'
 export { allowAllAccess, allowAllAccessPlugin, StaticRemoteAccess, staticAccessPlugin } from './access.ts'
 export type { AccessStandardProps, StaticAccessPlugin } from './access.ts'
 export { usePinnedBrowserLanguages } from './locale-env.ts'
-export { addZhTestLocale } from './locale-test-zh.ts'
 export { responsiveHooks, StaticUiResponsive } from './responsive.ts'
 export type { ResponsiveHookOptions, ResponsiveStandardProps } from './responsive.ts'
 export { themeHooks, themeSnapshot } from './theme.ts'

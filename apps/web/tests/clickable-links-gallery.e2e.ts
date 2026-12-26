@@ -27,16 +27,7 @@ import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  assertFixtureInventory,
-  captureStableAria,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { openSettings, expandTurnProcesses, newEnglishPage, saveFailureShot } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/clickable-links-gallery', import.meta.url))

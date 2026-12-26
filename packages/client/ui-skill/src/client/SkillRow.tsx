@@ -1,7 +1,5 @@
 import { useCallback, useState } from 'react'
-import {
-  DisclosureRow, IconSkillOutlineRegular, InspectButton, TextShimmer,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { DisclosureRow, IconSkillOutlineRegular, InspectButton, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { StartedToolCallViewProps, ToolCallViewProps } from '@kinetick-labs/kh-client-ui-tool/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import css from './SkillRow.module.css'

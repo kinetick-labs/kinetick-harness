@@ -6,9 +6,7 @@
  * @module @kinetick-labs/kh-session-snapshot/normalize
  */
 
-import {
-  decodeSeqRanges,
-} from '@kinetick-labs/kh-session'
+import { decodeSeqRanges } from '@kinetick-labs/kh-session'
 import { prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
 import { redactSessionSnapshotIds } from './identity.ts'
 import { sessionHeaderVersion } from './session-files.ts'

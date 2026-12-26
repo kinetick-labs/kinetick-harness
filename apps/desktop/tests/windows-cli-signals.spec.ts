@@ -45,9 +45,9 @@ describe.skipIf(process.platform !== 'win32')('Windows Electron console signals'
     await writeFile(join(root, 'signals.mjs'), code)
     entry = join(root, 'entry.mjs')
     await writeFile(entry, [
-      "import { writeFileSync } from 'node:fs'",
-      "import { writeFile } from 'node:fs/promises'",
-      "import { installWindowsCliSignals } from './signals.mjs'",
+      "import {writeFileSync} from 'node:fs'",
+      "import {writeFile} from 'node:fs/promises'",
+      "import {installWindowsCliSignals} from './signals.mjs'",
       'await installWindowsCliSignals()',
       'const [marker, ready] = process.argv.slice(2)',
       "for (const [signal, code] of [['SIGINT',130],['SIGBREAK',131]]) process.on(signal, async () => {",

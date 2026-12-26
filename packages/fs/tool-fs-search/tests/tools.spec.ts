@@ -31,21 +31,7 @@ import { type SpillLocator, SpillStore } from '@kinetick-labs/kh-spill'
 import type { SaveTextSpill, SpillRef } from '@kinetick-labs/kh-spill'
 import * as ToolFsSearch from '@kinetick-labs/kh-tool-fs-search'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  buildGlobCommand,
-  buildGrepCommand,
-  formatGrepMatches,
-  parseGrepMatches,
-  presentGlobCall,
-  presentGlobResult,
-  presentGrepCall,
-  presentGrepResult,
-  previewLine,
-  resolveRgPath,
-  runRipgrep,
-  sampleAcrossTopLevel,
-  toWorkdirRelative,
-} from '@kinetick-labs/kh-tool-fs-search'
+import { buildGlobCommand, buildGrepCommand, formatGrepMatches, parseGrepMatches, presentGlobCall, presentGlobResult, presentGrepCall, presentGrepResult, previewLine, resolveRgPath, runRipgrep, sampleAcrossTopLevel, toWorkdirRelative } from '@kinetick-labs/kh-tool-fs-search'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {

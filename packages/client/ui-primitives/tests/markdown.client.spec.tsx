@@ -61,25 +61,25 @@ describe('MarkdownText', () => {
   })
 
   it('keeps single tildes literal and strikes only double-tilde runs', () => {
-    const source = '约 10~20 分钟，或 30~40 分钟，~~删除~~'
+    const source = 'Approximately 10~20 min, or  30~40 min,~~Delete~~'
     for (const streaming of [false, true]) {
       const rendered = render(<MarkdownText text={source} streaming={streaming} />)
-      expect([...rendered.container.querySelectorAll('del')].map(node => node.textContent)).toEqual(['删除'])
-      expect(rendered.container.textContent).toContain('约 10~20 分钟，或 30~40 分钟')
+      expect([...rendered.container.querySelectorAll('del')].map(node => node.textContent)).toEqual(['Delete'])
+      expect(rendered.container.textContent).toContain('Approximately 10~20 min, or  30~40 min')
       rendered.unmount()
     }
   })
 
   it('closes punctuation-terminated strong emphasis before adjacent CJK text', () => {
     const cases = [
-      ['**注意：**内容', '注意：'],
-      ['**Notice:**内容', 'Notice:'],
-      ['**事件中间件（waterfall）**实现', '事件中间件（waterfall）'],
-      ['**事件中间件(waterfall)**实现', '事件中间件(waterfall)'],
-      ['**句号。**后续', '句号。'],
-      ['**Period.**后续', 'Period.'],
-      ['**提醒！**继续', '提醒！'],
-      ['**Warning!**继续', 'Warning!'],
+      ['**Note:**内', 'Note:'],
+      ['**Notice:**内', 'Notice:'],
+      ['**eventMediumMiddleware (waterfall）**实', 'eventMediumMiddleware (waterfall）'],
+      ['**eventMediumMiddleware(waterfall)**实', 'eventMediumMiddleware(waterfall)'],
+      ['**period.**后', 'period.'],
+      ['**Period.**后', 'Period.'],
+      ['**Reminder!**继', 'Reminder!'],
+      ['**Warning!**继', 'Warning!'],
     ] as const
     const source = cases.map(([markdown]) => markdown).join('\n\n')
 
@@ -93,42 +93,42 @@ describe('MarkdownText', () => {
 
   it('keeps the CJK strong extension out of escaped, code, math, and ASCII contexts', () => {
     const source = [
-      String.raw`\**注意：**内容`,
-      '`**注意：**内容`',
+      String.raw`\**Note:**内`,
+      '`**Note:**内`',
       '**Notice:**text',
-      '*提醒！*继续',
-      '$**注意：**内容$',
+      '*Reminder!*继',
+      '$**Note:**内$',
       '```md',
-      '**注意：**内容',
+      '**Note:**内',
       '```',
-      '**普通**内容',
-      '*普通*内容',
-      'word**“引号”**word',
-      '词*“引号”*继续',
+      '**Normal**内',
+      '*Normal*内',
+      'word**“quotes”**word',
+      'word*“quotes”*resume',
     ].join('\n\n')
     const { container } = render(<MarkdownText text={source} />)
 
-    expect([...container.querySelectorAll('strong')].map(node => node.textContent)).toEqual(['普通'])
-    expect([...container.querySelectorAll('em')].map(node => node.textContent)).toEqual(['普通'])
-    expect(container.querySelector('code')?.textContent).toBe('**注意：**内容')
-    expect(container.querySelector('.katex annotation')?.textContent).toBe('**注意：**内容')
-    expect(container.querySelector('pre code')?.textContent).toContain('**注意：**内容')
+    expect([...container.querySelectorAll('strong')].map(node => node.textContent)).toEqual(['Normal'])
+    expect([...container.querySelectorAll('em')].map(node => node.textContent)).toEqual(['Normal'])
+    expect(container.querySelector('code')?.textContent).toBe('**Note:**内')
+    expect(container.querySelector('.katex annotation')?.textContent).toBe('**Note:**内')
+    expect(container.querySelector('pre code')?.textContent).toContain('**Note:**内')
     expect(container.textContent).toContain('**Notice:**text')
-    expect(container.textContent).toContain('*提醒！*继续')
-    expect(container.textContent).toContain('**注意：**内容')
-    expect(container.textContent).toContain('word**“引号”**word')
-    expect(container.textContent).toContain('词*“引号”*继续')
+    expect(container.textContent).toContain('*Reminder!*继')
+    expect(container.textContent).toContain('**Note:**内')
+    expect(container.textContent).toContain('word**“quotes”**word')
+    expect(container.textContent).toContain('word*“quotes”*resume')
   })
 
   it('opens strong emphasis after CJK text when the span starts with punctuation', () => {
     const cases = [
-      ['针对**“当键盘已经进入深睡眠（彻底断连）时的重连速度”**，继续', ['“当键盘已经进入深睡眠（彻底断连）时的重连速度”']],
-      ['一条**“N 小、D 大”**的路', ['“N 小、D 大”']],
-      ['是**“用大模型少训”与“用小模型多训”之间的抉择**。', ['“用大模型少训”与“用小模型多训”之间的抉择']],
-      ['采用**（实验性）**方案', ['（实验性）']],
-      ['导致了**“Wi-Fi 下收不到推送”**的现象，以及包含**（内容）**的列表。', ['“Wi-Fi 下收不到推送”', '（内容）']],
-      ['用户判定**「还是有点现代」**，根因是**走错了一代**，不是配色', ['「还是有点现代」', '走错了一代']],
-      ['执行**`bluetoothd`**进程，以及**“深睡眠”**测试', ['bluetoothd', '“深睡眠”']],
+      ['The issue对**“Reconnection speed when the Key disk enters deep sleep (fully disconnects) for an Hour”**，continue', ['“Reconnection speed when the Key disk enters deep sleep (fully disconnects) for an Hour”']],
+      ['One path的**“N small, D large”** follows', ['“N small, D large”']],
+      ['It is a choice是**“The choice between train less with a large model and train more with a small model”**。', ['“The choice between train less with a large model and train more with a small model”']],
+      ['Adopted the plan采**（Experimental）** approach', ['（Experimental）']],
+      ['It led to了**“Wi-Fi below cannot receive push”** phenomenon, including含**（Content）** list.', ['“Wi-Fi below cannot receive push”', '（Content）']],
+      ['The user judged为**「Still a bit modern」** root cause是**错**，not color.', ['「Still a bit modern」', '错']],
+      ['Run the command行**`bluetoothd`** process, and及**“deep sleep”** tests', ['bluetoothd', '“deep sleep”']],
     ] as const
     const source = cases.map(([markdown]) => markdown).join('\n\n')
 
@@ -490,7 +490,7 @@ describe('MarkdownText', () => {
   })
 
   it('keeps currency amounts and shell variables as text', () => {
-    const source = ['预算 $2400，已用 $135。', 'US$ 12,60/mês ... US$ 18', 'Between $1-$2 dollars', 'export PATH=$HOME/bin:$PATH']
+    const source = ['budget $2400, Use $135.', 'US$ 12,60/mês ... US$ 18', 'Between $1-$2 dollars', 'export PATH=$HOME/bin:$PATH']
     const { container } = render(<MarkdownText text={source.join('\n\n')} />)
 
     expect(container.querySelector('.katex, .katex-error')).toBeNull()

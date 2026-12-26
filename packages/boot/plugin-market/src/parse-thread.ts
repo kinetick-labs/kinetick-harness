@@ -6,8 +6,8 @@ function workerSpawn(): { readonly entry: URL; readonly options: WorkerOptions }
   /* v8 ignore next -- built-artifact runs own the bundled path. */
   if (!import.meta.url.endsWith('.ts')) return { entry: new URL('./worker.cjs', import.meta.url), options: { execArgv: [] } }
   const bootstrap = [
-    `import { register as registerEsm } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}`,
-    `import { register as registerCjs } from ${JSON.stringify(import.meta.resolve('tsx/cjs/api'))}`,
+    `import {register as registerEsm} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}`,
+    `import {register as registerCjs} from ${JSON.stringify(import.meta.resolve('tsx/cjs/api'))}`,
     'registerCjs()',
     'registerEsm()',
     `await import(${JSON.stringify(new URL('./worker.ts', import.meta.url).href)})`,

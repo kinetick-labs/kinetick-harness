@@ -18,11 +18,7 @@ declare module '@kinetick-labs/kh-llm' {
 
 import { defineTool } from '@kinetick-labs/kh-tools'
 import type { GenericCallView } from '@kinetick-labs/kh-tools'
-import {
-  completionAuthority,
-  goalToolExecution,
-  requireDirectHuman,
-} from './authority.ts'
+import { completionAuthority, goalToolExecution, requireDirectHuman } from './authority.ts'
 import type { GoalToolTurnReader } from './authority.ts'
 import { goalToolTurnProjectionDefinition } from './projection.ts'
 import { renderWrapupContext } from './wrapup.ts'

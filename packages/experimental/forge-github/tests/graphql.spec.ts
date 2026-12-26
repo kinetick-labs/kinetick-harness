@@ -1,10 +1,7 @@
 import { changeRequestKey } from '@kinetick-labs/kh-experimental-forge'
 import type { ChangeRequestSnapshot, ForgeCheckId } from '@kinetick-labs/kh-experimental-forge'
 import { describe, expect, it } from 'vitest'
-import {
-  actionsRunOf, mapCheckPageResponse, mapHeadResponse, mapPullRequestCommitsResponse, mapSnapshotResponse, mapThreadPageResponse,
-  snapshotQuery,
-} from '../src/graphql.ts'
+import { actionsRunOf, mapCheckPageResponse, mapHeadResponse, mapPullRequestCommitsResponse, mapSnapshotResponse, mapThreadPageResponse, snapshotQuery } from '../src/graphql.ts'
 import type { SnapshotPages, ThreadPageResult } from '../src/graphql.ts'
 import { checkRun, demo, pull, pullRequestNode, repositorySettings, statusContext, threadPage } from './fixtures.ts'
 

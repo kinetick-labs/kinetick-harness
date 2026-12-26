@@ -43,7 +43,7 @@ export interface Bot { readonly id: string }
 /** Delivery phase of an IM message. */
 export enum Phase { Queued, Sent }
 `,
-  'packages/core/alpha/src/index.ts': `import { Service } from '@deepseek-ai/cordis'
+  'packages/core/alpha/src/index.ts': `import {Service} from '@deepseek-ai/cordis'
 
 export interface Shared { readonly alpha: string }
 export interface Idle { readonly alpha: true }
@@ -95,7 +95,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 `,
-  'packages/core/gamma/src/index.ts': `import { Service } from '@deepseek-ai/cordis'
+  'packages/core/gamma/src/index.ts': `import {Service} from '@deepseek-ai/cordis'
 import type * as Beta from '@fixture/beta'
 import type { Bot, Phase, Session } from '@fixture/im-core'
 

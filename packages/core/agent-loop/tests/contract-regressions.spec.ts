@@ -4,9 +4,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import LlmRuntime, { type RequestMessage, createUserMessage, type ToolCallId, LlmError, MessageSource, type ProviderRequestId, StreamChunk  } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import {
-  buildForkSeed, SessionEvent, type SessionId, SessionLogOffset, TurnEndReason, type UserMessage,
-} from '@kinetick-labs/kh-session'
+import { buildForkSeed, SessionEvent, type SessionId, SessionLogOffset, TurnEndReason, type UserMessage } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'

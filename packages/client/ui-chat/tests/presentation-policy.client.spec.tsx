@@ -4,10 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
 import type { TranscriptViewMode } from '../src/chat-settings.ts'
-import {
-  COLLAPSE_TIMINGS, FOLDED_REPLIES, derivePresentationPolicy, presentationPolicyFor,
-  type ChatPresentationPolicy, type CollapseTiming, type FoldedReplies,
-} from '../src/client/presentation-policy.ts'
+import { COLLAPSE_TIMINGS, FOLDED_REPLIES, derivePresentationPolicy, presentationPolicyFor, type ChatPresentationPolicy, type CollapseTiming, type FoldedReplies } from '../src/client/presentation-policy.ts'
 
 afterEach(cleanup)
 

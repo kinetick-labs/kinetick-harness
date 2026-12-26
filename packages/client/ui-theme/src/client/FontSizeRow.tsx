@@ -6,9 +6,7 @@
  * settings group. The displayed value follows the persisted setting, never the
  * click echo.
  */
-import {
-  IconChevronDownOutlineRegular, IconChevronUpOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, IconChevronUpOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
 import { FONT_SIZE_SPECS, type FontRole } from '../theme-settings.ts'
 import type {} from '@kinetick-labs/kh-client-ui-settings/client'

@@ -4,7 +4,6 @@ import { RemoteStream, RemoteStreamCarrierError, type ClientRemote, type RemoteS
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { RemoteError, type RemoteResult, type RemoteUplinkWindow } from '@kinetick-labs/kh-typert-protocol'
 import { RemoteMock, streamMethod, type StreamHandle } from '@kinetick-labs/kh-remote-mock'
-import type {} from '@kinetick-labs/kh-api-terminal-controller/remote'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { TerminalView, type TerminalRemote } from '../src/client/model.ts'
 import { TerminalInventory } from '../src/client/inventory.ts'

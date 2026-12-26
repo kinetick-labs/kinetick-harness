@@ -3,10 +3,7 @@
  * rows, the time-composition bars, and the per-step tool-call accordion.
  */
 
-import {
-  Fragment, useCallback, useEffect, useMemo, useState,
-  type ReactElement, type ReactNode,
-} from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement, type ReactNode } from 'react'
 import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import { HoverCard, ImageLightbox, MarkdownText } from '@kinetick-labs/kh-client-ui-primitives/client'
@@ -17,11 +14,7 @@ import type {
   StatsCall, StatsCompactionMetrics, StatsEventKind, StatsEventMetrics, StatsSnapshot, StatsStepMetrics,
   LoadOlderResult, StatsToolCount, StatsTurnMetrics,
 } from './stats-contract.ts'
-import {
-  DASH, barShare, formatChars, formatClock, formatDateTime, formatDateTimeShort, formatDateTimeMs, formatMs,
-  formatPercent, formatStepClock,
-  formatTokens, formatTokensDelta, formatTokensShort, formatTps,
-} from './stats-format.ts'
+import { DASH, barShare, formatChars, formatClock, formatDateTime, formatDateTimeShort, formatDateTimeMs, formatMs, formatPercent, formatStepClock, formatTokens, formatTokensDelta, formatTokensShort, formatTps } from './stats-format.ts'
 import { turnContext, type ContextMode, type StatsTotals } from './stats-aggregate.ts'
 import type { StatsPreferences, ViewMode } from './stats-preferences-contract.ts'
 import { isNumber } from './stats-usage.ts'

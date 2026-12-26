@@ -374,23 +374,23 @@ const VENDORED_LIBRARY = /^@deepseek-ai\\/(?:(?:cosmokit|schemastery)(?:\\/|$)|c
   {
     id: 'vendoring-cookbook-name-invariant-zh',
     file: 'docs/cookbook/adding-a-vendored-package.zh.md',
-    find: '保留上游的 `name`/`version`/`exports`/`type`',
-    replace: '改写 `name` 的 scope（[映射](../rescope.zh.md)），保留上游的 `exports`/`type`',
+    find: 'Keep upstream `name`/`version`/`exports`/`type`',
+    replace: 'Rewrite `name` of scope（[Mapping](../rescope.zh.md)), keep upstream’s `exports`/`type`',
     expect: 1,
   },
   {
     // The real package references in files whose other `cordis` strings are preset ids.
     id: 'agent-preset-spec-framework-import',
     file: 'packages/client/ui-agent-preset/tests/apply.client.spec.ts',
-    find: "import { Context } from 'cordis'",
-    replace: "import { Context } from '@deepseek-ai/cordis'",
+    find: "import {Context} from 'cordis'",
+    replace: "import {Context} from '@deepseek-ai/cordis'",
     expect: 1,
   },
   {
     id: 'web-agent-presets-e2e-framework-import',
     file: 'apps/cli/tests/web-agent-presets.e2e.ts',
-    find: "import { Context } from 'cordis'",
-    replace: "import { Context } from '@deepseek-ai/cordis'",
+    find: "import {Context} from 'cordis'",
+    replace: "import {Context} from '@deepseek-ai/cordis'",
     expect: 1,
   },
   {

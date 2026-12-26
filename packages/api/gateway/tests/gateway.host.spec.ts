@@ -11,16 +11,7 @@ import type {
   PeerScope,
 } from '@kinetick-labs/kh-client-connection'
 import type { WebServer, WebRoute } from '@kinetick-labs/kh-host-webserver'
-import {
-  bindTypertRemote,
-  Remote,
-  RemoteError,
-  RemoteScope,
-  type InvocationDescriptor,
-  type TypertContext,
-  type TypertLookup,
-  type TypertLookupProvider,
-} from '@kinetick-labs/kh-typert-protocol'
+import { bindTypertRemote, Remote, RemoteError, RemoteScope, type InvocationDescriptor, type TypertContext, type TypertLookup, type TypertLookupProvider } from '@kinetick-labs/kh-typert-protocol'
 import TypertRegistry, { type TypertContribution } from '@kinetick-labs/kh-typert-registry'
 import TypertGatewayService, { TypertGatewayError } from '@kinetick-labs/kh-api-gateway'
 import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'

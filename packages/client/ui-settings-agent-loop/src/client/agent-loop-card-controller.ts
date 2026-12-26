@@ -1,10 +1,7 @@
 /** The agent-loop page's staged form over the `agent-loop` settings namespace. */
 
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
-import {
-  SettingsFormModel, settingsNumberField,
-  type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { SettingsFormModel, settingsNumberField, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell } from '@kinetick-labs/kh-client-ui-primitives/client'
 
 /**
  * Namespace of the agent loop's user-owned settings. Spelled here rather than

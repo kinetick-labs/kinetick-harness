@@ -1,11 +1,7 @@
 // The marker stays at the checkpoint position and opens the associated summary.
 
 import { memo, useEffect, useRef, useState } from 'react'
-import {
-  IconApiOutlineRegular,
-  IconChevronRightOutlineRegular,
-  Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconApiOutlineRegular, IconChevronRightOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 import type { CompactionSummaryNode } from '../contract/snapshot.ts'

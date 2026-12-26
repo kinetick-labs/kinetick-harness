@@ -79,7 +79,7 @@ describe('product package use', () => {
 
   it.each([
     `import type { Shape } from '${candidate}'`,
-    `import { type Shape } from '${candidate}'`,
+    `import {type Shape} from '${candidate}'`,
     `export type * from '${candidate}'`,
     `type Shape = import('${candidate}').Shape`,
   ])('does not count type-only source: %s', (source) => {

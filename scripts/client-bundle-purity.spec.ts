@@ -219,7 +219,7 @@ describe('static Client dependency delivery', () => {
 
   it('leaves third-party imports and lazy imports external for the final shell build', async () => {
     const root = fixture([
-      'import { marker } from "ordinary-library"',
+      'import {marker} from "ordinary-library"',
       'export { marker }',
       'export const load = () => import("ordinary-library/lazy")',
     ].join('\n'))

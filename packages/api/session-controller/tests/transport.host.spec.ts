@@ -11,9 +11,7 @@ import { subagentIdentityProjectionDefinition } from '@kinetick-labs/kh-subagent
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HistoryController } from '../src/history/controller.ts'
 import { WebController } from '../src/web/controller.ts'
-import {
-  attachStoredSession, installSessionReadTestServices, mountTestPersistence, observationData, storeSession, testSessionPersistence,
-} from './test-remote.ts'
+import { attachStoredSession, installSessionReadTestServices, mountTestPersistence, observationData, storeSession, testSessionPersistence } from './test-remote.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const signal = (): AbortSignal => new AbortController().signal

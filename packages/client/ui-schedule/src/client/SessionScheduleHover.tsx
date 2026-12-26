@@ -13,9 +13,7 @@ import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-cl
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
 import { formatScheduleFrequency, nextRunParts, orderScheduleRecords, taskName } from './schedule-format.ts'
 import { taskNextRunAt } from './task-record.ts'
-import {
-  useSessionScheduleFacts, type SessionScheduleCatalogObservable,
-} from './session-schedule-state.ts'
+import { useSessionScheduleFacts, type SessionScheduleCatalogObservable } from './session-schedule-state.ts'
 import { NS } from './locales.ts'
 import css from './SessionScheduleMark.module.css'
 

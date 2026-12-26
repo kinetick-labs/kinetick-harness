@@ -4,10 +4,8 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { join, resolve } from 'node:path'
-import {
-  desktopBuildRecordFilename,
-  resolveDesktopAutoUpdateConfig,
-} from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
+import { nativeBuildEnvironment } from './native-package-builds.mjs'
+import { desktopBuildRecordFilename, resolveDesktopAutoUpdateConfig } from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { desktopArtifactOutput, desktopTargetBuildPaths } from './desktop-build-paths.mjs'
 import { packageMacOSArtifacts, type DesktopPrepackagedArtifact } from './package-macos.ts'
 import { loadDesktopPackageEnvironment, localLinuxPackageEnvironment, localMacOSPackageEnvironment, validateDesktopPackageEnvironment } from './desktop-package-environment.mjs'
@@ -527,7 +525,10 @@ export async function packageTarget(
     })
   }
   await execute(invocation.unsigned ? ['run', 'build', '--profile', 'local'] : ['run', 'build:official'], buildEnv, REPOSITORY_ROOT)
-  if (target.platform === 'darwin' || target.platform === 'win32') await execute(['run', 'build:native', '--arch', target.arch], buildEnv)
+  if (target.platform === 'darwin' || target.platform === 'win32') await execute(['run', 'build:native', '--arch', target.arch], nativeBuildEnvironment(target.arch, buildEnv))
+  if (target.platform === 'win32') {
+    await execute(['--dir', 'packages/computer-use/app-cast', 'run', 'build:native', '--arch', target.arch], nativeBuildEnvironment(target.arch, buildEnv), REPOSITORY_ROOT)
+  }
   let preparationFailure: { error: unknown } | undefined
   const executePreparation = async (args: readonly string[], env: NodeJS.ProcessEnv, cwd?: string): Promise<void> => {
     if (preparationFailure !== undefined) throw preparationFailure.error
@@ -536,7 +537,7 @@ export async function packageTarget(
   }
   if (target.platform === 'win32') {
     await packagingStep(run?.directory, 'windows:cua-helper', async () => {
-      const provider = 'packages/experimental/cua-windows'
+      const provider = 'packages/computer-use/cua-windows'
       const output = join(REPOSITORY_ROOT, provider, 'native/bin', `win-${target.arch}`)
       try {
         rmSync(output, { recursive: true, force: true })
@@ -544,7 +545,7 @@ export async function packageTarget(
         throw new Error(`desktop package: cannot clear ${output}; stop any running kh-cua-windows.exe and retry`, { cause })
       }
       const script = `build:native:${target.arch}`
-      await executePreparation(['--dir', provider, 'run', script], buildEnv, REPOSITORY_ROOT)
+      await executePreparation(['--dir', provider, 'run', script], nativeBuildEnvironment(target.arch, buildEnv), REPOSITORY_ROOT)
     })
   }
   const pack = async (): Promise<void> => {

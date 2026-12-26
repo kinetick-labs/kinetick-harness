@@ -10,19 +10,9 @@ import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionSeq,
-  type SessionEvent,
-  type SessionHeader,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
-import {
-  generationLogFilename,
-  generationLogPath,
-  logPath,
-} from '../../../../../../packages/session/session-persistence-jsonl/src/format.ts'
+import { generationLogFilename, generationLogPath, logPath } from '../../../../../../packages/session/session-persistence-jsonl/src/format.ts'
 import { describe, expect, it } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 

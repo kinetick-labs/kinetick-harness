@@ -6,17 +6,17 @@ import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { makeTranslate, SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type { MessageImagesOwnerProps } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { AssistantMarkdown, type AssistantMarkdownProps } from '../src/client/chat/AssistantMarkdown.tsx'
 import { useDetailedPresentation } from './presentation-fixture.client.ts'
 import { useDisclosure } from '../src/client/chat/use-disclosure.ts'
 import { useSearchableHidden } from '../src/client/chat/searchable-hidden.ts'
-import { zh } from '../src/client/locale.ts'
+import { en } from '../src/client/locale.ts'
 
 afterEach(cleanup)
 
-const t = makeTranslate(zh, commonZh)
+const t = makeTranslate(en, commonEn)
 
 const attachment = {
   attachmentId: brandString<AttachmentId>(`sha256:${'a'.repeat(64)}`),

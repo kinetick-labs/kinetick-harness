@@ -22,7 +22,7 @@ The SVG is self-contained: no fonts, remote resources, scripts, handlers, animat
 
 ## 3. Make it the detail document
 
-Save the pair as `docs/preview.svg` and `docs/preview.zh.svg` in the bundle package, beside `docs/DETAIL.md` and `docs/DETAIL.zh.md`, and make the image the only line of each document:
+Save the image as `docs/preview.svg` in the bundle package, beside `docs/DETAIL.md`, and make the image the only line of the document:
 
 ```markdown
 ![Example feature preview](preview.svg)

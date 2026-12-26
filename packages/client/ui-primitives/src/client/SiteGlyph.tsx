@@ -6,42 +6,7 @@
  * link's `currentColor` rather than the brand fill that set records.
  */
 import type { ReactElement } from 'react'
-import {
-  siAliexpress,
-  siApple,
-  siBaidu,
-  siBilibili,
-  siCsdn,
-  siDuckduckgo,
-  siEbay,
-  siFacebook,
-  siGithub,
-  siGitlab,
-  siGoogle,
-  siInstagram,
-  siJuejin,
-  siMdnwebdocs,
-  siNetflix,
-  siNpm,
-  siPypi,
-  siQq,
-  siQuora,
-  siReddit,
-  siSinaweibo,
-  siSpotify,
-  siStackoverflow,
-  siTaobao,
-  siTelegram,
-  siTiktok,
-  siV2ex,
-  siWechat,
-  siWhatsapp,
-  siWikipedia,
-  siX,
-  siYcombinator,
-  siYoutube,
-  siZhihu,
-} from 'simple-icons'
+import { siAliexpress, siApple, siBaidu, siBilibili, siCsdn, siDuckduckgo, siEbay, siFacebook, siGithub, siGitlab, siGoogle, siInstagram, siJuejin, siMdnwebdocs, siNetflix, siNpm, siPypi, siQq, siQuora, siReddit, siSinaweibo, siSpotify, siStackoverflow, siTaobao, siTelegram, siTiktok, siV2ex, siWechat, siWhatsapp, siWikipedia, siX, siYcombinator, siYoutube, siZhihu } from 'simple-icons'
 import type { SimpleIcon } from 'simple-icons'
 
 /**

@@ -2,10 +2,10 @@
  * The upload stage : `POST /v2/{groups|users}/{id}/files`, the `file_type` mapping and the TTL
  * that lets the core cache a `file_info` per chat. Every request is answered by a stubbed transport.
  */
-import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {afterEach, describe, expect, it} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { PlatformError, ResourceRef, Satori, type PrepareContext } from '@deepseek-ai/cordis-plugin-im-core'
+import {PlatformError, ResourceRef, Satori, type PrepareContext} from '@deepseek-ai/cordis-plugin-im-core'
 import QQBot, {
   Config,
   uploadFileType,

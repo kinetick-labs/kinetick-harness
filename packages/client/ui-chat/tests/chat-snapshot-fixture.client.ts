@@ -10,16 +10,11 @@ import type {
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { TurnEndReason } from '@kinetick-labs/kh-session/types'
 import type { TurnTokenUsage } from '../src/client/contract/chat-nodes.ts'
-import {
-  sameTurnNavigationItem, turnNavigationItem,
-} from '../src/client/conversation-nodes/turn-navigation.ts'
+import { sameTurnNavigationItem, turnNavigationItem } from '../src/client/conversation-nodes/turn-navigation.ts'
 import { orderedVisibleChatNodes } from '../src/client/conversation-nodes/chat-snapshot-builder.ts'
 import { ChatTurnProcessProjector } from '../src/client/conversation-nodes/turn-process-presentation.ts'
 import { hasAssistantReplyContent } from '../src/client/contract/assistant-content.ts'
-import {
-  isSubagentDelegationTool, sameTurnProcessSpec,
-  type TurnProcessSpec,
-} from '../src/client/contract/turn-process.ts'
+import { isSubagentDelegationTool, sameTurnProcessSpec, type TurnProcessSpec } from '../src/client/contract/turn-process.ts'
 import { isAtOrOutside, type ChatGroupTree } from '../src/client/contract/group-tree.ts'
 
 const EMPTY: readonly never[] = []

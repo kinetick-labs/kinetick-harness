@@ -1,6 +1,4 @@
-import {
-  createSnapshotStore, type SnapshotStore,
-} from '@kinetick-labs/kh-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 
 /**
  * Create the browser-wide default for expanded JSON strings.

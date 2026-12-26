@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
       inject: ["slots", "locale"],
       apply(ctx) {
         const ns = "slotReprogrouped",
-          zh = { single: "分组槽位：插件单行（不自带线）", pairA: "同一注册返回两行：A", pairB: "同一注册返回两行：B", bordered: "插件自带底线（末尾）", detail: "仅用于分割线复现，勾选不会写入产品设置", group: "插件分割线实验" },
+          zh = { single: "MinuteSlot group:Pluginsinglelines(without cable)", pairA: "sameMonregBacktwolines：A", pairB: "sameMonregBacktwolines：B", bordered: "Pluginown baseline (end)", detail: "for use onlyMinuteStrikethrough reproduction, uncheck won’t workWriteProductSettings", group: "PluginMinuteStrikethrough experiment" },
           en = { single: "Plugin row without a divider", pairA: "Fragment row A", pairB: "Fragment row B", bordered: "Trailing row with its own divider", detail: "Separator fixture only; local state does not save preferences", group: "Plugin divider experiment" }
         ctx.effect(() => ctx.locale.register(ns, { zh, en }))
         ctx.slots.inject("settings.general.group.notifications.item", function* () {

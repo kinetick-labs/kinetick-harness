@@ -18,7 +18,7 @@ This skill defines what a kinetick-harness PR description contains, how to write
 
 The description uses four second-level headings, in this order: `## Motivation`, `## Changes`, `## Testing`, and `## AI Usage`.
 
-Write fixed section headings and labels, such as **Interface changes**, **Behavior changes**, **Module responsibilities and dependencies**, **Public-facing impact**, **Test design**, and **Test entries**, in English. Write table headers and the rest of the description in the PR description's language, Chinese unless a human asked for another language.
+Write fixed section headings and labels, such as **Interface changes**, **Behavior changes**, **Module responsibilities and dependencies**, **Public-facing impact**, **Test design**, and **Test entries**, in English. Write table headers and the rest of the description in English.
 
 ### Motivation
 
@@ -48,33 +48,33 @@ Filled in from the manifests, READMEs, and call sites of #8521:
 ````markdown
 **Module responsibilities and dependencies**
 
-| 包 | 职责 | 本 PR 的变化 |
+| Package | responsibility | this PR changes |
 |---|---|---|
-| `kh-deepseek-auth` | `ctx.deepseekAuth`：在 API 密钥与账号登录之间选择，把凭据绑定到所属部署，给出请求头 | 新增 |
-| `kh-llm-deepseek-api-key`、`kh-llm-deepseek-account` | 注册各自的 Kinetick 模型路由 | 用 `connect()` 登记自己的部署，用 `authorize()` 取请求头 |
-| `kh-web-deepseek-api`、`kh-web-search-deepseek` | Search / Fetch API 与 Messages 搜索 | 改为向 `ctx.deepseekAuth` 取凭据，不再自己读账号服务和模型路由配置 |
-| `kh-sdk-jsonrpc-server` | SDK JSON-RPC 服务 | 组合里没有 `deepseekAuth` 时自己挂载它 |
-| `kh-credentials`、`kh-deepseek-account` | 凭据存取、账号登录 | 不变，被 `kh-deepseek-auth` 读取 |
+| `kh-deepseek-auth` | `ctx.deepseekAuth`: in API keyand accountSign inchoose between, bind credentials to the owning deployment, giveRequest header | Added |
+| `kh-llm-deepseek-api-key`、`kh-llm-deepseek-account` | regrespective Kinetick Modelrouting | Use `connect()` register your deployment, use `authorize()` getRequest header |
+| `kh-web-deepseek-api`、`kh-web-search-deepseek` | Search / Fetch API and Messages Search | Changed to `ctx.deepseekAuth` get credentials, no longer read account yourselfServiceandModelrouting configuration |
+| `kh-sdk-jsonrpc-server` | SDK JSON-RPC Service | Not in composition `deepseekAuth` Hourmount it yourself |
+| `kh-credentials`、`kh-deepseek-account` | Credential access, accountSign in | Unchanged, being `kh-deepseek-auth` Read |
 
-依赖边：
+Dependency edges:
 
-- 新增 `kh-deepseek-auth → kh-credentials`、`kh-error`、`kh-launch-environment`、`kh-deepseek-account`（可选）
-- 新增 `kh-llm-deepseek-api-key → kh-deepseek-auth`、`kh-llm-deepseek-account → kh-deepseek-auth`
-- 新增 `kh-web-deepseek-api → kh-deepseek-auth`、`kh-web-search-deepseek → kh-deepseek-auth`
-- 新增 `kh-sdk-jsonrpc-server → kh-deepseek-auth`
-- 删除 `kh-web-deepseek-api → kh-deepseek-account`（可选）、`kh-web-deepseek-api → kh-launch-environment`
-- 删除 `kh-web-search-deepseek → kh-llm`
-- 组合：`kh-base`、`kh-sdk-minimal`、`kh-python-runtime-closure` 新增 `kh-deepseek-auth`
-- 反向边：无。`kh-deepseek-auth` 的运行时依赖只有第一条中的四个包，不含任何新依赖它的包；这四个包都不依赖 `kh-deepseek-auth`
+- Added `kh-deepseek-auth → kh-credentials`, `kh-error`, `kh-launch-environment`, `kh-deepseek-account` (optional)
+- Added `kh-llm-deepseek-api-key → kh-deepseek-auth`、`kh-llm-deepseek-account → kh-deepseek-auth`
+- Added `kh-web-deepseek-api → kh-deepseek-auth`、`kh-web-search-deepseek → kh-deepseek-auth`
+- Added `kh-sdk-jsonrpc-server → kh-deepseek-auth`
+- Delete `kh-web-deepseek-api → kh-deepseek-account` (optional), `kh-web-deepseek-api → kh-launch-environment`
+- Delete `kh-web-search-deepseek → kh-llm`
+- Combination: `kh-base`, `kh-sdk-minimal`, `kh-python-runtime-closure`. Added `kh-deepseek-auth`
+- Reverse dependencies: None. `kh-deepseek-auth`'s RunHour dependency only includes the Thu package of the Medium Mon entry, with no new packages depending on it; none of these Thu packages depend on `kh-deepseek-auth`.
 
-调用流程：
+Calls process:
 
 ```ts
 const authorization = await ctx.deepseekAuth.authorize({
   consumer: 'my-plugin', accepts: ['account', 'api-key'], billing: 'auto',
   route, destination: { path: '/v1/tools/search' },
 }, signal)
-await fetch(authorization.endpoint, { headers: authorization.headers, signal }) // 请求仍由使用方自己发
+await fetch(authorization.endpoint, { headers: authorization.headers, signal }) // request still sent by the caller
 ```
 ````
 
@@ -120,51 +120,51 @@ Levels are ordered from least to most AI involvement; each level pairs an Englis
 
 | Level | Meaning | AI involvement |
 |---|---|---|
-| hint 人工独立 | A human does the work; AI takes no part or only offers passive suggestions that the human accepts or rejects | 0–10% |
-| assist 人工主导 | A human supplies the main content or every key decision; AI completes part of the work | 15–25% |
-| pair 人工引导 | A human gives the key direction or constraints and revises the AI's output several times; the human understands the internals | 30–50% |
-| copilot 人工把关 | AI completes the whole task; a human reviews, selects, or rejects, and decides or clarifies key points without supplying substantive content | 55–85% |
-| auto 模型自主 | AI completes the task autonomously; a human only sets the goal or accepts the output | 90–100% |
-| n/a 暂不适用 | The stage does not exist or has not happened yet | — |
+| hint human-independent | A human does the work; AI takes no part or only offers passive suggestions that the human accepts or rejects | 0–10% |
+| assist human-led | A human supplies the main content or every key decision; AI completes part of the work | 15–25% |
+| pair human-guided | A human gives the key direction or constraints and revises the AI's output several times; the human understands the internals | 30–50% |
+| copilot human-reviewed | AI completes the whole task; a human reviews, selects, or rejects, and decides or clarifies key points without supplying substantive content | 55–85% |
+| auto Modelautonomous | AI completes the task autonomously; a human only sets the goal or accepts the output | 90–100% |
+| n/a Not applicable for now | The stage does not exist or has not happened yet | — |
 
 ### Stages and criteria
 
-Stages appear in a fixed order; each stage pairs an English name with a Chinese name. The criteria below cover assist through auto; judge hint by its meaning in the level table.
+Stages appear in a fixed order; The criteria below cover assist through auto; judge hint by its meaning in the level table.
 
-**breakdown 问题拆解**: after the problem appears, whether a human takes part in breaking it down, or the Agent acts on it directly. Confirming that a problem should be fixed belongs to this stage, not to design.
+**Problem Decomposition Phase**: After an issue occurs, decide whether to have humans participate in decomposition or let the Agent handle it directly. Confirming that an issue needs fixing belongs to this phase, not solution design.
 
-- auto 模型自主: the Agent acts on the problem directly.
-- copilot 人工把关: the Agent identifies the subproblems, root cause, and scope; a human only confirms them or removes items from the Agent's list.
-- pair 人工引导: a human contributes one or two key facts, such as a suspected direction, a key subproblem, a trigger condition, or a scope limit, or requires tracing the root cause; the Agent identifies the rest.
-- assist 人工主导: a human supplies the list of problems or subproblems that make up the PR's scope, or the root-cause judgment, and sets the scope; the Agent traces the root causes or works from that list.
+- auto agent-led: The Agent acts on problems directly.
+- copilot human oversight: The Agent identifies subproblems, root causes, and scope; a human merely confirms them or removes items from the Agent's list.
+- pair Human Guidance: a human contributes one or two key facts, such as a suspected direction, a key subproblem, a trigger condition, or a scope limit, or requires tracing the root cause; the Agent identifies the rest.
+- assist human-led: A human defines the PR's problem list/root causes/scope; the Agent traces or works from that list.
 
-**design 方案设计**: who supplies the logical design, and how many trade-offs and detailed changes the human makes. Grade by who supplied the design structure that was adopted, not by who proposed candidates first: when the Agent proposed candidates and the human then supplied the adopted structure, the stage is assist. Design structure means the module split, data flow, key interfaces, or state transitions; for documentation, the directory, page split, and responsibility layering. Constraints stated as observable outcomes are constraints, not structure. A structure that the human reached through successive corrections counts as supplied by the human.
+**Solution design stage**: Who provides the logical design, and how much trade-off and detail modification humans make. Scored based on the provider of the final adopted design structure, not the candidate proposer: when an Agent proposes candidates and humans provide the adopted structure, it is rated as assistance. Design structure refers to module division, data flow, key interfaces, or state transitions; documentation aspects refer to directory structure, page division, and responsibility layering. Constraints on observable result forms belong to constraints, not structure. Humans providing the determined structure through continuous correction is considered human-provided.
 
-- auto 模型自主: a human adopts the Agent's design as proposed, or only confirms an option the Agent recommends.
-- copilot 人工把关: a human chooses among the Agent's designs, or rejects parts of one.
-- pair 人工引导: the Agent proposes the design structure; a human gives key constraints, names, or several revisions.
-- assist 人工主导: a human supplies the design structure (module split, data flow, or key interfaces); the Agent fills in the mechanism or writes it up.
+- auto agent-led: A human adopts the Agent's proposed design or confirms its recommended option.
+- copilot manual review: a human chooses among the Agent's designs, or rejects parts of one.
+- pair Human Guidance: the Agent proposes the design structure; a human gives key constraints, names, or several revisions.
+- assist human-led: A human provides design structure (module split/data flow/key interfaces); the Agent implements or documents it.
 
-**testing 验收测试**: who sets the acceptance goals, test cases, and test matrix, and who checks the results. For documentation-only changes, the acceptance goals are content requirements. Instructions that only order the work, such as writing tests before the fix, do not count.
+**Acceptance Testing Phase**: Determine who sets acceptance goals, test cases, and test matrices, and who verifies results. For pure documentation changes, acceptance goals are the content requirements. Requirements that only indicate work sequence (e.g., write tests before fixing) are not counted.
 
-- auto 模型自主: the Agent sets the goals and cases; a human at most approves publishing or confirms a scope the Agent recommends.
-- copilot 人工把关: a human reviews or comments on the cases, the test matrix, or the results the Agent reports.
-- pair 人工引导: a human sets quantified targets or required scenarios, such as a trigger condition or a before-and-after contrast that must be covered, or, for documentation-only changes, content requirements; the Agent designs the concrete cases.
-- assist 人工主导: a human defines the test matrix, its dimensions or rows, and runs or tries the result to check it; the Agent may fill in the values and cases.
+- auto agent-led: The Agent sets goals/cases; humans at most approve publishing or confirm recommended scopes.
+- copilot human oversight: A human reviews or comments on cases, test matrices, or results reported by the Agent.
+- pair Human Guidance: a human sets quantified targets or required scenarios, such as a trigger condition or a before-and-after contrast that must be covered, or, for documentation-only changes, content requirements; the Agent designs the concrete cases.
+- assist human-led: A human defines the test matrix dimensions/rows and verifies results; the Agent may fill values/cases.
 
-**implementation 技术实现**: human intervention in the changed content, including production code, documentation (READMEs, JSDoc, Agent Notes, comments), CI, and release scripts.
+**Technical implementation stage**: Human intervention in changes, including production code, documentation (README, JSDoc, Agent comments, reviews), CI, and release scripts.
 
-- auto 模型自主: the Agent writes every change, and the records show no human diff review.
-- copilot 人工把关: a human reviews the diff, including staging it piece by piece, and accepts it or makes a few comments that do not require redoing work.
-- pair 人工引导: a human requires reverting or redoing any part of the work, or specifies a refactoring or an implementation approach.
-- assist 人工主导: a human writes the key parts in the diff; the Agent completes the rest. Dictating content for the Agent to write is not writing it.
+- auto agent-led: The Agent writes all changes; records show no human diff review.
+- copilot human oversight: A human reviews the diff, including staging it incrementally, and either approves it or makes minor comments that don't require rework.
+- pair Human Guidance: a human requires reverting or redoing any part of the work, or specifies a refactoring or an implementation approach.
+- assist human-led: A human writes key diff parts; the Agent completes the rest. Dictating content ≠ writing.
 
-**review 评审处理**: who decides whether each handled review comment is fixed or declined. Comments from bots and from people both count; grade by who decided, not by who posted the reply. When no review comment has been handled, the row stays n/a, even if comments exist or arrived after merge.
+**Review handling stage**: Who decides whether each handled review comment is fixed or rejected. Both machine and human comments count; scoring is based on the decision-maker, not the replier. When no review comments are handled, this row stays n/a, even if comments exist or are received after merging.
 
-- auto 模型自主: the Agent decides on and replies to every comment.
-- copilot 人工把关: a human gives only a blanket authorization or category-level instructions, or responds to only a few items on a handling list the Agent prepared and leaves the rest to the Agent.
-- pair 人工引导: a human responds to every item other than wording, in the threads or on the Agent's list, deciding to fix, decline, or defer, even with a short acceptance; merged duplicate comments count as one item, and wording comments may be handled by category; the Agent carries out the decisions and replies.
-- assist 人工主导: a human posts replies to reviewers directly, or leads the discussion of disputed items; deciding while the Agent posts the replies is pair.
+- auto agent-led: The Agent decides and replies to all comments.
+- copilot human oversight: A human provides only general authorization or category-level instructions, or responds to just a few items on a handling list prepared by the Agent, leaving the rest to the Agent.
+- pair Human Guidance: a human responds to every item other than wording, in the threads or on the Agent's list, deciding to fix, decline, or defer, even with a short acceptance; merged duplicate comments count as one item, and wording comments may be handled by category; the Agent carries out the decisions and replies.
+- assist human-led: A human directly posts replies to reviewers or leads dispute discussions; deciding while the Agent posts counts as paired.
 
 ### Grading rules
 
@@ -182,11 +182,11 @@ The AI-DECLARATION block pins specification version 0.1.2. Use the badge URL for
 
 | Level | Badge URL |
 |---|---|
-| hint 人工独立 | `https://img.shields.io/badge/䷼%20AI--DECLARATION-hint-ecfccb?labelColor=ecfccb` |
-| assist 人工主导 | `https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3` |
-| pair 人工引导 | `https://img.shields.io/badge/䷼%20AI--DECLARATION-pair-ffedd5?labelColor=ffedd5` |
-| copilot 人工把关 | `https://img.shields.io/badge/䷼%20AI--DECLARATION-copilot-fee2e2?labelColor=fee2e2` |
-| auto 模型自主 | `https://img.shields.io/badge/䷼%20AI--DECLARATION-auto-ede9fe?labelColor=ede9fe` |
+| hint human-independent | `https://img.shields.io/badge/䷼%20AI--DECLARATION-hint-ecfccb?labelColor=ecfccb` |
+| assist human-led | `https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3` |
+| pair human-guided | `https://img.shields.io/badge/䷼%20AI--DECLARATION-pair-ffedd5?labelColor=ffedd5` |
+| copilot human-reviewed | `https://img.shields.io/badge/䷼%20AI--DECLARATION-copilot-fee2e2?labelColor=fee2e2` |
+| auto Modelautonomous | `https://img.shields.io/badge/䷼%20AI--DECLARATION-auto-ede9fe?labelColor=ede9fe` |
 
 When the upstream specification changes, update every version reference in this skill and the PR template.
 
@@ -203,20 +203,20 @@ The section starts with the AI-DECLARATION block, followed by one table row per 
 **AI declaration** ([v0.1.2](https://ai-declaration.md/en/0.1.2)): `<highest level>`
 <!-- ai-declaration:end -->
 
-| 阶段 | 级别 | AI 参与度 | 决策记录 |
+| Stage | Level | AI Engagement | Decision record |
 |:--|:--|--:|:--|
-| <stage English name> <stage Chinese name> | <level English name> <level Chinese name> | <AI involvement> | <description> |
+| <stage name> | <level English name> <level Chinese name> | <AI involvement> | <description> |
 ```
 
-- The badge level is the level with the most AI involvement among the stage rows; ignore rows with n/a 暂不适用. This follows the [specification's rule](https://ai-declaration.md) that the global level is the highest declared level.
+- The badge level is the level with the most AI involvement among the stage rows; ignore rows with n/a Not applicable for now. This follows the [specification's rule](https://ai-declaration.md) that the global level is the highest declared level.
 - Keep the `ai-declaration` markers so an existing declaration can be replaced in place without duplicating it.
-- Write the description in the PR description's language, in one or two sentences of at most 80 Chinese characters or 40 English words. State who made which decisions: name one or two representative decisions, and give only a count for the rest.
+- Write the description in the PR description's language, in one or two sentences of at most 40 words. State who made which decisions: name one or two representative decisions, and give only a count for the rest.
 - State the description as settled fact, without hedges such as "not seen in the session" or "pending author confirmation".
 - Refer to people as the author or a reviewer, never by username. Leave out judgments, session times, session ids, direct quotes, and the running or handling of checks and CI (local skips, hooks, reruns, unrelated failures).
 
 ### Update timing
 
-- When you create the PR, the review row reads `| review 评审处理 | n/a 暂不适用 | — | ` followed by a statement, in the description's language, that no review comments have been handled yet.
+- When you create the PR, the review row reads `| review Reviewprocess | n/a Not applicable for now | — | ` followed by a statement, in the description's language, that no review comments have been handled yet.
 - When the description is updated after the PR exists, rewrite the affected rows so that they cover all work so far, including earlier stages whose decisions or human share the later work changed; do not append a history of changes.
 - When a stage's level changes, update its row; when the highest level changes, update the badge URL and the declaration line with it.
 - The review row records only handled review comments; it omits approvals, merge timing, and unhandled comments.
@@ -235,13 +235,13 @@ Filled in from the session and review records of #6013:
 **AI declaration** ([v0.1.2](https://ai-declaration.md/en/0.1.2)): `pair`
 <!-- ai-declaration:end -->
 
-| 阶段 | 级别 | AI 参与度 | 决策记录 |
+| Stage | Level | AI Engagement | Decision record |
 |:--|:--|--:|:--|
-| breakdown 问题拆解 | pair 人工引导 | 40% | The author identified two process-specific values that do not belong in the system prompt and pointed to the custom model route; the Agent traced the root cause. |
-| design 方案设计 | assist 人工主导 | 20% | The author supplied the design structure: runtime context, frozen legacy sections for old sessions, and a separate package; the Agent filled in the projection matching. |
-| testing 验收测试 | pair 人工引导 | 40% | The author required two scenarios: restoring an old session after upgrade, and changing ports after upgrade; the Agent wrote the cases and snapshots. |
-| implementation 技术实现 | pair 人工引导 | 35% | The Agent wrote the code and the Agent Note; the author required one revert and specified 3 approaches, such as getOrigin() instead of an origin property. |
-| review 评审处理 | pair 人工引导 | 40% | The author decided each bot comment, such as no upgrade guide and keeping a devDependency; the Agent fixed and replied. |
+| Problem Decomposition Phase | pair human-guided | 40% | The author identified two process-specific values that do not belong in the system prompt and pointed to the custom model route; the Agent traced the root cause. |
+| Solution design stage | assist human-led | 20% | The author supplied the design structure: runtime context, frozen legacy sections for old sessions, and a separate package; the Agent filled in the projection matching. |
+| Acceptance Testing Phase | pair human-guided | 40% | The author required two scenarios: restoring an old session after upgrade, and changing ports after upgrade; the Agent wrote the cases and snapshots. |
+| Technical implementation stage | pair human-guided | 35% | The Agent wrote the code and the Agent Note; the author required one revert and specified 3 approaches, such as getOrigin() instead of an origin property. |
+| Review handling stage | pair human-guided | 40% | The author decided each bot comment, such as no upgrade guide and keeping a devDependency; the Agent fixed and replied. |
 ```
 
 ## Creating and updating the description

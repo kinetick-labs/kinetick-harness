@@ -38,7 +38,7 @@ export function daemonSourceHook(entry: string): string | undefined {
   if (!entry.endsWith('.ts')) return undefined
   const tsconfig = pathsConfig(entry)
   if (tsconfig === undefined) return undefined
-  const registration = `import { register } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}; `
+  const registration = `import {register} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}; `
     + `register({ tsconfig: ${JSON.stringify(tsconfig)} });`
   return `data:text/javascript,${encodeURIComponent(registration)}`
 }

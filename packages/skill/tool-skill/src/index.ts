@@ -13,18 +13,7 @@ import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import { defineTool, ToolArgsError } from '@kinetick-labs/kh-tools'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { SessionSeq, type UserMessage } from '@kinetick-labs/kh-session'
-import {
-  escapeText,
-  isModelInvocable,
-  isSkillName,
-  isUserInvocable,
-  renderSkillContent,
-  SkillError,
-  type SkillInvocationSource,
-  type SkillResourceBase,
-  type SkillSummary,
-  type SkillViewOptions,
-} from '@kinetick-labs/kh-skill'
+import { escapeText, isModelInvocable, isSkillName, isUserInvocable, renderSkillContent, SkillError, type SkillInvocationSource, type SkillResourceBase, type SkillSummary, type SkillViewOptions } from '@kinetick-labs/kh-skill'
 
 export const name = 'tool-skill'
 export const inject = ['agents', 'tools', 'skills', 'workingDirectory']

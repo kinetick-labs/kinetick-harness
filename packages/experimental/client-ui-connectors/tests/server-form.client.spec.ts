@@ -1,8 +1,6 @@
 /** The server form reads a server row's config into a draft, validates it, and writes it back with credential references. */
 import { describe, expect, it } from 'vitest'
-import {
-  credentialRef, draftFromEntry, emptyDraft, entryFromDraft, entryRefs, holdsExpression, ownedRefs, validateDraft, type ServerDraft,
-} from '../src/server-form.ts'
+import { credentialRef, draftFromEntry, emptyDraft, entryFromDraft, entryRefs, holdsExpression, ownedRefs, validateDraft, type ServerDraft } from '../src/server-form.ts'
 
 const remote = (change: Partial<ServerDraft> = {}): ServerDraft => ({ ...emptyDraft(), name: 'docs', url: 'https://docs.example/mcp', ...change })
 const local = (change: Partial<ServerDraft> = {}): ServerDraft => ({ ...emptyDraft(), name: 'files', transport: 'stdio', command: 'npx', ...change })

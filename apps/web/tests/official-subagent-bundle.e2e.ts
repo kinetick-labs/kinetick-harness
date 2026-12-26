@@ -11,10 +11,7 @@ import { parseSessionHeader } from '@kinetick-labs/kh-llm-replay'
 import type {} from '@kinetick-labs/kh-plugin-manager'
 import type {} from '@kinetick-labs/kh-tools'
 import type {} from '@kinetick-labs/kh-subagent'
-import {
-  assertFinalWorkspaceSnapshot, assertFixtureInventory, captureExpandedTurnProcessAria, compareOrRefreshGolden,
-  fixtureUserPrompts, launchWebScaffold, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFinalWorkspaceSnapshot, assertFixtureInventory, captureExpandedTurnProcessAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, saveFailureShot } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/official-subagent-bundle', import.meta.url))

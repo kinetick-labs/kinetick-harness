@@ -53,14 +53,14 @@ See the generated [configuration catalog](../../../docs/config-catalog.md#kineti
 
 | Command | Behavior | Default `zh` reply |
 |---|---|---|
-| `/stop` | Cancel running sessions bound to the chat (or bound to the message's thread when any session is confined to that thread) | `已停止 {count} 个会话。` |
-| `/clear` | Reset the chat's `home` sessions whose `owner` is listed in `resettable` | `已重置 {count} 个会话，下一轮对话将使用新的上下文。` |
-| `/new` | Alias for `/clear` | `已重置 {count} 个会话，下一轮对话将使用新的上下文。` |
-| `/status` | Report the `home` session's id, model, run state, queued inbox count, and time since last activity | Five `标签：值` lines |
-| `/help` | List the built-in commands followed by registered `passthrough` commands | `可用命令：` plus one line per command |
-| `<passthrough>` | Execute the named command in `ctx.commands` against the chat's `home` session | The command's output text, or `已完成。` |
+| `/stop` | Cancel running sessions bound to the chat (or bound to the message's thread when any session is confined to that thread) | `Stopped {count} oneSessions。` |
+| `/clear` | Reset the chat's `home` sessions whose `owner` is listed in `resettable` | `Reset {count} oneSessions, lowerMonroundChatwill use newContext。` |
+| `/new` | Alias for `/clear` | `Reset {count} oneSessions, lowerMonroundChatwill use newContext。` |
+| `/status` | Report the `home` session's id, model, run state, queued inbox count, and time since last activity | Five `Labels：Value` lines |
+| `/help` | List the built-in commands followed by registered `passthrough` commands | `available commands:` plus one line per command |
+| `<passthrough>` | Execute the named command in `ctx.commands` against the chat's `home` session | The command's output text, or `Completed。` |
 
-When no matching session is active or present, the plugin replies with `没有正在运行的会话。`, `没有可重置的会话。`, or `当前聊天还没有会话。`. Senders rejected by `allow: 'admins'` receive `你没有权限执行这个命令。`. If a side-effecting command was interrupted before its receipt could settle, a replayed retry replies with `该命令此前已开始执行，但结果未能落盘（结果未知，未重复执行）。`. `/status` and `/help` are always permitted for all senders because they do not modify session state.
+When no matching session is active or present, the plugin replies with `norunningofSessions。`, `nothing resettableSessions。`, or `CurrentChatnot yetSessions。`. Senders rejected by `allow: 'admins'` receive `YounoPermissionExecutelinesthis command.`. If a side-effecting command was interrupted before its receipt could settle, a replayed retry replies with `That command previouslyStartExecutelines, butResultfailed to save (ResultUnknown, notRepeatExecutelines）。`. `/status` and `/help` are always permitted for all senders because they do not modify session state.
 
 ### Command matching rules
 
@@ -121,7 +121,7 @@ The following constraints apply to `@kinetick-labs/kh-im-session-commands`:
 - **`/clear` and `/new` are identical** — both reset the session generation immediately without archiving or exporting the prior transcript.
 - **Only `resettable` owners are reset** — with the default `resettable: ['dispatcher']`, sessions owned by other plugins are not reset by `/clear` or `/new`. The shared dispatcher session's home is the first chat it heard, so only that chat can reset it.
 - **Resetting a session changes its `sessionId`** — any background tasks started by the previous `sessionId` remain linked to the old id and will not appear in the new session's `task_list`.
-- **`/status` requires a `home` session** — if no session has `home: true` for the chat, `/status` replies `当前聊天还没有会话。`; for a session whose agent is not currently loaded in memory, `queued` reports `0`.
+- **`/status` requires a `home` session** — if no session is marked `home: true` for the chat, `/status` responds `No active sessions in this chat.`; for sessions with agents not loaded in memory, `queued` shows `0`.
 - **Unregistered `passthrough` names fall through** — if a command name in `passthrough` is not registered in `ctx.commands`, the message is passed to downstream routing strategies as regular text.
 - **Built-in replies support `zh` and `en` only** — `locale` selects between the two built-in string tables.
 - **`admins` matches user ids only** — administrator checks compare `message.sender.id` and `${bot}|${message.sender.id}`, never display names.

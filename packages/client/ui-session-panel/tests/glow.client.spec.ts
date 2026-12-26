@@ -4,18 +4,7 @@
  * resize distance remapping, and Web Animations lifecycle controller.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  GLOW_ARC_SHARE,
-  GLOW_MAX_DURATION_MS,
-  GLOW_MIN_ARC_LENGTH_PX,
-  GLOW_MIN_DURATION_MS,
-  GLOW_SPEED_PX_PER_SECOND,
-  buildGlowTrack,
-  createBorderGlowController,
-  glowBeadSpecs,
-  remapGlowDistance,
-  type GlowBeadClasses,
-} from '../src/client/glow.ts'
+import { GLOW_ARC_SHARE, GLOW_MAX_DURATION_MS, GLOW_MIN_ARC_LENGTH_PX, GLOW_MIN_DURATION_MS, GLOW_SPEED_PX_PER_SECOND, buildGlowTrack, createBorderGlowController, glowBeadSpecs, remapGlowDistance, type GlowBeadClasses } from '../src/client/glow.ts'
 
 afterEach(() => {
   vi.unstubAllGlobals()

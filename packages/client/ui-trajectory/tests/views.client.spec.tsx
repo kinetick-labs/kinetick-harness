@@ -14,9 +14,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { createElement, type ComponentProps, type FC, type ReactNode } from 'react'
 import { allowAllAccess, bindSnapshotSelector, SlotTestRuntime, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  EMPTY_CONVERSATION_SNAPSHOT, UiConversation,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { EMPTY_CONVERSATION_SNAPSHOT, UiConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {
   ConversationBinding, ConversationSnapshot, ConversationViewSnapshotMap, ConvViewProps,
   InputActions, InputState, RequestView, ViewTab,
@@ -34,10 +32,7 @@ import type {
 import type { WorkspaceSnapshot } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
-import {
-  ConversationSession, ConversationSessionHeader,
-  type ConversationSessionHeaderProps, type ConversationSessionProps,
-} from '@kinetick-labs/kh-client-ui-conversation/src/client/skeleton/ConversationSession.tsx'
+import { ConversationSession, ConversationSessionHeader, type ConversationSessionHeaderProps, type ConversationSessionProps } from '@kinetick-labs/kh-client-ui-conversation/src/client/skeleton/ConversationSession.tsx'
 import { createConversationStore } from '@kinetick-labs/kh-client-ui-conversation/src/client/stores.ts'
 import { en as conversationZh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import * as localePlugin from '@kinetick-labs/kh-client-locale/client'
@@ -45,9 +40,7 @@ import { apply, inject } from '@kinetick-labs/kh-client-ui-trajectory/client'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import type { TrajectoryTurnModel } from '../src/client/layout.ts'
 import { TrajectoryTimeline as LocalizedTrajectoryTimeline } from '../src/client/TrajectoryTimeline.tsx'
-import {
-  TrajectoryView, type TrajectoryViewInjected,
-} from '../src/client/TrajectoryView.tsx'
+import { TrajectoryView, type TrajectoryViewInjected } from '../src/client/TrajectoryView.tsx'
 import { createTrajectoryDurationStore } from '../src/client/duration-store.ts'
 import { EMPTY_TRAJECTORY_SNAPSHOT } from '../src/client/trajectory-snapshot-builder.ts'
 import type { TrajectorySnapshot } from '../src/client/trajectory-contract.ts'

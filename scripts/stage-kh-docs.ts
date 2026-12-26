@@ -116,10 +116,10 @@ async function upgradeGuideIndex(source: string, files: readonly string[]): Prom
     '',
     'Generated when `@kinetick-labs/kh` is packed. A `v<T>` section lists what to change when upgrading from release vT to the release after it; vT is the release being left, not the target. Paths are relative to this file.',
     '',
-    '打包 `@kinetick-labs/kh` 时生成。`v<T>` 一节列出从 vT 版本升级到其下一个版本时需要做的修改；vT 是升级前的版本，不是目标版本。路径相对于本文件。',
+    'package `@kinetick-labs/kh` HourGeneration。`v<T>` Monsectioncolumnexit from vT VersionUpgrade to its lowerMononeVersionHourModifications needed;vT YesBefore upgradeVersion, notYesGoalVersion. Path relative to thisfile。',
   ]
   for (const [version, guides] of [...versions].sort(([left], [right]) => rcompare(left, right))) {
-    lines.push('', `## v${version}`, '', '| Item | Summary | 摘要 | English | 中文 |', '| --- | --- | --- | --- | --- |')
+    lines.push('', `## v${version}`, '', '| Item | Summary | Summary | English | Chinese |', '| --- | --- | --- | --- | --- |')
     for (const guide of guides) {
       const directory = `v${version}/${guide.item}`
       const chineseLink = guide.translated ? `[${directory}/guide.zh.md](${directory}/guide.zh.md)` : ''

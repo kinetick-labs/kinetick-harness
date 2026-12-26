@@ -14,10 +14,7 @@ import { canonicalPath } from '@kinetick-labs/kh-sandbox'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type { WebTerminalId } from '@kinetick-labs/kh-api-terminal-controller/types'
 import type {} from '@kinetick-labs/kh-api-terminal-controller'
-import {
-  assertFinalWorkspaceSnapshot, assertFixtureInventory, fixtureUserPrompts, launchWebScaffold, recordFixture,
-  watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFinalWorkspaceSnapshot, assertFixtureInventory, fixtureUserPrompts, launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/permission-policy-context', import.meta.url))

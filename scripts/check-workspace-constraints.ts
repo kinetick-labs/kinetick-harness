@@ -9,25 +9,13 @@ import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { load as loadYaml } from 'js-yaml'
-import {
-  isPublicExperimentalPackageDirectory,
-  isExperimentalPackageName,
-  hasExperimentalPackageReference,
-  EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS,
-  EXPERIMENTAL_PACKAGE_NAME_PREFIX,
-  LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES,
-  PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES,
-} from './experimental-package-policy.ts'
+import { isPublicExperimentalPackageDirectory, isExperimentalPackageName, hasExperimentalPackageReference, EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS, EXPERIMENTAL_PACKAGE_NAME_PREFIX, LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES, PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES } from './experimental-package-policy.ts'
 import { hasTypertRemoteNavigation } from './publication-payload.ts'
 import type { KhBundleManifest } from '../packages/util/package-manifest/src/types.ts'
 import { detailPath } from '../packages/util/plugin-detail/src/document.ts'
 import { bundlePatchFiles } from '../packages/boot/app-boot/src/profile.ts'
 import { OPTIONAL_BUNDLES } from '../packages/util/official-bundles/src/bundles.ts'
-import {
-  PACKAGE_ASSET_EXPORT,
-  PACKAGE_ASSET_EXPORT_TARGET,
-  PACKAGE_ASSET_FILES_ENTRY,
-} from '../packages/client/modules/src/assets.ts'
+import { PACKAGE_ASSET_EXPORT, PACKAGE_ASSET_EXPORT_TARGET, PACKAGE_ASSET_FILES_ENTRY } from '../packages/client/modules/src/assets.ts'
 import { collectProjectReferenceFaceViolations } from './project-reference-faces.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -586,7 +574,7 @@ export function checkWorkspaceManifest({ dir, manifest }: WorkspaceManifest): st
     return errors
   }
 
-  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && dir !== pluginMarketGeneratorDirectory && dir !== desktopPublisherDirectory && manifest.name?.startsWith('@deepseek-ai/')) {
+  if (dir.startsWith('apps/') && dir !== desktopApplicationDirectory && dir !== pluginMarketGeneratorDirectory && dir !== desktopPublisherDirectory && manifest.name?.startsWith('@kinetick-labs/')) {
     const expectedFiles = appPackageFiles[manifest.name]
     if (expectedFiles === undefined) {
       errors.push(`${label}: app package has no publication files policy`)

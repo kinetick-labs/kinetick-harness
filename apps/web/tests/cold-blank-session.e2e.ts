@@ -5,10 +5,7 @@ import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
-import {
-  captureStableAria, compareOrRefreshGolden, launchWebScaffold,
-  watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

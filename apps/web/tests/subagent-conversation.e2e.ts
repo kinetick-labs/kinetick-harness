@@ -7,23 +7,12 @@ import type { Browser, Locator, Page, Response } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
 import { prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
-import {
-  SESSION_FORMAT_VERSION, type SessionId as sessionId, SessionSeq,
-  type SessionEvent, type SessionHeader, type SessionId,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId as sessionId, SessionSeq, type SessionEvent, type SessionId, type SessionHeader } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-agent'
 import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@kinetick-labs/kh-subagent'
 import { checkpointRecord, projectionCacheDomainSpec } from '@kinetick-labs/kh-session-projection-cache'
-import {
-  acknowledgeReloadConnectionLoss, captureExpandedTurnProcessAria, captureStableAria,
-  compareOrRefreshGolden,
-  foldStoredSession, launchWebScaffold, readPersistedEvents, realizeSeedFixture, seedSession, selectedSessionFixture, watchConsole,
-  webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
-import {
-  connectFreshWorkspace, dismissSessionPanel, newEnglishPage,
-  pinBrowserClock, pinHostClock, saveFailureShot, showSessionPanel, writeComposerDraft,
-} from './support.ts'
+import { acknowledgeReloadConnectionLoss, captureExpandedTurnProcessAria, captureStableAria, compareOrRefreshGolden, foldStoredSession, launchWebScaffold, readPersistedEvents, realizeSeedFixture, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
+import { connectFreshWorkspace, dismissSessionPanel, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot, showSessionPanel, writeComposerDraft } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const BASE_FIXTURE = fileURLToPath(new URL('../../../snapshots/web/live-interactions/session.v3.jsonl', import.meta.url))

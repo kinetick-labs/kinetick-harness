@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  DESKTOP_BUILD_VERSION_ENV,
-  desktopBuildVersionPrefix,
-  resolveDesktopBuildVersion,
-  validateDesktopBuildVersion,
-} from '../scripts/desktop-build-version.mjs'
+import { DESKTOP_BUILD_VERSION_ENV, desktopBuildVersionPrefix, resolveDesktopBuildVersion, validateDesktopBuildVersion } from '../scripts/desktop-build-version.mjs'
 
 const PRERELEASE = '0.1.6-alpha.2'
 const STABLE = '0.1.6'

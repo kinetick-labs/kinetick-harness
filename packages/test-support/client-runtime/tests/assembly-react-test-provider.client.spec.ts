@@ -12,9 +12,7 @@ import type {
   ClientBundleRegistration, ClientModuleLoader, ClientModuleLoaderTarget, WebBootGraph,
 } from '@kinetick-labs/kh-client-modules/client'
 import { describe, expect, it } from 'vitest'
-import {
-  REACT_TEST_PROVIDER_ENTRY, REACT_TEST_PROVIDER_ID, mountReactTestProvider,
-} from '../src/assembly/react-test-provider.ts'
+import { REACT_TEST_PROVIDER_ENTRY, REACT_TEST_PROVIDER_ID, mountReactTestProvider } from '../src/assembly/react-test-provider.ts'
 
 const BOOTSTRAP_ID = '@kinetick-labs/kh-client-modules'
 const PRODUCT_ROW = '@kinetick-labs/kh-client-ui-react'

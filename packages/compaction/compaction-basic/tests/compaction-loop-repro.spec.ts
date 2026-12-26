@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@kinetick-labs/kh-compaction'
-import { createUserMessage, createSystemMessage, CONTEXT_WINDOW_EXCEEDED_CODE, LlmError, resolveRetryPolicy , createMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage, createSystemMessage, CONTEXT_WINDOW_EXCEEDED_CODE, LlmError, resolveRetryPolicy, createMessage } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, GenerateOptions, LlmResolvedModelInfo, ResolvedRetryPolicy, StreamChunk } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { type ToolCallId, LlmAdapter } from '@kinetick-labs/kh-llm'
@@ -592,7 +592,7 @@ describe('summary route after a switch to a model that undercounts in the estima
   it('recovers the overflowed request by summarizing on the route that last answered', async () => {
     const { ctx, adapter, agent, prompt } = await switchedHistory(1)
     try {
-      await prompt('继续')
+      await prompt('Resume')
 
       expect(adapter.requests).toEqual([
         { kind: 'chat', model: 'small', overflow: true },
@@ -612,7 +612,7 @@ describe('summary route after a switch to a model that undercounts in the estima
   it('summarizes manual compaction on the route that last answered, not the failed header or a pending selection', async () => {
     const { ctx, adapter, compact, agent, prompt } = await switchedHistory(0)
     try {
-      await prompt('继续')
+      await prompt('Resume')
       expect(adapter.requests).toEqual([{ kind: 'chat', model: 'small', overflow: true }])
       expect(agent.session.snapshotEvents().at(-1)).toMatchObject({
         type: 'turn/end', data: { reason: { kind: 'error', error: { code: CONTEXT_WINDOW_EXCEEDED_CODE } } },

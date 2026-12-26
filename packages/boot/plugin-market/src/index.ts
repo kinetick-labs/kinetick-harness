@@ -12,9 +12,7 @@ import type { BundleInfo } from '@kinetick-labs/kh-plugin-manager/types'
 import { pinnedGitOrigin } from '@kinetick-labs/kh-plugin-manager'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import { Remote, RemoteError, TypertRemoteService } from '@kinetick-labs/kh-typert-protocol'
-import {
-  DetailFailure, detailImageResponse, languageChain, NPM_FILE_SOURCES, npmFileSourceOrder, npmFiles,
-} from '@kinetick-labs/kh-plugin-detail'
+import { DetailFailure, detailImageResponse, languageChain, NPM_FILE_SOURCES, npmFileSourceOrder, npmFiles } from '@kinetick-labs/kh-plugin-detail'
 import type { NpmFileSource } from '@kinetick-labs/kh-plugin-detail/types'
 import { DetailReader, repositoryOf, type DetailLocation, type RepositoryLocation } from './detail.ts'
 import { repositoryFiles, type RepositoryFileOptions } from './detail-files.ts'

@@ -8,17 +8,7 @@ import type { RuntimeBackend } from '../../../../shared/cdp/realm.ts'
 import { cdpError, respondToCdpRequest, type CdpRequest, type CdpTransport } from '../../protocol.ts'
 import type { InspectorRealmSession } from '../../../inspection/realm.ts'
 import type { InspectorRealmSessionEvent, InspectorRealmSessionSet } from '../../realm-sessions.ts'
-import {
-  parseAwaitPromise,
-  parseCallFunction,
-  parseEvaluate,
-  parseGetProperties,
-  parseGlobalLexicalScopeNames,
-  parseReleaseObject,
-  parseReleaseObjectGroup,
-  type CdpCallArgument,
-  type CdpExecutionContextSelector,
-} from './cdp-params.ts'
+import { parseAwaitPromise, parseCallFunction, parseEvaluate, parseGetProperties, parseGlobalLexicalScopeNames, parseReleaseObject, parseReleaseObjectGroup, type CdpCallArgument, type CdpExecutionContextSelector } from './cdp-params.ts'
 import { RuntimeObjectTable, type RuntimeObjectObserver } from './object-table.ts'
 import type { RuntimeObjectRoute } from './object-table.ts'
 

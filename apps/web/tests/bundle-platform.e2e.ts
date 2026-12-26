@@ -7,7 +7,7 @@ import { chromium, type Browser } from 'playwright'
 import type {} from '@kinetick-labs/kh-ptc-runtime'
 import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
+import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
 
 it('disables unsupported bundles, shows the Host restriction, and refuses direct activation without changing PTC', async () => {
   const root = await mkdtemp(join(tmpdir(), 'bundle-platform-web-'))
@@ -26,10 +26,10 @@ it('disables unsupported bundles, shows the Host restriction, and refuses direct
   const browser = owned.browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
   await page.goto(scaffold.authenticatedUrl)
-  await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
-  await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
+  await connectFreshWorkspaceEn(page, scaffold.workspaceCwd)
+  await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugin', exact: true }).click()
   // No CI runner is FreeBSD, so one golden covers every Host; the id has no localized label and renders verbatim.
-  const reason = '此插件仅支持 freebsd'
+  const reason = 'thisPluginsupported only freebsd'
   const card = page.locator(`[data-plugin-package="${name}"]`)
   await card.getByText(reason, { exact: true }).waitFor()
   expect(await card.getByRole('switch').isEnabled()).toBe(false)

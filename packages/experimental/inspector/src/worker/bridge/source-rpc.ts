@@ -7,11 +7,7 @@ import type {
   ClientSourceResponseFrame,
   ClientSourceResult,
 } from '../../shared/bridge/messages/sources/index.ts'
-import {
-  inspectorId,
-  type ClientSourceRequestId,
-  type ClientSourceSessionId,
-} from '../../shared/bridge/ids.ts'
+import { inspectorId, type ClientSourceRequestId, type ClientSourceSessionId } from '../../shared/bridge/ids.ts'
 import { INSPECTOR_PROTOCOL_VERSION, type InspectorSourceDescriptor } from '../../shared/bridge/messages/observation.ts'
 import { sendClientSessionClosed } from './session.ts'
 import type { InspectorSourceEvent, InspectorSourceRegistry } from './hub.ts'

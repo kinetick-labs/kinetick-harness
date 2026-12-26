@@ -13,10 +13,7 @@ import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint,
-  unsupportedInbox, unsupportedModel,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as timeContext from '@kinetick-labs/kh-time-context'
 import type { Config } from '@kinetick-labs/kh-time-context'

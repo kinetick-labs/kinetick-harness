@@ -1,8 +1,5 @@
 /** File transport selected once per plugin activation; sources only receive prepared operations. */
-import {
-  FILE_DRAG_TOKEN_TYPE, resolveDragFileName,
-  type DesktopFileDrag, type DesktopFileSource, type FileDragHandle, type FileDragRequestId,
-} from '@kinetick-labs/kh-util-file-drag'
+import { FILE_DRAG_TOKEN_TYPE, resolveDragFileName, type DesktopFileDrag, type DesktopFileSource, type FileDragHandle, type FileDragRequestId } from '@kinetick-labs/kh-util-file-drag'
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 import type { FileDragSource, PreparedFileDrag } from '@kinetick-labs/kh-client-ui-primitives/client'
 

@@ -6,13 +6,7 @@
 
 import { currentSessionMessageProjections } from '@kinetick-labs/kh-session-format-catalog/message-projections'
 import { Context, Service } from '@deepseek-ai/cordis'
-import {
-  type Session,
-  SessionSeq,
-  snapshotSessionEvent,
-  type SessionId,
-  type SessionSeq as SessionSeqType,
-} from '@kinetick-labs/kh-session'
+import { type Session, SessionSeq, snapshotSessionEvent, type SessionId, type SessionSeq as SessionSeqType } from '@kinetick-labs/kh-session'
 import { validateSessionLog } from '@kinetick-labs/kh-session-store'
 import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import { foldSessionTitle } from '@kinetick-labs/kh-session-title'
@@ -40,27 +34,12 @@ import type {
   SessionTitleObservation,
   SessionTitleObservationResult,
 } from './types.ts'
-import {
-  SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY,
-  SESSION_QUERY_DEFAULT_PREPARED_SESSION_CACHE_SIZE,
-  SESSION_QUERY_READ_WINDOW_MAX,
-  SessionQueryError,
-  type Config,
-} from './config.ts'
+import { SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY, SESSION_QUERY_DEFAULT_PREPARED_SESSION_CACHE_SIZE, SESSION_QUERY_READ_WINDOW_MAX, SessionQueryError, type Config } from './config.ts'
 import { SessionCorpus } from './corpus.ts'
 import { sessionListMetadataDefinition } from './list-metadata.ts'
-import {
-  SessionObservationReader,
-  type SessionObservation,
-  type SessionObservationOptions,
-} from './observation.ts'
+import { SessionObservationReader, type SessionObservation, type SessionObservationOptions } from './observation.ts'
 import { buildSessionEventSearchDocuments } from './documents.ts'
-import {
-  filterSessionEventDocuments,
-  filterSessionResults,
-  materializeSessionEventResultFilters,
-  materializeSessionResultFilters,
-} from './filters.ts'
+import { filterSessionEventDocuments, filterSessionResults, materializeSessionEventResultFilters, materializeSessionResultFilters } from './filters.ts'
 import * as tracing from './tracing.ts'
 
 export type * from './types.ts'

@@ -6,11 +6,7 @@ import { SubagentError } from '@kinetick-labs/kh-subagent'
 import z from '@deepseek-ai/schemastery'
 // Retains the released Session event declaration in emitted declarations.
 import './model-selection-state.ts'
-import {
-  AllowedModelRouteSchema,
-  assertAllowedModelRoutes,
-  type AllowedModelRoute,
-} from './model-selection.ts'
+import { AllowedModelRouteSchema, assertAllowedModelRoutes, type AllowedModelRoute } from './model-selection.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {

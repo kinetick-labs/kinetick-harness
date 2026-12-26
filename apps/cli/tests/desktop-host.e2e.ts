@@ -32,7 +32,7 @@ it.each([
   writeFileSync(join(root, 'package.json'), '{"type":"module"}')
   writeFileSync(join(modules, 'kh-app-boot', 'package.json'), '{"type":"module","exports":"./index.js"}')
   writeFileSync(join(modules, 'kh-app-boot', 'index.js'), `
-    import { writeFileSync } from 'node:fs';
+    import {writeFileSync} from 'node:fs';
     export class StartupError extends Error {}
     export const loadProfileDirectory = () => {
       writeFileSync(${JSON.stringify(join(root, 'profile-loaded'))}, 'loaded');
@@ -43,7 +43,7 @@ it.each([
   `)
   writeFileSync(join(modules, 'kh', 'package.json'), '{"type":"module","exports":{"./profile-boot":"./profile-boot.js"}}')
   writeFileSync(join(modules, 'kh', 'profile-boot.js'), `
-    import { writeFileSync } from 'node:fs';
+    import {writeFileSync} from 'node:fs';
     export function runProfile(options) {
       process.send({ type: 'booting', packageManager: options.packageManager });
       return new Promise((resolve, reject) => {

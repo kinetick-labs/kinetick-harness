@@ -28,35 +28,9 @@ import type {} from '@kinetick-labs/kh-tool-exec-host'
 import { Config, resolveConfig, workspaceBaselineIdentity, type ResolvedConfig } from './config.ts'
 import { executionHostHomeFiles, loadBaselineInstructionSet, type ExecutionHostFiles } from './files.ts'
 import { trimmedInstructionDigest } from './digest.ts'
-import {
-  applyInstructionVersionUpdates,
-  baselineInstructionState,
-  name,
-  reconcileInstructionContext,
-  visibleInstructionChanges,
-  agentInstructionsMessage,
-  type InstructionVersionState,
-  type InstructionVersionCache,
-  type AgentInstructionSource,
-} from './state.ts'
-import {
-  decodeScopeKey,
-  displayPathFunctions,
-  instructionCandidateGroup,
-  instructionScopeKey,
-  inUserGlobalChain,
-  isUserGlobalDirectory,
-  scopeForDisplayPath,
-  type AgentInstructionChange,
-  type InstructionHosts,
-} from './render.ts'
-import {
-  defineProjectSnapshot,
-  inspectProjectInstructions,
-  snapshotFileSystem,
-  type ProjectInstructionSnapshot,
-  type ProjectSnapshotRequest,
-} from './snapshot.ts'
+import { applyInstructionVersionUpdates, baselineInstructionState, name, reconcileInstructionContext, visibleInstructionChanges, agentInstructionsMessage, type InstructionVersionState, type InstructionVersionCache, type AgentInstructionSource } from './state.ts'
+import { decodeScopeKey, displayPathFunctions, instructionCandidateGroup, instructionScopeKey, inUserGlobalChain, isUserGlobalDirectory, scopeForDisplayPath, type AgentInstructionChange, type InstructionHosts } from './render.ts'
+import { defineProjectSnapshot, inspectProjectInstructions, snapshotFileSystem, type ProjectInstructionSnapshot, type ProjectSnapshotRequest } from './snapshot.ts'
 
 export { Config, name }
 /** Services required by workspace instruction projection. */

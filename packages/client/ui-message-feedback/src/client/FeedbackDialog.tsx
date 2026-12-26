@@ -8,9 +8,7 @@
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import {
-  Button, IconWarningOutlineRegular, Modal, Toast,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconWarningOutlineRegular, Modal, Toast } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { FeedbackCategory } from '@kinetick-labs/kh-command-feedback/types'
 import type { FeedbackDialogProps } from './slots.ts'
 import css from './FeedbackDialog.module.css'

@@ -1,9 +1,9 @@
-import { defineProperty } from '@deepseek-ai/cosmokit'
+import {defineProperty} from '@deepseek-ai/cosmokit'
 import type { Dict } from '@deepseek-ai/cosmokit'
 import type { StandardSchemaV1 } from '@standard-schema/spec'
-import { Context } from './context.ts'
-import { Fiber } from './fiber.ts'
-import { buildOuterStack, DisposableList, symbols, withProps } from './utils.ts'
+import {Context} from './context.ts'
+import {Fiber} from './fiber.ts'
+import {buildOuterStack, DisposableList, symbols, withProps} from './utils.ts'
 
 function isApplicable(object: Plugin) {
   return object && typeof object === 'object' && typeof object.apply === 'function'

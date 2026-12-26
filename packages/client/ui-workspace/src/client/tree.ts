@@ -3,9 +3,7 @@
  * Session order. Unassigned Sessions trail under Ungrouped; only the selected
  * blank Session remains visible.
  */
-import {
-  type SessionListState, type SessionSearchResultItem, type SessionSummary,
-} from '@kinetick-labs/kh-api-session-controller/client'
+import { type SessionListState, type SessionSearchResultItem, type SessionSummary } from '@kinetick-labs/kh-api-session-controller/client'
 import { selectSessionDirectory } from '@kinetick-labs/kh-api-session-controller/client/directories'
 import type { WorkspaceId, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
 import type {

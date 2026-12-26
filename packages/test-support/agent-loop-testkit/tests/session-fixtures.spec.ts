@@ -2,15 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage, type UserMessage } from '@kinetick-labs/kh-llm'
-import {
-  buildSessionHeader,
-  deriveEventMessage,
-  MESSAGE_PROJECTION_EVENT_TYPES,
-  SESSION_FORMAT_VERSION,
-  SessionId,
-  SessionLogOffset,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { buildSessionHeader, deriveEventMessage, MESSAGE_PROJECTION_EVENT_TYPES, SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import type {
   Session as SessionInterface,
   SessionEvent,
@@ -20,14 +12,7 @@ import type {
 import { ArraySessionData, SessionDataService } from '@kinetick-labs/kh-session-data'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionStore, { Session } from '@kinetick-labs/kh-session-store'
-import {
-  MemorySessionDataService,
-  createDetachedSession,
-  createLiveSession,
-  createUnpublishedSession,
-  mountAgentLoopTestDependencies,
-  replaySessionFixture,
-} from '../src/index.ts'
+import { MemorySessionDataService, createDetachedSession, createLiveSession, createUnpublishedSession, mountAgentLoopTestDependencies, replaySessionFixture } from '../src/index.ts'
 import type { ReplaySessionFixtureOptions } from '../src/index.ts'
 
 declare module '@kinetick-labs/kh-session/types' {

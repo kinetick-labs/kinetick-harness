@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  formatPluginMention, isPluginPackageName, nextPluginMention, packageNameOfPluginMention,
-  parsePluginMentions,
-} from '../src/grammar.ts'
+import { formatPluginMention, isPluginPackageName, nextPluginMention, packageNameOfPluginMention, parsePluginMentions } from '../src/grammar.ts'
 
 describe('plugin reference grammar', () => {
   it('round-trips a package and an escaped label through a canonical mention', () => {

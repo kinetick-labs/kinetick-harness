@@ -8,8 +8,8 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/errors
  */
 
-import { PlatformError, type PlatformErrorKind } from '@deepseek-ai/cordis-plugin-im-core'
-import { MtTimeoutError, tl } from '@mtcute/core'
+import {PlatformError, type PlatformErrorKind} from '@deepseek-ai/cordis-plugin-im-core'
+import {MtTimeoutError, tl} from '@mtcute/core'
 
 /** Errors that say the content is too large or too long for one message. */
 const LIMIT = new Set([

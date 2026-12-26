@@ -5,10 +5,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { buildSessionHeader, checkSessionLog, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import type { CheckSessionLogResult, Session as SessionInterface, SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
-import {
-  appendInheritedSeedMarker, ArraySessionData, buildForkCreation, ReadonlyArraySessionData, SESSION_DATA_READONLY,
-  SESSION_DATA_SERVICE_UNAVAILABLE, SessionDataService,
-} from '@kinetick-labs/kh-session-data'
+import { appendInheritedSeedMarker, ArraySessionData, buildForkCreation, ReadonlyArraySessionData, SESSION_DATA_READONLY, SESSION_DATA_SERVICE_UNAVAILABLE, SessionDataService } from '@kinetick-labs/kh-session-data'
 import type { ReadonlySessionData, SessionData, SessionStateDefinition } from '@kinetick-labs/kh-session-data'
 import SessionStore, { Session } from '@kinetick-labs/kh-session-store'
 

@@ -6,19 +6,13 @@ import { SessionId } from '@kinetick-labs/kh-session'
 import Storage from '@kinetick-labs/kh-storage'
 import { DomainFacility } from '@kinetick-labs/kh-storage-domain'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
-import {
-  ImChatKey, ImMessageKey,
-  type ImActivity, type ImActivityChange, type ImOutputIO, type ImOutputRenderer, type ImTurnOutput,
-} from '../src/api.ts'
+import { ImChatKey, ImMessageKey, type ImActivity, type ImActivityChange, type ImOutputIO, type ImOutputRenderer, type ImTurnOutput } from '../src/api.ts'
 import { Config, SourceConfig } from '../src/config.ts'
 import { ImError } from '../src/error.ts'
 import { ImOutputRegistry, NO_OUTPUT, type ImOutputDeps } from '../src/outputs.ts'
 import { ImSender } from '../src/send.ts'
 import { ImStore } from '../src/store.ts'
-import {
-  activity, BOT, chatOf, click, flush, inbound, inboundDraft, noClick, OutputsHarness, pick, rawReaction, react, record,
-  toggle,
-} from './support/outputs-harness.ts'
+import { activity, BOT, chatOf, click, flush, inbound, inboundDraft, noClick, OutputsHarness, pick, rawReaction, react, record, toggle } from './support/outputs-harness.ts'
 
 const open: OutputsHarness[] = []
 

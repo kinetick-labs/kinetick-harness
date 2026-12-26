@@ -9,18 +9,13 @@ import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
 import { FakeAdapter, createTextMode } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import type { ChatRef, Fragment, InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
 import CommandRuntime from '@kinetick-labs/kh-commands'
-import {
-  ImMessageKey, type ImConfig, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSendResult,
-  type ImSourceConfig,
-} from '@kinetick-labs/kh-im/src/api.ts'
+import { ImMessageKey, type ImConfig, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSendResult, type ImSourceConfig } from '@kinetick-labs/kh-im/src/api.ts'
 import { Config as ImConfigSchema } from '@kinetick-labs/kh-im/src/config.ts'
 import { ImError } from '@kinetick-labs/kh-im/src/error.ts'
 import { ImIntake } from '@kinetick-labs/kh-im/src/intake.ts'
 import { ImSourceRegistry } from '@kinetick-labs/kh-im/src/sources.ts'
 import { ImStore } from '@kinetick-labs/kh-im/src/store.ts'
-import {
-  boot, cleanRoots, type BootOptions, type SessionsHarness,
-} from '../../../im/tests/support/sessions-harness.ts'
+import { boot, cleanRoots, type BootOptions, type SessionsHarness } from '../../../im/tests/support/sessions-harness.ts'
 import { Config, type SessionCommandsConfig } from '../../src/config.ts'
 import * as plugin from '../../src/index.ts'
 

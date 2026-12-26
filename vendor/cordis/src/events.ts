@@ -1,7 +1,7 @@
-import { defineProperty, type Awaitable, type Promisify } from '@deepseek-ai/cosmokit'
-import { Context } from './context.ts'
-import { Fiber, FiberState, resolveConfig } from './fiber.ts'
-import { DisposableList, isObject, symbols } from './utils.ts'
+import {defineProperty, type Awaitable, type Promisify} from '@deepseek-ai/cosmokit'
+import {Context} from './context.ts'
+import {Fiber, FiberState, resolveConfig} from './fiber.ts'
+import {DisposableList, isObject, symbols} from './utils.ts'
 
 /**
  * Return whether an event result should stop a bail-style dispatch.

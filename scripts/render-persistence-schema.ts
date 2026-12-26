@@ -3,15 +3,7 @@
 import { githubSlug } from './verify-md-links.ts'
 import { persistenceCatalogText, type PersistenceCatalogLocale } from './persistence-catalog-text.ts'
 import { sourceKindGroups } from './persistence-source-policy.ts'
-import {
-  canonicalizeSchema,
-  schemaChildren,
-  schemaDigest,
-  type CanonicalSchema,
-  type PersistenceSchemaInventory,
-  type PersistenceType,
-  type SchemaNode,
-} from './persistence-schema-model.ts'
+import { canonicalizeSchema, schemaChildren, schemaDigest, type CanonicalSchema, type PersistenceSchemaInventory, type PersistenceType, type SchemaNode } from './persistence-schema-model.ts'
 
 interface TypeDisplay {
   readonly type: PersistenceType

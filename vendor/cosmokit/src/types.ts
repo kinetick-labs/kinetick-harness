@@ -1,5 +1,5 @@
-import { isNullable } from './misc.ts'
-import { isVolatile } from './volatile.ts'
+import {isNullable} from './misc.ts'
+import {isVolatile} from './volatile.ts'
 
 type GlobalConstructorNames = keyof {
   [K in keyof typeof globalThis as typeof globalThis[K] extends abstract new (...args: any) => any ? K : never]: K

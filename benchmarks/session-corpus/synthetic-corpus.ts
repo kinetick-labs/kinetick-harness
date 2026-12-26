@@ -1,20 +1,16 @@
 /** Deterministic current-generation Session corpus whose length distribution follows `corpus-shape.ts`. */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
-import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
-import { brandString } from '@kinetick-labs/kh-brand'
+import {mkdir, readFile, writeFile} from 'node:fs/promises'
+import {dirname, join} from 'node:path'
+import {AssistantStreamAccumulator} from '@kinetick-labs/kh-llm/assistant-stream'
+import {brandString} from '@kinetick-labs/kh-brand'
 import type { MessageId, ToolCallId } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, StreamChunk } from '@kinetick-labs/kh-llm'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
+import {SESSION_FORMAT_VERSION, type SessionId} from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionEventMap, SessionEventType, SessionHeader } from '@kinetick-labs/kh-session'
-import {
-  eventLines,
-  generationLogPath,
-  toHeaderLine,
-} from '../../packages/session/session-persistence-jsonl/src/format.ts'
-import { compressZstdFrame } from '../../packages/session/session-persistence-jsonl/src/zstd.ts'
-import { anchorShape, sessionShape, type SessionShape } from './corpus-shape.ts'
+import {eventLines, generationLogPath, toHeaderLine} from '../../packages/session/session-persistence-jsonl/src/format.ts'
+import {compressZstdFrame} from '../../packages/session/session-persistence-jsonl/src/zstd.ts'
+import {anchorShape, sessionShape, type SessionShape} from './corpus-shape.ts'
 
 /** Time of every body's first event; Sessions are created in the preceding minutes. */
 const TIME_ZERO = 1_700_000_000_000

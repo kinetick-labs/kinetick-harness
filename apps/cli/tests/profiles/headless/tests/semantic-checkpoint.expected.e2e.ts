@@ -2,13 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  fixtureContext,
-  normalizeSessionSnapshot,
-  normalizeSessionSnapshots,
-  REPLAY_CREDENTIAL_ENV,
-  type NormalizeContext,
-} from '@kinetick-labs/kh-session-snapshot'
+import { fixtureContext, normalizeSessionSnapshot, normalizeSessionSnapshots, REPLAY_CREDENTIAL_ENV, type NormalizeContext } from '@kinetick-labs/kh-session-snapshot'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage, type ToolCallId, createMessage } from '@kinetick-labs/kh-llm'

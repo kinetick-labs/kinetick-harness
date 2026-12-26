@@ -28,10 +28,7 @@
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import type { FrameForwardingBudget, FrameForwardingReceiver } from '../src/host/native.ts'
-import {
-  blockFor, corruptTx, createChannel, killProducers, nativeSupported, ofConnection, pendingLimitText, sequence, setupHarness,
-  startProducer, summarize, teardownHarness, within, type Channel, type ChannelOptions, type Event, type Harness, type Producer,
-} from './backlog-harness.ts'
+import { blockFor, corruptTx, createChannel, killProducers, nativeSupported, ofConnection, pendingLimitText, sequence, setupHarness, startProducer, summarize, teardownHarness, within, type Channel, type ChannelOptions, type Event, type Harness, type Producer } from './backlog-harness.ts'
 
 function integer(name: string, fallback: number): number {
   const raw = process.env[name]

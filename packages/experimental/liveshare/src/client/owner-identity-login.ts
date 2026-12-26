@@ -14,10 +14,7 @@ import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import { identitySubjectLabel } from '../owner-identity.ts'
 import type { NS } from './locales.ts'
 import { readOwnerIdentity, UNKNOWN_OWNER_IDENTITY, type OwnerIdentityStatus } from './owner-identity.ts'
-import {
-  beginOwnerLogin, hostOwnerLogin,
-  type OwnerLoginFailure, type OwnerLoginPhase,
-} from './owner-login.ts'
+import { beginOwnerLogin, hostOwnerLogin, type OwnerLoginFailure, type OwnerLoginPhase } from './owner-login.ts'
 import type { OwnerShares } from './owner-shares.ts'
 
 /** One sign-in attempt's state, or nothing while no attempt was started. */

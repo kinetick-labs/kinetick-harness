@@ -19,21 +19,7 @@ import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import type {} from '@kinetick-labs/kh-cmdline'
 import z from '@deepseek-ai/schemastery'
 export type { TypertGatewayFaultDetails } from './remote-error-codes.ts'
-import {
-  RemoteError,
-  isRemoteJsonValue,
-  remoteErrorOf,
-  remoteMethods,
-  type InvocationDescriptor,
-  type InvocationParameterDescriptor,
-  type PeerScope,
-  type Principal,
-  type RemoteAccessResource,
-  type RemoteInvocation,
-  type RemoteMethodMarker,
-  type TypertCodec,
-  type TypertGatewayBinding,
-} from '@kinetick-labs/kh-typert-protocol'
+import { RemoteError, isRemoteJsonValue, remoteErrorOf, remoteMethods, type InvocationDescriptor, type InvocationParameterDescriptor, type PeerScope, type Principal, type RemoteAccessResource, type RemoteInvocation, type RemoteMethodMarker, type TypertCodec, type TypertGatewayBinding } from '@kinetick-labs/kh-typert-protocol'
 import type {
   InvokeRemoteRequest,
   PendingRemoteEventInfo,
@@ -46,27 +32,8 @@ import type {
   TypertRemoteEventOutcome,
   TypertRemoteEventSource,
 } from './types.ts'
-import {
-  RemoteStreamMuxServer,
-} from './stream-server.ts'
-import {
-  REMOTE_EVENT_STREAM_ENDPOINT,
-  REMOTE_EVENT_STREAM_READY,
-  REMOTE_EVENT_RESULT_ENDPOINT,
-  REMOTE_STREAM_MUX_PATH,
-  isRemoteEventAgentId,
-  parseRemoteEventResult,
-  projectRemoteEventRequest,
-  restoreRemoteEventRejection,
-  type RemoteEventCancellationFrame,
-  type RemoteEventClientId,
-  type RemoteEventEmitFrame,
-  type RemoteEventHostInfo,
-  type RemoteEventId,
-  type RemoteEventInvocationFrame,
-  type RemoteEventReadyFrame,
-  type RemoteStreamFailure,
-} from './stream-protocol.ts'
+import { RemoteStreamMuxServer } from './stream-server.ts'
+import { REMOTE_EVENT_STREAM_ENDPOINT, REMOTE_EVENT_STREAM_READY, REMOTE_EVENT_RESULT_ENDPOINT, REMOTE_STREAM_MUX_PATH, isRemoteEventAgentId, parseRemoteEventResult, projectRemoteEventRequest, restoreRemoteEventRejection, type RemoteEventCancellationFrame, type RemoteEventClientId, type RemoteEventEmitFrame, type RemoteEventHostInfo, type RemoteEventId, type RemoteEventInvocationFrame, type RemoteEventReadyFrame, type RemoteStreamFailure } from './stream-protocol.ts'
 
 export type {
   InvokeRemoteRequest,

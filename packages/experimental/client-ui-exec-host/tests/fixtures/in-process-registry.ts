@@ -2,10 +2,7 @@
 import * as nodeFs from 'node:fs/promises'
 import { homedir } from 'node:os'
 import * as nodePath from 'node:path'
-import {
-  type ExecHostCapabilities, type ExecHostContext, type ExecHostDefineOptions, type ExecHostFunction,
-  type ExecHostHandlers, type ExecHostInfo, type ExecHostRunner, type ExecHostValue,
-} from '@kinetick-labs/kh-exec-host'
+import { type ExecHostCapabilities, type ExecHostContext, type ExecHostDefineOptions, type ExecHostFunction, type ExecHostHandlers, type ExecHostInfo, type ExecHostRunner, type ExecHostValue } from '@kinetick-labs/kh-exec-host'
 import { HarnessError } from '@kinetick-labs/kh-error'
 
 /** Message limits of the stand-in connection. */

@@ -14,12 +14,7 @@ import SessionStore from '@kinetick-labs/kh-session-store'
 import type { SessionHeader, SessionId } from '@kinetick-labs/kh-session'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  SessionQueryEngine,
-  SessionQueryError,
-  type SessionSearchHit,
-  type SessionSearchRequest,
-} from '@kinetick-labs/kh-session-query'
+import { SessionQueryEngine, SessionQueryError, type SessionSearchHit, type SessionSearchRequest } from '@kinetick-labs/kh-session-query'
 import { createSessionTestRemote, testSessionPersistence, TEST_IMAGE_LIMITS } from './test-remote.ts'
 import { ApiSessionList } from '../src/list.ts'
 

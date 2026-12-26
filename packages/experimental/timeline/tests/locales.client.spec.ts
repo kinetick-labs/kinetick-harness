@@ -43,7 +43,7 @@ describe('Timeline labels', () => {
       }
       locale.addLanguage({ id: 'it', label: 'Italiano', fallback: 'fr' })
       locale.setLocale('it')
-      expect(locale.bind('timeline')('title')).toBe(dictionaries.fr.title)
+      expect(locale.bind('timeline')('title')).toBe(dictionaries.en.title)
       stop()
     } finally {
       await ctx.fiber.dispose()

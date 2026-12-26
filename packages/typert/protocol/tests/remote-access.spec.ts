@@ -1,22 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import {
-  Remote,
-  RemoteScope,
-  principalOf,
-  remoteMethods,
-  type PeerScope,
-  type Principal,
-  type RemoteAccessResource,
-  type RemoteAccessResourceKind,
-  type RemoteAccessResourceOf,
-  type RemoteInvocation,
-  type RemoteMethodMarker,
-  type RemoteScopeOptions,
-  type TypertContext,
-  type TypertResource,
-  type TypertResourceReader,
-  type TypertLookup,
-} from '@kinetick-labs/kh-typert-protocol'
+import { Remote, RemoteScope, principalOf, remoteMethods, type PeerScope, type Principal, type RemoteAccessResource, type RemoteAccessResourceKind, type RemoteAccessResourceOf, type RemoteInvocation, type RemoteMethodMarker, type RemoteScopeOptions, type TypertContext, type TypertResource, type TypertResourceReader, type TypertLookup } from '@kinetick-labs/kh-typert-protocol'
 
 type WireSessionId = string & { readonly __wire: 'protocol-access-session' }
 

@@ -6,10 +6,7 @@ import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
 import { Deque } from '@kinetick-labs/kh-deque'
 import type { DomainChanged } from '@kinetick-labs/kh-storage-domain'
 import type { Workspace, WorkspaceRecord } from '@kinetick-labs/kh-workspace'
-import {
-  workspaceDomainState,
-  workspaceRecord,
-} from '@kinetick-labs/kh-workspace'
+import { workspaceDomainState, workspaceRecord } from '@kinetick-labs/kh-workspace'
 import type {
   WorkspaceBaseline,
   WorkspaceFollowFrame,

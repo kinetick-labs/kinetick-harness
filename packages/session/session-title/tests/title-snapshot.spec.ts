@@ -8,12 +8,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SessionTitleService from '@kinetick-labs/kh-session-title'
 import type { SessionTitleProviderId } from '@kinetick-labs/kh-session-title/types'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  checkpointRowsOf,
-  createLiveSession,
-  MemorySessionDataService,
-  restoreCheckpoint,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }

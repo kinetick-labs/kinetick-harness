@@ -3,14 +3,11 @@
 Status: implemented
 Archived: 2026-12-13
 
-English | [中文](2026-09-27-progressive-office-skills.zh.md)
-
 ## Problem
 
 Combined authoring and rendering instructions spend context on operations unrelated to ordinary editing. Rendering tool activation adds a second discovery path and durable state even though shell tools already own execution permissions and process management. A missing renderer can prevent loading otherwise usable editing guidance.
 
 ## Decision
-
 
 The [Office provider](../../../../packages/skill/skill-office/README.md) exposes Office guidance as skills that the model loads by name; the host injects no instructions for file extensions. This decision introduced a router, three format-specific authoring skills, and operation skills that ran the shared Python checker and the configured LibreOffice Kit CLI through ordinary Bash or PowerShell, mounted only by SDK and Desktop. [Office skills in every deployment](2026-10-26-cross-deployment-office-kit.md) supersedes the mounting decision; the [on-demand Office tools](2026-10-31-native-office-tool.md) supersede the operation skills, their shell execution, and the renderer-tool rejection; and the [single Office skill](2026-11-06-single-office-skill.md) replaces the router and authoring skills with one `office` skill that carries concise inline guidance.
 

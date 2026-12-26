@@ -5,18 +5,14 @@
  * Every request is answered by a stubbed transport: nothing touches the network.
  */
 
-import { createHash } from 'node:crypto'
-import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {createHash} from 'node:crypto'
+import {afterEach, describe, expect, it} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  normalize, PlatformError, Satori, type MessageHandle, type SendContext, type SentPart, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {normalize, PlatformError, Satori, type MessageHandle, type SendContext, type SentPart, type Target} from '@deepseek-ai/cordis-plugin-im-core'
 import LarkBot, { Config, LarkApiError, type LarkConfig, type LarkReferrer } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
-import {
-  deleteSentPart, editMessagePayload, partKindOf, receiveIdTypeOf, replyPlan, sendMessagePayload, type LarkPayload,
-} from '../src/send.ts'
+import {deleteSentPart, editMessagePayload, partKindOf, receiveIdTypeOf, replyPlan, sendMessagePayload, type LarkPayload} from '../src/send.ts'
 
 const group: Target = { chat: { id: 'oc_chat', type: 'group' } }
 

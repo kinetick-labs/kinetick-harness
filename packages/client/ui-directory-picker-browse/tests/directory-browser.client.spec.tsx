@@ -1,9 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import {
-  DirectoryBrowser, type DirectoryBrowserCreate, type DirectoryBrowserLabels, type DirectoryBrowserListing,
-} from '../src/client/DirectoryBrowser.tsx'
+import { DirectoryBrowser, type DirectoryBrowserCreate, type DirectoryBrowserLabels, type DirectoryBrowserListing } from '../src/client/DirectoryBrowser.tsx'
 
 afterEach(cleanup)
 

@@ -1,11 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import type { ConnectionHandle } from '@kinetick-labs/kh-api-remotes/client'
-import {
-  RemoteStreamCarrierError,
-  RemoteStream,
-  type RemoteStreamCarrierFailure,
-} from '../src/client/index.ts'
+import { RemoteStreamCarrierError, RemoteStream, type RemoteStreamCarrierFailure } from '../src/client/index.ts'
 import { RemoteStreamSocketLostError } from '../src/client/stream-client.ts'
 
 const GENERATION = { id: 1, host: { home: '/home/fixture' } }

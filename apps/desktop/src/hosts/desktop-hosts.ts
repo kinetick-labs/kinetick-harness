@@ -8,11 +8,7 @@
 import type {
   DesktopHostStatus, DesktopHostsRequest, DesktopHostsSnapshot, DesktopHostUnavailableReason,
 } from '../ipc.ts'
-import {
-  DESKTOP_HOSTS_VERSION, isAllowedAttachOrigin, normalizeHostOrigin,
-  type DesktopHostEntry, type DesktopHostsDocument, type DesktopHostsFile, type DesktopHostsRejection,
-  type HostCredentialRef, type HostId, type LocalHostEntry, type RemoteHostEntry,
-} from './registry.ts'
+import { DESKTOP_HOSTS_VERSION, isAllowedAttachOrigin, normalizeHostOrigin, type DesktopHostEntry, type DesktopHostsDocument, type DesktopHostsFile, type DesktopHostsRejection, type HostCredentialRef, type HostId, type LocalHostEntry, type RemoteHostEntry } from './registry.ts'
 import type { HostSecrets } from './secrets.ts'
 import { HostSessionTable } from './sessions.ts'
 

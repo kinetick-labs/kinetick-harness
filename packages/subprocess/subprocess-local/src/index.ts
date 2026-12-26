@@ -25,24 +25,10 @@ import type {
   SubprocessTerminalEnvironment,
   SubprocessTerminalSpawnSpec,
 } from '@kinetick-labs/kh-subprocess'
-import {
-  bindManagedProcess,
-  childEnv,
-  spawnSubprocess,
-  validateSubprocessSpec,
-} from './spawn.ts'
+import { bindManagedProcess, childEnv, spawnSubprocess, validateSubprocessSpec } from './spawn.ts'
 import { logSpillFailure, prepareManagedProcessBinding } from './output.ts'
 import type { LocalSubprocessHandle, SpawnInternals } from './spawn.ts'
-import {
-  confirmLinuxManager,
-  LinuxScopeNotStartedError,
-  launchLinuxScope,
-  linuxManagerListener,
-  prepareLinuxTerminalScope,
-  probeLinuxNative,
-  signalLinuxDirectProcess,
-  systemdRunIdentity,
-} from './linux-scope.ts'
+import { confirmLinuxManager, LinuxScopeNotStartedError, launchLinuxScope, linuxManagerListener, prepareLinuxTerminalScope, probeLinuxNative, signalLinuxDirectProcess, systemdRunIdentity } from './linux-scope.ts'
 import { LinuxScopeSelector } from './linux-scope-selector.ts'
 import type { LinuxScopeDecision } from './linux-scope-selector.ts'
 import { launchWindowsJob, probeWindowsJob } from './windows-job.ts'

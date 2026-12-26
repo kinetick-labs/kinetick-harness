@@ -1,6 +1,6 @@
-import { resolve } from 'node:path'
-import { defineConfig } from 'vitest/config'
-import { coverageForkPool } from '../coverage-fork-diagnostics.ts'
+import {resolve} from 'node:path'
+import {defineConfig} from 'vitest/config'
+import {coverageForkPool} from '../coverage-fork-diagnostics.ts'
 
 const cacheDir = process.env.KH_TEST_FORK_CACHE
 if (cacheDir === undefined || cacheDir === '') throw new Error('fork fixture requires its private cache directory')

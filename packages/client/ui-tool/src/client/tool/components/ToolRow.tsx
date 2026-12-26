@@ -1,10 +1,6 @@
 import { Fragment, memo, useCallback, useMemo, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  CodeBlock, DiffBlock, DisclosureRow, InspectButton, ReadBlock, SearchBlock,
-  TerminalBlock, TextShimmer, WebBlock,
-  diffTotals,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { CodeBlock, DiffBlock, DisclosureRow, InspectButton, ReadBlock, SearchBlock, TerminalBlock, TextShimmer, WebBlock, diffTotals } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ContextMenuTriggerProps } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import type { PropsRenderSlots, TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { OpenFileOptions, UseDisclosure } from '@kinetick-labs/kh-client-ui-chat/client'
@@ -13,16 +9,10 @@ import { CHAT_DIFF_MAX_LINES, type DiffCardModel } from '../models/diff-card-mod
 import { CHAT_READ_MAX_LINES, type ReadCardModel } from '../models/read-card-model.ts'
 import type { ImageCardModel } from '../models/image-card-model.ts'
 import { CHAT_SEARCH_MAX_LINES, type SearchCardModel } from '../models/search-card-model.ts'
-import {
-  localizeTerminalCardModel, terminalBlockLabels, terminalExitLabel, type TerminalCardModel,
-} from '../models/terminal-card-model.ts'
-import {
-  codeToolbarLabels, diffBlockLabels, readBlockLabels, searchBlockLabels, webBlockLabels,
-} from '../models/primitive-labels.ts'
+import { localizeTerminalCardModel, terminalBlockLabels, terminalExitLabel, type TerminalCardModel } from '../models/terminal-card-model.ts'
+import { codeToolbarLabels, diffBlockLabels, readBlockLabels, searchBlockLabels, webBlockLabels } from '../models/primitive-labels.ts'
 import type { AskQuestionCardModel } from '../models/ask-question-card-model.ts'
-import {
-  FILE_TARGET_MOVE, FILE_TARGET_SEPARATOR, formatToolBody, type ToolRowFileTarget, type ToolRowState, type ToolRowVariant,
-} from '../models/tool-call-model.ts'
+import { FILE_TARGET_MOVE, FILE_TARGET_SEPARATOR, formatToolBody, type ToolRowFileTarget, type ToolRowState, type ToolRowVariant } from '../models/tool-call-model.ts'
 import type { WebCardModelProps } from '../models/web-card-model.ts'
 import { AskQuestionCard } from './AskQuestionCard.tsx'
 import { ToolDetails, type ToolDetailsModel } from './ToolDetails.tsx'

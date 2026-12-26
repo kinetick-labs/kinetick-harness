@@ -2,10 +2,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  DESKTOP_HOSTS_VERSION, DesktopHostsFile, DesktopHostsFileError, isAllowedAttachOrigin, isLoopbackHostname,
-  normalizeHostOrigin, type DesktopHostsDocument, type LocalHostEntry, type RemoteHostEntry,
-} from '../src/hosts/registry.ts'
+import { DESKTOP_HOSTS_VERSION, DesktopHostsFile, DesktopHostsFileError, isAllowedAttachOrigin, isLoopbackHostname, normalizeHostOrigin, type DesktopHostsDocument, type LocalHostEntry, type RemoteHostEntry } from '../src/hosts/registry.ts'
 
 vi.mock('@kinetick-labs/kh-atomic-write', () => ({ writeFileAtomic: vi.fn() }))
 const atomic = await import('@kinetick-labs/kh-atomic-write')

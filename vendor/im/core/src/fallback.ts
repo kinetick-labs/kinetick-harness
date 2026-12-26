@@ -20,7 +20,7 @@
  *   equivalent); the engine records the `degraded` entry itself.
  */
 
-import { type Element, type ElementKey, type Fragment, h, type Tag, toText } from '@deepseek-ai/satori-element'
+import {type Element, type ElementKey, type Fragment, h, type Tag, toText} from '@deepseek-ai/satori-element'
 
 /** What a fallback sees besides the element. */
 export interface FallbackContext {
@@ -51,67 +51,67 @@ export interface RenderReport {
   dropped: { what: string; reason: string }[]
   /** `<fallback>` elements that rendered a candidate other than their first (`candidate` is its index). */
   fallbacks: { path: string; candidate: number }[]
-  /** One-line human summary for tool results ("表格已降级为列表；按钮不可点击"). */
+  /** One-line human summary for tool results ("Spreadsheet downgraded to column table; button unclickable"). */
   summary(locale?: 'zh' | 'en'): string
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Render report
 
-/** `dropped.reason` of an action button rendered as text (`summary()`: "按钮不可点击"). */
+/** `dropped.reason` of an action button rendered as text (`summary()`: "Button unavailable"). */
 export const INTERACTION_DROPPED = 'interaction-dropped'
 
 const TAG_NAMES: Partial<Record<Tag, { zh: string; en: string }>> = {
-  title: { zh: '消息标题', en: 'title' },
-  quote: { zh: '引用回复', en: 'reply quote' },
-  b: { zh: '粗体', en: 'bold' },
-  i: { zh: '斜体', en: 'italic' },
-  u: { zh: '下划线', en: 'underline' },
-  s: { zh: '删除线', en: 'strikethrough' },
-  spoiler: { zh: '剧透', en: 'spoiler' },
-  code: { zh: '行内代码', en: 'inline code' },
-  a: { zh: '链接', en: 'link' },
-  at: { zh: '提及', en: 'mention' },
-  channel: { zh: '频道', en: 'channel' },
-  emoji: { zh: '表情', en: 'emoji' },
-  span: { zh: '彩色文字', en: 'colored text' },
-  h1: { zh: '标题', en: 'heading' },
-  h2: { zh: '标题', en: 'heading' },
-  h3: { zh: '标题', en: 'heading' },
-  h4: { zh: '标题', en: 'heading' },
-  h5: { zh: '标题', en: 'heading' },
-  h6: { zh: '标题', en: 'heading' },
-  ul: { zh: '列表', en: 'list' },
-  ol: { zh: '列表', en: 'list' },
-  li: { zh: '列表项', en: 'list item' },
-  blockquote: { zh: '引用块', en: 'blockquote' },
-  pre: { zh: '代码块', en: 'code block' },
-  hr: { zh: '分割线', en: 'divider' },
-  table: { zh: '表格', en: 'table' },
-  tr: { zh: '表格', en: 'table' },
-  th: { zh: '表格', en: 'table' },
-  td: { zh: '单元格', en: 'table cell' },
-  details: { zh: '折叠面板', en: 'collapsible panel' },
-  summary: { zh: '折叠面板', en: 'collapsible panel' },
-  small: { zh: '小字', en: 'small text' },
-  img: { zh: '图片', en: 'image' },
-  audio: { zh: '语音', en: 'audio' },
-  video: { zh: '视频', en: 'video' },
-  file: { zh: '文件', en: 'file' },
-  button: { zh: '按钮', en: 'button' },
-  'button-group': { zh: '按钮组', en: 'button group' },
-  form: { zh: '表单', en: 'form' },
-  input: { zh: '输入框', en: 'input' },
-  select: { zh: '下拉选择', en: 'select' },
-  option: { zh: '选项', en: 'option' },
-  forward: { zh: '合并转发', en: 'forwarded messages' },
-  raw: { zh: '原始消息', en: 'raw content' },
+  title: { zh: 'MessageTitle', en: 'title' },
+  quote: { zh: 'quoteReply', en: 'reply quote' },
+  b: { zh: 'bold', en: 'bold' },
+  i: { zh: 'italic', en: 'italic' },
+  u: { zh: 'underline', en: 'underline' },
+  s: { zh: 'DeleteLine', en: 'strikethrough' },
+  spoiler: { zh: 'spoiler', en: 'spoiler' },
+  code: { zh: 'linesInsideCode', en: 'inline code' },
+  a: { zh: 'Link', en: 'link' },
+  at: { zh: 'Mention', en: 'mention' },
+  channel: { zh: 'channel', en: 'channel' },
+  emoji: { zh: 'Expression', en: 'emoji' },
+  span: { zh: 'Colored text', en: 'colored text' },
+  h1: { zh: 'Title', en: 'heading' },
+  h2: { zh: 'Title', en: 'heading' },
+  h3: { zh: 'Title', en: 'heading' },
+  h4: { zh: 'Title', en: 'heading' },
+  h5: { zh: 'Title', en: 'heading' },
+  h6: { zh: 'Title', en: 'heading' },
+  ul: { zh: 'columnTable', en: 'list' },
+  ol: { zh: 'columnTable', en: 'list' },
+  li: { zh: 'columnTable item', en: 'list item' },
+  blockquote: { zh: 'quote block', en: 'blockquote' },
+  pre: { zh: 'Code block', en: 'code block' },
+  hr: { zh: 'MinuteStrikethrough', en: 'divider' },
+  table: { zh: 'Spreadsheet', en: 'table' },
+  tr: { zh: 'Spreadsheet', en: 'table' },
+  th: { zh: 'Spreadsheet', en: 'table' },
+  td: { zh: 'cell', en: 'table cell' },
+  details: { zh: 'HidePanel', en: 'collapsible panel' },
+  summary: { zh: 'HidePanel', en: 'collapsible panel' },
+  small: { zh: 'small text', en: 'small text' },
+  img: { zh: 'Image', en: 'image' },
+  audio: { zh: 'speech', en: 'audio' },
+  video: { zh: 'Video', en: 'video' },
+  file: { zh: 'file', en: 'file' },
+  button: { zh: 'Button', en: 'button' },
+  'button-group': { zh: 'button group', en: 'button group' },
+  form: { zh: 'Form', en: 'form' },
+  input: { zh: 'INbox', en: 'input' },
+  select: { zh: 'dropdown selection', en: 'select' },
+  option: { zh: 'Options', en: 'option' },
+  forward: { zh: 'Mergeforward', en: 'forwarded messages' },
+  raw: { zh: 'OriginalMessage', en: 'raw content' },
 }
 
 const VARIANT_NAMES_ZH: Record<string, string> = {
-  user: '用户', all: '所有人', here: '在线成员', role: '角色', checked: '勾选框', nested: '嵌套', lang: '语言',
-  color: '颜色', align: '对齐', block: '块内容', inline: '行内', action: '回调', link: '链接', command: '指令',
-  theme: '样式', submit: '提交', checkbox: '勾选框', multiple: '多选',
+  user: 'User', all: 'Everyone', here: 'Onlinemember', role: 'Role', checked: 'Checkbox', nested: 'Nested', lang: 'language',
+  color: 'color', align: 'align', block: 'blockContent', inline: 'linesInside', action: 'callback', link: 'Link', command: 'Commands',
+  theme: 'style', submit: 'Commit', checkbox: 'Checkbox', multiple: 'multi-select',
 }
 
 class Report implements RenderReport {
@@ -122,7 +122,7 @@ class Report implements RenderReport {
   dropped: RenderReport['dropped'] = []
   fallbacks: RenderReport['fallbacks'] = []
 
-  summary(locale: 'zh' | 'en' = 'zh'): string {
+  summary(locale: 'zh' | 'en' = 'en'): string {
     return summarize(this, locale)
   }
 }
@@ -140,18 +140,18 @@ function summarize(report: RenderReport, locale: 'zh' | 'en'): string {
     if (!variant) return name
     return zh ? `${name}（${VARIANT_NAMES_ZH[variant] ?? variant}）` : `${name} (${variant})`
   }))
-  if (labels.length) parts.push(zh ? `${labels.join('、')}已降级` : `degraded: ${labels.join(', ')}`)
+  if (labels.length) parts.push(zh ? `${labels.join('、')}downgrade` : `degraded: ${labels.join(', ')}`)
   if (report.dropped.some(entry => entry.reason === INTERACTION_DROPPED)) {
-    parts.push(zh ? '按钮不可点击' : 'buttons are not clickable')
+    parts.push(zh ? 'Button cannotClick' : 'buttons are not clickable')
   }
   const others = unique(report.dropped.filter(entry => entry.reason !== INTERACTION_DROPPED).map(entry => entry.what))
-  if (others.length) parts.push(zh ? `已省略${others.join('、')}` : `dropped: ${others.join(', ')}`)
+  if (others.length) parts.push(zh ? `Omit${others.join('、')}` : `dropped: ${others.join(', ')}`)
   if (report.moved.length) {
-    parts.push(zh ? `${report.moved.length} 处元素已移位` : `${report.moved.length} element${report.moved.length > 1 ? 's' : ''} moved`)
+    parts.push(zh ? `${report.moved.length} element displacement` : `${report.moved.length} element${report.moved.length > 1 ? 's' : ''} moved`)
   }
-  if (report.split > 0) parts.push(zh ? `已拆分为 ${report.split + 1} 条消息` : `split into ${report.split + 1} messages`)
+  if (report.split > 0) parts.push(zh ? `DisassembleMinuteFor ${report.split + 1} itemMessage` : `split into ${report.split + 1} messages`)
   if (report.folded > 0) {
-    parts.push(zh ? `已折叠 ${report.folded} 个面板` : `${report.folded} panel${report.folded > 1 ? 's' : ''} folded`)
+    parts.push(zh ? `Hide ${report.folded} A panel` : `${report.folded} panel${report.folded > 1 ? 's' : ''} folded`)
   }
   return parts.join(zh ? '；' : '; ')
 }
@@ -191,7 +191,7 @@ function isHttp(src: string | undefined) {
   return !!src && /^https?:\/\//i.test(src)
 }
 
-/** `[图片: alt] (src)` — the source is shown only when it is a public http(s) URL. */
+/** `[Image: alt] (src)` — the source is shown only when it is a public http(s) URL. */
 function mediaText(kind: string, name: string | undefined, src: string | undefined) {
   return `[${kind}${name ? `: ${name}` : ''}]${isHttp(src) ? ` (${src})` : ''}`
 }
@@ -391,8 +391,8 @@ function heading(level: number): Fallback<Heading> {
 
 function atText(el: Element<'at'>) {
   const { type, id, name } = el.attrs
-  if (type === 'all') return '@所有人'
-  if (type === 'here') return '@在线成员'
+  if (type === 'all') return '@Everyone'
+  if (type === 'here') return '@Online members'
   return `@${name ?? id ?? ''}`
 }
 
@@ -484,14 +484,14 @@ export const coreFallbacks: { readonly [K in Tag]?: Fallback<K> } = {
   },
   summary: el => h('p', h('b', ...el.children)),
   small: el => h('p', '— ', ...el.children),
-  img: el => mediaText('图片', el.attrs.alt, el.attrs.src),
+  img: el => mediaText('Image', el.attrs.alt, el.attrs.src),
   audio: (el, { renders }) => renders('element.file')
     ? h('file', { src: el.attrs.src, name: el.attrs.name })
-    : mediaText('语音', el.attrs.name, el.attrs.src),
+    : mediaText('voice', el.attrs.name, el.attrs.src),
   video: (el, { renders }) => renders('element.file')
     ? h('file', { src: el.attrs.src, name: el.attrs.name })
-    : mediaText('视频', el.attrs.name, el.attrs.src),
-  file: el => mediaText('文件', el.attrs.name, el.attrs.src),
+    : mediaText('video', el.attrs.name, el.attrs.src),
+  file: el => mediaText('file', el.attrs.name, el.attrs.src),
   button: buttonFallback,
   'button-group': (el, { renders }) => {
     if (renders('element.button')) return el.children
@@ -514,7 +514,7 @@ export const coreFallbacks: { readonly [K in Tag]?: Fallback<K> } = {
     return h('p', toText(el))
   },
   option: children,
-  forward: () => '[合并转发]',
+  forward: () => '[Merge forward]',
   raw: children,
 }
 

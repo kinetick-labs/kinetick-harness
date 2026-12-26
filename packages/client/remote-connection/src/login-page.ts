@@ -68,8 +68,8 @@ export function enterAuthenticationPage(
   locales: typeof loginLocales,
   exchangeQr: (locales: typeof loginLocales) => void = enterBrowser,
 ): void {
-  const language = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
-  const t = locales[language]
+  const language = 'en'
+  const t = locales.en
   document.documentElement.lang = language
   document.title = t.authenticationTitle
   const title = document.getElementById('title') as HTMLElement
@@ -176,7 +176,7 @@ export function enterBrowser(locales: typeof loginLocales): void {
   history.replaceState(null, '', clean)
   const target = new URL(clean)
   target.searchParams.set('login', 'qr')
-  const t = locales[document.documentElement.lang === 'zh' ? 'zh' : 'en']
+  const t = locales.en
   const card = document.getElementById('auth-card') as HTMLElement
   const pending = document.getElementById('qr-pending') as HTMLElement
   const pendingStatus = document.getElementById('pending-status') as HTMLElement

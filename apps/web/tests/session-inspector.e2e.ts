@@ -5,10 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { chromium, webkit, type Browser } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold,
-  seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage } from './support.ts'
 
 const directory = fileURLToPath(new URL('../../../snapshots/web/session-inspector', import.meta.url))

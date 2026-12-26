@@ -17,12 +17,8 @@ import type {
   StatsCall,
   StatsCompactionState, StatsEventMetrics, StatsStepState, StatsViewNode,
 } from './stats-contract.ts'
-import {
-  fallbackState, foldEvent, innerCalls, newState, promptOf, stepMetrics, triggerSenderOf,
-} from './stats-fold.ts'
-import {
-  compactionEventId, compactionMetrics, foldCompaction, newCompactionState,
-} from './stats-compaction.ts'
+import { fallbackState, foldEvent, innerCalls, newState, promptOf, stepMetrics, triggerSenderOf } from './stats-fold.ts'
+import { compactionEventId, compactionMetrics, foldCompaction, newCompactionState } from './stats-compaction.ts'
 import { eventMetrics, locationTurnStep } from './stats-event.ts'
 
 /** Target name shared by every Definition and the view builder. */

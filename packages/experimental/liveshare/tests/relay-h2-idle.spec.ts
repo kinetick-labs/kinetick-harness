@@ -1,11 +1,7 @@
 import { EventEmitter } from 'node:events'
 import diagnosticsChannel from 'node:diagnostics_channel'
 import { describe, expect, it } from 'vitest'
-import {
-  armRelayH2Guard,
-  isRelayH2IdleTimeout,
-  runRelayH2Scoped,
-} from '../src/host/relay-h2-idle.ts'
+import { armRelayH2Guard, isRelayH2IdleTimeout, runRelayH2Scoped } from '../src/host/relay-h2-idle.ts'
 
 const connected = diagnosticsChannel.channel('undici:client:connected')
 

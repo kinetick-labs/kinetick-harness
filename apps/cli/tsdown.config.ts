@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /**
  * The kh CLI ships its command and the profile lifecycle shared with Desktop.

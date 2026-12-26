@@ -1,4 +1,3 @@
-import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
@@ -1170,6 +1169,8 @@ describe('Python release workflows', () => {
     expect(realApiPreflight).toMatchObject({
       env: { DEEPSEEK_API_KEY: '${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}' },
     })
+    expect(build.env).toEqual({ REAL_API_KEY_CONFIGURED: "${{ secrets.DEEPSEEK_API_KEY_EXTERNAL != '' }}" })
+    expect(String(realApiPreflight.if)).toContain("env.REAL_API_KEY_CONFIGURED == 'true'")
     expect(String(realApiPreflight.if)).toContain('inputs.ci')
     expect(String(realApiPreflight.if)).toContain('head.repo.fork')
     expect(String(realApiPreflight.if)).toContain('dependabot[bot]')
@@ -1179,10 +1180,46 @@ describe('Python release workflows', () => {
         DEEPSEEK_BASE_URL: 'https://api.deepseek.com/anthropic',
       },
     })
+    expect(String(installedRealApi.if)).toContain("env.REAL_API_KEY_CONFIGURED == 'true'")
     expect(JSON.stringify(installedRealApi)).toContain('--scenario sdk-live')
     expect(JSON.stringify(installedRealApi)).toContain('-u KH_RUNTIME_MODE')
     expect(JSON.stringify(installedRealApi)).toContain('--installed-wheel')
     expect(manylinuxSmoke).toMatchObject({ if: "runner.os == 'Linux'" })
+  })
+
+  it('skips the live API steps when the external API key secret is absent', () => {
+    const build = workflowJob(loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml'), 'build')
+    if (!Array.isArray(build.steps) || !isRecord(build.env)) {
+      throw new TypeError('Python wheel builder must define steps and job env')
+    }
+    const steps = build.steps.filter(isRecord)
+    const condition = (name: string): string => {
+      const step = steps.find(value => value.name === name)
+      if (!isRecord(step) || typeof step.if !== 'string') throw new TypeError(`${name} must define an if condition`)
+      return step.if
+    }
+    // GitHub refuses `secrets` in step `if`, so the job publishes the secret's presence through env.
+    expect(build.env.REAL_API_KEY_CONFIGURED).toBe("${{ secrets.DEEPSEEK_API_KEY_EXTERNAL != '' }}")
+    const evaluate = (ifSource: string, configured: boolean, login = 'contributor', fork = false): boolean => runInNewContext(
+      ifSource,
+      {
+        env: { REAL_API_KEY_CONFIGURED: configured ? 'true' : 'false' },
+        inputs: { ci: true },
+        runner: { os: 'Linux' },
+        github: {
+          event_name: 'pull_request',
+          event: { pull_request: { head: { repo: { fork } }, user: { login } } },
+        },
+      },
+      { timeout: 1000 },
+    ) as boolean
+    for (const name of ['Preflight installed-wheel real API test', 'Run installed-wheel real API black-box test']) {
+      const source = condition(name)
+      expect(evaluate(source, false), `${name} must skip without the secret`).toBe(false)
+      expect(evaluate(source, true), `${name} must run with the secret`).toBe(true)
+      expect(evaluate(source, true, 'dependabot[bot]'), `${name} must keep the dependabot guard`).toBe(false)
+      expect(evaluate(source, true, 'contributor', true), `${name} must keep the fork guard`).toBe(false)
+    }
   })
 
   it.each([
@@ -1258,692 +1295,29 @@ describe('Python release workflows', () => {
   })
 })
 
-const readTokenExpression = '${{ steps.read-token.outputs.token }}'
+describe('External policy workflows', () => {
+  // The Policy, weighted-approval, and plugin-compat workflows called the external
+  // `kinetick-harness/kinetick-harness-check` action repository, which does not exist for this fork.
+  // GitHub Actions cannot start a workflow whose action cannot be resolved, so the workflows are
+  // removed rather than replaced with no-op checks. This pins the removal and prevents a
+  // reintroduction that would fail every pull request and master check again.
+  const removed = [
+    'plugin-compat.yml',
+    'plugin-compat-publish.yml',
+    'pr-check-on-head-branch.yml',
+    'pr-check-after-approve.yml',
+    'pr-check-on-base-branch.yml',
+    'weighted-approval.yml',
+    'weighted-approval-machine.yml',
+    'weighted-approval-review-event.yml',
+  ]
 
-function expectApprovalReadSetup(steps: Record<string, unknown>[]) {
-  const checkout = steps.find(step => step.name === 'Check out trusted approval policy')
-  expect(checkout).toMatchObject({
-    uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
-    with: {
-      ref: '${{ github.event.repository.default_branch }}',
-      token: readTokenExpression,
-      'persist-credentials': false,
-    },
-  })
-  const readToken = steps.find(step => step.id === 'read-token')
-  expect(readToken).toMatchObject({
-    name: 'Create read token',
-    'continue-on-error': true,
-    uses: 'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
-  })
-  expect(readToken?.with).toEqual({
-    'client-id': '${{ vars.KH_APPROVAL_APP_CLIENT_ID }}',
-    'private-key': '${{ secrets.KH_APPROVAL_APP_PRIVATE_KEY }}',
-    owner: 'kinetick-harness',
-    repositories: 'kinetick-harness',
-    'permission-contents': 'read',
-    'permission-pull-requests': 'read',
-  })
-  const readGuardIndex = steps.findIndex(step => step.name === 'Require read token')
-  expect(readGuardIndex).toBeGreaterThan(steps.indexOf(readToken!))
-  expect(readGuardIndex).toBeLessThan(steps.indexOf(checkout!))
-  expect(steps[readGuardIndex]).toMatchObject({
-    env: { READ_TOKEN: '${{ steps.read-token.outputs.token }}' },
-    shell: 'bash',
-  })
-  expect(String(steps[readGuardIndex]?.run)).toContain('if [ -z "$READ_TOKEN" ]; then')
-  expect(String(steps[readGuardIndex]?.run)).toContain('exit 1')
-  return { checkout, readToken }
-}
-
-// The job token carries no permissions in these workflows. Checkout, setup-node, setup-python, and every
-// repository read must use the read token minted before checkout; a missing explicit token would
-// let the action fall back to its implicit `github.token` default.
-function workflowTokenViolations(workflow: unknown): string[] {
-  const violations: string[] = []
-  if (!isRecord(workflow)) return ['workflow must be an object']
-  if (!isRecord(workflow.permissions) || Object.keys(workflow.permissions).length !== 0) {
-    violations.push('workflow permissions must be empty')
-  }
-  const serialized = JSON.stringify(workflow)
-  if (serialized.includes('github.token')) violations.push('workflow must not reference the job token')
-  if (serialized.includes('GITHUB_TOKEN')) violations.push('workflow must not pass GITHUB_TOKEN')
-  if (!isRecord(workflow.jobs)) return [...violations, 'workflow must define jobs']
-  for (const [jobName, job] of Object.entries(workflow.jobs)) {
-    if (!isRecord(job) || !Array.isArray(job.steps)) continue
-    const steps = job.steps.filter(isRecord)
-    const guard = steps.findIndex(step => typeof step.run === 'string'
-      && step.run.includes('-z "$READ_TOKEN"') && step.run.includes('exit 1'))
-    if (guard === -1) violations.push(`${jobName}: missing read-token guard`)
-    for (const [index, step] of steps.entries()) {
-      if (typeof step.uses !== 'string'
-        || (!step.uses.startsWith('actions/checkout@') && !step.uses.startsWith('actions/setup-python@')
-          && !step.uses.startsWith('actions/setup-node@'))) continue
-      if (!isRecord(step.with) || step.with.token !== readTokenExpression) {
-        violations.push(`${jobName}: ${step.uses} must pass the read token explicitly`)
-      }
-      if (guard !== -1 && index < guard) violations.push(`${jobName}: ${step.uses} runs before the read-token guard`)
-    }
-  }
-  return violations
-}
-
-function workflowStepsForTest(workflow: Record<string, unknown>, jobName: string): Record<string, unknown>[] {
-  const job = workflowJob(workflow, jobName)
-  if (!Array.isArray(job.steps)) throw new TypeError(`${jobName} must define steps`)
-  if (!job.steps.every(isRecord)) throw new TypeError(`${jobName} steps must be records`)
-  return job.steps
-}
-
-function removeWorkflowStep(steps: Record<string, unknown>[], name: string): void {
-  const index = steps.findIndex(step => step.name === name)
-  if (index === -1) throw new TypeError(`missing workflow step: ${name}`)
-  steps.splice(index, 1)
-}
-
-function expectImplicitDefaultDetected(
-  workflow: Record<string, unknown>,
-  jobName: string,
-  mutate: (steps: Record<string, unknown>[]) => void,
-  violation: string,
-): void {
-  const clone = structuredClone(workflow)
-  mutate(workflowStepsForTest(clone, jobName))
-  expect(workflowTokenViolations(clone)).toContain(violation)
-}
-
-describe('Weighted approval workflow', () => {
-  it('reconciles delegations from the trusted default branch after pull request and review updates', () => {
-    const publisher = loadWorkflow('.github/workflows/weighted-approval.yml')
-    const reviewEvent = loadWorkflow('.github/workflows/weighted-approval-review-event.yml')
-    const pullRequest = workflowEvent(publisher, 'pull_request_target')
-    const workflowRun = workflowEvent(publisher, 'workflow_run')
-    const review = workflowEvent(reviewEvent, 'pull_request_review')
-    const job = workflowJob(publisher, 'reconcile-delegations')
-    const machineJob = workflowJob(publisher, 'evaluate-machine')
-    const recordJob = workflowJob(reviewEvent, 'record-review-event')
-    if (!isRecord(publisher.on)) throw new TypeError('weighted-approval workflow must define events')
-    if (!isRecord(reviewEvent.on)) throw new TypeError('weighted-approval review event workflow must define events')
-    if (!Array.isArray(job.steps)) throw new TypeError('weighted-approval job must define steps')
-    if (!Array.isArray(recordJob.steps)) throw new TypeError('weighted-approval review event job must define steps')
-    const steps = job.steps.filter(isRecord)
-    const recordSteps = recordJob.steps.filter(isRecord)
-    const record = recordSteps.find(step => step.name === 'Record review event')
-
-    expect(publisher.name).toBe('weighted-approval')
-    expect(Object.keys(publisher.on)).toEqual(['pull_request_target', 'issue_comment', 'workflow_run'])
-    expect(workflowEvent(publisher, 'issue_comment').types).toEqual(['created', 'edited', 'deleted'])
-    expect(pullRequest.types).toEqual(['opened', 'synchronize', 'reopened', 'ready_for_review', 'converted_to_draft', 'edited'])
-    expect(workflowRun).toEqual({ workflows: ['weighted-approval-review-event'], types: ['completed'] })
-    expect(reviewEvent.name).toBe('weighted-approval-review-event')
-    expect(reviewEvent['run-name']).toBe('weighted-approval-review-event:${{ github.event.pull_request.number }}')
-    expect(Object.keys(reviewEvent.on)).toEqual(['pull_request_review'])
-    // A review body edit changes no approval state; only a submission or dismissal re-evaluates.
-    expect(review.types).toEqual(['submitted', 'dismissed'])
-    expect(reviewEvent.permissions).toEqual({})
-    expect(publisher.permissions).toEqual({})
-    expect(publisher.concurrency).toEqual({
-      group: "weighted-approval-${{ ((github.event_name == 'pull_request_target' && (github.event.pull_request.state != 'open' || "
-        + "(github.event.action == 'edited' && github.event.changes.base.ref == null))) || "
-        + "(github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') || "
-        + "(github.event_name == 'issue_comment' && (!github.event.issue.pull_request || github.event.issue.state != 'open' || "
-        + 'github.event.comment.user.id == 345756341 || '
-        + "(!contains(github.event.comment.body, '/delegate') && !contains(github.event.changes.body.from, '/delegate'))))) && "
-        + "format('ignored:{0}', github.run_id) || "
-        + "((github.event.pull_request.number || github.event.issue.number) && format('weighted-approval-review-event:{0}', github.event.pull_request.number || github.event.issue.number) || "
-        + 'github.event.workflow_run.display_title) }}',
-      'cancel-in-progress': false,
-    })
-    expect(job).toMatchObject({
-      if: "(github.event_name != 'pull_request_target' || github.event.pull_request.state == 'open') && "
-        + "(github.event_name != 'pull_request_target' || github.event.action != 'edited' || github.event.changes.base.ref != null) && "
-        + "(github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && "
-        + "(github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.issue.state == 'open' &&\n"
-        + '  github.event.comment.user.id != 345756341 &&\n'
-        + "  (contains(github.event.comment.body, '/delegate') || contains(github.event.changes.body.from, '/delegate'))))",
-      name: 'weighted approval delegations',
-      outputs: { dismissed: '${{ steps.reconcile.outputs.dismissed }}' },
-      'runs-on': 'ubuntu-latest',
-      'timeout-minutes': 5,
-    })
-    const { checkout, readToken } = expectApprovalReadSetup(steps)
-    const delegationToken = steps.find(step => step.id === 'delegation-token')
-    expect(delegationToken).toMatchObject({
-      name: 'Create delegation token',
-      uses: 'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
-    })
-    expect(delegationToken?.with).toEqual({
-      'client-id': '${{ vars.KH_APPROVAL_APP_CLIENT_ID }}',
-      'private-key': '${{ secrets.KH_APPROVAL_APP_PRIVATE_KEY }}',
-      owner: 'kinetick-harness',
-      repositories: 'kinetick-harness',
-      'permission-pull-requests': 'write',
-    })
-    expect(steps.indexOf(delegationToken!)).toBeGreaterThan(steps.indexOf(checkout!))
-    expect(steps.filter(step => JSON.stringify(step).includes('KH_APPROVAL_APP_PRIVATE_KEY'))).toEqual([readToken, delegationToken])
-    expect(steps.at(-1)).toEqual({
-      id: 'reconcile',
-      name: 'Reconcile delegated reviews',
-      env: {
-        READ_TOKEN: readTokenExpression,
-        DELEGATION_TOKEN: '${{ steps.delegation-token.outputs.token }}',
-      },
-      run: 'node .github/review-ownership/check-approval.mjs',
-    })
-    expect(job.permissions).toBeUndefined()
-    expect(machineJob).toMatchObject({
-      needs: 'reconcile-delegations',
-      // The called workflow owns the review scope and the event filters.
-      if: "always() && needs.reconcile-delegations.outputs.dismissed == 'true'",
-      uses: './.github/workflows/weighted-approval-machine.yml',
-    })
-    expect(machineJob.permissions).toEqual({})
-    expect(machineJob.secrets).toEqual({
-      KH_APPROVAL_BOT_TOKEN: '${{ secrets.KH_APPROVAL_BOT_TOKEN }}',
-      KH_APPROVAL_APP_PRIVATE_KEY: '${{ secrets.KH_APPROVAL_APP_PRIVATE_KEY }}',
-    })
-    expect(recordJob).toMatchObject({
-      if: "github.event.pull_request.state == 'open'",
-      name: 'record weighted approval review event',
-      'runs-on': 'ubuntu-latest',
-      'timeout-minutes': 2,
-    })
-    expect(record).toBeDefined()
-    expect(record?.run).toBe("echo 'Recorded a weighted approval review event.'")
-    expect(recordSteps).toHaveLength(1)
-    expect(workflowTokenViolations(publisher)).toEqual([])
-    expect(JSON.stringify(publisher)).not.toContain('github.token')
-    expect(JSON.stringify(publisher)).not.toContain('GITHUB_TOKEN')
-    expect(JSON.stringify(publisher)).not.toContain('github.event.pull_request.head')
-    expect([...new Set(JSON.stringify(publisher).match(/secrets\.[A-Za-z0-9_]+/gu))]).toEqual(['secrets.KH_APPROVAL_APP_PRIVATE_KEY', 'secrets.KH_APPROVAL_BOT_TOKEN'])
-    expect(JSON.stringify(reviewEvent)).not.toContain('github.token')
-    expect(JSON.stringify(reviewEvent)).not.toContain('secrets.')
-  })
-
-  it('re-evaluates head, base, lifecycle, draft, delegated comments, and successful signal runs', () => {
-    const publisher = loadWorkflow('.github/workflows/weighted-approval.yml')
-    const machine = loadWorkflow('.github/workflows/weighted-approval-machine.yml')
-    const publishCondition = workflowJob(publisher, 'reconcile-delegations').if
-    const machineJob = workflowJob(machine, 'evaluate')
-    const reviewJob = workflowJob(machine, 'review_coverage')
-    const machineCondition = machineJob.if
-    const reviewCondition = reviewJob.if
-    if (typeof publishCondition !== 'string' || typeof machineCondition !== 'string' || typeof reviewCondition !== 'string') {
-      throw new TypeError('weighted approval jobs must define trigger conditions')
-    }
-    const format = (template: string, ...values: unknown[]): string =>
-      template.replace(/\{(\d+)\}/gu, (_placeholder: string, index: string) => String(values[Number(index)]))
-    const contains = (value: unknown, search: unknown): boolean =>
-      typeof value === 'string' && typeof search === 'string' && value.includes(search)
-    const context = (github: Record<string, unknown>): Record<string, unknown> => ({
-      github,
-      always: () => true,
-      cancelled: () => false,
-      contains,
-      format,
-      inputs: {},
-      vars: { KH_APPROVAL_REVIEW_SCOPE: 'all' },
-    })
-    // issue_comment and workflow_run payloads have no top-level pull_request. The group expression
-    // reads its number with GitHub's null-safe access, so the fixtures supply it for the
-    // JavaScript evaluation.
-    const approvalAppUserId = 345_756_341
-    const pullRequest = { number: 42 }
-    const pullRequestEvent = (action: string, changes: Record<string, unknown>): Record<string, unknown> => ({
-      event_name: 'pull_request_target',
-      run_id: '9001',
-      event: { action, changes, pull_request: { ...pullRequest, state: 'open' } },
-    })
-    const comment = (body: string, previous: string | null = null, userId = 4): Record<string, unknown> => ({
-      event_name: 'issue_comment',
-      run_id: '9001',
-      event: {
-        issue: { number: 42, pull_request: {}, state: 'open' },
-        comment: { body, user: { id: userId } },
-        changes: { body: { from: previous } },
-        pull_request: pullRequest,
-      },
-    })
-    const appComment = (body: string, previous: string | null = null): Record<string, unknown> =>
-      comment(body, previous, approvalAppUserId)
-    const workflowRun = (conclusion: string): Record<string, unknown> => ({
-      event_name: 'workflow_run',
-      run_id: '9001',
-      event: {
-        workflow_run: { conclusion, display_title: 'weighted-approval-review-event:42' },
-        pull_request: pullRequest,
-      },
-    })
-    const condition = (value: string, github: Record<string, unknown>): unknown =>
-      runInNewContext(value, context(github), { timeout: 1000 })
-    const group = (value: unknown, github: Record<string, unknown>): string => {
-      if (!isRecord(value) || typeof value.group !== 'string') {
-        throw new TypeError('weighted approval jobs must define a concurrency group')
-      }
-      const match = /\$\{\{([\s\S]+?)\}\}/u.exec(value.group)
-      if (match === null) throw new TypeError('weighted approval concurrency group must contain an expression')
-      const expression = match[1]
-      if (expression === undefined) throw new TypeError('weighted approval concurrency group must contain an expression')
-      return value.group.replace(match[0], String(runInNewContext(expression, { github, contains, inputs: {}, format }, { timeout: 1000 })))
-    }
-    const cases: Array<[string, Record<string, unknown>, boolean]> = [
-      ['title edit', pullRequestEvent('edited', { base: {}, title: { from: 'Old title' } }), false],
-      ['body edit', pullRequestEvent('edited', { base: {}, body: { from: 'Old body' } }), false],
-      ['base retarget', pullRequestEvent('edited', { base: { ref: { from: '0' } } }), true],
-      ['current /delegate', comment('/delegate @reviewer'), true],
-      ['previous /delegate', comment('plain text', '/delegate @reviewer'), true],
-      ['human command edited to status marker', comment('<!-- weighted-approval -->\n/delegate @reviewer', '/delegate @reviewer'), true],
-      ['human status marker edited to command', comment('/delegate @reviewer', '<!-- weighted-approval -->\nApproval score: 1/2'), true],
-      ['app status comment mentioning /delegate', appComment('<!-- weighted-approval -->\nComment /delegate @reviewer to delegate.'), false],
-      ['app comment edited from /delegate', appComment('Approval score: 1/2', '/delegate @reviewer'), false],
-      ['status comment', comment('<!-- weighted-approval -->\nApproval score: 1/2'), false],
-      ['plain chat', comment('plain text'), false],
-      ['failed review signal', workflowRun('failure'), false],
-      ['successful review signal', workflowRun('success'), true],
-    ]
-    for (const action of ['opened', 'synchronize', 'reopened', 'ready_for_review', 'converted_to_draft']) {
-      cases.push([action, pullRequestEvent(action, {}), true])
-    }
-    for (const [label, github, scores] of cases) {
-      const suffix = scores ? 'weighted-approval-review-event:42' : 'ignored:9001'
-      expect(condition(publishCondition, github), label).toBe(scores)
-      expect(condition(machineCondition, github), label).toBe(scores)
-      expect(condition(reviewCondition, github), label).toBe(scores)
-      expect(group(publisher.concurrency, github), label).toBe(`weighted-approval-${suffix}`)
-      expect(group(machineJob.concurrency, github), label).toBe(`weighted-approval-machine-${suffix}`)
-      expect(group(reviewJob.concurrency, github), label).toBe(`weighted-approval-review-coverage-${suffix}`)
-    }
-    expect(runInNewContext(machineCondition, {
-      ...context(pullRequestEvent('opened', {})),
-      cancelled: () => true,
-    }, { timeout: 1000 })).toBe(false)
-    // Red control: the immutable App author is what keeps the publisher's own comment from scoring
-    // when its text mentions /delegate. Removing that guard from the real expression makes the App
-    // comment score. The human marker edits above still score because author identity, not content,
-    // selects the skip.
-    const authorGuard = 'github.event.comment.user.id != 345756341'
-    const appCommentMentioningDelegate = appComment('<!-- weighted-approval -->\nComment /delegate @reviewer to delegate.')
-    for (const conditionText of [publishCondition, machineCondition, reviewCondition]) {
-      const unguarded = conditionText.replaceAll(authorGuard, 'true')
-      expect(unguarded).not.toBe(conditionText)
-      expect(condition(unguarded, appCommentMentioningDelegate)).toBe(true)
-    }
-  })
-})
-
-describe('Weighted approval machine workflow', () => {
-  it('comments and approves from the trusted default branch after pull request and review updates', () => {
-    const publisher = loadWorkflow('.github/workflows/weighted-approval-machine.yml')
-    const pullRequest = workflowEvent(publisher, 'pull_request_target')
-    const workflowRun = workflowEvent(publisher, 'workflow_run')
-    const job = workflowJob(publisher, 'evaluate')
-    if (!isRecord(publisher.on)) throw new TypeError('weighted-approval workflow must define events')
-    if (!Array.isArray(job.steps)) throw new TypeError('weighted-approval job must define steps')
-    const steps = job.steps.filter(isRecord)
-
-    expect(publisher.name).toBe('weighted-approval-machine')
-    expect(Object.keys(publisher.on)).toEqual(['pull_request_target', 'issue_comment', 'workflow_run', 'workflow_dispatch', 'workflow_call'])
-    expect(workflowEvent(publisher, 'workflow_dispatch').inputs).toEqual({
-      pull_number: { description: 'Open pull request to re-evaluate', type: 'string', required: true },
-    })
-    expect(publisher.on.workflow_call).toEqual({
-      secrets: {
-        KH_APPROVAL_APP_PRIVATE_KEY: { description: 'Approval App private key for the read and status-comment tokens', required: true },
-        KH_APPROVAL_BOT_TOKEN: { description: "Approval credential supplied by the called job's protected environment", required: true },
-      },
-    })
-    expect(job.environment).toBe('weighted-approval')
-    expect(workflowEvent(publisher, 'issue_comment').types).toEqual(['created', 'edited', 'deleted'])
-    expect(pullRequest.types).toEqual(['opened', 'synchronize', 'reopened', 'ready_for_review', 'converted_to_draft', 'edited'])
-    expect(workflowRun).toEqual({ workflows: ['weighted-approval-review-event'], types: ['completed'] })
-    expect(publisher.permissions).toEqual({})
-    expect(job.permissions).toBeUndefined()
-    expect(publisher.concurrency).toBeUndefined()
-    if (!isRecord(publisher.jobs)) throw new TypeError('weighted approval workflow must define jobs')
-    expect(Object.keys(publisher.jobs)).toEqual(['review_coverage', 'evaluate'])
-    expect(job.concurrency).toEqual({
-      group: "weighted-approval-machine-${{ ((github.event_name == 'pull_request_target' && (github.event.pull_request.state != 'open' || "
-        + "(github.event.action == 'edited' && github.event.changes.base.ref == null))) || "
-        + "(github.event_name == 'workflow_dispatch' && github.ref != format('refs/heads/{0}', github.event.repository.default_branch)) || "
-        + "(github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') || "
-        + "(github.event_name == 'issue_comment' && (!github.event.issue.pull_request || github.event.issue.state != 'open' || "
-        + 'github.event.comment.user.id == 345756341 || '
-        + "(!contains(github.event.comment.body, '/delegate') && !contains(github.event.changes.body.from, '/delegate'))))) && "
-        + "format('ignored:{0}', github.run_id) || "
-        + "((inputs.pull_number || github.event.pull_request.number || github.event.issue.number) && format('weighted-approval-review-event:{0}', inputs.pull_number || github.event.pull_request.number || github.event.issue.number) || "
-        + 'github.event.workflow_run.display_title) }}',
-      'cancel-in-progress': false,
-    })
-    expect(job).toMatchObject({
-      needs: 'review_coverage',
-      if: "!cancelled() && (vars.KH_APPROVAL_REVIEW_SCOPE == 'all' || (vars.KH_APPROVAL_REVIEW_SCOPE != '' &&\n"
-        + "  (github.event_name == 'workflow_run' && github.event.workflow_run.display_title == format('weighted-approval-review-event:{0}', vars.KH_APPROVAL_REVIEW_SCOPE) ||\n"
-        + "  vars.KH_APPROVAL_REVIEW_SCOPE == format('{0}', inputs.pull_number || github.event.pull_request.number || github.event.issue.number)))) &&\n"
-        + "(github.event_name != 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && "
-        + "(github.event_name != 'pull_request_target' || github.event.pull_request.state == 'open') && "
-        + "(github.event_name != 'pull_request_target' || github.event.action != 'edited' || github.event.changes.base.ref != null) && "
-        + "(github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && "
-        + "(github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.issue.state == 'open' &&\n"
-        + '  github.event.comment.user.id != 345756341 &&\n'
-        + "  (contains(github.event.comment.body, '/delegate') || contains(github.event.changes.body.from, '/delegate'))))",
-      name: 'weighted approval review',
-      'runs-on': 'ubuntu-latest',
-      'timeout-minutes': 5,
-    })
-    const { checkout, readToken } = expectApprovalReadSetup(steps)
-    // The machine workflow mints one repository-scoped App token for the status comment. It carries
-    // pull-requests write only, and a failed mint leaves the final step to retract a stale review.
-    const token = steps.find(step => step.id === 'comment-token')
-    expect(token).toMatchObject({
-      name: 'Create comment token',
-      'continue-on-error': true,
-      uses: 'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
-    })
-    expect(token?.with).toEqual({
-      'client-id': '${{ vars.KH_APPROVAL_APP_CLIENT_ID }}',
-      'private-key': '${{ secrets.KH_APPROVAL_APP_PRIVATE_KEY }}',
-      owner: 'kinetick-harness',
-      repositories: 'kinetick-harness',
-      'permission-pull-requests': 'write',
-    })
-    const teamToken = steps.find(step => step.id === 'team-token')
-    expect(teamToken).toMatchObject({
-      name: 'Create team read token',
-      if: "vars.KH_PRODUCT_APPROVAL_TEAM != ''",
-      'continue-on-error': true,
-      uses: 'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1',
-    })
-    expect(teamToken?.with).toEqual({
-      'client-id': '${{ vars.KH_APPROVAL_APP_CLIENT_ID }}',
-      'private-key': '${{ secrets.KH_APPROVAL_APP_PRIVATE_KEY }}',
-      owner: 'kinetick-harness',
-      repositories: 'kinetick-harness',
-      'permission-members': 'read',
-    })
-    const setupIndex = steps.findIndex(step => typeof step.uses === 'string' && step.uses.startsWith('actions/setup-python@'))
-    const tokenIndex = steps.indexOf(token!)
-    const teamTokenIndex = steps.indexOf(teamToken!)
-    expect(tokenIndex).toBeGreaterThan(steps.indexOf(checkout!))
-    expect(tokenIndex).toBeLessThan(setupIndex)
-    expect(teamTokenIndex).toBeGreaterThan(steps.indexOf(checkout!))
-    expect(teamTokenIndex).toBeLessThan(setupIndex)
-    expect(setupIndex).toBeGreaterThan(steps.indexOf(checkout!))
-    expect(steps[setupIndex]?.if).toBeUndefined()
-    expect(steps[setupIndex]?.uses).toBe('actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1')
-    expect(steps[setupIndex]?.with).toMatchObject({ token: readTokenExpression })
-    const pythonJob = workflowJob(loadWorkflow('.github/workflows/ci-python.yml'), 'python-sdk')
-    expect(pythonJob.steps).toContainEqual({
-      name: 'Test production blame scoring',
-      run: "uv run --python 3.10 --with-requirements .github/review-ownership/requirements.txt python -m unittest discover -s .github/review-ownership -p 'test_*.py'",
-    })
-    expect(steps.find(step => step.name === 'Install production lexer')).toMatchObject({
-      run: 'python3 -m pip install -r .github/review-ownership/requirements.txt',
-    })
-    expect(steps.at(-1)).toMatchObject({
-      name: 'Evaluate weighted approval',
-      run: 'node .github/review-ownership/publish-approval.mjs',
-    })
-    // The final step receives the configured scope verbatim; an unset variable stays unset. It also
-    // receives the read token for repository reads, the PAT for native reviews, and the App token
-    // for the status comment; no job token is available to fall back to.
-    expect(steps.at(-1)?.env).toEqual({
-      READ_TOKEN: '${{ steps.read-token.outputs.token }}',
-      TEAM_READ_TOKEN: '${{ steps.team-token.outputs.token }}',
-      APPROVAL_TOKEN: '${{ secrets.KH_APPROVAL_BOT_TOKEN }}',
-      COMMENT_TOKEN: '${{ steps.comment-token.outputs.token }}',
-      COMMENT_APP_SLUG: '${{ steps.comment-token.outputs.app-slug }}',
-      REVIEW_RESULT_JSON: '${{ needs.review_coverage.outputs.review_result }}',
-      REVIEW_RESULT_HEAD_SHA: '${{ needs.review_coverage.outputs.head_sha }}',
-      KH_APPROVAL_REVIEW_SCOPE: '${{ vars.KH_APPROVAL_REVIEW_SCOPE }}',
-      KH_PRODUCT_APPROVAL_TEAM: '${{ vars.KH_PRODUCT_APPROVAL_TEAM }}',
-    })
-    expect(steps.at(-1)?.env).not.toHaveProperty('GITHUB_TOKEN')
-    expect(steps.filter(step => typeof step.run === 'string' && step.run.startsWith('node .github/review-ownership/publish-approval.mjs'))).toHaveLength(1)
-    expect(JSON.stringify(publisher)).not.toContain('GITHUB_RUN_URL')
-    expect(JSON.stringify(steps.slice(0, -1))).not.toContain('KH_APPROVAL_BOT_TOKEN')
-    expect(steps.filter(step => JSON.stringify(step).includes('KH_APPROVAL_APP_PRIVATE_KEY'))).toEqual([readToken, token, teamToken])
-    expect(JSON.stringify(steps.slice(0, -1))).not.toContain('COMMENT_TOKEN')
-    expect(JSON.stringify(steps.slice(0, -1))).not.toContain('TEAM_READ_TOKEN')
-    expect(JSON.stringify(publisher)).not.toContain('permission-issues')
-    expect(JSON.stringify(publisher)).not.toContain('github.event.pull_request.head')
-    expect(JSON.stringify(publisher)).not.toContain('github.token')
-    expect(JSON.stringify(publisher)).not.toContain('GITHUB_TOKEN')
-    expect([...new Set(JSON.stringify(publisher).match(/secrets\.[A-Za-z0-9_]+/gu))]).toEqual(['secrets.KH_APPROVAL_APP_PRIVATE_KEY', 'secrets.KH_APPROVAL_BOT_TOKEN'])
-    expect(workflowTokenViolations(publisher)).toEqual([])
-  })
-
-  it('computes advisory review coverage in a read-only job without the PAT', () => {
-    const workflow = loadWorkflow('.github/workflows/weighted-approval-machine.yml')
-    const evaluateJob = workflowJob(workflow, 'evaluate')
-    const job = workflowJob(workflow, 'review_coverage')
-    if (!isRecord(job) || !Array.isArray(job.steps) || typeof evaluateJob.if !== 'string' || typeof job.if !== 'string') {
-      throw new TypeError('the review coverage job must define steps and a condition')
-    }
-    const steps = job.steps.filter(isRecord)
-    expect(job).toMatchObject({
-      name: 'weighted approval review coverage',
-      permissions: {},
-      'runs-on': 'ubuntu-latest',
-      'timeout-minutes': 10,
-      outputs: {
-        review_result: '${{ steps.review.outputs.review_result }}',
-        head_sha: '${{ steps.target.outputs.head_sha }}',
-      },
-    })
-    expect(job.environment).toBeUndefined()
-    expect(job.needs).toBeUndefined()
-    expect(job.if).toBe(evaluateJob.if.slice('!cancelled() && '.length))
-    const readToken = steps.find(step => step.id === 'read-token')
-    expect(readToken?.with).toEqual({
-      'client-id': '${{ vars.KH_APPROVAL_APP_CLIENT_ID }}',
-      'private-key': '${{ secrets.KH_APPROVAL_APP_PRIVATE_KEY }}',
-      owner: 'kinetick-harness',
-      repositories: 'kinetick-harness',
-      'permission-contents': 'read',
-      'permission-pull-requests': 'read',
-    })
-    expect(steps.filter(step => JSON.stringify(step).includes('KH_APPROVAL_APP_PRIVATE_KEY'))).toEqual([readToken])
-    expect(JSON.stringify(steps)).not.toContain('KH_APPROVAL_BOT_TOKEN')
-    expect(JSON.stringify(steps)).not.toContain('COMMENT_TOKEN')
-    expect(JSON.stringify(steps)).not.toContain('APPROVAL_TOKEN')
-    expect(workflowTokenViolations(workflow)).toEqual([])
-    expectImplicitDefaultDetected(workflow, 'review_coverage', (steps) => {
-      const step = steps.find(value => value.name === 'Check out pull request head')
-      if (!isRecord(step) || !isRecord(step.with)) throw new TypeError('review checkout must define with')
-      delete step.with.token
-    }, 'review_coverage: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 must pass the read token explicitly')
-    expectImplicitDefaultDetected(workflow, 'review_coverage', (steps) => {
-      removeWorkflowStep(steps, 'Require read token')
-    }, 'review_coverage: missing read-token guard')
-    expectImplicitDefaultDetected(workflow, 'review_coverage', (steps) => {
-      const step = steps.find(value => typeof value.uses === 'string' && value.uses.startsWith('actions/setup-node@'))
-      if (!isRecord(step) || !isRecord(step.with)) throw new TypeError('review Node setup must define with')
-      delete step.with.token
-    }, 'review_coverage: actions/setup-node@v7.0.0 must pass the read token explicitly')
-
-    expect(steps.find(step => step.id === 'target')).toEqual({
-      name: 'Resolve review target',
-      id: 'target',
-      env: { READ_TOKEN: readTokenExpression },
-      run: 'node .kh-policy/.github/review-ownership/resolve-review-target.mjs',
-    })
-    expect(steps.find(step => step.name === 'Check out trusted approval policy')).toMatchObject({
-      uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
-      with: {
-        ref: '${{ github.event.repository.default_branch }}',
-        token: readTokenExpression,
-        path: '.kh-policy',
-        'persist-credentials': false,
-      },
-    })
-    expect(steps.find(step => step.name === 'Check out pull request head')).toMatchObject({
-      if: "steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false'",
-      uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
-      with: {
-        ref: '${{ steps.target.outputs.head_sha }}',
-        token: readTokenExpression,
-        'fetch-depth': 1,
-        filter: 'blob:none',
-        'sparse-checkout': 'README.md',
-        'sparse-checkout-cone-mode': false,
-      },
-    })
-    expect(steps.find(step => typeof step.uses === 'string' && step.uses.startsWith('actions/setup-node@'))).toMatchObject({
-      name: 'Set up Node.js',
-      if: "steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false'",
-      uses: 'actions/setup-node@v7.0.0',
-      with: {
-        'node-version': '^24.22.3',
-        'package-manager-cache': false,
-        token: readTokenExpression,
-      },
-    })
-    expect(steps.find(step => step.id === 'review')).toMatchObject({
-      name: 'Evaluate review coverage',
-      if: "steps.target.outputs.found == 'true' && steps.target.outputs.draft == 'false'",
-      uses: 'kinetick-harness/kinetick-harness-check@master',
-      env: { CHECK_MODE: 'report', MERGE_POLICY_LANGUAGE: 'en' },
-      with: {
-        check: 'review',
-        token: readTokenExpression,
-        'base-branch': '${{ steps.target.outputs.base_branch }}',
-        'head-sha': '${{ steps.target.outputs.head_sha }}',
-        'pr-number': '${{ steps.target.outputs.pull_number }}',
-        'pr-author': '${{ steps.target.outputs.pr_author }}',
-        'publish-check-run': 'false',
-      },
-    })
-    expect(JSON.stringify(job)).not.toMatch(/"(?:permission-)?(?:statuses|checks)":/u)
-  })
-})
-
-describe('Weighted approval credentials', () => {
-  const workflows = [
-    ['.github/workflows/weighted-approval.yml', 'reconcile-delegations'],
-    ['.github/workflows/weighted-approval-machine.yml', 'evaluate'],
-  ] as const
-
-  it.each(workflows)('%s passes every action token explicitly and leaves the job token unset', (file, jobName) => {
-    const workflow = loadWorkflow(file)
-    expect(workflowTokenViolations(workflow)).toEqual([])
-    expect(JSON.stringify(workflow)).not.toContain('github.token')
-    expect(JSON.stringify(workflow)).not.toContain('GITHUB_TOKEN')
-
-    // Red controls: deleting an explicit token input must make the checker report the action's
-    // implicit `github.token` default, so the assertion above cannot pass after a regression.
-    const checkoutViolation = `${jobName}: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 must pass the read token explicitly`
-    expectImplicitDefaultDetected(workflow, jobName, (steps) => {
-      const step = steps.find(value => value.name === 'Check out trusted approval policy')
-      if (!isRecord(step) || !isRecord(step.with)) throw new TypeError('checkout step must define with')
-      delete step.with.token
-    }, checkoutViolation)
-    expectImplicitDefaultDetected(workflow, jobName, (steps) => {
-      removeWorkflowStep(steps, 'Require read token')
-    }, `${jobName}: missing read-token guard`)
-    expectImplicitDefaultDetected(workflow, jobName, (steps) => {
-      const last = steps.at(-1)
-      if (!isRecord(last) || !isRecord(last.env)) throw new TypeError('publisher step must define env')
-      last.env.GITHUB_TOKEN = '${{ github.token }}'
-    }, 'workflow must not reference the job token')
-
-    const widened = structuredClone(workflow)
-    widened.permissions = { contents: 'read' }
-    expect(workflowTokenViolations(widened)).toContain('workflow permissions must be empty')
-  })
-
-  it('detects a missing explicit read token on machine workflow Python setup', () => {
-    const workflow = loadWorkflow('.github/workflows/weighted-approval-machine.yml')
-    const setupViolation = 'evaluate: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 must pass the read token explicitly'
-    expectImplicitDefaultDetected(workflow, 'evaluate', (steps) => {
-      const step = steps.find(value => typeof value.uses === 'string' && value.uses.startsWith('actions/setup-python@'))
-      if (!isRecord(step) || !isRecord(step.with)) throw new TypeError('setup-python step must define with')
-      delete step.with.token
-    }, setupViolation)
-  })
-
-  it.each(workflows)('%s requests no check-run or commit-status permissions', (file) => {
-    expect(JSON.stringify(loadWorkflow(file))).not.toMatch(/"(?:permission-)?(?:statuses|checks)":/u)
-  })
-})
-
-describe('Plugin compatibility workflows', () => {
-  const CHECK_ACTION = 'kinetick-harness/kinetick-harness-check/plugin-compat@master'
-  const NODE_VERSION = '${{ env.PRIMARY_NODE_VERSION }}'
-  const ANALYZED_RUN = "github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && !contains(fromJSON('[\"skipped\", \"cancelled\", \"action_required\"]'), github.event.workflow_run.conclusion)"
-
-  /** The one step of a plugin-compat job, which calls the check action with a job command. */
-  function onlyStep(workflow: Record<string, unknown>, name: string): unknown {
-    const steps = workflowJob(workflow, name).steps
-    if (!Array.isArray(steps)) throw new TypeError(`plugin-compat job ${name} must define steps`)
-    expect(steps, `${name} must be one call of the check action`).toHaveLength(1)
-    return steps[0]
-  }
-
-  it('emits declarations from the pull request commits and analyzes them with the check action, read-only and without secrets', () => {
-    const analysis = loadWorkflow('.github/workflows/plugin-compat.yml')
-    if (!isRecord(analysis.on)) throw new TypeError('plugin-compat workflow must define events')
-    expect(analysis.name).toBe('plugin-compat')
-    expect(analysis['run-name']).toBe('plugin-compat:${{ github.event.pull_request.number }}')
-    expect(Object.keys(analysis.on)).toEqual(['pull_request'])
-    expect(workflowEvent(analysis, 'pull_request').types).toEqual(['opened', 'synchronize', 'reopened', 'edited', 'ready_for_review'])
-    expect(analysis.permissions).toEqual({ contents: 'read' })
-    // A no-op edit (title or body) gets a group of its own, so it never cancels a running analysis.
-    expect(analysis.concurrency).toEqual({
-      'group': "plugin-compat-${{ github.event.pull_request.number }}${{ github.event.action == 'edited' && github.event.changes.base.ref.from == null && format('-edit-{0}', github.run_id) || '' }}",
-      'cancel-in-progress': true,
-    })
-    expect(JSON.stringify(analysis)).not.toContain('secrets.')
-
-    const types = workflowJob(analysis, 'types')
-    expect(types).toMatchObject({
-      'name': 'declarations',
-      'if': "!github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from != null)",
-      'timeout-minutes': 30,
-      'strategy': { 'fail-fast': false, 'matrix': { side: ['before', 'after'] } },
-    })
-    // The typecheck runs on the 8-vCPU Blacksmith runner or the 16-core hosted runner; the self-hosted pool is never selected.
-    expect(types['runs-on']).toBe('ubuntu-24.04')
-    expect(onlyStep(analysis, 'types')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'declarations', 'side': '${{ matrix.side }}', 'node-version': NODE_VERSION } })
-
-    const analyze = workflowJob(analysis, 'analyze')
-    expect(analyze).toMatchObject({ 'needs': 'types', 'if': "${{ !cancelled() && needs.types.result != 'skipped' }}", 'timeout-minutes': 45 })
-    // Each analysis worker needs more heap than the 8 GB hosted runner's default allows.
-    expect(analyze['runs-on']).toBe('ubuntu-24.04')
-    expect(onlyStep(analysis, 'analyze')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'community', 'node-version': NODE_VERSION } })
-  })
-
-  it('publishes both reports and prunes previews with the check action after an analysis run completes', () => {
-    const publisher = loadWorkflow('.github/workflows/plugin-compat-publish.yml')
-    if (!isRecord(publisher.on)) throw new TypeError('plugin-compat-publish workflow must define events')
-    expect(publisher.name).toBe('plugin-compat-publish')
-    expect(Object.keys(publisher.on)).toEqual(['workflow_run', 'schedule'])
-    expect(workflowEvent(publisher, 'workflow_run')).toEqual({ workflows: ['plugin-compat'], types: ['completed'] })
-    // Each job declares its own permissions; contents: write creates the preview commits and refs.
-    expect(publisher.permissions).toEqual({})
-    expect(publisher).not.toHaveProperty('concurrency')
-    // The only repository variable is the workflow-level compiler switch every workflow carries; no job reads one.
-    expect(JSON.stringify(publisher.jobs)).not.toContain('vars.')
-
-    // Runs that analyzed nothing (skipped, superseded, awaiting approval) leave the comments alone.
-    const publish = workflowJob(publisher, 'publish')
-    expect(publish).toMatchObject({
-      'if': ANALYZED_RUN,
-      'permissions': { 'contents': 'write', 'pull-requests': 'write', 'actions': 'read' },
-      'concurrency': { 'group': 'plugin-compat-publish-${{ github.event.workflow_run.display_title }}', 'cancel-in-progress': false },
-      'runs-on': 'ubuntu-24.04',
-      'timeout-minutes': 15,
-    })
-    expect(onlyStep(publisher, 'publish')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'publish', 'node-version': NODE_VERSION } })
-
-    // The self-hosted internal plugin index jobs are removed; only hosted jobs remain.
-    if (!isRecord(publisher.jobs)) throw new TypeError('plugin-compat-publish workflow must define jobs')
-    expect(Object.keys(publisher.jobs)).toEqual(['publish', 'prune-previews'])
-    expect(JSON.stringify(publisher).match(/secrets\./gu)).toBeNull()
-
-    // The daily run only deletes expired preview refs, with the contents token alone.
-    const prune = workflowJob(publisher, 'prune-previews')
-    expect(prune).toMatchObject({ if: "github.event_name == 'schedule'", permissions: { contents: 'write' } })
-    expect(onlyStep(publisher, 'prune-previews')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'prune', 'node-version': NODE_VERSION } })
+  it('keeps no workflow that calls the unavailable kinetick-harness-check action', () => {
+    const files = readdirSync(resolve(root, '.github/workflows')).filter(file => /\.ya?ml$/.test(file))
+    expect(files.filter(file => removed.includes(file))).toEqual([])
+    const referencing = files.filter(file =>
+      readFileSync(resolve(root, '.github/workflows', file), 'utf8').includes('kinetick-harness/kinetick-harness-check'))
+    expect(referencing).toEqual([])
   })
 })
 
@@ -2210,114 +1584,3 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-describe('Policy workflow shells', () => {
-  it.each(['pr-check-on-head-branch.yml', 'pr-check-after-approve.yml', 'pr-check-on-base-branch.yml'])(
-    '%s runs shell blocks that parse',
-    (file) => {
-      if (process.platform === 'win32') return
-      const workflow = loadWorkflow('.github/workflows/' + file)
-      if (!isRecord(workflow.jobs)) throw new TypeError(`${file} must define jobs`)
-      for (const job of Object.values(workflow.jobs)) {
-        if (!isRecord(job) || !Array.isArray(job.steps)) continue
-        for (const step of job.steps) {
-          if (!isRecord(step) || typeof step.run !== 'string') continue
-          const parsed = spawnSync('bash', ['-n'], { input: step.run, encoding: 'utf8' })
-          expect(`${String(step.name ?? step.id)}: ${parsed.status}: ${parsed.stderr}`).toBe(`${String(step.name ?? step.id)}: 0: `)
-        }
-      }
-    },
-  )
-})
-
-describe('Policy workflows', () => {
-  const workflows = [
-    ['pr-check-on-head-branch.yml', ['master']],
-    ['pr-check-after-approve.yml', ['approve']],
-  ] as const
-
-  function stepsOf(job: Record<string, unknown>): Record<string, unknown>[] {
-    const steps = job.steps as unknown[]
-    if (!Array.isArray(steps)) throw new TypeError('job must define steps')
-    return steps.filter(isRecord)
-  }
-
-  it.each(workflows)('%s runs each check from master and reads its mode from a repository variable', (file, jobs) => {
-    const workflow = loadWorkflow('.github/workflows/' + file)
-    expect(Object.keys(workflow).filter(key => key !== 'name')).toEqual(['on', 'permissions', 'concurrency', 'env', 'jobs'])
-    // The experimental compiler switch, which every workflow file carries, is the only workflow-level variable.
-    expect(workflow.env).toEqual({ KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: '${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}' })
-    const events = workflow.on
-    if (!isRecord(events)) throw new TypeError(`${file} must declare events`)
-    expect(events).not.toHaveProperty('pull_request')
-    expect(events).toHaveProperty('pull_request_target')
-    for (const job of jobs) {
-      const check = stepsOf(workflowJob(workflow, job)).find(step => typeof step.uses === 'string' && step.uses.startsWith('kinetick-harness/kinetick-harness-check@'))
-      if (check === undefined || !isRecord(check.env)) throw new TypeError(`${file} ${job} must run the check action with env`)
-      expect(String(check.env.CHECK_MODE)).toContain('vars.MERGE_POLICY_')
-    }
-  })
-
-  it('runs on the release branches as well as master, on both pull requests and base-branch pushes', () => {
-    const branches = ['master', 'release/kh-[0-9]+.[0-9]+.[0-9]+']
-    for (const file of ['pr-check-on-head-branch.yml', 'pr-check-after-approve.yml']) {
-      const workflow = loadWorkflow('.github/workflows/' + file)
-      const events = workflow.on
-      if (!isRecord(events) || !isRecord(events.pull_request_target)) throw new TypeError(`${file} must trigger on pull_request_target`)
-      expect(events.pull_request_target.branches).toEqual(branches)
-    }
-    const workflow = loadWorkflow('.github/workflows/pr-check-on-base-branch.yml')
-    const events = workflow.on
-    if (!isRecord(events) || !isRecord(events.push)) throw new TypeError('the base-branch workflow must trigger on push')
-    expect(events.push.branches).toEqual(branches)
-  })
-
-  it('keeps the pre-merge build behind the merge step, which honours the mode on its failures', () => {
-    const steps = stepsOf(workflowJob(loadWorkflow('.github/workflows/pr-check-on-head-branch.yml'), 'pre-merge'))
-    const merge = steps.findIndex(step => step.id === 'merge')
-    const build = steps.findIndex(step => step.name === "Run the tree's pre-merge check")
-    expect(merge).toBeGreaterThanOrEqual(0)
-    expect(build).toBeGreaterThan(merge)
-    const merging = steps[merge]
-    if (merging === undefined || !isRecord(merging.env)) throw new TypeError('the merge step must set env')
-    expect(String(merging.env.CHECK_MODE)).toContain('MERGE_POLICY_PRE_MERGE')
-    for (const step of steps.slice(merge)) {
-      if (typeof step.run !== 'string') continue
-      expect(step.run).toContain('"$CHECK_MODE" = block')
-    }
-    for (const step of steps.slice(merge + 1)) expect(step.if).toBe("steps.merge.outputs.merged == 'true'")
-    const run = steps[build]?.run
-    if (typeof run !== 'string') throw new TypeError('the pre-merge check step must run a command')
-    expect(run).toContain('node scripts/pre-merge-check.ts')
-    // The script annotates its own failures; the step keeps a mode-aware guard for a check that crashes.
-    expect(run).toContain('exited without reporting')
-    expect(run).toContain('"$CHECK_MODE" = block')
-  })
-
-  it('keeps Approve Check on the head-diff check without publishing a review check run', () => {
-    const workflow = loadWorkflow('.github/workflows/pr-check-after-approve.yml')
-    if (!isRecord(workflow.jobs)) throw new TypeError('the workflow must define jobs')
-    expect(Object.keys(workflow.jobs)).toEqual(['approve'])
-    const job = workflow.jobs.approve
-    if (!isRecord(job)) throw new TypeError('the workflow must define the approve job')
-    expect(job.name).toBe('Approve Check')
-    expect(job.if).toBe("${{ vars.MERGE_POLICY_HEAD_DIFF != '' && vars.MERGE_POLICY_HEAD_DIFF != 'off' }}")
-    expect(job.permissions).toBeUndefined()
-    const steps = stepsOf(job)
-    expect(steps.some(step => typeof step.uses === 'string' && step.uses.startsWith('actions/create-github-app-token@'))).toBe(false)
-    const check = stepsOf(job).find(step => typeof step.uses === 'string' && step.uses.startsWith('kinetick-harness/kinetick-harness-check@'))
-    if (check === undefined || !isRecord(check.env) || !isRecord(check.with)) throw new TypeError('the job must run the check action with env and inputs')
-    expect(check.uses).toBe('kinetick-harness/kinetick-harness-check@master')
-    expect(check.env).toEqual({ CHECK_MODE: '${{ vars.MERGE_POLICY_HEAD_DIFF }}' })
-    expect(check.with).toMatchObject({
-      check: 'head-diff',
-      'base-branch': '${{ github.event.pull_request.base.ref }}',
-      'head-sha': '${{ github.event.pull_request.head.sha }}',
-      'pr-number': '${{ github.event.pull_request.number }}',
-      'pr-author': '${{ github.event.pull_request.user.login }}',
-    })
-    const serialized = JSON.stringify(workflow)
-    expect(workflow.permissions).toEqual({ contents: 'read', 'pull-requests': 'read' })
-    expect(serialized).not.toContain('CHECK_TOKEN')
-    expect(serialized).not.toMatch(/"(?:permission-)?checks":/u)
-  })
-})

@@ -1,16 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import {
-  Button,
-  IconCheckOutlineRegular,
-  IconChevronsUpDownOutlineRegular,
-  IconListPenOutlineRegular,
-  IconPauseOutlineRegular,
-  IconPlayOutlineRegular,
-  IconQueueOutlineRegular,
-  Menu,
-  Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCheckOutlineRegular, IconChevronsUpDownOutlineRegular, IconListPenOutlineRegular, IconPauseOutlineRegular, IconPlayOutlineRegular, IconQueueOutlineRegular, Menu, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import { priorities } from '../records.ts'
 import type { Annotation, Priority, Task, Tree } from '../records.ts'

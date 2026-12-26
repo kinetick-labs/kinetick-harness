@@ -3,37 +3,8 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'job'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'list.aria': '后台任务',
-  'hover.title.bash': 'Bash 任务',
-  'hover.title.pwsh': 'PowerShell 任务',
-  'hover.title.other': '{kind} 任务',
-  'status.running': '运行中',
-  'status.stopping': '正在停止',
-  'status.completed': '已完成',
-  'status.killed': '已取消',
-  'status.failed': '已失败',
-  'output.gap': '……较早的输出已丢弃……',
-  'output.error': '实时输出流中断：{error}',
-  'terminal.signal': '信号 {signal}',
-  'terminal.exitCode': '退出码 {code}',
-  'terminal.noExitCode': '未正常退出',
-  'terminal.commandLine': '命令第 {n} 行',
-  'terminal.running': '运行中',
-  'terminal.failed': '已失败',
-  'terminal.done': '已完成',
-  'terminal.copy': '复制',
-  'terminal.copied': '已复制',
-  'terminal.noOutput': '（无输出）',
-  'terminal.collapse': '收起',
-  'terminal.collapseAria': '收起输出',
-  'terminal.expand': '展开其余 {n} 行',
-  'terminal.expandAria': '展开被折叠的 {n} 行输出',
-} as const
-
 /** English dictionary, key-identical to the Chinese source of truth. */
-export const en: Record<JobKey, string> = {
+export const en = {
   'list.aria': 'Background jobs',
   'hover.title.bash': 'Bash job',
   'hover.title.pwsh': 'PowerShell job',
@@ -62,7 +33,8 @@ export const en: Record<JobKey, string> = {
 }
 
 /** Key domain of the `job` namespace (zh is the source of truth). */
-export type JobKey = keyof typeof zh
+export type JobKey = keyof typeof en
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -93,6 +65,7 @@ export const ja = {
   'terminal.expandAria': '折りたたまれた出力 {n} 行を展開',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'list.aria': 'Trabajos en segundo plano',
@@ -121,6 +94,7 @@ export const es = {
   'terminal.expand': 'Mostrar {n} más líneas',
   'terminal.expandAria': 'Expandir líneas de salida colapsadas {n}',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -151,6 +125,7 @@ export const fr = {
   'terminal.expandAria': 'Développer les lignes de sortie réduites {n}',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'list.aria': 'Hintergrundjobs',
@@ -180,6 +155,7 @@ export const de = {
   'terminal.expandAria': 'Erweitern Sie die minimierten Ausgabezeilen {n}',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'list.aria': 'Фоновые задания',
@@ -208,6 +184,7 @@ export const ru = {
   'terminal.expand': 'Показать {n} больше строк',
   'terminal.expandAria': 'Развернуть свернутые выходные строки {n}',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

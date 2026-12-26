@@ -28,11 +28,11 @@ it.skipIf(process.platform !== 'win32' || process.env.KH_EXAMPLE_MODE !== 'lib')
     const entry = join(root, 'probe.mjs')
     await writeFile(entry, `
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { createRequire, registerHooks } from 'node:module';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {createRequire, registerHooks} from 'node:module';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 const [packageDirectory, archive, root] = process.argv.slice(2);
 const require = createRequire(join(packageDirectory, 'package.json'));
 // Only the package under test is archived; resolve its real dependencies from the built workspace.

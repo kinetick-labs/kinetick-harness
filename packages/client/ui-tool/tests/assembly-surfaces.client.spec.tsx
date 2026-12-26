@@ -11,9 +11,7 @@ import type { ISession } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
 import type { TodoItem } from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  apply as applyChat, inject as injectChat, type ToolResultNode,
-} from '@kinetick-labs/kh-client-ui-chat/client'
+import { apply as applyChat, inject as injectChat, type ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { SlotTestRuntime, usePinnedBrowserLanguages, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applyConversation, inject as injectConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
@@ -47,9 +45,9 @@ beforeEach(() => {
   Object.defineProperty(document, 'fonts', { configurable: true, value: new EventTarget() })
 })
 const TODOS: TodoItem[] = [
-  { content: '梳理需求', status: 'completed' },
-  { content: '实现 fixture 样本', status: 'in_progress' },
-  { content: '浏览器验收', status: 'pending' },
+  { content: 'organize requirements', status: 'completed' },
+  { content: 'Implementation fixture sample', status: 'in_progress' },
+  { content: 'Browseracceptance', status: 'pending' },
 ]
 
 const todoResult = (seq: number): ToolResultNode => ({

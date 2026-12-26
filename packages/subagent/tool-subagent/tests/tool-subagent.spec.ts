@@ -31,15 +31,7 @@ import * as Subagent from '@kinetick-labs/kh-subagent'
 import * as Tools from '@kinetick-labs/kh-tools'
 import * as Schemastery from '@deepseek-ai/schemastery'
 import { type SessionId } from '@kinetick-labs/kh-session'
-import {
-  callSubagent,
-  disposeSetupProvider,
-  ownContext,
-  modelSelectionSetupAgent,
-  setup,
-  testToolSignal,
-  text,
-} from './harness.ts'
+import { callSubagent, disposeSetupProvider, ownContext, modelSelectionSetupAgent, setup, testToolSignal, text } from './harness.ts'
 
 /** Create a package-test context with the tool's required projection seam. */
 async function projectedContext(): Promise<Context> {

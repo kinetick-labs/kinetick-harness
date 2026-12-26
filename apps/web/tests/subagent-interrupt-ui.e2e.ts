@@ -21,13 +21,8 @@ import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type { SubagentPromptRequestId } from '@kinetick-labs/kh-subagent'
-import {
-  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
-import {
-  connectFreshWorkspace, dismissSessionPanel, newEnglishPage, saveFailureShot, showSessionPanel,
-} from './support.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
+import { connectFreshWorkspace, dismissSessionPanel, newEnglishPage, saveFailureShot, showSessionPanel } from './support.ts'
 
 const BASE_FIXTURE = fileURLToPath(new URL('../../../snapshots/web/live-interactions/session.v3.jsonl', import.meta.url))
 

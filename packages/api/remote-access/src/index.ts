@@ -9,14 +9,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-host-webserver'
-import {
-  Remote,
-  TypertRemoteService,
-  principalOf,
-  type Principal,
-  type PrincipalMap,
-  type RemoteAccessResource,
-} from '@kinetick-labs/kh-typert-protocol'
+import { Remote, TypertRemoteService, principalOf, type Principal, type PrincipalMap, type RemoteAccessResource } from '@kinetick-labs/kh-typert-protocol'
 import { REMOTE_ACCESS_SNAPSHOT_KEY } from './snapshot.ts'
 import type {
   RemoteAccessAction,

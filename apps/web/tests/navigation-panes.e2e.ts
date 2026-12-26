@@ -19,10 +19,7 @@ import type SessionToolResults from '@kinetick-labs/kh-client-ui-trajectory'
 import { defineTool } from '@kinetick-labs/kh-tools'
 import { parseSessionLog } from '@kinetick-labs/kh-llm-replay'
 import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
-  launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { expandOwningTurnProcess, newEnglishPage, saveFailureShot } from './support.ts'
 import { expectWrappedTerminalCommand } from './terminal-command-browser.ts'
 

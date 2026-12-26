@@ -5,12 +5,7 @@ import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ImageAttachmentRef, SaveImageAttachment } from '@kinetick-labs/kh-attachment'
 import type { ModelSelection } from '@kinetick-labs/kh-agent'
-import {
-  AcpContentError,
-  admitAcpPrompt,
-  assistantBlockToAcp,
-  supportsAcpImagePrompts,
-} from '../src/content.ts'
+import { AcpContentError, admitAcpPrompt, assistantBlockToAcp, supportsAcpImagePrompts } from '../src/content.ts'
 
 const REF: ImageAttachmentRef = {
   attachmentId: brandString<AttachmentId>(`sha256:${'1'.repeat(64)}`),

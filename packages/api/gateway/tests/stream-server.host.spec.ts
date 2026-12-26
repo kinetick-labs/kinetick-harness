@@ -4,11 +4,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { remoteErrorOf, type PeerId, type PeerScope } from '@kinetick-labs/kh-typert-protocol'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import WebSocket from 'ws'
-import {
-  RemoteStreamMuxServer,
-  type RemoteStreamFailureMapper,
-  type RemoteStreamOpener,
-} from '../src/stream-server.ts'
+import { RemoteStreamMuxServer, type RemoteStreamFailureMapper, type RemoteStreamOpener } from '../src/stream-server.ts'
 
 interface RunningMux {
   readonly http: Server

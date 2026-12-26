@@ -10,10 +10,7 @@ import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-sessio
 import { openSyntheticSession } from './synthetic-session.ts'
 import { sessionFileAddress } from '@kinetick-labs/kh-util-workspace-path'
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { expandOwningTurnProcess, newEnglishPage, saveFailureShot, writeComposerDraft } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/markdown-file-links', import.meta.url))

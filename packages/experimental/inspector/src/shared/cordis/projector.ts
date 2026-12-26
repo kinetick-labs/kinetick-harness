@@ -1,14 +1,7 @@
 /** Pure projection from routed Cordis snapshots to the consumer-neutral tree. */
 
 import type { CordisTreeNode, CordisTreeSnapshot } from './snapshot.ts'
-import {
-  CORDIS_RUNTIME_TREE_SCHEMA_VERSION,
-  cordisRuntimeSourceId,
-  type CordisRuntimeContext,
-  type CordisRuntimeNode,
-  type CordisRuntimeSourceKind,
-  type CordisRuntimeTree,
-} from './model.ts'
+import { CORDIS_RUNTIME_TREE_SCHEMA_VERSION, cordisRuntimeSourceId, type CordisRuntimeContext, type CordisRuntimeNode, type CordisRuntimeSourceKind, type CordisRuntimeTree } from './model.ts'
 
 /** Whether a retained routed snapshot still has a live source generation. */
 export type CordisTreeSourceConnection =

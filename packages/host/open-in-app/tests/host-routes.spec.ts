@@ -19,9 +19,7 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import WebServer, { type WebRoute } from '@kinetick-labs/kh-host-webserver'
 import type { NativeCommandRunner } from '@kinetick-labs/kh-native-command'
-import {
-  createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput,
-} from '@kinetick-labs/kh-launch-environment'
+import { createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput } from '@kinetick-labs/kh-launch-environment'
 import * as OpenInApp from '../src/index.ts'
 import { internals } from '../src/internals.ts'
 import type { OpenInAppLauncher } from '../src/resolver.ts'

@@ -4,14 +4,7 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import ScheduleService from '@kinetick-labs/kh-schedule'
-import {
-  assertManifestComplete,
-  assertToolsHarvested,
-  collectToolCatalog,
-  render,
-  type ToolCatalog,
-  type ToolPackage,
-} from '../../../../scripts/gen-tool-catalog.ts'
+import { assertManifestComplete, assertToolsHarvested, collectToolCatalog, render, type ToolCatalog, type ToolPackage } from '../../../../scripts/gen-tool-catalog.ts'
 
 /** JSON Schema shape enough to reach the values AST extraction can't. */
 interface JsonSchema {

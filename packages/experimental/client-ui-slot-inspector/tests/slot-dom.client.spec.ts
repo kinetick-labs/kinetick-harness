@@ -2,10 +2,7 @@
 /** Slot DOM lookup, geometry, overlays, and picker behavior. */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  SlotHighlightController, SlotOverlayController, SlotPickerSession, describeTarget,
-  findTargetElements, isInspectorUiNode, pickTargetAtPoint, resolveSlotTarget, revealOccurrence, selectorOf,
-} from '../src/client/slot-dom.ts'
+import { SlotHighlightController, SlotOverlayController, SlotPickerSession, describeTarget, findTargetElements, isInspectorUiNode, pickTargetAtPoint, resolveSlotTarget, revealOccurrence, selectorOf } from '../src/client/slot-dom.ts'
 
 let cleanups: (() => void)[] = []
 

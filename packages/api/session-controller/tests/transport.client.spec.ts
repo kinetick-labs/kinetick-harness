@@ -1,21 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import {
-  RemoteStream,
-  RemoteStreamCarrierError,
-  type RemoteStreamOptions,
-} from '@kinetick-labs/kh-api-gateway/client'
+import { RemoteStream, RemoteStreamCarrierError, type RemoteStreamOptions } from '@kinetick-labs/kh-api-gateway/client'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { streamHandle } from '@kinetick-labs/kh-remote-mock'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { LlmAttemptId } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session/types'
 import type { RemoteResult, RemoteStreamHandle } from '@kinetick-labs/kh-typert-protocol'
-import {
-  createSessionControlStream,
-  SessionEventStream,
-  type SessionJournalChange,
-  type SessionRemote,
-} from '../src/client/index.ts'
+import { createSessionControlStream, SessionEventStream, type SessionJournalChange, type SessionRemote } from '../src/client/index.ts'
 import type { SessionRemotes } from '../src/client/sessions/remotes.ts'
 import type {
   SessionAddress,

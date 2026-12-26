@@ -23,9 +23,7 @@ import type { IndexInjection } from '@kinetick-labs/kh-host-webserver'
 import type { DirectoryPicker } from '@kinetick-labs/kh-host-directory-picker'
 import BrowseDirectoryPicker from '@kinetick-labs/kh-host-directory-picker-browse'
 import NativeDirectoryPicker from '@kinetick-labs/kh-host-directory-picker-native'
-import {
-  createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot,
-} from '@kinetick-labs/kh-launch-environment'
+import { createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { probeNonLoopbackIpv4 } from '../../../../scripts/test-non-loopback-address.ts'
 import * as DirectoryPickerAuto from '../src/index.ts'
 

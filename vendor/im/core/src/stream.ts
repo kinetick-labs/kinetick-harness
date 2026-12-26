@@ -29,7 +29,7 @@
 
 import type { Element, Fragment } from '@deepseek-ai/satori-element'
 import type { Bot, MessageHandle, SendContext, SendOptions, SendResult, SentPart } from './bot.ts'
-import { type LimitViolation, PlatformError, StreamLimitError } from './errors.ts'
+import {type LimitViolation, PlatformError, StreamLimitError} from './errors.ts'
 import type { RenderReport } from './fallback.ts'
 import type { InteractionAction, Mode, ModeTypes, TransformResult } from './mode.ts'
 import type { Target } from './protocol.ts'

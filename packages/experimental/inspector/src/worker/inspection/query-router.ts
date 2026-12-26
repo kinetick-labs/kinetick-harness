@@ -7,11 +7,7 @@ import type { InspectorSourceGeneration, InspectorSourceId } from '../../shared/
 import { jsonByteLength, type InspectorJsonValue } from '../../shared/json.ts'
 import type { InspectorSourceDescriptor } from '../../shared/bridge/messages/observation.ts'
 import type { InspectorQueryError } from '../../shared/bridge/messages/query/commands.ts'
-import {
-  isInspectorQueryRequestEnvelope,
-  parseInspectorQueryFrameIdentity,
-  parseInspectorQueryRequestFrame,
-} from '../../shared/bridge/messages/query/codec.ts'
+import { isInspectorQueryRequestEnvelope, parseInspectorQueryFrameIdentity, parseInspectorQueryRequestFrame } from '../../shared/bridge/messages/query/codec.ts'
 import type {
   InspectorQueryRequestFrame,
   InspectorQueryRequestId,

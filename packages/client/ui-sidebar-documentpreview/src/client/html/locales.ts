@@ -1,13 +1,7 @@
-/** Locale-owned HTML implementation name and iframe status text. */
-export const zh = {
-  title: 'HTML',
-  frame: 'HTML 文档预览',
-  loading: '文档渲染中...',
-  failed: '无法预览这份 HTML 文档',
-} satisfies Record<string, string>
+
 
 /** HTML renderer dictionary keys. */
-export type HtmlPreviewKey = keyof typeof zh
+export type HtmlPreviewKey = keyof typeof en
 
 /** English dictionary with the same keys as the Chinese dictionary. */
 export const en = {
@@ -15,7 +9,7 @@ export const en = {
   frame: 'HTML document preview',
   loading: 'Rendering document...',
   failed: 'This HTML document could not be previewed.',
-} satisfies Record<HtmlPreviewKey, string>
+}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -23,6 +17,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
     documentHtml: HtmlPreviewKey
   }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -32,6 +27,7 @@ export const ja = {
   'failed': 'このHTMLドキュメントをプレビューできませんでした。',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   title: 'HTML',
@@ -39,6 +35,7 @@ export const es = {
   loading: 'Representando documento...',
   failed: 'No se pudo obtener una vista previa de este documento HTML.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -48,6 +45,7 @@ export const fr = {
   failed: "Ce document HTML n'a pas pu être prévisualisé.",
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   title: 'HTML',
@@ -56,6 +54,7 @@ export const de = {
   failed: 'Dieses HTML-Dokument konnte nicht in der Vorschau angezeigt werden.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   title: 'HTML',
@@ -63,6 +62,7 @@ export const ru = {
   loading: 'Оформление документа...',
   failed: 'Этот HTML-документ не удалось просмотреть.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

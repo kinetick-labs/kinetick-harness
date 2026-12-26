@@ -10,11 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { execa } from 'execa'
 import { Context } from '@deepseek-ai/cordis'
 import { afterAll, beforeAll, expect, it, onTestFinished, vi } from 'vitest'
-import {
-  boot, composeEntries, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest,
-  reconcileProfilePatches, PluginPackages, readPluginMeta, getKhRuntimeVersion,
-  type ProfileContext, type RuntimeResolution,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, composeEntries, initProfile, loadProfileDirectory, readProfilePatches, readProfileManifest, reconcileProfilePatches, PluginPackages, readPluginMeta, getKhRuntimeVersion, type ProfileContext, type RuntimeResolution } from '@kinetick-labs/kh-app-boot'
 import { OPTIONAL_BUNDLES, OFFICIAL_ON_DEMAND_CATALOG } from '@kinetick-labs/kh-official-bundles'
 import PluginManager, { type Config, type PluginChange, type PluginInstallLogChunk, type PluginInstallProgress, type PluginInstallRequestId } from '../src/index.ts'
 import type { PluginEntryId, PluginOperation } from '../src/types.ts'
@@ -547,7 +543,7 @@ it.each(['native', 'runtime'] as const)('reads a disabled bundle and its indepen
       bundle: { patch: './cordis.patch.yml' },
     } }))
   writeFileSync(join(root, 'locale', 'en.json'), '{"meta":{"title":"Local bundle"}}')
-  writeFileSync(join(root, 'locale', 'zh.json'), '{"meta":{"title":"本地组合包"}}')
+  writeFileSync(join(root, 'locale', 'zh.json'), '{"meta":{"title":"local bundle"}}')
   writeFileSync(join(child, 'package.json'), JSON.stringify({ name: 'local-child', exports: {
     './first': './index.js', './second': './index.js',
     './first/locale/*.json': './first-locale/*.json', './second/locale/*.json': './second-locale/*.json',
@@ -581,7 +577,7 @@ it.each(['native', 'runtime'] as const)('reads a disabled bundle and its indepen
   }
   await ctx.plugin(PluginPackages, mode === 'runtime' ? { resolution } : {})
   const result = (await manager.listBundles()).find(row => row.name === 'localized')
-  expect(result).toMatchObject({ enabled: false, meta: { title: { en: 'Local bundle', zh: '本地组合包' } }, rows: [
+  expect(result).toMatchObject({ enabled: false, meta: { title: { en: 'Local bundle' } }, rows: [
     { rowId: 'first', moduleName: 'local-child/first', meta: { title: { en: 'First plugin' } } },
     { rowId: 'second', moduleName: 'local-child/second', meta: { title: { en: 'Second plugin' } } },
   ] })

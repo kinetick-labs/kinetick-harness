@@ -1,9 +1,6 @@
 /** Exclusion rule editing, default restoration, stored preferences, and hidden entries. */
 import { describe, expect, it } from 'vitest'
-import {
-  addRule, changedSearchPreferences, defaultRules, defaultSearchPreferences, enabledPaths, isDefaultRules, isHiddenEntry,
-  normalizeRulePath, readSearchPreferences, removeRule, setRuleEnabled, type ExclusionRule,
-} from '../src/client/search-rules.ts'
+import { addRule, changedSearchPreferences, defaultRules, defaultSearchPreferences, enabledPaths, isDefaultRules, isHiddenEntry, normalizeRulePath, readSearchPreferences, removeRule, setRuleEnabled, type ExclusionRule } from '../src/client/search-rules.ts'
 
 const DEFAULTS = [
   '.git', '.hg', '.next', '.pnpm-store', '.svn', '.turbo', '.yarn', 'build', 'coverage', 'dist', 'node_modules',

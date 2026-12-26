@@ -11,9 +11,7 @@
  */
 import type { ReactElement, ReactNode, RefObject } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Button, IconFolderCloseRegular, IconPlusOutlineRegular, Menu, Modal, type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconFolderCloseRegular, IconPlusOutlineRegular, Menu, Modal, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   WorkspaceId, WorkspaceSnapshot, WorkspaceView,
 } from '@kinetick-labs/kh-api-workspace-controller/client'

@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest'
-import { h } from '@deepseek-ai/satori-element'
-import { markdown } from '@deepseek-ai/cordis-plugin-im-markdown'
-import { runConformance } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { splitFormatted, type TgPayload } from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { direct, group, image, mountTelegram, userSession } from './fixtures/fake.ts'
+import {describe, expect, it} from 'vitest'
+import {h} from '@deepseek-ai/satori-element'
+import {markdown} from '@deepseek-ai/cordis-plugin-im-markdown'
+import {runConformance} from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import {splitFormatted, type TgPayload} from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
+import {direct, group, image, mountTelegram, userSession} from './fixtures/fake.ts'
 
 async function textBot() {
   return (await mountTelegram({ richMessages: 'off' })).bot

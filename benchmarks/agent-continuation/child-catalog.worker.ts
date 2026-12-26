@@ -1,10 +1,10 @@
 /** Cold parent-catalog observations beside fork children with tool-heavy inherited histories. */
 
-import { performance } from 'node:perf_hooks'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService, provideWorkingDirectoryFixture } from '@kinetick-labs/kh-agent-loop-testkit'
-import { brandString } from '@kinetick-labs/kh-brand'
-import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import {performance} from 'node:perf_hooks'
+import {Context} from '@deepseek-ai/cordis'
+import {MemorySessionDataService, provideWorkingDirectoryFixture} from '@kinetick-labs/kh-agent-loop-testkit'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq} from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
@@ -12,8 +12,8 @@ import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SessionQueryEngine from '@kinetick-labs/kh-session-query'
 import SubagentRuntime, { SUBAGENT_DESCRIPTOR_VERSION } from '@kinetick-labs/kh-subagent'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { PARENT_ID, syntheticHistory, TIME_ZERO, WORKLOAD } from './workload.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {PARENT_ID, syntheticHistory, TIME_ZERO, WORKLOAD} from './workload.ts'
 
 /** Two complete catalog reads in one fresh Host, with each parent observation released. */
 export interface CatalogReport {

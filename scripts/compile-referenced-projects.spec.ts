@@ -4,15 +4,7 @@ import { tmpdir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import {
-  aggregateBuildArgs,
-  aggregateCheckArgs,
-  buildHostContracts,
-  buildLibraryArtifacts,
-  compileReferencedProjects,
-  libraryBuildSteps,
-  referencedProjectsArgs,
-} from './compile-referenced-projects.ts'
+import { aggregateBuildArgs, aggregateCheckArgs, buildHostContracts, buildLibraryArtifacts, compileReferencedProjects, libraryBuildSteps, referencedProjectsArgs } from './compile-referenced-projects.ts'
 import { runCiBench } from './run-ci-bench.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 import { implementationArgs, resolveCompiler } from './typescript-compiler.ts'
@@ -49,7 +41,7 @@ function fixture(): { root: string; leaf: string } {
     },
     include: ['src'],
   }))
-  writeFileSync(join(root, 'aggregate.ts'), 'import { value } from "./leaf package/src/index.js"\nexport const aggregate: number = value\n')
+  writeFileSync(join(root, 'aggregate.ts'), 'import {value} from "./leaf package/src/index.js"\nexport const aggregate: number = value\n')
   for (const face of ['host', 'client']) {
     writeFileSync(join(root, `tsconfig.${face}.json`), JSON.stringify({
       compilerOptions: { ...compilerOptions, noEmit: true },
@@ -92,7 +84,7 @@ describe('internal artifact build order', () => {
     const environment: NodeJS.ProcessEnv = { ...process.env, KH_CLIENT_TITLE: 'Direct CLI Title' }
     delete environment.npm_execpath
     const helper = pathToFileURL(resolve(import.meta.dirname, 'compile-referenced-projects.ts')).href
-    const code = `import { runPnpmCommand } from ${JSON.stringify(helper)}; runPnpmCommand(${JSON.stringify(root)}, ${JSON.stringify([
+    const code = `import {runPnpmCommand} from ${JSON.stringify(helper)}; runPnpmCommand(${JSON.stringify(root)}, ${JSON.stringify([
       'exec', process.execPath, '-e',
       `require('node:fs').writeFileSync(${JSON.stringify(marker)}, process.env.KH_CLIENT_TITLE)`,
     ])})`
@@ -127,7 +119,7 @@ describe('internal artifact build order', () => {
     const commands = recordedCommands(root)
     const consumer = join(root, 'consumer')
     mkdirSync(join(consumer, 'src'), { recursive: true })
-    writeFileSync(join(consumer, 'src/index.ts'), 'import { TYPERT } from "../../packages/fixture/probe/lib/typert.host.js"\nexport const value: unknown = TYPERT\n')
+    writeFileSync(join(consumer, 'src/index.ts'), 'import {TYPERT} from "../../packages/fixture/probe/lib/typert.host.js"\nexport const value: unknown = TYPERT\n')
     writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify({
       extends: '../tsconfig.base.json', compilerOptions: { rootDir: 'src', outDir: 'lib/types' },
       include: ['src'], references: [{ path: '../packages/fixture/probe' }],
@@ -265,7 +257,7 @@ describe('package project compilation', () => {
       '',
     ].join('\n'))
     writeFileSync(join(leaf, 'src/index.ts'), [
-      'import { Offset, type Payload } from "./support.js"',
+      'import {Offset, type Payload} from "./support.js"',
       'export const value: number = Offset.Baseline + 2',
       'export function describe(payload: Payload): string { return `${payload.label}: ${value}` }',
       '',
@@ -285,7 +277,7 @@ describe('package project compilation', () => {
     const entrypoint = pathToFileURL(join(leaf, 'lib/types/index.js')).href
     const result = spawnSync(process.execPath, [
       '--input-type=module', '-e',
-      `import { describe } from ${JSON.stringify(entrypoint)}; console.log(describe({ label: 'answer' }))`,
+      `import {describe} from ${JSON.stringify(entrypoint)}; console.log(describe({ label: 'answer' }))`,
     ], { cwd: root, encoding: 'utf8' })
     expect(result.error).toBeUndefined()
     expect(result.signal).toBeNull()

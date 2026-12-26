@@ -38,11 +38,7 @@ import { finalAssistantOutput } from '../src/assistant-output.ts'
 import { epochStopReason } from '../src/lifecycle.ts'
 import { TestSessionQuery } from './test-session-query.ts'
 import { loadStoredSession, seedStoredSession } from './persistence-helpers.ts'
-import {
-  managerState,
-  subagentManager,
-  dropActivation,
-} from './manager-internals.ts'
+import { managerState, subagentManager, dropActivation } from './manager-internals.ts'
 
 const subagentConfigs = new WeakMap<Context, Awaited<ReturnType<typeof liveConfig>>>()
 

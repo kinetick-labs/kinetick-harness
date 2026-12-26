@@ -5,13 +5,10 @@ import { chromium, type Browser } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import type { AccountView } from '@kinetick-labs/kh-deepseek-account/types'
 import type {} from '@kinetick-labs/kh-deepseek-account'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { ZH_BROWSER_LOCALE } from './support.ts'
 
-const PROFILE_NAME = '小鲸'
+const PROFILE_NAME = 'Xiao Jing'
 const HEADLINE_SLOT = '[data-slot="conversation.hero.headline"]'
 /** Where the headline slot forwards the default headline; a greeting replaces it. */
 const DEFAULT_HEADLINE_OUTLET = '[data-slot-children="conversation.hero.headline"]'

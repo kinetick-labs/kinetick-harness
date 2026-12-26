@@ -2,9 +2,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type { SessionEventLike } from '@kinetick-labs/kh-api-session-controller/client'
 import { SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session/types'
-import {
-  ConversationEventRegistry, ConversationNodeAssembler,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { ConversationEventRegistry, ConversationNodeAssembler } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {
   ConversationMatchHandler, ConversationNodeDefinition, ConversationNodeDefinitionInput,
 } from '@kinetick-labs/kh-client-ui-conversation/client'

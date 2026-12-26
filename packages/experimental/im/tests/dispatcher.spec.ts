@@ -8,14 +8,9 @@ import { Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
 import type { InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
 import { createTextMode, FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import { renderPrompt } from '@kinetick-labs/kh-system-prompt'
-import {
-  ImChatKey, ImMessageKey, ImSourceId, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSessionRecord, type ImSourceConfig,
-  type ImSourceDispatchInput, type ImSourceInput,
-} from '../src/api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImMessage, type ImMessageEvent, type ImOutcome, type ImSessionRecord, type ImSourceConfig, type ImSourceDispatchInput, type ImSourceInput } from '../src/api.ts'
 import { Config, DEFAULT_DISPATCHER_PROMPT, SourceConfig } from '../src/config.ts'
-import {
-  chatHeader, COMPOSITION_RESET_REASON, DISPATCHER_OWNER, ImDispatcher, ImDispatchers, sourceDispatcherKey, type ImDispatcherSessions,
-} from '../src/dispatcher.ts'
+import { chatHeader, COMPOSITION_RESET_REASON, DISPATCHER_OWNER, ImDispatcher, ImDispatchers, sourceDispatcherKey, type ImDispatcherSessions } from '../src/dispatcher.ts'
 import { ImError } from '../src/error.ts'
 import { ImService } from '../src/index.ts'
 import { boot, cleanRoots, COMPOSITION, insertions, type SessionsHarness } from './support/sessions-harness.ts'

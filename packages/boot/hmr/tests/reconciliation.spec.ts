@@ -12,12 +12,7 @@ import { FSWatcher, type ChokidarOptions } from 'chokidar'
 import { Context } from '@deepseek-ai/cordis'
 import Hmr from '../src/index.ts'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import {
-  boot,
-  loadOptionalPatches,
-  PROFILE_PATCH_FILENAME,
-  reconcileProfilePatches,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, loadOptionalPatches, PROFILE_PATCH_FILENAME, reconcileProfilePatches } from '@kinetick-labs/kh-app-boot'
 
 const NAME = 'kh-test-bin'
 

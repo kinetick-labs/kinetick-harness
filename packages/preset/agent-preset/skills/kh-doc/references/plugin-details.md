@@ -16,7 +16,7 @@ Keep each image beside its document. Make `docs/DETAIL.md` exactly one image lin
 ![Feature result](preview.svg)
 ```
 
-The user's localized document references its corresponding image, such as `preview.ja.svg` or `preview.zh.svg`, with localized alternative text. Put functionality and usage in `meta.description`, not headings, repeated descriptions, or installation instructions beneath the image. Use zero or one feature image per bundle; language variants are alternatives, not a gallery or carousel.
+The document references its image, `preview.svg`, with alternative text. Put functionality and usage in `meta.description`, not headings, repeated descriptions, or installation instructions beneath the image. Use zero or one feature image per bundle.
 
 Include `"docs"` in the manifest's `files` array, preserving runtime files, the patch, and the icon; array order does not affect npm packaging. Include every declared document and its image. No `./detail` export is needed. For a published bundle, inspect the packed file list; for a linked local bundle, check the files directly. A declared document must exist: a missing file is an error, not a README fallback.
 

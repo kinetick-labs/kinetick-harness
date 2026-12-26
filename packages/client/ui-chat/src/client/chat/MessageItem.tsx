@@ -3,10 +3,7 @@ import type { ReactNode } from 'react'
 import type { PendingSubmission } from '@kinetick-labs/kh-api-session-controller/client'
 import type { InjectFace, PropsRenderFactories, PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { UserTextFacts } from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  DisclosureRow, IconBranchOutlineRegular, IconWarningOutlineRegular, IconWifiOffOutlineRegular, IconWifiOutlineRegular,
-  InspectButton, JsonBlock, StateDot,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { DisclosureRow, IconBranchOutlineRegular, IconWarningOutlineRegular, IconWifiOffOutlineRegular, IconWifiOutlineRegular, InspectButton, JsonBlock, StateDot } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   ChatNodeOwnerProps, ChatNodeViewProps, ChatViewSlotProps, UserContentAttachment, UserContentData, UserContentInput,
 } from '../contract/slots.ts'

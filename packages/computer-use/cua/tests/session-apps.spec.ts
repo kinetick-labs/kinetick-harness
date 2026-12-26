@@ -2,15 +2,7 @@
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { expect, it } from 'vitest'
 import type { CuaApplicationId } from '../src/access-types.ts'
-import {
-  EMPTY_SESSION_APPS,
-  EMPTY_TRACKED_APPS,
-  projectSessionApps,
-  pruneSessionAppOperations,
-  recordAppAccess,
-  sameSessionApps,
-  SESSION_APP_ACTIVE_MS,
-} from '../src/session-apps.ts'
+import { EMPTY_SESSION_APPS, EMPTY_TRACKED_APPS, projectSessionApps, pruneSessionAppOperations, recordAppAccess, sameSessionApps, SESSION_APP_ACTIVE_MS } from '../src/session-apps.ts'
 
 const APP_A = 'a'.repeat(64) as CuaApplicationId
 const APP_B = 'b'.repeat(64) as CuaApplicationId

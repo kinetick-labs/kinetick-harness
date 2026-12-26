@@ -2,14 +2,8 @@
  * Passive-reply bookkeeping : the window and the budget of one inbound event, `msg_seq`
  * accounting and retry idempotency. Pure unit tests — no bot, no network.
  */
-import { describe, expect, it } from 'vitest'
-import {
-  PassiveConfig,
-  PassiveManager,
-  referrerOf,
-  WINDOW_MARGIN_MS,
-  type QQReferrer,
-} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+import {describe, expect, it} from 'vitest'
+import {PassiveConfig, PassiveManager, referrerOf, WINDOW_MARGIN_MS, type QQReferrer} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
 
 const GROUP = 'group:FBB1D91204242AAB8B61A0179A6245B0'
 const DIRECT = 'user:DD8246C68EC19CAF8D2AA76941180EA4'

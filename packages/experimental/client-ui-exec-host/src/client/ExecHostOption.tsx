@@ -4,9 +4,7 @@
  */
 
 import { useCallback, useRef, useState, type ReactNode } from 'react'
-import {
-  IconChevronDownOutlineRegular, IconHubOutlineRegular, Menu, Tooltip, type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, IconHubOutlineRegular, Menu, Tooltip, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRenderFactories } from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: the generic dialog Factory's input props and listing contract.
 import type { DirectoryBrowserListing } from '@kinetick-labs/kh-client-ui-directory-picker-browse/client'

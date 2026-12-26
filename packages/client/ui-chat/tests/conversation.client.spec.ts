@@ -4,10 +4,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ContentBlock } from '@kinetick-labs/kh-api-remotes/client'
-import {
-  displayFailure, emptyAssistantBlock, toAssistantBlock, toAssistantBlocks,
-  isTokenDelta,
-} from '../src/client/conversation-nodes/event-projection.ts'
+import { displayFailure, emptyAssistantBlock, toAssistantBlock, toAssistantBlocks, isTokenDelta } from '../src/client/conversation-nodes/event-projection.ts'
 
 describe('toAssistantBlock', () => {
   it('classifies the four block shapes', () => {
@@ -19,18 +16,18 @@ describe('toAssistantBlock', () => {
       height: 1,
     }
     const blocks: ContentBlock[] = [
-      { type: 'text', text: '正文' },
+      { type: 'text', text: 'main text' },
       { type: 'reasoning', text: 'Think' },
       { type: 'tool-call', id: 'c1', name: 'echo', arguments: '{}' } as ContentBlock,
       { type: 'image', attachment },
     ]
     expect(toAssistantBlocks(blocks)).toEqual([
-      { kind: 'text', text: '正文' },
+      { kind: 'text', text: 'main text' },
       { kind: 'reasoning', text: 'Think' },
       { kind: 'tool-call', callId: 'c1', name: 'echo', argsRaw: '{}' },
       { kind: 'image', attachment },
     ])
-    expect(toAssistantBlock(blocks[0] as ContentBlock)).toEqual({ kind: 'text', text: '正文' })
+    expect(toAssistantBlock(blocks[0] as ContentBlock)).toEqual({ kind: 'text', text: 'main text' })
     expect(toAssistantBlock({ type: 'future' } as unknown as ContentBlock))
       .toEqual({ kind: 'other', block: { type: 'future' } })
   })

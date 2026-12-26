@@ -12,14 +12,7 @@ import { afterAll, afterEach, describe, expect, it, onTestFinished } from 'vites
 import { Context } from '@deepseek-ai/cordis'
 import Include, { type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import {
-  boot,
-  loadOptionalPatches,
-  loadOverlayPatches,
-  PROFILE_PATCH_FILENAME,
-  reconcileProfilePatches,
-  StartupError,
-} from '../src/index.ts'
+import { boot, loadOptionalPatches, loadOverlayPatches, PROFILE_PATCH_FILENAME, reconcileProfilePatches, StartupError } from '../src/index.ts'
 
 const NAME = 'kh-test-bin'
 

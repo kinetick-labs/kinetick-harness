@@ -2,13 +2,7 @@
 
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { StallProfile, StallProfileFeed } from '../inspection/stall-profiler.ts'
-import {
-  STALL_CAPTURED_AT_QUERY,
-  stallProfilePath,
-  stallTimelineUrl,
-  WORKER_STALL_PROFILE_PREFIX,
-  WORKER_STALL_PROFILE_SUFFIX,
-} from '../../shared/web.ts'
+import { STALL_CAPTURED_AT_QUERY, stallProfilePath, stallTimelineUrl, WORKER_STALL_PROFILE_PREFIX, WORKER_STALL_PROFILE_SUFFIX } from '../../shared/web.ts'
 
 /** Serves retained stall profiles to the Host proxy and names the DevTools address that opens them. */
 export class StallViewer {

@@ -9,9 +9,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type {
   FileAttachmentRef, SaveFileAttachment, SaveFileStreamAttachment,
 } from '@kinetick-labs/kh-attachment'
-import {
-  publishImmutableAlias, publishImmutableObject, publishImmutableObjectStream,
-} from './store.ts'
+import { publishImmutableAlias, publishImmutableObject, publishImmutableObjectStream } from './store.ts'
 
 const FILE_ID_PATTERN = /^sha256:([a-f0-9]{64})$/
 const WINDOWS_DEVICE_NAME = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/iu

@@ -1,10 +1,6 @@
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  apply,
-  type ConnectionGenerationSource,
-  type ConnectionHandle,
-} from '../src/client/index.ts'
+import { apply, type ConnectionGenerationSource, type ConnectionHandle } from '../src/client/index.ts'
 import { syncedConnectionConfig } from './synced-config.client.ts'
 
 type BrowserGlobal = {

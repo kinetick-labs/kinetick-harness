@@ -7,10 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import {
-  PROFILE_COMPATIBILITY_FILENAME, PluginPackages, boot, createRuntimeResolution, getKhRuntimeVersion,
-  loadProfileDirectory, prepareProfileEntries, prepareProfilePatches, recomposeProfile, type ProfileContext,
-} from '../src/index.ts'
+import { PROFILE_COMPATIBILITY_FILENAME, PluginPackages, boot, createRuntimeResolution, getKhRuntimeVersion, loadProfileDirectory, prepareProfileEntries, prepareProfilePatches, recomposeProfile, type ProfileContext } from '../src/index.ts'
 
 const runtime = getKhRuntimeVersion()
 
@@ -37,7 +34,7 @@ function fixture() {
       name, version: options.version ?? '1.0.0', type: 'module', exports: './index.mjs',
       ...options.peer === undefined ? {} : { peerDependencies: { '@kinetick-labs/kh-test': options.peer } },
     }))
-    writeFileSync(join(packageDir, 'index.mjs'), `import { appendFileSync } from 'node:fs'
+    writeFileSync(join(packageDir, 'index.mjs'), `import {appendFileSync} from 'node:fs'
 const record = (value) => appendFileSync(new URL('${pathToFileURL(effects).href}'), value + '\\n')
 record('import:${name}')
 export function apply() { record('apply:${name}') }
@@ -122,7 +119,7 @@ it('blocks a denied plugin reached through a package-imports alias', async () =>
     name: 'denied-plugin', version: '1.0.0', type: 'module', exports: './index.mjs',
     peerDependencies: { '@kinetick-labs/kh-test': '^9.0.0' },
   }))
-  writeFileSync(join(aliased, 'index.mjs'), `import { appendFileSync } from 'node:fs'
+  writeFileSync(join(aliased, 'index.mjs'), `import {appendFileSync} from 'node:fs'
 appendFileSync(new URL('${pathToFileURL(join(f.dir, 'effects')).href}'), 'import:denied-plugin\\n')
 export function apply() {}
 `)
@@ -383,8 +380,8 @@ describe('bundle rows of a profile whose node_modules holds another copy of thei
         ...options.peer === undefined ? {} : { peerDependencies: { '@kinetick-labs/kh-test': options.peer } },
       }))
       // Each started plugin records its own copy, and the copy of the package it imports.
-      write(join(dir, 'index.mjs'), `import { appendFileSync } from 'node:fs'
-${options.imports === undefined ? '' : `import { copy as imported } from '${options.imports}'`}
+      write(join(dir, 'index.mjs'), `import {appendFileSync} from 'node:fs'
+${options.imports === undefined ? '' : `import {copy as imported} from '${options.imports}'`}
 export const copy = '${label}'
 export function apply() {
   appendFileSync(new URL('${effects}'), '${name}=${label}${options.imports === undefined ? '' : ' imports \' + imported + \''}\\n')
@@ -403,7 +400,7 @@ export function apply() {
     write(join(install, 'package.json'), JSON.stringify({
       name: '@kinetick-labs/kh', version: '1.0.0', dependencies: { '@kinetick-labs/kh-base': '*', tool: '*' },
     }))
-    bundle(join(install, 'node_modules', '@deepseek-ai', 'kh-base'), '@kinetick-labs/kh-base', ['storage-domain'], { 'storage-domain': '*' })
+    bundle(join(install, 'node_modules', '@kinetick-labs', 'kh-base'), '@kinetick-labs/kh-base', ['storage-domain'], { 'storage-domain': '*' })
     plugin(join(install, 'node_modules', 'storage-domain'), 'storage-domain', 'installed')
     plugin(join(install, 'node_modules', 'tool'), 'tool', 'installed')
     write(join(profileDir, 'cordis.yml'), '[]\n')
@@ -637,7 +634,7 @@ export function apply() {
       'the base row inside a group that is named without the group marker, beside an incompatible hoisted copy',
       (f) => {
         f.plugin(hoisted(f, 'storage-domain'), 'storage-domain', 'pinned', { peer: '^9.0.0' })
-        writeFileSync(join(f.install, 'node_modules', '@deepseek-ai', 'kh-base', 'cordis.patch.yml'), JSON.stringify([
+        writeFileSync(join(f.install, 'node_modules', '@kinetick-labs', 'kh-base', 'cordis.patch.yml'), JSON.stringify([
           { insert: [{ id: 'grouped', name: 'cordis:group', config: [{ id: 'inner-row', name: 'storage-domain' }] }] },
         ]))
       },

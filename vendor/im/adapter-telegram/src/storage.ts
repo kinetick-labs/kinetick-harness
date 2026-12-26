@@ -20,10 +20,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  type IPeersRepository, type ITelegramStorageProvider, MemoryAuthKeysRepository, MemoryKeyValueRepository,
-  MemoryPeersRepository, MemoryRefMessagesRepository, MemoryStorageDriver,
-} from '@mtcute/core'
+import {type IPeersRepository, type ITelegramStorageProvider, MemoryAuthKeysRepository, MemoryKeyValueRepository, MemoryPeersRepository, MemoryRefMessagesRepository, MemoryStorageDriver} from '@mtcute/core'
 
 /**
  * Secret part of one account's session, as a JSON value: base64 bytes keyed by data center (`keys`) and by mtcute

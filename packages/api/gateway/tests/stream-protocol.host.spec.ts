@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  parseRemoteStreamClientMessage,
-  parseRemoteStreamServerMessage,
-} from '../src/stream-protocol.ts'
+import { parseRemoteStreamClientMessage, parseRemoteStreamServerMessage } from '../src/stream-protocol.ts'
 
 describe('Remote stream wire protocol', () => {
   it('accepts every client message variant', () => {

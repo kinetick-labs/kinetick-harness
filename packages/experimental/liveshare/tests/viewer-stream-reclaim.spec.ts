@@ -8,11 +8,7 @@
  */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  VIEWER_STREAM_IDLE_TTL_MS,
-  createViewerReadService,
-  type ViewerReadDeps,
-} from '../src/host/viewer-read.ts'
+import { VIEWER_STREAM_IDLE_TTL_MS, createViewerReadService, type ViewerReadDeps } from '../src/host/viewer-read.ts'
 import { READER as viewer, readerConnection } from './viewer-read-peers.ts'
 
 /**

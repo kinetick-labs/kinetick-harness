@@ -1,12 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import {
-  DESKTOP_HOSTS_VERSION, DesktopHostsFileError, type DesktopHostsDocument, type DesktopHostsRead,
-  type DesktopHostsRejection, type LocalHostEntry, type RemoteHostEntry,
-} from '../src/hosts/registry.ts'
-import {
-  DesktopHosts, DesktopHostSwitchError, DesktopHostAddError, DesktopHostRemoveError,
-  hostIdFromLabel, parseDesktopHostsRequest, type DesktopHostAttachTarget, type SpawnedDesktopHost,
-} from '../src/hosts/desktop-hosts.ts'
+import { DESKTOP_HOSTS_VERSION, DesktopHostsFileError, type DesktopHostsDocument, type DesktopHostsRead, type DesktopHostsRejection, type LocalHostEntry, type RemoteHostEntry } from '../src/hosts/registry.ts'
+import { DesktopHosts, DesktopHostSwitchError, DesktopHostAddError, DesktopHostRemoveError, hostIdFromLabel, parseDesktopHostsRequest, type DesktopHostAttachTarget, type SpawnedDesktopHost } from '../src/hosts/desktop-hosts.ts'
 import type { HostSecrets } from '../src/hosts/secrets.ts'
 import { resolveHostCredential } from '../src/hosts/credentials.ts'
 import { HostSessionTable } from '../src/hosts/sessions.ts'
@@ -732,9 +726,9 @@ describe('hostIdFromLabel', () => {
   it.each([
     ['Spark Lab', 'https://spark.lab.ts.net', 'spark-lab'],
     ['  --Box--  ', 'https://spark.lab.ts.net', 'box'],
-    ['实验室', 'https://10.0.0.5', '10-0-0-5'],
-    ['实验室', 'http://[::1]:3080', '1'],
-    ['实验室', 'http://[::]:3080', 'host'],
+    ['Лаборатория', 'https://10.0.0.5', '10-0-0-5'],
+    ['Лаборатория', 'http://[::1]:3080', '1'],
+    ['Лаборатория', 'http://[::]:3080', 'host'],
     ['x'.repeat(80), 'https://spark.lab.ts.net', 'x'.repeat(64)],
   ])('derives %s as %s', (label, origin, expected) => {
     expect(hostIdFromLabel(label, origin)).toBe(expected)

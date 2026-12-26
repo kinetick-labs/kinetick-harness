@@ -7,9 +7,7 @@
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type { SettingsNamespaceView } from '@kinetick-labs/kh-api-remotes/client'
-import {
-  createSnapshotStore, type SnapshotStore,
-} from '@kinetick-labs/kh-client-store'
+import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { SettingsDescribeFace } from '@kinetick-labs/kh-client-ui-settings/client'
 import type { PermissionCatalog } from '@kinetick-labs/kh-permission-presets/client'
 import type { PermissionCatalogDirectory } from './catalog.ts'

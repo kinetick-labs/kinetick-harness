@@ -17,6 +17,7 @@ interface Job {
   with?: Record<string, unknown>
   secrets?: Record<string, string>
   steps?: Array<{ name?: string; run?: string; if?: string; uses?: string; with?: Record<string, unknown> }>
+  env?: Record<string, unknown>
   'runs-on'?: string | string[]
   'continue-on-error'?: boolean
 }
@@ -113,7 +114,9 @@ describe('master-only platform scheduling', () => {
       '${{ !inputs.release }}',
     )
     const build = builder.jobs.build!
+    expect(build.env).toEqual({ REAL_API_KEY_CONFIGURED: "${{ secrets.DEEPSEEK_API_KEY_EXTERNAL != '' }}" })
     const preflight = build.steps!.find(step => step.name === 'Preflight installed-wheel real API test')!
+    expect(preflight.if).toContain("env.REAL_API_KEY_CONFIGURED == 'true'")
     expect(preflight.if).toContain('inputs.ci')
     expect(preflight.if).toContain("github.event_name != 'pull_request'")
     expect(preflight.if).toContain('github.event.pull_request.head.repo.fork')

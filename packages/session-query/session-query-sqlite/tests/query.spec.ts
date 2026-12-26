@@ -2,21 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionSearchCursor, SessionQueryErrorCode } from '@kinetick-labs/kh-session-query'
-import {
-  buildEventWhere,
-  buildSessionWhere,
-  FTS_HIGHLIGHT_END,
-  FTS_HIGHLIGHT_START,
-  makeSnippet,
-  normalizeEventRequest,
-  normalizeSessionRequest,
-  quoteFtsData,
-  requestFingerprint,
-  SQLITE_FTS5_OUTER_PREDICATE_LIMIT,
-  SQLITE_MAX_PAGE_LIMIT,
-  type NormalizedEventRequest,
-  type NormalizedSessionRequest,
-} from '../src/query.ts'
+import { buildEventWhere, buildSessionWhere, FTS_HIGHLIGHT_END, FTS_HIGHLIGHT_START, makeSnippet, normalizeEventRequest, normalizeSessionRequest, quoteFtsData, requestFingerprint, SQLITE_FTS5_OUTER_PREDICATE_LIMIT, SQLITE_MAX_PAGE_LIMIT, type NormalizedEventRequest, type NormalizedSessionRequest } from '../src/query.ts'
 
 const limits = { defaultLimit: 2, maxLimit: 3 }
 

@@ -4,12 +4,7 @@ import { fixtureLive, fixtureRestored, fixtureSession } from './fixtures.ts'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import {
-  buildForkSeed,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { buildForkSeed, type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import SessionStore, { appendPluginRecord, pluginRecordOf, Session } from '@kinetick-labs/kh-session-store'
 import type { PluginRequestFixture } from './plugin-records.type-test.ts'

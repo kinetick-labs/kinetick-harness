@@ -25,27 +25,22 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/bot
  */
 
-import { type Context } from '@deepseek-ai/cordis'
-import { type Http } from '@deepseek-ai/cordis-plugin-http'
-import {
-  Adapter, type ChatRef, createEditDriver, type InboundMessage, Inject, type MembersPage, type MessageHandle,
-  type MessageRef, type Mode, type PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind,
-  type ResourceRef, type SendContext, type SentPart, type Session, type StreamDriver, type Target, type User,
-  type UserRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { type LarkHttp, type LarkMessageListQuery, LarkApi } from './api/client.ts'
-import { type LarkChatKind, type LarkRawEvent, readLarkReferrer } from './api/events.ts'
-import { AccessToken, type TenantAccessTokenResult } from './api/token.ts'
-import { Config, type LarkConfig, resolveBaseUrl } from './config.ts'
-import { decodeEvent as decodeLarkEvent, decodeMessage as decodeLarkMessage } from './decode.ts'
-import { classify } from './errors.ts'
-import { Internal } from './internal.ts'
-import { createCardMode } from './modes/card.ts'
-import { createPostMode } from './modes/post.ts'
-import { uploadResource } from './prepare.ts'
-import { deleteSentPart, editMessagePayload, sendMessagePayload } from './send.ts'
+import {type Context} from '@deepseek-ai/cordis'
+import {type Http} from '@deepseek-ai/cordis-plugin-http'
+import {Adapter, type ChatRef, createEditDriver, type InboundMessage, Inject, type MembersPage, type MessageHandle, type MessageRef, type Mode, type PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef, type SendContext, type SentPart, type Session, type StreamDriver, type Target, type User, type UserRef} from '@deepseek-ai/cordis-plugin-im-core'
+import {type LarkHttp, type LarkMessageListQuery, LarkApi} from './api/client.ts'
+import {type LarkChatKind, type LarkRawEvent, readLarkReferrer} from './api/events.ts'
+import {AccessToken, type TenantAccessTokenResult} from './api/token.ts'
+import {Config, type LarkConfig, resolveBaseUrl} from './config.ts'
+import {decodeEvent as decodeLarkEvent, decodeMessage as decodeLarkMessage} from './decode.ts'
+import {classify} from './errors.ts'
+import {Internal} from './internal.ts'
+import {createCardMode} from './modes/card.ts'
+import {createPostMode} from './modes/post.ts'
+import {uploadResource} from './prepare.ts'
+import {deleteSentPart, editMessagePayload, sendMessagePayload} from './send.ts'
 import type { Im, Message } from './types/index.ts'
-import { WsClient } from './ws.ts'
+import {WsClient} from './ws.ts'
 
 /** Mode ids: rich-text `post` and interactive `card`. */
 export type LarkModeId = 'post' | 'card'

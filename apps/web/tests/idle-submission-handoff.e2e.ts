@@ -5,9 +5,7 @@ import { chromium, type Page } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import type { InboxState } from '@kinetick-labs/kh-agent/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
-import {
-  parseRemoteStreamClientMessage, parseRemoteStreamServerMessage,
-} from '@kinetick-labs/kh-api-gateway/stream-protocol'
+import { parseRemoteStreamClientMessage, parseRemoteStreamServerMessage } from '@kinetick-labs/kh-api-gateway/stream-protocol'
 import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { newEnglishPage } from './support.ts'
 

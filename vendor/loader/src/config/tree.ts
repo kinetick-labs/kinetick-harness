@@ -1,10 +1,10 @@
-import { composeError, Context } from '@deepseek-ai/cordis'
-import { isNonNullable, type Dict } from '@deepseek-ai/cosmokit'
+import {composeError, Context} from '@deepseek-ai/cordis'
+import {isNonNullable, type Dict} from '@deepseek-ai/cosmokit'
 import url from 'node:url'
-import { Entry, type EntryOptions } from './entry.ts'
-import { EntryGroup } from './group.ts'
-import { EntryValidationError, validateOptions, type SourceLocation } from './utils.ts'
-import { createResolve } from '../resolve.ts'
+import {Entry, type EntryOptions} from './entry.ts'
+import {EntryGroup} from './group.ts'
+import {EntryValidationError, validateOptions, type SourceLocation} from './utils.ts'
+import {createResolve} from '../resolve.ts'
 
 // A Windows drive-letter path, e.g. `C:\app\plugin.js` or `C:/app/plugin.js`.
 const driveLetter = /^[A-Za-z]:[\\/]/

@@ -1,10 +1,7 @@
 /** Liveshare owner-side share dialog. */
 
 import { useCallback, useEffect, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react'
-import {
-  Button, IconCloseOutlineRegular, IconQuestionOutlineRegular, Input, Modal,
-  Tooltip, writeClipboard,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCloseOutlineRegular, IconQuestionOutlineRegular, Input, Modal, Tooltip, writeClipboard } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { CreatedShare } from '../share-api-types.ts'

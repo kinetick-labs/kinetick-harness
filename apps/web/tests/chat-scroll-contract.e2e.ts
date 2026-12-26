@@ -17,14 +17,7 @@ import type { ReplayEntry, ReplayOverrideDoc } from '@kinetick-labs/kh-llm-repla
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import { createChatScrollFixture, type ChatScrollFixture } from './chat-scroll-fixture.ts'
-import {
-  launchWebScaffold,
-  parseSeedFixture,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { launchWebScaffold, parseSeedFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { expandOwningTurnProcess, newEnglishPage, openSettings, saveFailureShot } from './support.ts'
 
 const MODE = webSnapshotMode()

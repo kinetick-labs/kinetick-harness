@@ -25,11 +25,11 @@ const CALLBACK_PAGE = (lines: readonly string[]): string => '<!doctype html><htm
   + lines.map(line => '<p>' + line + '</p>').join('') + '</body></html>'
 const CALLBACK_PAGES = {
   received: CALLBACK_PAGE([
-    '已收到授权。可以关闭此页，回到 KH 查看连接结果。',
+    'received authorization. canClosethis page, return to KH InspectconnectResult。',
     'Authorization received. You can close this page and check the connection in KH.',
   ]),
   incomplete: CALLBACK_PAGE([
-    '授权未完成。请回到 KH 重试。',
+    'Authorizeunsettled. Please return to KH Retry。',
     'Authorization was not completed. Return to KH to try again.',
   ]),
 }

@@ -5,13 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  DEFAULT_INITIALIZE_TIMEOUT_MS,
-  installedKhBin,
-  resolveKhNodeLaunchFromManifests,
-  resolveKhBinFromManifests,
-  resolveKhLaunch,
-} from '../src/launch.ts'
+import { DEFAULT_INITIALIZE_TIMEOUT_MS, installedKhBin, resolveKhNodeLaunchFromManifests, resolveKhBinFromManifests, resolveKhLaunch } from '../src/launch.ts'
 
 const cleanups: string[] = []
 afterEach(() => {

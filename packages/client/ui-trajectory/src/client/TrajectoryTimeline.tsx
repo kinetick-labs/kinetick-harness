@@ -1,20 +1,11 @@
 /** Chrome-Network-style overview timeline for focusing the trajectory ledger. */
 
-import {
-  memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent,
-  type PointerEvent,
-} from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { TrajectoryTurnModel } from './layout.ts'
 import type { TrajectoryTranslate } from './locales.ts'
 import type { AssistantMetricDetail, TrajectoryCellKind, TrajectoryCellProps } from './trajectory-record.ts'
-import {
-  deriveTrajectoryTimeline,
-  formatTimelineOffset,
-  type TrajectoryTimelineMode,
-  type TrajectoryTimelineSpan,
-  type TrajectoryTimeRange,
-} from './timeline.ts'
+import { deriveTrajectoryTimeline, formatTimelineOffset, type TrajectoryTimelineMode, type TrajectoryTimelineSpan, type TrajectoryTimeRange } from './timeline.ts'
 import css from './TrajectoryTimeline.module.css'
 
 const MINIMUM_DRAG_PX = 3

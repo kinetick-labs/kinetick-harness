@@ -10,10 +10,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  mountAgentLoopTestDependencies,
-  mountAgentLoopTestHarness,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import { TypertGatewayService } from '@kinetick-labs/kh-api-gateway'
 import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
 import { TypertRegistry } from '@kinetick-labs/kh-typert-registry'

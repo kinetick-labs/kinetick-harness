@@ -3,7 +3,7 @@
 // seeded cold through the REAL persistence API must render whole-log turn/step
 // counts from the sessionStats projection on first open, and loading the
 // older page must NOT change them. This pins the bug the projection fixed:
-// the pre-projection window fold recounted per loaded page, so 加载更早 grew
+// the pre-projection window fold recounted per loaded page, so Load earlier grew
 // the counter. Zero model calls; the seed is generated, not recorded, because
 // no line of it is model output.
 import { fileURLToPath } from 'node:url'
@@ -12,10 +12,7 @@ import { chromium } from 'playwright'
 import { createSystemMessage } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/stats-paged-history', import.meta.url))
@@ -125,7 +122,7 @@ describe('web e2e: whole-session stats survive history paging', () => {
     const strip = page.getByText(FULL_COUNTS, { exact: false }).locator('..')
     const stripBeforePaging = await strip.textContent()
 
-    // 加载更早: prepending the older page must not move ANY strip figure —
+    // Load earlier: prepending the older page must not move ANY strip figure —
     // counts, wall times, or token groups. A pointer click first scrolls the
     // control into view; that reading movement starts automatic loading, which
     // can consume the final page and disable the control before the click

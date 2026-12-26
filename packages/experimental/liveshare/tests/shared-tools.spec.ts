@@ -2,14 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { RUN_CODE_NAME as RESERVED_TRANSPORT_NAME } from '@kinetick-labs/kh-tools'
-import {
-  RUN_CODE_NAME,
-  SHARED_TOOL_PROFILES,
-  describeSharedTool,
-  sharedToolNames,
-  sharedToolProfile,
-  withDefaultSearchRoot,
-} from '../src/host/shared-tools.ts'
+import { RUN_CODE_NAME, SHARED_TOOL_PROFILES, describeSharedTool, sharedToolNames, sharedToolProfile, withDefaultSearchRoot } from '../src/host/shared-tools.ts'
 
 describe('shared tool surface', () => {
   it('admits the view surface at both tiers and the two mutation tools only at write', () => {

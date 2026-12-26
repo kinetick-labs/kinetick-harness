@@ -19,17 +19,8 @@ import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import type {} from '@kinetick-labs/kh-compaction-tool-result-pruner'
 import { answeredRouteProjectionDefinition } from './answered-route.ts'
 import type { AnsweredRoute } from './answered-route.ts'
-import {
-  resolveCompactSpec,
-  resolveConfig,
-  resolveTargetPolicy,
-  TargetPressureConfigError,
-} from './config.ts'
-import {
-  assertNoActiveCompaction,
-  compactSurfaceRegion,
-  selectCompactableRange,
-} from './region.ts'
+import { resolveCompactSpec, resolveConfig, resolveTargetPolicy, TargetPressureConfigError } from './config.ts'
+import { assertNoActiveCompaction, compactSurfaceRegion, selectCompactableRange } from './region.ts'
 import { summarizeWithLlm } from './summarizer.ts'
 import type { SummarizationInput, SummaryResult, SummaryRoute } from './summarizer.ts'
 import type {

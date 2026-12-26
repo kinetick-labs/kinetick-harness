@@ -7,10 +7,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { ChangeRequestSummary } from '@kinetick-labs/kh-experimental-forge/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { TextSearchIndex } from '@kinetick-labs/kh-util-text-search'
-import {
-  descriptionMarkdown, mergeAuthors, mergeRepositories, pastedUrl, REVIEW_FILTERS, reviewAuthors, reviewFailures, reviewHint,
-  reviewListsComplete, reviewRepositories, reviewSearchKeys, reviewSections, sameScope, scopeRepository, summaryChecks, summaryTone,
-} from '../src/client/review-page/review-lists.ts'
+import { descriptionMarkdown, mergeAuthors, mergeRepositories, pastedUrl, REVIEW_FILTERS, reviewAuthors, reviewFailures, reviewHint, reviewListsComplete, reviewRepositories, reviewSearchKeys, reviewSections, sameScope, scopeRepository, summaryChecks, summaryTone } from '../src/client/review-page/review-lists.ts'
 import { changesTabOf, createReviewStore } from '../src/client/review-page/review-store.ts'
 import { ref } from './client-fixtures.client.ts'
 import { failedList, frame, host, list, summary } from './review-fixtures.client.ts'

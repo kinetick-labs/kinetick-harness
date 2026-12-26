@@ -3,11 +3,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createCordisRuntimeTreeReader } from '../src/shared/cordis/reader.ts'
-import {
-  cordisRuntimeSourceId,
-  type CordisRuntimeContext,
-  type CordisRuntimeTree,
-} from '../src/shared/cordis/model.ts'
+import { cordisRuntimeSourceId, type CordisRuntimeContext, type CordisRuntimeTree } from '../src/shared/cordis/model.ts'
 import { startInspector, type InspectorHandle } from '../src/host/bridge/controller.ts'
 import { publishCordisTree as publishHostCordisTree } from '../src/host/inspection/cordis.ts'
 import { inspectorId } from '../src/shared/bridge/ids.ts'

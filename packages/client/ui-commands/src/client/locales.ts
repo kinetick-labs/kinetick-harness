@@ -7,40 +7,8 @@
 
 import { builtinCommandTokens } from '@kinetick-labs/kh-commands/builtin'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'section.add': '添加',
-  'section.commands': '指令',
-  'label.goal': '目标',
-  'label.plan': '计划',
-  'label.feedback': '反馈',
-  'label.compact': '压缩',
-  'label.permission': '权限',
-  'label.export': '下载日志',
-  'description.goal': '设置或查看长期任务目标',
-  'description.plan': '进入或退出计划模式',
-  'description.feedback': '发送关于当前会话的反馈',
-  'description.compact': '压缩以上对话内容',
-  'description.permission': '切换权限预设（沙箱模式与审批策略）',
-  'description.export': '将当前会话内容导出为 ZIP',
-  'token.goal': builtinCommandTokens.zh.goal,
-  'token.plan': builtinCommandTokens.zh.plan,
-  'token.feedback': builtinCommandTokens.zh.feedback,
-  'token.compact': builtinCommandTokens.zh.compact,
-  'token.permission': builtinCommandTokens.zh.permission,
-  'token.export': builtinCommandTokens.zh.export,
-  'search.placeholder': '搜索…',
-  'search.aria': '筛选选项',
-  'status.loading': '正在加载选项…',
-  'status.applying': '正在应用…',
-  'status.empty': '无选项',
-  'overlay.aria': '/{command} 选项',
-  'listbox.aria': '/{command} 匹配项',
-  'notice.attachmentsUnsupported': '/{command} 不接受附件，请先移除附件',
-} satisfies Record<string, string>
-
 /** The command namespace key union. */
-export type CommandKey = keyof typeof zh
+export type CommandKey = keyof typeof en
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -72,7 +40,8 @@ export const en = {
   'overlay.aria': '/{command} options',
   'listbox.aria': '/{command} matches',
   'notice.attachmentsUnsupported': '/{command} does not accept attachments; remove them first',
-} satisfies Record<CommandKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -106,6 +75,7 @@ export const ja = {
   'notice.attachmentsUnsupported': '/{command} は添付ファイルを受け付けません。先に削除してください',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'section.add': 'Añadir',
@@ -137,6 +107,7 @@ export const es = {
   'listbox.aria': '/{command} coincidencias',
   'notice.attachmentsUnsupported': '/{command} no acepta archivos adjuntos; eliminarlos primero',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -170,6 +141,7 @@ export const fr = {
   'notice.attachmentsUnsupported': "/{command} n'accepte pas les pièces jointes ; retirez-les d'abord",
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'section.add': 'Hinzufügen',
@@ -202,6 +174,7 @@ export const de = {
   'notice.attachmentsUnsupported': '/{command} akzeptiert keine Anhänge; Entfernen Sie sie zuerst',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'section.add': 'Добавить',
@@ -233,6 +206,7 @@ export const ru = {
   'listbox.aria': '/{command} совпадений',
   'notice.attachmentsUnsupported': '/{command} не принимает вложения; сначала удали их',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

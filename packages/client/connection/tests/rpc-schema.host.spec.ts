@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { transportError } from '../src/rpc.ts'
-import {
-  clientRequestSchema,
-  rpcErrorSchema,
-  rpcIdSchema,
-  rpcMessageSchema,
-  rpcResultSchema,
-  serverResponseSchema,
-} from '../src/rpc-schema.ts'
+import { clientRequestSchema, rpcErrorSchema, rpcIdSchema, rpcMessageSchema, rpcResultSchema, serverResponseSchema } from '../src/rpc-schema.ts'
 import { z } from 'zod'
 
 describe('Connection RPC schema', () => {

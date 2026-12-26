@@ -1,5 +1,5 @@
-- region "工作树不可用":
-  - text: 工作树不可用 kh-{{worktree}}
-  - paragraph: 可以在原位置恢复分支 kh-{{worktree}} 的工作树。删除前未提交的修改无法恢复
-  - button "恢复工作树"
-  - button "在项目目录继续"
+- region "The worktree is unavailable":
+  - text: The worktree is unavailable kh-{{worktree}}
+  - paragraph: Can resumeBranch kh-{{worktree}} at the original location. Uncommitted changes before Delete cannot resume
+  - button "Restore worktree"
+  - button "Continue in the project"

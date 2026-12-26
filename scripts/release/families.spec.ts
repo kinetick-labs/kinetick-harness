@@ -338,7 +338,7 @@ describe('release families', () => {
     // would order this, and the traversal drops the install edge instead. That
     // order would publish charlie before the alpha it installs, so it is refused
     // here rather than published.
-    expect(() => { kh.publishOrder(members) }).toThrow(/no publish order honours @deepseek-ai\/kh-charlie -> @deepseek-ai\/kh-alpha/)
+    expect(() => { kh.publishOrder(members) }).toThrow(/no publish order honours @kinetick-labs\/kh-charlie -> @kinetick-labs\/kh-alpha/)
   })
 
   it('ignores devDependencies when ordering', () => {
@@ -372,12 +372,12 @@ describe('release families', () => {
     const installed = member('apps/cli', '@kinetick-labs/kh')
 
     expect(() => { kh.validatePayload(installed, ['package/lib/index.js', 'package/src/bin.ts']) })
-      .toThrow(/@deepseek-ai\/kh packed no documentation/)
+      .toThrow(/@kinetick-labs\/kh packed no documentation/)
     expect(() => { kh.validatePayload(installed, ['package/lib/index.js', 'package/docs/guide.md', 'package/src/bin.ts']) })
-      .toThrow(/@deepseek-ai\/kh packed no upgrade guide index/)
+      .toThrow(/@kinetick-labs\/kh packed no upgrade guide index/)
     const docs = ['package/docs/guide.md', 'package/docs/upgrade-guide/README.md']
     expect(() => { kh.validatePayload(installed, ['package/lib/index.js', ...docs]) })
-      .toThrow(/@deepseek-ai\/kh packed no source/)
+      .toThrow(/@kinetick-labs\/kh packed no source/)
     expect(() => { kh.validatePayload(installed, ['package/lib/index.js', ...docs, 'package/src/bin.ts']) })
       .not.toThrow()
   })

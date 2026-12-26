@@ -30,14 +30,7 @@ import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-
 import SqliteSessionQueryEngine, {
   SESSION_QUERY_SQLITE_SCHEMA_VERSION,
 } from '@kinetick-labs/kh-session-query-sqlite'
-import {
-  SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY,
-  SessionQueryError,
-  type SessionSearchCursor,
-  type SessionAvailability,
-  type SessionQueryErrorCode,
-  type SessionSearchRequest,
-} from '@kinetick-labs/kh-session-query'
+import { SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY, SessionQueryError, type SessionSearchCursor, type SessionAvailability, type SessionQueryErrorCode, type SessionSearchRequest } from '@kinetick-labs/kh-session-query'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {

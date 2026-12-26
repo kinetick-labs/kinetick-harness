@@ -1,10 +1,7 @@
 /** Environment section rows: the Session's checkout, its branch changes, and a lost panel stream. */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import {
-  Button, IconBranchOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconWarningTriangleOutlineRegular,
-  MarqueeText, Menu, StateDot, Tooltip, useHoverMarquee,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconBranchOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconWarningTriangleOutlineRegular, MarqueeText, Menu, StateDot, Tooltip, useHoverMarquee } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { RemoteHostFacts } from '@kinetick-labs/kh-api-remotes/client'
 import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'

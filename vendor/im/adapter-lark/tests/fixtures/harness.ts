@@ -5,10 +5,10 @@
  * and the test's own routes, and a stand-in socket through `http/websocket`, so no test touches the network. Fixtures
  * under `tests/fixtures/*.json` are real event envelopes, loaded by name.
  */
-import { readFileSync } from 'node:fs'
-import { Context } from '@deepseek-ai/cordis'
+import {readFileSync} from 'node:fs'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { Satori } from '@deepseek-ai/cordis-plugin-im-core'
+import {Satori} from '@deepseek-ai/cordis-plugin-im-core'
 import LarkBot, { Config, type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
 

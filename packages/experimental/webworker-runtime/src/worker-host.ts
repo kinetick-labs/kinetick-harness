@@ -37,9 +37,7 @@ import { loadVfsImage, loadVfsOverlay, MemoryVfs } from './storage/memory.ts'
 import { setActiveVfs } from './storage/active.ts'
 import { setTextViewer } from './shell/process/xdg-open.ts'
 import { packPackageAssets } from './package-assets.ts'
-import {
-  DEFAULT_ROOT, IMAGE_EMPTY_DIRECTORIES, IMAGE_HOME_DIRECTORY, IMAGE_MANIFEST_PATH, LOWERING_VERSION,
-} from './image-layout.ts'
+import { DEFAULT_ROOT, IMAGE_EMPTY_DIRECTORIES, IMAGE_HOME_DIRECTORY, IMAGE_MANIFEST_PATH, LOWERING_VERSION } from './image-layout.ts'
 import { parseImageManifest, type ImageManifest } from './image-manifest.ts'
 
 export { DEFAULT_ROOT } from './image-layout.ts'

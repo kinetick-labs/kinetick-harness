@@ -1,7 +1,6 @@
 /** Physical shortcut chords share normalization, conflicts, and persistence rules. */
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { bindingIssue, bindingKey, effectiveShortcuts, normalizeBinding, parseBinding, parseShortcutDocument,
-  parseShortcutDefinitions, presentBinding, ShortcutPersistence } from '../src/protocol.ts'
+import { bindingIssue, bindingKey, effectiveShortcuts, normalizeBinding, parseBinding, parseShortcutDocument, parseShortcutDefinitions, presentBinding, ShortcutPersistence } from '../src/protocol.ts'
 import type { ShortcutBinding, ShortcutCommandId, ShortcutDefinition } from '../src/protocol.ts'
 import { ShortcutRegistry } from '../src/client/registry.ts'
 

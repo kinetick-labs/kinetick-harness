@@ -14,10 +14,7 @@ import type { ToolCallId } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import type { JobId } from '@kinetick-labs/kh-jobs'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { hideSessionPanel, newEnglishPage, saveFailureShot, showSessionPanel } from './support.ts'
 
 const FIXTURE = fileURLToPath(new URL('../../../snapshots/web/fresh-round-trip/session.v2.jsonl', import.meta.url))

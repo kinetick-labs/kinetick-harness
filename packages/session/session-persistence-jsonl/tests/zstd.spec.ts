@@ -9,18 +9,11 @@ import { SessionSeq, type SessionId } from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import type { SessionPersistence } from '@kinetick-labs/kh-session-persistence'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
-import {
-  generationLogPath, logPath, scanLog, sessionDir, toHeaderLine, type JsonlCompression,
-} from '../src/format.ts'
-import {
-  compressZstdFrame, createZstdFrameDecoder, decompressZstdFrame, decompressZstdPrefix, scanZstdFrames,
-  type ZstdFrameDecoder,
-} from '../src/zstd.ts'
+import { generationLogPath, logPath, scanLog, sessionDir, toHeaderLine, type JsonlCompression } from '../src/format.ts'
+import { compressZstdFrame, createZstdFrameDecoder, decompressZstdFrame, decompressZstdPrefix, scanZstdFrames, type ZstdFrameDecoder } from '../src/zstd.ts'
 import { NodePrivateZstdFrameDecoder } from '../src/zstd-private-decoder.ts'
 import { PublicZstdFrameDecoder } from '../src/zstd-public-decoder.ts'
-import {
-  runPersistenceContract, meta, oneTurnLog, releasedV1OneTurnLog,
-} from '../../session-persistence/tests/contract.ts'
+import { runPersistenceContract, meta, oneTurnLog, releasedV1OneTurnLog } from '../../session-persistence/tests/contract.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const MAGIC = Buffer.from([0x28, 0xB5, 0x2F, 0xFD])

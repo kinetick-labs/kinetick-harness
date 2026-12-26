@@ -8,16 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  bundleManifestPaths,
-  bundlePluginDependencyErrors,
-  exclusivePlaneRowIds,
-  metadataExpressionErrors,
-  packageTestFixtureDependencyErrors,
-  packageTestPluginDependencyErrors,
-  presetPlaneProblems,
-  resolvesToPackageSource,
-} from './verify-cordis-config.ts'
+import { bundleManifestPaths, bundlePluginDependencyErrors, exclusivePlaneRowIds, metadataExpressionErrors, packageTestFixtureDependencyErrors, packageTestPluginDependencyErrors, presetPlaneProblems, resolvesToPackageSource } from './verify-cordis-config.ts'
 
 describe('source-plane resolution of configured packages', () => {
   const pkg = join(tmpdir(), 'packages', 'client', 'ui-slots')

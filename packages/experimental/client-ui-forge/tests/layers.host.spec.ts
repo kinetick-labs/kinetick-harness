@@ -77,7 +77,6 @@ describe('attributesOf', () => {
     const read = attributesOf(await readFile(new URL('../../../../.gitattributes', import.meta.url), 'utf8'))
     expect(paths.map(path => read(path))).toEqual(expected)
     expect(read('README.i18n.yaml').generated).toBe(true)
-    expect(read('docs/config-catalog.md').generated).toBe(true)
     expect(read('packages/extensions/cordis-host-runner/src/api-catalog.ts').generated).toBe(true)
     expect(read('docs/config-catalog.md').generated).toBe(false)
     expect(read('docs/cordis-api/context.md').generated).toBe(false)

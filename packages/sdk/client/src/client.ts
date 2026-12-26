@@ -13,19 +13,7 @@
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
-import {
-  JsonRpcLineTransport,
-  JsonRpcResponseError,
-  type CommandExecution,
-  type InitializeParams,
-  type InitializeResult,
-  type SessionPromptParams,
-  type SessionResumeParams,
-  type SessionQueryParams,
-  type SessionQueryResult,
-  type SdkPromptContentBlock,
-  type SdkUserQuestionRequest,
-} from '@kinetick-labs/kh-sdk-protocol'
+import { JsonRpcLineTransport, JsonRpcResponseError, type CommandExecution, type InitializeParams, type InitializeResult, type SessionPromptParams, type SessionResumeParams, type SessionQueryParams, type SessionQueryResult, type SdkPromptContentBlock, type SdkUserQuestionRequest } from '@kinetick-labs/kh-sdk-protocol'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import { errorMessage } from '@kinetick-labs/kh-error'

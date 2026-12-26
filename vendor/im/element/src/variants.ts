@@ -2,7 +2,7 @@
  * Variant detection: which `element.<tag>.<variant>` keys an element instance needs.
  */
 
-import { isPhrasingContainer } from './elements.ts'
+import {isPhrasingContainer} from './elements.ts'
 import type { Element, ElementKey, Tag, VariantMap, VariantOf } from './vocabulary.ts'
 
 /** Declared variants per tag, in `VariantMap` order. */

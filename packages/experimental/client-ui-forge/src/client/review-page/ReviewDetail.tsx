@@ -12,14 +12,9 @@
  * has scrolled.
  */
 
-import {
-  useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject, type UIEvent,
-} from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject, type UIEvent } from 'react'
 import clsx from 'clsx'
-import {
-  Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineRegular, IconChevronUpOutlineRegular,
-  IconCopyOutlineRegular, IconEllipsisOutlineRegular, MarkdownText, Menu, MenuItemButton, Tooltip, type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineRegular, IconChevronUpOutlineRegular, IconCopyOutlineRegular, IconEllipsisOutlineRegular, MarkdownText, Menu, MenuItemButton, Tooltip, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
   ChangeRequestActivity, ChangeRequestDescription, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeDescription, ForgeFailure,

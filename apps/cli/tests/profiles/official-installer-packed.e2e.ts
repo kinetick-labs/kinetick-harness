@@ -10,19 +10,7 @@ import { stringifyEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import type { BundleInfo, ChangeResult } from '@kinetick-labs/kh-plugin-manager'
 import { getKhRuntimeVersion } from '../../../../packages/boot/app-boot/src/plugin-compatibility.ts'
 import { generateOfficialBundleCatalog } from '../../../../scripts/gen-official-bundle-catalog.ts'
-import {
-  REGISTRY_MANIFEST_FILE,
-  createRegistryManifest,
-  hostPlatform,
-  packBundleArtifacts,
-  readReleaseMembers,
-  readWorkspacePackages,
-  selectBundleDependencies,
-  sourceEvidence,
-  startBundleRegistry,
-  verifyBuiltBundles,
-  writeRegistryManifest,
-} from '../../../../scripts/local-bundle-registry.ts'
+import { REGISTRY_MANIFEST_FILE, createRegistryManifest, hostPlatform, packBundleArtifacts, readReleaseMembers, readWorkspacePackages, selectBundleDependencies, sourceEvidence, startBundleRegistry, verifyBuiltBundles, writeRegistryManifest } from '../../../../scripts/local-bundle-registry.ts'
 import { assertInstalledTree, createPackedInstallation } from './packed-installation.ts'
 
 const root = fileURLToPath(new URL('../../../..', import.meta.url))

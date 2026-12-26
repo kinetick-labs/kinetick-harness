@@ -1,19 +1,11 @@
 /** Worker-owned repository of CDP-independent Cordis tree snapshots. */
 
-import {
-  parseCordisTreeSnapshot,
-  type CordisTreeNode,
-  type CordisTreeSnapshot,
-} from '../../shared/cordis/snapshot.ts'
+import { parseCordisTreeSnapshot, type CordisTreeNode, type CordisTreeSnapshot } from '../../shared/cordis/snapshot.ts'
 import { CORDIS_TREE_TOPIC } from '../../shared/bridge/messages/cordis.ts'
 import type { InspectorSourceDescriptor } from '../../shared/bridge/messages/observation.ts'
 import type { InspectorSourceGeneration, InspectorSourceId } from '../../shared/bridge/ids.ts'
 import type { InspectorObjectReference } from '../../shared/cordis/object-reference.ts'
-import {
-  projectCordisRuntimeTree,
-  type CordisInspectionTree as SharedCordisInspectionTree,
-  type CordisTreeSourceSnapshot as SharedCordisTreeSourceSnapshot,
-} from '../../shared/cordis/projector.ts'
+import { projectCordisRuntimeTree, type CordisInspectionTree as SharedCordisInspectionTree, type CordisTreeSourceSnapshot as SharedCordisTreeSourceSnapshot } from '../../shared/cordis/projector.ts'
 import type { CordisRuntimeTree } from '../../shared/cordis/model.ts'
 import type { IngestedInspectorRecord, InspectorRecordConsumer } from '../bridge/hub.ts'
 

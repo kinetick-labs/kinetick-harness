@@ -4,33 +4,13 @@
  * empty-root composition, and runtime package resolution.
  */
 
-import {
-  existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync,
-} from 'node:fs'
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterAll, describe, expect, it, onTestFinished, vi } from 'vitest'
-import {
-  composeEntries,
-  createRuntimeResolution,
-  getKhRuntimeVersion,
-  initProfile,
-  loadProfile,
-  loadProfileDirectory,
-  PROFILE_COMPATIBILITY_FILENAME,
-  PROFILE_PATCH_FILENAME,
-  readProfileManifest,
-  readProfilePatches,
-  removeLinkProjections,
-  reportSkippedBundles,
-  resolveBundleDir,
-  resolveProfileDir,
-  writeProfileManifest,
-  type Profile,
-  type RuntimeResolution,
-} from '../src/index.ts'
+import { composeEntries, createRuntimeResolution, getKhRuntimeVersion, initProfile, loadProfile, loadProfileDirectory, PROFILE_COMPATIBILITY_FILENAME, PROFILE_PATCH_FILENAME, readProfileManifest, readProfilePatches, removeLinkProjections, reportSkippedBundles, resolveBundleDir, resolveProfileDir, writeProfileManifest, type Profile, type RuntimeResolution } from '../src/index.ts'
 import { PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import { installRuntimeInterception } from '../src/profile-resolution/resolver.ts'
 

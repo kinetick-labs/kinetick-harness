@@ -3,9 +3,7 @@ import { credentialRef } from '@kinetick-labs/kh-credentials'
 import type { KinetickAuthCandidate } from '@kinetick-labs/kh-deepseek-auth'
 import { WebError } from '@kinetick-labs/kh-web'
 import { customGuidance } from './guidance.ts'
-import {
-  dispatchKinetickWeb, hasKinetickWebCredential, isKinetickWebAuthReady, type KinetickWebAuthSource,
-} from '../src/transport.ts'
+import { dispatchKinetickWeb, hasKinetickWebCredential, isKinetickWebAuthReady, type KinetickWebAuthSource } from '../src/transport.ts'
 const API_BASE = 'https://api.deepseek.test/v1/tools'
 const ACCOUNT_BASE = 'https://account.deepseek.test/v1/tools'
 const KEY_REF = credentialRef('TEST_KEY')

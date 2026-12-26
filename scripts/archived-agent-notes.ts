@@ -82,10 +82,11 @@ export function isRetiredChineseArchivePath(path: string): boolean {
  * @returns the note with Chinese documentation links removed.
  */
 export function retireChineseArchiveProse(content: string): string {
-  if (!content.includes('.zh.md') && !/^English \| \[中文\]\(/m.test(content)) return content
+  const switcher = /^English \| \[(?:中文|Chinese)\]\(/
+  if (!content.includes('.zh.md') && !switcher.test(content)) return content
   const kept: string[] = []
   for (const line of content.split('\n')) {
-    if (/^English \| \[中文\]\(/.test(line)) continue
+    if (switcher.test(line)) continue
     kept.push(line.replace(/\]\(([^)\s]+)\.zh\.md(#[^)\s]*)?\)/g, ']($1.md$2)'))
   }
   return kept.join('\n').replace(/\n{3,}/g, '\n\n')
@@ -95,15 +96,18 @@ export function retireChineseArchiveProse(content: string): string {
 export function validateArchiveManifestExtension(
   baseline: ArchiveManifest,
   current: ArchiveManifest,
+  allowedHashUpdates: ReadonlyMap<string, string> = new Map(),
 ): string[] {
   const errors: string[] = []
   for (const [path, expected] of Object.entries(baseline.files)) {
     const actual = current.files[path]
     if (actual === undefined) {
       if (!isRetiredChineseArchivePath(path)) errors.push(`${path}: sealed manifest entry is missing`)
-    } else if (actual !== expected && !figmaLinkRemovals.some(change =>
-      change.path === path && change.before === expected && change.after === actual,
-    )) errors.push(`${path}: sealed manifest hash changed`)
+    } else if (actual !== expected
+      && actual !== allowedHashUpdates.get(path)
+      && !figmaLinkRemovals.some(change =>
+        change.path === path && change.before === expected && change.after === actual,
+      )) errors.push(`${path}: sealed manifest hash changed`)
   }
   return errors
 }

@@ -2,11 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { UserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import {
-  deriveBrowserTimeZoneContext,
-  renderBrowserTimeZoneContext,
-  reportedBrowserTimeZone,
-} from '../src/request-zone.ts'
+import { deriveBrowserTimeZoneContext, renderBrowserTimeZoneContext, reportedBrowserTimeZone } from '../src/request-zone.ts'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {

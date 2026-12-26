@@ -18,21 +18,7 @@ import type { SessionId } from '@kinetick-labs/kh-session'
 import WebRuntime from '@kinetick-labs/kh-web'
 import type { WebFetchProvider, WebSearchProvider, WebSearchResult } from '@kinetick-labs/kh-web'
 import * as ToolWeb from '@kinetick-labs/kh-tool-web'
-import {
-  formatSearchOutput,
-  formatFetchOutput,
-  parseFetchArgs,
-  presentSearchCall,
-  presentFetchCall,
-  presentSearchResult,
-  presentFetchResult,
-  searchMetaFromValue,
-  searchMetaFromResult,
-  fetchMetaFromValue,
-  fetchMetaFromResult,
-  WEB_SEARCH_MAX_QUERIES,
-  WEB_SEARCH_MAX_RESULTS,
-} from '@kinetick-labs/kh-tool-web'
+import { formatSearchOutput, formatFetchOutput, parseFetchArgs, presentSearchCall, presentFetchCall, presentSearchResult, presentFetchResult, searchMetaFromValue, searchMetaFromResult, fetchMetaFromValue, fetchMetaFromResult, WEB_SEARCH_MAX_QUERIES, WEB_SEARCH_MAX_RESULTS } from '@kinetick-labs/kh-tool-web'
 import { createUserMessage, type ContentBlock } from '@kinetick-labs/kh-llm'
 import type { ToolResult } from '@kinetick-labs/kh-tools'
 import { parseSearchArgs } from '../src/search.ts'

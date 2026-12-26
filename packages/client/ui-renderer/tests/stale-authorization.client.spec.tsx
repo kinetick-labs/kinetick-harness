@@ -6,9 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import { act, render } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import {
-  StaleAuthorizationError, type SlotEntryDef, type SlotSpec, type StoredEntry,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import { StaleAuthorizationError, type SlotEntryDef, type SlotSpec, type StoredEntry } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
   RenderOpts, SlotRendererHost, SlotScopeAdapter, StandardSourceBinding,
 } from '@kinetick-labs/kh-client-ui-renderer/client'

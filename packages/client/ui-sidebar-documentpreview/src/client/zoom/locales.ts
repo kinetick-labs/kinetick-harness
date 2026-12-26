@@ -1,12 +1,4 @@
-/** Shared zoom copy embedded into renderer-owned dictionaries. */
-export const zoomZh = {
-  zoomControls: '缩放控件',
-  zoomMenu: '选择缩放比例',
-  zoomOut: '缩小',
-  zoomIn: '放大',
-  zoomFitWidth: '适应宽度',
-  zoomValue: '{percent}%',
-} as const
+
 
 /** Shared English zoom copy. */
 export const zoomEn = {
@@ -16,10 +8,11 @@ export const zoomEn = {
   zoomIn: 'Zoom in',
   zoomFitWidth: 'Fit width',
   zoomValue: '{percent}%',
-} satisfies Record<keyof typeof zoomZh, string>
+}
 
 /** Shared zoom dictionary keys. */
-export type ZoomLocaleKey = keyof typeof zoomZh
+export type ZoomLocaleKey = keyof typeof zoomEn
+
 
 /** Japanese copy, checked against the English keys. */
 export const zoomJa = {
@@ -31,6 +24,7 @@ export const zoomJa = {
   'zoomValue': '{percent}%',
 } satisfies Record<keyof typeof zoomEn, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const zoomEs = {
   zoomControls: 'Controles de zoom',
@@ -40,6 +34,7 @@ export const zoomEs = {
   zoomFitWidth: 'Ancho de ajuste',
   zoomValue: '{percent}%',
 } satisfies typeof zoomEn
+
 
 /** French dictionary, checked against the English keys. */
 export const zoomFr = {
@@ -51,6 +46,7 @@ export const zoomFr = {
   zoomValue: '{percent}%',
 } satisfies typeof zoomEn
 
+
 /** German dictionary, checked against the English keys. */
 export const zoomDe = {
   zoomControls: 'Zoom-Steuerelemente',
@@ -61,6 +57,7 @@ export const zoomDe = {
   zoomValue: '{percent}%',
 } satisfies typeof zoomEn
 
+
 /** Russian dictionary, checked against the English keys. */
 export const zoomRu = {
   zoomControls: 'Элементы управления масштабированием',
@@ -70,6 +67,7 @@ export const zoomRu = {
   zoomFitWidth: 'Подходит по ширине',
   zoomValue: '{percent}%',
 } satisfies typeof zoomEn
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const zoomPt = {

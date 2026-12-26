@@ -168,8 +168,8 @@ it.skipIf(process.env.KH_STAGEHAND_E2E !== '1' || process.platform === 'win32')(
     const endpoint = `ws://127.0.0.1:${address.port}/devtools/browser/stalled`
     await writeFile(wrapper, [
       `#!${process.execPath}`,
-      'import { spawn } from \'node:child_process\'',
-      'import { writeFileSync } from \'node:fs\'',
+      'import {spawn} from \'node:child_process\'',
+      'import {writeFileSync} from \'node:fs\'',
       `const child = spawn(${JSON.stringify(executable)}, process.argv.slice(2), { stdio: ['ignore', 'ignore', 'pipe'], env: process.env })`,
       `writeFileSync(${JSON.stringify(marker)}, JSON.stringify({ pid: child.pid, token: process.env.BROWSER_FIXTURE_API_TOKEN ?? null, identity: process.env.KH_BROWSER_FIXTURE_ID ?? null, publicValue: process.env.BROWSER_FIXTURE_PUBLIC, profile: process.argv.find(value => value.startsWith('--user-data-dir=')).slice('--user-data-dir='.length) }))`,
       'let output = \'\'',

@@ -3,11 +3,7 @@ import type { MenuItemConstructorOptions } from 'electron'
 import type { DesktopHostStatus, DesktopHostsSnapshot } from '../src/ipc.ts'
 import type { DesktopHostsMenuOptions } from '../src/hosts/hosts-menu.ts'
 import { en } from '../src/locale.ts'
-import {
-  HOSTS_MENU_ADD_ID, HOSTS_MENU_EMPTY_ID, HOSTS_MENU_ID, HOSTS_MENU_REMOVE_EMPTY_ID, HOSTS_MENU_REMOVE_ID,
-  HOST_MENU_ITEM_PREFIX, HOST_MENU_REMOVE_ITEM_PREFIX,
-  desktopHostStateLabel, desktopHostsMenu, desktopHostsMenuItems,
-} from '../src/hosts/hosts-menu.ts'
+import { HOSTS_MENU_ADD_ID, HOSTS_MENU_EMPTY_ID, HOSTS_MENU_ID, HOSTS_MENU_REMOVE_EMPTY_ID, HOSTS_MENU_REMOVE_ID, HOST_MENU_ITEM_PREFIX, HOST_MENU_REMOVE_ITEM_PREFIX, desktopHostStateLabel, desktopHostsMenu, desktopHostsMenuItems } from '../src/hosts/hosts-menu.ts'
 
 const local: DesktopHostStatus = { id: 'local', kind: 'local', label: 'This Mac', state: 'ready' }
 const spark: DesktopHostStatus = { id: 'spark', kind: 'remote', label: 'Spark', state: 'ready' }

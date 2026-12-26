@@ -12,10 +12,7 @@ import type { Config, ForgeLocalDiff, ForgeLocalWriteFile, ForgePanelState, Forg
 import { GitOutputTooLarge } from '../src/git.ts'
 import { WORKTREE_RECORD } from '../src/worktree.ts'
 import { missingWorktree } from '../src/panel.ts'
-import {
-  bench, branches, commitAt, demo, follow, git, hold, notice, prompt, proposeStep, pullUrl,
-  rejectionOf, repository, scratch, sendPrompt, shellTurn, snapshot, startStep, startTurn,
-} from './harness.ts'
+import { bench, branches, commitAt, demo, follow, git, hold, notice, prompt, proposeStep, pullUrl, rejectionOf, repository, scratch, sendPrompt, shellTurn, snapshot, startStep, startTurn } from './harness.ts'
 import type { Bench, BenchOptions, Follower } from './harness.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { checkpointRowsOf, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'

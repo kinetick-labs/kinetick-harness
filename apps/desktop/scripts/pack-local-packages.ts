@@ -2,11 +2,7 @@
 
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import {
-  readClientBuildRecord,
-  repositoryClientBuildEnvironment,
-  resolveClientBuildEnvironment,
-} from '../../../scripts/client-build-environment.ts'
+import { readClientBuildRecord, repositoryClientBuildEnvironment, resolveClientBuildEnvironment } from '../../../scripts/client-build-environment.ts'
 import { releaseFamily } from '../../../scripts/release/families.ts'
 import { packFamilyMembers, parsePackConcurrency } from '../../../scripts/release/pack.ts'
 

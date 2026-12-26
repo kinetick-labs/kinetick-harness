@@ -120,7 +120,7 @@ function fixture(): { root: string; clean: () => void } {
     compilerOptions: { ...options, rootDir: 'src', outDir: 'lib/types', declaration: true, declarationMap: true, sourceMap: true },
     include: ['src'],
   }))
-  writeFileSync(join(root, 'aggregate.ts'), 'import { value } from "./leaf/src/index.js"\nexport const aggregate: number = value\n')
+  writeFileSync(join(root, 'aggregate.ts'), 'import {value} from "./leaf/src/index.js"\nexport const aggregate: number = value\n')
   for (const face of ['host', 'client']) {
     writeFileSync(join(root, `tsconfig.${face}.json`), JSON.stringify({
       compilerOptions: { ...options, noEmit: true },
@@ -162,7 +162,7 @@ describe('output digests', () => {
 })
 
 describe('compiler comparison over a project', () => {
-  const invalidAggregate = 'import { value } from "./leaf/src/index.js"\nexport const aggregate: string = value\n'
+  const invalidAggregate = 'import {value} from "./leaf/src/index.js"\nexport const aggregate: string = value\n'
 
   it('finds the two TypeScript 7 implementations identical, including diagnostics', () => {
     const { root, clean } = fixture()

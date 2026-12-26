@@ -1,16 +1,6 @@
 /** The share dialog's per-plugin endpoint control: three modes and the explicit subset they store. */
 import { describe, expect, it } from 'vitest'
-import {
-  endpointSelected,
-  pluginDisplayName,
-  pluginExposure,
-  policyEndpoints,
-  sameKeys,
-  selectionForOffered,
-  selectionKeys,
-  setEndpointSelected,
-  setPluginExposure,
-} from '../src/client/ShareCapabilitiesPicker.tsx'
+import { endpointSelected, pluginDisplayName, pluginExposure, policyEndpoints, sameKeys, selectionForOffered, selectionKeys, setEndpointSelected, setPluginExposure } from '../src/client/ShareCapabilitiesPicker.tsx'
 import type { OfferedPlugin, ViewerPluginPolicy } from '../src/client/share-types.ts'
 
 const A = 'mekGit/getGraph'
@@ -24,19 +14,19 @@ describe('plugin names', () => {
   const group: OfferedPlugin = {
     plugin: 'forgePanel',
     package: '@kinetick-labs/kh-experimental-client-ui-forge',
-    titles: { zh: '变更请求面板', en: 'Change request panel' },
+    titles: { ja: '変更リクエストパネル', en: 'Change request panel' },
     endpoints: ['forgePanel/follow'],
   }
 
   it('prefers the active language, then English, then the package segment', () => {
-    expect(pluginDisplayName(group, 'zh')).toBe('变更请求面板')
+    expect(pluginDisplayName(group, 'ja')).toBe('変更リクエストパネル')
     expect(pluginDisplayName(group, 'fr')).toBe('Change request panel')
     expect(pluginDisplayName({
       plugin: 'officeToPdf',
       package: '@kinetick-labs/kh-office-to-pdf',
       titles: { en: 'office-to-pdf' },
       endpoints: ['officeToPdf/render'],
-    }, 'zh')).toBe('Office to pdf')
+    }, 'ja')).toBe('Office to pdf')
     expect(pluginDisplayName({ plugin: 'forgePanel', endpoints: [] }, 'en')).toBe('Forge panel')
   })
 

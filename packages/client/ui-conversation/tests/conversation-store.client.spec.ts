@@ -2,9 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { DraftSnapshot } from '../src/client/contract/draft-editor.ts'
-import {
-  createConversationStore, readConversationDraft, readConversationViewPreference, restoredViewRequest,
-} from '../src/client/stores.ts'
+import { createConversationStore, readConversationDraft, readConversationViewPreference, restoredViewRequest } from '../src/client/stores.ts'
 
 const KEY = 'kh.conversation'
 

@@ -1,6 +1,6 @@
-# ⚠ 官网资源已上传，缓存刷新结果未确认
+# ⚠ Official site resource upload, cacheReloadResultUnknown
 
-刷新已提交，执行结果未确认
+ReloadCommit, executelinesResultUnknown
 
 https://download.deepseek.com/desktop/kh-latest-macos-arm64.dmg
 Task: job-1

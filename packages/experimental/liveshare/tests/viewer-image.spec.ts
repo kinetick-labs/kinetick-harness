@@ -8,13 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
 import { FsError } from '@kinetick-labs/kh-fs'
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import {
-  createViewerImageReader,
-  markdownImageDestinations,
-  referencedImagePath,
-  sniffImageType,
-  type ViewerImageReader,
-} from '../src/host/viewer-image.ts'
+import { createViewerImageReader, markdownImageDestinations, referencedImagePath, sniffImageType, type ViewerImageReader } from '../src/host/viewer-image.ts'
 import { createViewerDispatch } from '../src/host/viewer-dispatch.ts'
 
 const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13])

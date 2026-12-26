@@ -19,10 +19,7 @@ import AgentRegistry from '@kinetick-labs/kh-agent'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { Agent } from '@kinetick-labs/kh-agent'
-import {
-  MemorySessionDataService, createLiveSession, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-  registerTestAgent,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createLiveSession, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'

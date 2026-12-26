@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  MAX_PACKAGE_README_SUMMARY_WORDS,
-  packageReadmeSummaryErrors,
-} from './verify-package-readme-summaries.ts'
+import { MAX_PACKAGE_README_SUMMARY_WORDS, packageReadmeSummaryErrors } from './verify-package-readme-summaries.ts'
 
 function readme(summary: string, kind = 'package-reference'): string {
   return `---\nkind: "${kind}"\n---\n# Example\n\n## Summary\n\n${summary}\n\n## Table of Contents\n`

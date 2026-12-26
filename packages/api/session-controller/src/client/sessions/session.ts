@@ -37,10 +37,7 @@ import type { SessionRemotes } from './remotes.ts'
 import { ProjectionValueStore } from './projection-store.ts'
 import type { ProjectionsBaseline } from './projection-store.ts'
 import { resolvedClientTimeZone } from '../time-zone.ts'
-import {
-  ClientAssistantStream,
-  type ClientAssistantStreamResult,
-} from './assistant-stream.ts'
+import { ClientAssistantStream, type ClientAssistantStreamResult } from './assistant-stream.ts'
 
 function projectionsBaseline(value: SessionProjectionBaseline): ProjectionsBaseline {
   return {

@@ -54,13 +54,13 @@ export async function desktopPublicationSummary(
       let size = 0
       const bytes = file.contents === undefined ? createReadStream(file.path) : [Buffer.from(file.contents)]
       for await (const chunk of bytes) { size += chunk.length; hash.update(chunk) }
-      files.push(row(link(url(file.key), file.filename), `${size} 字节 | ${code(hash.digest('hex'))}`))
+      files.push(row(link(url(file.key), file.filename), `${size} Byte | ${code(hash.digest('hex'))}`))
       if (!file.channelMetadata && file.filename.endsWith(installerExtension)) installers.push(link(url(file.key)))
       if (file.channelMetadata) {
         feeds.push(link(url(file.key)))
         const metadata = z.object({ stagingPercentage: z.number().optional() }).parse(load(file.contents!))
-        const label = plans.length > 1 ? `更新灰度比例（${channel}）` : '更新灰度比例'
-        percentageRows.push(row(label, metadata.stagingPercentage === undefined ? '全量（未设置）' : `${metadata.stagingPercentage}%`))
+        const label = plans.length > 1 ? `Rollout percentage (${channel})` : 'Rollout percentage'
+        percentageRows.push(row(label, metadata.stagingPercentage === undefined ? 'Full (Not set）' : `${metadata.stagingPercentage}%`))
       }
     }
   }
@@ -68,48 +68,54 @@ export async function desktopPublicationSummary(
   const automatic = environment === 'desktop-production-nightly'
   const tag = plans.length > 0 && environmentName === 'production'
     ? code(`desktop-v${version}`)
-    : environmentName === 'test' ? '不创建（test 环境）' : '不创建（仅发布官网安装包）'
+    : environmentName === 'test' ? 'Do not Create (test Environment)' : 'Do not Create (only official website Install package is released)'
+  const productionStep = environmentName === 'production'
+    ? ['4. Create the above Git tag for actual packaging commit; if tag creation fails, log "Released, pending tag supplement".']
+    : []
+  const stepLines = plans.length > 0
+    ? [
+      '1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.',
+      '2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.',
+      '3. Update the above upgrade YAML and save independent release records per single channel.',
+      ...productionStep,
+    ]
+    : [
+      '1. SkipAutomaticUpdate channel release, verified by subsequent official website job checking production install package SHA-512, then replace official fixed download package and reload cache.',
+    ]
   return [
-    '', '## 发布前确认', '',
-    automatic ? `通过校验后由 ${code(environment)} 自动发布。`
-      : `核对以下信息后，点击 **Review deployments**，选择 ${code(environment)} 并点击 **Approve and deploy**；信息有误请点击 **Reject**。`, '',
-    '| 项目 | 发布信息 |', '| --- | --- |',
-    row('发布环境', code(environmentName)),
-    row('版本号', code(version)),
-    row('包内渠道标记', code(source.channel)),
-    row('发布目标渠道', targetChannels.length > 0 ? targetChannels.map(channel => code(channel)).join('、') : '不发布自动更新渠道（仅官网安装包）'),
+    '', '## Pre-release checklist', '',
+    automatic ? `PassedValidated by ${code(environment)} Automaticpublish.`
+      : `After verifying the following information, Click **Review deployments**, select ${code(environment)} and Click **Approve and deploy**; if the information is incorrect, Click **Reject**.`, '',
+    '| Project | Release info |', '| --- | --- |',
+    row('publishEnvironment', code(environmentName)),
+    row('Versionnumber', code(version)),
+    row('Channel markers within package', code(source.channel)),
+    row('publishGoalchannel', targetChannels.length > 0 ? targetChannels.map(channel => code(channel)).join('、') : 'Not publishedAutomaticUpdate channel(only official websiteInstallWrap)'),
     ...percentageRows,
-    row('平台', code(target)),
-    ...(environmentName === 'test' ? [row('测试 release ID', `${code(source.testReleaseId!)}<br>测试下载路径的随机前缀，用于降低地址被猜到的可能性；连续升级测试需使用相同值。`)] : []),
+    row('Platform', code(target)),
+    ...(environmentName === 'test' ? [row('Tests release ID', `${code(source.testReleaseId!)}<br>Random prefix for TestsDownload path to reduce the likelihood of Low address being guessed; use the same Value for continuous Tests upgrades.`)] : []),
     ...(plans.length > 0 ? [
-      row('下载地址预览', `${installers.join('<br>')}<br>发布后的目标地址，审批前不保证可下载。`),
-      row('升级 YAML', `${feeds.join('<br>')}<br>本次发布将更新此文件；审批前可能不存在或仍指向旧版本。`),
+      row('DownloadaddressPreview', `${installers.join('<br>')}<br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。`),
+      row('upgrade YAML', `${feeds.join('<br>')}<br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。`),
     ] : []),
-    row('打包来源', `${link(runUrl, `查看打包运行 #${source.runId} · 第 ${source.attempt} 次尝试`)}<br>源码：${code(`${source.sourceRef} @ ${source.commit}`)}<br>打包机器：${code(source.runnerName)}`),
-    row('签名与公证', target === 'win-x64' ? 'EXE 签名校验通过' : 'DMG 校验通过<br>ZIP 内应用校验通过'),
-    ...(uploadWebsite && environmentName === 'production' ? [row('官网固定安装包',
-      `${link(desktopWebsiteInstallerUrl(target))}<br>替换为版本 ${code(version)}；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。`)] : []),
-    row('Git tag', tag), '', automatic ? '### 自动发布步骤' : '### 批准后将执行', '',
-    ...(plans.length > 0 ? [
-      '1. 重新校验产物与发布目标；若与审批摘要不一致则停止。',
-      '2. 逐个所选渠道独立加锁，上传缺少的文件并跳过内容一致的已有文件；发现内容冲突则停止。',
-      '3. 更新上述升级 YAML，并按单渠道保存独立发布记录。',
-      ...(environmentName === 'production' ? ['4. 为实际打包提交创建上述 Git tag；若 tag 创建失败，记录“已发布，待补 tag”。'] : []),
-    ] : [
-      '1. 跳过自动更新渠道发布，由后续官网 job 校验生产安装包 SHA-512 后替换官网固定下载包并刷新缓存。',
-    ]), '',
-    ...(environmentName === 'test' ? ['**本次只发布 test，不修改 production。**', ''] : []),
-    '<details>', '<summary>技术详情与文件清单</summary>', '',
-    `COS 存储桶：${code(bucket)}`, '',
+    row('packageSource', `${link(runUrl, `InspectpackageRun #${source.runId} · the ${source.attempt} time attempt`)}<br>source code:${code(`${source.sourceRef} @ ${source.commit}`)}<br>Packaging machine:${code(source.runnerName)}`),
+    row('signature and notarization', target === 'win-x64' ? 'EXE signature verificationPassed' : 'DMG ValidatePassed<br>ZIP Internal application validationPassed'),
+    ...(uploadWebsite && environmentName === 'production' ? [row('Official website fixed Install package',
+      `${link(desktopWebsiteInstallerUrl(target))}<br>replaceForVersion ${code(version)}; haveInstallPackage will bereplace，Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。`)] : []),
+    row('Git tag', tag), '', automatic ? '### AutomaticpublishStep' : '### Approvewill execute afterlines', '',
+    ...stepLines, '',
+    ...(environmentName === 'test' ? ['**This release is for test only, production won’t be modified.**', ''] : []),
+    '<details>', '<summary>Technical Details and File List</summary>', '',
+    `COS Bucket:${code(bucket)}`, '',
     ...(environmentName === 'test' ? [
-      'release ID 取自原打包产物清单。打包时优先使用表单 `test_release_id`；留空则使用机器 `presets/test.env` 中的 `DOWNLOAD_TEST_RELEASE_ID`。发布时不重新选择。', '',
+      'release ID is taken from the original packaged artifact list. The packaging hour prioritizes using the form `test_release_id`; if left empty, it uses the machine `presets/test.env` Medium’s `DOWNLOAD_TEST_RELEASE_ID`. The release hour does not choose again.', '',
     ] : []),
-    `审批摘要 SHA-256：${code(approval)}`, '',
+    `ApprovalSummary SHA-256：${code(approval)}`, '',
     ...(files.length > 0 ? [
-      `共 ${files.length} 个文件；大小及 SHA-256 对应实际上传字节，包括更新后的 YAML 内容。`, '',
-      '| 文件 | 大小 | SHA-256 |', '| --- | --- | --- |', ...files, '',
-    ] : ['本次未勾选自动更新渠道，无渠道文件上传清单。', '']),
+      `Shared ${files.length} onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。`, '',
+      '| file | Size | SHA-256 |', '| --- | --- | --- |', ...files, '',
+    ] : ['this time uncheckedAutomaticUpdate channel，NonechannelfileUpload list.', '']),
     '</details>', '',
-    '若仓库为公开仓库，此摘要中的下载路径及 test 发布的 release ID 也会公开。随机前缀不能替代访问鉴权。', '',
+    'If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.', '',
   ].join('\n')
 }

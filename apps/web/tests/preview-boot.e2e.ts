@@ -34,27 +34,11 @@ import { chromium } from 'playwright'
 import type { Browser, Page } from 'playwright'
 import { expect, it } from 'vitest'
 import { OPTIONAL_BUNDLES } from '@kinetick-labs/kh-official-bundles'
-import {
-  packPreviewFixture, packRepositoryImage, previewFixtures, WRAPPER_CONTRACT,
-} from '@kinetick-labs/kh-experimental-webworker-packer'
-import {
-  IMAGE_FILE_NAME, IMAGE_MANIFEST_PATH, parseImageManifest, parseTar, PREVIEW_FIXTURE_MANIFEST_FILE,
-  PREVIEW_FIXTURE_MANIFEST_VERSION, type ImageManifest, type PreviewFixtureManifest,
-} from '@kinetick-labs/kh-experimental-webworker-runtime'
-import {
-  VFS_EXAMPLE_SESSION_IDS,
-  VFS_EXAMPLE_REASONING,
-  VFS_EXAMPLE_QUOTES_TITLE,
-  VFS_EXAMPLE_SPACING_TITLE,
-  VFS_EXAMPLE_TABLES_TITLE,
-  VFS_EXAMPLE_WRAPPED_COMMAND,
-  buildVfsExampleFiles,
-} from '../../../packages/experimental/webworker-runtime/tests/vfs-example-fixture.ts'
+import { packPreviewFixture, packRepositoryImage, previewFixtures, WRAPPER_CONTRACT } from '@kinetick-labs/kh-experimental-webworker-packer'
+import { IMAGE_FILE_NAME, IMAGE_MANIFEST_PATH, parseImageManifest, parseTar, PREVIEW_FIXTURE_MANIFEST_FILE, PREVIEW_FIXTURE_MANIFEST_VERSION, type ImageManifest, type PreviewFixtureManifest } from '@kinetick-labs/kh-experimental-webworker-runtime'
+import { VFS_EXAMPLE_SESSION_IDS, VFS_EXAMPLE_REASONING, VFS_EXAMPLE_QUOTES_TITLE, VFS_EXAMPLE_SPACING_TITLE, VFS_EXAMPLE_TABLES_TITLE, VFS_EXAMPLE_WRAPPED_COMMAND, buildVfsExampleFiles } from '../../../packages/experimental/webworker-runtime/tests/vfs-example-fixture.ts'
 import { captureStableAria, compareOrRefreshGolden, webSnapshotMode } from './scaffold.ts'
-import {
-  expandOwningTurnProcess, hideSessionPanel, newEnglishPage, REPO_ROOT, saveFailureShot,
-  showSessionPanel,
-} from './support.ts'
+import { expandOwningTurnProcess, hideSessionPanel, newEnglishPage, REPO_ROOT, saveFailureShot, showSessionPanel } from './support.ts'
 
 const DIST_ROOT = fileURLToPath(new URL('../dist', import.meta.url))
 /** Where the client looks for the image: the runtime's own name, beside the page. */
@@ -815,7 +799,7 @@ async function bootEmptyPreview(origin: string, browser: Browser): Promise<void>
   })
   try {
     await page.goto(`${origin}/preview.html?preview-fixture=none`, { waitUntil: 'domcontentloaded' })
-    expect(await page.getByRole('heading', { name: '选择 Preview 数据源' }).count()).toBe(0)
+    expect(await page.getByRole('heading', { name: 'Select Preview Datasource' }).count()).toBe(0)
     const bootLine = await within(
       treeActive,
       BOOT_TIMEOUT_MS,

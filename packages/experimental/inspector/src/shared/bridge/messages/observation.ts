@@ -4,37 +4,8 @@ import { inspectorId, type InspectorSourceGeneration, type InspectorSourceId } f
 import { isJsonValue, isPlainObject, type InspectorJsonValue } from '../../json.ts'
 import { exactKeys } from '../../validation.ts'
 import { INSPECTOR_PROTOCOL_VERSION } from '../version.ts'
-import {
-  parseClientConsoleCapability,
-  parseClientConsoleControlFrame,
-  parseClientConsoleEventFrame,
-  parseClientRuntimeCapability,
-  parseClientRuntimeCancelFrame,
-  parseClientRuntimeRequestFrame,
-  parseClientRuntimeResponseAcknowledgedFrame,
-  parseClientRuntimeResponseFrame,
-  parseClientRuntimeSessionClosedFrame,
-  type ClientConsoleCapability,
-  type ClientConsoleDisableFrame,
-  type ClientConsoleEnableFrame,
-  type ClientConsoleEventFrame,
-  type ClientRuntimeCapability,
-  type ClientRuntimeCancelFrame,
-  type ClientRuntimeRequestFrame,
-  type ClientRuntimeResponseAcknowledgedFrame,
-  type ClientRuntimeResponseFrame,
-  type ClientRuntimeSessionClosedFrame,
-} from './runtime/index.ts'
-import {
-  parseClientSourceRequestFrame,
-  parseClientSourceResponseFrame,
-  parseClientSourceSessionClosedFrame,
-  parseClientSourcesCapability,
-  type ClientSourceRequestFrame,
-  type ClientSourceResponseFrame,
-  type ClientSourceSessionClosedFrame,
-  type ClientSourcesCapability,
-} from './sources/index.ts'
+import { parseClientConsoleCapability, parseClientConsoleControlFrame, parseClientConsoleEventFrame, parseClientRuntimeCapability, parseClientRuntimeCancelFrame, parseClientRuntimeRequestFrame, parseClientRuntimeResponseAcknowledgedFrame, parseClientRuntimeResponseFrame, parseClientRuntimeSessionClosedFrame, type ClientConsoleCapability, type ClientConsoleDisableFrame, type ClientConsoleEnableFrame, type ClientConsoleEventFrame, type ClientRuntimeCapability, type ClientRuntimeCancelFrame, type ClientRuntimeRequestFrame, type ClientRuntimeResponseAcknowledgedFrame, type ClientRuntimeResponseFrame, type ClientRuntimeSessionClosedFrame } from './runtime/index.ts'
+import { parseClientSourceRequestFrame, parseClientSourceResponseFrame, parseClientSourceSessionClosedFrame, parseClientSourcesCapability, type ClientSourceRequestFrame, type ClientSourceResponseFrame, type ClientSourceSessionClosedFrame, type ClientSourcesCapability } from './sources/index.ts'
 
 export { INSPECTOR_PROTOCOL_VERSION } from '../version.ts'
 

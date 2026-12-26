@@ -1,7 +1,7 @@
 // Blast Radius's test, in the style of the Token Weather test from
 // "Getting started with Claude Code mods" (https://claude.dev/blog/getting-started-with-claude-code-mods/).
 // The post publishes no test for this mod; this one covers the behavior it describes.
-import { describe, expect, test } from 'claude-code/testing'
+import {describe, expect, test} from 'claude-code/testing'
 import type { MountedElement, MountedSurface } from '../../../src/testing.ts'
 
 /** Poll a mounted surface until a Button with the label shows, as the held hook draws asynchronously. */

@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { MarketListingEntry, MarketListingVersion } from '@kinetick-labs/kh-api-remotes/client'
 import type { LocalizedText } from '@kinetick-labs/kh-package-manifest'
-import {
-  declaredQuery, displayDeclarations, indexLabel, indexMenuItems, INITIAL_QUERY, presentedVersion, sourceFacts, withText,
-} from '../src/client/presentation.ts'
+import { declaredQuery, displayDeclarations, indexLabel, indexMenuItems, INITIAL_QUERY, presentedVersion, sourceFacts, withText } from '../src/client/presentation.ts'
 
 const resolveText = (text: LocalizedText): string => typeof text === 'string' ? text : text.zh ?? text.en
 
@@ -77,7 +75,7 @@ describe('sourceFacts', () => {
 
 describe('indexLabel', () => {
   it('uses the market title, else the host, else the URL as written', () => {
-    expect(indexLabel({ url: 'https://a.example/i.json', title: { en: 'A', zh: '甲' } }, resolveText)).toBe('甲')
+    expect(indexLabel({ url: 'https://a.example/i.json', title: { en: 'A' } }, resolveText)).toBe('A')
     expect(indexLabel({ url: 'https://a.example/i.json' }, resolveText)).toBe('a.example')
     expect(indexLabel({ url: 'https://[' }, resolveText)).toBe('https://[')
   })
@@ -88,19 +86,19 @@ describe('indexMenuItems', () => {
     'git+https://github.com/acme/plugins.git?path=market%2Findex.json&ref=main',
     'git+ssh://git@github.com/acme/plugins.git',
   ])('uses the GitHub repository in the toolbar for %s', (url) => {
-    const index = { url, title: { en: 'Internal plugins', zh: '内部插件' } }
+    const index = { url, title: { en: 'Internal plugins' } }
     expect(indexMenuItems([index], resolveText)).toEqual([{ id: url, label: 'github:acme/plugins' }])
-    expect(indexLabel(index, resolveText)).toBe('内部插件')
+    expect(indexLabel(index, resolveText)).toBe('Internal plugins')
   })
 
   it('preserves localized Raw titles and distinguishes matching titles by their Raw locations', () => {
     const main = 'https://raw.githubusercontent.com/acme/plugins/refs/heads/main/index.json'
     const next = 'https://raw.githubusercontent.com/acme/plugins/refs/heads/next/index.json'
     const release = 'https://raw.githubusercontent.com/acme/plugins/refs/heads/release/stable/index.json'
-    const title = { en: 'Official plugins', zh: '官方插件' }
+    const title = { en: 'Official plugins' }
     expect(indexMenuItems([{ url: main, title }, { url: next, title }, { url: release }], resolveText)).toEqual([
-      { id: main, label: '官方插件 · github:acme/plugins · refs/heads/main/index.json' },
-      { id: next, label: '官方插件 · github:acme/plugins · refs/heads/next/index.json' },
+      { id: main, label: 'Official plugins · github:acme/plugins · refs/heads/main/index.json' },
+      { id: next, label: 'Official plugins · github:acme/plugins · refs/heads/next/index.json' },
       { id: release, label: 'github:acme/plugins' },
     ])
   })

@@ -21,10 +21,7 @@ import { checkSessionLog, type SessionId } from '@kinetick-labs/kh-session'
 import { ArraySessionData } from '@kinetick-labs/kh-session-data'
 import { Session } from '@kinetick-labs/kh-session-store'
 import { logPath } from '../../../packages/session/session-persistence-jsonl/src/format.ts'
-import {
-  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

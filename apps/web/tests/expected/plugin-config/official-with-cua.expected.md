@@ -1,68 +1,68 @@
-- heading "插件" [level=1]
-- text: 安装、启用和配置插件
-- button "插件说明"
-- button "刷新"
-- group "添加插件":
-  - button "添加插件"
-  - button "选择添加插件方式"
-- heading "内置插件配置" [level=3]
+- heading "Plugin" [level=1]
+- text: Install, enable, and configure plugins
+- button "About plugins"
+- button "Reload"
+- group "Add plugin":
+  - button "Add plugin"
+  - button "Choose how to add a plugin"
+- heading "Built-in plugin settings" [level=3]
 - list:
   - listitem:
-    - button "查看 子智能体": 子智能体
-    - text: 设置子智能体的递归层级、数量和模型。
+    - button "Inspect Subagents": Subagents
+    - text: Set Subagent recursion depth, count, and models.
   - listitem:
-    - button "查看 网页搜索与获取": 网页搜索与获取
-    - text: 选择网页搜索与网页获取使用的提供方。
+    - button "Inspect Web search and fetch": Web search and fetch
+    - text: Choose the providers web search and web fetch use.
   - listitem:
-    - button "查看 Agent 循环": Agent 循环
-    - text: 控制 Agent 派发工具调用的方式。
+    - button "Inspect Agent loop": Agent loop
+    - text: Control how the Agent dispatches tool calls.
   - listitem:
-    - button "查看 终端": 终端
-    - text: 限制每条命令最多能跑多久、最多输出多少内容。
+    - button "Inspect Terminal": Terminal
+    - text: Limit how long each command may run and how much it may output.
   - listitem:
-    - button "查看 自动电脑操作": 自动电脑操作
-    - text: 允许智能体直接操作电脑上的应用程序。
-    - switch "启用自动电脑操作"
-- heading "实验性插件" [level=3]
-- button "更多"
+    - button "Inspect Computer use": Computer use
+    - text: Allow the agent to directly control applications on your computer.
+    - switch "Enable computer use"
+- heading "Experimental plugins" [level=3]
+- button "More"
 - list:
   - listitem:
-    - button "查看 语音输入": 语音输入
-    - text: 实验性 登录 Kinetick 账号或配置 API Key 后使用云端识别转写录音，也可以下载本地 SenseVoice 模型。
+    - button "Inspect Voice IN": Voice IN
+    - text: "Experimental Sign in to Kinetick Account or configure API Key to use cloud-based transcription for recordings, or download local SenseVoice Model."
     - status
-    - switch "启用 语音输入"
+    - switch "Enable Voice IN"
   - listitem:
-    - button "查看 语音朗读": 语音朗读
-    - text: 实验性 登录 Kinetick 账号或配置 API Key 后，朗读助手回复。使用 Kinetick 云端语音合成，按字符计费。
+    - button "Inspect Voice Read aloud": Voice Read aloud
+    - text: "Experimental Sign in to Kinetick Account or configure API Key to enable Read aloud Assistant Reply. Uses Kinetick cloud speech synthesis, billed per character."
     - status
-    - switch "启用 语音朗读"
+    - switch "Enable Voice Read Aloud"
   - listitem:
-    - button "查看 自定义插件索引": 自定义插件索引
-    - text: 实验性 在插件页添加“发现”标签页，从你添加的插件索引中浏览和安装插件。
+    - button "Inspect CustomPlugin index": CustomPlugin index
+    - text: "Experimental Added 'Discover' Labels page on Plugin page to browse and install plugins from your added Plugin indexMedium."
     - status
-    - switch "启用 自定义插件索引"
+    - switch "Enable CustomPlugin index"
   - listitem:
-    - button "查看 自动授权审查": 自动授权审查
-    - text: 实验性 提供“自动审查”访问模式：每次工具调用前，由模型对照你的要求检查，获准的调用立即运行，被拒绝的调用等你审批。
+    - button "Inspect automatic authorization review": Automatic authorization review
+    - text: Experimental: Provides "Auto review" access mode - before each tool call, the model checks against your requirements. Approved calls run immediately; declined calls await your approval.
     - status
-    - switch "启用 自动授权审查"
+    - switch "Enable Automatic Authorization Review"
   - listitem:
-    - button "查看 变更请求与工作树": 变更请求与工作树
-    - text: 实验性 在会话侧栏集中跟踪关联的代码变更请求，支持 GitHub PR 以及 GitLab MR：查看检查状态、评审意见与代码差异，并把修改建议交给智能体继续处理。也可查看本地改动，用独立工作树隔离任务。GitHub 功能需要本机安装 gh 并登录。GitLab 合并请求需要本机安装 glab 并登录。
+    - button "Inspect Change requests and Worktree": Change requests and Worktree
+    - text: Experimental: In the Sessions sidebar, track Medium-related Code Change requests, supporting GitHub PRs and GitLab MRs: inspect check status, review comments, and code diffs, then submit suggested modifications to AgentResume for processing. Also inspect local changes using an isolated worktree for tasks. GitHub features require local machine installation of `gh` and sign-in. GitLab merge requests require local installation of `glab` and sign-in.
     - status
-    - switch "启用 变更请求与工作树"
+    - switch "Enable Change Requests and Worktree"
   - listitem:
-    - button "查看 连接器": 连接器
-    - text: 实验性 在“插件”页新增“连接器”标签，可查看、安装和打开官方连接器。
+    - button "Inspect Connectors": Connectors
+    - text: Experimental: Added "Connectors" label on the "Plugin" page. You can inspect, install, and open official connectors.
     - status
-    - switch "启用 连接器"
-- heading "已安装插件" [level=3]
+    - switch "Enable Connectors"
+- heading "Installed plugins" [level=3]
 - list:
   - listitem:
-    - button "查看 @fixture/live-client": "@fixture/live-client"
+    - button "Inspect @fixture/live-client": "@fixture/live-client"
     - status
-    - switch "启用 @fixture/live-client"
+    - switch "Enable @fixture/live-client"
   - listitem:
-    - button "查看 kh-web-scaffold-defaults": kh-web-scaffold-defaults
+    - button "Inspect kh-web-scaffold-defaults": kh-web-scaffold-defaults
     - status
-    - switch "启用 kh-web-scaffold-defaults" [checked]
+    - switch "Enable kh-web-scaffold-defaults" [checked]

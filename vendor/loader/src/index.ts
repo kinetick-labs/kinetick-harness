@@ -1,11 +1,11 @@
-import { Context, FiberState, Inject, Service, ValidationError, type Fiber } from '@deepseek-ai/cordis'
-import { defineProperty, isNullable, type Awaitable, type Dict } from '@deepseek-ai/cosmokit'
-import { ModuleLoader } from './internal.ts'
-import { Entry, type EntryOptions } from './config/entry.ts'
-import { EntryGroup } from './config/group.ts'
+import {Context, FiberState, Inject, Service, ValidationError, type Fiber} from '@deepseek-ai/cordis'
+import {defineProperty, isNullable, type Awaitable, type Dict} from '@deepseek-ai/cosmokit'
+import {ModuleLoader} from './internal.ts'
+import {Entry, type EntryOptions} from './config/entry.ts'
+import {EntryGroup} from './config/group.ts'
 import isolate from './config/isolate.ts'
-import { EntryTree, type EntryChange } from './config/tree.ts'
-import { interpolate } from './config/utils.ts'
+import {EntryTree, type EntryChange} from './config/tree.ts'
+import {interpolate} from './config/utils.ts'
 
 /** Re-export entry node APIs. */
 export * from './config/entry.ts'

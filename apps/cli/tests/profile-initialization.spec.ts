@@ -4,13 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  initProfile,
-  PROFILE_PATCH_FILENAME,
-  readProfileManifest,
-  resolveProfileDir,
-  writeProfileManifest,
-} from '@kinetick-labs/kh-app-boot'
+import { initProfile, PROFILE_PATCH_FILENAME, readProfileManifest, resolveProfileDir, writeProfileManifest } from '@kinetick-labs/kh-app-boot'
 import { PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { execa } from 'execa'

@@ -9,20 +9,8 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { type OwnerIdentityStatus } from '../owner-identity.ts'
-import {
-  OwnerAuthorizations,
-  ownerAuthorizeUrl,
-  type CompletedOwnerAuthorization,
-  type OwnerAuthorizationRefusal,
-  type OwnerAuthorizationTransaction,
-  type OwnerLoginSettlement,
-  type OwnerLoginView,
-} from './owner-authorization.ts'
-import {
-  decodeOwnerCredential,
-  saveOwnerCredential,
-  type StoredOwnerCredential,
-} from './owner-credential-file.ts'
+import { OwnerAuthorizations, ownerAuthorizeUrl, type CompletedOwnerAuthorization, type OwnerAuthorizationRefusal, type OwnerAuthorizationTransaction, type OwnerLoginSettlement, type OwnerLoginView } from './owner-authorization.ts'
+import { decodeOwnerCredential, saveOwnerCredential, type StoredOwnerCredential } from './owner-credential-file.ts'
 import type { TunnelSupervision } from './tunnel-supervision.ts'
 import { isRecord, json, readJsonBody } from './wire-json.ts'
 import { relayFetch, type RelayFetch } from './relay-fetch.ts'

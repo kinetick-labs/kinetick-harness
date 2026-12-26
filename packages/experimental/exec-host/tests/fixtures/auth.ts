@@ -1,9 +1,6 @@
 /** The `auth` request and reply a spec sends or answers, whose facts a spec either pins or overrides. */
 
-import {
-  EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_VERSION, EXEC_HOST_REQUIRED_CAPABILITIES,
-  type ExecHostDaemonIdentity, type ExecHostProtocolVersion,
-} from '../../src/protocol.ts'
+import { EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_VERSION, EXEC_HOST_REQUIRED_CAPABILITIES, type ExecHostDaemonIdentity, type ExecHostProtocolVersion } from '../../src/protocol.ts'
 import type { ExecHostCapabilities, ExecHostSandboxCapability } from '../../src/types.ts'
 
 /**

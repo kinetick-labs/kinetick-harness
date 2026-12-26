@@ -17,15 +17,9 @@ import SessionStore from '@kinetick-labs/kh-session-store'
 import type { SessionFollowFrame } from '@kinetick-labs/kh-api-session-controller/types'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  apply as sessionStatsApply, inject as sessionStatsInject, name as sessionStatsName,
-} from '@kinetick-labs/kh-session-stats'
-import {
-  apply as turnOutlineApply, inject as turnOutlineInject, name as turnOutlineName,
-} from '@kinetick-labs/kh-session-turn-outline'
-import {
-  apply as toolTodoApply, Config as toolTodoConfig, inject as toolTodoInject, name as toolTodoName,
-} from '@kinetick-labs/kh-tool-todo'
+import { apply as sessionStatsApply, inject as sessionStatsInject, name as sessionStatsName } from '@kinetick-labs/kh-session-stats'
+import { apply as turnOutlineApply, inject as turnOutlineInject, name as turnOutlineName } from '@kinetick-labs/kh-session-turn-outline'
+import { apply as toolTodoApply, Config as toolTodoConfig, inject as toolTodoInject, name as toolTodoName } from '@kinetick-labs/kh-tool-todo'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
 import { createSessionTestRemote } from './test-remote.ts'
 

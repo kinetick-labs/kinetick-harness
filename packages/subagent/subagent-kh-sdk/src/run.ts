@@ -12,14 +12,7 @@
 
 import { randomUUID } from 'node:crypto'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  KinetickHarness,
-  type KinetickHarnessOptions,
-  JsonRpcResponseError,
-  SdkProtocolError,
-  TransportClosedError,
-  validatedSessionEvent,
-} from '@kinetick-labs/kh-sdk-client'
+import { KinetickHarness, type KinetickHarnessOptions, JsonRpcResponseError, SdkProtocolError, TransportClosedError, validatedSessionEvent } from '@kinetick-labs/kh-sdk-client'
 import type { ContentBlock, ReasoningEffortId } from '@kinetick-labs/kh-llm'
 import type { SessionId, TurnEndReason } from '@kinetick-labs/kh-session'
 import type { SubagentResult, SubagentRun, SubagentStartRequest, SubagentStopReason } from '@kinetick-labs/kh-subagent'

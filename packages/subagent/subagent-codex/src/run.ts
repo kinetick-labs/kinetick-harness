@@ -14,23 +14,13 @@ import { dirname, resolve } from 'node:path'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  settleRunResult,
-  subprocessRunHandle,
-  type SubagentResult,
-  type SubagentRun,
-  type SubagentStartRequest,
-  type SubagentStopReason,
-} from '@kinetick-labs/kh-subagent'
+import { settleRunResult, subprocessRunHandle, type SubagentResult, type SubagentRun, type SubagentStartRequest, type SubagentStopReason } from '@kinetick-labs/kh-subagent'
 import type {
   SubprocessHandle,
   SubprocessOutcome,
   SubprocessSpawnSpec,
 } from '@kinetick-labs/kh-subprocess'
-import {
-  CodexAppServerWire,
-  type CodexWireFailureFacts,
-} from './wire.ts'
+import { CodexAppServerWire, type CodexWireFailureFacts } from './wire.ts'
 
 /** Default POSIX grace between subprocess termination tiers. */
 export const DEFAULT_DISPOSE_GRACE_MS = 3_000

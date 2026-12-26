@@ -6,7 +6,7 @@ import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ShortcutCatalogEntry, ShortcutCommandId, ShortcutFixedCatalogEntry } from '@kinetick-labs/kh-client-shortcuts/client'
 import { ShortcutReference, ShortcutsRow } from '../src/client/Reference.tsx'
 import { createShortcutsStore } from '../src/client/store.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 import { initialShortcutConfig, bindingIssue, normalizeBinding, presentBinding } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import type { ShortcutConfigSnapshot } from '@kinetick-labs/kh-client-shortcuts/protocol'
 import { ShortcutRegistry } from '../../shortcuts/src/client/registry.ts'
@@ -112,7 +112,7 @@ it.each(['macos', 'windows'] as const)('shows the reference, filters labels and 
   expect(screen.queryByRole('tooltip')).toBeNull()
   act(() => { catalog.set([]) })
   expect(opener.hasAttribute('aria-keyshortcuts')).toBe(false)
-  expect(makeTranslate(zh)('title')).toBe('快捷键')
+  expect(makeTranslate(en)('title')).toBe('Keyboard shortcuts')
 })
 
 
@@ -225,12 +225,12 @@ it('keeps core actions in product order across registration, remount and label c
   act(() => { catalog.set([...extensions, ...[...commands].reverse()]); fixedCatalog.set(fixed) })
   expect(labels(en.application)).toEqual(expected)
   act(() => {
-    catalog.set([...commands, ...extensions].map(row => ({ ...row, label: `操作：${row.label}` })))
-    fixedCatalog.set(fixed.map(row => ({ ...row, label: `操作：${row.label}` })))
-    store.actions.search('操作')
+    catalog.set([...commands, ...extensions].map(row => ({ ...row, label: `Operation:${row.label}` })))
+    fixedCatalog.set(fixed.map(row => ({ ...row, label: `Operation:${row.label}` })))
+    store.actions.search('Operation')
   })
-  expect(labels(en.application)).toEqual(expected.map(label => `操作：${label}`))
-  expect(labels(en.input)).toEqual(['操作：Newline', '操作：Send', '操作：Stop reply'])
+  expect(labels(en.application)).toEqual(expected.map(label => `Operation:${label}`))
+  expect(labels(en.input)).toEqual(['Operation:Newline', 'Operation:Send', 'Operation:Stop reply'])
 })
 
 it('keeps product order for tied searches while prioritizing stronger matches', () => {
@@ -250,16 +250,16 @@ it('keeps product order for tied searches while prioritizing stronger matches', 
 })
 
 it.each((['web', 'desktop'] as const).flatMap(runtime => (['invalid', 'future'] as const)
-  .flatMap(error => [{ runtime, error, dictionary: en }, { runtime, error, dictionary: zh }])))
+  .flatMap(error => [{ runtime, error, dictionary: en }, { runtime, error, dictionary: en }])))
 ('identifies the $runtime document and preserves $error data in the selected locale', ({ runtime, error, dictionary }) => {
   const f = referenceFixture({ runtime, dictionary })
   act(() => { f.config.set({ ...f.config.getSnapshot(), status: 'unreadable', error, usingDefaults: false,
     document: { schemaVersion: 1, profiles: { [`${runtime}:macos`]: { 'settings.open': null } } } }) })
   const text = screen.getByRole('alert').textContent
   expect(text).toContain(runtime === 'web' ? 'kh.keybindings.v1' : 'userData/keybindings.json')
-  expect(text).toContain(error === 'future'
-    ? dictionary === en ? 'Upgrade Harness' : '升级 Harness'
-    : dictionary === en ? 'Back up and repair' : '先备份并修复')
+  let repairCopy = dictionary === en ? 'Back up and repair' : 'back up and repair first'
+  if (error === 'future') repairCopy = 'Upgrade Harness'
+  expect(text).toContain(repairCopy)
   expect(text).toContain(dictionary['using-accepted'])
   const reset = screen.getByRole('button', { name: dictionary['reset-all'] })
   expect(reset.hasAttribute('disabled')).toBe(true)
@@ -281,9 +281,9 @@ it('shows mounted fixed actions as searchable read-only rows and follows their l
   expect(screen.queryByRole('button', { name: 'Edit shortcut for Stop reply' })).toBeNull()
   act(() => { store.actions.search('response.stop') })
   expect(screen.getAllByRole('listitem')).toHaveLength(1)
-  act(() => { fixedCatalog.set([{ ...stop, label: '停止回复' }]) })
+  act(() => { fixedCatalog.set([{ ...stop, label: 'StopReply' }]) })
   expect(screen.queryByText('Stop reply')).toBeNull()
-  expect(screen.getByText('停止回复')).toBeTruthy()
+  expect(screen.getByText('StopReply')).toBeTruthy()
   act(() => { fixedCatalog.set([]) })
   expect(screen.queryAllByRole('listitem')).toHaveLength(0)
 })

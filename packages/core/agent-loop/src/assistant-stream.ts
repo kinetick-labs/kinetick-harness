@@ -1,17 +1,7 @@
 /** Process-local assistant attempt framing and durable stream accumulation. */
 
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  AssistantStreamAccumulator,
-  BlockAssembler,
-  type LlmAttemptId,
-  type AssistantStreamRecord,
-  type ContentBlock,
-  type FinishReason,
-  type ReplayEnvelope,
-  type StreamChunk,
-  type TokenUsage,
-} from '@kinetick-labs/kh-llm'
+import { AssistantStreamAccumulator, BlockAssembler, type LlmAttemptId, type AssistantStreamRecord, type ContentBlock, type FinishReason, type ReplayEnvelope, type StreamChunk, type TokenUsage } from '@kinetick-labs/kh-llm'
 import type { AssistantStreamFrame } from '@kinetick-labs/kh-agent'
 import type { SessionEventMap, SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 

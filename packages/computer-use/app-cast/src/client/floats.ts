@@ -1,9 +1,7 @@
 /** Floating preview panels of the displayed captures: their recorded rectangles, stacking, and user arrangement. */
 import { createSnapshotStore, shallowEqual, type ObservableSnapshot, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { AppCastId, AppCastState } from '../types.ts'
-import {
-  DEFAULT_RATIO, drawnRect, initialShape, placedRect, reshapedRect, type FloatBounds, type FloatRect,
-} from './float-geometry.ts'
+import { DEFAULT_RATIO, drawnRect, initialShape, placedRect, reshapedRect, type FloatBounds, type FloatRect } from './float-geometry.ts'
 
 /** The panel of one displayed capture. */
 export interface CastPanel {

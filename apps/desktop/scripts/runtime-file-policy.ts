@@ -24,6 +24,9 @@ export function desktopRuntimeFileExclusion(
   const nameParts = packageParts[0]?.startsWith('@') ? 2 : 1
   const name = packageParts.slice(0, nameParts).join('/')
   const entry = packageParts.slice(nameParts).join('/')
+  if (target.platform === 'linux' && target.arch === 'x64' && (name === 'sharp' || name.startsWith('@img/sharp-'))) {
+    return 'sharp is replaced by the Linux x64 runtime payload'
+  }
   if (name.startsWith('@deepseek-ai/libreoffice-kit-')) {
     if (name !== `@deepseek-ai/libreoffice-kit-${officeEngine}`) return 'LibreOffice other platform'
   }

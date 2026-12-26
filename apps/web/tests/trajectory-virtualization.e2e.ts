@@ -13,15 +13,7 @@ import type { ReplayEntry } from '@kinetick-labs/kh-llm-replay'
 import { sessionFixtureName } from '@kinetick-labs/kh-session-snapshot'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { createChatScrollFixture } from './chat-scroll-fixture.ts'
-import {
-  captureStableAria,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
 const MODE = webSnapshotMode()

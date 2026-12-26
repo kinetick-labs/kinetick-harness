@@ -13,11 +13,7 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import { internals as cmdlineInternals, provideCmdline } from '@kinetick-labs/kh-cmdline'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  apply,
-  HEADLESS_STARTUP_SERVICE,
-  type HeadlessStartupValues,
-} from '../src/startup.ts'
+import { apply, HEADLESS_STARTUP_SERVICE, type HeadlessStartupValues } from '../src/startup.ts'
 import { internals as startupInternals } from '../src/startup-internals.ts'
 
 /** What one boot of the fixture tree observed. */

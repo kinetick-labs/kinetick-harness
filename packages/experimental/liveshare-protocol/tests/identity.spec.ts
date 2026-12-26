@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  IDENTITY_TENANT_PLACEHOLDER,
-  identityFromKey,
-  identityKeyOf,
-  normalizeIdentity,
-  requireIdentityTenant,
-  type IdentityActor,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { IDENTITY_TENANT_PLACEHOLDER, identityFromKey, identityKeyOf, normalizeIdentity, requireIdentityTenant, type IdentityActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 
 const actor: IdentityActor = {
   providerId: 'example',

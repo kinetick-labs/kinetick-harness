@@ -31,30 +31,8 @@ import { parse as parseYaml } from 'yaml'
 import type { FileSystem, FsTarget } from '@kinetick-labs/kh-fs'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, KH_HOME_DIR_NAME, resolveAgentsHome, resolveKhHome } from '@kinetick-labs/kh-home-paths'
-import {
-  BUNDLED_SKILL_RANK,
-  isSkillName,
-  SkillError,
-  type SkillCandidate,
-  type SkillDefinition,
-  type SkillInvocationPolicy,
-  type SkillLookupOptions,
-  type SkillProvider,
-  type SkillProviderControl,
-  type SkillProviderObservation,
-  type SkillResourceBase,
-} from '@kinetick-labs/kh-skill'
-import {
-  scanSkillRoots,
-  skillDiscoveryResultSchema,
-  type FileSystemSkillSource,
-  type SkillDiscoveryFiles,
-  type SkillDiscoveryHost,
-  type SkillDiscoveryRequest,
-  type SkillDiscoveryResult,
-  type SkillDiscoveryRootResult,
-  type SkillDiscoveryRootSpec,
-} from './discover.ts'
+import { BUNDLED_SKILL_RANK, isSkillName, SkillError, type SkillCandidate, type SkillDefinition, type SkillInvocationPolicy, type SkillLookupOptions, type SkillProvider, type SkillProviderControl, type SkillProviderObservation, type SkillResourceBase } from '@kinetick-labs/kh-skill'
+import { scanSkillRoots, skillDiscoveryResultSchema, type FileSystemSkillSource, type SkillDiscoveryFiles, type SkillDiscoveryHost, type SkillDiscoveryRequest, type SkillDiscoveryResult, type SkillDiscoveryRootResult, type SkillDiscoveryRootSpec } from './discover.ts'
 
 const PROJECT_KH_RANK = 100
 const PROJECT_AGENTS_RANK = 200

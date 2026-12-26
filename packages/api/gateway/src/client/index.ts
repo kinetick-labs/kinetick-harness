@@ -23,16 +23,9 @@ import type {
   TypertRemoteContribution,
   TypertRemoteEvent,
 } from '@kinetick-labs/kh-typert-protocol'
-import {
-  ClientUplinkQueue,
-  RemoteStreamCarrierError,
-  RemoteStreamMuxClient,
-} from './stream-client.ts'
+import { ClientUplinkQueue, RemoteStreamCarrierError, RemoteStreamMuxClient } from './stream-client.ts'
 import { ClientRemoteEvents } from './remote-events.ts'
-import {
-  RemoteStream,
-  type RemoteStreamOptions,
-} from './remote-stream.ts'
+import { RemoteStream, type RemoteStreamOptions } from './remote-stream.ts'
 
 export { isRemoteStreamCarrierFailure, RemoteStreamCarrierError } from './stream-client.ts'
 export type { RemoteStreamCarrierFailure } from './stream-client.ts'

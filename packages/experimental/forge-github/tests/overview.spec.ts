@@ -1,10 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { GraphqlReader } from '../src/commits.ts'
 import type { GraphqlWriter } from '../src/mutation.ts'
-import {
-  CANDIDATES_QUERY, DISABLE_AUTO_MERGE_MUTATION, ENABLE_AUTO_MERGE_MUTATION, gitHubReviewerCandidates, REQUEST_BOT_REVIEWS_MUTATION,
-  REQUEST_REVIEWS_MUTATION, requestGitHubReviews, setGitHubAutoMerge, UPDATE_BRANCH_MUTATION, updateGitHubBranch,
-} from '../src/overview.ts'
+import { CANDIDATES_QUERY, DISABLE_AUTO_MERGE_MUTATION, ENABLE_AUTO_MERGE_MUTATION, gitHubReviewerCandidates, REQUEST_BOT_REVIEWS_MUTATION, REQUEST_REVIEWS_MUTATION, requestGitHubReviews, setGitHubAutoMerge, UPDATE_BRANCH_MUTATION, updateGitHubBranch } from '../src/overview.ts'
 import { pullRequestNode } from '../src/pull-request-node.ts'
 import { pull } from './fixtures.ts'
 

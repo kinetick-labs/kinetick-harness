@@ -1,9 +1,7 @@
 /** The in-memory handoff from the global share list to one Session's header action. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  forgetManagedShare, openManagedSession, rememberManagedShare, setManagedShareOpener, takeManagedShare,
-} from '../src/client/share-navigation.ts'
+import { forgetManagedShare, openManagedSession, rememberManagedShare, setManagedShareOpener, takeManagedShare } from '../src/client/share-navigation.ts'
 
 afterEach(() => { forgetManagedShare(); setManagedShareOpener(undefined) })
 

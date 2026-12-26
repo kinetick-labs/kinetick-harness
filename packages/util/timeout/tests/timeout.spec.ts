@@ -1,12 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  clampTimeout,
-  deadline,
-  idleWatchdog,
-  MAX_TIMER_DELAY_MS,
-  timeoutOf,
-  TimeoutReason,
-} from '@kinetick-labs/kh-timeout'
+import { clampTimeout, deadline, idleWatchdog, MAX_TIMER_DELAY_MS, timeoutOf, TimeoutReason } from '@kinetick-labs/kh-timeout'
 
 describe('TimeoutReason', () => {
   it('is an Error carrying the code and elapsed ms', () => {

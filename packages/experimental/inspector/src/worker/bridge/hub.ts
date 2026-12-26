@@ -1,15 +1,7 @@
 /** Worker-owned source generations, observation dispatch, and extension transport. */
 
 import { jsonByteLength, type InspectorJsonValue } from '../../shared/json.ts'
-import {
-  INSPECTOR_PROTOCOL_VERSION,
-  parseSourceFrame,
-  type InspectorRecordInput,
-  type InspectorSourceDescriptor,
-  type InspectorSourceKind,
-  type SourceToWorkerFrame,
-  type WorkerToSourceFrame,
-} from '../../shared/bridge/messages/observation.ts'
+import { INSPECTOR_PROTOCOL_VERSION, parseSourceFrame, type InspectorRecordInput, type InspectorSourceDescriptor, type InspectorSourceKind, type SourceToWorkerFrame, type WorkerToSourceFrame } from '../../shared/bridge/messages/observation.ts'
 import type { ClientConsoleEventFrame, ClientRuntimeResponseFrame } from '../../shared/bridge/messages/runtime/index.ts'
 import type { ClientSourceResponseFrame } from '../../shared/bridge/messages/sources/index.ts'
 

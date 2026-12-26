@@ -13,10 +13,7 @@ import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  parseRemoteStreamServerMessage,
-  type RemoteStreamServerMessage,
-} from '@kinetick-labs/kh-api-gateway/src/stream-protocol.ts'
+import { parseRemoteStreamServerMessage, type RemoteStreamServerMessage } from '@kinetick-labs/kh-api-gateway/src/stream-protocol.ts'
 import { execa } from 'execa'
 import { expect, onTestFinished } from 'vitest'
 import { resolveExampleLaunch } from '@kinetick-labs/kh-loader-smoke'

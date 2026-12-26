@@ -29,7 +29,7 @@ function file(path: string, source: string): void {
 }
 
 function plugin(marker: string): string {
-  return `import { value } from '#dep';
+  return `import {value} from '#dep';
 export function apply(ctx) {
   ctx.get('manifestTrace').push('start:${marker}:' + value);
   ctx.effect(() => () => { ctx.get('manifestTrace').push('stop:${marker}'); });

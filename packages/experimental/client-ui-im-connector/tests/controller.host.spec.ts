@@ -9,9 +9,7 @@ import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
 import { createTextMode, FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import { ImService } from '@kinetick-labs/kh-im'
 import { Config as ImConfig } from '@kinetick-labs/kh-im/src/config.ts'
-import {
-  ImConnector, type ImConnectorPlatform, type ImProvisioned, type ImProvisionSession,
-} from '@kinetick-labs/kh-im-connector'
+import { ImConnector, type ImConnectorPlatform, type ImProvisioned, type ImProvisionSession } from '@kinetick-labs/kh-im-connector'
 import { botCredentialKey } from '@kinetick-labs/kh-im-connector/src/keys.ts'
 import { remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import z from '@deepseek-ai/schemastery'

@@ -6,9 +6,7 @@ import type {
 import type { SessionStatusSnapshot } from '@kinetick-labs/kh-client-ui-session-status/client'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import {
-  IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconRefreshOutlineRegular, StateDot, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconRefreshOutlineRegular, StateDot, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SessionPanelActivityItem } from '@kinetick-labs/kh-client-ui-session-panel/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { NS } from './locales.ts'

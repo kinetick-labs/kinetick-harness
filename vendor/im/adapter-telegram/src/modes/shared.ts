@@ -12,7 +12,7 @@
 import type { Element } from '@deepseek-ai/satori-element'
 import type { RenderContext, ResourceKind, ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
 import type { tl } from '@mtcute/core'
-import { encodeCallback } from '../callback.ts'
+import {encodeCallback} from '../callback.ts'
 
 /** Media kinds of a message: Telegram's photo, video, audio and general document. */
 export type TgMediaType = 'photo' | 'video' | 'audio' | 'document'

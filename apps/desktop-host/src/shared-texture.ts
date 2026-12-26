@@ -6,9 +6,7 @@
  */
 import { createRequire } from 'node:module'
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  SharedTexture as SharedTextureBase, type SharedTextureCapabilities, type SharedTextureClaim, type SharedTextureNativeSink,
-} from '@kinetick-labs/kh-shared-texture'
+import { SharedTexture as SharedTextureBase, type SharedTextureCapabilities, type SharedTextureClaim, type SharedTextureNativeSink } from '@kinetick-labs/kh-shared-texture'
 import type {
   SharedTextureHostMessage, SharedTextureHostRequest, SharedTextureMainCapabilities, SharedTextureMainReply,
 } from './types.ts'

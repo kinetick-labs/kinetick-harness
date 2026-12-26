@@ -4,19 +4,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Agent, AssistantStreamFrame } from '@kinetick-labs/kh-agent'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  AssistantStreamAccumulator, type LlmAttemptId, type ToolCallId,
-  createAssistantMessage, createToolResultMessage, createUserMessage,
-  type StreamChunk,
-} from '@kinetick-labs/kh-llm'
+import { AssistantStreamAccumulator, type LlmAttemptId, type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type { Browser, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import {
-  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, expandOwningTurnProcess, newEnglishPage } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./snapshots/subagent-summary/', import.meta.url))

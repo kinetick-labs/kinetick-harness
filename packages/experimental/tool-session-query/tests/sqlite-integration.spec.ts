@@ -8,12 +8,7 @@ import { join } from 'node:path'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionSeq,
-  type Session,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type Session } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'

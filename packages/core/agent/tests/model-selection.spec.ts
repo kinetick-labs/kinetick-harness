@@ -1,20 +1,12 @@
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  agentEvents,
-  installModelSelection,
-  type Agent,
-  type AgentOptions,
-  type ModelSelection,
-} from '@kinetick-labs/kh-agent'
+import { agentEvents, installModelSelection, type Agent, type AgentOptions, type ModelSelection } from '@kinetick-labs/kh-agent'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage, type ReasoningEffortId, type UserMessage } from '@kinetick-labs/kh-llm'
 import { type SessionId, SessionLogOffset, SessionSeq, type EpochHeader } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import { AgentModel, modelSelectionProjectionDefinition } from '../src/model-selection.ts'
 

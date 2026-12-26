@@ -3,13 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Rolldown } from 'tsdown'
 import { afterAll, describe, expect, it } from 'vitest'
-import {
-  importPackageName,
-  isBareSpecifier,
-  packagedImportsPlugin,
-  unpackagedImports,
-  type BundleImportPolicy,
-} from '../scripts/desktop-bundle-imports.mjs'
+import { importPackageName, isBareSpecifier, packagedImportsPlugin, unpackagedImports, type BundleImportPolicy } from '../scripts/desktop-bundle-imports.mjs'
 
 const MAIN: BundleImportPolicy = {
   packages: new Set(['electron', 'electron-updater', '@kinetick-labs/kh-api-gateway']),
@@ -60,10 +54,10 @@ describe('desktop bundle imports', () => {
 describe('packaged imports plugin', () => {
   const root = mkdtempSync(join(tmpdir(), 'kh-desktop-bundle-imports-'))
   const entries = {
-    static: ['import { app } from "electron";', 'import { resolveKhHome } from "@kinetick-labs/kh-home-paths";', 'export const home = resolveKhHome(app);'],
-    dynamic: ['import { app } from "electron";', 'export const home = () => import("@kinetick-labs/kh-home-paths").then(m => m.resolveKhHome(app));'],
-    require: ['import { app } from "electron";', 'export const home = () => require("@kinetick-labs/kh-home-paths").resolveKhHome(app);'],
-    builtin: ['import { contextBridge } from "electron";', 'import { readFileSync } from "node:fs";', 'contextBridge.exposeInMainWorld("x", readFileSync);'],
+    static: ['import {app} from "electron";', 'import {resolveKhHome} from "@kinetick-labs/kh-home-paths";', 'export const home = resolveKhHome(app);'],
+    dynamic: ['import {app} from "electron";', 'export const home = () => import("@kinetick-labs/kh-home-paths").then(m => m.resolveKhHome(app));'],
+    require: ['import {app} from "electron";', 'export const home = () => require("@kinetick-labs/kh-home-paths").resolveKhHome(app);'],
+    builtin: ['import {contextBridge} from "electron";', 'import {readFileSync} from "node:fs";', 'contextBridge.exposeInMainWorld("x", readFileSync);'],
   } as const
   for (const [name, lines] of Object.entries(entries)) writeFileSync(join(root, `${name}.js`), lines.join('\n'))
   afterAll(() => {

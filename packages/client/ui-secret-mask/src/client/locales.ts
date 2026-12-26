@@ -5,14 +5,8 @@ import type {} from '@kinetick-labs/kh-client-ui-slots/client'
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'secretMask'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'secret.reveal': '显示密钥',
-  'secret.hide': '隐藏密钥',
-} satisfies Record<string, string>
-
 /** The secretMask namespace key union. */
-export type SecretMaskKey = keyof typeof zh
+export type SecretMaskKey = keyof typeof en
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -25,7 +19,8 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 export const en = {
   'secret.reveal': 'Show secret',
   'secret.hide': 'Hide secret',
-} satisfies Record<SecretMaskKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -33,11 +28,13 @@ export const ja = {
   'secret.hide': 'シークレットを隠す',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'secret.reveal': 'Mostrar secreto',
   'secret.hide': 'Ocultar secreto',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -45,17 +42,20 @@ export const fr = {
   'secret.hide': 'Cacher le secret',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'secret.reveal': 'Geheimnis zeigen',
   'secret.hide': 'Geheimnis verbergen',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'secret.reveal': 'Показать секрет',
   'secret.hide': 'Скрыть секрет',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

@@ -54,11 +54,7 @@ import type { ClientIsolation } from '@kinetick-labs/kh-client-modules'
 import { execa } from 'execa'
 import { build } from 'tsdown'
 import type { TsdownBundle } from 'tsdown'
-import {
-  CLIENT_BUILD_PROFILE_SELECTOR,
-  clientBuildProcessEnvironment,
-  repositoryClientBuildEnvironment,
-} from './client-build-environment.ts'
+import { CLIENT_BUILD_PROFILE_SELECTOR, clientBuildProcessEnvironment, repositoryClientBuildEnvironment } from './client-build-environment.ts'
 import { pnpmInvocation } from './pnpm-invocation.ts'
 import { IMPLEMENTATIONS, compilerDisplayCommand, implementationArgs, resolveCommandCompiler } from './typescript-compiler.ts'
 import type { TypeScriptCompiler } from './typescript-compiler.ts'

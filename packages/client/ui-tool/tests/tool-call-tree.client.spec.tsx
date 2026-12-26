@@ -8,15 +8,15 @@ import { presentationPolicyFor } from '@kinetick-labs/kh-client-ui-chat/src/clie
 import type { SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
 import type { ToolCallBlock, ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import { contextMenuHook, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import type { ToolCallOwnerProps, ToolTreeProps } from '../src/client/contract/slots.ts'
 import { ToolCallTree } from '../src/client/tool/ToolCallTree.tsx'
-import { zh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
+import { en } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 
 afterEach(cleanup)
 
-const t: ToolTreeProps['t'] = makeTranslate(zh, commonZh)
+const t: ToolTreeProps['t'] = makeTranslate(en, commonEn)
 
 const root = (callId: string, call: ToolResultNode['call']): ToolResultNode => ({
   kind: 'tool-result', seq: 3, time: 3_000, callId, call, callTime: 2_000,
@@ -139,7 +139,7 @@ describe('ToolCallTree', () => {
     expect(owners.map(owner => owner.callId)).toEqual(['parent'])
     const listed = [...view.container.querySelectorAll('[data-subcalls] > [data-chat-call-id]')].map(row => row.getAttribute('data-chat-call-id'))
     expect(listed).toEqual(children.slice(0, 20).map(child => child.callId))
-    expect(view.container.querySelector('[data-subcalls] > :last-child')?.textContent).toBe('显示更多（已折叠 7 项）')
+    expect(view.container.querySelector('[data-subcalls] > :last-child')?.textContent).toBe('Show more (7 hidden)')
     expect(view.getByText('Output 19')).toBeTruthy()
   })
 
@@ -295,6 +295,6 @@ describe('ToolCallTree', () => {
 
     expect(renderSlot).not.toHaveBeenCalled()
     expect(view.queryByTestId('keyed-skill')).toBeNull()
-    expect(view.getByText('Auto review 已拒绝')).toBeTruthy()
+    expect(view.getByText('Rejected by Auto review')).toBeTruthy()
   })
 })

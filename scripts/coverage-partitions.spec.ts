@@ -4,34 +4,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  COVERAGE_FULL_MAP_ENV,
-  COVERAGE_PARTITION_MODE_ENV,
-  COVERAGE_PARTITIONS_ENV,
-  COVERAGE_TEST_TIMEOUT_ENV,
-  CoveragePartitionCoordinator,
-  COVERAGE_SHARD_DIRECTORY,
-  assignWeightedPartitions,
-  collectPartitionDurations,
-  FailedTestCollector,
-  mergeCoverageShards,
-  parseCoverageShard,
-  selectCoverageShardFiles,
-  coverageTestTimeoutOptions,
-  forwardedCoverageArgs,
-  parseCoveragePartitionCount,
-  parseCoverageTestTimeout,
-  parseFileInventory,
-  readFileDurations,
-  writeFileDurations,
-  type CoverageCommand,
-  type CoverageCommandResult,
-  type CoveragePartitionCoordinatorOptions,
-} from './coverage-partitions.ts'
-import {
-  END_OF_LINE_COLUMN,
-  canonicalizeEndOfLineColumns,
-} from './coverage-canonical-locations.ts'
+import { COVERAGE_FULL_MAP_ENV, COVERAGE_PARTITION_MODE_ENV, COVERAGE_PARTITIONS_ENV, COVERAGE_TEST_TIMEOUT_ENV, CoveragePartitionCoordinator, COVERAGE_SHARD_DIRECTORY, assignWeightedPartitions, collectPartitionDurations, FailedTestCollector, mergeCoverageShards, parseCoverageShard, selectCoverageShardFiles, coverageTestTimeoutOptions, forwardedCoverageArgs, parseCoveragePartitionCount, parseCoverageTestTimeout, parseFileInventory, readFileDurations, writeFileDurations, type CoverageCommand, type CoverageCommandResult, type CoveragePartitionCoordinatorOptions } from './coverage-partitions.ts'
+import { END_OF_LINE_COLUMN, canonicalizeEndOfLineColumns } from './coverage-canonical-locations.ts'
 
 const passed: CoverageCommandResult = { exitCode: 0, signalCode: null }
 

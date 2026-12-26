@@ -12,17 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm'
-import {
-  KinetickHarness,
-  HarnessClient,
-  HarnessSession,
-  JsonRpcResponseError,
-  RequestTimeoutError,
-  SdkProtocolError,
-  TransportClosedError,
-  type HarnessNotification,
-  type SdkPromptContentBlock,
-} from '../src/index.ts'
+import { KinetickHarness, HarnessClient, HarnessSession, JsonRpcResponseError, RequestTimeoutError, SdkProtocolError, TransportClosedError, type HarnessNotification, type SdkPromptContentBlock } from '../src/index.ts'
 import { createProcessKinetickHarness, finalResponse } from '../src/api.ts'
 import { createProcessHarnessClient, normalizeInput } from '../src/client.ts'
 import type { RuntimeProcessOptions } from '../src/launch.ts'

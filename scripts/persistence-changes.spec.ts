@@ -10,15 +10,7 @@ import type { PersistenceRoot, PersistenceSchemaInventory, SchemaNode, SchemaPro
 import { extractPersistenceSchema } from './persistence-schema.ts'
 import { persistenceCatalogArtifacts } from './gen-persistence-catalog.ts'
 import { createPersistenceFinalizationCheckpoint, loadPersistenceFinalization } from './persistence-finalization.ts'
-import {
-  classifyPersistenceChange,
-  loadPersistenceHistory,
-  parseHistoricalPersistenceSnapshot,
-  parsePersistenceSnapshot,
-  runPersistenceChanges as executePersistenceChanges,
-  validatePersistenceHistory,
-  verifyPersistenceChanges,
-} from './persistence-changes.ts'
+import { classifyPersistenceChange, loadPersistenceHistory, parseHistoricalPersistenceSnapshot, parsePersistenceSnapshot, runPersistenceChanges as executePersistenceChanges, validatePersistenceHistory, verifyPersistenceChanges } from './persistence-changes.ts'
 import type { PersistenceChangeRecord, PersistenceHistoryEntry, PersistenceTypeChange } from './persistence-changes.ts'
 
 function runPersistenceChanges(
@@ -35,7 +27,7 @@ function jsonResult(source: string): { ok: boolean; files: readonly string[] } {
 
 const AUTHORED_PROSE = {
   en: { summary: 'Adds optional metadata.', compatibility: 'Readers may omit the metadata.', verification: 'The focused tests passed.' },
-  zh: { summary: '添加可选元数据。', compatibility: '读取方可省略元数据。', verification: '定向测试通过。' },
+  zh: { summary: 'Addoptional metaData。', compatibility: 'ReadMay be omittedData。', verification: 'TargetedTestsPassed。' },
 }
 
 function proseFile(root: string): string {

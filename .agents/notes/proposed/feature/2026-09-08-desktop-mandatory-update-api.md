@@ -78,8 +78,8 @@ This means the current client does not require a mandatory update, not that its 
   "msg": "Client version too low",
   "data": {
     "show_content": {
-      "title": "请更新 DeepSeek Harness",
-      "detail": "当前版本已停止支持，请下载并安装新版本。"
+      "title": "Please Updated DeepSeek Harness",
+      "detail": "Current version no longer supports it. Please download and install the update."
     },
     "desktop_app_link": "https://example.com/harness/download"
   }

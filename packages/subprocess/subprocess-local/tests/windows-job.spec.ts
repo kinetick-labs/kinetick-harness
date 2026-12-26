@@ -2,10 +2,7 @@ import { EventEmitter } from 'node:events'
 import { fstatSync } from 'node:fs'
 import { PassThrough } from 'node:stream'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  launchWindowsJob,
-  probeWindowsJob,
-} from '../src/windows-job.ts'
+import { launchWindowsJob, probeWindowsJob } from '../src/windows-job.ts'
 import { bindManagedProcess } from '../src/spawn.ts'
 
 class FakeChild extends EventEmitter {

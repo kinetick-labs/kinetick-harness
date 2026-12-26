@@ -7,11 +7,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  collectEvents as collectEventsWithPolicy,
-  collectServices as collectServicesWithPolicy,
-  renderPageRegion,
-} from '../src/cordis-catalog.ts'
+import { collectEvents as collectEventsWithPolicy, collectServices as collectServicesWithPolicy, renderPageRegion } from '../src/cordis-catalog.ts'
 import type {
   CordisCatalogPolicy,
   EventEntry,

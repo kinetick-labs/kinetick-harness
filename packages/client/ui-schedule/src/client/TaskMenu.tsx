@@ -10,9 +10,7 @@ import { useCallback, useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import clsx from 'clsx'
-import {
-  IconCheckOutlineRegular, isMobileDevice, useDismissOnOutsidePointer,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, isMobileDevice, useDismissOnOutsidePointer } from '@kinetick-labs/kh-client-ui-primitives/client'
 import css from './TaskMenu.module.css'
 
 /** Selectable row of a {@link TaskMenu}. */

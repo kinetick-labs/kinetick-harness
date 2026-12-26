@@ -1,13 +1,6 @@
 /** Browser wire client: Remote transport and connection generations. */
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  ConnectionController,
-  type ConnectionRecoveryConfig,
-  type ConnectionGeneration,
-  type ConnectionGenerationSource,
-  type ConnectionSinks,
-  type ConnectionState,
-} from './connection.ts'
+import { ConnectionController, type ConnectionRecoveryConfig, type ConnectionGeneration, type ConnectionGenerationSource, type ConnectionSinks, type ConnectionState } from './connection.ts'
 import { createWebConnectionRpc, type RpcFetch, type RpcStreamOpen } from './rpc.ts'
 import { isLoopbackHostname } from '../loopback-hostname.ts'
 import type { ClientConnectionRpc } from '../rpc.ts'

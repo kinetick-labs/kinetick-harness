@@ -134,22 +134,22 @@ const sharedTheme: Pick<DefaultTheme.Config, 'search' | 'socialLinks' | 'editLin
         root: {
           translations: {
             button: {
-              buttonText: '搜索文档',
-              buttonAriaLabel: '搜索文档',
+              buttonText: 'Searchdocument',
+              buttonAriaLabel: 'Searchdocument',
             },
             modal: {
-              displayDetails: '显示详细列表',
-              resetButtonTitle: '清除搜索',
-              backButtonTitle: '关闭搜索',
-              noResultsText: '未找到相关结果',
+              displayDetails: 'DisplayDetailedcolumnTable',
+              resetButtonTitle: 'Clear search',
+              backButtonTitle: 'CloseSearch',
+              noResultsText: 'Not foundRelatedResult',
               footer: {
-                selectText: '选择',
-                selectKeyAriaLabel: '回车键',
-                navigateText: '切换',
-                navigateUpKeyAriaLabel: '上方向键',
-                navigateDownKeyAriaLabel: '下方向键',
-                closeText: '关闭',
-                closeKeyAriaLabel: 'Esc 键',
+                selectText: 'Select',
+                selectKeyAriaLabel: 'enterKey',
+                navigateText: 'Switch',
+                navigateUpKeyAriaLabel: 'upwardKey',
+                navigateDownKeyAriaLabel: 'downwardKey',
+                closeText: 'Close',
+                closeKeyAriaLabel: 'Esc Key',
               },
             },
           },
@@ -167,7 +167,7 @@ const sharedTheme: Pick<DefaultTheme.Config, 'search' | 'socialLinks' | 'editLin
       if (typeof editSource !== 'string') throw new Error('Projected documentation page has no editSource frontmatter.')
       return `https://github.com/kinetick-labs/KinetickHarness/edit/master/${editSource}`
     },
-    text: '在 GitHub 上编辑此页',
+    text: 'in GitHub UpEditthis page',
   },
 }
 

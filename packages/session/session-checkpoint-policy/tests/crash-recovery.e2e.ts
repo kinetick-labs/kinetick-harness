@@ -5,10 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { Context } from '@deepseek-ai/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  type SessionId, TOOL_OUTCOME_UNKNOWN, interruptedTurnClosers,
-  type SessionEvent,
-} from '@kinetick-labs/kh-session'
+import { type SessionId, TOOL_OUTCOME_UNKNOWN, interruptedTurnClosers, type SessionEvent } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { brandString } from '@kinetick-labs/kh-brand'

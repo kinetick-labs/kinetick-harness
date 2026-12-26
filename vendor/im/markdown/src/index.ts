@@ -19,8 +19,8 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import type { ModeTypes, RenderContext } from '@deepseek-ai/cordis-plugin-im-core'
-import { type Element, h, isPhrasingContainer } from '@deepseek-ai/satori-element'
-import { fromMarkdown, settledMarkdown } from './convert.ts'
+import {type Element, h, isPhrasingContainer} from '@deepseek-ai/satori-element'
+import {fromMarkdown, settledMarkdown} from './convert.ts'
 
 export { fromMarkdown, settledMarkdown } from './convert.ts'
 

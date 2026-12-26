@@ -6,12 +6,7 @@ import { createScope } from '@kinetick-labs/kh-scope'
 import type { ToolDefinition } from '@kinetick-labs/kh-tools'
 import { READ_ONLY_FORK_CEILING, type ForkCeiling } from '../src/host/fork-policy.ts'
 import { SHARED_TOOL_PROFILES, sharedToolNames } from '../src/host/shared-tools.ts'
-import {
-  installForkEnforcement,
-  installHostForkEnforcement,
-  installSourceSessionAccess,
-  preflightForkChild,
-} from '../src/host/fork-enforcement.ts'
+import { installForkEnforcement, installHostForkEnforcement, installSourceSessionAccess, preflightForkChild } from '../src/host/fork-enforcement.ts'
 import type { ForkEnforcementFailure } from '../src/host/fork-enforcement.ts'
 import { denial, outsideDenial } from './fork-denial.ts'
 import type { ForkToolDenial } from '../src/host/fork-errors.ts'

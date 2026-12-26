@@ -33,7 +33,7 @@ const VIEWER = { providerId: 'feishu', tenantId: 'tenant-a', subjectId: 'ou_view
  * makes the two processes' snapshots overlap, which is the interleaving the registry has to survive.
  */
 const WRITER_SOURCE = `
-import { ForkRegistry } from ${JSON.stringify(SOURCE)}
+import {ForkRegistry} from ${JSON.stringify(SOURCE)}
 
 const [file, role] = process.argv.slice(2)
 const registry = new ForkRegistry(file)

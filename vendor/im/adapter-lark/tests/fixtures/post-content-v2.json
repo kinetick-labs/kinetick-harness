@@ -17,7 +17,7 @@
       "chat_type": "group",
       "message_type": "post",
       "create_time": "1700000015000",
-      "content": "{\"title\":\"日报\",\"content_v2\":[[{\"tag\":\"md\",\"text\":\"## 进展\\n- 完成 A\\n- 完成 B\"}],[{\"tag\":\"text\",\"text\":\"行内 \"},{\"tag\":\"md\",\"text\":\"**重点**\"}]]}"
+      "content": "{\"title\":\"Daily Report\",\"content_v2\":[[{\"tag\":\"md\",\"text\":\"## Progress\\n- Done A\\n- Done B\"}],[{\"tag\":\"text\",\"text\":\"inline \"},{\"tag\":\"md\",\"text\":\"**Key point**\"}]]}"
     }
   }
 }

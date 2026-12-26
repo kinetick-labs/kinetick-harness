@@ -75,7 +75,7 @@ describe('WorktreeNameDialog rules', () => {
   it('takes the keyboard with the caret after the starting text', () => {
     const d = mount({ initial: 'kh-fix', named: true })
     expect(document.activeElement).toBe(d.field())
-    expect(d.field().selectionStart).toBe(7)
+    expect(d.field().selectionStart).toBe(6)
   })
 })
 

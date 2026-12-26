@@ -14,13 +14,7 @@ import type {
   RequestImageAttachment,
   StoredImageAttachment,
 } from '@kinetick-labs/kh-attachment'
-import {
-  IMAGE_ENCODING_QUALITIES,
-  WEBP_ENCODING_EFFORT,
-  encodeFirstWithinLimit,
-  encodingLadder,
-  isExhaustedEncoding,
-} from './encoding.ts'
+import { IMAGE_ENCODING_QUALITIES, WEBP_ENCODING_EFFORT, encodeFirstWithinLimit, encodingLadder, isExhaustedEncoding } from './encoding.ts'
 import { detectImage, encodedAlphaIsCompatible, probeImage } from './image.ts'
 import { requireSharp } from './sharp.ts'
 

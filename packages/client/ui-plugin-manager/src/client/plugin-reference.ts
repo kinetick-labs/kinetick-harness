@@ -5,9 +5,7 @@ import type { InputTriggerSource } from '@kinetick-labs/kh-client-ui-input-trigg
 import type { UserTextRule } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { PluginArtworkDefault } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { LocalizedText } from '@kinetick-labs/kh-package-manifest'
-import {
-  formatPluginMention, isPluginPackageName, nextPluginMention, packageNameOfPluginMention,
-} from '@kinetick-labs/kh-plugin-manager/grammar'
+import { formatPluginMention, isPluginPackageName, nextPluginMention, packageNameOfPluginMention } from '@kinetick-labs/kh-plugin-manager/grammar'
 import { localizedValues } from '@kinetick-labs/kh-util-text-search'
 import type { Translate } from './presentation.ts'
 import { PluginReference } from './PluginReference.tsx'

@@ -4,10 +4,7 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
-import {
-  createUserMessage, createMessage, LlmAdapter,
-  type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type SystemPromptUpdate, type SystemMessage,
-} from '@kinetick-labs/kh-llm'
+import { createUserMessage, createMessage, LlmAdapter, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk, type SystemPromptUpdate, type SystemMessage } from '@kinetick-labs/kh-llm'
 import type { SessionId, Session } from '@kinetick-labs/kh-session'
 import { renderContextSnapshot, renderPrompt } from '@kinetick-labs/kh-system-prompt'
 import type { ToolExecHostService } from '@kinetick-labs/kh-tool-exec-host'

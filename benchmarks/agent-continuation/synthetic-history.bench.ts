@@ -1,13 +1,13 @@
 /** Current-generation benchmark seeds retain the system head across continuation. */
-import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
-import { createSystemMessage } from '@kinetick-labs/kh-llm'
-import { parseSessionLog } from '@kinetick-labs/kh-llm-replay'
-import { brandString } from '@kinetick-labs/kh-brand'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
-import { syntheticHistory as browserHistory } from '../long-session-browser/synthetic-history.ts'
-import { syntheticHistory } from './workload.ts'
+import {expect, it, onTestFinished} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
+import {createUnpublishedSession, MemorySessionDataService} from '@kinetick-labs/kh-agent-loop-testkit'
+import {createSystemMessage} from '@kinetick-labs/kh-llm'
+import {parseSessionLog} from '@kinetick-labs/kh-llm-replay'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {type SessionId, SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
+import {syntheticHistory as browserHistory} from '../long-session-browser/synthetic-history.ts'
+import {syntheticHistory} from './workload.ts'
 
 const header = { type: 'session', version: SESSION_FORMAT_VERSION, id: 'benchmark-seed-check', createdAt: 1_700_000_000_000, cwd: '/bench', isSeeded: false, delegationDepth: 0 }
 

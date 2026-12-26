@@ -28,12 +28,8 @@ import type { SessionHeader } from '@kinetick-labs/kh-session'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { ProjectionDefinition } from '@kinetick-labs/kh-session-projection'
 import Storage from '@kinetick-labs/kh-storage'
-import {
-  apply as storageJsonApply, Config as storageJsonConfig, inject as storageJsonInject, name as storageJsonName,
-} from '@kinetick-labs/kh-storage-json'
-import {
-  apply as storageDomainApply, Config as storageDomainConfig, inject as storageDomainInject, name as storageDomainName,
-} from '@kinetick-labs/kh-storage-domain'
+import { apply as storageJsonApply, Config as storageJsonConfig, inject as storageJsonInject, name as storageJsonName } from '@kinetick-labs/kh-storage-json'
+import { apply as storageDomainApply, Config as storageDomainConfig, inject as storageDomainInject, name as storageDomainName } from '@kinetick-labs/kh-storage-domain'
 import SessionProjectionCache from '../src/index.ts'
 import { checkpointRecord, projectionCacheDomainSpec } from '../src/spec.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -136,7 +132,7 @@ async function placeDoc(root: string, id: string, name: string): Promise<Fixture
  */
 async function assertRewrite(ctx: Context, root: string, id: SessionId): Promise<void> {
   const session = await createLiveSession(ctx, { id })
-  session.append('fixtures-test/set-title', { title: '重写标题' })
+  session.append('fixtures-test/set-title', { title: 'Rewrite title' })
   await ctx.sessionProjectionCache.write(session)
   const path = join(root, projectionCacheDomainSpec.name, 'sessions', `${id}.json`)
   const doc = JSON.parse(await readFile(path, 'utf8')) as FixtureDoc
@@ -146,7 +142,7 @@ async function assertRewrite(ctx: Context, root: string, id: SessionId): Promise
     isSeeded: false,
     inheritedEventCount: 0,
   })
-  expect(doc.record.rows['title']?.val).toBe('重写标题')
+  expect(doc.record.rows['title']?.val).toBe('Rewrite title')
 }
 
 afterEach(async () => {

@@ -1,12 +1,7 @@
 /** Unprefixed and legacy prefixed package names keep experimental isolation and persisted record namespaces. */
 
 import { describe, expect, it } from 'vitest'
-import {
-  EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS,
-  experimentalPackageRecordNamespace,
-  hasExperimentalPackageReference,
-  isExperimentalPackageName,
-} from './experimental-package-policy.ts'
+import { EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS, experimentalPackageRecordNamespace, hasExperimentalPackageReference, isExperimentalPackageName } from './experimental-package-policy.ts'
 
 const names = Object.values(EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS)
 
@@ -20,7 +15,7 @@ describe('experimental package identities', () => {
   })
 
   it.each(names)('does not extend the unprefixed name %s to another package', (name) => {
-    for (const reference of [`${name}-unrelated`, `other-${name}`, name.replace('@deepseek-ai/', '@other/')]) {
+    for (const reference of [`${name}-unrelated`, `other-${name}`, name.replace('@kinetick-labs/', '@other/')]) {
       expect(isExperimentalPackageName(reference)).toBe(false)
       expect(hasExperimentalPackageReference(reference)).toBe(false)
       expect(experimentalPackageRecordNamespace(reference)).toBeUndefined()

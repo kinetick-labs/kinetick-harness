@@ -1,10 +1,10 @@
 /** Compiled synthetic model for the shipped sdk-minimal profile; tools remain production plugins. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@kinetick-labs/kh-brand'
-import { LlmAdapter, type ToolCallId } from '@kinetick-labs/kh-llm'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {LlmAdapter, type ToolCallId} from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@kinetick-labs/kh-llm'
-import { response, WORKLOAD } from './workload.ts'
+import {response, WORKLOAD} from './workload.ts'
 
 class ProfileAdapter extends LlmAdapter {
   private requests = 0

@@ -8,13 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import sharp from 'sharp'
 import type { ImageAttachmentLimits } from '@kinetick-labs/kh-attachment'
 import type { NormalizationPolicy } from '../src/normalization.ts'
-import {
-  commitPreparedImageFile,
-  prepareImageFile,
-  publishImmutableObject,
-  readImageFile,
-  saveImageFile,
-} from '../src/store.ts'
+import { commitPreparedImageFile, prepareImageFile, publishImmutableObject, readImageFile, saveImageFile } from '../src/store.ts'
 
 const fsControl = vi.hoisted(() => ({
   readSignals: [] as AbortSignal[],

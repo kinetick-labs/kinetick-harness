@@ -48,7 +48,7 @@ import { checkpointRowsOf, createLiveSession } from '@kinetick-labs/kh-agent-loo
  * `api graphql` answers the head lookup and snapshot queries.
  */
 const FAKE_GH = String.raw`
-import { appendFileSync } from 'node:fs'
+import {appendFileSync} from 'node:fs'
 const args = process.argv.slice(2)
 appendFileSync(new URL('./gh.log', import.meta.url), JSON.stringify(args) + '\n')
 const reply = (data) => { process.stdout.write(JSON.stringify({ data })); process.exit(0) }
@@ -137,7 +137,7 @@ reply(data)
  * pipeline passed, and other \`api\` paths with an empty list.
  */
 const FAKE_GLAB = String.raw`
-import { appendFileSync, readFileSync } from 'node:fs'
+import {appendFileSync, readFileSync} from 'node:fs'
 const args = process.argv.slice(2)
 appendFileSync(new URL('./glab.log', import.meta.url), JSON.stringify(args) + '\n')
 if (args[0] === 'mr' && args[1] === 'create') {

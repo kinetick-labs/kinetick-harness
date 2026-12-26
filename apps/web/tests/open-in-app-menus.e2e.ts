@@ -5,9 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, webkit, type Browser, type BrowserContext, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
-import {
-  captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 
 const FIRST = 'open-app-menu-foreground'
 const OTHER = 'open-app-menu-background'

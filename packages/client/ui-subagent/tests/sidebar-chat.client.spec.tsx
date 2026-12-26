@@ -12,10 +12,7 @@ import type { ConversationViewsProps } from '@kinetick-labs/kh-client-ui-convers
 import type { SidebarRightTabDefinition } from '@kinetick-labs/kh-client-ui-sidebar-right/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
-import {
-  ConversationSlotPanel, FixedChatConversationView, parseSubagentChatAddress,
-  registerSidebarChat, sessionChatAddress, subagentChatAddress, SUBAGENT_CHAT_ID, type SidebarChatTabProps,
-} from '../src/client/sidebar-chat/index.tsx'
+import { ConversationSlotPanel, FixedChatConversationView, parseSubagentChatAddress, registerSidebarChat, sessionChatAddress, subagentChatAddress, SUBAGENT_CHAT_ID, type SidebarChatTabProps } from '../src/client/sidebar-chat/index.tsx'
 import { SidebarChatTab } from '../src/client/sidebar-chat/index.tsx'
 
 const PARENT = 'parent/a' as SessionId

@@ -15,23 +15,7 @@ import { join, resolve } from 'node:path'
 import { execa } from 'execa'
 import { getKhRuntimeVersion } from '../packages/boot/app-boot/src/plugin-compatibility.ts'
 import { generateOfficialBundleCatalog } from './gen-official-bundle-catalog.ts'
-import {
-  REGISTRY_MANIFEST_FILE,
-  REGISTRY_OUTPUT_ROOT,
-  createRegistryManifest,
-  hostPlatform,
-  packBundleArtifacts,
-  pnpmInvocationFor,
-  readReleaseMembers,
-  readWorkspacePackages,
-  selectBundleDependencies,
-  sourceEvidence,
-  startBundleRegistry,
-  verifyBuiltBundles,
-  verifyReleaseVersions,
-  writeRegistryManifest,
-  type BundleArtifact,
-} from './local-bundle-registry.ts'
+import { REGISTRY_MANIFEST_FILE, REGISTRY_OUTPUT_ROOT, createRegistryManifest, hostPlatform, packBundleArtifacts, pnpmInvocationFor, readReleaseMembers, readWorkspacePackages, selectBundleDependencies, sourceEvidence, startBundleRegistry, verifyBuiltBundles, verifyReleaseVersions, writeRegistryManifest, type BundleArtifact } from './local-bundle-registry.ts'
 
 /** The preparation step a signal stopped, so the failure is not reported as a command's. */
 class Interrupted extends Error {

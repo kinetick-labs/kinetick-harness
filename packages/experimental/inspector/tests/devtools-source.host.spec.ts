@@ -4,12 +4,7 @@ import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import { imagesModule } from '../scripts/devtools/inputs.ts'
-import {
-  configureCodeMirrorBrowser,
-  configureHostPerformanceSource,
-  cssTextModule,
-  restoreModuleUrls,
-} from '../scripts/devtools/source.ts'
+import { configureCodeMirrorBrowser, configureHostPerformanceSource, cssTextModule, restoreModuleUrls } from '../scripts/devtools/source.ts'
 
 const timelinePath = 'panels/timeline/TimelinePanel.ts'
 const frontend = new URL('../node_modules/chrome-devtools-frontend/front_end/', import.meta.url)

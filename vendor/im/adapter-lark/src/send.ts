@@ -36,13 +36,11 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/send
  */
 
-import {
-  PlatformError, type MessageHandle, type SendContext, type SentPart, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { isDict, type LarkChatKind, type LarkReferrer } from './api/events.ts'
+import {PlatformError, type MessageHandle, type SendContext, type SentPart, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {isDict, type LarkChatKind, type LarkReferrer} from './api/events.ts'
 import type { LarkReceiveIdType } from './api/client.ts'
 import type { LarkBot } from './bot.ts'
-import { idempotencyUuid } from './modes/shared.ts'
+import {idempotencyUuid} from './modes/shared.ts'
 
 /** One serialized platform message as this stage receives it. */
 export interface LarkPayload {

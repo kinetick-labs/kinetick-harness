@@ -3,15 +3,7 @@ import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry, { agentEvents } from '@kinetick-labs/kh-agent'
 import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import {
-  checkpointRowsOf,
-  createUnpublishedSession,
-  MemorySessionDataService,
-  mountAgentLoopTestDependencies,
-  restoreCheckpoint,
-  unsupportedInbox,
-  unsupportedModel,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
@@ -25,11 +17,7 @@ import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import * as ToolTodo from '@kinetick-labs/kh-tool-todo'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
-import {
-  MockAdapter,
-  textResponse,
-  toolCallResponse,
-} from '../../../core/agent-loop/tests/mock-adapter.ts'
+import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
 const REMINDER_PREFIX = [
   '<system-reminder>',
@@ -358,7 +346,7 @@ describe('Todo update reminder scheduling', () => {
       { content: 'just finished', status: 'completed' },
       { content: 'working now', status: 'in_progress' },
       { content: 'next', status: 'pending' },
-      { content: '界'.repeat(100), status: 'pending' },
+      { content: 'field'.repeat(100), status: 'pending' },
     ] })
     appendAssistant(session, 1)
 
@@ -407,7 +395,7 @@ describe('Todo update reminder scheduling', () => {
     const session = await createUnpublishedSession(ctx, { id: SessionId('no-completed-boundary') })
     session.append('todo/write', { todos: [
       { content: 'working now', status: 'in_progress' },
-      { content: '界'.repeat(100), status: 'pending' },
+      { content: 'field'.repeat(100), status: 'pending' },
     ] })
     appendAssistant(session, 1)
 
@@ -435,7 +423,7 @@ describe('Todo update reminder scheduling', () => {
       { content: 'earlier', status: 'completed' },
       { content: 'just finished', status: 'completed' },
       { content: 'working now', status: 'in_progress' },
-      { content: '界'.repeat(100), status: 'pending' },
+      { content: 'field'.repeat(100), status: 'pending' },
     ] })
     appendAssistant(session, 1)
 
@@ -451,7 +439,7 @@ describe('Todo update reminder scheduling', () => {
     const ctx = await directHarness({ enabled: true, intervalSteps: 1, maxReminderChars })
     const session = await createUnpublishedSession(ctx, { id: SessionId('minimum-limit') })
     session.append('todo/write', { todos: [
-      { content: '界'.repeat(100), status: 'in_progress' },
+      { content: 'field'.repeat(100), status: 'in_progress' },
     ] })
     appendAssistant(session, 1)
 

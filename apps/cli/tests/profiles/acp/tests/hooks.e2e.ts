@@ -4,11 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
-import {
-  launchAcpTestAgent,
-  type AgentUnderTest,
-  type LaunchedAcpTestAgent,
-} from '@kinetick-labs/kh-session-snapshot'
+import { launchAcpTestAgent, type AgentUnderTest, type LaunchedAcpTestAgent } from '@kinetick-labs/kh-session-snapshot'
 import { cleanupAcpExampleTest } from './cleanup.ts'
 
 /**

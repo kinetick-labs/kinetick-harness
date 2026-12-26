@@ -1,16 +1,7 @@
 /** Common browser chrome; a presentation adapter attaches the page inside its content container. */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { SyntheticEvent, ReactNode } from 'react'
-import {
-  Button,
-  IconChevronLeftOutlineRegular,
-  IconChevronRightOutlineRegular,
-  IconLinkOutlineRegular,
-  IconRefreshOutlineRegular, Tooltip,
-  IconRightUpOutlineRegular,
-  SHIELD_OUTLINE_PATH,
-  ICON_REGULAR_STROKE,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconLinkOutlineRegular, IconRefreshOutlineRegular, Tooltip, IconRightUpOutlineRegular, SHIELD_OUTLINE_PATH, ICON_REGULAR_STROKE } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { BrowserInjected } from '../browser/BrowserController.ts'
 import { emptyBrowserFrame } from '../browser/BrowserFrame.ts'

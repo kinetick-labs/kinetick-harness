@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  LIVESHARE_CAPABILITIES,
-  LIVESHARE_OWNER_PLATFORMS,
-  LIVESHARE_PROTOCOL_VERSION,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { LIVESHARE_CAPABILITIES, LIVESHARE_OWNER_PLATFORMS, LIVESHARE_PROTOCOL_VERSION } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { registrationUrl } from '../src/owner-gateway/registration-url.ts'
 import type { TunnelShareSpec } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 

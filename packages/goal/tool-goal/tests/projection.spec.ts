@@ -7,21 +7,13 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@kinetick-labs/kh-agent'
-import {
-  checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { GoalId } from '@kinetick-labs/kh-goal/types'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed, MessageSource } from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionEvent,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionEvent, type SessionId, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore, { type Session } from '@kinetick-labs/kh-session-store'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'

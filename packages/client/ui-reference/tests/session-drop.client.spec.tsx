@@ -9,12 +9,9 @@ import { SessionInputShell } from '@kinetick-labs/kh-client-ui-conversation/src/
 import { createDocumentPortal } from '@kinetick-labs/kh-client-ui-renderer/src/client/document-portal.tsx'
 import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import { en, zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 import { registerSessionDrop, trackSessionDrops } from '../src/client/session-drop.ts'
-import {
-  ComposerDrop, SessionDropZone,
-  type ComposerDropInjected, type ComposerDropProps, type SessionDrag, type SessionDropZoneInjected, type SessionDropZoneProps,
-} from '../src/client/SessionDrop.tsx'
+import { ComposerDrop, SessionDropZone, type ComposerDropInjected, type ComposerDropProps, type SessionDrag, type SessionDropZoneInjected, type SessionDropZoneProps } from '../src/client/SessionDrop.tsx'
 
 /** The renderer's portal into this test document, as a mounted Slot receives it. */
 const Portal = createDocumentPortal(document)
@@ -219,7 +216,7 @@ describe('Session drop registration', () => {
     onTestFinished(() => runtime.dispose())
     const locale = new LocaleRuntime(runtime.ctx)
     runtime.ctx.provide('locale', locale)
-    runtime.ctx.effect(() => locale.register('reference', { en, zh }))
+    runtime.ctx.effect(() => locale.register('reference', { en }))
     locale.setLocale('en')
     await runtime.declare({
       'conversation.input.overlay': { kind: 'list', scope: 'session' },

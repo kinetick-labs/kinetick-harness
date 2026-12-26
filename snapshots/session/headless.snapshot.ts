@@ -1,61 +1,23 @@
 /** Recorded-session replay through the shipped headless `kh` profile. */
 
-import { startHttpMcpFixture } from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
-import { chmod, cp, copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, utimes, writeFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
-import { spawnSync } from 'node:child_process'
-import { tmpdir } from 'node:os'
-import { basename, delimiter, dirname, isAbsolute, join, relative, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
+import {startHttpMcpFixture} from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
+import {chmod, cp, copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, utimes, writeFile} from 'node:fs/promises'
+import {existsSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {basename, delimiter, dirname, isAbsolute, join, relative, sep} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {describe, expect, it} from 'vitest'
 import ts from 'typescript'
-import { deriveEventMessage, SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
-import { foldSurface } from '@kinetick-labs/kh-session-store'
-import { releasedV0SessionFormatCodec } from '@kinetick-labs/kh-session-format-v0-to-v1'
+import {deriveEventMessage, SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
+import {foldSurface} from '@kinetick-labs/kh-session-store'
+import {releasedV0SessionFormatCodec} from '@kinetick-labs/kh-session-format-v0-to-v1'
 import type { SessionFormatEvent, SessionFormatMigrationContext } from '@kinetick-labs/kh-session-format'
-import { assertWorkspaceOutsideTemp, outsideTempWorkspaceParent } from '../../scripts/snapshot-workspace-parent.ts'
-import {
-  assertPersistedSessionVersion,
-  assertSessionFixtureVersion,
-  captureExpectedWorkspaceSnapshot,
-  captureWorkspaceSnapshot,
-  fixtureContext,
-  formatSystemPromptSnapshot,
-  formatToolSchemasSnapshot,
-  latestPersistedSessionPaths,
-  materializeProfilePatch,
-  normalizeSessionSnapshots,
-  normalizedHeaders,
-  normalizedSystemPrompts,
-  normalizedToolSchemas,
-  parseSnapshotManifest,
-  parseSessionFixtureName,
-  parseToolSchemasSnapshot,
-  redactSessionSnapshotIds,
-  refreshFixtureReplacements,
-  REPLAY_CREDENTIAL_ENV,
-  restorePinnedToolSchemas,
-  scrubSessionSnapshot,
-  scrubSystemPrompts,
-  scrubToolSchemas,
-  sessionFixtureName,
-  systemPromptPrecedesRequests,
-  sessionFixtureNames,
-  sessionHeaderVersion,
-  writerSnapshotName,
-  snapshotSpillRoot,
-  stabilizeFixtureMessageIds,
-  stabilizeRefreshLog,
-  tokenizeSessionFixtureCwd,
-  writesCurrentSessionFixtures,
-  type HarvestedLog,
-  type NormalizeContext,
-  type SnapshotManifest,
-  type WorkspaceSnapshotEntry,
-} from '@kinetick-labs/kh-session-snapshot'
-import { LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleMode, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
-import { resolvePwshPath } from '@kinetick-labs/kh-pwsh-local'
-import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
+import {assertWorkspaceOutsideTemp, outsideTempWorkspaceParent} from '../../scripts/snapshot-workspace-parent.ts'
+import {assertPersistedSessionVersion, assertSessionFixtureVersion, captureExpectedWorkspaceSnapshot, captureWorkspaceSnapshot, fixtureContext, formatSystemPromptSnapshot, formatToolSchemasSnapshot, latestPersistedSessionPaths, materializeProfilePatch, normalizeSessionSnapshots, normalizedHeaders, normalizedSystemPrompts, normalizedToolSchemas, parseSnapshotManifest, parseSessionFixtureName, parseToolSchemasSnapshot, redactSessionSnapshotIds, refreshFixtureReplacements, REPLAY_CREDENTIAL_ENV, restorePinnedToolSchemas, scrubSessionSnapshot, scrubSystemPrompts, scrubToolSchemas, sessionFixtureName, systemPromptPrecedesRequests, sessionFixtureNames, sessionHeaderVersion, writerSnapshotName, snapshotSpillRoot, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd, writesCurrentSessionFixtures, type HarvestedLog, type NormalizeContext, type SnapshotManifest, type WorkspaceSnapshotEntry} from '@kinetick-labs/kh-session-snapshot'
+import {LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleMode, runLoaderSmoke} from '@kinetick-labs/kh-loader-smoke'
+import {resolvePwshPath} from '@kinetick-labs/kh-pwsh-local'
+import {parseSessionLog, prepareSessionSnapshotFixtureForComparison} from '@kinetick-labs/kh-llm-replay'
 
 const repoRoot = fileURLToPath(new URL('../../', import.meta.url))
 const snapshotsRoot = fileURLToPath(new URL('./', import.meta.url))

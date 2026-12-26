@@ -8,18 +8,11 @@
 
 import { useCallback, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, Menu,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, Menu } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ChangeRequestCheck, ChangeRequestReviewer, ChangeRequestSnapshot } from '@kinetick-labs/kh-experimental-forge/types'
-import {
-  ChangesRow, FinishedRow, MergeStateRow, reviewOutcome, type ChangeRequestActions,
-} from '../ChangeRequestCard.tsx'
-import {
-  checkGroups, ChecksReadStatus, checksValue, checkTime, IssuesRow, rerunOf, ReviewerLine, ReviewerSearch, reviewersToAskAgain,
-  ReviewRequestItems, useBusy, useCompleteChecks,
-} from '../ChangeRequestOverview.tsx'
+import { ChangesRow, FinishedRow, MergeStateRow, reviewOutcome, type ChangeRequestActions } from '../ChangeRequestCard.tsx'
+import { checkGroups, ChecksReadStatus, checksValue, checkTime, IssuesRow, rerunOf, ReviewerLine, ReviewerSearch, reviewersToAskAgain, ReviewRequestItems, useBusy, useCompleteChecks } from '../ChangeRequestOverview.tsx'
 import { CheckGlyph } from '../glyphs.tsx'
 import type { NS } from '../locales.ts'
 import { checkCounts, type ChangeRequestEntry } from '../status.ts'

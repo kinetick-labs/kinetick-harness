@@ -9,10 +9,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, onTes
 import type { AccountView } from '@kinetick-labs/kh-deepseek-account/types'
 import type {} from '@kinetick-labs/kh-deepseek-account'
 import type {} from '@kinetick-labs/kh-api-session-controller'
-import {
-  compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole,
-  webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
 const SEED = fileURLToPath(new URL('../../../snapshots/web/seeded-history/session.v3.jsonl', import.meta.url))

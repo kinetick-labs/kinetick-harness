@@ -4,20 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import yaml from 'js-yaml'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  assertClientBuildEnvironment,
-  clientBuildEnvironmentDefines,
-  clientBuildProcessEnvironment,
-  clientBuildValueDefines,
-  officialClientBuildEnvironment,
-  readClientBuildRecord,
-  repositoryClientBuildEnvironment,
-  repositoryCommitHash,
-  repositoryGitDirty,
-  repositoryVersion,
-  resolveClientBuildEnvironment,
-  writeClientBuildRecord,
-} from './client-build-environment.ts'
+import { assertClientBuildEnvironment, clientBuildEnvironmentDefines, clientBuildProcessEnvironment, clientBuildValueDefines, officialClientBuildEnvironment, readClientBuildRecord, repositoryClientBuildEnvironment, repositoryCommitHash, repositoryGitDirty, repositoryVersion, resolveClientBuildEnvironment, writeClientBuildRecord } from './client-build-environment.ts'
 import { clientBundle } from '../packages/client/tsdown.client.ts'
 
 const root = resolve(import.meta.dirname, '..')

@@ -5,9 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CodeHighlighter } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ForgeDiffHunk } from '../src/types.ts'
 import { hunkRows } from '../src/client/diff-rows.ts'
-import {
-  contextSpans, HIGHLIGHT_CONTEXT_LINES, oldSideLines, runKey, sideRun, useContextHighlight, type FileSides, type SideRun,
-} from '../src/client/highlight-context.ts'
+import { contextSpans, HIGHLIGHT_CONTEXT_LINES, oldSideLines, runKey, sideRun, useContextHighlight, type FileSides, type SideRun } from '../src/client/highlight-context.ts'
 
 /** New side of a file whose hunks change lines 3–5 and delete one line after line 10. */
 const NEW_SIDE = ['a1', 'a2', 'a3', 'y', 'z', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 't12', 't13']

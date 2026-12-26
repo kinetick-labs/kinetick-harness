@@ -1,11 +1,7 @@
 /** Composer menu grouping, localized labels, descriptions, and icons. */
 import type { ComponentType } from 'react'
 import type { InputTriggerCandidate } from '@kinetick-labs/kh-client-ui-input-trigger/client'
-import {
-  IconCompactOutlineRegular, IconDownloadOutlineRegular,
-  IconGoalOutlineRegular, IconPaperPlaneOutlineRegular, IconPlanOutlineRegular,
-  PermissionIconFullAccessRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCompactOutlineRegular, IconDownloadOutlineRegular, IconGoalOutlineRegular, IconPaperPlaneOutlineRegular, IconPlanOutlineRegular, PermissionIconFullAccessRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { IconProps } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-locale/client'
 import type { CommandDescriptor } from '@kinetick-labs/kh-commands/types'

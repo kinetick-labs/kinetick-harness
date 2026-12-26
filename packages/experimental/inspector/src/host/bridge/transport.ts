@@ -1,13 +1,7 @@
 /** Host-realm observation publisher over a dedicated MessagePort. */
 
 import type { MessagePort } from 'node:worker_threads'
-import {
-  INSPECTOR_PROTOCOL_VERSION,
-  parseWorkerSourceFrame,
-  type SourceCloseFrame,
-  type SourceOpenFrame,
-  type WorkerToSourceFrame,
-} from '../../shared/bridge/messages/observation.ts'
+import { INSPECTOR_PROTOCOL_VERSION, parseWorkerSourceFrame, type SourceCloseFrame, type SourceOpenFrame, type WorkerToSourceFrame } from '../../shared/bridge/messages/observation.ts'
 import { InspectorSourceConnection } from '../../shared/bridge/publisher.ts'
 import { createHostRealmSource } from '../inspection/realm.ts'
 import { HostBridgePublisher } from './publisher.ts'

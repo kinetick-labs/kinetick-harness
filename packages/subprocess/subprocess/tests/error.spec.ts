@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { HarnessError } from '@kinetick-labs/kh-error'
-import {
-  SUBPROCESS_ERROR_CODES,
-  SubprocessError,
-  SubprocessExecutableNotFoundError,
-  subprocessSpawnFailure,
-} from '../src/index.ts'
+import { SUBPROCESS_ERROR_CODES, SubprocessError, SubprocessExecutableNotFoundError, subprocessSpawnFailure } from '../src/index.ts'
 
 describe('SubprocessError', () => {
   it('carries a literal name and a code from the closed list', () => {

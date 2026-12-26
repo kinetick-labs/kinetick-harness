@@ -1,10 +1,10 @@
 /** Live mount of the Telegram adapter: a real bot account, configured from the environment. */
-import { readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
+import {readFileSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { Satori, type Target } from '@deepseek-ai/cordis-plugin-im-core'
+import {Satori, type Target} from '@deepseek-ai/cordis-plugin-im-core'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
 import TelegramBot, {
   Config, type TelegramConfig, type TelegramGrant, type TelegramStateTable, type TelegramStateTables, type TelegramStore,

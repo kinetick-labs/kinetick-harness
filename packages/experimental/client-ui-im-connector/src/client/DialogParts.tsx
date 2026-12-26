@@ -1,10 +1,7 @@
 /** Shared parts of the bot dialogs: the headless card chrome, footer buttons, fields, choice menus and cards. */
 import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  Button, IconChevronDownOutlineRegular, IconCloseOutlineRegular, IconLoadingOutlineRegular, Menu, Modal,
-  type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronDownOutlineRegular, IconCloseOutlineRegular, IconLoadingOutlineRegular, Menu, Modal, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { failureText, type Translate } from './copy.ts'
 import css from './Dialog.module.css'
 

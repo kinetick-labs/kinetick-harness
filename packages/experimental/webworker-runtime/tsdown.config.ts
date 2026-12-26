@@ -1,8 +1,8 @@
-import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'tsdown'
-import { MODULE_PROXIES, MODULE_PROXY_PREFIXES } from './src/module-proxies.ts'
+import {createRequire} from 'node:module'
+import {dirname, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {defineConfig} from 'tsdown'
+import {MODULE_PROXIES, MODULE_PROXY_PREFIXES} from './src/module-proxies.ts'
 
 const here = (relative: string): string => fileURLToPath(new URL(relative, import.meta.url))
 

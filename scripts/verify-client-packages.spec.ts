@@ -4,25 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  collectClientPackageViolations,
-  collectModuleReferences,
-  collectLocalSourceSpecifiers,
-  collectRuntimeLocalSourceSpecifiers,
-  collectRuntimeSourcePackageUses,
-  collectRuntimeSourceSpecifiers,
-  collectSourceAssetSpecifiers,
-  collectSourcePackageUses,
-  collectStylesheetAssetUrls,
-  fixClientPackageManifests,
-  readClientDeclarations,
-  readStylesheetAssetReferences,
-  reusesClientTypes,
-  type ClientDeclaration,
-  type ClientPackage,
-  type ClientPackageFacts,
-  type ModuleReference,
-} from './verify-client-packages.ts'
+import { collectClientPackageViolations, collectModuleReferences, collectLocalSourceSpecifiers, collectRuntimeLocalSourceSpecifiers, collectRuntimeSourcePackageUses, collectRuntimeSourceSpecifiers, collectSourceAssetSpecifiers, collectSourcePackageUses, collectStylesheetAssetUrls, fixClientPackageManifests, readClientDeclarations, readStylesheetAssetReferences, reusesClientTypes, type ClientDeclaration, type ClientPackage, type ClientPackageFacts, type ModuleReference } from './verify-client-packages.ts'
 
 const CORDIS = '@deepseek-ai/cordis'
 const roots: string[] = []
@@ -96,7 +78,7 @@ describe('source package uses', () => {
       "const load = () => import('/src/lazy.ts')",
       "const legacy = require('/src/legacy.ts')",
       "import type { A } from '/src/import-type.ts'",
-      "import { type B } from '/src/import-type-only.ts'",
+      "import {type B} from '/src/import-type-only.ts'",
       "export type { A } from '/src/export-type.ts'",
       "export { type B } from '/src/export-type-only.ts'",
     ].join('\n')
@@ -657,7 +639,7 @@ describe('client-typed package root spelling', () => {
 
   it('reads every module-specifier position and no other string', () => {
     const source = [
-      "import { a } from 'x/import'",
+      "import {a} from 'x/import'",
       "import type { B } from 'x/type-import'",
       "export * from 'x/export'",
       "import legacy = require('x/import-equals')",
@@ -667,7 +649,7 @@ describe('client-typed package root spelling', () => {
       "vi.mock('x/mock', () => ({}))",
       "declare module 'x/augmented' { interface M { k: 1 } }",
       "declare global { namespace N { const s: 'x/not-a-reference' } }",
-      "// import { c } from 'x/comment'",
+      "// import {c} from 'x/comment'",
       "const text = \"from 'x/string'\"",
     ].join('\n')
     expect(collectModuleReferences('fixture.ts', source).map(found => [found.line, found.module, found.kind])).toEqual([

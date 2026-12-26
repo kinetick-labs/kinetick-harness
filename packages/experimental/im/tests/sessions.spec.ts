@@ -2,16 +2,11 @@
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 import { h } from '@deepseek-ai/cordis-plugin-im-core'
 import { SessionId } from '@kinetick-labs/kh-session'
-import {
-  ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImMessage, type ImSessionSpec,
-} from '../src/api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImMessage, type ImSessionSpec } from '../src/api.ts'
 import { ImError } from '../src/error.ts'
 import { sessionIdOf } from '../src/hosting.ts'
 import { deliveryMessageId } from '../src/sessions.ts'
-import {
-  boot, cleanRoots, COMPOSITION, delivery, insertions, messagesDelivery, recovered, storedDeliveryIds,
-  tamperDeliveries, type SessionsHarness,
-} from './support/sessions-harness.ts'
+import { boot, cleanRoots, COMPOSITION, delivery, insertions, messagesDelivery, recovered, storedDeliveryIds, tamperDeliveries, type SessionsHarness } from './support/sessions-harness.ts'
 
 const open: SessionsHarness[] = []
 

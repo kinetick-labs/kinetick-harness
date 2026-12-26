@@ -1,14 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  AnonymousEntries,
-  createScope,
-  NamedEntries,
-  ScopedLayers,
-  type Scope,
-  type ScopeKey,
-  type ScopeLayer,
-} from '@kinetick-labs/kh-scope'
+import { AnonymousEntries, createScope, NamedEntries, ScopedLayers, type Scope, type ScopeKey, type ScopeLayer } from '@kinetick-labs/kh-scope'
 
 class TestLayer implements ScopeLayer {
   readonly named: NamedEntries<number>

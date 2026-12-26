@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest'
-import { MemoryTelegramStore } from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { Long, tl } from '@mtcute/core'
-import { direct, message, mountTelegram, until } from './fixtures/fake.ts'
+import {describe, expect, it, vi} from 'vitest'
+import {MemoryTelegramStore} from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
+import {Long, tl} from '@mtcute/core'
+import {direct, message, mountTelegram, until} from './fixtures/fake.ts'
 
 /** A duck-typed callback query. */
 function query(data: string, id = 77) {

@@ -4,10 +4,7 @@ import type {
 import { describe, expect, it } from 'vitest'
 import { GitLabApi } from '../src/api.ts'
 import type { GlabOutput } from '../src/glab.ts'
-import {
-  AUTO_MERGE_MUTATION, CANDIDATES_QUERY, gitLabReviewerCandidates, REREVIEW_MUTATION, requestGitLabReviews, rerunGitLabChecks,
-  REVIEWERS_QUERY, setGitLabAutoMerge, SET_REVIEWERS_MUTATION, updateGitLabBranch,
-} from '../src/overview.ts'
+import { AUTO_MERGE_MUTATION, CANDIDATES_QUERY, gitLabReviewerCandidates, REREVIEW_MUTATION, requestGitLabReviews, rerunGitLabChecks, REVIEWERS_QUERY, setGitLabAutoMerge, SET_REVIEWERS_MUTATION, updateGitLabBranch } from '../src/overview.ts'
 import { fakeGlab, HOST, json, merge, mrPath, output, sent, sha } from './fixtures.ts'
 
 const signal = new AbortController().signal

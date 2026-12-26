@@ -7,12 +7,7 @@ import { createLiveSession, createUnpublishedSession, MemorySessionDataService }
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
-import { SessionLogOffset,
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  type SessionEvent,
-  type SessionHeader,
-} from '@kinetick-labs/kh-session'
+import { SessionLogOffset, SESSION_FORMAT_VERSION, type SessionId, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface, SessionHeaderMeta } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'

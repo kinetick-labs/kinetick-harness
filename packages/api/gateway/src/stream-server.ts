@@ -5,12 +5,7 @@ import type { Duplex } from 'node:stream'
 import { Deque } from '@kinetick-labs/kh-deque'
 import { RemoteError, remoteErrorOf, type PeerScope, type RemoteUplinkWindow } from '@kinetick-labs/kh-typert-protocol'
 import WebSocket, { WebSocketServer, type RawData } from 'ws'
-import {
-  parseRemoteStreamClientMessage,
-  type RemoteStreamClientMessage,
-  type RemoteStreamFailure,
-  type RemoteStreamServerMessage,
-} from './stream-protocol.ts'
+import { parseRemoteStreamClientMessage, type RemoteStreamClientMessage, type RemoteStreamFailure, type RemoteStreamServerMessage } from './stream-protocol.ts'
 
 /**
  * Open one validated Remote stream for a decoded wire request on behalf of one

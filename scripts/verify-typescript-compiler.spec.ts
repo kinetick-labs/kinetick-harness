@@ -3,19 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
-import {
-  ADMITTED_LAUNCHERS,
-  COMPILER_ENTRY,
-  OXLINT_TSRS_LINT_VERSION,
-  PROCESS_STARTERS,
-  codeViolations,
-  compilerInvocations,
-  scanRepository,
-  scriptViolations,
-  shellViolations,
-  toolchainProblems,
-  yamlCommandViolations,
-} from './verify-typescript-compiler.ts'
+import { ADMITTED_LAUNCHERS, COMPILER_ENTRY, OXLINT_TSRS_LINT_VERSION, PROCESS_STARTERS, codeViolations, compilerInvocations, scanRepository, scriptViolations, shellViolations, toolchainProblems, yamlCommandViolations } from './verify-typescript-compiler.ts'
 import type { InstalledToolchain } from './verify-typescript-compiler.ts'
 
 const repository = resolve(import.meta.dirname, '..')
@@ -346,7 +334,7 @@ describe('repository scan', () => {
   }
 
   it('accepts a repository whose only compiler command names are in the entry', () => {
-    const { root, files } = fixture({ 'scripts/build.ts': "import { implementationArgs } from './typescript-compiler.ts'\nexport const args = implementationArgs('typescript7', ['-b'])\n" })
+    const { root, files } = fixture({ 'scripts/build.ts': "import {implementationArgs} from './typescript-compiler.ts'\nexport const args = implementationArgs('typescript7', ['-b'])\n" })
     expect(scanRepository(root, files)).toEqual([])
   })
 
@@ -373,7 +361,7 @@ describe('repository scan', () => {
       '.github/workflows/release.yml': 'jobs:\n  pack:\n    steps:\n      - run: node scripts/typescript-compiler.ts -b\n',
       'lefthook.yml': 'pre-push:\n  jobs:\n    - run: node_modules/.bin/tsx scripts/typescript-compiler.ts --noEmit\n',
       'scripts/gate.sh': 'node "$repo_root/scripts/typescript-compiler.ts" -p tsconfig.host.json\n',
-      'scripts/build.ts': "import { implementationArgs } from './typescript-compiler.ts'\nexport const args = implementationArgs('tsrs', ['-b'])\n",
+      'scripts/build.ts': "import {implementationArgs} from './typescript-compiler.ts'\nexport const args = implementationArgs('tsrs', ['-b'])\n",
     })
     expect(scanRepository(root, files).map(violation => violation.file).sort()).toEqual([
       '.github/workflows/release.yml',

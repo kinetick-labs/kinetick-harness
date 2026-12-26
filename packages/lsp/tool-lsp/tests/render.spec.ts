@@ -1,16 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { pathToFileURL } from 'node:url'
 import { join, resolve } from 'node:path'
-import {
-  DEFAULT_MAX_LOCATIONS,
-  DEFAULT_MAX_RESULT_CHARS,
-  formatHover,
-  formatLocations,
-  LSP_OPERATIONS,
-  parseLspArgs,
-  presentLspCall,
-  renderUri,
-} from '@kinetick-labs/kh-tool-lsp'
+import { DEFAULT_MAX_LOCATIONS, DEFAULT_MAX_RESULT_CHARS, formatHover, formatLocations, LSP_OPERATIONS, parseLspArgs, presentLspCall, renderUri } from '@kinetick-labs/kh-tool-lsp'
 import type { LspLocation } from '@kinetick-labs/kh-lsp'
 
 const WS = resolve('/home/u/proj')

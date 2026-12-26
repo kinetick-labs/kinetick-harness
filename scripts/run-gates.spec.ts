@@ -2,22 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type MockInstance } from 'vitest'
-import {
-  cliGateOptions,
-  ciWorkerEnvironment,
-  collectDescendants,
-  defaultConcurrency,
-  formatGateResultReason,
-  gatesForMode,
-  parsePidPpidLines,
-  runGate,
-  runGateWithRetry,
-  runGates,
-  taskkillArgs,
-  type Gate,
-  type GateResult,
-  type Mode,
-} from './run-gates.ts'
+import { cliGateOptions, ciWorkerEnvironment, collectDescendants, defaultConcurrency, formatGateResultReason, gatesForMode, parsePidPpidLines, runGate, runGateWithRetry, runGates, taskkillArgs, type Gate, type GateResult, type Mode } from './run-gates.ts'
 
 // Graph fixtures select their own browser pool instead of inheriting the CI
 // host's pool, and coverage gates take their shape from the values each case

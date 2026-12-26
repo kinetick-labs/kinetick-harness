@@ -1,9 +1,9 @@
 /** Required baseline budgets for reconnecting during a large active Assistant stream. */
-import { join } from 'node:path'
-import { expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { ciTimeBudget, PERFORMANCE_BUDGET_HEADROOM } from '../support/calibration.ts'
-import { recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
+import {join} from 'node:path'
+import {expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {ciTimeBudget, PERFORMANCE_BUDGET_HEADROOM} from '../support/calibration.ts'
+import {recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
 import type { ReconnectReport } from './reconnect.worker.client.ts'
 
 const REFERENCE_REPLACE_MS = 50

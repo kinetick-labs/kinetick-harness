@@ -1,10 +1,7 @@
 /** Runtime inspection, session queries, and workflow reports from recorded text. */
 import type { ToolDetailsModel } from '../components/ToolDetails.tsx'
 import { hasSpillNotice } from '@kinetick-labs/kh-spill-policy/notice'
-import {
-  detailJson, detailList, detailRecord, inspectionItems,
-  type DetailItem, type DetailTranslate,
-} from './detail-model-shared.ts'
+import { detailJson, detailList, detailRecord, inspectionItems, type DetailItem, type DetailTranslate } from './detail-model-shared.ts'
 
 function dateText(value: string | number, locale: string): string {
   const date = new Date(value)

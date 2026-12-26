@@ -9,11 +9,7 @@
  */
 
 import { isAbsolute, join } from 'node:path'
-import {
-  SESSION_FORMAT_VERSION,
-  KNOWN_SESSION_EVENT_TYPES,
-  SessionLogOffset,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, KNOWN_SESSION_EVENT_TYPES, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type {
   SessionEvent,
   SessionHeader,
@@ -26,11 +22,7 @@ import type { SessionFormatEvent } from '@kinetick-labs/kh-session-format'
 import type { SessionFormatRecovery, SessionFormatRestore } from '@kinetick-labs/kh-session-format'
 import { sessionFormatCatalog } from '@kinetick-labs/kh-session-format-catalog'
 import { assertV4RowAdmission, assertReleasedV4Relationships } from '@kinetick-labs/kh-session-format-v3-to-v4'
-import {
-  SessionFormatUnsupportedError,
-  sessionFormatVersionRefusal,
-  type SessionStorageMetadata,
-} from '@kinetick-labs/kh-session-persistence'
+import { SessionFormatUnsupportedError, sessionFormatVersionRefusal, type SessionStorageMetadata } from '@kinetick-labs/kh-session-persistence'
 
 /** Physical encoding selected for JSONL session artifacts. */
 export type JsonlCompression = 'zstd' | 'none'

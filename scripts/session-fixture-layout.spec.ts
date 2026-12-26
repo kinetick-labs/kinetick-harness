@@ -4,11 +4,7 @@ import { createAssistantMessage } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION, SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session'
 import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
 import { scrubSessionSnapshot } from '@kinetick-labs/kh-session-snapshot'
-import {
-  canonicalSessionFixture,
-  inspectSessionFixtureLayouts,
-  isPhysicalSessionFixture,
-} from './session-fixture-layout.ts'
+import { canonicalSessionFixture, inspectSessionFixtureLayouts, isPhysicalSessionFixture } from './session-fixture-layout.ts'
 
 const HEADER = `  {"type":"session","version":${SESSION_FORMAT_VERSION},"id":"fixture","createdAt":1,"isSeeded":false,"delegationDepth":0}  `
 const root = resolve(import.meta.dirname, '..')

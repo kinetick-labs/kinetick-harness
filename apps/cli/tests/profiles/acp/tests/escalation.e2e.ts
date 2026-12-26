@@ -4,15 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  PROTOCOL_VERSION,
-  type RequestPermissionRequest,
-} from '@agentclientprotocol/sdk'
-import {
-  launchAcpTestAgent,
-  type AgentUnderTest,
-  type LaunchedAcpTestAgent,
-} from '@kinetick-labs/kh-session-snapshot'
+import { PROTOCOL_VERSION, type RequestPermissionRequest } from '@agentclientprotocol/sdk'
+import { launchAcpTestAgent, type AgentUnderTest, type LaunchedAcpTestAgent } from '@kinetick-labs/kh-session-snapshot'
 import { bwrapProfileArgs } from '@kinetick-labs/kh-util-bwrap'
 import { cleanupAcpExampleTest } from './cleanup.ts'
 

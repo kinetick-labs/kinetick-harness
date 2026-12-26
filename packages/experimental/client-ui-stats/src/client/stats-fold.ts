@@ -10,10 +10,7 @@ import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'
 import type {
   StatsCall, StatsStepMetrics, StatsStepState, StatsToolCount,
 } from './stats-contract.ts'
-import {
-  cacheHitRate, cacheReadTokens, cacheWriteTokens, contextTokens, isNumber,
-  outputTokens,
-} from './stats-usage.ts'
+import { cacheHitRate, cacheReadTokens, cacheWriteTokens, contextTokens, isNumber, outputTokens } from './stats-usage.ts'
 
 /** Result text kept per call for the accordion panel. */
 const TEXT_LIMIT = 16_000

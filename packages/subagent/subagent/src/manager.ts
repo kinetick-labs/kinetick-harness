@@ -20,14 +20,9 @@ import type { Session, SessionId, UserMessage } from '@kinetick-labs/kh-session'
 import type { SessionPersistence } from '@kinetick-labs/kh-session-persistence'
 import type { SessionObservation, SessionQueryEngine } from '@kinetick-labs/kh-session-query'
 import type { ObjectJsonSchema } from '@kinetick-labs/kh-tools'
-import {
-  appendDelegatedPolicyOverrides, applyChildComposition, captureDelegatedPolicyOverrides,
-  childSessionMeta, resolveChildAgentOptions, resolveChildDepth,
-} from './child-agent.ts'
+import { appendDelegatedPolicyOverrides, applyChildComposition, captureDelegatedPolicyOverrides, childSessionMeta, resolveChildAgentOptions, resolveChildDepth } from './child-agent.ts'
 import type { ChildComposition, DelegatedPolicyOverrides } from './child-agent.ts'
-import {
-  createAgentMessage, createSettlementMessage, withResultDeliveryGuidance,
-} from './continuation-messages.ts'
+import { createAgentMessage, createSettlementMessage, withResultDeliveryGuidance } from './continuation-messages.ts'
 import { installSubagentArchiveAdmission } from './archive-admission.ts'
 import { foldSubagentDescriptor, snapshotSubagentDescriptor } from './descriptor.ts'
 import type { SubagentDescriptorData } from './descriptor.ts'

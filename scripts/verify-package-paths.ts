@@ -9,12 +9,7 @@ import { existsSync, globSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { historicalSchemaRegion } from './historical-schema-region.ts'
-import {
-  findReferenceViolations,
-  isArchivedAgentNotePath,
-  uniqueRepoFiles,
-  type ReferenceViolation as Violation,
-} from './repo-files.ts'
+import { findReferenceViolations, isArchivedAgentNotePath, uniqueRepoFiles, type ReferenceViolation as Violation } from './repo-files.ts'
 
 const root = resolve(import.meta.dirname, '..')
 

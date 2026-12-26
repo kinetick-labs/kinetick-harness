@@ -8,9 +8,7 @@ import type {} from '@kinetick-labs/kh-llm-retry/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import type { AssistantChatData } from '../contract/chat-nodes.ts'
 import { CHAT_SYNTHETIC_SEQ_OFFSETS, chatNode } from './common.ts'
-import {
-  emptyAssistantBlock, isTokenDelta, toAssistantBlock, toAssistantBlocks,
-} from './event-projection.ts'
+import { emptyAssistantBlock, isTokenDelta, toAssistantBlock, toAssistantBlocks } from './event-projection.ts'
 
 declare module '../contract/chat-nodes.ts' {
   interface ChatNodeDataMap {

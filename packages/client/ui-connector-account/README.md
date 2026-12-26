@@ -39,7 +39,7 @@ export function apply(ctx: Context): void {
   ctx.inject(['connectorAccounts'], (scope) => {
     scope.effect(() => scope.connectorAccounts.register({
       key: '@acme/cli', packageName: '@acme/cli', source: account, copy,
-      operations: [{ kind: 'check' }, { kind: 'connect', notice: { en: 'Acme connected', zh: 'Acme 已连接' } }],
+      operations: [{ kind: 'check' }, { kind: 'connect', notice: { en: 'Acme connected', zh: 'Acme Connected' } }],
       present: presentAccount,
     }), 'acme: Plugins page account')
   })

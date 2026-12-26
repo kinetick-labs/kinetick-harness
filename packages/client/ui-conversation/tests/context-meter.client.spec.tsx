@@ -5,19 +5,19 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { createDocumentPortal } from '@kinetick-labs/kh-client-ui-renderer/src/client/document-portal.tsx'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/index.ts'
-import { zh as commonZh } from '../../locale/tests/fixtures/zh-common.ts'
 import { ContextMeter, type ContextMeterProps } from '../src/client/skeleton/ContextMeter.tsx'
 import { contextOccupancy } from '../src/client/context-occupancy.ts'
 import css from '../src/client/skeleton/ContextMeter.module.css'
-import { en, zh } from '../src/client/locales.ts'
+import { en, ja } from '../src/client/locales.ts'
 
 afterEach(cleanup)
 
 /** The renderer's portal into this test document, as a mounted Slot receives it. */
 const Portal = createDocumentPortal(document)
 
-const t = makeTranslate(zh, commonZh) as ContextMeterProps['t']
+const t = makeTranslate(en, commonEn) as ContextMeterProps['t']
 const tEn = makeTranslate(en, commonEn) as ContextMeterProps['t']
+const tJa = makeTranslate(ja, commonEn) as ContextMeterProps['t']
 
 const BREAKDOWN = { systemTokens: 120, toolsTokens: 21_500, messageTokens: 477_000 }
 
@@ -55,7 +55,7 @@ describe('ContextMeter', () => {
       contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
     })
-    const trigger = view.getByRole('button', { name: '上下文已用 25%' })
+    const trigger = view.getByRole('button', { name: '25% of context used' })
     expect(view.queryByRole('dialog')).toBeNull()
     fireEvent.click(trigger)
     const panel = view.queryByRole('dialog')!
@@ -64,10 +64,10 @@ describe('ContextMeter', () => {
     expect(document.body.contains(panel)).toBe(true)
     expect(panel.textContent).toContain('~32K / 128K')
     expect(panel.textContent).toContain('25%')
-    expect(panel.textContent).toContain('上下文已用')
-    expect(panel.textContent).toContain('系统提示词~120')
-    expect(panel.textContent).toContain('工具定义~21.5K')
-    expect(panel.textContent).toContain('对话消息~477K')
+    expect(panel.textContent).toContain('of context used')
+    expect(panel.textContent).toContain('System prompt~120')
+    expect(panel.textContent).toContain('Tool definitions~21.5K')
+    expect(panel.textContent).toContain('Messages~477K')
     // The occupancy bar splits into one colored segment per composition row.
     expect(panel.getElementsByClassName(segmentClass)).toHaveLength(3)
     // Clicking the trigger again toggles the panel shut.
@@ -79,7 +79,7 @@ describe('ContextMeter', () => {
     vi.useFakeTimers()
     try {
       const view = meter({ contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 } })
-      fireEvent.pointerEnter(view.getByRole('button', { name: '上下文已用 25%' }))
+      fireEvent.pointerEnter(view.getByRole('button', { name: '25% of context used' }))
       act(() => { vi.advanceTimersByTime(200) })
       const tooltip = view.getByRole('tooltip')
       expect(view.container.contains(tooltip)).toBe(false)
@@ -94,12 +94,13 @@ describe('ContextMeter', () => {
       contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
     }
-    const zhView = meter(values)
-    fireEvent.click(zhView.getByRole('button', { name: '上下文已用 25%' }))
-    // The reading follows the label in Chinese and leads it in English; both
+    const jaView = meter(values, tJa)
+    fireEvent.click(jaView.getByRole('button', { name: ja['context.aria'].replace('{percent}', '25%') }))
+    // The reading follows the label in Japanese and leads it in English; both
     // headers read as one sentence rather than a concatenated fragment.
-    expect(zhView.queryByRole('dialog')!.textContent)
-      .toMatch(/^上下文已用25%/)
+    const jaPrefix = ja['context.aria'].split('{percent}')[0]!
+    expect(jaView.queryByRole('dialog', { name: ja['context.used'] })!.textContent)
+      .toMatch(new RegExp(`^${jaPrefix}25%`))
     const enView = meter(values, tEn)
     fireEvent.click(enView.getByRole('button', { name: '25% of context used' }))
     expect(enView.queryByRole('dialog', { name: 'of context used' })!.textContent)
@@ -111,7 +112,7 @@ describe('ContextMeter', () => {
       contextPressure: { pressureTokens: 0, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
     })
-    fireEvent.click(view.getByRole('button', { name: '上下文已用 0%' }))
+    fireEvent.click(view.getByRole('button', { name: '0% of context used' }))
     const panel = view.queryByRole('dialog')!
     // `.segment` carries a min-width, so a zero-width part would still paint a
     // filled sliver over an empty context.
@@ -126,18 +127,18 @@ describe('ContextMeter', () => {
       contextPressure: { pressureTokens: 32_000, projectedTokens: 3_000, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
     })
-    const trigger = view.getByRole('button', { name: '上下文已用 2%' })
+    const trigger = view.getByRole('button', { name: '2% of context used' })
     fireEvent.click(trigger)
     expect(view.queryByRole('dialog')!.textContent).toContain('~3K / 128K')
   })
 
   it('omits the composition rows while the contextBreakdown projection is absent', () => {
     const view = meter({ contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 } })
-    fireEvent.click(view.getByRole('button', { name: '上下文已用 25%' }))
+    fireEvent.click(view.getByRole('button', { name: '25% of context used' }))
     const panel = view.queryByRole('dialog')!
     expect(panel.textContent).toContain('~32K / 128K')
-    expect(panel.textContent).not.toContain('系统提示词')
-    expect(panel.textContent).not.toContain('对话消息')
+    expect(panel.textContent).not.toContain('System prompt')
+    expect(panel.textContent).not.toContain('Messages')
     // Without composition shares, the bar falls back to one plain segment.
     expect(panel.getElementsByClassName(segmentClass)).toHaveLength(1)
   })
@@ -148,7 +149,7 @@ describe('ContextMeter', () => {
       contextBreakdown: BREAKDOWN,
     }
     const view = render(<ContextMeter useProjection={(key: string) => values[key]} t={t} Portal={Portal} />)
-    fireEvent.click(view.getByRole('button', { name: '上下文已用 25%' }))
+    fireEvent.click(view.getByRole('button', { name: '25% of context used' }))
     expect(view.queryByRole('dialog')).not.toBeNull()
 
     values = { contextPressure: { pressureTokens: 32_000 }, contextBreakdown: BREAKDOWN }
@@ -160,7 +161,7 @@ describe('ContextMeter', () => {
       contextBreakdown: BREAKDOWN,
     }
     view.rerender(<ContextMeter useProjection={(key: string) => values[key]} t={t} Portal={Portal} />)
-    expect(view.getByRole('button', { name: '上下文已用 25%' }).getAttribute('aria-expanded')).toBe('false')
+    expect(view.getByRole('button', { name: '25% of context used' }).getAttribute('aria-expanded')).toBe('false')
     expect(view.queryByRole('dialog')).toBeNull()
   })
 
@@ -169,7 +170,7 @@ describe('ContextMeter', () => {
       contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
     })
-    const trigger = view.getByRole('button', { name: '上下文已用 25%' })
+    const trigger = view.getByRole('button', { name: '25% of context used' })
     const openPanel = () => {
       fireEvent.click(trigger)
       return view.queryByRole('dialog')!

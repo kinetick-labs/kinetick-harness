@@ -9,13 +9,12 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ConnectionState } from '@kinetick-labs/kh-client-connection/client'
 import type { RemoteAccessFrame, TypertResourceKind } from '@kinetick-labs/kh-api-remote-access/client'
 import { ClientAccessState } from '@kinetick-labs/kh-api-remote-access/src/client/state.ts'
-import { en, NS, zh } from '../src/client/locales.ts'
+import { en, fr, NS } from '../src/client/locales.ts'
 
 /** Scripted access snapshot of one viewer page. */
 export interface ViewerRemoteAccess {
@@ -69,11 +68,11 @@ export function provideViewerConnection(ctx: Context): SnapshotStore<ConnectionS
  * @param language - Language the mounted surfaces state their copy in.
  * @returns The provided registry, for a case that switches language mid-test.
  */
-export function provideViewerLocale(ctx: Context, language: 'zh' | 'en' = 'zh'): LocaleRuntime {
+export function provideViewerLocale(ctx: Context, language: 'en' | 'fr' = 'en'): LocaleRuntime {
   const locale = new LocaleRuntime(ctx)
-  addZhTestLocale(locale)
+  locale.addLanguage({ id: 'fr', label: 'Français', fallback: 'en' })
   ctx.provide('locale', locale)
-  locale.register(NS, { zh, en })
+  locale.register(NS, { en, fr })
   locale.setLocale(language)
   return locale
 }

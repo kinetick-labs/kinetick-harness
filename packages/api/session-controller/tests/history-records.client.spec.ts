@@ -4,11 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type { SessionHistoryRecord } from '../src/types.ts'
-import {
-  historyEntries,
-  historyRecordFirstSeq,
-  historyRecordLastSeq,
-} from '../src/client/sessions/history-records.ts'
+import { historyEntries, historyRecordFirstSeq, historyRecordLastSeq } from '../src/client/sessions/history-records.ts'
 
 describe('Session history record projection', () => {
   it('retains an ordinary event and its point cursor', () => {

@@ -1,13 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import {
-  JsonSchemaError,
-  parameterSchemaSpecToJsonSchema,
-  valueSchemaSpecToJsonSchema,
-  type InferArgs,
-  type InferValue,
-  type ParameterSchemaSpec,
-  type ValueSchemaSpec,
-} from '../src/index.ts'
+import { JsonSchemaError, parameterSchemaSpecToJsonSchema, valueSchemaSpecToJsonSchema, type InferArgs, type InferValue, type ParameterSchemaSpec, type ValueSchemaSpec } from '../src/index.ts'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 
 describe('the unified author schema DSL', () => {

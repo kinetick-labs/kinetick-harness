@@ -1,9 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { type Element, h, normalize, normalizeChildren, type Tag, tags, toText } from '@deepseek-ai/satori-element'
-import {
-  coreFallbacks, createRenderReport, defaultFallback, type Fallback, INTERACTION_DROPPED,
-  mergeRenderReports, preservingVariants, type RenderReport,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {describe, expect, it} from 'vitest'
+import {type Element, h, normalize, normalizeChildren, type Tag, tags, toText} from '@deepseek-ai/satori-element'
+import {coreFallbacks, createRenderReport, defaultFallback, type Fallback, INTERACTION_DROPPED, mergeRenderReports, preservingVariants, type RenderReport} from '@deepseek-ai/cordis-plugin-im-core'
 
 /** A `renders()` answering `true` for exactly the given element keys, as a mode registry would. */
 function rendersWith(...supported: string[]) {
@@ -27,7 +24,7 @@ const xml = (nodes: Element[]) => nodes.map(node => node.toString()).join('')
 
 describe('core fallback table', () => {
   it('covers every tag except the base tags and the root', () => {
-    // allback and its case candidates are resolved by the engine itself, never through the core table.
+    // Fallback and its case candidates are resolved by the engine itself, never through the core table.
     const missing = tags.filter(tag => !defaultFallback(tag))
     expect(missing.sort()).toEqual(['br', 'case', 'fallback', 'message', 'p', 'text'])
     expect(Object.keys(coreFallbacks)).not.toContain('text')
@@ -48,8 +45,8 @@ describe('core fallback table', () => {
     expect(xml(lower(h('a', { href: 'https://a.test' }, h('b', 'bold')), { parent: 'p' }))).toBe('<b>bold</b> (https://a.test)')
     expect(text(lower(h('at', { type: 'user', id: 'u1' }), { parent: 'p' }))).toBe('@u1')
     expect(text(lower(h('at', { type: 'user', id: 'u1', name: 'Bob' }), { parent: 'p', variant: 'user' }))).toBe('@Bob')
-    expect(text(lower(h('at', { type: 'all' }), { parent: 'p', variant: 'all' }))).toBe('@所有人')
-    expect(text(lower(h('at', { type: 'here' }), { parent: 'p' }))).toBe('@在线成员')
+    expect(text(lower(h('at', { type: 'all' }), { parent: 'p', variant: 'all' }))).toBe('@Everyone')
+    expect(text(lower(h('at', { type: 'here' }), { parent: 'p' }))).toBe('@Online members')
     expect(text(lower(h('channel', { id: 'c1' }), { parent: 'p' }))).toBe('#c1')
     expect(text(lower(h('emoji', { id: '1', name: 'smile' }), { parent: 'p' }))).toBe(':smile:')
     expect(text(lower(h('emoji', { id: '14', name: '微笑' }), { parent: 'p' }))).toBe('[微笑]')
@@ -151,15 +148,15 @@ describe('core fallback table', () => {
   })
 
   it('media become labelled text; audio/video prefer <file> when supported', () => {
-    expect(text(lower(h('img', { src: 'https://x.test/a.png', alt: 'cat' })))).toBe('[图片: cat] (https://x.test/a.png)')
-    expect(text(lower(h('img', { src: 'satori:lark/1/resource/k' })))).toBe('[图片]')
-    expect(text(lower(h('img', { src: 'https://x.test/i.png' }), { parent: 'p', variant: 'inline' }))).toBe('[图片] (https://x.test/i.png)')
+    expect(text(lower(h('img', { src: 'https://x.test/a.png', alt: 'cat' })))).toBe('[Image: cat] (https://x.test/a.png)')
+    expect(text(lower(h('img', { src: 'satori:lark/1/resource/k' })))).toBe('[Image]')
+    expect(text(lower(h('img', { src: 'https://x.test/i.png' }), { parent: 'p', variant: 'inline' }))).toBe('[Image] (https://x.test/i.png)')
     expect(xml(lower(h('audio', { src: 'https://x.test/a.mp3', name: 'a.mp3' }), { renders: ['element.file'] })))
       .toBe('<file src="https://x.test/a.mp3" name="a.mp3"/>')
-    expect(text(lower(h('audio', { src: 'data:audio/ogg;base64,AA' })))).toBe('[语音]')
-    expect(text(lower(h('video', { src: 'https://x.test/v.mp4', name: 'v' })))).toBe('[视频: v] (https://x.test/v.mp4)')
+    expect(text(lower(h('audio', { src: 'data:audio/ogg;base64,AA' })))).toBe('[voice]')
+    expect(text(lower(h('video', { src: 'https://x.test/v.mp4', name: 'v' })))).toBe('[video: v] (https://x.test/v.mp4)')
     expect(lower(h('video', { src: 'https://x.test/v.mp4' }), { renders: ['element.file'] })[0]!.type).toBe('file')
-    expect(text(lower(h('file', { src: 'base64:AA', name: 'f.txt' })))).toBe('[文件: f.txt]')
+    expect(text(lower(h('file', { src: 'base64:AA', name: 'f.txt' })))).toBe('[file: f.txt]')
   })
 
   it('buttons become links, input text or bracketed labels (reported as dropped)', () => {
@@ -202,7 +199,7 @@ describe('core fallback table', () => {
       .toBe('<p>[Size: Small]</p>')
     expect(report.dropped.map(entry => entry.what)).toEqual(['input:title', 'input:notes', 'input:agree', 'select:sel'])
     expect(report.dropped.every(entry => entry.reason === INTERACTION_DROPPED)).toBe(true)
-    expect(report.summary()).toContain('按钮不可点击')
+    expect(report.summary()).toContain('buttons are not clickable')
   })
 
   it('a form keeps its children; a lost submit keeps its click', () => {
@@ -215,7 +212,7 @@ describe('core fallback table', () => {
   it('markdown (its literal source without the markdown service), forward and raw', () => {
     const md = defaultFallback('markdown')!(h.markdown('**x**'), { renders: rendersWith(), ancestors: [], report: createRenderReport() })
     expect(xml(normalizeChildren(md as never, 'message'))).toBe('<p>**x**</p>')
-    expect(text(lower(h('forward', { id: 'f' })))).toBe('[合并转发]')
+    expect(text(lower(h('forward', { id: 'f' })))).toBe('[Merge forward]')
     expect(text(lower(h('raw', { platform: 'p', type: 't' }, 'fallback text')))).toBe('fallback text')
   })
 
@@ -250,7 +247,7 @@ describe('render report', () => {
     report.moved.push({ tag: 'img', reason: 'own paragraph', path: 'message/p[1]/img[2]' }, { tag: 'button', reason: 'keyboard', path: 'x' })
     report.split = 2
     report.folded = 1
-    expect(report.summary()).toBe('表格、提及（所有人）已降级；按钮不可点击；已省略quote；2 处元素已移位；已拆分为 3 条消息；已折叠 1 个面板')
+    expect(report.summary()).toBe('degraded: table, mention (all); buttons are not clickable; dropped: quote; 2 elements moved; split into 3 messages; 1 panel folded')
     expect(report.summary('en')).toBe('degraded: table, mention (all); buttons are not clickable; dropped: quote; 2 elements moved; split into 3 messages; 1 panel folded')
   })
 

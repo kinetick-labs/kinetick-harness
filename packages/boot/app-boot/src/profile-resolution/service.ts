@@ -5,12 +5,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { Service, type Context } from '@deepseek-ai/cordis'
 import type { PluginLocalizedMeta } from '@kinetick-labs/kh-package-manifest'
-import {
-  barePackageName,
-  installRuntimeInterception,
-  registerWorkerResolution,
-  type RuntimeInterception,
-} from './resolver.ts'
+import { barePackageName, installRuntimeInterception, registerWorkerResolution, type RuntimeInterception } from './resolver.ts'
 import { ProfileRuntimeResolution, type RuntimeResolution } from '../profile.ts'
 import { readPluginMeta } from '../package-meta.ts'
 

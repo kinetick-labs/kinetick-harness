@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 // Keep conditional entries self-contained, without shared output chunks.
 const shared = {

@@ -1,8 +1,6 @@
 /** The side tab: retained child reference, embedded Chat content, live title, notices and row dialogs. */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  IconCheckOutlineRegular, IconQueueOutlineRegular, IconQuoteOutlineRegular, StateDot, Toast, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, IconQueueOutlineRegular, IconQuoteOutlineRegular, StateDot, Toast, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { MessageId } from '@kinetick-labs/kh-api-remotes/client'
 import type { ChatNode, ChatSnapshot } from '@kinetick-labs/kh-client-ui-chat/client'

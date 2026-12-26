@@ -6,7 +6,6 @@ import type { DirectoryListing } from '@kinetick-labs/kh-api-remotes/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { DirectoryFlowOwnerProps } from '@kinetick-labs/kh-client-ui-workspace/client'
 import { apply, inject } from '../src/client/index.ts'
 import { BrowseDirectoryFlow, DirectoryBrowserDialog } from '../src/client/flow.ts'
@@ -35,7 +34,6 @@ async function bench() {
   const ctx = new Context()
   await ctx.plugin(SlotRegistry).await()
   const locale = new LocaleRuntime(ctx)
-  addZhTestLocale(locale)
   ctx.provide('locale', locale)
   const listDirectory = vi.fn(async (): Promise<DirectoryListing> => homeListing)
   const createDirectory = vi.fn(async (path: string, name: string) => `${path}/${name}`)
@@ -48,7 +46,6 @@ async function runtimeBench() {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   const listDirectory = vi.fn(async (): Promise<DirectoryListing> => homeListing)
   const createDirectory = vi.fn(async (path: string, name: string) => `${path}/${name}`)
@@ -122,7 +119,7 @@ describe('directory-picker-browse client half', () => {
       // The dictionary registration lands as one call and leaves nothing
       // behind: once the rival leaves, a fresh registrant owns the namespace.
       disposeRival()
-      const disposeZh = locale.register('directory-browser', 'zh', { 'browser.title': '空闲' })
+      const disposeZh = locale.register('directory-browser', 'zh', { 'browser.title': 'Idle' })
       disposeZh()
     } finally {
       await new Promise(resolve => setTimeout(resolve, 0))
@@ -136,9 +133,9 @@ describe('directory-picker-browse client half', () => {
     const injected = (await readInjected(runtime)) as () => { t: (key: string) => string }
     const { t } = injected()
     // zh is the shipped default locale.
-    expect(t('browser.title')).toBe('选择工作区目录')
-    expect(t('browser.newFolder')).toBe('新建文件夹')
-    expect(t('browser.showHidden')).toBe('显示隐藏文件')
+    expect(t('browser.title')).toBe('Select Workspace Directory')
+    expect(t('browser.newFolder')).toBe('New folder')
+    expect(t('browser.showHidden')).toBe('Show hidden files')
   })
 
   it('drives the Host browse calls through its injected face', async () => {
@@ -198,7 +195,7 @@ describe('directory-picker-browse client half', () => {
     await runtime.root.declare({}, () => null)
     runtime.renderRoot()
     const injected = runtime.factoryOf('directory.browser.dialog').inject as () => { t: (key: string) => string }
-    expect(injected().t('browser.title')).toBe('选择工作区目录')
+    expect(injected().t('browser.title')).toBe('Select Workspace Directory')
   })
 
   it('serves an owner with its own listing source, without offering folder creation it did not supply', async () => {

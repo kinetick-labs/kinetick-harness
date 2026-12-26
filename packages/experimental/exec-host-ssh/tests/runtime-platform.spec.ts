@@ -5,9 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { inflateRawSync } from 'node:zlib'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import {
-  probeRuntimeTarget, runtimeCommand, type RuntimeCommandRunner, type RuntimeOperation, type RuntimeTarget,
-} from '../src/bootstrap/runtime-platform.ts'
+import { probeRuntimeTarget, runtimeCommand, type RuntimeCommandRunner, type RuntimeOperation, type RuntimeTarget } from '../src/bootstrap/runtime-platform.ts'
 import { installerArguments } from './fixtures/installer.ts'
 
 const linux: RuntimeTarget = { platform: 'linux', arch: 'x64', distribution: 'linux-x64' }
@@ -292,7 +290,7 @@ describe('Windows pre-Node commands', () => {
 
   it.skipIf(process.platform !== 'win32')('uploads raw executable bytes and verifies the Windows cache receipt', async () => {
     const root = await temporaryProfile()
-    const home = join(root, 'Unicode 用户 profile')
+    const home = join(root, 'Unicode User profile')
     await mkdir(home)
     const env = { ...process.env, USERPROFILE: home }
     const run = (op: RuntimeOperation, input?: Buffer) => {

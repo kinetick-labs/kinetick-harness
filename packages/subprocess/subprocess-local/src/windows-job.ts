@@ -7,24 +7,10 @@ import { devNull } from 'node:os'
 import type { Readable, Writable } from 'node:stream'
 import { SubprocessError } from '@kinetick-labs/kh-subprocess'
 import type { SubprocessOutcome, SubprocessSpawnSpec } from '@kinetick-labs/kh-subprocess'
-import {
-  loadWin32ProcessBindings,
-  probeCurrentTokenJobSupport,
-} from '@kinetick-labs/kh-win32-process'
+import { loadWin32ProcessBindings, probeCurrentTokenJobSupport } from '@kinetick-labs/kh-win32-process'
 import type { BoundProcessOwner, ManagedProcessLaunch } from './managed-owner.ts'
-import {
-  type SerializedRunnerError,
-  type WindowsRunnerResult,
-  deserializeRunnerError,
-  parseWindowsRunnerResult,
-} from './runner-protocol.ts'
-import {
-  runnerEnvironment,
-  runnerInvocationAvailable,
-  runnerStdio,
-  spawnRunnerInvocation,
-  WINDOWS_RUNNER_SELECTION,
-} from './runner-launch.ts'
+import { type SerializedRunnerError, type WindowsRunnerResult, deserializeRunnerError, parseWindowsRunnerResult } from './runner-protocol.ts'
+import { runnerEnvironment, runnerInvocationAvailable, runnerStdio, spawnRunnerInvocation, WINDOWS_RUNNER_SELECTION } from './runner-launch.ts'
 import type { RunnerInvocation } from './runner-launch.ts'
 
 /** Classify a failure on the private runner channel, keeping an already coded failure. */

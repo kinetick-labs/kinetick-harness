@@ -1,19 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { SessionFormatEvent, SessionFormatJsonValue } from '@kinetick-labs/kh-session-format'
 import { KNOWN_SESSION_EVENT_TYPES } from '@kinetick-labs/kh-session'
-import {
-  RELEASED_V0_EVENT_TYPES,
-  RELEASED_V0_EVENT_DISPOSITIONS,
-} from '../src/index.ts'
+import { RELEASED_V0_EVENT_TYPES, RELEASED_V0_EVENT_DISPOSITIONS } from '../src/index.ts'
 import { assertReleasedEventPayload, assertReleasedSurfaceMetadata } from '../src/validation.ts'
 import { restoreV0ToV1, restoreV1 } from '../src/testing/restore.ts'
-import {
-  assertNormalizedReleasedV0Artifact,
-  assertReleasedV0SourceArtifact,
-  assertReleasedV1Artifact,
-  assertReleasedV1MigrationSource,
-  assertReleasedV1PhysicalArtifact,
-} from '../src/testing/validation.ts'
+import { assertNormalizedReleasedV0Artifact, assertReleasedV0SourceArtifact, assertReleasedV1Artifact, assertReleasedV1MigrationSource, assertReleasedV1PhysicalArtifact } from '../src/testing/validation.ts'
 
 const v0Header = {
   type: 'session', version: 0, id: 'validation', createdAt: 1, delegationDepth: 0,

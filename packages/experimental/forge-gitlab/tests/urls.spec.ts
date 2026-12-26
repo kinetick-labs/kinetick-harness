@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  checkedProject, encodedPath, isSegment, mergeRequestPath, parseIssueUrl, parseMergeRequestUrl, parseRemoteUrl, repositoryOf,
-} from '../src/urls.ts'
+import { checkedProject, encodedPath, isSegment, mergeRequestPath, parseIssueUrl, parseMergeRequestUrl, parseRemoteUrl, repositoryOf } from '../src/urls.ts'
 import { app, merge } from './fixtures.ts'
 
 describe('GitLab remote URLs', () => {

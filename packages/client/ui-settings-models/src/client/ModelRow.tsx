@@ -8,10 +8,7 @@
 
 import { useId } from 'react'
 import type { DragEvent, ReactNode } from 'react'
-import {
-  IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconDragDotsFillRegular, IconTrashOutlineRegular,
-  useRowDragPreview,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconDragDotsFillRegular, IconTrashOutlineRegular, useRowDragPreview } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { DeepSeekModelDraft, ModelFailureField } from './DeepSeekModelsEditor.tsx'
 import type { ModelsKey } from './locales.ts'
 import { ModelInputTypes } from './ModelInputTypes.tsx'

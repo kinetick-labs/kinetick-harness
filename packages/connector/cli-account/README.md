@@ -57,7 +57,7 @@ interface Account { readonly state: 'unchecked' | 'out' | 'in' }
 
 const dictionaries = {
   en: { title: 'Vendor account', hint: 'The account vendor-cli keeps.', connect: 'Connect', in: 'Connected', out: 'Not connected' },
-  zh: { title: 'Vendor 账号', hint: 'vendor-cli 保管的账号。', connect: '连接', in: '已连接', out: '未连接' },
+  zh: { title: 'Vendor Account', hint: 'vendor-cli account to keep.', connect: 'connect', in: 'Connected', out: 'Not connected' },
 }
 
 const registration: CliAccountRegistration<Account, 'check', never, 'status', keyof typeof dictionaries.en> = {

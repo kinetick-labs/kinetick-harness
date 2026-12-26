@@ -7,16 +7,7 @@
  */
 
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -32,11 +23,7 @@ import ToolRuntime, { type ToolExecutionToken, type ToolRunContext } from '@kine
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import * as FsPolicy from '@kinetick-labs/kh-fs-observation-policy'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
-import {
-  installSourceSessionAccess,
-  type ForkEnforcementFs,
-  type SourceSessionAccessInstallation,
-} from '../src/host/fork-enforcement.ts'
+import { installSourceSessionAccess, type ForkEnforcementFs, type SourceSessionAccessInstallation } from '../src/host/fork-enforcement.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { executeOneTool } from './tool-call.ts'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'

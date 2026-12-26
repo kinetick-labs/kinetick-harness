@@ -30,7 +30,7 @@ function createFixture(): Fixture {
   mkdirSync(home)
   writeFileSync(events, '')
   writeFileSync(join(root, 'good.mjs'), [
-    "import { appendFileSync, existsSync } from 'node:fs'",
+    "import {appendFileSync, existsSync} from 'node:fs'",
     'export function apply(ctx, config) {',
     "  appendFileSync(config.events, 'good apply\\n')",
     '  let stopping = false',

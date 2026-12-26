@@ -1,37 +1,23 @@
 /** Required performance budgets for cold Session preparation, first history, and Agent resume. */
 
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService, replaySessionFixture } from '@kinetick-labs/kh-agent-loop-testkit'
-import { brandString } from '@kinetick-labs/kh-brand'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
+import {copyFile, mkdir, mkdtemp, readFile, readdir, rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {afterAll, beforeAll, describe, expect, it} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
+import {MemorySessionDataService, replaySessionFixture} from '@kinetick-labs/kh-agent-loop-testkit'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {type SessionId, SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
-import {
-  runBuiltBenchmarkWorker,
-  type BuiltBenchmarkWorkerRun,
-} from '../support/built-worker.ts'
-import {
-  ciTimeBudget,
-  PERFORMANCE_BUDGET_HEADROOM,
-} from '../support/calibration.ts'
-import { recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
+import {runBuiltBenchmarkWorker, type BuiltBenchmarkWorkerRun} from '../support/built-worker.ts'
+import {ciTimeBudget, PERFORMANCE_BUDGET_HEADROOM} from '../support/calibration.ts'
+import {recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
 import type {
   SessionOpenBenchmarkScenario,
   SessionOpenWorkerReport,
 } from './session-open.worker.ts'
-import {
-  SYNTHETIC_CURRENT_GENERATION,
-  SYNTHETIC_SESSION_ID,
-  SYNTHETIC_SESSION_DIRECTORY,
-  SYNTHETIC_CURRENT_FILENAME,
-  SYNTHETIC_V0_FILENAME,
-  writeSyntheticReleasedV0Session,
-  type SyntheticV0SessionWrite,
-} from './synthetic-released-v0-session.ts'
-import { writeSyntheticRetrySession, type SyntheticRetrySessionWrite } from './synthetic-retry-session.ts'
+import {SYNTHETIC_CURRENT_GENERATION, SYNTHETIC_SESSION_ID, SYNTHETIC_SESSION_DIRECTORY, SYNTHETIC_CURRENT_FILENAME, SYNTHETIC_V0_FILENAME, writeSyntheticReleasedV0Session, type SyntheticV0SessionWrite} from './synthetic-released-v0-session.ts'
+import {writeSyntheticRetrySession, type SyntheticRetrySessionWrite} from './synthetic-retry-session.ts'
 
 /** 200 turns × (500 text + 125 reasoning deltas): 127,400 released-v0 events. */
 const SHAPE = { turns: 200, textDeltas: 500 } as const

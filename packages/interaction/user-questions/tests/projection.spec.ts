@@ -3,10 +3,7 @@ import { SessionLogOffset, SessionSeq, TOOL_OUTCOME_UNKNOWN, type SessionEvent }
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createToolResultMessage, createUserMessage, type ToolCallId, type ToolSchema } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'
-import {
-  applyUserQuestionEvent, foldUserQuestions, isTimedAskUserQuestionSchema, questionsOf, TIMED_WAIT_PARAMETER,
-  userQuestionProjectionDefinition,
-} from '../src/projection.ts'
+import { applyUserQuestionEvent, foldUserQuestions, isTimedAskUserQuestionSchema, questionsOf, TIMED_WAIT_PARAMETER, userQuestionProjectionDefinition } from '../src/projection.ts'
 
 const callId = brandString<ToolCallId>('call_ask_1')
 const toolArguments = JSON.stringify({

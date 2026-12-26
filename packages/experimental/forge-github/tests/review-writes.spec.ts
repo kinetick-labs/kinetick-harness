@@ -3,10 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { ForgeCommentId, ForgeReviewId, ForgeReviewWrite, ForgeThreadId } from '@kinetick-labs/kh-experimental-forge'
 import { GhTimeoutError, GhUnavailableError, type GhOutput, type GhRunner } from '../src/gh.ts'
 import { GitHubProvider } from '../src/provider.ts'
-import {
-  ADD_REVIEW_MUTATION, ADD_THREAD_MUTATION, DELETE_COMMENT_MUTATION, DELETE_REVIEW_MUTATION, EDIT_COMMENT_MUTATION, REPLY_MUTATION,
-  RESOLVE_MUTATION, SUBMIT_REVIEW_MUTATION, UNRESOLVE_MUTATION, WRITE_CHECK_QUERY, WRITE_TARGET_CHECK_QUERY,
-} from '../src/review-writes.ts'
+import { ADD_REVIEW_MUTATION, ADD_THREAD_MUTATION, DELETE_COMMENT_MUTATION, DELETE_REVIEW_MUTATION, EDIT_COMMENT_MUTATION, REPLY_MUTATION, RESOLVE_MUTATION, SUBMIT_REVIEW_MUTATION, UNRESOLVE_MUTATION, WRITE_CHECK_QUERY, WRITE_TARGET_CHECK_QUERY } from '../src/review-writes.ts'
 import { demo, pull } from './fixtures.ts'
 
 const head = 'c'.repeat(40)

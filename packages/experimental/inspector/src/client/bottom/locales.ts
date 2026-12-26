@@ -1,18 +1,7 @@
-/** Localized labels for the NodeJS inspector bottom panel and command. */
-export const zh = {
-  title: 'NodeJS 诊断',
-  toggle: '展开或收起 NodeJS 诊断',
-  close: '收起',
-  resize: '调整 NodeJS 诊断面板高度',
-  frameTitle: 'NodeJS 诊断',
-  tabsLabel: '开发者工具视图',
-  tabError: '此标签页渲染失败',
-  panelError: '此面板渲染失败',
-  retry: '重试',
-}
+
 
 /** English labels checked against the bottom-panel dictionary. */
-export const en: Record<keyof typeof zh, string> = {
+export const en = {
   title: 'NodeJS inspector',
   toggle: 'Toggle NodeJS inspector',
   close: 'Collapse',
@@ -27,9 +16,10 @@ export const en: Record<keyof typeof zh, string> = {
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Shared Inspector frontend copy. */
-    inspectorPanel: keyof typeof zh
+    inspectorPanel: keyof typeof en
   }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -44,6 +34,7 @@ export const ja = {
   'retry': '再試行',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   title: 'Inspector NodeJS',
@@ -56,6 +47,7 @@ export const es = {
   panelError: 'No se pudo representar este panel.',
   retry: 'Reintentar',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -70,6 +62,7 @@ export const fr = {
   retry: 'Réessayer',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   title: 'NodeJS-Inspektor',
@@ -83,6 +76,7 @@ export const de = {
   retry: 'Erneut versuchen',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   title: 'NodeJS инспектор',
@@ -95,6 +89,7 @@ export const ru = {
   panelError: 'Не удалось отобразить эту панель.',
   retry: 'Повторить',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

@@ -1,11 +1,7 @@
 import { createSessionFormatChain } from './chain.ts'
 import { SessionFormatEventCollector } from './context.ts'
 import { SessionFormatError, SessionFormatUnsupportedMigrationError } from './error.ts'
-import {
-  inspectSessionFormatVersion,
-  snapshotSessionFormatHeader,
-  sessionFormatVersion,
-} from './json.ts'
+import { inspectSessionFormatVersion, snapshotSessionFormatHeader, sessionFormatVersion } from './json.ts'
 import type {
   SessionFormatArtifact,
   SessionFormatArtifactDecoder,

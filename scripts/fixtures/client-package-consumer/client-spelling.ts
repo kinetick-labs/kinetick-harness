@@ -2,13 +2,7 @@
  * Type compatibility commitment to external TypeScript consumers, `/client` spelling: a plugin imports from the
  * `/client` subpath only and augments the `/client` subpath only.
  */
-import {
-  resolveSlotLabel,
-  type GlobalStandardProps,
-  type OwnerOf,
-  type PropsRenderSlots,
-  type SlotMap,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import {resolveSlotLabel, type GlobalStandardProps, type OwnerOf, type PropsRenderSlots, type SlotMap} from '@kinetick-labs/kh-client-ui-slots/client'
 import type { Equal, Expect } from './assert.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {

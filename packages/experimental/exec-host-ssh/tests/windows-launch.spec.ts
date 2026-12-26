@@ -66,7 +66,7 @@ it.each(lanes)('installs a daemon and preserves binary stdin and stdout through 
   const target = `${process.platform}-${process.arch}`
   const ripgrep = join(directory, `rg-${metadata.version}-${target}`)
   const source = `// kh-exec-host-daemon ${JSON.stringify(metadata)}\n` + `/* ${'large É\n'.repeat(3000)} */\n` + `
-    import { stdin, stdout } from 'node:process';
+    import {stdin, stdout} from 'node:process';
     stdout.write(JSON.stringify(process.argv.slice(1)) + '\\n');
     stdin.pipe(stdout);
   `

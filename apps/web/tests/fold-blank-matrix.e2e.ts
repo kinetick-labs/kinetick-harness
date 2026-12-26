@@ -17,9 +17,7 @@ import type { StreamChunk } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { type ToolCallId, createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ReplayEntry } from '@kinetick-labs/kh-llm-replay'
-import {
-  SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type SessionEvent, type SessionHeader,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-system-prompt'
 import { sessionFixtureName } from '@kinetick-labs/kh-session-snapshot'
 import { snapshotSubagentDescriptor } from '@kinetick-labs/kh-subagent'

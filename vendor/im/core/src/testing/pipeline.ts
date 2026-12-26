@@ -7,14 +7,14 @@
  */
 
 import type { Element, Fragment } from '@deepseek-ai/satori-element'
-import { normalize } from '@deepseek-ai/satori-element'
+import {normalize} from '@deepseek-ai/satori-element'
 import type { Adapter } from '../bot.ts'
-import { splitDirectives } from '../directives.ts'
+import {splitDirectives} from '../directives.ts'
 import type { RenderReport } from '../fallback.ts'
 import type { Mode, TransformResult } from '../mode.ts'
 import type { Target } from '../protocol.ts'
-import { MemoryResourceCache, type PrepareContext, prepare, type ResourceCache } from '../resource.ts'
-import { transform } from '../transform.ts'
+import {MemoryResourceCache, type PrepareContext, prepare, type ResourceCache} from '../resource.ts'
+import {transform} from '../transform.ts'
 
 /** Default target of testkit renders: a group chat on the adapter's platform. */
 export function defaultTarget(adapter: { platform: string }): Target {

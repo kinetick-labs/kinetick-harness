@@ -9,14 +9,10 @@
  * retains, and unarchives nothing, and it never reads a Session log.
  */
 
-import {
-  IconClockOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconClockOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
-import {
-  useSessionScheduleFacts, type SessionScheduleCatalogObservable,
-} from './session-schedule-state.ts'
+import { useSessionScheduleFacts, type SessionScheduleCatalogObservable } from './session-schedule-state.ts'
 import { NS } from './locales.ts'
 import css from './SessionScheduleMark.module.css'
 

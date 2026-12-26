@@ -416,7 +416,7 @@ function spawnWorker(boot: InspectorWorkerBoot<MessagePort>): Worker {
   const workerEntry = new URL('../../worker/entry.ts', import.meta.url)
   const tsxEsmApiEntry = import.meta.resolve('tsx/esm/api')
   const bootstrap = [
-    `import { register } from ${JSON.stringify(tsxEsmApiEntry)}`,
+    `import {register} from ${JSON.stringify(tsxEsmApiEntry)}`,
     'register()',
     `await import(${JSON.stringify(workerEntry.href)})`,
   ].join('\n')

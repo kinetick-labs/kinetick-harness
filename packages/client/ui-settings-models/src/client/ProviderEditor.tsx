@@ -31,9 +31,7 @@ import type { ChangeEvent, ReactNode } from 'react'
 import type { CredentialInfo, LlmNativeAuth, SettingsNamespaceView, SettingsPathOpView } from '@kinetick-labs/kh-api-remotes/client'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import { Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels,
-} from './DeepSeekModelsEditor.tsx'
+import { DeepSeekModelsEditor, modelDrafts, validateDeepSeekModels } from './DeepSeekModelsEditor.tsx'
 import type { DeepSeekModelsValidationFailure } from './DeepSeekModelsEditor.tsx'
 import { apiKeyFailure } from './apiKey.ts'
 import { EditorFooter } from './EditorFooter.tsx'

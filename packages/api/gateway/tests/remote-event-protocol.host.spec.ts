@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { isRemoteJsonValue } from '@kinetick-labs/kh-typert-protocol'
-import {
-  parseRemoteEventResult,
-  parseRemoteStreamClientMessage,
-  projectRemoteEventRequest,
-  projectRemoteEventRejection,
-  restoreRemoteEventRejection,
-} from '../src/stream-protocol.ts'
+import { parseRemoteEventResult, parseRemoteStreamClientMessage, projectRemoteEventRequest, projectRemoteEventRejection, restoreRemoteEventRejection } from '../src/stream-protocol.ts'
 
 describe('Remote Event result protocol', () => {
   it('accepts delegation, values, and structured rejections', () => {

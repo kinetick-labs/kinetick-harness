@@ -29,8 +29,8 @@
  *   (`upper_message_id`), so a read fills the element with one line per entry, a nested forward included. A picture
  *   inside a forward is addressed through the container, which is the only message that serves its resources.
  * - `sticker`, `share_chat`, `share_user`, `system`, `deleted` and every type with no element: `<raw
- *   platform="lark" type="…">` carrying the payload in `data` and the readable text the platform gave — `[表情]` for a
- *   sticker (the platform never renders its image), `[已撤回]` for a recalled message, the system template as it came.
+ *   platform="lark" type="…">` carrying the payload in `data` and the readable text the platform gave — `[Expression]` for a
+ *   sticker (the platform never renders its image), `[Recall]` for a recalled message, the system template as it came.
  *
  * Context that is *not* content: `parent_id` becomes `InboundMessage.quote` with only the id, because kh-im
  * decides whether the quoted message is worth reading; `thread_id`/`root_id` become `thread`; the mentions become
@@ -44,12 +44,10 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/decode
  */
 
-import { toText, type ChatRef, type InboundMessage, type Session, type UserRef } from '@deepseek-ai/cordis-plugin-im-core'
-import { fromMarkdown } from '@deepseek-ai/cordis-plugin-im-markdown'
-import { h, isBlock, isInline, normalize, type Element } from '@deepseek-ai/satori-element'
-import {
-  type LarkChatKind, type LarkMessageReceivedEvent, type LarkRawEvent, type LarkReferrer, arrayOf, isDict, nonEmpty,
-} from './api/events.ts'
+import {toText, type ChatRef, type InboundMessage, type Session, type UserRef} from '@deepseek-ai/cordis-plugin-im-core'
+import {fromMarkdown} from '@deepseek-ai/cordis-plugin-im-markdown'
+import {h, isBlock, isInline, normalize, type Element} from '@deepseek-ai/satori-element'
+import {type LarkChatKind, type LarkMessageReceivedEvent, type LarkRawEvent, type LarkReferrer, arrayOf, isDict, nonEmpty} from './api/events.ts'
 import type { LarkBot } from './bot.ts'
 import type { Message } from './types/index.ts'
 
@@ -338,7 +336,7 @@ function contentNodes(bot: LarkBot, input: ContentInput): Element[] {
  * An event carries no entry, so the element stands as the reference alone and kh-im shows a placeholder. A platform
  * read answers with the whole tree: the container, its entries, and — for a forward of a forward — the entries of the
  * inner container as well, every message naming its parent in `upper_message_id` and appearing once per place it sits.
- * The tree is therefore read in the platform's own order, and a nested container becomes a `[合并转发 #id]` line of its
+ * The tree is therefore read in the platform’s own order, and a nested container becomes a `[Merge forward #id]` line of its
  * own with the entries that follow it indented under it.
  *
  * The media of an entry is addressed by the container, never by the entry own id: the platform serves
@@ -366,7 +364,7 @@ function forwardNode(bot: LarkBot, input: ContentInput): Element<'forward'> {
     const indent = '  '.repeat(Math.min(depth - 1, FORWARD_INDENT_LIMIT))
     const type = nonEmpty(entry.msg_type) ?? 'unknown'
     if (type === 'merge_forward') {
-      children.push(h.text(`${indent}[合并转发 #${id ?? ''}]`))
+      children.push(h.text(`${indent}[Merge forward #${id ?? ''}]`))
       continue
     }
     const sender = decodeUser(entry.sender)
@@ -720,27 +718,27 @@ function interactiveNodes(bot: LarkBot, input: ContentInput): Element[] {
     const src = bot.getCardImageUrl(image.key)
     pushLine([image.alt === undefined ? h('img', { src }) : h('img', { src, alt: image.alt })])
   }
-  if (!children.length) children.push(h.text('[卡片消息]'))
+  if (!children.length) children.push(h.text('[cardMessage]'))
   return [h('raw', { platform: 'lark', type: 'interactive', data: card }, ...children)]
 }
 
-/** Readable label of a message kind with no element (`[位置]`, `[投票]` …). */
+/** Readable label of a message kind with no element (`[Location]`, `[Vote]` …). */
 const MESSAGE_LABELS: Readonly<Record<string, string>> = {
-  sticker: '[表情]',
-  share_chat: '[群名片]',
-  share_user: '[个人名片]',
-  system: '[系统消息]',
-  deleted: '[消息已撤回]',
-  location: '[位置]',
-  todo: '[任务]',
-  vote: '[投票]',
-  hongbao: '[红包]',
-  video_chat: '[视频通话]',
-  share_calendar_event: '[日程]',
-  calendar: '[日程]',
-  general_calendar: '[日程]',
-  folder: '[文件夹]',
-  text: '[空消息]',
+  sticker: '[Expression]',
+  share_chat: '[Group business card]',
+  share_user: '[personal card]',
+  system: '[SYSTEMMessage]',
+  deleted: '[MessageRecall]',
+  location: '[Location]',
+  todo: '[Task]',
+  vote: '[Vote]',
+  hongbao: '[red envelope]',
+  video_chat: '[Video call]',
+  share_calendar_event: '[SunProcedure]',
+  calendar: '[SunProcedure]',
+  general_calendar: '[SunProcedure]',
+  folder: '[fileclamp]',
+  text: '[EmptyMessage]',
 }
 
 /**

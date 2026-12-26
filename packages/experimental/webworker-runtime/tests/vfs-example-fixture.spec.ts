@@ -6,28 +6,10 @@ import { SESSION_FORMAT_VERSION, type SessionId, type SessionEvent } from '@kine
 import { MemorySessionDataService, replaySessionFixture } from '@kinetick-labs/kh-agent-loop-testkit'
 import { scheduleDomain } from '@kinetick-labs/kh-schedule'
 import { createSessionFormatCatalogWithChildren } from '@kinetick-labs/kh-session-format-catalog'
-import {
-  generationLogFilename,
-  scanLog,
-} from '@kinetick-labs/kh-session-persistence-jsonl/src/format.ts'
+import { generationLogFilename, scanLog } from '@kinetick-labs/kh-session-persistence-jsonl/src/format.ts'
 import { foldSubagentDescriptor } from '@kinetick-labs/kh-subagent'
 import { projectionCacheDomainSpec } from '@kinetick-labs/kh-session-projection-cache'
-import {
-  buildVfsExampleFiles,
-  VFS_EXAMPLE_OLDEST_MESSAGE,
-  VFS_EXAMPLE_QUOTES_PROMPT,
-  VFS_EXAMPLE_QUOTES_TITLE,
-  VFS_EXAMPLE_ROOT,
-  VFS_EXAMPLE_REASONING,
-  VFS_EXAMPLE_SPACING_TITLE,
-  VFS_EXAMPLE_TABLES_BODY,
-  VFS_EXAMPLE_TABLES_TITLE,
-  VFS_EXAMPLE_WRAPPED_COMMAND,
-  VFS_EXAMPLE_SCHEDULE_IDS,
-  VFS_EXAMPLE_SESSION_IDS,
-  VFS_EXAMPLE_TAIL_MESSAGE,
-  VFS_EXAMPLE_TITLE,
-} from './vfs-example-fixture.ts'
+import { buildVfsExampleFiles, VFS_EXAMPLE_OLDEST_MESSAGE, VFS_EXAMPLE_QUOTES_PROMPT, VFS_EXAMPLE_QUOTES_TITLE, VFS_EXAMPLE_ROOT, VFS_EXAMPLE_REASONING, VFS_EXAMPLE_SPACING_TITLE, VFS_EXAMPLE_TABLES_BODY, VFS_EXAMPLE_TABLES_TITLE, VFS_EXAMPLE_WRAPPED_COMMAND, VFS_EXAMPLE_SCHEDULE_IDS, VFS_EXAMPLE_SESSION_IDS, VFS_EXAMPLE_TAIL_MESSAGE, VFS_EXAMPLE_TITLE } from './vfs-example-fixture.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 function filesUnder(root: string): string[] {

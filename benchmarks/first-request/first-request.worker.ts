@@ -1,11 +1,11 @@
 /** Prompt-to-first-model-request latency of new conversations through the built kh sdk profile. */
 
-import { mkdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { performance } from 'node:perf_hooks'
-import { KinetickHarness } from '@kinetick-labs/kh-sdk-client'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { CONVERSATIONS, WORKER_DEADLINE_MS } from './first-request.constants.ts'
+import {mkdir, writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {performance} from 'node:perf_hooks'
+import {KinetickHarness} from '@kinetick-labs/kh-sdk-client'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {CONVERSATIONS, WORKER_DEADLINE_MS} from './first-request.constants.ts'
 
 /** Milliseconds from each prompt's submission to the model receiving its first request, in conversation order. */
 export interface FirstRequestReport {

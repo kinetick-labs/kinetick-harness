@@ -64,8 +64,8 @@ async function fixture(options: {
   }
   await writeFile(join(worker, 'state.json'), JSON.stringify({ state, failure: options.failure, elevate: options.elevate }))
   await writeFile(join(worker, 'command-manager.js'), [
-    "import { readFileSync, appendFileSync, existsSync } from 'node:fs'",
-    "import { join } from 'node:path'",
+    "import {readFileSync, appendFileSync, existsSync} from 'node:fs'",
+    "import {join} from 'node:path'",
     "const { state, failure, elevate } = JSON.parse(readFileSync(join(import.meta.dirname, 'state.json'), 'utf8'))",
     'const operation = process.argv[2]',
     "const calls = join(import.meta.dirname, 'calls.jsonl')",

@@ -10,13 +10,7 @@ import type { RuntimeBackendObjectHandle } from '../../../shared/cdp/ids.ts'
 import type { RuntimeCallArgument } from '../../../shared/cdp/index.ts'
 import type { ClientRuntimeRouter, ClientRuntimeTarget } from '../../bridge/runtime-rpc.ts'
 import type { RuntimeBackend } from '../../../shared/cdp/realm.ts'
-import {
-  clientCompletion,
-  clientException,
-  clientHandle,
-  clientInternalProperty,
-  clientProperty,
-} from './values.ts'
+import { clientCompletion, clientException, clientHandle, clientInternalProperty, clientProperty } from './values.ts'
 import type { ClientScriptIdentity } from './scripts.ts'
 
 /** Adapts one connection-local Client Runtime session to the common backend API. */

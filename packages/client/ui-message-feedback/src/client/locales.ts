@@ -1,30 +1,7 @@
-/** `feedback` namespace dictionaries. */
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'action.like': '好的回答',
-  'action.likeActive': '取消标记',
-  'action.dislike': '有问题的回答',
-  'action.dislikeActive': '取消标记',
-  'dialog.title': '提交反馈',
-  'dialog.categories': '反馈分类',
-  'dialog.detail': '反馈详情',
-  'dialog.hint': '填写详情以帮助我们改进体验，提交内容会包括当前对话的日志',
-  'category.task-result': '任务结果',
-  'category.instruction-following': '指令理解与遵循',
-  'category.product-interaction': '产品功能与交互',
-  'category.service-stability': '稳定性和速度',
-  'category.resource-cost': '资源使用与费用',
-  'category.security-privacy-permission': '安全隐私与权限',
-  'category.other': '其他',
-  'toast.recorded': '感谢你的反馈',
-  'error.conflict': '这条反馈已在别处改动，已显示最新状态',
-  'error.generic': '反馈保存失败',
-  'error.noteTooLarge': '描述太长，请缩短后再提交',
-} satisfies Record<string, string>
 
 /** The feedback namespace key union. */
-export type MessageFeedbackKey = keyof typeof zh
+export type MessageFeedbackKey = keyof typeof en
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -54,7 +31,8 @@ export const en = {
   'error.conflict': 'This feedback changed elsewhere; the latest state is shown',
   'error.generic': 'Could not save feedback',
   'error.noteTooLarge': 'The description is too long; shorten it and submit again',
-} satisfies Record<MessageFeedbackKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -79,6 +57,7 @@ export const ja = {
   'error.noteTooLarge': '説明が長すぎます。短くして再送信してください',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'action.like': 'buena respuesta',
@@ -101,6 +80,7 @@ export const es = {
   'error.generic': 'No se pudieron guardar los comentarios',
   'error.noteTooLarge': 'La descripción es demasiado larga; acortarlo y enviarlo de nuevo',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -125,6 +105,7 @@ export const fr = {
   'error.noteTooLarge': 'La description est trop longue ; raccourcissez-le et soumettez-le à nouveau',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'action.like': 'Gute Resonanz',
@@ -148,6 +129,7 @@ export const de = {
   'error.noteTooLarge': 'Die Beschreibung ist zu lang; kürzen Sie es und reichen Sie es erneut ein',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'action.like': 'Хороший ответ',
@@ -170,6 +152,7 @@ export const ru = {
   'error.generic': 'Не удалось сохранить отзыв',
   'error.noteTooLarge': 'Описание слишком длинное; сократите его и отправьте снова',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

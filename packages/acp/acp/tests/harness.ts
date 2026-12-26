@@ -5,19 +5,7 @@ import { createHash } from 'node:crypto'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import {
-  client as createAcpClientApp,
-  methods,
-  ndJsonStream,
-  type Agent as AcpAgent,
-  type PromptRequest,
-  type PromptResponse,
-  type RequestPermissionRequest,
-  type RequestPermissionResponse,
-  type SendRequestOptions,
-  type SessionNotification,
-  type Stream,
-} from '@agentclientprotocol/sdk'
+import { client as createAcpClientApp, methods, ndJsonStream, type Agent as AcpAgent, type PromptRequest, type PromptResponse, type RequestPermissionRequest, type RequestPermissionResponse, type SendRequestOptions, type SessionNotification, type Stream } from '@agentclientprotocol/sdk'
 import AttachmentStore, { AttachmentError } from '@kinetick-labs/kh-attachment'
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'

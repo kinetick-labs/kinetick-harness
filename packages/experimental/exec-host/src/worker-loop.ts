@@ -13,10 +13,7 @@ import * as vm from 'node:vm'
 import type { Script } from 'node:vm'
 import type { MessagePort } from 'node:worker_threads'
 import { FsError } from '@kinetick-labs/kh-fs'
-import {
-  fileOperation, fileOperationError, fileOperations,
-  type FileOperationRequest, type FileOperationResults,
-} from '@kinetick-labs/kh-util-file-operations'
+import { fileOperation, fileOperationError, fileOperations, type FileOperationRequest, type FileOperationResults } from '@kinetick-labs/kh-util-file-operations'
 import type { ThrownFields } from './protocol.ts'
 import type { RunSandbox } from './sandbox.ts'
 import type {

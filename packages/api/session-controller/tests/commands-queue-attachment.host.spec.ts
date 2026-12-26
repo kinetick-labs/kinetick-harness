@@ -10,9 +10,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
 import { createUserMessage, type MessageId } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-import {
-  type SessionId, SessionLogOffset,
-} from '@kinetick-labs/kh-session'
+import { type SessionId, SessionLogOffset } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import type { UserMessage } from '@kinetick-labs/kh-session'
 import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@kinetick-labs/kh-subagent'

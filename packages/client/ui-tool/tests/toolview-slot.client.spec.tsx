@@ -8,9 +8,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import type { ISession } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
-import {
-  apply as applyChat, inject as injectChat, type ToolResultNode,
-} from '@kinetick-labs/kh-client-ui-chat/client'
+import { apply as applyChat, inject as injectChat, type ToolResultNode } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { SlotTestRuntime, contextMenuHook, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import { toolFileInject } from '../src/client/tool/file-menu.ts'

@@ -20,14 +20,7 @@ import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@kinetic
 import type { TodoItem } from './types.ts'
 // Type-only: resolves the required ctx.sessionProjections service declaration.
 import type {} from '@kinetick-labs/kh-session-projection'
-import {
-  DEFAULT_MAX_REMINDER_CHARS,
-  DEFAULT_REMINDER_INTERVAL_STEPS,
-  installTodoReminder,
-  MIN_REMINDER_CHARS,
-  TODO_WRITE_TOOL_NAME,
-  todoItemSchema,
-} from './reminder.ts'
+import { DEFAULT_MAX_REMINDER_CHARS, DEFAULT_REMINDER_INTERVAL_STEPS, installTodoReminder, MIN_REMINDER_CHARS, TODO_WRITE_TOOL_NAME, todoItemSchema } from './reminder.ts'
 // The `todos` projection-key declaration lives in src/types.ts (its one home);
 // this re-export projects the type face onto the package root AND keeps the
 // module edge in the emitted index.d.ts, so aggregate programs consuming the

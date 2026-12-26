@@ -2,10 +2,10 @@
  * Error taxonomy of the Lark adapter: the code table, the HTTP-status fallbacks and the `published` verdict
  * kh-im receipts depend on. Pure unit tests — nothing here touches the network.
  */
-import { describe, expect, it } from 'vitest'
-import { Http } from '@deepseek-ai/cordis-plugin-http'
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { classify, EXPIRED_EDIT_WINDOW, LARK_ERRORS, LarkApiError, ruleFor } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
+import {describe, expect, it} from 'vitest'
+import {Http} from '@deepseek-ai/cordis-plugin-http'
+import {PlatformError} from '@deepseek-ai/cordis-plugin-im-core'
+import {classify, EXPIRED_EDIT_WINDOW, LARK_ERRORS, LarkApiError, ruleFor} from '@deepseek-ai/cordis-plugin-im-adapter-lark'
 
 describe('Lark error table', () => {
   it('maps the frequency limits to rate-limit', () => {

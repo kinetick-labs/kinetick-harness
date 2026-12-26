@@ -1,17 +1,14 @@
-import { type EntryChange, type EntryOptions, EntryTree, EntryGroup, isJsExpr, type SourceLocation } from '@deepseek-ai/cordis-plugin-loader'
-import { Context, Service } from '@deepseek-ai/cordis'
-import { deepEqual } from '@deepseek-ai/cosmokit'
-import { basename, dirname, extname, join } from 'node:path'
-import { access, constants, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { setTimeout as sleep } from 'node:timers/promises'
-import { fileURLToPath, pathToFileURL } from 'node:url'
-import {
-  isAlias, isMap, isNode, isScalar, isSeq, LineCounter, parseDocument, Scalar, stringify, visit, YAMLError, YAMLParseError,
-  type Alias, type Document, type Range, type ScalarTag, type SchemaOptions,
-} from 'yaml'
-import { stringifyString } from 'yaml/util'
-import { applyJournal, flatten, type Journal, merge, reconcile, record } from './journal.ts'
-import { applyPatches, ensureIds, ensureInsertIds, type PatchIndex, type PatchOptions, routeJournal } from './patch.ts'
+import {type EntryChange, type EntryOptions, EntryTree, EntryGroup, isJsExpr, type SourceLocation} from '@deepseek-ai/cordis-plugin-loader'
+import {Context, Service} from '@deepseek-ai/cordis'
+import {deepEqual} from '@deepseek-ai/cosmokit'
+import {basename, dirname, extname, join} from 'node:path'
+import {access, constants, readFile, rename, rm, writeFile} from 'node:fs/promises'
+import {setTimeout as sleep} from 'node:timers/promises'
+import {fileURLToPath, pathToFileURL} from 'node:url'
+import {isAlias, isMap, isNode, isScalar, isSeq, LineCounter, parseDocument, Scalar, stringify, visit, YAMLError, YAMLParseError, type Alias, type Document, type Range, type ScalarTag, type SchemaOptions} from 'yaml'
+import {stringifyString} from 'yaml/util'
+import {applyJournal, flatten, type Journal, merge, reconcile, record} from './journal.ts'
+import {applyPatches, ensureIds, ensureInsertIds, type PatchIndex, type PatchOptions, routeJournal} from './patch.ts'
 /** Shared patch semantics used by config dumps and mounting. */
 export { applyPatches as applyEntryPatches } from './patch.ts'
 /** Serialized entry patch options and the composed result of applying them. */

@@ -1,9 +1,6 @@
 /** Computer Use action row: a localized action label over one logged `cua` call's arguments and result. */
 import { useEffect, useMemo, useState } from 'react'
-import {
-  DisclosureRow, IconCursorOutlineRegular, IconInspectOutlineRegular, IconKeyboardOutlineRegular, IconScreenshotOutlineRegular,
-  IconSparkleRegular, IconWindowOutlineRegular, TextShimmer,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { DisclosureRow, IconCursorOutlineRegular, IconInspectOutlineRegular, IconKeyboardOutlineRegular, IconScreenshotOutlineRegular, IconSparkleRegular, IconWindowOutlineRegular, TextShimmer } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { InjectFace, PropsLocale, PropsRenderFactories } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { MessageImageLoader, MessageImageSource } from '@kinetick-labs/kh-client-ui-conversation/client'

@@ -5,28 +5,11 @@
  * uploads once), plus the deep walk and the `ctx.http` backed fetcher. No network: adapters and `ctx.http` are fakes.
  */
 
-import { Context } from '@deepseek-ai/cordis'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { createHash } from 'node:crypto'
-import { describe, expect, it } from 'vitest'
-import {
-  Bot,
-  collectResources,
-  createResourceFetcher,
-  MemoryResourceCache,
-  type PrepareContext,
-  type PrepareOptions,
-  prepare,
-  type ResourceCache,
-  type ResourceKind,
-  ResourceRef,
-  ResourceTimeoutError,
-  ResourceTooLargeError,
-  resourceCacheKey,
-  type ResolvedResource,
-  Satori,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {createHash} from 'node:crypto'
+import {describe, expect, it} from 'vitest'
+import {Bot, collectResources, createResourceFetcher, MemoryResourceCache, type PrepareContext, type PrepareOptions, prepare, type ResourceCache, type ResourceKind, ResourceRef, ResourceTimeoutError, ResourceTooLargeError, resourceCacheKey, type ResolvedResource, Satori, type Target} from '@deepseek-ai/cordis-plugin-im-core'
 
 const TARGET: Target = { chat: { id: 'c1', type: 'group' } }
 const OTHER_TARGET: Target = { chat: { id: 'c2', type: 'group' } }
@@ -59,7 +42,7 @@ describe('resourceCacheKey', () => {
   })
 
   it('is stable for CJK and very long srcs', () => {
-    const src = `https://x/图.png?${'a'.repeat(4096)}`
+    const src = `https://x/image.png?${'a'.repeat(4096)}`
     expect(resourceCacheKey('lark:app', 'app', 'image', src)).toBe(resourceCacheKey('lark:app', 'app', 'image', src))
     expect(resourceCacheKey('lark:app', 'app', 'image', src)).not.toContain(src)
   })

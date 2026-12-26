@@ -13,11 +13,7 @@ import { parseSessionLog } from '@kinetick-labs/kh-llm-replay'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { expandAssistantStream, type UserMessage } from '@kinetick-labs/kh-llm'
 import { parseRemoteStreamServerMessage } from '@kinetick-labs/kh-api-gateway/stream-protocol'
-import {
-  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria,
-  compareOrRefreshGolden, fixtureUserPrompts,
-  launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureExpandedTurnProcessAria, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, recordFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { openSettings, connectFreshWorkspace, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/steering', import.meta.url))

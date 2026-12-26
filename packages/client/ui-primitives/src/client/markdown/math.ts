@@ -28,12 +28,7 @@
 import type { Literal, Nodes, Parent, Root } from 'mdast'
 import type { CompileContext, Extension as FromMarkdownExtension } from 'mdast-util-from-markdown'
 import { factorySpace } from 'micromark-factory-space'
-import {
-  asciiAlphanumeric,
-  markdownLineEnding,
-  markdownLineEndingOrSpace,
-  unicodeWhitespace,
-} from 'micromark-util-character'
+import { asciiAlphanumeric, markdownLineEnding, markdownLineEndingOrSpace, unicodeWhitespace } from 'micromark-util-character'
 import { codes, types } from 'micromark-util-symbol'
 import type {
   Code,

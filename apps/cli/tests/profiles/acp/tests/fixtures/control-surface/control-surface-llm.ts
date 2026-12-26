@@ -2,14 +2,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  type ToolCallId,
-  LlmAdapter,
-  type ReasoningEffortId,
-  type GenerateOptions,
-  type LlmResolvedModelInfo,
-  type StreamChunk,
-} from '@kinetick-labs/kh-llm'
+import { type ToolCallId, LlmAdapter, type ReasoningEffortId, type GenerateOptions, type LlmResolvedModelInfo, type StreamChunk } from '@kinetick-labs/kh-llm'
 
 /** Adapter whose deterministic tool turn proves model selection and MCP attachment. */
 class ControlSurfaceAdapter extends LlmAdapter {

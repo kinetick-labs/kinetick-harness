@@ -424,8 +424,8 @@ describe('skill roots in a non-local execution host', () => {
       expect(skills.map(s => [s.name, s.source, s.description])).toEqual([
         ['agents-one', 'project-agents', 'Agents skill one'],
         ['agents-two', 'project-agents', 'Agents skill two'],
-        ['kh-one', 'project-kh', 'KH skill one'],
         ['flat-kh', 'project-kh', 'Flat KH skill'],
+        ['kh-one', 'project-kh', 'KH skill one'],
         ['linked-skill', 'project-kh', 'Linked directory skill'],
         ['shared-name', 'project-kh', 'KH wins over agents'],
       ])

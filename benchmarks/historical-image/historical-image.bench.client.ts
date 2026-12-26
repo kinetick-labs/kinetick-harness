@@ -1,10 +1,10 @@
 /** Required time budget for decoding a stored Conversation image in the Client Session. */
 
-import { join } from 'node:path'
-import { expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { ciTimeBudget } from '../support/calibration.ts'
-import { recordPeakMemory, recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
+import {join} from 'node:path'
+import {expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {ciTimeBudget} from '../support/calibration.ts'
+import {recordPeakMemory, recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
 import type { HistoricalImageReport } from './historical-image.worker.client.ts'
 
 const MIB = 1024 * 1024

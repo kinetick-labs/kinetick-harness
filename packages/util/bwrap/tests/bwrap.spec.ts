@@ -10,12 +10,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { SandboxInvalidRootError } from '@kinetick-labs/kh-sandbox'
 import type { SandboxPolicy } from '@kinetick-labs/kh-sandbox'
-import {
-  BWRAP_DENIAL_SIGNATURES,
-  BWRAP_RUNNER_FAILURE_RULES,
-  bwrapProfileArgs,
-  bwrapRunnerArgv,
-} from '@kinetick-labs/kh-util-bwrap'
+import { BWRAP_DENIAL_SIGNATURES, BWRAP_RUNNER_FAILURE_RULES, bwrapProfileArgs, bwrapRunnerArgv } from '@kinetick-labs/kh-util-bwrap'
 
 const RO: SandboxPolicy = { mode: 'read-only', workspaceRoot: '/ws' }
 const WW: SandboxPolicy = { mode: 'workspace-write', workspaceRoot: '/ws' }

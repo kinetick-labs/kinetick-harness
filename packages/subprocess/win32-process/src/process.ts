@@ -2,19 +2,7 @@
 
 import * as abi from './abi.ts'
 import { inheritedControlStdio } from './control-stdio.ts'
-import {
-  allocProcessInfo,
-  allocPtrSlot,
-  allocStartupInfo,
-  allocUint32,
-  decodeProcessInfo,
-  decodePtr,
-  decodeUint32,
-  encodeStartupInfo,
-  isNullPtr,
-  throwLastError,
-  throwWin32,
-} from './ffi.ts'
+import { allocProcessInfo, allocPtrSlot, allocStartupInfo, allocUint32, decodeProcessInfo, decodePtr, decodeUint32, encodeStartupInfo, isNullPtr, throwLastError, throwWin32 } from './ffi.ts'
 import type { CurrentTokenProcessBindings, NativePtr, Win32ProcessBindings } from './ffi.ts'
 import { requireKoffi } from './koffi.ts'
 

@@ -7,11 +7,7 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import {
-  forkToolGuard,
-  installChildEnforcement,
-  type ForkToolExecution,
-} from '../src/host/fork-tool-guard.ts'
+import { forkToolGuard, installChildEnforcement, type ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { READ_ONLY_FORK_CEILING, WRITE_FORK_CEILING } from '../src/host/fork-policy.ts'
 import { denial, outsideDenial } from './fork-denial.ts'
 import { forkToolDenial, type ForkToolDenial } from '../src/host/fork-errors.ts'

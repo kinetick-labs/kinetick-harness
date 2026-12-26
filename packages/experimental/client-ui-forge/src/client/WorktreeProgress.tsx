@@ -5,9 +5,7 @@
  */
 
 import { useCallback, useState, type ReactNode } from 'react'
-import {
-  Button, IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconCloseOutlineRegular, StateDot,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconCloseOutlineRegular, StateDot } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { HostObservable, InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import { assertNever } from '@kinetick-labs/kh-util-values'

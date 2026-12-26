@@ -7,9 +7,7 @@
  */
 
 import { Context } from '@deepseek-ai/cordis'
-import {
-  openNativeTextFile,
-} from '@kinetick-labs/kh-native-command'
+import { openNativeTextFile } from '@kinetick-labs/kh-native-command'
 import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@kinetick-labs/kh-settings'
 import type {
   SettingsDescribeValue, SettingsNamespaceView, SettingsPathOpView,

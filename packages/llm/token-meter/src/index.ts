@@ -16,11 +16,7 @@ import type {
   SessionSeq as SessionSeqType,
   SessionLogOffset as SessionLogOffsetType,
 } from '@kinetick-labs/kh-session'
-import {
-  isSurfaceEvent,
-  SessionLogOffset,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { isSurfaceEvent, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import { canonicalHeader, headerEquals } from '@kinetick-labs/kh-session-store'
 import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import type {

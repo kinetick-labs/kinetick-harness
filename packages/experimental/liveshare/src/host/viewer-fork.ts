@@ -16,13 +16,7 @@ import type { ForkPromptDecision, ForkRegistry } from './fork-registry.ts'
 import { decideFork, type ForkRequest } from './fork-policy.ts'
 import type { ViewerReadDeps } from './viewer-read.ts'
 import type { ViewerLifecycle } from './viewer-lifecycle.ts'
-import {
-  requestedBoundary,
-  requestedOperationId,
-  requestedRpcId,
-  requestedSessionId,
-  type ViewerDispatch,
-} from './viewer-dispatch.ts'
+import { requestedBoundary, requestedOperationId, requestedRpcId, requestedSessionId, type ViewerDispatch } from './viewer-dispatch.ts'
 import { isRecord } from './wire-json.ts'
 
 /** Host services and orchestration one fork request reads. */

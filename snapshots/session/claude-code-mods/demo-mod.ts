@@ -1,4 +1,4 @@
-import { defineMod } from '@kinetick-labs/kh-experimental-claude-code-mods'
+import {defineMod} from '@kinetick-labs/kh-experimental-claude-code-mods'
 
 /**
  * Scenario mod: adds prompt context and refuses forced Git pushes.

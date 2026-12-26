@@ -2,9 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import {
-  DesktopHostSecrets, HostSecretsError, type HostSecretStorage,
-} from '../src/hosts/secrets.ts'
+import { DesktopHostSecrets, HostSecretsError, type HostSecretStorage } from '../src/hosts/secrets.ts'
 
 const roots: string[] = []
 afterEach(async () => {

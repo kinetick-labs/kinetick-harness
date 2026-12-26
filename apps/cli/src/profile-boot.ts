@@ -14,22 +14,7 @@ import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync }
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { FiberState, type Context } from '@deepseek-ai/cordis'
-import {
-  boot,
-  readProfilePatches,
-  createRuntimeResolution,
-  initProfile,
-  installFailLoud,
-  loadProfile,
-  reportSkippedBundles,
-  reportBundlePluginWarnings,
-  PluginPackages,
-  PROFILE_PATCH_FILENAME,
-  resolveProfileDir,
-  type ProfileContext,
-  type Profile,
-  type RuntimeResolution,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, readProfilePatches, createRuntimeResolution, initProfile, installFailLoud, loadProfile, reportSkippedBundles, reportBundlePluginWarnings, PluginPackages, PROFILE_PATCH_FILENAME, resolveProfileDir, type ProfileContext, type Profile, type RuntimeResolution } from '@kinetick-labs/kh-app-boot'
 import { PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import { resolveKhHome } from '@kinetick-labs/kh-home-paths'
 import { installProxyFromEnvironment } from '@kinetick-labs/kh-http-proxy'

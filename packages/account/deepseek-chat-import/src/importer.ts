@@ -18,9 +18,7 @@ import type { SessionData } from '@kinetick-labs/kh-session-data'
 import { validateSessionLog } from '@kinetick-labs/kh-session-store'
 import { convertConversation, ExportConversationError, selectBranch } from './conversation.ts'
 import type { ConvertConversationOptions, ConvertedConversation } from './conversation.ts'
-import {
-  exportManifest, exportSessionFile, exportSessionIndex, parseKnownFragment, SUPPORTED_EXPORT_FORMAT_VERSION,
-} from './format.ts'
+import { exportManifest, exportSessionFile, exportSessionIndex, parseKnownFragment, SUPPORTED_EXPORT_FORMAT_VERSION } from './format.ts'
 import type { ExportSessionFile } from './format.ts'
 import { ExportEntryError, ExportSourceError, openExportArchive } from './archive.ts'
 import type { ExportArchive, ExportEntryInfo, ExportStreamHandler } from './archive.ts'

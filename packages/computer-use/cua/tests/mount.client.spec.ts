@@ -120,7 +120,7 @@ it('withdraws the permission Remote and all controls with the optional plugin', 
     const select = approval.select as (owner: { pendingInteraction: undefined }) => unknown
     expect(select({ pendingInteraction: undefined })).toBeNull()
     const presentation = approval.inject!() as Pick<ApplicationApprovalProps, 'resolveText'>
-    expect(presentation.resolveText({ en: 'Localized', zh: 'Localized' })).toBe('Localized')
+    expect(presentation.resolveText({ en: 'Localized' })).toBe('Localized')
     const entry = f.ctx.slots.entries('plugins.item')[0]!
     const actions = entry.inject!()
     actionsOf(actions)

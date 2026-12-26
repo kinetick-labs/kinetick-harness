@@ -606,7 +606,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
       data-window-drag="true"
     >
       <button
-        aria-label="新建会话"
+        aria-label="New session"
         class="brand wide"
         type="button"
       >
@@ -652,7 +652,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
                 <span
                   class="localBuildTitle"
                 >
-                  KH 本地构建
+                  KH Local Build
                 </span>
                 <span
                   class="buildVersion"
@@ -665,7 +665,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         </span>
       </button>
       <button
-        aria-label="收起侧边栏"
+        aria-label="Collapse sidebar"
         class="iconButton toggle"
         data-sidebar-toggle="true"
         type="button"
@@ -689,7 +689,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         style="display: contents;"
       >
         <button
-          aria-label="新建会话"
+          aria-label="New session"
           class="newSession"
           type="button"
         >
@@ -709,7 +709,7 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
               <span
                 class="newSessionLabel wide"
               >
-                新会话
+                New Session
               </span>
             </span>
           </span>

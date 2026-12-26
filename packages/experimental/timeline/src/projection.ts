@@ -3,24 +3,7 @@ import type { ProjectionDefinition } from '@kinetick-labs/kh-session-projection'
 import type { Context } from '@deepseek-ai/cordis'
 import { pluginRecordOf } from '@kinetick-labs/kh-session-store'
 import type { Session } from '@kinetick-labs/kh-session'
-import {
-  activitySchema,
-  annotationRecordSchema,
-  deliveryRecordSchema,
-  priorityRecordSchema,
-  replyRecordSchema,
-  failureRecordSchema,
-  reportRecordSchema,
-  selectionRecordSchema,
-  treeRecordSchema,
-  importRecordSchema,
-  importContinuationSchema,
-  importReadySchema,
-  removalRecordSchema,
-  treeId,
-  taskReceiptSchema,
-  viewSchema,
-} from './records.ts'
+import { activitySchema, annotationRecordSchema, deliveryRecordSchema, priorityRecordSchema, replyRecordSchema, failureRecordSchema, reportRecordSchema, selectionRecordSchema, treeRecordSchema, importRecordSchema, importContinuationSchema, importReadySchema, removalRecordSchema, treeId, taskReceiptSchema, viewSchema } from './records.ts'
 import { HISTORY_MS, MAX_ANNOTATIONS, MINUTE_MS } from './policy.ts'
 import { recordTaskHistory } from './tasks.ts'
 import { mergeRanges } from './periods.ts'

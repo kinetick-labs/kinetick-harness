@@ -72,7 +72,7 @@ describe('browser app-route guard', () => {
 
   it('rejects a shared host route key used without stripping its leading slash', () => {
     const source = `
-      import { PRESENT_OPEN_PATH, EVENTS_ENDPOINT } from '../presented.ts'
+import {PRESENT_OPEN_PATH, EVENTS_ENDPOINT} from '../presented.ts'
       await fetch(PRESENT_OPEN_PATH)
       await fetch(\`\${EVENTS_ENDPOINT}?since=1\`)
       await fetch(PRESENT_OPEN_PATH.slice(1))

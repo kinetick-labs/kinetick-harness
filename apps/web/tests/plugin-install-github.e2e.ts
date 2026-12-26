@@ -55,12 +55,12 @@ it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, the
     console.error('pnpm must not start after the GitHub connection check fails');
     process.exitCode = 1;
   `)
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: ZH_BROWSER_LOCALE })
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: 'en-US' })
   const tripwire = watchConsole(page)
   await page.goto(scaffold.authenticatedUrl)
   await page.waitForSelector('[class*="frame"]')
   if (await page.getByRole('dialog', { name: 'Settings' }).count() > 0) await page.keyboard.press('Escape')
-  await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: '插件', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
   await page.getByRole('button', { name: 'Add plugin', exact: true }).click()
   const spec = 'https://github.com/example/kh-plugin.git'
   const title = failure === 'timeout' ? 'GitHub connection timed out' : 'Cannot access GitHub'
@@ -82,14 +82,14 @@ it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, the
   expect(connections).toBeGreaterThan(0)
   await expect.poll(() => sockets.size).toBe(0)
   const checked = connections
-  await dialog.getByRole('button', { name: 'Use npmmirror', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Use mainland China mirror', exact: true }).click()
   dialog = page.getByRole('dialog', { name: 'Add plugin', exact: true })
   const input = dialog.getByRole('textbox', { name: 'Plugin package name', exact: true })
   await input.waitFor()
   expect(await input.inputValue()).toBe('')
   expect(await input.evaluate(element => element === document.activeElement)).toBe(true)
   expect(await dialog.getByRole('button', { name: 'Install', exact: true }).isDisabled()).toBe(true)
-  await dialog.getByRole('button', { name: 'Registry npmmirror', exact: true }).waitFor()
+  await dialog.getByRole('button', { name: 'Registry Mainland China mirror', exact: true }).waitFor()
   await compareOrRefreshGolden(
     fileURLToPath(new URL('./expected/plugin-install-github/mirror.expected.md', import.meta.url)),
     await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
@@ -168,21 +168,21 @@ it("shows the failed check's Git run and complete log in the installation detail
   const tripwire = watchConsole(page)
   await page.goto(scaffold.authenticatedUrl)
   await page.waitForSelector('[class*="frame"]')
-  if (await page.getByRole('dialog', { name: '设置' }).count() > 0) await page.keyboard.press('Escape')
-  await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
-  await page.getByRole('button', { name: '添加插件', exact: true }).click()
+  if (await page.getByRole('dialog', { name: 'Settings' }).count() > 0) await page.keyboard.press('Escape')
+  await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
+  await page.getByRole('button', { name: 'Add plugin', exact: true }).click()
   const spec = 'https://github.com/example/kh-plugin.git'
-  let dialog = page.getByRole('dialog', { name: '添加插件', exact: true })
-  await dialog.getByRole('textbox', { name: '包名或地址' }).fill(spec)
-  await dialog.getByRole('button', { name: '安装', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: '插件安装失败', exact: true })
+  let dialog = page.getByRole('dialog', { name: 'Add plugin', exact: true })
+  await dialog.getByRole('textbox', { name: 'Package name or address' }).fill(spec)
+  await dialog.getByRole('button', { name: 'Install', exact: true }).click()
+  dialog = page.getByRole('dialog', { name: 'The plugin could not be installed', exact: true })
   await dialog.waitFor()
-  expect(await dialog.getByText('无法连接 github.com', { exact: false }).count()).toBe(1)
+  expect(await dialog.getByText('github.com could not be reached', { exact: false }).count()).toBe(1)
   // The details carry the failed check's own Git run and the complete log, not an empty terminal.
-  await dialog.getByRole('button', { name: '查看安装详情', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Show install details', exact: true }).click()
   await dialog.getByText(/git -c credential\.helper= ls-remote -- https:\/\/github\.com\/example\/kh-plugin\.git HEAD/).waitFor()
   await dialog.getByText(/fatal: unable to access/).waitFor()
-  expect(await dialog.getByText(/^完整日志：.*github-connection-.*git\.log$/).count()).toBe(1)
+  expect(await dialog.getByText(/^Full log:.*github-connection-.*git\.log$/).count()).toBe(1)
   expect(await readFile(attempts, 'utf8')).toBe('')
   expect(tripwire.pageErrors).toEqual([])
 })

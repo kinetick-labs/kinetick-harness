@@ -11,10 +11,7 @@ import { Remote, RemoteError, TypertRemoteService, principalOf } from '@kinetick
 import { canonicalClientTimeZone } from '@kinetick-labs/kh-util-time'
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import type {} from '@kinetick-labs/kh-api-remote-access'
-import {
-  ApiSessionAgentController,
-  type ApiSessionAgentResult,
-} from './agent.ts'
+import { ApiSessionAgentController, type ApiSessionAgentResult } from './agent.ts'
 import { SessionCommandController, hasPromptContent } from './commands.ts'
 import { resolveSessionResource } from './session-resource.ts'
 import { SessionControlController } from './control.ts'

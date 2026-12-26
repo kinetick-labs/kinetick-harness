@@ -15,21 +15,7 @@ import type { Session } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-agent-preset-registry'
 import type {} from '@kinetick-labs/kh-system-prompt'
 import { projectToolSchema } from '@kinetick-labs/kh-tools'
-import {
-  acknowledgeReloadConnectionLoss,
-  assertFixtureInventory,
-  captureStableAria,
-  compareOrRefreshGolden,
-  fixtureUserPrompts,
-  launchWebScaffold,
-  parseSeedFixture,
-  rawSessionLog,
-  renderSeedFixture,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, parseSeedFixture, rawSessionLog, renderSeedFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { expandOwningTurnProcess, loadEarlierChatPage, newEnglishPage, saveFailureShot } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/minimal-preset', import.meta.url))

@@ -1,10 +1,10 @@
-import { defineConfig } from 'tsdown'
-import { build } from 'vite'
-import { fileURLToPath } from 'node:url'
-import { readFileSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
-import { repositoryClientBuildEnvironment, resolveClientBuildEnvironment } from '../../scripts/client-build-environment.ts'
-import { packagedImportsPlugin } from './scripts/desktop-bundle-imports.mjs'
+import {defineConfig} from 'tsdown'
+import {build} from 'vite'
+import {fileURLToPath} from 'node:url'
+import {readFileSync} from 'node:fs'
+import {readFile} from 'node:fs/promises'
+import {repositoryClientBuildEnvironment, resolveClientBuildEnvironment} from '../../scripts/client-build-environment.ts'
+import {packagedImportsPlugin} from './scripts/desktop-bundle-imports.mjs'
 
 // This config runs after the workspace tsdown pass, not inside it: the main bundle inlines
 // workspace devDependencies from their lib/ output, which the concurrent workspace pass does

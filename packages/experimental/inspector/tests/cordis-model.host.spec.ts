@@ -2,11 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { parseCordisRuntimeTree } from '../src/shared/cordis/model.ts'
-import {
-  identifyRealmObject,
-  RealmObjectRegistry,
-  realmObjectExpression,
-} from '../src/shared/cordis/object-registry.ts'
+import { identifyRealmObject, RealmObjectRegistry, realmObjectExpression } from '../src/shared/cordis/object-registry.ts'
 import { parseInspectorObjectReference } from '../src/shared/cordis/object-reference.ts'
 import { projectCordisRuntimeTree } from '../src/shared/cordis/projector.ts'
 import { parseCordisTreeSnapshot, type CordisTreeSnapshot } from '../src/shared/cordis/snapshot.ts'

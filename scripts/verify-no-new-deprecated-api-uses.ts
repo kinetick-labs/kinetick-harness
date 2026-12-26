@@ -3,15 +3,7 @@
 import { createHash } from 'node:crypto'
 import { isAbsolute, matchesGlob, relative, resolve } from 'node:path'
 import ts from 'typescript'
-import {
-  countInventory,
-  listInventorySources,
-  runInventoryGate,
-  verifyInventory,
-  type InventoryBaseline,
-  type InventoryFinding,
-  type InventoryGate,
-} from './baseline-inventory.ts'
+import { countInventory, listInventorySources, runInventoryGate, verifyInventory, type InventoryBaseline, type InventoryFinding, type InventoryGate } from './baseline-inventory.ts'
 import { TypeScriptProject } from './ts-project.ts'
 
 const root = resolve(import.meta.dirname, '..')

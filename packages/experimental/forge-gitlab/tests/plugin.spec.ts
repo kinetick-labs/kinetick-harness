@@ -190,7 +190,7 @@ describe.skipIf(process.platform === 'win32')('forge-gitlab plugin status querie
     const log = join(root, 'queries.log')
     const script = join(root, 'glab.mjs')
     await writeFile(script, [
-      'import { appendFileSync, readFileSync } from \'node:fs\'',
+      'import {appendFileSync, readFileSync} from \'node:fs\'',
       'if (!process.argv.includes(\'graphql\')) { process.stdout.write(\'[]\'); process.exit(0) }',
       'const { variables } = JSON.parse(readFileSync(0, \'utf8\'))',
       'const numbers = Object.keys(variables).filter(name => /^i\\d+$/.test(name)).map(name => variables[name])',
@@ -255,7 +255,7 @@ describe.skipIf(process.platform === 'win32')('forge-gitlab plugin signed-in hos
     await writeFile(log, '')
     const script = join(root, 'glab.mjs')
     await writeFile(script, [
-      'import { appendFileSync, readFileSync } from \'node:fs\'',
+      'import {appendFileSync, readFileSync} from \'node:fs\'',
       'if (process.argv[2] !== \'auth\') { process.stdout.write(JSON.stringify({ username: \'lin\' })); process.exit(0) }',
       `appendFileSync(${JSON.stringify(log)}, 'asked\\n')`,
       `process.on('exit', () => { appendFileSync(${JSON.stringify(log)}, 'printed\\n') })`,

@@ -1,9 +1,6 @@
 /** Entity lists and receipts for agent, job, terminal, and language-server tools. */
 import type { ToolDetailsModel } from '../components/ToolDetails.tsx'
-import {
-  detailBadge, detailList, detailRecord, inspectionItems, nonempty,
-  type DetailItem, type DetailTranslate,
-} from './detail-model-shared.ts'
+import { detailBadge, detailList, detailRecord, inspectionItems, nonempty, type DetailItem, type DetailTranslate } from './detail-model-shared.ts'
 
 const OUTPUT_TRUNCATED = '\n[output truncated]'
 

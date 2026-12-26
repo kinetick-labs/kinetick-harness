@@ -15,15 +15,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import ts from 'typescript'
-import {
-  declaredTypes,
-  indexExportedTypes,
-  referencedTypeNames,
-  scanSlotFiles,
-  slotDeclarations,
-  slotRegistrations,
-  standardKitMembers,
-} from './slot-walk.ts'
+import { declaredTypes, indexExportedTypes, referencedTypeNames, scanSlotFiles, slotDeclarations, slotRegistrations, standardKitMembers } from './slot-walk.ts'
 import type { ScannedFile, SlotDeclaration, SlotRegistration, TypeDeclaration } from './slot-walk.ts'
 
 const root = resolve(import.meta.dirname, '..')

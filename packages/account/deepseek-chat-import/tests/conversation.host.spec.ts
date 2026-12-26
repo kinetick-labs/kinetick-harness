@@ -7,9 +7,7 @@ import { SESSION_FORMAT_VERSION, SessionId } from '@kinetick-labs/kh-session'
 import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  convertConversation, ExportConversationError, IMPORTED_MODEL_SOURCE, messageTime, selectBranch,
-} from '../src/conversation.ts'
+import { convertConversation, ExportConversationError, IMPORTED_MODEL_SOURCE, messageTime, selectBranch } from '../src/conversation.ts'
 import type { ExportMessage, ExportSessionFile } from '../src/format.ts'
 
 const BASE = Date.UTC(2026, 10, 11, 2, 0, 0)
@@ -195,9 +193,9 @@ describe('convertConversation', () => {
 
   it('collapses whitespace in the title and truncates it to the UTF-8 byte limit', () => {
     const turn = [message(1, null, 'USER', [ask('q')]), message(2, 1, 'ASSISTANT', [answer('a')])]
-    const converted = convert(conversation(turn, `  Trip\n\nplan\tfor ${'汉'.repeat(40)}  `))
+    const converted = convert(conversation(turn, `  Trip\n\nplan\tfor ${'Han'.repeat(40)}  `))
     // 'Trip plan for ' is 14 bytes; each Han character is 3 bytes, so 22 fit in the remaining 66.
-    expect(converted.title).toBe(`Trip plan for ${'汉'.repeat(22)}`)
+    expect(converted.title).toBe(`Trip plan for ${'Han'.repeat(22)}`)
     expect(converted.events.find(event => event.type === 'session/title')?.data).toMatchObject({ title: converted.title })
   })
 

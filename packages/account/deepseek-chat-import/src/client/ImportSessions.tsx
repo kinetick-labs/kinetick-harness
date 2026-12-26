@@ -4,10 +4,7 @@
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type DragEvent } from 'react'
 import clsx from 'clsx'
-import {
-  Button, fileSizeText, FileTypeIcon, IconCheckCircleFillRegular, IconChevronDownOutlineRegular, IconFolderCloseRegular,
-  IconUploadOutlineMedium, IconUserOutlineRegular, IconWarningOutlineRegular, Modal, SegmentedTabs,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, fileSizeText, FileTypeIcon, IconCheckCircleFillRegular, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconUploadOutlineMedium, IconUserOutlineRegular, IconWarningOutlineRegular, Modal, SegmentedTabs } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-settings/client'
 import type {} from '@kinetick-labs/kh-client-ui-workspace/client'

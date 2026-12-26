@@ -18,10 +18,10 @@ const jsonrpcBundle = fileURLToPath(new URL('../lib/index.js', import.meta.url))
 const execFileAsync = promisify(execFile)
 
 const builtRuntimeProbe = String.raw`
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import {mkdtemp, rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+import {pathToFileURL} from "node:url";
 
 const load = (path) => import(pathToFileURL(resolve(path)).href);
 const [

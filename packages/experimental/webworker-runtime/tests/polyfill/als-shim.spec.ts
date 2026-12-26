@@ -24,9 +24,7 @@
  * mode asserted in `../node/fs.spec.ts`). One resolution path per module.
  */
 import { expect, test } from 'vitest'
-import {
-  AsyncLocalStorage, __restoreAll, __snapshotAll, alsCausality, runAtAsyncContextRoot,
-} from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/builtin_modules/implemented/async_hooks.ts'
+import { AsyncLocalStorage, __restoreAll, __snapshotAll, alsCausality, runAtAsyncContextRoot } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/builtin_modules/implemented/async_hooks.ts'
 import { installAsyncContextHooks } from '@kinetick-labs/kh-experimental-webworker-runtime/src/polyfill/async-context/async-context-hooks.ts'
 import { installTimerGlobals } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/globals/timers.ts'
 

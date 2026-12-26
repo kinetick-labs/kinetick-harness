@@ -5,10 +5,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
-import {
-  captureStableAria, compareOrRefreshGolden, launchWebScaffold,
-  seedSession, watchConsole, webSnapshotMode,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { expandOwningTurnProcess, newEnglishPage } from './support.ts'
 import { expectFirstLineTerminalState, expectWrappedCommandText } from './terminal-command-browser.ts'
 

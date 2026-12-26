@@ -13,10 +13,7 @@ import LocalAttachments from '@kinetick-labs/kh-attachment-local'
 import FileSystem from '@kinetick-labs/kh-fs-local'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  createAssistantMessage, createToolResultMessage, createUserMessage, LlmAdapter, LlmRuntime,
-  resolveImageAttachmentAccess, type ToolCallId,
-} from '@kinetick-labs/kh-llm'
+import { createAssistantMessage, createToolResultMessage, createUserMessage, LlmAdapter, LlmRuntime, resolveImageAttachmentAccess, type ToolCallId } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, GenerateOptions, ImageBlock, StreamChunk, UserMessage } from '@kinetick-labs/kh-llm'
 import { deepSeekImageRequestPricing, resolveAdapterOptions } from '@kinetick-labs/kh-llm-deepseek'
 import { prepareImages } from '@kinetick-labs/kh-llm-deepseek/src/images.ts'

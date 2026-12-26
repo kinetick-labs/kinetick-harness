@@ -3,16 +3,8 @@
 /** Locale namespace owned by the mods band. */
 export const NS = 'claude-code-mods'
 
-/** Simplified Chinese dictionary and key source. */
-export const zh = {
-  band: 'Claude Code 模组',
-  pressing: '正在处理…',
-  'press.failed': '按钮操作失败：{message}',
-  'press.stale': '该按钮属于更早的绘制，面板已刷新',
-} satisfies Record<string, string>
-
 /** Mods band locale key union. */
-export type ModsBandKey = keyof typeof zh
+export type ModsBandKey = keyof typeof en
 
 /** English dictionary checked against the Chinese key set. */
 export const en = {
@@ -20,7 +12,8 @@ export const en = {
   pressing: 'Working…',
   'press.failed': 'The button failed: {message}',
   'press.stale': 'That button belonged to an earlier drawing; the band has refreshed',
-} satisfies Record<ModsBandKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -30,6 +23,7 @@ export const ja = {
   'press.stale': 'そのボタンは以前の描画のものです。バンドは更新されました',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   band: 'Modificaciones Claude Code',
@@ -37,6 +31,7 @@ export const es = {
   'press.failed': 'El botón falló: {message}',
   'press.stale': 'Ese botón pertenecía a un dibujo anterior; la banda se ha renovado',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -46,6 +41,7 @@ export const fr = {
   'press.stale': "Ce bouton appartenait à un dessin antérieur ; le groupe s'est rafraîchi",
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   band: 'Claude Code-Mods',
@@ -54,6 +50,7 @@ export const de = {
   'press.stale': 'Dieser Knopf gehörte zu einer früheren Zeichnung; Die Band hat sich erfrischt',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   band: 'Claude Code моды',
@@ -61,6 +58,7 @@ export const ru = {
   'press.failed': 'Кнопка не удалась: {message}',
   'press.stale': 'Эта кнопка принадлежала более раннему рисунку; группа обновилась',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

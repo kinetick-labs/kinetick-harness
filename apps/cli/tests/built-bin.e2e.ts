@@ -4,13 +4,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { Readable, Writable } from 'node:stream'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import {
-  client as createAcpClientApp,
-  methods,
-  ndJsonStream,
-  PROTOCOL_VERSION,
-  type SessionNotification,
-} from '@agentclientprotocol/sdk'
+import { client as createAcpClientApp, methods, ndJsonStream, PROTOCOL_VERSION, type SessionNotification } from '@agentclientprotocol/sdk'
 import { withFileLock, writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
 import { startMockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
@@ -85,8 +79,8 @@ function createProfileLifecycleFixture(): ProfileLifecycleFixture {
   const bundleDir = join(home, 'lifecycle-bundle')
   mkdirSync(bundleDir, { recursive: true })
   writeFileSync(join(bundleDir, 'plugin.mjs'), [
-    "import { existsSync, writeFileSync } from 'node:fs'",
-    "import { join } from 'node:path'",
+    "import {existsSync, writeFileSync} from 'node:fs'",
+    "import {join} from 'node:path'",
     "export const name = 'profile-lifecycle-fixture'",
     'export function apply(ctx, config = {}) {',
     '  let active = true',
@@ -244,8 +238,8 @@ function createStartupFixture(): StartupFixture {
   const bundleDir = join(profileDir, 'node_modules', 'kh-startup-bundle')
   mkdirSync(bundleDir, { recursive: true })
   writeFileSync(join(bundleDir, 'startup.mjs'), [
-    "import { Command } from 'commander'",
-    "import { parseCmdline } from '@kinetick-labs/kh-cmdline'",
+    "import {Command} from 'commander'",
+    "import {parseCmdline} from '@kinetick-labs/kh-cmdline'",
     "export const name = 'fixture-startup'",
     "export const inject = ['cmdlineArgs']",
     'export function apply(ctx) {',
@@ -256,8 +250,8 @@ function createStartupFixture(): StartupFixture {
     '',
   ].join('\n'))
   writeFileSync(join(bundleDir, 'waiting.mjs'), [
-    "import { existsSync, writeFileSync } from 'node:fs'",
-    "import { join } from 'node:path'",
+    "import {existsSync, writeFileSync} from 'node:fs'",
+    "import {join} from 'node:path'",
     "export const name = 'startup-fixture'",
     'export function apply(ctx, config = {}) {',
     '  let interrupted = false',
@@ -273,8 +267,8 @@ function createStartupFixture(): StartupFixture {
     '',
   ].join('\n'))
   writeFileSync(join(bundleDir, 'witness.mjs'), [
-    "import { writeFileSync } from 'node:fs'",
-    "import { join } from 'node:path'",
+    "import {writeFileSync} from 'node:fs'",
+    "import {join} from 'node:path'",
     "export const name = 'reload-witness'",
     'export function apply(ctx, config = {}) {',
     "  writeFileSync(join(process.env.KH_HOME, 'witness'), String(config.generation ?? 'bundle-default'))",
@@ -461,7 +455,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     const pluginPath = join(home, 'plugin #100%.mjs')
     const marker = join(home, 'plugin-loaded')
     writeFileSync(pluginPath, [
-      "import { writeFileSync } from 'node:fs'",
+      "import {writeFileSync} from 'node:fs'",
       'export function apply(ctx, config) { writeFileSync(config.marker, "loaded") }',
       '',
     ].join('\n'))
@@ -623,6 +617,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     })
     const home = mkdtempSync(join(tmpdir(), 'kh-built-headless-'))
     try {
+      writeFileSync(join(home, 'cordis.patch.yml'), '- id: agent-default-model\n  config:\n    provider: deepseek-official\n    model: deepseek-flash\n')
       const result = await runBuiltBin(['--profile', 'headless', 'answer', 'from', 'the', 'published', 'entry'], {
         KH_HOME: home,
         DSH_TELEMETRY_DISABLED: '1',
@@ -913,7 +908,7 @@ describe.skipIf(!existsSync(khBin))('kh BUILT bin (node lib/bin.js, no tsx)', ()
     }))
     writeFileSync(join(bundleDir, 'cordis.patch.yml'), '- insert:\n    - id: extra\n      name: ./plugin.mjs\n')
     writeFileSync(join(bundleDir, 'plugin.mjs'), `
-      import { writeFileSync } from 'node:fs'
+import {writeFileSync} from 'node:fs'
       export function apply(ctx) {
         writeFileSync(${JSON.stringify(mounted)}, 'mounted')
         ctx.effect(() => () => { writeFileSync(${JSON.stringify(unmounted)}, 'unmounted') })

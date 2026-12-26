@@ -5,10 +5,7 @@ import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import {
-  captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, readPersistedEvents, parseSeedFixture, realizeSeedFixture,
-  watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, readPersistedEvents, parseSeedFixture, realizeSeedFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { expandOwningTurnProcess, newEnglishPage } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

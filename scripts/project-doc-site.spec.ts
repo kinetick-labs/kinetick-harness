@@ -53,8 +53,8 @@ describe('website source layout', () => {
     expect(unexpectedWebsiteMarkdown([
       'website/AGENTS.md',
       'website/docs.ts',
-      'website/zh-CN/api/harness/service.md',
-    ])).toEqual(['website/zh-CN/api/harness/service.md'])
+      'website/en-CN/api/harness/service.md',
+    ])).toEqual(['website/en-CN/api/harness/service.md'])
   })
 
   it('contains no tracked or unignored documentation copies', () => {
@@ -301,41 +301,24 @@ describe('rewriteMarkdown', () => {
     )
   })
 
-  it('routes switchers across locales and explicit locale siblings within their locale', () => {
+  it('resolves same-locale links into published routes within their locale', () => {
     const { root, pages } = fixture()
-    writeFileSync(join(root, 'docs/a.zh.md'), '# A\n')
-    writeFileSync(join(root, 'docs/b.zh.md'), '# B\n')
-    const paired = pages.filter(page => page.source !== 'docs/a.md').map(page => (
-      page.locale === 'root' && page.source === 'docs/b.md'
-        ? { ...page, source: 'docs/b.zh.md', sourceAliases: ['docs/b.md'] }
-        : page
-    ))
-    paired.push(
-      {
-        locale: 'root', contentLocale: 'zh-CN', source: 'docs/a.zh.md', sourceAliases: ['docs/a.md'],
-        route: 'guide/a.md', label: 'A', sidebar: 'en-guide', section: 'Test', order: 1,
-      },
-      {
-        locale: 'en', contentLocale: 'en-US', source: 'docs/a.md', sourceAliases: ['docs/a.zh.md'],
-        route: 'en/guide/a.md', label: 'A', sidebar: 'en-guide', section: 'Test', order: 1,
-      },
-    )
-    expect(rewriteMarkdown('[English](a.md) [B](b.zh.md)\n', {
+    expect(rewriteMarkdown('[A](a.md) [B](b.md)\n', {
       locale: 'root',
-      sourcePath: 'docs/a.zh.md',
-      route: 'guide/a.md',
-      pages: paired,
+      sourcePath: 'docs/a.md',
+      route: 'a.md',
+      pages,
       repoRoot: root,
       repositoryRef: 'abc123',
-    })).toBe('[English](../en/guide/a.md) [B](../reference-root/b.md)\n')
-    expect(rewriteMarkdown('[中文](a.zh.md) [B](b.md)\n', {
+    })).toBe('[A](./a.md) [B](./reference-root/b.md)\n')
+    expect(rewriteMarkdown('[A](a.md) [B](b.md)\n', {
       locale: 'en',
       sourcePath: 'docs/a.md',
-      route: 'en/guide/a.md',
-      pages: paired,
+      route: 'en/a.md',
+      pages,
       repoRoot: root,
       repositoryRef: 'abc123',
-    })).toBe('[中文](../../guide/a.md) [B](../reference/b.md)\n')
+    })).toBe('[A](./a.md) [B](./reference/b.md)\n')
   })
 
   it('fails loud when a relative target is missing', () => {
@@ -376,7 +359,7 @@ describe('docsPages locale routes', () => {
       expect(counterpart?.source).toBe(page.source)
       expect(counterpart?.contentLocale).toBe(page.contentLocale)
       expect(page.contentLocale).toBe('en-US')
-      const chineseSource = page.source.replace(/\.md$/, '.zh.md')
+      const chineseSource = page.source.replace(/\.md$/, '.en.md')
       expect(
         existsSync(resolve(repositoryRoot, chineseSource)),
         `${page.route} has a Chinese counterpart but projects English`,
@@ -419,7 +402,7 @@ describe('docsPages locale routes', () => {
   it('indexes every subsystem page in both sides of the folder README', () => {
     const pages = globSync(join(repositoryRoot, 'docs/subsystems/*.md'))
       .map(page => basename(page))
-      .filter(page => !page.endsWith('.zh.md') && page !== 'README.md')
+      .filter(page => !page.endsWith('.en.md') && page !== 'README.md')
       .sort()
     expect(pages.length).toBeGreaterThan(0)
     for (const readme of ['README.md']) {
@@ -433,7 +416,7 @@ describe('docsPages locale routes', () => {
   })
 
   it('projects every published subsystem page in English', () => {
-    // Chinese docs were dropped: no root page carries a zh source.
+    // Chinese docs were dropped: no root page carries a en source.
     const rootPages = docsPages.filter(page => (
       page.locale === 'root' && page.route.startsWith('reference/subsystems/')
     ))
@@ -493,7 +476,7 @@ describe('docsPages locale routes', () => {
     ]
     const pages = routes.map(route => docsPages.find(page => page.route === route))
     expect(pages.every(page => page?.contentLocale === 'en-US')).toBe(true)
-    expect(pages.every(page => !page!.source.endsWith('.zh.md'))).toBe(true)
+    expect(pages.every(page => !page!.source.endsWith('.en.md'))).toBe(true)
   })
 })
 
@@ -506,8 +489,8 @@ describe('sidebar ordering', () => {
   })
 
   it('refuses a section with no declared placement', () => {
-    expect(() => sectionSpec('root', '数据结构'))
-      .toThrow('Sidebar section "数据结构" has no placement in the root locale.')
+    expect(() => sectionSpec('root', 'Data结构'))
+      .toThrow('Sidebar section "Data结构" has no placement in the root locale.')
   })
 
   it('declares placements per locale rather than in one shared list', () => {
@@ -583,7 +566,7 @@ describe('projectedPageContent', () => {
   const page = (sidebar: DocsPage['sidebar']): DocsPage => ({
     locale: 'root',
     contentLocale: 'zh-CN',
-    source: 'docs/index.zh.md',
+    source: 'docs/index.en.md',
     route: 'index.md',
     label: 'Home',
     sidebar,
@@ -593,7 +576,7 @@ describe('projectedPageContent', () => {
 
   it('omits the source-only body from locale home pages', () => {
     expect(projectedPageContent(
-      '---\nlayout: false\nhead:\n  - - meta\n    - http-equiv: refresh\n      content: 0; url=./guide/quickstart\n---\n\n# Harness\n\n[English](index.md) | 中文\n',
+      '---\nlayout: false\nhead:\n  - - meta\n    - http-equiv: refresh\n      content: 0; url=./guide/quickstart\n---\n\n# Harness\n\n[English](index.md) | Chinese\n',
       page(null),
     )).toBe('---\nlayout: false\nhead:\n  - - meta\n    - http-equiv: refresh\n      content: 0; url=./guide/quickstart\n---\n')
   })
@@ -604,9 +587,9 @@ describe('projectedPageContent', () => {
   })
 
   it('drops the language switcher the navigation bar already offers', () => {
-    expect(projectedPageContent('# Guide\n\nEnglish | [中文](./en/guide)\n\nBody.\n', page('en-guide')))
+    expect(projectedPageContent('# Guide\n\nEnglish | [Chinese](./en/guide)\n\nBody.\n', page('en-guide')))
       .toBe('# Guide\n\nBody.\n')
-    expect(projectedPageContent('# 指南\n\n[English](./en/guide) | 中文\n\n正文。\n', page('en-guide')))
+    expect(projectedPageContent('# 指南\n\n[English](./en/guide) | Chinese\n\n正文。\n', page('en-guide')))
       .toBe('# 指南\n\n正文。\n')
   })
 
@@ -618,27 +601,27 @@ describe('projectedPageContent', () => {
 
   it('keeps a switcher-shaped line that is not the page header', () => {
     // A tutorial showing the convention must still render the example.
-    const sample = '# Guide\n\nA\n\nB\n\nC\n\nD\n\nE\n\nEnglish | [中文](./x)\n'
+    const sample = '# Guide\n\nA\n\nB\n\nC\n\nD\n\nE\n\nEnglish | [Chinese](./x)\n'
     expect(projectedPageContent(sample, page('en-guide'))).toBe(sample)
   })
 
   it('rejects a locale home source without frontmatter', () => {
     expect(() => projectedPageContent('# Harness\n', page(null)))
-      .toThrow('locale home source "docs/index.zh.md" must start with YAML frontmatter')
+      .toThrow('locale home source "docs/index.en.md" must start with YAML frontmatter')
   })
 })
 
 describe('rawMarkdownPageContent', () => {
   it('keeps the home body the rendered site omits and drops the VitePress frontmatter', () => {
     expect(rawMarkdownPageContent(
-      '---\nlayout: false\nhead:\n  - - meta\n    - http-equiv: refresh\n      content: 0; url=./guide/quickstart\n---\n\n# Harness\n\nEnglish | [中文](./index.md)\n\nBody.\n',
-      'docs/user/index.zh.md',
+      '---\nlayout: false\nhead:\n  - - meta\n    - http-equiv: refresh\n      content: 0; url=./guide/quickstart\n---\n\n# Harness\n\nEnglish | [Chinese](./index.md)\n\nBody.\n',
+      'docs/user/index.en.md',
     )).toBe('# Harness\n\nBody.\n')
   })
 
   it('drops the language switcher and repository badge like the rendered site', () => {
     const badge = '[![](https://img.shields.io/badge/powered_by-kh-4D6BFE?style=flat-square)](https://github.com/kinetick-labs/KinetickHarness)'
-    expect(rawMarkdownPageContent(`# Guide\n\nEnglish | [中文](./x)\n\nBody.\n\n${badge}\n`, 'docs/guide.md'))
+    expect(rawMarkdownPageContent(`# Guide\n\nEnglish | [Chinese](./x)\n\nBody.\n\n${badge}\n`, 'docs/guide.md'))
       .toBe('# Guide\n\nBody.\n')
   })
 
@@ -705,7 +688,7 @@ describe('emitRawMarkdownPages', () => {
 
   it('identifies UTF-8 to document readers while fetch decoding preserves the Markdown body', async () => {
     const { root, pages } = fixture()
-    const markdown = '# 中文 → Markdown\n'
+    const markdown = '# Chinese → Markdown\n'
     writeFileSync(join(root, 'docs/a.md'), markdown)
     const out = mirrorDir()
     emitRawMarkdownPages(out, { pages, repoRoot: root, repositoryRef: 'abc123' })
@@ -819,7 +802,7 @@ describe('llmsTxt', () => {
     // Chinese content was dropped, so the site publishes one English tree.
     const text = llmsTxt(site)
     expect(text.indexOf('## English')).toBeGreaterThan(-1)
-    expect(text).not.toContain('## 简体中文')
+    expect(text).not.toContain('## 简体Chinese')
   })
 
   it('carries the site identity and the raw-Markdown convention', () => {

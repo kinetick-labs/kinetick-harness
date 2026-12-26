@@ -1,4 +1,4 @@
-import { clientShell } from '../tsdown.client.ts'
+import {clientShell} from '../tsdown.client.ts'
 
 export default clientShell(
   import.meta.dirname,

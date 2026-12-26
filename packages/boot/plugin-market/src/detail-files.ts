@@ -2,9 +2,7 @@
  * Git repository files for plugin detail documents, through GitHub or GitLab single-file APIs with a cached partial
  * clone as the fallback for repositories those APIs cannot serve anonymously.
  */
-import {
-  DetailFailure, encodePath, fetchBody, README_NAMES, readmeByName, type DetailFiles, type ReadFile, type RemoteFileOptions,
-} from '@kinetick-labs/kh-plugin-detail'
+import { DetailFailure, encodePath, fetchBody, README_NAMES, readmeByName, type DetailFiles, type ReadFile, type RemoteFileOptions } from '@kinetick-labs/kh-plugin-detail'
 import type { RepositoryCache } from './repository-cache.ts'
 
 /** A repository as single-file APIs and Git address it. */

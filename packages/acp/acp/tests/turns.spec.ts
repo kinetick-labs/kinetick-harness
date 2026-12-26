@@ -9,13 +9,7 @@ import { setImmediate } from 'node:timers/promises'
 import SubagentRuntime, { NO_START_CAPABILITIES } from '@kinetick-labs/kh-subagent'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import { toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import {
-  errorResponse,
-  makeBridgeHarness,
-  maxTokensResponse,
-  textResponse,
-  type BridgeHarness,
-} from './harness.ts'
+import { errorResponse, makeBridgeHarness, maxTokensResponse, textResponse, type BridgeHarness } from './harness.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 declare module '@kinetick-labs/kh-llm' {

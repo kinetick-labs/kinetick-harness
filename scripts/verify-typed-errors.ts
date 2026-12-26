@@ -4,14 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import ts from 'typescript'
-import {
-  listInventorySources,
-  runInventoryGate,
-  syntaxFingerprint,
-  verifyInventory,
-  type InventoryFinding,
-  type InventoryGate,
-} from './baseline-inventory.ts'
+import { listInventorySources, runInventoryGate, syntaxFingerprint, verifyInventory, type InventoryFinding, type InventoryGate } from './baseline-inventory.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const builtins = new Set([

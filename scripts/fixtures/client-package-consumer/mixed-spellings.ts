@@ -2,13 +2,8 @@
  * Type compatibility commitment to external TypeScript consumers, both spellings in one file: the package-root
  * augmentation comes first, then the `/client` augmentation, and both import specifiers read one merged interface.
  */
-import { resolveSlotLabel, type GlobalStandardProps as RootSeats, type SlotMap as RootSlots } from '@kinetick-labs/kh-client-ui-slots'
-import {
-  type GlobalStandardProps as ClientSeats,
-  type OwnerOf,
-  type PropsRenderSlots,
-  type SlotMap as ClientSlots,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import {resolveSlotLabel, type GlobalStandardProps as RootSeats, type SlotMap as RootSlots} from '@kinetick-labs/kh-client-ui-slots'
+import {type GlobalStandardProps as ClientSeats, type OwnerOf, type PropsRenderSlots, type SlotMap as ClientSlots} from '@kinetick-labs/kh-client-ui-slots/client'
 import type { Equal, Expect } from './assert.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots' {

@@ -5,9 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import Group from '@deepseek-ai/cordis-plugin-group'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import {
-  createRuntimeResolution, getKhRuntimeVersion, loadProfileDirectory, PluginPackages, type ProfileContext, type RuntimeResolution,
-} from '@kinetick-labs/kh-app-boot'
+import { createRuntimeResolution, getKhRuntimeVersion, loadProfileDirectory, PluginPackages, type ProfileContext, type RuntimeResolution } from '@kinetick-labs/kh-app-boot'
 import { createScope } from '@kinetick-labs/kh-scope'
 import { expect, it, onTestFinished } from 'vitest'
 import { harness, declare } from './harness.ts'
@@ -116,7 +114,7 @@ it('mounts a profile-denied row disabled and the same row active once exempted',
     peerDependencies: { '@kinetick-labs/kh': '<0.0.0' },
   }))
   writeFileSync(join(pluginDir, 'index.mjs'), [
-    "import { writeFileSync } from 'node:fs'",
+    "import {writeFileSync} from 'node:fs'",
     "writeFileSync(new URL('./loaded.txt', import.meta.url), '')",
     'export function apply() {}',
     '',
@@ -168,7 +166,7 @@ it('mounts a row that a bundle lists in its preset from the package that bundle 
       name: 'schedule', version: '1.0.0', type: 'module', exports: './index.mjs', peerDependencies,
     }))
     write(join(dir, 'index.mjs'), [
-      "import { appendFileSync } from 'node:fs'",
+      "import {appendFileSync} from 'node:fs'",
       `export function apply() { appendFileSync(${JSON.stringify(effects)}, '${label}\\n') }`,
       '',
     ].join('\n'))

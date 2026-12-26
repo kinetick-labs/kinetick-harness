@@ -1,9 +1,9 @@
 /** Bounded terminal output must not rescan a full retained window on every chunk. */
-import { join } from 'node:path'
-import { expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { ciTimeBudget } from '../support/calibration.ts'
-import { recordTimings, type BenchmarkCase, type Timing } from '../support/scaling-report.ts'
+import {join} from 'node:path'
+import {expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {ciTimeBudget} from '../support/calibration.ts'
+import {recordTimings, type BenchmarkCase, type Timing} from '../support/scaling-report.ts'
 import type { TerminalIoReport } from './terminal-io.worker.ts'
 
 const MIB = 1024 * 1024

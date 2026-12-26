@@ -7,12 +7,7 @@ import { createReadStream } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import { dump, load } from 'js-yaml'
-import {
-  desktopBuildRecordFilename,
-  desktopLatestInstallerFilename,
-  desktopUpdateMetadataFilename,
-  resolveDesktopUploadConfig,
-} from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
+import { desktopBuildRecordFilename, desktopLatestInstallerFilename, desktopUpdateMetadataFilename, resolveDesktopUploadConfig } from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { desktopTargetBuildPaths } from './desktop-build-paths.mjs'
 import { validateDesktopBuildVersion } from './desktop-build-version.mjs'
 

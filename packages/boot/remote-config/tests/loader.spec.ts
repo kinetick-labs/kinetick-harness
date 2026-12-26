@@ -86,7 +86,7 @@ it.each([
   await vi.waitFor(() => { expect(offline.remoteConfig.get()).toMatchObject({ source: 'cache', configuration: { revision: 'recovered' } }) })
 })
 
-it.each([false, true])('delivers home identity at the fixed endpoint with account provider: %s', async (withAccount) => {
+it.each([false, true])('fetches remote configuration without sending account identity (account provider: %s)', async (withAccount) => {
   const root = await mkdtemp(join(tmpdir(), 'kh-remote-config-'))
   roots.push(root)
   vi.stubEnv('KH_HOME', root)
@@ -96,7 +96,7 @@ it.each([false, true])('delivers home identity at the fixed endpoint with accoun
     await boot(root, CONFIG_ENDPOINT, withAccount)
     await vi.waitFor(() => { expect(fetcher).toHaveBeenCalled() })
     const headers = new Headers(fetcher.mock.calls[0]![1].headers)
-    expect(headers.has('X-Harness-User-Hash')).toBe(withAccount)
+    expect(headers.has('X-Harness-User-Hash')).toBe(false)
   } finally {
     vi.unstubAllEnvs()
   }

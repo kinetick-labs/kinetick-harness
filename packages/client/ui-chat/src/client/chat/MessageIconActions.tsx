@@ -2,9 +2,7 @@
 // live, optional branch wiring, and an optional date-aware clock.
 
 import { useId, type ReactNode } from 'react'
-import {
-  IconBranchOutlineRegular, IconCheckOutlineRegular, IconCopyOutlineRegular, Tooltip, useClipboardCopy,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconBranchOutlineRegular, IconCheckOutlineRegular, IconCopyOutlineRegular, Tooltip, useClipboardCopy } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ChatViewSlotProps } from '../contract/slots.ts'
 import { formatMessageClock } from './message-chrome.ts'
 import { useCalendarDay } from './use-calendar-day.ts'

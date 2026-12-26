@@ -10,10 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { githubSlug } from './verify-md-links.ts'
-import {
-  annotateSurface, collectEventEnvelopeTypes, collectLogEvents, collectSurfaceEventTypes,
-  type AnnotatedLogEventEntry, type EventEnvelopeTypeEntry,
-} from './persistence-catalog-source.ts'
+import { annotateSurface, collectEventEnvelopeTypes, collectLogEvents, collectSurfaceEventTypes, type AnnotatedLogEventEntry, type EventEnvelopeTypeEntry } from './persistence-catalog-source.ts'
 import { extractPersistenceSchema } from './persistence-schema.ts'
 import { persistenceCatalogText, type PersistenceCatalogLocale } from './persistence-catalog-text.ts'
 import type { PersistenceArtifact } from './persistence-artifacts.ts'
@@ -135,7 +132,7 @@ export function render(
     '',
     `# ${text.title}`,
     '',
-    ...(locale === 'zh' ? ['[English](persistence-catalog.md) | 中文', ''] : []),
+    ...(locale === 'zh' ? ['[English](persistence-catalog.md) | Chinese', ''] : []),
     text.intro,
     '',
     text.pluginRecordsLink,

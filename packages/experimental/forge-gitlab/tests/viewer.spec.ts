@@ -2,10 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { GitLabApi } from '../src/api.ts'
 import type { GlabOutput } from '../src/glab.ts'
 import { AWAITED_REVIEW_STATES, GIVEN_REVIEW_STATES } from '../src/status.ts'
-import {
-  countViewerLists, readInvolvedList, readViewerList, readViewerName, VIEWER_COUNT_QUERY, VIEWER_INVOLVED_QUERY, VIEWER_LIST_QUERIES,
-  VIEWER_NAME_QUERY,
-} from '../src/viewer.ts'
+import { countViewerLists, readInvolvedList, readViewerList, readViewerName, VIEWER_COUNT_QUERY, VIEWER_INVOLVED_QUERY, VIEWER_LIST_QUERIES, VIEWER_NAME_QUERY } from '../src/viewer.ts'
 import { app, fakeGlab, HOST, json, output, sent, sha } from './fixtures.ts'
 
 const signal = new AbortController().signal

@@ -615,7 +615,7 @@ describe.skipIf(!supported || !existsSync(ingressAddon) || !existsSync(hopAddon)
   })
 
   it('lets a process exit while an ingress is still open', () => {
-    const script = `import { createRequire } from 'node:module'; const b = createRequire(import.meta.url)(${JSON.stringify(ingressAddon)});
+    const script = `import {createRequire} from 'node:module'; const b = createRequire(import.meta.url)(${JSON.stringify(ingressAddon)});
       b.open(process.pid, () => {}); setTimeout(() => process.exit(0), 50)`
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 20_000 })
     expect(result.error).toBeUndefined()

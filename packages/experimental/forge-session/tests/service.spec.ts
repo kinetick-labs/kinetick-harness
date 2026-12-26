@@ -15,9 +15,7 @@ import { compileRules } from '../src/commands.ts'
 import ForgeSessionService from '../src/index.ts'
 import type { Config, ForgeCommandRule, SessionChangeRequest, SessionChangeRequestsListener } from '../src/index.ts'
 import { forgeChangeRequestsProjection } from '../src/projection.ts'
-import {
-  bench, demo, FakeProvider, programTurn, pull, pullUrl, pushOutput, settled, shellTurn, snapshot, startShellTurn, TEA_COMMANDS,
-} from './fixtures.ts'
+import { bench, demo, FakeProvider, programTurn, pull, pullUrl, pushOutput, settled, shellTurn, snapshot, startShellTurn, TEA_COMMANDS } from './fixtures.ts'
 import type { Bench } from './fixtures.ts'
 
 const contexts: Context[] = []

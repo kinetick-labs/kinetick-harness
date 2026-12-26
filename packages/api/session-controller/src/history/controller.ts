@@ -5,10 +5,7 @@ import { SessionLogOffset, SessionSeq, isAppendSurfaceEvent } from '@kinetick-la
 import type { SessionId, SessionEvent } from '@kinetick-labs/kh-session'
 import type { SessionObservation } from '@kinetick-labs/kh-session-query'
 import { RemoteError, remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
-import {
-  DEFAULT_MAX_MESSAGES, paginate, pageRecords, entryFor, addressId,
-  validateHistoryWindow, validateAddress, rejectNotFound,
-} from '../history.ts'
+import { DEFAULT_MAX_MESSAGES, paginate, pageRecords, entryFor, addressId, validateHistoryWindow, validateAddress, rejectNotFound } from '../history.ts'
 import { EventListener, ProjectionListener } from './listener.ts'
 import { SessionAssistantStreamsListener } from './assistant-stream.ts'
 import type {

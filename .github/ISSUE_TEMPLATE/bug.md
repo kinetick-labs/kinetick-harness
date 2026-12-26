@@ -1,25 +1,25 @@
 ---
 name: Bug
-about: 记录现有预期行为的失效
+about: record the invalidation of existing expected lines
 type: Bug
 ---
 
 ## Summary
 
-<!-- 简要说明发生了什么错误，以及受影响的用户或场景。 -->
+<!-- Briefly describe what error occurred in Instructions and the affected user or scenario. -->
 
 ## Reproduction
 
-<!-- 列出能稳定触发问题的最小步骤、输入或代码。 -->
+<!-- Column out the minimal Step, IN or Code that can stably trigger the issue. -->
 
 ## Current behavior
 
-<!-- 说明实际结果，并附上必要的错误信息、日志或截图。 -->
+<!-- Instructions for actual Result, including necessary Error information, Logs or Take screenshot. -->
 
 ## Expected behavior
 
-<!-- 说明正确结果。 -->
+<!-- Instructions for correct Result. -->
 
 ## Environment
 
-<!-- 说明相关版本、平台、配置或运行条件。 -->
+<!-- Instructions for related Version, Platform, configuration or Run conditions. -->

@@ -5,19 +5,10 @@
  * @module @kinetick-labs/kh-session-persistence/storage-contract
  */
 
-import {
-  adoptSessionEvent,
-  KNOWN_SESSION_EVENT_TYPES,
-  SESSION_FORMAT_VERSION,
-} from '@kinetick-labs/kh-session'
+import { adoptSessionEvent, KNOWN_SESSION_EVENT_TYPES, SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { snapshotJsonValue } from '@kinetick-labs/kh-util-values'
 import type { SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
-import {
-  SessionFormatUnsupportedError,
-  SessionPersistenceCorruptionError,
-  sessionFormatVersionRefusal,
-  type SessionLocation,
-} from './errors.ts'
+import { SessionFormatUnsupportedError, SessionPersistenceCorruptionError, sessionFormatVersionRefusal, type SessionLocation } from './errors.ts'
 
 /** Build a format refusal that points at the raw artifact when the backend has one. */
 function unsupported(reason: string, location: SessionLocation | undefined): SessionFormatUnsupportedError {

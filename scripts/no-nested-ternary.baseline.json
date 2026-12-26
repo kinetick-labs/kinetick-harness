@@ -66,8 +66,7 @@
     "2775d18dc22c7bf3a70bde76a26da0dfb1a4808b3db9cbcc71757183d24b5493": 1
   },
   "apps/desktop/scripts/desktop-publication-summary.ts": {
-    "87b5fe8682ddfc53019b4103b910fcb16bd84758bd1d7590306952d0d8359be2": 1,
-    "909bc07426bf68b051cace39981a635e0dcb56257c787fd43bafb8238fb0d86e": 1
+    "87b5fe8682ddfc53019b4103b910fcb16bd84758bd1d7590306952d0d8359be2": 1
   },
   "apps/desktop/scripts/desktop-upload-run.ts": {
     "07a70ea9273edfec8f662e28d0f04464bd5cf0bccc8d81f2bbfce55f8559db65": 1
@@ -244,9 +243,7 @@
     "10ca38ae8d994016c4f73e733ee539c97df0918f5e75323d50038f69a6ae3c80": 1
   },
   "apps/web/tests/bonus-notice.e2e.ts": {
-    "92cb12ab458eadb935a1893a8e59525454ccb31fcc3f8cf0be7275eb410a637b": 1,
-    "b8035ed2a7bd9ff9bb696def71fa438b9fb26b054d1bf8684a3816686135140f": 1,
-    "d1857dd9c2d22dd5bd21b6c79297ab0c963ebb20f4226f72e9f0bcd832486ca4": 1
+    "92cb12ab458eadb935a1893a8e59525454ccb31fcc3f8cf0be7275eb410a637b": 1
   },
   "apps/web/tests/chat-flow-layout.e2e.ts": {
     "751b0dbed2c82b03782466c29fea8cf4cc63f14727621a099f03ff6d37d34a5f": 1
@@ -1331,9 +1328,6 @@
     "aacce9f28fd3c82568258bd15a0ce9d32e6ec4d43910461987f43a723e39e5df": 1,
     "ba33a2db78a11ebec654a904b1d7e380ea72df8f0cab66caf00a344e494f51ff": 1,
     "dae07e2a8c490ebd1b339f0cd9101064c054670c059229b2fef32e7d40f65c26": 1
-  },
-  "packages/client/ui-shortcuts/tests/reference.client.spec.tsx": {
-    "d3b3a5ebf75f8eb8cc59713bf0144c96582a92ac71e09bd455b3cc9b805adb4d": 1
   },
   "packages/client/ui-sidebar-browser/src/client/browser/IframeImpl.ts": {
     "1a28e83491304af1115080f283bb55c6e00e36b0b75d0e925035be11928cfe90": 1
@@ -3055,7 +3049,6 @@
     "51036a94ddde270c63758ed2bc5970ef07562f09cf8e408d30d85b41bb3d4863": 1
   },
   "scripts/ci-workflow.spec.ts": {
-    "089dcba9c2a4d057adc5fc2d0e1b64729969e516b1fabc9a3db39c06d6e3fc8e": 1,
     "372f2f7e2a2eac9a41b6eed360011c083ff54d6e973efa1c77bf6fd609b767e3": 1,
     "4b341f90ae029f9a4eac4e08ded815f163b52e851b8d02f3c6327c7991e24cbc": 1,
     "7bc92b93925b303e9aa11e9c81be5eddd7a5277980f9c6acba35a97bb21ec467": 1
@@ -3094,8 +3087,7 @@
   },
   "scripts/persistence-changes.ts": {
     "027ad1e4f4d715226ddd379e34ee6ee16fa366f19eb743dd590acd5000f460f5": 1,
-    "42e651171a8e2e6eb385ec498678c290a85fa01de89ad0b99449070c6b0a15b7": 1,
-    "d86294e0d4338d5d0cfba963dd55befb4f0996c41f8e7d8a9c2622957155a730": 1
+    "42e651171a8e2e6eb385ec498678c290a85fa01de89ad0b99449070c6b0a15b7": 1
   },
   "scripts/persistence-finalization.ts": {
     "76b1ae71385a799fec32596431c5f00a9c0f319bfbe89268502c02d0f6419384": 1

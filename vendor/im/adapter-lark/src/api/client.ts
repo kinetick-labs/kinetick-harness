@@ -17,8 +17,8 @@
  */
 
 import type { Im, Message, MessageReaction } from '../types/index.ts'
-import { LarkApiError } from '../errors.ts'
-import { isDict, nonEmpty } from './events.ts'
+import {LarkApiError} from '../errors.ts'
+import {isDict, nonEmpty} from './events.ts'
 
 /** Request initializer the client hands to its transport. */
 export interface LarkHttpInit {

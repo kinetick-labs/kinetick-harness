@@ -13,9 +13,7 @@
  * returns fresh trees.
  */
 
-import {
-  type Element, elementInfo, type Fragment, h, normalize, type Tag, variantKey, variantsOf,
-} from '@deepseek-ai/satori-element'
+import {type Element, elementInfo, type Fragment, h, normalize, type Tag, variantKey, variantsOf} from '@deepseek-ai/satori-element'
 
 export interface CorpusCase {
   /** Stable kebab-case id: golden key and e2e marker suffix. */

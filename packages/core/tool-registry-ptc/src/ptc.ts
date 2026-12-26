@@ -26,10 +26,7 @@ import type {} from '@kinetick-labs/kh-user-approval'
 import type {} from '@kinetick-labs/kh-working-directory'
 import type {} from '@kinetick-labs/kh-sandbox-policy'
 import { deepFreeze, snapshotJsonValue, type JsonValue } from '@kinetick-labs/kh-util-values'
-import {
-  defineTool, parameterSchemaSpecToJsonSchema, projectToolSchema, RUN_CODE_NAME, TOOL_ABORTED, ToolArgsError,
-  ToolContextUnavailableError,
-} from '@kinetick-labs/kh-tools'
+import { defineTool, parameterSchemaSpecToJsonSchema, projectToolSchema, RUN_CODE_NAME, TOOL_ABORTED, ToolArgsError, ToolContextUnavailableError } from '@kinetick-labs/kh-tools'
 import type { ToolExecutionPipeline } from '@kinetick-labs/kh-tools/pipeline'
 import { scopeTarget } from '@kinetick-labs/kh-scope'
 import { WorkspaceRootChanged, type PtcCalls } from './ptc-calls.ts'

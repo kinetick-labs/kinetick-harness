@@ -19,9 +19,7 @@ import { khCachePath, resolveKhHome } from '@kinetick-labs/kh-home-paths'
 import type { NormalizationPolicy } from './normalization.ts'
 import { CompressionLimiter, compressionFailure } from './compression-limiter.ts'
 import { commitPreparedImageFile, normalizedImagePath, prepareImageFile, readImageFile, validateImageFile } from './store.ts'
-import {
-  readFileStreamVerbatim, saveFileStreamVerbatim, saveFileVerbatim, storedFilePath,
-} from './file-store.ts'
+import { readFileStreamVerbatim, saveFileStreamVerbatim, saveFileVerbatim, storedFilePath } from './file-store.ts'
 import { readRequestImageFile, requestImageVariantId } from './request-image.ts'
 import type { RequestImageResizePolicy } from './request-image.ts'
 

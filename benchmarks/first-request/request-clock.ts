@@ -1,7 +1,7 @@
 /** Compiled synthetic model for the shipped sdk profile: each reply is the wall-clock time its request arrived. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { LlmAdapter } from '@kinetick-labs/kh-llm'
+import {LlmAdapter} from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@kinetick-labs/kh-llm'
 
 class RequestClock extends LlmAdapter {

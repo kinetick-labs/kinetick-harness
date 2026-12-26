@@ -9,12 +9,7 @@ import * as React from 'react'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { describe, expect, it, vi } from 'vitest'
 import type { CordisDynamicPluginId } from '@kinetick-labs/kh-api-remotes/client'
-import {
-  DynamicCordisStyles,
-  DYNAMIC_CLIENT_REDIRECTS,
-  evaluateClientHalf,
-  isDynamicCordisPlugin,
-} from '../src/client/evaluator.ts'
+import { DynamicCordisStyles, DYNAMIC_CLIENT_REDIRECTS, evaluateClientHalf, isDynamicCordisPlugin } from '../src/client/evaluator.ts'
 import type { DynamicCordisClosureEnv, DynamicCordisEvaluatedPlugin } from '../src/client/evaluator.ts'
 
 const ID = brandString<CordisDynamicPluginId>('dyn-1')

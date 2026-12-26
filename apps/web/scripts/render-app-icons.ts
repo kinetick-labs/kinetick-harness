@@ -122,7 +122,10 @@ function reparent(source: string, tileGroup = '<g>'): string {
  * @returns an SVG document whose 1024-unit square is the tile without its shadow.
  */
 export function tileDocument(source: string): string {
-  return reparent(source)
+  return reparent(source).replace(
+    /<rect x="40" y="32" width="1024" height="1024" rx="[^"]*"/,
+    '<rect x="40" y="32" width="1024" height="1024" rx="0"',
+  )
 }
 
 /**
@@ -146,7 +149,7 @@ export function roundedDocument(source: string): string {
  * @returns an SVG document whose artwork survives a circular mask whole.
  */
 export function maskableDocument(source: string): string {
-  const relocated = reparent(source)
+  const relocated = tileDocument(source)
   return relocated.replace(
     TILE_ARTWORK_GROUP,
     `${TILE_ARTWORK_GROUP.slice(0, -1)} transform="${aboutCenter(MASKABLE_ARTWORK_SCALE)}">`,

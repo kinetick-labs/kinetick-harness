@@ -17,13 +17,8 @@
  * waiting.
  * @module @kinetick-labs/kh-experimental-webworker-runtime/src/transport/tunnel
  */
-import {
-  parseInboundFrame, type TunnelOutboundFrame, type TunnelRequestFrame, type TunnelRequestId,
-  type TunnelStreamOpenFrame,
-} from './frames.ts'
-import {
-  createSyntheticExchange, type RequestListener, type ResponseSink, type SyntheticExchange,
-} from './synthetic-http.ts'
+import { parseInboundFrame, type TunnelOutboundFrame, type TunnelRequestFrame, type TunnelRequestId, type TunnelStreamOpenFrame } from './frames.ts'
+import { createSyntheticExchange, type RequestListener, type ResponseSink, type SyntheticExchange } from './synthetic-http.ts'
 
 /** Prefix owning the API methods. */
 export const API_PREFIX = '/api'

@@ -20,14 +20,11 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/stream
  */
 
-import {
-  type MessageHandle, PlatformError, type SendContext, type SentPart, type StreamDriver, StreamLimitError,
-  type StreamTickContext,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { Long } from '@mtcute/core'
+import {type MessageHandle, PlatformError, type SendContext, type SentPart, type StreamDriver, StreamLimitError, type StreamTickContext} from '@deepseek-ai/cordis-plugin-im-core'
+import {Long} from '@mtcute/core'
 import type { TelegramBot } from './bot.ts'
 import type { TgPayload } from './modes/shared.ts'
-import { editPayload, peerOf, sendPayload, threadOf } from './send.ts'
+import {editPayload, peerOf, sendPayload, threadOf} from './send.ts'
 
 /** A platform draft of either kind. */
 interface Draft {

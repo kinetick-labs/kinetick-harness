@@ -4,9 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { applyOp } from '../src/client/engine/operations.ts'
-import {
-  canSplit, clampSizes, DOCK_ZONES, dockPaneCount, MAX_DOCK_PANES, MIN_PANE_FRACTION, zoneAt, zoneSplit,
-} from '../src/client/engine/constraints.ts'
+import { canSplit, clampSizes, DOCK_ZONES, dockPaneCount, MAX_DOCK_PANES, MIN_PANE_FRACTION, zoneAt, zoneSplit } from '../src/client/engine/constraints.ts'
 import { createIdMinter, createInitialState } from '../src/client/engine/initial.ts'
 import { seedTab } from './fixtures.client.ts'
 import { getPane } from '../src/client/engine/tree.ts'

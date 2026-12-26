@@ -1,42 +1,42 @@
 ---
 name: dingtalk
-description: 钉钉插件：通过 dws 使用钉钉的日程与会议室、待办、群聊与机器人、通讯录、文档、钉盘、知识库、AI 表格、邮箱、AI 听记、审批、考勤、日志、白板、AI 搜问和事件监听等功能。用户提到钉钉或这些功能，或给出 alidocs.dingtalk.com 等钉钉链接时，先加载本技能，再按索引读取对应子指南。
+description: DingTalkPlugin：Passed dws UseDingTalkofSunProcedure and meeting rooms, to-dos, group chats andBotsand contacts, documents, DingDrive, knowledge base,AI Spreadsheetand email,AI listen,Approvaland attendance,log, whiteboard,AI Search and event listening features.UserMentionedDingTalk or these features, or Provide alidocs.dingtalk.com and moreDingTalkLinkHour, first load the localSkills, then by indexReadcorresponding sub-guide.
 ---
 
-# 钉钉插件
+# DingTalkPlugin
 
-## KH 指引
+## KH Guidelines
 
-- 在面向用户的回复中，把这项集成称为“钉钉插件”。`dws` 由钉钉插件下载，按当前 runtime context 给出的绝对路径运行，不要直接按名称运行。不要用 npm、官方安装脚本或 `dws upgrade` 另装或升级 `dws`，也不要运行 `dws skill setup` 把技能装进 Agent 目录。
-- `dws` 的登录保存在这台电脑的 `~/.dws` 和系统钥匙串，与用户自己终端里的 `dws` 共用。除非用户要求，不要执行 `dws auth logout`。
-- 本节与子指南冲突时以本节为准。
-- 检查登录状态只用 `dws auth status --readonly --format json`，子指南要求运行 `dws auth status` 时也这样运行。不带 `--readonly` 的检查要写 `~/.dws`，写入被文件沙箱拒绝时会把已登录报告成“未登录”，不能作为依据。
-- 只有上面的检查返回 `authenticated: false`，或命令明确提示登录失效时，才请用户在「插件」中打开钉钉插件页面，点击“连接钉钉”并完成授权；用户完成后再继续。只有用户要求在本次对话中完成登录时，才执行 `dws auth login --no-browser`：它在 stderr 输出授权链接，再最多等待 6 分钟，把链接完整告诉用户；授权回调地址是 `127.0.0.1`，用户必须在这台电脑的浏览器中打开链接。它会把凭据写到工作区之外，保存被拒绝时这次授权也会作废：第一次运行就把 Shell 工具的 `sandbox_permissions` 设为能写工作区之外的最窄模式，并填写 `justification`。
-- 其他 `dws` 命令先在现有沙箱中运行。访问钉钉数据的命令都要写 `~/.dws` 下的锁文件：命令因为打不开锁文件，或写不了凭据、缓存、日志而失败时，是文件沙箱拒绝了写入，不是未登录，不要请用户重新连接，设置 `sandbox_permissions` 和 `justification` 重跑同一条命令。本次对话出现过一次这种拒绝后，后面访问钉钉数据的命令第一次运行就这样设置。
-- 登录或命令提示组织尚未开启 CLI 数据访问权限时，告诉用户需要组织管理员在钉钉开发者后台开启 CLI 访问，也可以在授权页向管理员申请。
-- 不要索取或输出 token、refresh token、Client Secret 等凭据。
+- In user-facing replies, refer to this integration as "DingTalk Plugin". `dws` is downloaded by the DingTalk Plugin and runs according to the absolute path provided by the current runtime context. Do not run it directly by name. Do not use npm, Official Install scripts, or `dws upgrade` to install or upgrade `dws`, nor run `dws skill setup` to install skills into the Agent Directory.
+- `dws` sign-in credentials are saved in this computer's `~/.dws` and SYSTEM keychain, shared with the `dws` in the user's own terminal. Do not execute `dws auth logout` unless requested by the user.
+- In case of conflict between this section and sub-guides, this section takes precedence.
+- `ChecksSign inStatus` exclusively uses `dws auth status --readonly --format json`; sub-guides requiring hourly runs must follow suit. Non-readonly checks writing to `~/.dws` may falsely report "Not signed in" if sandboxed, making them unreliable.
+- Only when the ChecksBack `authenticated: false`, or the command explicitly WarningsSign in expires Hour, should the User be asked to open the DingTalkPluginPage in the Plugin Medium, Click "Connect DingTalk" and Done authorization; Resume after UserDone. Only when the User requests to Sign in in this ChatMediumDone Hour, execute the lines `dws auth login --no-browser`: it outputs the authorization link in stderr, waits up to 6 min, and fully informs the User of the link; the callback address is `127.0.0.1`, and the User must open the link in the BrowserMedium on this computer. It writes credentials outside Workspaces, and if Save is Declined Hour, this authorization is also invalid: on the first Run, set the Shell Tool's `sandbox_permissions` to the narrowest mode that can write outside Workspaces, and fill in `justification`.
+- Other `dws` commands run in the existing sandbox. Commands accessing DingTalk data must write lock files under `~/.dws`: if a command fails due to being unable to open the lock file or write credentials/cache/logs, it means the sandbox denied write access—not an authentication issue. Do not ask the user to reconnect; instead, adjust `sandbox_permissions` and `justification` and rerun. After the first such denial in this chat, subsequent DingTalk data access commands will apply these settings on first run.
+- When signing in or if a command warns the organization lacks CLI data access permissions, inform the user that an admin must enable CLI access in the DingTalk developer backend or request it via the authorization page.
+- Do not request or output tokens, refresh tokens, Client Secret, or other credentials.
 
-## 子指南索引
+## Sub-Guideline Index
 
-- `dingtalk-shared`：全局执行契约和跨产品导航；泛称钉钉、跨产品编排、需要判断链接类型或产品边界不清时先读。
-- `dingtalk-calendar`：日程、会议室、闲忙和参会人；视频会议的发起和会中控制见 `dingtalk-misc`。
-- `dingtalk-todo`：待办的创建、指派、完成、查询和循环待办。
-- `dingtalk-chat`：群聊与消息的收发和搜索、建群和群管理、机器人和 Webhook、群文件、AI 卡片的流式发送。
-- `dingtalk-contact`：通讯录精确查询：按 userId 查详情、部门和职位，按完整手机号反查用户；按姓名模糊找人见 `dingtalk-aisearch`。
-- `dingtalk-aisearch`：AI 搜问：按语义找人，按主题或行为跨来源检索。
-- `dingtalk-doc`：钉钉在线文档的查找、读写、块、评论、附件、导入导出、版本、模板、权限和分享。
-- `dingtalk-drive`：钉盘与文档空间中的文件：查找、最近文档、上传下载、移动、重命名、删除、权限，以及与本地文件夹同步。
-- `dingtalk-wiki`：知识库与空间：创建、查找、成员、库内节点组织和动态。
-- `dingtalk-aitable`：AI 表格（多维表）：建表、记录与字段、视图、筛选排序和公式、自然语言问数和 SQL 查询、导入导出、仪表盘与图表和数据同步。
-- `dingtalk-mail`：钉钉邮箱的收发、搜索、回复、转发和附件。
-- `dingtalk-minutes`：AI 听记：摘要、逐字稿、纪要模板、行动项、录音、听记内置思维导图和分享权限；独立脑图文件见 `dingtalk-misc`。
-- `dingtalk-event`：个人消息、审批、通话邀请、待办、日程、听记、AI 表格、文档和互动卡片等事件的长连接监听，以及企业自建应用三方事件的发送。
-- `dingtalk-aicard`：离线创建、编辑和校验钉钉 AI 卡片（A2UI）JSON。
-- `dingtalk-tag`：数字员工的创建、查询、修改、发布和删除。
-- `dingtalk-misc`：低频产品合集：审批、智能合同、考勤、直播、DING 消息、开放平台、Agoal 目标、日志周报、电子表格、白板、独立脑图、技能市场、组织大脑、Markdown 和 HTML 文件、行为授权、多组织 profile、企业运动健康和 AI 语音外呼。
+- `dingtalk-shared`: Global execution contracts and cross-product navigation; generic DingTalk references, cross-product orchestration, or ambiguous link/product boundaries.
+- `dingtalk-calendar`: Schedules, meeting rooms, availability, attendees; video meeting initiation and controls are in `dingtalk-misc`.
+- `dingtalk-todo`: Todo creation, assignment, completion, query, and recurring todos.
+- `dingtalk-chat`: Group chat and message sending/receiving/search, group creation/management, bots/webhooks, group files, and streaming AI cards.
+- `dingtalk-contact`: Directory lookup: Detailed search by userId, department/position, reverse lookup by full phone number; fuzzy name search is in `dingtalk-aisearch`.
+- `dingtalk-aisearch`: AI search: Find people by semantics, cross-source retrieval by topic or lines.
+- `dingtalk-doc`: DingTalk online docs: Find, read/write, blocks, comments, attachments, import/export, versions, templates, permissions, and sharing.
+- `dingtalk-drive`: DingDrive and document space files: Find, recent docs, upload/download, move, rename, delete, permissions, and sync with local folders.
+- `dingtalk-wiki`: Knowledge base and spaces: Creation, search, members, node organization, and activity.
+- `dingtalk-aitable`: AI Spreadsheet (multidimensional tables): Create tables, records, fields, views, filters/sorting, formulas, natural language queries, SQL queries, import/export, dashboards/charts, and data iterations.
+- `dingtalk-mail`: DingTalk email: Send/receive, search, reply, forward, and attachments.
+- `dingtalk-minutes`: AI transcripts: Summaries, verbatim records, template minutes, action items, recordings, mind maps, and sharing permissions; standalone mind maps are in `dingtalk-misc`.
+- `dingtalk-event`: Long-polling for personal messages, approvals, call invites, todos, schedules, transcripts, AI spreadsheets, docs, interactive cards, and sending custom app events.
+- `dingtalk-aicard`: Offline creation, editing, and validation of DingTalk AI card (A2UI) JSON.
+- `dingtalk-tag`: Digital employee creation, query, modification, publishing, and deletion.
+- `dingtalk-misc`: Low-frequency product bundle: Approvals, smart contracts, attendance, livestreams, DING messages, OpenPlatform, Agoal Goal, logs/reports, spreadsheets, whiteboards, standalone mind maps, skills marketplace, org brain, Markdown/HTML files, behavioral auth, multi-org profiles, corporate fitness, and AI voice calls.
 
-## 打开子指南
+## Open Sub-Guidelines
 
-- 子指南不是独立的 skill，不要用 `skill` 工具加载；用文件读取工具打开本技能目录下的 `guides/<名字>/SKILL.md`。
-- 子指南正文按名字提到的技能（例如“走 dingtalk-misc”“先读取 dingtalk-shared”）就是 `guides/<名字>/SKILL.md`，同样用文件读取工具打开。
-- 子指南中的相对路径（例如 `references/...`、`../dingtalk-shared/SKILL.md`）相对该子指南自己的目录 `guides/<名字>/`。其中的脚本（例如 `scripts/calendar_today_agenda.py`）也在该目录下，运行时使用脚本的完整路径。
+- Sub-guides are not independent skills; do not load them with the `skill` Tool. Use fileReadTool to open `guides/<name>/SKILL.md` under this skill's directory.
+- For skills mentioned by name in sub-guides (e.g., 'go to dingtalk-misc' or 'first read dingtalk-shared'), they refer to `guides/<name>/SKILL.md` and should also be opened with fileReadTool.
+- The relative paths of sub-guide Mediums (e.g., `references/...`, `../dingtalk-shared/SKILL.md`) are relative to the sub-guide's own directory `guides/<name>/`. Its Medium scripts (e.g., `scripts/calendar_today_agenda.py`) are also under this directory, and RunHour uses the full path of the script.

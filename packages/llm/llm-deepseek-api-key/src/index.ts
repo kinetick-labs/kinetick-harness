@@ -5,9 +5,7 @@ import type { LlmModelBadge } from '@kinetick-labs/kh-llm'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import { KinetickAuthError } from '@kinetick-labs/kh-deepseek-auth'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
-import {
-  catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveListedCatalog,
-} from '@kinetick-labs/kh-llm-deepseek'
+import { catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveListedCatalog } from '@kinetick-labs/kh-llm-deepseek'
 import type { CatalogRefusal, DeepSeekCatalogModel, DeepSeekRequestAuth, ListingView, ModelListing } from '@kinetick-labs/kh-llm-deepseek'
 import { Config, plainOptions, resolveAdapterOptions } from './config.ts'
 import type { ResolvedDeepSeekOptions } from './config.ts'

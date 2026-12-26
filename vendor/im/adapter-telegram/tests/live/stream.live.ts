@@ -1,11 +1,11 @@
 /** Live: streaming through both drivers, in both modes, and plain edits. */
-import { afterAll, describe, expect, it } from 'vitest'
-import { h } from '@deepseek-ai/satori-element'
-import { markdown } from '@deepseek-ai/cordis-plugin-im-markdown'
+import {afterAll, describe, expect, it} from 'vitest'
+import {h} from '@deepseek-ai/satori-element'
+import {markdown} from '@deepseek-ai/cordis-plugin-im-markdown'
 import type { Context } from '@deepseek-ai/cordis'
 import type { Target } from '@deepseek-ai/cordis-plugin-im-core'
 import type TelegramBot from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { direct, group, mountLive, pngOf, sleep, token } from './harness.ts'
+import {direct, group, mountLive, pngOf, sleep, token} from './harness.ts'
 
 const ANSWER = [
   '## Streaming answer',
@@ -18,7 +18,7 @@ const ANSWER = [
   '|---|---|',
   '| 1 | 2 |',
   '',
-  'Done. 完成。',
+  'Done. Done。',
 ].join('\n')
 
 /** Stream `ANSWER` in growing prefixes, then close with the whole answer. */

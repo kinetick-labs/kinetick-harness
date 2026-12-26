@@ -1,10 +1,6 @@
 import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm'
 import type { AssistantStreamRecord } from '@kinetick-labs/kh-llm'
-import {
-  SessionFormatUnsupportedMigrationError,
-  defineSessionFormatMigration,
-  sessionFormatCount,
-} from '@kinetick-labs/kh-session-format'
+import { SessionFormatUnsupportedMigrationError, defineSessionFormatMigration, sessionFormatCount } from '@kinetick-labs/kh-session-format'
 import type {
   SessionFormatEvent,
   SessionFormatEventRun,
@@ -15,12 +11,7 @@ import type {
   SessionFormatMigrationStage,
   SessionFormatMigrationStageInput,
 } from '@kinetick-labs/kh-session-format'
-import {
-  RELEASED_V0_EVENT_DISPOSITIONS,
-  assertReleasedEventPayload,
-  assertReleasedV1Header,
-  isReleasedAssistantChunkRun,
-} from '@kinetick-labs/kh-session-format-v0-to-v1'
+import { RELEASED_V0_EVENT_DISPOSITIONS, assertReleasedEventPayload, assertReleasedV1Header, isReleasedAssistantChunkRun } from '@kinetick-labs/kh-session-format-v0-to-v1'
 import { assertReleasedV2Header } from './validation.ts'
 
 const CHUNK_EVENT_REQUIRED = ['type', 'seq', 'time', 'data'] as const

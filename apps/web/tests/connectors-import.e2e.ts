@@ -13,7 +13,7 @@ import { expect, it, onTestFinished } from 'vitest'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { startHttpMcpFixture } from '../../../packages/mcp/mcp-client/tests/http-fixture.ts'
 import { launchWebScaffold } from './scaffold.ts'
-import { connectFreshWorkspaceZh, ZH_BROWSER_LOCALE } from './support.ts'
+import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
 
 const BUNDLE = '@kinetick-labs/kh-client-ui-connectors'
 const SERVER_ROW = '@kinetick-labs/kh-mcp-manager/server'
@@ -71,16 +71,16 @@ it('lists the servers of the Codex and Claude Code files by name, one tool at a 
   onTestFinished(() => browser.close())
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: ZH_BROWSER_LOCALE, reducedMotion: 'reduce' })
   await page.goto(scaffold.authenticatedUrl)
-  await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
-  await page.getByRole('navigation', { name: '全局面板' }).getByRole('button', { name: '插件', exact: true }).click()
+  await connectFreshWorkspaceEn(page, scaffold.workspaceCwd)
+  await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
-  await panel.getByRole('tab', { name: '连接器', exact: true }).click()
+  await panel.getByRole('tab', { name: 'Connectors', exact: true }).click()
   const section = panel.locator('[data-custom-servers]')
-  await section.getByText('还没有自定义服务器。').waitFor()
+  await section.getByText('No custom servers yet.').waitFor()
 
-  await panel.getByRole('button', { name: '导入 MCP 服务器', exact: true }).click()
-  const dialog = page.getByRole('dialog', { name: '导入 MCP 服务器', exact: true })
-  await dialog.getByText('只导入名称和 URL 或命令；请求头、环境变量和认证请在导入后设置', { exact: true }).waitFor()
+  await panel.getByRole('button', { name: 'Import MCP servers', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Import MCP servers', exact: true })
+  await dialog.getByText('Only the name and the URL or command are imported. Set up headers, environment variables, and authentication afterward.', { exact: true }).waitFor()
   const tool = (name: string) => dialog.getByRole('tab', { name, exact: true })
   const list = dialog.getByRole('tabpanel')
   const server = (name: string) => list.getByRole('checkbox', { name, exact: true })
@@ -94,23 +94,23 @@ it('lists the servers of the Codex and Claude Code files by name, one tool at a 
   expect(await server('tracker').isChecked()).toBe(true)
   // A server whose connection KH does not support takes no pick, and its tag gives the reason.
   expect(await server('events').isDisabled()).toBe(true)
-  await list.getByRole('button', { name: '无法导入', exact: true }).hover()
-  await page.getByRole('tooltip').getByText('不支持 sse 连接方式', { exact: true }).waitFor()
+  await list.getByRole('button', { name: 'Can’t import', exact: true }).hover()
+  await page.getByRole('tooltip').getByText('The sse connection type isn’t supported.', { exact: true }).waitFor()
 
   // A project's server is listed under the project's folder and starts without a pick. With its local command picked,
   // Import asks in a second dialog, which names the command, and the import waits there for the risk acknowledgement.
-  const files = list.getByRole('region', { name: '项目 project', exact: true }).getByRole('checkbox', { name: 'files', exact: true })
-  const confirm = (count: number) => dialog.getByRole('button', { name: `导入 ${count} 个`, exact: true })
+  const files = list.getByRole('region', { name: 'Project project', exact: true }).getByRole('checkbox', { name: 'files', exact: true })
+  const confirm = (count: number) => dialog.getByRole('button', { name: `Import ${count}`, exact: true })
   expect(await files.isChecked()).toBe(false)
   await files.check()
   await confirm(4).click()
-  const question = page.getByRole('dialog', { name: '运行本地命令？', exact: true })
-  await question.getByText('导入后，KH 会以你的用户权限在本机运行“node server.js”，不经过沙箱。只导入你信任的命令。', { exact: true }).waitFor()
-  const acknowledged = question.getByRole('button', { name: '导入 4 个', exact: true })
+  const question = page.getByRole('dialog', { name: 'Run a local command?', exact: true })
+  await question.getByText('After import, KH runs “node server.js” on this computer with your user permissions, outside the sandbox. Import only commands you trust.', { exact: true }).waitFor()
+  const acknowledged = question.getByRole('button', { name: 'Import 4', exact: true })
   expect(await acknowledged.isDisabled()).toBe(true)
-  await question.getByRole('checkbox', { name: '我了解这个命令会以我的权限运行', exact: true }).check()
+  await question.getByRole('checkbox', { name: 'I understand this command runs with my permissions', exact: true }).check()
   expect(await acknowledged.isDisabled()).toBe(false)
-  await question.getByRole('button', { name: '取消', exact: true }).click()
+  await question.getByRole('button', { name: 'Cancel', exact: true }).click()
   await question.waitFor({ state: 'detached' })
   await files.uncheck()
 
@@ -135,15 +135,15 @@ it('lists the servers of the Codex and Claude Code files by name, one tool at a 
 
   // A second import opens past Codex, whose servers the rows all hold, and lists no imported server of Claude Code.
   const cancel = async (): Promise<void> => {
-    await dialog.getByRole('button', { name: '取消', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
     await dialog.waitFor({ state: 'detached' })
   }
-  await panel.getByRole('button', { name: '导入 MCP 服务器', exact: true }).click()
+  await panel.getByRole('button', { name: 'Import MCP servers', exact: true }).click()
   await server('events').waitFor()
   expect(await tool('Claude Code').getAttribute('aria-selected')).toBe('true')
   expect(await server('tracker').count()).toBe(0)
   await tool('Codex').click()
-  expect(await list.textContent()).toBe('这里的 MCP 服务器都已导入')
+  expect(await list.textContent()).toBe('Every MCP server here is already imported.')
   await cancel()
 
   // A server whose name a row holds with another URL is listed without a pick, and its tag names the conflict.
@@ -155,13 +155,13 @@ it('lists the servers of the Codex and Claude Code files by name, one tool at a 
     `url = "${search.url}"`,
     '',
   ].join('\n'))
-  await panel.getByRole('button', { name: '导入 MCP 服务器', exact: true }).click()
+  await panel.getByRole('button', { name: 'Import MCP servers', exact: true }).click()
   await server('docs').waitFor()
   expect(await tool('Codex').getAttribute('aria-selected')).toBe('true')
   expect(await server('docs').isDisabled()).toBe(true)
   expect(await server('search').count()).toBe(0)
-  await list.getByRole('button', { name: '名称冲突', exact: true }).hover()
-  await page.getByRole('tooltip').getByText('名称与已有的服务器“docs”冲突', { exact: true }).waitFor()
+  await list.getByRole('button', { name: 'Name taken', exact: true }).hover()
+  await page.getByRole('tooltip').getByText('Its name conflicts with the existing server “docs”.', { exact: true }).waitFor()
   await cancel()
   expect(await serverItems()).toHaveLength(3)
 })

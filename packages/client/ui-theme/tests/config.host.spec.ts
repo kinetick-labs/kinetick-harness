@@ -4,9 +4,7 @@ import type { IndexInjection, WebServer } from '@kinetick-labs/kh-host-webserver
 import * as HostPlugin from '../src/index.ts'
 import { liveConfig, omitsGeneratedPage } from '../../../settings/settings/tests/live-config.ts'
 import { plainConfig } from '../../../settings/settings/src/schema.ts'
-import {
-  DEFAULT_PREFERENCE, Config, apply,
-} from '@kinetick-labs/kh-client-ui-theme'
+import { DEFAULT_PREFERENCE, Config, apply } from '@kinetick-labs/kh-client-ui-theme'
 
 /** The Peer an index render speaks for; this listener reads no field of it. */
 const PAGE_PEER = { principal: { kind: 'owner' } } as Parameters<WebServer['renderIndex']>[1]

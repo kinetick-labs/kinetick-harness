@@ -1,7 +1,7 @@
-import { Formatter } from '@deepseek-ai/cordis'
-import { inspect } from 'node:util'
+import {Formatter} from '@deepseek-ai/cordis'
+import {inspect} from 'node:util'
 import supportsColor from 'supports-color'
-import { ConsoleExporter as Base } from './shared.ts'
+import {ConsoleExporter as Base} from './shared.ts'
 
 /** Re-export shared console exporter config and base implementation. */
 export * from './shared.ts'

@@ -18,15 +18,7 @@ import { LspError } from '@kinetick-labs/kh-lsp'
 import type {} from '@kinetick-labs/kh-lsp'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import { assertNever } from '@kinetick-labs/kh-util-values'
-import {
-  DEFAULT_MAX_LOCATIONS,
-  DEFAULT_MAX_RESULT_CHARS,
-  formatHover,
-  formatLocations,
-  LSP_OPERATIONS,
-  parseLspArgs,
-  presentLspCall,
-} from './render.ts'
+import { DEFAULT_MAX_LOCATIONS, DEFAULT_MAX_RESULT_CHARS, formatHover, formatLocations, LSP_OPERATIONS, parseLspArgs, presentLspCall } from './render.ts'
 
 export {
   DEFAULT_MAX_LOCATIONS,

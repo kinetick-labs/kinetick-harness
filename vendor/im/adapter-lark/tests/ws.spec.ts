@@ -5,10 +5,10 @@
  * Every socket is a local stand-in delivered through the `http/websocket` hook and every request goes through the
  * `http/fetch` hook, so nothing leaves the process.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {afterEach, describe, expect, it, vi} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { Satori, Status, type WebSocket } from '@deepseek-ai/cordis-plugin-im-core'
+import {Satori, Status, type WebSocket} from '@deepseek-ai/cordis-plugin-im-core'
 import LarkBot, {
   Config,
   cardActionSession,
@@ -475,7 +475,7 @@ describe('Lark card callbacks', () => {
     const gate = Promise.withResolvers<void>()
     const seen: number[] = []
     mounted.ctx.on('satori/receive', async (session) => {
-      await session.button!.respond!({ toast: { type: 'success', content: '已确认' } })
+      await session.button!.respond!({ toast: { type: 'success', content: 'Confirm' } })
       // respond() resolves only after the answer frame was written, so an edit of the card may follow.
       seen.push(acks(mounted, socket).length)
       await session.button!.respond!({ toast: { type: 'error', content: 'second' } })
@@ -483,7 +483,7 @@ describe('Lark card callbacks', () => {
     })
     socket.receive(eventFrame(mounted, cardAction))
     await vi.waitFor(() => { expect(seen).toEqual([1]) })
-    expect(cardAckBody(acks(mounted, socket)[0]!)).toEqual({ code: 200, data: { toast: { type: 'success', content: '已确认' } } })
+    expect(cardAckBody(acks(mounted, socket)[0]!)).toEqual({ code: 200, data: { toast: { type: 'success', content: 'Confirm' } } })
     gate.resolve()
     await new Promise(resolve => setTimeout(resolve, 10))
     expect(acks(mounted, socket)).toHaveLength(1)

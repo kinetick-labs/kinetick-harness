@@ -10,12 +10,7 @@ import type {
   SpawnedProcess,
   SpawnOptions,
 } from '@anthropic-ai/claude-agent-sdk'
-import {
-  scrubbedParentEnv,
-  type SubprocessHandle,
-  type SubprocessOutcome,
-  type SubprocessSpawnSpec,
-} from '@kinetick-labs/kh-subprocess'
+import { scrubbedParentEnv, type SubprocessHandle, type SubprocessOutcome, type SubprocessSpawnSpec } from '@kinetick-labs/kh-subprocess'
 
 function thrown(value: unknown): Error {
   /* v8 ignore next -- the subprocess seam rejects with Error. */

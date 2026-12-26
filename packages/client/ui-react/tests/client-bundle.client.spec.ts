@@ -9,10 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import {
-  apply, createClientModuleSystem,
-  type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget, type KhWindow,
-} from '@kinetick-labs/kh-client-modules/client'
+import { apply, createClientModuleSystem, type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget, type KhWindow } from '@kinetick-labs/kh-client-modules/client'
 import { afterEach, describe, expect, it } from 'vitest'
 
 const ID = '@kinetick-labs/kh-client-ui-react'

@@ -19,15 +19,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { HarnessError } from '@kinetick-labs/kh-error'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  assertUsableCwd,
-  settleRunResult,
-  subprocessRunHandle,
-  type ResolvedSubagentStartRequest,
-  type SubagentResult,
-  type SubagentRun,
-  type SubagentStopReason,
-} from '@kinetick-labs/kh-subagent'
+import { assertUsableCwd, settleRunResult, subprocessRunHandle, type ResolvedSubagentStartRequest, type SubagentResult, type SubagentRun, type SubagentStopReason } from '@kinetick-labs/kh-subagent'
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import { oarEnvironment } from './environment.ts'
 

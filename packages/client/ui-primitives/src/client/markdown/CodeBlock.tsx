@@ -3,13 +3,9 @@ import type { CSSProperties, ReactNode, Ref } from 'react'
 import clsx from 'clsx'
 import { writeClipboard } from '../clipboard.ts'
 import { CodeToolbar, type CodeToolbarLabels } from '../CodeToolbar.tsx'
-import {
-  diffFenceTokens, isDiffContent, isDiffFenceLanguage, parseDiffFence,
-} from './diff-fence.ts'
+import { diffFenceTokens, isDiffContent, isDiffFenceLanguage, parseDiffFence } from './diff-fence.ts'
 import type { DiffRow } from './diff-fence.ts'
-import {
-  StreamingHighlightSession, grammarLoadCount, highlightToHtml, subscribeGrammarLoaded,
-} from './highlight.ts'
+import { StreamingHighlightSession, grammarLoadCount, highlightToHtml, subscribeGrammarLoaded } from './highlight.ts'
 import type { HighlightSpan, StreamingHighlightFrame } from './highlight.ts'
 import { useViewportHighlighting } from './useViewportHighlighting.ts'
 import css from './CodeBlock.module.css'

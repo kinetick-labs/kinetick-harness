@@ -1,13 +1,13 @@
 /** Required budget for the time a large projection cache adds to `kh --profile web` startup. */
 
-import { mkdir, mkdtemp, readdir, rm } from 'node:fs/promises'
-import { availableParallelism, cpus, tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterAll, beforeAll, expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { PERFORMANCE_BUDGET_HEADROOM } from '../support/calibration.ts'
-import { recordPeakMemory, recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
-import { MEASURED_RECORDS } from './projection-cache-shape.ts'
+import {mkdir, mkdtemp, readdir, rm} from 'node:fs/promises'
+import {availableParallelism, cpus, tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {afterAll, beforeAll, expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {PERFORMANCE_BUDGET_HEADROOM} from '../support/calibration.ts'
+import {recordPeakMemory, recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
+import {MEASURED_RECORDS} from './projection-cache-shape.ts'
 import type { LaunchReport, SeedReport, WebStartupReport } from './web-startup.worker.ts'
 
 const WORKER = join(import.meta.dirname, '..', '.kh-build', 'web-startup', 'web-startup.worker.js')

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { formatAgo, formatDuration, formatShortAgo } from '../src/client/format.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en, ja } from '../src/client/locales.ts'
 
 const t = makeTranslate(en)
 
@@ -23,7 +23,7 @@ describe('formatDuration', () => {
   })
 
   it('uses the dictionary of the current language', () => {
-    expect(formatDuration(65_000, makeTranslate(zh))).toBe('1 分 5 秒')
+    expect(formatDuration(65_000, makeTranslate(ja))).toBe('1分 5秒')
   })
 })
 
@@ -62,7 +62,7 @@ describe('formatShortAgo', () => {
   })
 
   it('uses the dictionary of the current language', () => {
-    expect(formatShortAgo('2026-10-09T11:55:00Z', now, makeTranslate(zh))).toBe('5分钟')
+    expect(formatShortAgo('2026-10-09T11:55:00Z', now, makeTranslate(en))).toBe('5min')
   })
 
   it('dates nothing when the time does not parse', () => {

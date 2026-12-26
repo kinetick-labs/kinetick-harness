@@ -5,11 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  desktopElectronBuilderArguments,
-  parseDesktopPackageInvocation,
-  resolveDesktopPackageTarget,
-} from '../scripts/package-target.ts'
+import { desktopElectronBuilderArguments, parseDesktopPackageInvocation, resolveDesktopPackageTarget } from '../scripts/package-target.ts'
 import { localLinuxPackageEnvironment, validateDesktopPackageEnvironment } from '../scripts/desktop-package-environment.mjs'
 import { desktopTargetBuildPaths, resolveDesktopPackagingTarget } from '../scripts/desktop-build-paths.mjs'
 import { resolveLinuxPackageSettings } from '../scripts/linux-package-settings.mjs'

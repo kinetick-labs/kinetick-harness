@@ -10,9 +10,7 @@ import { useState } from 'react'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { ISession } from '@kinetick-labs/kh-api-session-controller/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  RemoteError, SlotTestRuntime, usePinnedBrowserLanguages, stubConfigForm,
-} from '@kinetick-labs/kh-client-test-runtime'
+import { RemoteError, SlotTestRuntime, usePinnedBrowserLanguages, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import { InputHub } from '../src/client/input/hub.ts'
 import { apply, inject, type EmptyWorkspaceOwnerProps } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
@@ -256,9 +254,9 @@ describe('title projection across assembled surfaces', () => {
     const hierarchy = view.getByRole('navigation', { name: 'Session hierarchy' })
     expect(within(hierarchy).getByText('S').tagName).toBe('SPAN')
 
-    await runtime.sessions.updateSummary(SID, { displayTitle: '修订标题', title: '修订标题' })
+    await runtime.sessions.updateSummary(SID, { displayTitle: 'revise title', title: 'revise title' })
     await waitFor(() => {
-      expect(within(hierarchy).getByText('修订标题').tagName).toBe('SPAN')
+      expect(within(hierarchy).getByText('revise title').tagName).toBe('SPAN')
     })
     expect(within(hierarchy).queryByText('S')).toBeNull()
     await runtime.dispose()

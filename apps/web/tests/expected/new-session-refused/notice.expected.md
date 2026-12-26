@@ -1,1 +1,1 @@
-- alert: "新建会话失败：agent-preset/invalid: ghost (@kinetick-labs/kh-no-such-plugin): never started"
+- alert: "New sessionFailed：agent-preset/invalid: ghost (@kinetick-labs/kh-no-such-plugin): never started"

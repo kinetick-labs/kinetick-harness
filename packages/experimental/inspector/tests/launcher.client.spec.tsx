@@ -2,7 +2,7 @@
 /** Floating Host CPU capture launcher through the production slot renderer. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, screen } from '@testing-library/react'
-import { addZhTestLocale, SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
+import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { registerInspectorLauncher } from '../src/client/launcher/launcher.tsx'
 import { inspectorId } from '../src/shared/identity.ts'
@@ -88,7 +88,7 @@ async function setup() {
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
+  locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
@@ -263,11 +263,11 @@ it('ignores a list result that settles after the menu closed', async () => {
 it('switches copy with the active locale', async () => {
   const { body, locale, stalls } = await setup()
   publish(stalls, [profile('1', Date.UTC(2026, 0, 2, 3, 4, 5), 10)])
-  act(() => { locale.setLocale('zh') })
-  act(() => { launcher(body, 'NodeJS 诊断与 Host CPU 采样，1 条未查看').click() })
-  expect(await screen.findByText('卡顿采样')).toBeDefined()
-  expect(screen.getByRole('menuitem', { name: '刷新' })).toBeDefined()
-  expect(screen.getByRole('menuitem', { name: '打开 NodeJS 诊断' })).toBeDefined()
+  act(() => { locale.setLocale('ja') })
+  act(() => { launcher(body, 'NodeJS インスペクターと Host CPU キャプチャ、未確認 1 件').click() })
+  expect(await screen.findByText('キャプチャ済みのストール')).toBeDefined()
+  expect(screen.getByRole('menuitem', { name: '更新' })).toBeDefined()
+  expect(screen.getByRole('menuitem', { name: 'NodeJS インスペクターを開く' })).toBeDefined()
 })
 
 it('disposes the entry and its subscription on unload and starts empty on reload', async () => {

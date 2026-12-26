@@ -1,8 +1,4 @@
-import {
-  createJsonlGenerationRuntime,
-  type JsonlGenerationRuntime,
-  type JsonlGenerationRuntimeOverrides,
-} from '../generation.ts'
+import { createJsonlGenerationRuntime, type JsonlGenerationRuntime, type JsonlGenerationRuntimeOverrides } from '../generation.ts'
 
 /**
  * Create generation operations with deterministic I/O and race seams for tests.

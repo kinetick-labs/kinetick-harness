@@ -5,9 +5,7 @@ import { fixtureRestored, fixtureSession } from './fixtures.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import {
-  buildSessionHeader, needsInheritedSeedMarker, SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { buildSessionHeader, needsInheritedSeedMarker, SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface, SessionEvent, SessionHeader, SessionId, SessionMessageProjection } from '@kinetick-labs/kh-session'
 import { validateSessionLog } from '@kinetick-labs/kh-session-store'
 

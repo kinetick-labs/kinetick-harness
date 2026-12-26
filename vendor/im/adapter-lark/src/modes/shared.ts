@@ -7,7 +7,7 @@
  * mode.
  */
 
-import { createHash } from 'node:crypto'
+import {createHash} from 'node:crypto'
 
 /**
  * Characters that change the meaning of a Lark `md` node (CommonMark + GFM) when they come from user text: emphasis,

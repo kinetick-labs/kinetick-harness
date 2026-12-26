@@ -6,18 +6,7 @@ import ts from 'typescript'
 import { collectLogEvents } from './persistence-catalog-source.ts'
 import { sourceCompatibilityAnnotations } from './persistence-source-annotations.ts'
 import { validSourceCompatibility } from './persistence-source-policy.ts'
-import {
-  canonicalizeSchema,
-  schemaChildren,
-  schemaDigest,
-  schemaHasCompatibility,
-  type PersistenceRoot,
-  type PersistenceSchemaInventory,
-  type PersistenceType,
-  type SchemaNode,
-  type SchemaProperty,
-  type SourceCompatibility,
-} from './persistence-schema-model.ts'
+import { canonicalizeSchema, schemaChildren, schemaDigest, schemaHasCompatibility, type PersistenceRoot, type PersistenceSchemaInventory, type PersistenceType, type SchemaNode, type SchemaProperty, type SourceCompatibility } from './persistence-schema-model.ts'
 
 interface DeclarationMetadata {
   readonly names: Set<string>

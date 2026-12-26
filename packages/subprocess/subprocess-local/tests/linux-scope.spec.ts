@@ -6,25 +6,9 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SubprocessSpawnSpec } from '@kinetick-labs/kh-subprocess'
-import {
-  confirmLinuxManager,
-  LinuxScopeNotStartedError,
-  launchLinuxScope,
-  linuxManagerListener,
-  prepareLinuxTerminalScope,
-  probeLinuxBootstrap,
-  probeLinuxManager,
-  probeLinuxNative,
-  probeLinuxScope,
-  signalLinuxDirectProcess,
-  systemdRunIdentity,
-} from '../src/linux-scope.ts'
+import { confirmLinuxManager, LinuxScopeNotStartedError, launchLinuxScope, linuxManagerListener, prepareLinuxTerminalScope, probeLinuxBootstrap, probeLinuxManager, probeLinuxNative, probeLinuxScope, signalLinuxDirectProcess, systemdRunIdentity } from '../src/linux-scope.ts'
 import type { LinuxScopeInternals } from '../src/linux-scope.ts'
-import {
-  consumeLinuxLaunchRequest,
-  linuxLaunchFilesFromLocator,
-  writeLinuxStartupError,
-} from '../src/runner-protocol.ts'
+import { consumeLinuxLaunchRequest, linuxLaunchFilesFromLocator, writeLinuxStartupError } from '../src/runner-protocol.ts'
 import { SUBPROCESS_RUNNER_ENV } from '../src/runner-launch.ts'
 import { bindManagedProcess } from '../src/spawn.ts'
 
@@ -284,7 +268,7 @@ describe('Linux native capability selection', () => {
   })
 
   it.skipIf(process.platform !== 'linux')('reads a real listening socket from the kernel socket table', async () => {
-    const runtime = mkdtempSync(join(tmpdir(), 'kh-运行时-'))
+    const runtime = mkdtempSync(join(tmpdir(), 'kh-RunHour-'))
     directories.push(runtime)
     mkdirSync(join(runtime, 'systemd'))
     const server = createServer()
@@ -310,7 +294,7 @@ describe('Linux native capability selection', () => {
   })
 
   it('matches a socket path outside ASCII in the kernel socket table', () => {
-    const runtime = mkdtempSync(join(tmpdir(), 'kh-运行时-'))
+    const runtime = mkdtempSync(join(tmpdir(), 'kh-RunHour-'))
     directories.push(runtime)
     const table = join(runtime, 'unix')
     writeFileSync(table, `0000000048ab7e3a: 00000002 00000000 00010000 0001 01 77 ${join(runtime, 'systemd', 'private')}\n`)

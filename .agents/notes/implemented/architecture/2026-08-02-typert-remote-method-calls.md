@@ -194,13 +194,13 @@ The Host and Client still use only two independent TypeScript Programs, but Type
 ```text
 Host Program
 ├─ typert.host.js / typert.host.d.ts
-│  Host 自身的 Service、Event、Object、schema 和 inbound Gateway 信息
+│  Host own Service、Event、Object、schema and inbound Gateway information
 └─ typert.remote-client.js / typert.remote-client.d.ts / typert.remote-client.d.ts.map
-   Host Remote 对任意消费环境的 wire 投影
+   Host Remote wire projection for any consumption Environment
 
 Client Program
 └─ typert.client.js / typert.client.d.ts
-   Client 自身的 Service、Event、Object 和 schema 信息
+   Client's own Service, Event, Object and schema information
 ```
 
 `remote-client` is the Host Program's second emitter, not a third Program or the Client's local face. It contains no Host Cordis merge, Service class, Context class, or implementation code, and it does not enter the Host-local reflection registry.
@@ -289,8 +289,8 @@ Every generated method resolves to `Promise<RemoteResult<T>>`: a call reports it
 Typert in a consumer environment maintains both local information and Remote information imported from other environments, but stores them in separate registries:
 
 ```text
-Typert.local    当前环境自己的反射模型
-Typert.remotes  已导入的 Remote contribution
+Typert.local    CurrentEnvironmentown reflectionModel
+Typert.remotes  Imported.of Remote contribution
 ```
 
 `@deepseek-ai/dsh-api-remotes/client` centrally loads the required Remote contributions:
@@ -317,9 +317,9 @@ root ctx.remote.goals.create(agentId, request)
   → ctx.connection.rpc.call('/api', 'goals/create', { args })
 
 agentCtx.remote.goals.create(request)
-  → remote.goals accessor 捕获 agent Context
-  → agent binder 从 caller Context 取得 agentId
-  → 用 agentId 补入同一 direct descriptor 的 lookup 参数
+  → remote.goals accessor Capture agent Context
+  → agent binder from caller Context obtain agentId
+  → Use agentId Add to the sameMon direct descriptor of lookup Arguments
   → ctx.connection.rpc.call('/api', 'goals/create', { args })
 ```
 
@@ -365,12 +365,12 @@ A `@RemoteScope('agent')` call first asks the Agent Context provider to resolve 
 
 ```text
 ctx.typertGateway.invoke({ namespace, method, args, signal })
-→ 查找本地 InvocationDescriptor 与 live receiver
-→ 按参数 descriptor 读取具名 wire 字段
-→ codec 解码普通值或 lookup ID
-→ lookup provider 把 ID 解析为活对象
-→ direct 使用原 Service；context 先解析 scoped Context 和 Service
-→ cancellation descriptor 存在时把 signal 追加到业务参数末尾
+→ Findlocal InvocationDescriptor and live receiver
+→ ByArguments descriptor ReadNamed wire Field
+→ codec Decode normalValue or  lookup ID
+→ lookup provider Put ID Parse into live objects
+→ direct Use original Service；context First, parse scoped Context and Service
+→ cancellation descriptor ExistsHourPut signal appendto businessArgumentsend
 → Reflect.apply(receiver[implementation ?? method], receiver, orderedArgs)
 ```
 
@@ -417,17 +417,17 @@ The complete path is:
 
 ```text
 ctx.remote.goals.create(sessionId, request, signal?)
-→ Client InvocationDescriptor 组装 { args: { agentId, request } }
-→ Client 合并 caller signal 与 contribution mount lifetime
+→ Client InvocationDescriptor Assembly { args: { agentId, request } }
+→ Client Merge caller signal and contribution mount lifetime
 → ctx.connection.rpc.call('/api', 'goals/create', { args }, signal)
-→ Connection 创建 rpcId 和既有 client-request envelope
-→ 当前 carrier 发送 POST /api/goals/create
-→ Connection Host half 执行共享 trust，再由 bridge 创建标准 Request
-→ 复合 FetchHandler 判断 endpoint ownership 并选择目标 FetchHandler
-→ Typert interceptor 调用 ctx.typertGateway.invoke(..., request.signal)
-→ Host InvocationDescriptor 解码、lookup、receiver 解析并把 signal 注入 Reflect.apply
-→ Connection 写入既有 RPC result 并回送相同 rpcId
-→ Client 直接返回 CreateGoalResult
+→ Connection Create rpcId and existing client-request envelope
+→ Current carrier send POST /api/goals/create
+→ Connection Host half ExecutelinesShare trust, then by bridge CreateStandard Request
+→ composite FetchHandler judge endpoint ownership select andGoal FetchHandler
+→ Typert interceptor Calls ctx.typertGateway.invoke(..., request.signal)
+→ Host InvocationDescriptor Decode,lookup、receiver Parse and signal inject Reflect.apply
+→ Connection WriteExisting RPC result And send back the same rpcId
+→ Client DirectBack CreateGoalResult
 ```
 
 Remote does not define a second-layer `{ ok, value/error }` response on the wire. Successful values and failures use the existing RPC response's `result` directly, and the failure branch carries the shared `{ code, message, details }` data. Owners, resolvers, and the Gateway all raise one class, `RemoteError`, whose code comes from the merged `RemoteErrorDetailsMap`: the Host encodes a structurally identified `RemoteError` onto the wire unchanged — including the Gateway's own `gateway/*` assembly codes and a resolver's `session/not-found` or `session/agent-busy` — and folds only an unclassified throw into `gateway/internal`, keeping its diagnostic in the message. The Client face rebuilds an instance for the `RemoteResult` error branch, so `throw result.error` keeps throw semantics. [The Remote failure reference](../../../../packages/typert/protocol/README.md) owns the code table, its ownership rules, and why discrimination reads `code` instead of `instanceof`.

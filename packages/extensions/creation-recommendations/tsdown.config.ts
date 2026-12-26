@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Build the creation plugin and its internal proposal implementation. */
 export default defineConfig([

@@ -26,17 +26,17 @@ function structuralChanges(entry: PersistenceReleaseEntry, language: Language): 
   if (entry.record.previous === null) {
     return language === 'en'
       ? 'This entry establishes the historical comparison starting point. Its declaration lists every extracted root; it makes no compatibility judgment about earlier versions.'
-      : '本条记录建立历史比较起点。机器声明列出所有提取的根类型，不对更早版本作兼容性判断。'
+      : 'This record establishes History comparison starting point. Machine Declaration column lists all extracted root Types, without compatibility judgment for earlier Versions.'
   }
   if (entry.differences.length === 0) {
     return language === 'en'
       ? 'Normalized root types and their transitive digests are unchanged from the preceding tag.'
-      : '规范化后的根类型及其传递引用摘要与前一 tag 相同。'
+      : 'The normalized root Type and its transitive reference digest are the same as the previous Mon tag.'
   }
   const summary = language === 'en'
     ? `Detected ${count(entry.record.changes.length, 'changed root')} and ${count(entry.differences.length, 'structural difference')}. The review requirement below is calculated using current rules for comparison only; it does not assert historical compliance, migration correctness, or runtime compatibility.`
-    : `检测到 ${entry.record.changes.length} 个根类型变化、${entry.differences.length} 项结构差异。下表的审查要求按当前规则计算，只用于比较；不表示旧版本曾遵守这些规则，也不证明迁移或运行时兼容性。`
-  const heading = language === 'en' ? '| Path | Change | Review requirement |' : '| 路径 | 变化 | 审查要求 |'
+    : `Detected ${entry.record.changes.length} root Type changes, ${entry.differences.length} structural differences. The review requirements in the table below are calculated based on current Rules, only for comparison; it does not indicate that old Versions complied with these Rules, nor does it prove migration or RunHour compatibility.`
+  const heading = language === 'en' ? '| Path | Change | Review requirement |' : '| Path | change | review requirements |'
   const rows = entry.differences.map((change) => {
     const path = change.path.replaceAll('`', '\\`').replaceAll('|', '\\|')
     return `| \`${path}\` | \`${change.kind}\` | \`${change.requiresCompatibilityReview ? 'review-required' : 'not-required'}\` |`

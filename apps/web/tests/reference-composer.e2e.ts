@@ -10,25 +10,11 @@ import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { abbreviateHomePath } from '@kinetick-labs/kh-util-workspace-path'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
 import type {} from '@kinetick-labs/kh-session-reference/types'
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  assertFixtureInventory,
-  captureStableAria,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  seedSession,
-  readPersistedEvents,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, pinBrowserClock, saveFailureShot, WEB_FIXTURE_TIME, writeComposerDraft } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

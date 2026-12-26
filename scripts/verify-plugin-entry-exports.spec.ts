@@ -10,13 +10,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import {
-  ENTRY_GLOB,
-  EXISTING_EXPORTS_FILE,
-  discoverEntries,
-  scanFailures,
-  scanRepository,
-} from './verify-plugin-entry-exports.ts'
+import { ENTRY_GLOB, EXISTING_EXPORTS_FILE, discoverEntries, scanFailures, scanRepository } from './verify-plugin-entry-exports.ts'
 
 const compilerOptions = {
   target: 'es2022',
@@ -31,7 +25,7 @@ const compilerOptions = {
 const manifest = (name: string): string => JSON.stringify({ name, version: '0.0.1' })
 
 const PLUGIN_ENTRY = [
-  "import { Service } from '@deepseek-ai/cordis'",
+  "import {Service} from '@deepseek-ai/cordis'",
   '',
   // The Loader fields, with Config as both an interface and a value.
   "export const name = 'plugin'",
@@ -108,7 +102,7 @@ const FIXTURE: Record<string, string> = {
   // A Service class as the default export beside apply: the Loader loads it instead of the namespace.
   'packages/f/default-service/package.json': manifest('@f/default-service'),
   'packages/f/default-service/src/index.ts': [
-    "import { Service } from '@deepseek-ai/cordis'",
+    "import {Service} from '@deepseek-ai/cordis'",
     'export function apply(): void {}',
     'export default class Mixed extends Service {}',
     '',
@@ -148,7 +142,7 @@ const FIXTURE: Record<string, string> = {
   // types, and Service or Error classes; `Config` and other values are reported, because the Loader reads the class.
   'packages/f/service/package.json': manifest('@f/service'),
   'packages/f/service/src/index.ts': [
-    "import { Service } from '@deepseek-ai/cordis'",
+    "import {Service} from '@deepseek-ai/cordis'",
     'export default class Store extends Service {}',
     'export { Store as NamedStore }',
     'export class StoreError extends Error {}',
@@ -171,7 +165,7 @@ const FIXTURE: Record<string, string> = {
   'packages/f/library/src/index.ts': 'export const util = 1\n',
   'packages/f/seam/package.json': manifest('@f/seam'),
   'packages/f/seam/src/index.ts': [
-    "import { Service } from '@deepseek-ai/cordis'",
+    "import {Service} from '@deepseek-ai/cordis'",
     'export default abstract class Definition extends Service {}',
     'export const seamHelper = 1',
     '',

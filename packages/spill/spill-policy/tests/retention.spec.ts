@@ -44,8 +44,8 @@ describe('ordered mixed-content retention', () => {
   })
 
   it('omits everything when the notices consume the budget', () => {
-    expect(retainContent([text('雪'), image('a')], 0, price)).toEqual({
-      head: [], tail: [], omittedBytes: 3, omittedImages: 1,
+    expect(retainContent([text('Snow'), image('a')], 0, price)).toEqual({
+      head: [], tail: [], omittedBytes: 4, omittedImages: 1,
     })
   })
 

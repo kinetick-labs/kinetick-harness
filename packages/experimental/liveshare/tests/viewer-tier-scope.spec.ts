@@ -25,10 +25,7 @@ import ToolRuntime from '@kinetick-labs/kh-tools'
 import LocalFileSystem from '@kinetick-labs/kh-fs-local'
 import * as ToolFs from '@kinetick-labs/kh-tool-fs'
 import type { FsTarget } from '@kinetick-labs/kh-fs'
-import {
-  installSourceSessionAccess,
-  type SourceSessionAccessInstallation,
-} from '../src/host/fork-enforcement.ts'
+import { installSourceSessionAccess, type SourceSessionAccessInstallation } from '../src/host/fork-enforcement.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'
 import { executeOneTool } from './tool-call.ts'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'

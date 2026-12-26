@@ -8,11 +8,7 @@ import type { SessionPendingInteraction } from '@kinetick-labs/kh-client-ui-sess
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import type { SessionProjectionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
-import {
-  type ArchivedFilter,
-  currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, sessionSearchIndex, owningGroupKey,
-  owningParentFolder, pinCurrentBlank, reconcileManualOrder, sessionMemberIds, visibleSessionIds, workspaceLabel, UNGROUPED_KEY,
-} from '../src/client/tree.ts'
+import { type ArchivedFilter, currentRowSessionId, deriveFlat, deriveGroups, deriveSearchResults, orderByRecency, sessionSearchIndex, owningGroupKey, owningParentFolder, pinCurrentBlank, reconcileManualOrder, sessionMemberIds, visibleSessionIds, workspaceLabel, UNGROUPED_KEY } from '../src/client/tree.ts'
 import { createWorkspaceViewStore } from '../src/client/stores.ts'
 
 type SearchArgs = Parameters<typeof deriveSearchResults>

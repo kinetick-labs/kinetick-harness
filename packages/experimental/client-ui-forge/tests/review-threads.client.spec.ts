@@ -1,9 +1,7 @@
 /** Placement, filters, excerpts, and composer quotes of host review threads. */
 import { describe, expect, it } from 'vitest'
 import type { ForgeReviewThread } from '@kinetick-labs/kh-experimental-forge/types'
-import {
-  anchorRange, formatThreadQuote, inFileOrder, hunkExcerpt, passesFilter, placeThread, threadQuoteSummary, THREAD_FILTERS,
-} from '../src/client/review-threads.ts'
+import { anchorRange, formatThreadQuote, inFileOrder, hunkExcerpt, passesFilter, placeThread, threadQuoteSummary, THREAD_FILTERS } from '../src/client/review-threads.ts'
 import { diffFile, reviewComment, reviewThread } from './thread-fixtures.client.ts'
 
 const HEAD = 'a'.repeat(40)

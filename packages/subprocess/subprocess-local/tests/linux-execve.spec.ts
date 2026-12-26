@@ -90,7 +90,7 @@ describe.skipIf(process.platform !== 'linux')('Linux libc execve binding', () =>
 
 it.skipIf(process.platform !== 'linux')('passes blocking standard streams to a real native executable after Node initializes them', () => {
   const moduleUrl = new URL('../src/linux-execve.ts', import.meta.url).href
-  const script = `import { loadLinuxExecve } from ${JSON.stringify(moduleUrl)};
+  const script = `import {loadLinuxExecve} from ${JSON.stringify(moduleUrl)};
     void process.stdin; void process.stdout; void process.stderr;
     loadLinuxExecve()('/bin/cat', ['cat', '/proc/self/fdinfo/0', '/proc/self/fdinfo/1', '/proc/self/fdinfo/2'], process.env, undefined, [0, 1, 2]);`
   const result = spawnSync(process.execPath, ['--import', import.meta.resolve('tsx/esm'), '--input-type=module', '-e', script],
@@ -104,13 +104,13 @@ it.skipIf(process.platform !== 'linux')('passes blocking standard streams to a r
 
 it.skipIf(process.platform !== 'linux')('preserves nonblocking flags shared with the parent on inherited stdout', () => {
   const moduleUrl = new URL('../src/linux-execve.ts', import.meta.url).href
-  const script = `import { spawnSync } from 'node:child_process';
+  const script = `import {spawnSync} from 'node:child_process';
     import koffi from ${JSON.stringify(import.meta.resolve('koffi'))};
     const fcntl = koffi.load(null).func('int fcntl(int fd, int cmd, int arg)');
     const flags = fcntl(1, 3, 0);
     if (flags === -1 || fcntl(1, 4, flags | 0x800) === -1) throw new Error('Could not set fixture flags');
     const child = spawnSync(process.execPath, ['--import', ${JSON.stringify(import.meta.resolve('tsx/esm'))}, '--input-type=module', '-e',
-      ${JSON.stringify(`import { loadLinuxExecve } from ${JSON.stringify(moduleUrl)}; loadLinuxExecve()('/bin/true', ['true'], {});`)}],
+      ${JSON.stringify(`import {loadLinuxExecve} from ${JSON.stringify(moduleUrl)}; loadLinuxExecve()('/bin/true', ['true'], {});`)}],
       { stdio: ['ignore', 'inherit', 'pipe'], timeout: 10000 });
     if (child.status !== 0) throw new Error(String(child.stderr));
     if (!(fcntl(1, 3, 0) & 0x800)) throw new Error('Child cleared the parent stdout flag');`

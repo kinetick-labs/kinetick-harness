@@ -10,10 +10,7 @@
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render } from '@testing-library/react'
-import {
-  SlotCore, StaleAuthorizationError, type PropsRenderSlots, type SlotRendererHost,
-  type SlotScopeAdapter, type StandardSourceBinding,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import { SlotCore, StaleAuthorizationError, type PropsRenderSlots, type SlotRendererHost, type SlotScopeAdapter, type StandardSourceBinding } from '@kinetick-labs/kh-client-ui-slots/client'
 import { createSlotRenderer } from '../src/client/scoped-slots.tsx'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {

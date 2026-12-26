@@ -8,13 +8,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import { HarnessError } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  SessionQueryError,
-  type SessionEventSearchPage,
-  type SessionEventSurface,
-  type SessionRecord,
-  type SessionSearchCursor,
-} from '@kinetick-labs/kh-session-query'
+import { SessionQueryError, type SessionEventSearchPage, type SessionEventSurface, type SessionRecord, type SessionSearchCursor } from '@kinetick-labs/kh-session-query'
 import type { ToolRunContext } from '@kinetick-labs/kh-tools'
 import { toolInput } from './input.ts'
 import { presentation } from './presentation.ts'

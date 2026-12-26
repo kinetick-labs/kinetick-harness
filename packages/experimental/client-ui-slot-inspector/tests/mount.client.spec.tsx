@@ -3,7 +3,7 @@
 
 import { afterEach, expect, it, vi } from 'vitest'
 import { act, fireEvent } from '@testing-library/react'
-import { addZhTestLocale, SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
+import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-experimental-inspector/client'
@@ -41,10 +41,10 @@ async function createRuntime(): Promise<{ runtime: SlotTestRuntime; locale: Loca
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
+  locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
   return { runtime, locale }
 }
 
@@ -82,13 +82,15 @@ it('registers one labeled Slots tab and no bottom-panel entry', async () => {
   expect(entries[0]?.locale).toBe('slotInspector')
   expect(resolveSlotLabel(entries[0]?.options.label)).toBe('Slots')
   expect(runtime.slots.entries('shell.bottom')).toHaveLength(0)
-  act(() => { locale.setLocale('zh') })
-  expect(resolveSlotLabel(entries[0]?.options.label)).toBe('插槽')
+  act(() => { locale.setLocale('ja') })
+  expect(resolveSlotLabel(entries[0]?.options.label)).toBe('スロット')
+  act(() => { locale.setLocale('en') })
+  expect(resolveSlotLabel(entries[0]?.options.label)).toBe('Slots')
 
   const root = container.querySelector<HTMLElement>('[data-slot-inspector-panel]')
   expect(root).not.toBeNull()
-  expect(root?.getAttribute('aria-label')).toBe('插槽')
-  expect(container.querySelector('[role="tree"]')?.getAttribute('aria-label')).toBe('Slot 树')
+  expect(root?.getAttribute('aria-label')).toBe('Slots')
+  expect(container.querySelector('[role="tree"]')?.getAttribute('aria-label')).toBe('Slot tree')
   expect(container.querySelector('button[aria-label="Close panel"]')).toBeNull()
   expect(container.querySelector('[role="separator"][aria-label="Resize the panel"]')).toBeNull()
 })
@@ -242,7 +244,6 @@ it('sorts Factory roots and Slot children lexicographically', async () => {
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
@@ -279,7 +280,6 @@ it('expands React-derived identity and render props for an occurrence', async ()
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')

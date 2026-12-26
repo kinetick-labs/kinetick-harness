@@ -3,9 +3,7 @@
 // break the status text they feed.
 import { describe, expect, it } from 'vitest'
 import { SdkErrorCode, SdkHttpError } from '@modelcontextprotocol/client'
-import {
-  describeError, eventStreamRefused, McpLocalError, mcpRequestError, redactSecrets, sessionRejected,
-} from '@kinetick-labs/kh-mcp-client/src/diagnostic.ts'
+import { describeError, eventStreamRefused, McpLocalError, mcpRequestError, redactSecrets, sessionRejected } from '@kinetick-labs/kh-mcp-client/src/diagnostic.ts'
 import { withDeadline } from '@kinetick-labs/kh-mcp-client/src/deadline.ts'
 import { MissingTemplateValue, resolveTemplateString } from '@kinetick-labs/kh-mcp-client/src/templates.ts'
 

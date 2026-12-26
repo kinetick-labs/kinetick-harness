@@ -1,21 +1,7 @@
-/** Localized copy for the floating Host CPU capture launcher. */
-export const zh = {
-  launcher: 'NodeJS 诊断与 Host CPU 采样',
-  launcherUnread: 'NodeJS 诊断与 Host CPU 采样，{count} 条未查看',
-  heading: '卡顿采样',
-  empty: '暂无卡顿采样',
-  loading: '正在读取采样',
-  failed: '无法读取采样',
-  refresh: '刷新',
-  openPanel: '打开 NodeJS 诊断',
-  capturedAt: '{date} {time}',
-  date: '{year}年{month}月{day}日',
-  time: '{hour}:{minute}:{second}',
-  milliseconds: '毫秒',
-}
+
 
 /** English labels checked against the launcher dictionary. */
-export const en: Record<keyof typeof zh, string> = {
+export const en = {
   launcher: 'NodeJS inspector and Host CPU captures',
   launcherUnread: 'NodeJS inspector and Host CPU captures, {count} not viewed',
   heading: 'Captured stalls',
@@ -33,9 +19,10 @@ export const en: Record<keyof typeof zh, string> = {
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Host CPU capture launcher copy. */
-    inspectorLauncher: keyof typeof zh
+    inspectorLauncher: keyof typeof en
   }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -53,6 +40,7 @@ export const ja = {
   milliseconds: 'ms',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   launcher: 'Inspector NodeJS y capturas de CPU del Host',
@@ -68,6 +56,7 @@ export const es = {
   time: '{hour}:{minute}:{second}',
   milliseconds: 'ms',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -85,6 +74,7 @@ export const fr = {
   milliseconds: 'ms',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   launcher: 'NodeJS-Inspektor und Host-CPU-Aufzeichnungen',
@@ -101,6 +91,7 @@ export const de = {
   milliseconds: 'ms',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   launcher: 'Инспектор NodeJS и записи CPU Host',
@@ -116,6 +107,7 @@ export const ru = {
   time: '{hour}:{minute}:{second}',
   milliseconds: 'мс',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

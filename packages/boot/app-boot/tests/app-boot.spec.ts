@@ -5,7 +5,6 @@ import { pathToFileURL } from 'node:url'
 import { inspect } from 'node:util'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type {} from '@kinetick-labs/kh-system-prompt'
 import {
   auditStartupEntries, boot, StartupError,
   FAIL_LOUD_RELEASE_TIMEOUT_MS,
@@ -1147,8 +1146,8 @@ describe('boot', () => {
     const dir = tmp()
     const harness = tmp()
     const absolutePlugin = join(dir, 'absolute.mjs')
-    const shadow = join(dir, 'node_modules', '@deepseek-ai', 'kh-system-prompt')
-    const harnessPlugin = join(harness, 'node_modules', '@deepseek-ai', 'kh-system-prompt')
+    const shadow = join(dir, 'node_modules', '@kinetick-labs', 'kh-system-prompt')
+    const harnessPlugin = join(harness, 'node_modules', '@kinetick-labs', 'kh-system-prompt')
     mkdirSync(shadow, { recursive: true })
     mkdirSync(harnessPlugin, { recursive: true })
     writeFileSync(join(shadow, 'package.json'), JSON.stringify({

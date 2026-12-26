@@ -6,14 +6,7 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { validateDesktopPackageEnvironment } from '../scripts/desktop-package-environment.mjs'
 import { createPackagingRun } from '../scripts/packaging-run.mjs'
-import {
-  buildWindowsSigningEnvironment,
-  createRedactedWindowsSigningError,
-  createWindowsTokenSigner,
-  installWindowsNsisBootstrapSigner,
-  repairDanglingAuthenticodeDirectory,
-  scrubWindowsSigningEnvironment,
-} from '../scripts/windows-sign.mjs'
+import { buildWindowsSigningEnvironment, createRedactedWindowsSigningError, createWindowsTokenSigner, installWindowsNsisBootstrapSigner, repairDanglingAuthenticodeDirectory, scrubWindowsSigningEnvironment } from '../scripts/windows-sign.mjs'
 
 vi.mock('node:child_process', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:child_process')>()

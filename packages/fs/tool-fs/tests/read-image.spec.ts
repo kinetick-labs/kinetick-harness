@@ -35,13 +35,7 @@ import * as ToolFs from '@kinetick-labs/kh-tool-fs'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { buildHost, callIn, mountExecHost } from './exec-host-daemon.ts'
 import { CallFileSelection } from '../src/exec-host.ts'
-import {
-  applyReadImageTool,
-  formatImageReadOutput,
-  imageMediaTypeForPath,
-  imageRefFromValue,
-  sniffImageMediaType,
-} from '../src/read-image.ts'
+import { applyReadImageTool, formatImageReadOutput, imageMediaTypeForPath, imageRefFromValue, sniffImageMediaType } from '../src/read-image.ts'
 
 /** 1x1 red PNG (valid signature, IHDR, IDAT). */
 const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC', 'base64')

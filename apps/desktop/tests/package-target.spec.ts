@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  desktopElectronBuilderArguments,
-  desktopElectronBuilderEnvironment,
-  parseDesktopPackageInvocation,
-  resolveDesktopPackageTarget,
-  withoutDesktopUploadCredentials,
-  withoutWindowsSigningEnvironment,
-} from '../scripts/package-target.ts'
+import { desktopElectronBuilderArguments, desktopElectronBuilderEnvironment, parseDesktopPackageInvocation, resolveDesktopPackageTarget, withoutDesktopUploadCredentials, withoutWindowsSigningEnvironment } from '../scripts/package-target.ts'
 
 describe('desktop package target', () => {
   it('selects matching runtime and electron-builder architectures', () => {

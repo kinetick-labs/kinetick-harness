@@ -2,10 +2,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { RemoteResult } from '@kinetick-labs/kh-api-remotes/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  Button, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconClockOutlineRegular, IconInfoOutlineRegular,
-  IconWarningOutlineRegular, StateDot, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconClockOutlineRegular, IconInfoOutlineRegular, IconWarningOutlineRegular, StateDot, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ScheduleDeliveryHistoryRequest, ScheduleDeliveryHistoryResult } from '@kinetick-labs/kh-schedule/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { formatScheduleNextRun } from './schedule-format.ts'

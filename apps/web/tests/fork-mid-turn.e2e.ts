@@ -10,11 +10,7 @@ import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import type { StreamChunk } from '@kinetick-labs/kh-llm'
 import type { ReplayEntry } from '@kinetick-labs/kh-llm-replay'
 import type { SessionId, SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, parseSeedFixture, seedSession,
-  watchConsole, webSnapshotMode, selectedSessionFixture, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, parseSeedFixture, seedSession, watchConsole, webSnapshotMode, selectedSessionFixture, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot, writeComposerDraft } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

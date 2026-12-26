@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 export default defineConfig(['index', 'cli'].map(name => ({
   entry: ['lib/types/' + name + '.js'],

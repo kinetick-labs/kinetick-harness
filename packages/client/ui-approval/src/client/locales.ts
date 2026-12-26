@@ -1,19 +1,7 @@
-/** `approval` namespace dictionaries. */
 
-/** Simplified Chinese dictionary and key-set source of truth. */
-export const zh = {
-  waiting: '等待审批',
-  'detail.aria': '审批详情',
-  escalation: '工具 {toolName} 请求越权执行',
-  reject: '拒绝',
-  allow: '允许',
-  allowOnce: '允许一次',
-  rememberChoice: '记住我的选择',
-  rememberChoiceForApp: '记住对此应用的选择',
-} satisfies Record<string, string>
 
 /** Approval dictionary key union. */
-export type ApprovalKey = keyof typeof zh
+export type ApprovalKey = keyof typeof en
 
 /** English dictionary, checked against the Chinese key set. */
 export const en = {
@@ -25,7 +13,8 @@ export const en = {
   allowOnce: 'Allow once',
   rememberChoice: 'Remember my choice',
   rememberChoiceForApp: 'Remember my choice for this app',
-} satisfies Record<ApprovalKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -39,6 +28,7 @@ export const ja = {
   'rememberChoiceForApp': 'このアプリの選択を記憶する',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   waiting: 'Esperando aprobación',
@@ -50,6 +40,7 @@ export const es = {
   rememberChoice: 'Recordar mi elección',
   rememberChoiceForApp: 'Recordar mi elección para esta aplicación',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -63,6 +54,7 @@ export const fr = {
   rememberChoiceForApp: 'Mémoriser mon choix pour cette application',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   waiting: 'Warten auf Genehmigung',
@@ -75,6 +67,7 @@ export const de = {
   rememberChoiceForApp: 'Meine Auswahl für diese App merken',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   waiting: 'Ожидание одобрения',
@@ -86,6 +79,7 @@ export const ru = {
   rememberChoice: 'Запомнить мой выбор',
   rememberChoiceForApp: 'Запомнить мой выбор для этого приложения',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

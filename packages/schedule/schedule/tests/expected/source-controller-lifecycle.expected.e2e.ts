@@ -6,10 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import { z } from 'zod'
 import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
-import {
-  LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleLaunch, resolveExampleMode, runLoaderSmoke,
-  type ExampleMode, type LoaderSmokeOptions,
-} from '@kinetick-labs/kh-loader-smoke'
+import { LOADER_SMOKE_TEST_TIMEOUT_MS, resolveExampleLaunch, resolveExampleMode, runLoaderSmoke, type ExampleMode, type LoaderSmokeOptions } from '@kinetick-labs/kh-loader-smoke'
 
 const entriesSchema = z.array(z.looseObject({ name: z.string() }))
 

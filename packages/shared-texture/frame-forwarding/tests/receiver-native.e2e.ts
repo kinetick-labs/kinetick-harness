@@ -320,7 +320,7 @@ describe.skipIf(process.platform !== 'darwin')('built frame-forwarding receiver'
   }, 30_000)
 
   it('lets a process exit while a receiver is still open', () => {
-    const script = `import { createRequire } from 'node:module'; const b = createRequire(import.meta.url)(${JSON.stringify(addon)});
+    const script = `import {createRequire} from 'node:module'; const b = createRequire(import.meta.url)(${JSON.stringify(addon)});
       b.create(1, 16384, () => {}, b.createBudget(16384), '', 1000); setTimeout(() => process.exit(0), 50)`
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], { encoding: 'utf8', timeout: 20_000 })
     expect(result.status, result.stderr).toBe(0)

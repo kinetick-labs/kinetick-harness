@@ -1,13 +1,6 @@
 /** CLI entry for partitioned Vitest coverage, optionally limited to one `KH_COVERAGE_SHARD` file shard. */
 import { resolve } from 'node:path'
-import {
-  COVERAGE_PARTITIONS_ENV,
-  COVERAGE_SHARD_ENV,
-  CoveragePartitionCoordinator,
-  forwardedCoverageArgs,
-  parseCoveragePartitionCount,
-  parseCoverageShard,
-} from './coverage-partitions.ts'
+import { COVERAGE_PARTITIONS_ENV, COVERAGE_SHARD_ENV, CoveragePartitionCoordinator, forwardedCoverageArgs, parseCoveragePartitionCount, parseCoverageShard } from './coverage-partitions.ts'
 
 const partitions = parseCoveragePartitionCount(process.env[COVERAGE_PARTITIONS_ENV])
 if (partitions === undefined) {

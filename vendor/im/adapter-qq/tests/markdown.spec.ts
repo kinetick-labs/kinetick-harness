@@ -1,9 +1,9 @@
 /** QQ `markdown` mode: conformance, goldens, escaping, block layout and linkPolicy. */
-import { describe, expect, it } from 'vitest'
-import { h } from '@deepseek-ai/satori-element'
-import { expectGolden, renderCorpus, runConformance } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { escapeMarkdown } from '../src/modes/index.ts'
-import { goldens, group, mountQQ } from './mount.ts'
+import {describe, expect, it} from 'vitest'
+import {h} from '@deepseek-ai/satori-element'
+import {expectGolden, renderCorpus, runConformance} from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import {escapeMarkdown} from '../src/modes/index.ts'
+import {goldens, group, mountQQ} from './mount.ts'
 
 const markdown = (content: string) => ({ msg_type: 2, markdown: { content } })
 const text = (content: string) => ({ msg_type: 0, content })
@@ -57,14 +57,14 @@ describe('QQ markdown mode', () => {
     const bot = await mountQQ({ markdown: true })
     const { payloads } = await bot.render(group, [
       h('p', h('at', { type: 'user', id: 'u-alice', name: 'Alice' }), ' please take a look'),
-      h('p', h('at', { type: 'all', name: '所有人' }), ' build is green again'),
+      h('p', h('at', { type: 'all', name: 'Everyone' }), ' build is green again'),
       // `here` and `role` have no QQ tag: they keep the core's readable fallback.
-      h('p', h('at', { type: 'here', name: '在线成员' })),
+      h('p', h('at', { type: 'here', name: 'Online members' })),
     ])
     expect(payloads).toEqual([markdown([
       '<qqbot-at-user id="u-alice" /> please take a look',
       '<qqbot-at-everyone /> build is green again',
-      '@在线成员',
+      '@Online members',
     ].join('\n\n'))])
   })
 
@@ -100,15 +100,15 @@ describe('QQ markdown mode', () => {
 
   it('embeds an image in the message body when the content mixes it with text', async () => {
     const bot = await mountQQ({ markdown: true })
-    const { payloads } = await bot.render(group, [h('p', '看图 ', h('img', { src: 'https://example.com/a.png', alt: '示例' }), ' 后面')])
+    const { payloads } = await bot.render(group, [h('p', 'View image ', h('img', { src: 'https://example.com/a.png', alt: 'Example' }), ' after')])
     // One message, not a text/media/text split: the picture stays where the content put it, with the dimensions QQ
     // requires (`0px` keeps the source size) and the uploaded resource the platform fetches itself.
-    expect(payloads).toEqual([markdown('看图 ![示例 #0px #0px](qqbot-media://dryrun:image:https://example.com/a.png) 后面')])
+    expect(payloads).toEqual([markdown('View image ![Example #0px #0px](qqbot-media://dryrun:image:https://example.com/a.png) after')])
   })
 
   it('keeps a picture that stands alone in the text mode, with its own media message', async () => {
     const bot = await mountQQ({ markdown: true })
-    const { payloads } = await bot.render(group, [h('img', { src: 'https://example.com/a.png', alt: '示例' })])
+    const { payloads } = await bot.render(group, [h('img', { src: 'https://example.com/a.png', alt: 'Example' })])
     // Nothing to interleave, so the cheaper `text` mode wins the tie and the picture keeps its own message.
     expect(payloads).toEqual([{ msg_type: 7, media: { file_info: 'dryrun:image:https://example.com/a.png' } }])
   })

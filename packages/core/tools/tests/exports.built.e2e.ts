@@ -10,10 +10,10 @@ const pipelineBundle = fileURLToPath(new URL('../lib/pipeline.js', import.meta.u
 const execFileAsync = promisify(execFile)
 const probe = String.raw`
 import assert from 'node:assert/strict'
-import { Context } from '@deepseek-ai/cordis'
+import {Context} from '@deepseek-ai/cordis'
 import * as tools from '@kinetick-labs/kh-tools'
-import { ToolExecutionPipeline, executeToolBatch } from '@kinetick-labs/kh-tools/pipeline'
-import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
+import {ToolExecutionPipeline, executeToolBatch} from '@kinetick-labs/kh-tools/pipeline'
+import {defineContentToolFixture} from '@kinetick-labs/kh-tool-testkit'
 
 assert.equal(Object.hasOwn(tools, 'defineContentToolFixture'), false)
 assert.equal(Object.hasOwn(tools, 'executeToolFixture'), false)

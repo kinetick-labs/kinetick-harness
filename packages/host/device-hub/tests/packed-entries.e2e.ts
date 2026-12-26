@@ -27,7 +27,7 @@ it.skipIf(!existsSync(join(packageRoot, 'lib/index.js')))('loads the packed Host
   await run(process.execPath, ['--input-type=module', '-e', `
     import assert from 'node:assert/strict'
     import DeviceHub from '@kinetick-labs/kh-device-hub'
-    import { browserProfileId } from '@kinetick-labs/kh-device-hub/identity'
+import {browserProfileId} from '@kinetick-labs/kh-device-hub/identity'
     assert.equal(typeof DeviceHub, 'function')
     assert.equal(browserProfileId('f97ff18e-3076-4629-8768-7972bf420123'), '53a9955f-6589-8fcc-ad09-52beb86f4c40')
   `], { ...options, cwd: consumer })

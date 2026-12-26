@@ -2,20 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { Context, Service } from '@deepseek-ai/cordis'
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import {
-  bindTypertRemote,
-  TypertRemoteService,
-  Remote,
-  RemoteScope,
-  remoteMethods,
-  type TypertClientEventListener,
-  type TypertContext,
-  type TypertForwardableEvent,
-  type TypertForwardableEventEntry,
-  type TypertResource,
-  type TypertLookup,
-  type TypertRemoteEvent,
-} from '@kinetick-labs/kh-typert-protocol'
+import { bindTypertRemote, TypertRemoteService, Remote, RemoteScope, remoteMethods, type TypertClientEventListener, type TypertContext, type TypertForwardableEvent, type TypertForwardableEventEntry, type TypertResource, type TypertLookup, type TypertRemoteEvent } from '@kinetick-labs/kh-typert-protocol'
 
 const REMOTE_METHOD_DESCRIPTOR_KEY = '@kinetick-labs/kh-typert-protocol/remote-methods'
 

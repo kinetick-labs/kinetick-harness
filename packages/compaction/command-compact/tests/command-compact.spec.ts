@@ -5,14 +5,7 @@ import type { Agent } from '@kinetick-labs/kh-agent'
 import CommandRuntime, { type CommandResult } from '@kinetick-labs/kh-commands'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
-import {
-  CompactionEngine,
-  ManualCompactionError,
-  type CompactionAgentContext,
-  type CompactionResult,
-  type CompactionTrigger,
-  type ManualCompactAgentContext,
-} from '@kinetick-labs/kh-compaction'
+import { CompactionEngine, ManualCompactionError, type CompactionAgentContext, type CompactionResult, type CompactionTrigger, type ManualCompactAgentContext } from '@kinetick-labs/kh-compaction'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as commandCompact from '@kinetick-labs/kh-command-compact'

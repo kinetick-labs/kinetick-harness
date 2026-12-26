@@ -20,9 +20,7 @@ import { ScheduleRuntime, type ScheduleRuntimeLimits } from './runtime.ts'
 import { scheduleDomain, scheduleTaskSchema, type ScheduleTask } from './storage.ts'
 import { deliveryHistoryPage } from './delivery-history.ts'
 import { createScheduleRecord, updateScheduleRecord } from './update.ts'
-import {
-  ScheduleInputError, MIN_EVERY_INTERVAL_SECONDS,
-} from './domain.ts'
+import { ScheduleInputError, MIN_EVERY_INTERVAL_SECONDS } from './domain.ts'
 import type {
   ScheduleId, ScheduleCatalogEntry, ScheduleCreateRequest, ScheduleDeleteInactiveResult, ScheduleDeliveryHistoryRequest,
   ScheduleDeliveryHistoryResult, ScheduleEditRequest, ScheduleEditResult, ScheduleListRequest,

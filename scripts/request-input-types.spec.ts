@@ -10,7 +10,7 @@ const probe = `
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type { Session } from '@kinetick-labs/kh-session'
 import type { SessionTitleLlmRequestEventData } from '@kinetick-labs/kh-session-title-llm'
-import { createUserMessage, projectFilesToText, projectImagesForTextModel, projectOffloadedImages } from '@kinetick-labs/kh-llm'
+import {createUserMessage, projectFilesToText, projectImagesForTextModel, projectOffloadedImages} from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, Message, MessageId, MessageSource, RequestMessage, RequestUserInput } from '@kinetick-labs/kh-llm'
 
 declare const session: Session

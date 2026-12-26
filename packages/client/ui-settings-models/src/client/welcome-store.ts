@@ -5,9 +5,7 @@
 
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ConfigForm } from '@kinetick-labs/kh-client-ui-settings/client'
-import {
-  WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_VERSION,
-} from '../onboarding-copy.ts'
+import { WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_VERSION } from '../onboarding-copy.ts'
 
 /** State rendered by the welcome step. */
 export interface WelcomeNoticeState {

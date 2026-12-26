@@ -11,8 +11,8 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/api/token
  */
 
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { classify, LarkApiError } from '../errors.ts'
+import {PlatformError} from '@deepseek-ai/cordis-plugin-im-core'
+import {classify, LarkApiError} from '../errors.ts'
 
 /** Body of a successful `tenant_access_token/internal` call; `expire` is the lifetime in seconds. */
 export interface TenantAccessTokenResult {

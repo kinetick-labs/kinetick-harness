@@ -4,9 +4,7 @@
  * viewport-bounded resize.
  */
 import { describe, expect, it } from 'vitest'
-import {
-  boundedResize, FLOAT_RESISTANCE, legalFloatRect, resistedRect, unresistedRect,
-} from '../src/client/engine/geometry.ts'
+import { boundedResize, FLOAT_RESISTANCE, legalFloatRect, resistedRect, unresistedRect } from '../src/client/engine/geometry.ts'
 import type { FloatBounds } from '../src/client/engine/geometry.ts'
 import { FLOAT_MIN_SIZE } from '../src/client/index.ts'
 

@@ -26,10 +26,10 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/ws
  */
 
-import { type Context } from '@deepseek-ai/cordis'
-import { Status, WsClientBase, type WebSocket } from '@deepseek-ai/cordis-plugin-im-core'
-import {} from '@deepseek-ai/cordis-plugin-http'
-import { type GatewayDispatch, type QQBot } from './bot.ts'
+import {type Context} from '@deepseek-ai/cordis'
+import {Status, WsClientBase, type WebSocket} from '@deepseek-ai/cordis-plugin-im-core'
+
+import {type GatewayDispatch, type QQBot} from './bot.ts'
 
 /** Gateway op codes. */
 export const Opcode = {

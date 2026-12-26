@@ -16,10 +16,7 @@ import { chromium, devices, webkit } from 'playwright'
 import { afterEach, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
 import type { ReplayOverrideDoc } from '@kinetick-labs/kh-llm-replay'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
-  launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { acknowledgeReloadConnectionLoss, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, recordFixture, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { createChatScrollFixture } from './chat-scroll-fixture.ts'
 import { openSettings, connectFreshWorkspace, expandOwningTurnProcess, newEnglishPage, saveFailureShot, WEB_FIXTURE_TIME } from './support.ts'
 
@@ -349,7 +346,8 @@ describe('web e2e: assistant IconActions wait for the turn to end', () => {
   })
 })
 
-it('keeps copy tooltips hidden during a WebKit touch copy', async () => {
+// Environment-only: skip the WebKit touch copy check when Playwright WebKit is not installed.
+it.skipIf(!existsSync(webkit.executablePath()))('keeps copy tooltips hidden during a WebKit touch copy', async () => {
   const scaffold = await launchWebScaffold({})
   const browserPromise = webkit.launch()
   onTestFinished(async () => {

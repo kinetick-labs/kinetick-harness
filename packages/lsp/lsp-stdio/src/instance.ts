@@ -19,15 +19,7 @@ import { LspConnection } from './connection.ts'
 import type { ConnectionSpawner, ConnectionSpec, ConnectionWriter } from './connection.ts'
 import type { HostSource } from './host.ts'
 import type { WireServerCapabilities } from './protocol.ts'
-import {
-  initializeCapabilities,
-  negotiatePositionEncoding,
-  normalizeHover,
-  normalizeLocations,
-  requestMethod,
-  supportsOperation,
-  supportsTransientOpen,
-} from './translate.ts'
+import { initializeCapabilities, negotiatePositionEncoding, normalizeHover, normalizeLocations, requestMethod, supportsOperation, supportsTransientOpen } from './translate.ts'
 
 /** Everything an instance needs beyond the connection spec. */
 export interface InstanceSpec extends ConnectionSpec {

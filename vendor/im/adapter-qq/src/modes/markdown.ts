@@ -11,14 +11,11 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/modes/markdown
  */
 
-import { type Element, isPhrasingContainer } from '@deepseek-ai/satori-element'
-import { defineMode, ElementRegistry, type Mode, type RenderContext } from '@deepseek-ai/cordis-plugin-im-core'
-import { buttonGroupNodes, buttonNode } from '../keyboard.ts'
-import {
-  assemble, BLOCK, block, codeSpan, escapeMarkdown, fenceBlock, flattenRuns, mapRuns, markdownUrl, mediaNode, modeBase,
-  type InlineImageNode, type QqModeSettings, type QqNode, type QqTypes, trimNewlines, verbatim, wrapInline,
-} from './shared.ts'
-import { linkFallback } from './text.ts'
+import {type Element, isPhrasingContainer} from '@deepseek-ai/satori-element'
+import {defineMode, ElementRegistry, type Mode, type RenderContext} from '@deepseek-ai/cordis-plugin-im-core'
+import {buttonGroupNodes, buttonNode} from '../keyboard.ts'
+import {assemble, BLOCK, block, codeSpan, escapeMarkdown, fenceBlock, flattenRuns, mapRuns, markdownUrl, mediaNode, modeBase, type InlineImageNode, type QqModeSettings, type QqNode, type QqTypes, trimNewlines, verbatim, wrapInline} from './shared.ts'
+import {linkFallback} from './text.ts'
 
 /** Info string of a fence: what QQ may use to highlight, minus anything that would end the fence line. */
 const infoString = (lang: string) => lang.replace(/[^\w+#.-]/g, '')

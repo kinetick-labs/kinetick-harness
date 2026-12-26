@@ -9,9 +9,9 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/token
  */
 
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { classify } from './errors.ts'
-import { DEFAULT_TOKEN_URL } from './config.ts'
+import {PlatformError} from '@deepseek-ai/cordis-plugin-im-core'
+import {classify} from './errors.ts'
+import {DEFAULT_TOKEN_URL} from './config.ts'
 
 /** Body of a successful `getAppAccessToken` call; `expires_in` is a string in some platform answers. */
 export interface GetAppAccessTokenResult {

@@ -2,12 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createInventoryRepo, removeInventoryRepos, writeFixture } from './baseline-inventory.fixture.ts'
-import {
-  apiFingerprint,
-  countDeprecatedApiUses,
-  scanDeprecatedApiUses,
-  verifyDeprecatedApiUses,
-} from './verify-no-new-deprecated-api-uses.ts'
+import { apiFingerprint, countDeprecatedApiUses, scanDeprecatedApiUses, verifyDeprecatedApiUses } from './verify-no-new-deprecated-api-uses.ts'
 
 const baselinePath = 'scripts/no-new-deprecated-api-uses.baseline.json'
 
@@ -72,7 +67,7 @@ function recordBaseline(root: string): string {
 describe('deprecated API reference scan', () => {
   it('resolves direct, optional, element, binding, and aliased uses without counting declarations', () => {
     const root = fixture()
-    writeFixture(root, 'packages/example/src/use.ts', `import { oldCall as renamed } from './api'
+    writeFixture(root, 'packages/example/src/use.ts', `import {oldCall as renamed} from './api'
 export function run(): void {
   renamed()
 }
@@ -157,7 +152,7 @@ export interface Legacy {
   old(): void
 }
 `)
-    writeFixture(root, 'packages/example/src/use.ts', `import { OLD, type Legacy, type Options } from './api'
+    writeFixture(root, 'packages/example/src/use.ts', `import {OLD, type Legacy, type Options} from './api'
 const old = 1
 export const shorthand = { OLD }
 export const shorthandOptions: Options = { old }

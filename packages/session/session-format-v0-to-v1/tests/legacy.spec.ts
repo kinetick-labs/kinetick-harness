@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { SessionFormatUnsupportedMigrationError } from '@kinetick-labs/kh-session-format'
-import {
-  sessionFormatV0ToV1,
-} from '../src/index.ts'
+import { sessionFormatV0ToV1 } from '../src/index.ts'
 import { restoreV0ToV1 } from '../src/testing/restore.ts'
 
 const header = {

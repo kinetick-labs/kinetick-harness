@@ -1,7 +1,5 @@
 /** Window-chrome controls for the fully hidden sidebar (frame shell.leading seat). */
-import {
-  IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: pulls the frame's shell.leading slot declaration.
 import type {} from '@kinetick-labs/kh-client-ui-layout/client'

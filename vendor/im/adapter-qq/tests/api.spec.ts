@@ -2,19 +2,9 @@
  * REST client of the QQ official bot. Every test drives a stub transport, so no request
  * leaves the process.
  */
-import { describe, expect, it, vi } from 'vitest'
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import {
-  chatId,
-  chatPath,
-  chatPathOf,
-  classify,
-  parseChatId,
-  QqApi,
-  QqApiError,
-  type QqHttpInit,
-  type QqMessageRequest,
-} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+import {describe, expect, it, vi} from 'vitest'
+import {PlatformError} from '@deepseek-ai/cordis-plugin-im-core'
+import {chatId, chatPath, chatPathOf, classify, parseChatId, QqApi, QqApiError, type QqHttpInit, type QqMessageRequest} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
 
 /** One answer of the stub transport. */
 interface Answer {
@@ -164,15 +154,15 @@ describe('QqApi', () => {
   })
 
   it('turns a non-2xx answer into a QqApiError carrying code, status and body', async () => {
-    const { api } = createApi(() => ({ status: 400, body: { code: 40054010, message: '不允许发送URL' } }))
+    const { api } = createApi(() => ({ status: 400, body: { code: 40054010, message: 'notAllowsendURL' } }))
     const error = await api.sendMessage({ kind: 'group', id: 'G' }, { msg_type: 0 }).catch(error => error)
     expect(error).toBeInstanceOf(QqApiError)
     expect(error.code).toBe(40054010)
     expect(error.status).toBe(400)
-    expect(error.body).toEqual({ code: 40054010, message: '不允许发送URL' })
+    expect(error.body).toEqual({ code: 40054010, message: 'notAllowsendURL' })
     // The platform's own code and sentence reach the operator, so a refusal the table does not list still says what
     // was refused.
-    expect(error.message).toBe('POST /v2/groups/G/messages answered 400 (code 40054010: 不允许发送URL)')
+    expect(error.message).toBe('POST /v2/groups/G/messages answered 400 (code 40054010: notAllowsendURL)')
   })
 
   it('turns a code in a 2xx body into a failure', async () => {

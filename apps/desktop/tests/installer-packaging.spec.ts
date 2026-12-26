@@ -23,7 +23,8 @@ describe('installer preparation preserves application dependencies', () => {
   it('stages a local Linux AppImage with a named executable and no publish provider', async () => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
     const config = createElectronBuilderConfig({ KH_DESKTOP_APP_ID: 'com.deepseek.harness', KH_DESKTOP_UNSIGNED: '1' }, 'linux', 'x64')
-    expect(config).toMatchObject({ toolsets: { appimage: '1.0.3' }, linux: { target: ['AppImage'], executableName: 'kinetick-harness', executableArgs: [] }, publish: null })
+    expect(config).toMatchObject({ linux: { target: ['AppImage'], executableName: 'kinetick-harness' }, publish: null })
+    expect(config).not.toHaveProperty('toolsets')
     expect(config.files).toContainEqual(expect.objectContaining({ to: 'kh' }))
     expect(config.files).toContainEqual(expect.objectContaining({ to: 'kh/node_modules' }))
     expect(config.extraResources).not.toContainEqual(expect.objectContaining({ to: 'kh' }))
@@ -48,13 +49,14 @@ describe('installer preparation preserves application dependencies', () => {
     }
   })
 
-  it.each(['stable', 'develop', 'nightly'])('embeds the production %s feed in the Linux AppImage', async (channel) => {
+  it.each(['stable', 'develop', 'nightly'])('ships the production %s Linux AppImage without an update feed', async (channel) => {
     const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
     const config = createElectronBuilderConfig({ KH_DESKTOP_APP_ID: 'com.deepseek.kh',
       KH_DESKTOP_AUTO_UPDATE_ENV: 'production', KH_DESKTOP_UPDATE_CHANNEL: channel,
       KH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN: 'https://policy.example.com' }, 'linux', 'x64')
-    expect(config).toMatchObject({ toolsets: { appimage: '1.0.3' }, appId: 'com.deepseek.kh', extraMetadata: { khDesktopUpdateChannel: channel },
-      publish: [{ provider: 'generic', url: 'https://download.deepseek.com/kh-desk/feeds/linux-x64/', channel }] })
+    // The Linux AppImage is artifact-only: it ships without an update feed.
+    expect(config).toMatchObject({ appId: 'com.deepseek.kh', publish: null })
+    expect(config).not.toHaveProperty('toolsets')
   })
 
   it.each(['win32', 'darwin'] as const)('rejects a missing production policy before signing on %s', async (platform) => {

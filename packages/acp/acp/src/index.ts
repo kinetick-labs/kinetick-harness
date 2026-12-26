@@ -18,33 +18,7 @@ import { Readable, Writable } from 'node:stream'
 import Schema from '@deepseek-ai/schemastery'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { errorChain } from '@kinetick-labs/kh-llm'
-import {
-  agent as createAcpAgentApp,
-  methods,
-  ndJsonStream,
-  PROTOCOL_VERSION,
-  RequestError,
-  type AgentContext,
-  type AuthenticateRequest,
-  type CancelNotification,
-  type CloseSessionRequest,
-  type CloseSessionResponse,
-  type InitializeRequest,
-  type InitializeResponse,
-  type ListSessionsRequest,
-  type ListSessionsResponse,
-  type NewSessionRequest,
-  type NewSessionResponse,
-  type PromptRequest,
-  type PromptResponse,
-  type RequestPermissionRequest,
-  type ResumeSessionRequest,
-  type ResumeSessionResponse,
-  type SetSessionConfigOptionRequest,
-  type SetSessionConfigOptionResponse,
-  type SessionNotification,
-  type Stream,
-} from '@agentclientprotocol/sdk'
+import { agent as createAcpAgentApp, methods, ndJsonStream, PROTOCOL_VERSION, RequestError, type AgentContext, type AuthenticateRequest, type CancelNotification, type CloseSessionRequest, type CloseSessionResponse, type InitializeRequest, type InitializeResponse, type ListSessionsRequest, type ListSessionsResponse, type NewSessionRequest, type NewSessionResponse, type PromptRequest, type PromptResponse, type RequestPermissionRequest, type ResumeSessionRequest, type ResumeSessionResponse, type SetSessionConfigOptionRequest, type SetSessionConfigOptionResponse, type SessionNotification, type Stream } from '@agentclientprotocol/sdk'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-session-persistence'
 // Side-effect type import: declaration-merges the approval waterfall answered below.

@@ -8,8 +8,7 @@ import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { expect, it } from 'vitest'
 import { runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
 import { parseSessionLog } from '@kinetick-labs/kh-llm-replay'
-import { convertedPdfFiles, expectNoRenderContext, officeCalls, officeImages,
-  officeModelPatches, officeToolPatches } from './fixtures/real-office.ts'
+import { convertedPdfFiles, expectNoRenderContext, officeCalls, officeImages, officeModelPatches, officeToolPatches } from './fixtures/real-office.ts'
 
 const repo = fileURLToPath(new URL('../../../../', import.meta.url))
 const runtime = process.env.KH_PRIMARY_RUNTIME

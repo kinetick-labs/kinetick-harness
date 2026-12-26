@@ -66,13 +66,12 @@ it.each([false, true])('smokes the local Linux payload after packaging with dir=
   expect(writeFileSync).not.toHaveBeenCalled()
 })
 
-it('builds the official Linux AppImage and records its selected feed after smoke', async () => {
+it('builds the official Linux AppImage and smokes it without publishing an update feed', async () => {
   const { run, stages } = supervisor()
   await packageTarget(parseDesktopPackageInvocation([], 'linux', 'x64'), { ...environment, KH_DESKTOP_UPDATE_CHANNEL: 'develop' }, run)
   expect(stages[0]).toBe('run build:official')
   expect(stages.at(-1)).toBe('exec tsx scripts/smoke-packaged-runtime.ts')
-  expect(writeFileSync).toHaveBeenCalledWith(expect.stringContaining('linux-x64-release.json.tmp'),
-    expect.stringContaining('feeds/linux-x64/'))
+  expect(writeFileSync).not.toHaveBeenCalled()
 })
 
 it.each(['mac-arm64', 'mac-x64', 'win-x64'] as const)('builds %s native addons before package and runtime preparation in every signing mode', async (target) => {

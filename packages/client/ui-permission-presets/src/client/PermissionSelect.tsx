@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  IconChevronDownOutlineRegular, Menu, PermissionIconAutoReviewMedium, PermissionIconAutoReviewRegular,
-  PermissionIconFullAccessMedium, PermissionIconFullAccessRegular, PermissionIconReadOnlyMedium,
-  PermissionIconReadOnlyRegular, PermissionIconWorkspaceWriteMedium, PermissionIconWorkspaceWriteRegular,
-  RiskConfirmation,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, Menu, PermissionIconAutoReviewMedium, PermissionIconAutoReviewRegular, PermissionIconFullAccessMedium, PermissionIconFullAccessRegular, PermissionIconReadOnlyMedium, PermissionIconReadOnlyRegular, PermissionIconWorkspaceWriteMedium, PermissionIconWorkspaceWriteRegular, RiskConfirmation } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRuntime,
@@ -17,11 +12,7 @@ import type { PresetOption } from '@kinetick-labs/kh-permission-presets/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { PermissionCatalogState } from './catalog.ts'
 import { PERMISSION_ACCESS_NS } from './locales.ts'
-import {
-  AUTO_REVIEW_PRESET as AUTO_REVIEW,
-  displayPermissionPreset,
-  FULL_ACCESS_PRESET as FULL_ACCESS,
-} from './presentation.ts'
+import { AUTO_REVIEW_PRESET as AUTO_REVIEW, displayPermissionPreset, FULL_ACCESS_PRESET as FULL_ACCESS } from './presentation.ts'
 import css from './PermissionSelect.module.css'
 
 /* Permission glyphs follow currentColor so the trigger and menu rows tint the

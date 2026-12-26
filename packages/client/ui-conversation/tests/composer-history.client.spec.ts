@@ -8,10 +8,7 @@ import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, MessageSource } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import { fireEvent } from '@testing-library/react'
-import {
-  $createLineBreakNode, $createParagraphNode, $createTextNode, $getRoot, CLEAR_HISTORY_COMMAND, createEditor, KEY_ARROW_UP_COMMAND,
-  UNDO_COMMAND,
-} from 'lexical'
+import { $createLineBreakNode, $createParagraphNode, $createTextNode, $getRoot, CLEAR_HISTORY_COMMAND, createEditor, KEY_ARROW_UP_COMMAND, UNDO_COMMAND } from 'lexical'
 import { registerPlainText } from '@lexical/plain-text'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import type { CommandClaim, InputTriggerController, SubmitOutcome } from '../src/client/contract/input.ts'

@@ -10,7 +10,7 @@ export type ShellSettingsLocaleKey =
   | 'save' | 'saving' | 'saveFailed' | 'invalidNumber'
 
 /** English copy. */
-export const en: Record<ShellSettingsLocaleKey, string> = {
+export const en = {
   title: 'Shell',
   description: 'Limit how long each command may run and how much it may output.',
   timeoutMs: 'Command timeout (ms)',
@@ -27,24 +27,6 @@ export const en: Record<ShellSettingsLocaleKey, string> = {
   invalidNumber: 'Enter a number, or leave blank to use the default.',
 }
 
-/** Simplified Chinese copy. */
-export const zh: Record<ShellSettingsLocaleKey, string> = {
-  title: '终端',
-  description: '限制每条命令最多能跑多久、最多输出多少内容。',
-  timeoutMs: '命令超时（毫秒）',
-  timeoutMsHint: '单条命令允许运行多久，超时即终止。',
-  maxOutputBytes: '单流输出上限（字节）',
-  maxOutputBytesHint: '超出部分会转存到临时文件，而不是被丢弃。',
-  overridden: '已覆盖',
-  reset: '恢复默认',
-  readOnly: '本部署的设置为只读。',
-  unavailable: '该插件当前未加载，暂时无法配置。',
-  save: '保存',
-  saving: '保存中…',
-  saveFailed: '本部署没有接受这些值，已保留供你修改。',
-  invalidNumber: '请填数字；留空表示使用默认值。',
-}
-
 /**
  * The form frame's copy, read from this page's dictionary.
  * @param t - the page's locale reader.
@@ -53,6 +35,7 @@ export const zh: Record<ShellSettingsLocaleKey, string> = {
 export function formLabels(t: (key: ShellSettingsLocaleKey) => string): SettingsFormLabels {
   return { unavailable: t('unavailable'), readOnly: t('readOnly'), saveFailed: t('saveFailed'), save: t('save'), saving: t('saving') }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -72,6 +55,7 @@ export const ja = {
   'invalidNumber': '数値を入力するか、空欄のままにするとデフォルトが使用されます。',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   title: 'Concha',
@@ -89,6 +73,7 @@ export const es = {
   saveFailed: 'El despliegue no aceptó estos valores; quedaron para que usted los corrigiera.',
   invalidNumber: 'Ingrese un número o déjelo en blanco para usar el valor predeterminado.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -108,6 +93,7 @@ export const fr = {
   invalidNumber: 'Entrez un numéro ou laissez ce champ vide pour utiliser la valeur par défaut.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   title: 'Muschel',
@@ -126,6 +112,7 @@ export const de = {
   invalidNumber: 'Geben Sie eine Zahl ein oder lassen Sie das Feld leer, um den Standardwert zu verwenden.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   title: 'Ракушка',
@@ -143,6 +130,7 @@ export const ru = {
   saveFailed: 'Развертывание не приняло эти значения; их оставили вам на исправление.',
   invalidNumber: 'Введите число или оставьте поле пустым, чтобы использовать значение по умолчанию.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

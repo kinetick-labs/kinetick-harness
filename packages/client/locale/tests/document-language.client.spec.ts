@@ -76,11 +76,11 @@ describe('document language', () => {
   it('follows a locale switch in both directions with BCP 47 tags', async () => {
     const { locale } = await bench()
     expect(langOf()).toBe('en')
-    locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
+    locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' })
     expect(langOf()).toBe('zh')
     locale.setLocale('en')
     expect(langOf()).toBe('en')
-    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); locale.setLocale('zh')
+    if (!locale.getLocale().locales.some(l => l.id === 'zh')) locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); locale.setLocale('zh')
     expect(langOf()).toBe('zh')
   })
 
@@ -103,7 +103,7 @@ describe('document language', () => {
     const observer = new MutationObserver(() => {})
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
     try {
-      const remove = locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      const remove = locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
       expect(observer.takeRecords()).toHaveLength(0)
       remove()
       expect(observer.takeRecords()).toHaveLength(0)

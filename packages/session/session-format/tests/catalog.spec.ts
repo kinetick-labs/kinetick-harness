@@ -1,17 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import {
-  createSessionFormatCatalog,
-  SessionFormatUnsupportedMigrationError,
-  type SessionFormatArtifact,
-  type SessionFormatCatalogOptions,
-  type SessionFormatCodec,
-  type SessionFormatCurrentEncoder,
-  type SessionFormatEvent,
-  type SessionFormatEventRun,
-  type SessionFormatMigration,
-  type SessionFormatMigrationContext,
-  type SessionFormatMigrationStageInput,
-} from '../src/index.ts'
+import { createSessionFormatCatalog, SessionFormatUnsupportedMigrationError, type SessionFormatArtifact, type SessionFormatCatalogOptions, type SessionFormatCodec, type SessionFormatCurrentEncoder, type SessionFormatEvent, type SessionFormatEventRun, type SessionFormatMigration, type SessionFormatMigrationContext, type SessionFormatMigrationStageInput } from '../src/index.ts'
 
 function codec(version: number, inheritedEventCount = 0): SessionFormatCodec & SessionFormatCurrentEncoder {
   return {

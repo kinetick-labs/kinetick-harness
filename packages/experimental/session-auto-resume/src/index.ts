@@ -26,10 +26,7 @@ import type { Session, SessionEvent, SessionId } from '@kinetick-labs/kh-session
 import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import type {} from '@kinetick-labs/kh-session-title'
 import type {} from '@kinetick-labs/kh-typert-registry'
-import {
-  autoResumeDomain, CONTINUATION_TEXT, turnProjection, UNFLUSHED_CODE, wasInterrupted,
-  type RunningMarker, type RunReport, type TurnState,
-} from './domain.ts'
+import { autoResumeDomain, CONTINUATION_TEXT, turnProjection, UNFLUSHED_CODE, wasInterrupted, type RunningMarker, type RunReport, type TurnState } from './domain.ts'
 import type {
   SessionAutoResumeDecision, SessionAutoResumeEarlierRun, SessionAutoResumeItem, SessionAutoResumePolicy,
   SessionAutoResumePreviousRun, SessionAutoResumeReportItem, SessionAutoResumeRunId, SessionAutoResumeView,

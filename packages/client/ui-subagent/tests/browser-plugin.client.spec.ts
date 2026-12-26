@@ -17,9 +17,7 @@ import type { SubagentCatalogInjected } from '../src/client/SubagentCatalog.tsx'
 import { SubagentRowActions, type SubagentRowActionsInjected } from '../src/client/SubagentRowActions.tsx'
 import { en } from '../src/client/locales.ts'
 import { IconAgentsOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  SubagentReadOnlyComposer, type SubagentReadOnlyMatch,
-} from '../src/client/SubagentReadOnlyComposer.tsx'
+import { SubagentReadOnlyComposer, type SubagentReadOnlyMatch } from '../src/client/SubagentReadOnlyComposer.tsx'
 import { apply, inject } from '../src/client/index.ts'
 
 function summary(partial: Partial<SessionSummary> & { id: SessionId }): SessionSummary {

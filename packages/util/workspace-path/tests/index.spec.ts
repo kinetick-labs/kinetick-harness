@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  abbreviateHomePath, fileAddressFor, isAbsoluteWorkspacePath, parseFileAddress, pathPartsOf, relativeDirectoryUnder,
-  relativePathUnder,
-  relativizeToCwd, resolveWorkspacePath, workspaceTitleOf,
-} from '@kinetick-labs/kh-util-workspace-path'
+import { abbreviateHomePath, fileAddressFor, isAbsoluteWorkspacePath, parseFileAddress, pathPartsOf, relativeDirectoryUnder, relativePathUnder, relativizeToCwd, resolveWorkspacePath, workspaceTitleOf } from '@kinetick-labs/kh-util-workspace-path'
 
 describe('Workspace path helpers', () => {
   it('addresses a file by its absolute path when the path or the Session directory supplies one', () => {

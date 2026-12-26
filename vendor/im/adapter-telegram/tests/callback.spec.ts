@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
-import { PlatformError } from '@deepseek-ai/cordis-plugin-im-core'
-import { classify, decodeCallback, encodeCallback, isAuthRejected, isNotModified } from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { MtTimeoutError, tl } from '@mtcute/core'
+import {describe, expect, it} from 'vitest'
+import {PlatformError} from '@deepseek-ai/cordis-plugin-im-core'
+import {classify, decodeCallback, encodeCallback, isAuthRejected, isNotModified} from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
+import {MtTimeoutError, tl} from '@mtcute/core'
 
 describe('callback data', () => {
   it('sends a short id and payload as they are', () => {
@@ -17,7 +17,7 @@ describe('callback data', () => {
     expect(long.data).toMatch(/^~[\w-]{22}$/)
     expect(long.hashed).toEqual({ id: 'x'.repeat(65) })
     // Multibyte: 22 CJK characters are 66 bytes.
-    expect(encodeCallback('中'.repeat(22)).hashed).toEqual({ id: '中'.repeat(22) })
+    expect(encodeCallback('Medium'.repeat(22)).hashed).toEqual({ id: 'Medium'.repeat(22) })
   })
 
   it('hashes ids that would decode ambiguously, deterministically', () => {

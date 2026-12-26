@@ -23,10 +23,7 @@ import type { ReactNode } from 'react'
 import clsx from 'clsx'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  FileTypeIcon, IconNowrapFillRegular, IconPauseOutlineRegular, IconPlayOutlineRegular,
-  IconRefreshOutlineRegular, IconWrapFillRegular, Menu, Tooltip, classifyFileType,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { FileTypeIcon, IconNowrapFillRegular, IconPauseOutlineRegular, IconPlayOutlineRegular, IconRefreshOutlineRegular, IconWrapFillRegular, Menu, Tooltip, classifyFileType } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { pathPartsOf } from '@kinetick-labs/kh-util-workspace-path'
 // The `files` page type's parameters travel with an open of that kind.
 import type {} from '@kinetick-labs/kh-client-ui-sidebar-files/client'

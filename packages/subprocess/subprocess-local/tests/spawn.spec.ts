@@ -4,14 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import {
-  bindManagedProcess,
-  childEnv,
-  killGroup,
-  spawnSubprocess,
-  taskkillProcessTree,
-  validateSubprocessSpec,
-} from '../src/spawn.ts'
+import { bindManagedProcess, childEnv, killGroup, spawnSubprocess, taskkillProcessTree, validateSubprocessSpec } from '../src/spawn.ts'
 import type { SubprocessHandle, SubprocessOutputReader } from '@kinetick-labs/kh-subprocess'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import { waitWithAbort } from '../src/managed-owner.ts'

@@ -1,6 +1,5 @@
 /** Staged worktree row settings using the shared Plugins form model. */
-import { SettingsFormModel, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope,
-  type SettingsFormShell } from '@kinetick-labs/kh-client-ui-primitives/client'
+import { SettingsFormModel, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 
 /** The volatile fields of the worktree service's Config. */

@@ -1,9 +1,6 @@
 /** Shared Session history pagination, address validation and wire conversion. */
 
-import {
-  isAppendSurfaceEvent,
-  SessionLogOffset,
-} from '@kinetick-labs/kh-session'
+import { isAppendSurfaceEvent, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type {
   SessionEvent,
   SessionHeader,

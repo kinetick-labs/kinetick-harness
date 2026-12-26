@@ -37,7 +37,7 @@ vi.mock('node:worker_threads', async (importActual) => {
     Worker: class extends actual.Worker {
       constructor(entry: string | URL, options: import('node:worker_threads').WorkerOptions) {
         const hooks = new URL('../../../../snapshots/session/browser-use-stagehand-native/native-fixture.mjs', import.meta.url)
-        const bootstrap = `import { installExternalBrowserHooks } from ${JSON.stringify(hooks.href)}; installExternalBrowserHooks(); await import(${JSON.stringify(String(entry))});`
+        const bootstrap = `import {installExternalBrowserHooks} from ${JSON.stringify(hooks.href)}; installExternalBrowserHooks(); await import(${JSON.stringify(String(entry))});`
         super(new URL(`data:text/javascript,${encodeURIComponent(bootstrap)}`), options)
       }
     },

@@ -7,35 +7,13 @@
  */
 
 import { randomUUID } from 'node:crypto'
-import {
-  query as officialQuery,
-  type Options,
-  type Query,
-  type SDKMessage,
-  type SDKResultMessage,
-  type SpawnOptions,
-} from '@anthropic-ai/claude-agent-sdk'
+import { query as officialQuery, type Options, type Query, type SDKMessage, type SDKResultMessage, type SpawnOptions } from '@anthropic-ai/claude-agent-sdk'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  settleRunResult,
-  subprocessRunHandle,
-  type SubagentResult,
-  type SubagentRun,
-  type SubagentStartRequest,
-  type SubagentStopReason,
-} from '@kinetick-labs/kh-subagent'
-import {
-  scrubbedParentEnv,
-  type SubprocessHandle,
-  type SubprocessOutcome,
-  type SubprocessSpawnSpec,
-} from '@kinetick-labs/kh-subprocess'
-import {
-  claudeSpawnSpec,
-  ManagedClaudeCodeProcess,
-} from './process.ts'
+import { settleRunResult, subprocessRunHandle, type SubagentResult, type SubagentRun, type SubagentStartRequest, type SubagentStopReason } from '@kinetick-labs/kh-subagent'
+import { scrubbedParentEnv, type SubprocessHandle, type SubprocessOutcome, type SubprocessSpawnSpec } from '@kinetick-labs/kh-subprocess'
+import { claudeSpawnSpec, ManagedClaudeCodeProcess } from './process.ts'
 
 /** Default POSIX grace between subprocess termination tiers. */
 export const DEFAULT_DISPOSE_GRACE_MS = 3_000

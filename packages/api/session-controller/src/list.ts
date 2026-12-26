@@ -10,10 +10,7 @@ import type { ProjectionSnapshot } from '@kinetick-labs/kh-session-projection'
 import { SessionQueryError, type SessionRecord, type SessionSearchCursor } from '@kinetick-labs/kh-session-query'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { z } from 'zod'
-import {
-  SESSION_SEARCH_RESULT_LIMIT,
-  SESSION_SEARCH_SNIPPET_MAX_CODE_POINTS,
-} from './types.ts'
+import { SESSION_SEARCH_RESULT_LIMIT, SESSION_SEARCH_SNIPPET_MAX_CODE_POINTS } from './types.ts'
 import type {
   SessionListMetadata, SessionProjectionHints, SessionSearchItem,
   SessionSearchValue, SessionSummary,

@@ -4,11 +4,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
-import {
-  claimOwnerHost,
-  ownerHostClaimPath,
-  OwnerHostClaimHeldError,
-} from '../src/host/owner-host-claim.ts'
+import { claimOwnerHost, ownerHostClaimPath, OwnerHostClaimHeldError } from '../src/host/owner-host-claim.ts'
 
 const created: string[] = []
 

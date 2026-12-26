@@ -147,20 +147,20 @@ check(
 {
   const direct = lowerModuleSource({
     filename: 'node_modules/p/direct.js',
-    source: "import { createRequire } from 'node:module'\ncreateRequire(import.meta.url)('external-package')\n",
+    source: "import {createRequire} from 'node:module'\ncreateRequire(import.meta.url)('external-package')\n",
   })
   check('literal createRequire call is a module request', direct.moduleRequests, ['node:module', 'external-package'])
 
   const aliased = lowerModuleSource({
     filename: 'node_modules/p/aliased.js',
-    source: "makeRequire(import.meta.url)('aliased-package')\nimport { createRequire as makeRequire } from 'node:module'\n",
+    source: "makeRequire(import.meta.url)('aliased-package')\nimport {createRequire as makeRequire} from 'node:module'\n",
   })
   check('aliased createRequire import is indexed before traversal', aliased.moduleRequests, ['aliased-package', 'node:module'])
 
   const runtimeOnly = lowerModuleSource({
     filename: 'node_modules/p/runtime-only.js',
     source: [
-      "import { createRequire } from 'node:module'",
+      "import {createRequire} from 'node:module'",
       'const localRequire = createRequire(import.meta.url)',
       "localRequire('stored')",
       "createRequire(new URL('./other.js', import.meta.url))('rebased')",
@@ -194,7 +194,7 @@ check(
 {
   // Named imports read the required module at each reference; cycles, live
   // reads, and shadowing are covered in transform-imports.spec.ts.
-  const code = transformModule("import { a, b as c } from 'p'\nexport const out = [a, c]\n", 'probe.js')
+  const code = transformModule("import {a, b as c} from 'p'\nexport const out = [a, c]\n", 'probe.js')
   parsesAsScript('named imports', code)
   const exports = runBody(code, () => ({ a: 1, b: 2 }))
   check('named import binds by imported name, honouring the alias', exports.out, [1, 2])
@@ -560,7 +560,7 @@ const lineCount = (text: string): number => text.split('\n').length
   // The prologue is emitted without a trailing newline, so a transformed body
   // has exactly as many lines as its source. Anything else is line drift.
   const cases: Array<{ readonly label: string; readonly source: string }> = [
-    { label: 'imports and exports', source: "import { a } from 'p'\n\nexport const b = a\n\nexport default b\n" },
+    { label: 'imports and exports', source: "import {a} from 'p'\n\nexport const b = a\n\nexport default b\n" },
     { label: 'await in a function', source: 'export const f = async () => {\n  const v = await g()\n  return v\n}\n' },
     {
       label: 'for-await (body re-emitted)',
@@ -571,7 +571,7 @@ const lineCount = (text: string): number => text.split('\n').length
       source: 'export async function* f(inner) {\n  yield* inner\n  after()\n}\n',
     },
     { label: 'export * with following lines', source: "export * from 'p'\nconst tail = 1\nexport { tail }\n" },
-    { label: 'multi-line import clause', source: "import {\n  a,\n  b,\n} from 'p'\nexport const out = [a, b]\n" },
+    { label: 'multi-line import clause', source: "import {\n  a, \n  b, \n} from 'p'\nexport const out = [a, b]\n" },
   ]
   for (const { label, source } of cases) {
     const code = transformModule(source, 'probe.js')

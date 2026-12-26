@@ -12,12 +12,7 @@ import type { DirectoryListing } from '@kinetick-labs/kh-api-remotes/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: the owner contract of the directory-flow holes.
 import type { DirectoryFlowOwnerProps } from '@kinetick-labs/kh-client-ui-workspace/client'
-import {
-  DirectoryBrowser,
-  type DirectoryBrowserCreate,
-  type DirectoryBrowserLabels,
-  type DirectoryBrowserProps,
-} from './DirectoryBrowser.tsx'
+import { DirectoryBrowser, type DirectoryBrowserCreate, type DirectoryBrowserLabels, type DirectoryBrowserProps } from './DirectoryBrowser.tsx'
 import type { NS } from './locales.ts'
 
 /** Injected face: the browse wire calls and copy the dialog drives (bound in apply's closure). */

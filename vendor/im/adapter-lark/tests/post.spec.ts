@@ -10,19 +10,13 @@
  *   check and the element table.
  */
 
-import { afterEach, describe, expect, it } from 'vitest'
+import {afterEach, describe, expect, it} from 'vitest'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
-import { type Element, h, type Fragment } from '@deepseek-ai/satori-element'
+import {type Element, h, type Fragment} from '@deepseek-ai/satori-element'
 import type { Prepared, SerializeContext } from '@deepseek-ai/cordis-plugin-im-core'
-import { expectGolden, mountFakeAdapter, renderCorpus, runConformance } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import {
-  createPostMode, POST_PAYLOAD_BYTES, POST_UPDATE_LIMIT, postRequestBody, type PostDraft, type PostPayload,
-  type PostTextDraft,
-} from '../src/modes/post.ts'
-import {
-  codeSpan, emphasisDelimiter, escapeBlockStart, escapePostMd, fenceBlock, idempotencyUuid, isEmphasisInnerPunct,
-  mentionMarkdown, needsEmphasisSpace, wrapInline,
-} from '../src/modes/shared.ts'
+import {expectGolden, mountFakeAdapter, renderCorpus, runConformance} from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import {createPostMode, POST_PAYLOAD_BYTES, POST_UPDATE_LIMIT, postRequestBody, type PostDraft, type PostPayload, type PostTextDraft} from '../src/modes/post.ts'
+import {codeSpan, emphasisDelimiter, escapeBlockStart, escapePostMd, fenceBlock, idempotencyUuid, isEmphasisInnerPunct, mentionMarkdown, needsEmphasisSpace, wrapInline} from '../src/modes/shared.ts'
 
 // ---------------------------------------------------------------------------------------------------------------
 // Fixtures
@@ -157,8 +151,8 @@ describe('shared markdown builders', () => {
       .toBe('<at user_id="ou_1xy">Alice</at>')
     expect(mentionMarkdown('card', { type: 'user', id: 'ou_1><b>', name: 'Alice' })).toBe('<at id=ou_1b>Alice</at>')
     // Punctuation stripped down to `all` or `here` is recognized as @everyone and degrades to plain text.
-    expect(mentionMarkdown('post', { type: 'user', id: 'all"', name: '所有人' })).toBe('@所有人')
-    expect(mentionMarkdown('card', { type: 'user', id: 'here>', name: '在线' })).toBe('@在线')
+    expect(mentionMarkdown('post', { type: 'user', id: 'all"', name: 'Everyone' })).toBe('@Everyone')
+    expect(mentionMarkdown('card', { type: 'user', id: 'here>', name: 'Online' })).toBe('@Online')
     expect(mentionMarkdown('post', { type: 'user', id: '"><' })).toBe('')
   })
 
@@ -192,16 +186,16 @@ describe('shared markdown builders', () => {
     expect(emphasisDelimiter('*')).toBe('*')
     expect(emphasisDelimiter('~~')).toBe('~')
     expect(emphasisDelimiter('<u>')).toBeUndefined()
-    expect(isEmphasisInnerPunct('标签：', 'end')).toBe(true)
-    expect(isEmphasisInnerPunct('「重点」', 'start')).toBe(true)
+    expect(isEmphasisInnerPunct('Labels：', 'end')).toBe(true)
+    expect(isEmphasisInnerPunct('「Key Point」', 'start')).toBe(true)
     expect(isEmphasisInnerPunct('🚀', 'start')).toBe(true)
     expect(isEmphasisInnerPunct('abc', 'end')).toBe(false)
-    expect(needsEmphasisSpace('**标签：**', { char: '*', innerPunct: true }, '内容', undefined)).toBe(true)
-    expect(needsEmphasisSpace('**标签：**', { char: '*', innerPunct: true }, '🚀', undefined)).toBe(true)
-    expect(needsEmphasisSpace('**标签：**', { char: '*', innerPunct: true }, ' 内容', undefined)).toBe(false)
-    expect(needsEmphasisSpace('**标签：**', { char: '*', innerPunct: true }, '）', undefined)).toBe(false)
-    expect(needsEmphasisSpace('请看', undefined, '**「重点」**', { char: '*', innerPunct: true })).toBe(true)
-    expect(needsEmphasisSpace('（', undefined, '**「重点」**', { char: '*', innerPunct: true })).toBe(false)
+    expect(needsEmphasisSpace('**Labels：**', { char: '*', innerPunct: true }, 'Content', undefined)).toBe(true)
+    expect(needsEmphasisSpace('**Labels：**', { char: '*', innerPunct: true }, '🚀', undefined)).toBe(true)
+    expect(needsEmphasisSpace('**Labels：**', { char: '*', innerPunct: true }, ' Content', undefined)).toBe(false)
+    expect(needsEmphasisSpace('**Labels：**', { char: '*', innerPunct: true }, '）', undefined)).toBe(false)
+    expect(needsEmphasisSpace('please look', undefined, '**「Key Point」**', { char: '*', innerPunct: true })).toBe(true)
+    expect(needsEmphasisSpace('（', undefined, '**「Key Point」**', { char: '*', innerPunct: true })).toBe(false)
     expect(needsEmphasisSpace('**a**', { char: '*', innerPunct: false }, '**b**', { char: '*', innerPunct: false })).toBe(true)
     expect(needsEmphasisSpace('**a**', { char: '*', innerPunct: false }, '~~b~~', { char: '~', innerPunct: false })).toBe(false)
   })
@@ -246,16 +240,16 @@ describe('post inline content', () => {
 
   it('keeps CommonMark flanking valid around punctuation-adjacent and adjacent inline emphasis', async () => {
     const cases: { content: Fragment; expected: string; tags: string[] }[] = [
-      { content: h('p', h('b', '标签：'), '内容'), expected: '**标签：** 内容', tags: ['b'] },
-      { content: h('p', h('b', '日期：'), '2026-01-02'), expected: '**日期：** 2026-01-02', tags: ['b'] },
-      { content: h('p', h('b', '状态：'), '🚀运行中'), expected: '**状态：** 🚀运行中', tags: ['b'] },
-      { content: h('p', h('i', '注：'), '详情'), expected: '*注：* 详情', tags: ['i'] },
-      { content: h('p', h('s', '旧值：'), '新值'), expected: '~~旧值：~~ 新值', tags: ['s'] },
-      { content: h('p', '请看', h('b', '「重点」'), '说明'), expected: '请看 **「重点」** 说明', tags: ['b'] },
+      { content: h('p', h('b', 'Labels：'), 'Content'), expected: '**Labels：** Content', tags: ['b'] },
+      { content: h('p', h('b', 'Date：'), '2026-01-02'), expected: '**Date：** 2026-01-02', tags: ['b'] },
+      { content: h('p', h('b', 'Status：'), '🚀Running'), expected: '**Status：** 🚀Running', tags: ['b'] },
+      { content: h('p', h('i', 'Note:'), 'Details'), expected: '*Note:* Details', tags: ['i'] },
+      { content: h('p', h('s', 'OldValue：'), 'newValue'), expected: '~~OldValue：~~ newValue', tags: ['s'] },
+      { content: h('p', 'please look', h('b', '「Key Point」'), 'Instructions'), expected: 'please look **「Key Point」** Instructions', tags: ['b'] },
       { content: h('p', 'a', h('b', h('code', 'foo')), 'b'), expected: 'a **`foo`** b', tags: ['b', 'code'] },
-      { content: h('p', h('b', h('i', '标签：')), '内容'), expected: '***标签：*** 内容', tags: ['b', 'i'] },
+      { content: h('p', h('b', h('i', 'Labels：')), 'Content'), expected: '***Labels：*** Content', tags: ['b', 'i'] },
       { content: h('p', 'a', h('b', h('s', 'x')), 'b'), expected: 'a **~~x~~** b', tags: ['b', 's'] },
-      { content: h('p', h('b', '链接：'), h('a', { href: 'https://example.com' })), expected: '**链接：** https://example.com', tags: ['b', 'a'] },
+      { content: h('p', h('b', 'Link:'), h('a', { href: 'https://example.com' })), expected: '**Link:** https://example.com', tags: ['b', 'a'] },
       { content: h('p', h('b', 'one'), h('b', 'two')), expected: '**one** **two**', tags: ['b'] },
       { content: h('p', h('s', 'one'), h('s', 'two')), expected: '~~one~~ ~~two~~', tags: ['s'] },
       { content: h('p', h('b', 'one:'), h('i', 'two')), expected: '**one:** *two*', tags: ['b', 'i'] },
@@ -280,11 +274,11 @@ describe('post inline content', () => {
     }
     const tablePayload = await renderOne(h('table',
       h('tr', h('th', 'Field')),
-      h('tr', h('td', h('b', '标签：'), '内容'))))
-    expect(mdText(tablePayload)).toContain('| **标签：** 内容 |')
+      h('tr', h('td', h('b', 'Labels：'), 'Content'))))
+    expect(mdText(tablePayload)).toContain('| **Labels：** Content |')
 
-    expect(mdTexts(await renderOne(h('p', h('b', '标签：'), ' 内容')))).toEqual(['**标签：** 内容'])
-    expect(mdTexts(await renderOne(h('p', '（', h('b', '标签：'), '）')))).toEqual(['（**标签：**）'])
+    expect(mdTexts(await renderOne(h('p', h('b', 'Labels：'), ' Content')))).toEqual(['**Labels：** Content'])
+    expect(mdTexts(await renderOne(h('p', '（', h('b', 'Labels：'), '）')))).toEqual(['（**Labels：**）'])
     expect(mdTexts(await renderOne(h('p', h('b', 'hello'), 'world')))).toEqual(['**hello**world'])
   })
 
@@ -309,15 +303,15 @@ describe('post inline content', () => {
     const { bot, mode } = await mount({ allowAtAll: false })
     const { payloads, report } = await bot.render(target, h('p', h('at', { type: 'all' }), ' build is green'))
     expect(mode.elements.has('element.at.all')).toBe(false)
-    expect(mdTexts(payloads[0])).toEqual(['@所有人 build is green'])
+    expect(mdTexts(payloads[0])).toEqual(['@Everyone build is green'])
     expect(report.degraded.map(entry => `${entry.tag}.${entry.variant}`)).toEqual(['at.all'])
   })
 
   it('never mentions everyone for a user whose id spells it', async () => {
     // Feishu reads `user_id="all"` as @everyone; a `user` mention carries no `all` variant for allowAtAll to withhold.
     const { bot } = await mount({ allowAtAll: false })
-    const { payloads } = await bot.render(target, h('p', h('at', { type: 'user', id: 'all', name: '所有人' }), ' hi'))
-    expect(mdTexts(payloads[0])).toEqual(['@所有人 hi'])
+    const { payloads } = await bot.render(target, h('p', h('at', { type: 'user', id: 'all', name: 'Everyone' }), ' hi'))
+    expect(mdTexts(payloads[0])).toEqual(['@Everyone hi'])
   })
 
   it('keeps a hard break inside one paragraph', async () => {
@@ -524,7 +518,7 @@ describe('post render report', () => {
     const { report } = await bot.render(target, h('p', 'see ', h('spoiler', 'secret'), ' and ',
       h('button', { type: 'action', id: 'b1', onClick: () => {} }, 'Press')))
     expect(report.degraded.map(entry => entry.tag)).toEqual(['spoiler', 'button'])
-    expect(report.summary()).toBe('剧透、按钮已降级；按钮不可点击')
+    expect(report.summary()).toBe('degraded: spoiler, button; buttons are not clickable')
   })
 })
 

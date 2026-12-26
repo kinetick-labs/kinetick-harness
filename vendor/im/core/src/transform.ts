@@ -15,10 +15,10 @@
 
 import type { Element } from '@deepseek-ai/satori-element'
 import type { Bot } from './bot.ts'
-import { createRenderReport } from './fallback.ts'
+import {createRenderReport} from './fallback.ts'
 import type { Envelope, Mode, ModeTypes, TransformResult } from './mode.ts'
 import type { Target } from './protocol.ts'
-import { RenderEngine } from './registry.ts'
+import {RenderEngine} from './registry.ts'
 import type { StreamPhase } from './stream.ts'
 
 export interface TransformOptions<T extends ModeTypes> {

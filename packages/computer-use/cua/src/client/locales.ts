@@ -60,63 +60,7 @@ export const en = {
 }
 /** Keys shared by all supported locale dictionaries. */
 export type CuaPermissionLocaleKey = keyof typeof en
-/** Chinese permission-page dictionary. */
-export const zh: Record<CuaPermissionLocaleKey, string> = {
-  computerUse: '自动电脑操作',
-  computerUseDescription: '允许智能体直接操作电脑上的应用程序。',
-  enableComputerUse: '启用自动电脑操作',
-  intro: '自动化操作你选定的应用程序，且大多数情况下无需将应用切到前台。{caution}',
-  introCaution: '请确保目标应用允许自动化操作，并注意操作风险。',
-  ptcRecommendation: '建议配合 PTC 模式使用，让智能体在同一段代码中完成应用操作并调用其他工具。可在“设置 → Agent 预设”中将其设为默认。',
-  providerLookupFailed: '无法识别自动电脑操作后端：{message}',
-  approvalRisks: '风险提示',
-  approvalRiskTitle: '自动电脑操作风险提示',
-  approvalRiskNotice: '智能体只能访问你已授权的应用，并可在后台读取应用内容、操作应用。\n\n网络游戏、即时通讯等应用可能对自动化操作有所限制。违反相关规则可能导致你在该应用中的账号被暂停使用或封禁。\n\n请自行承担使用风险。如需停止自动化操作，可随时点击 Kinetick Harness 中的停止按钮。',
-  title: '系统权限',
-  permissionsIntro: '自动电脑操作需要以下两项系统权限才能运行：',
-  preferencesTitle: '偏好设置',
-  applicationsTitle: '已保存的应用权限', setupTitle: '配置自动电脑操作',
-  setupBody: '“自动电脑操作”已开启，需要授予「辅助功能」和「屏幕录制」权限才能运行。请前往插件详情页完成设置。',
-  setupQueryFailed: '“自动电脑操作”已开启，但暂时无法检查系统权限。请前往插件详情页查看详情并重试。',
-  windowsSetupTitle: '检查桌面运行环境',
-  windowsSetupBody: '桌面已锁定，请解锁后重试。',
-  windowsSessionUnknownTitle: '无法检测到可用桌面',
-  windowsSessionUnknown: '无法检测到可用的桌面。请在已登录的桌面环境中运行 Kinetick Harness，然后重试。',
-  windowsLockedTitle: '桌面已锁定',
-  windowsLockedBody: '请解锁桌面，以便智能体查看并操作应用。',
-  windowsCaptureUnavailableTitle: '窗口截图不可用',
-  windowsCaptureUnavailable: '当前桌面环境不支持窗口截图。请检查系统版本与显卡驱动后重试。',
-  windowsCaptureUnavailableNotice: '当前环境不支持窗口截图。请检查或更新系统版本与显卡驱动后重试。Kinetick Harness 仍可通过辅助功能操作应用，但识别与操作能力会受限。',
-  windowsHelperFailed: '无法连接自动电脑操作辅助程序：{message}',
-  windowsInstructions: '使用时请保持桌面处于解锁状态。部分操作需要将目标应用切到前台。',
-  standardPrivileges: '当前以普通用户权限运行，以管理员等更高权限运行的应用可能无法操作。',
-  allowInputTitle: '允许请求使用系统鼠标和键盘',
-  inputNotSaved: '设置未保存，请重试',
-  allowInputBody: '允许智能体在会话中申请接管你的鼠标和键盘。每次会话仍需你手动确认后才会生效。',
-  showPreviewTitle: '显示实时预览',
-  showPreviewBody: '智能体自动化操作应用时，在 Kinetick Harness 中显示窗口实时预览。',
-  showAnimationsTitle: '显示操作动画',
-  showAnimationsBody: '为虚拟指针显示动画效果。这会给指针操作增加一定延迟并占用额外性能开销，关闭可获得更快的执行速度。',
-  settingFailed: '无法更新设置：{message}',
-  openSetup: '前往设置', later: '稍后', close: '关闭',
-  accessibility: '辅助功能', screenRecording: '屏幕录制',
-  accessibilityUse: '读取界面内容，并执行点击和键盘输入。', screenRecordingUse: '截取所选应用窗口的画面。',
-  accessibilityPermission: '允许 {application} 读取界面内容，并执行点击和键盘输入。',
-  screenRecordingPermission: '允许 {application} 截取所选应用窗口的画面。',
-  granted: '已允许', unknown: '未确认', request: '申请权限', settings: '打开系统设置', retry: '重试',
-  allowedApps: '始终允许',
-  blockedApps: '始终拒绝', retryApproval: '再次询问',
-  retryAllowed: '下次选择此应用时将重新询问，当前尚未授权',
-  noApps: '暂无已保存的应用权限。',
-  revoke: '再次询问', revoked: '已移除已保存的权限，后续请求将再次询问', requested: '请按系统设置底部的引导完成授权', opened: '已打开系统设置',
-  applicationsFailed: '无法读取应用授权：{message}', iconsFailed: '无法读取应用图标：{message}',
-  failed: '无法更新权限：{message}', queryFailed: '无法检查系统权限：{message}',
-  queryFailedHint: '请尝试关闭并重新启用此插件，或重启 Kinetick Harness。如仍未解决，请检查安全软件是否拦截了辅助程序，或重新安装。',
-  'apps.section': '自动电脑操作',
-  'apps.active': '操作中',
-  'apps.idle': '空闲',
-  'apps.finished': '已结束',
-}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -191,6 +135,7 @@ export const ja = {
   'apps.finished': '終了',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   computerUse: 'Uso de la computadora',
@@ -249,6 +194,7 @@ export const es = {
   'apps.idle': 'Inactivo',
   'apps.finished': 'Finalizado',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -309,6 +255,7 @@ export const fr = {
   'apps.finished': 'Terminé',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   computerUse: 'Computernutzung',
@@ -368,6 +315,7 @@ export const de = {
   'apps.finished': 'Beendet',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   computerUse: 'Использование компьютера',
@@ -426,6 +374,7 @@ export const ru = {
   'apps.idle': 'Неактивно',
   'apps.finished': 'Завершено',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

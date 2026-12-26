@@ -10,39 +10,11 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
   }
 }
 
-/** Simplified Chinese dictionary and key source of truth. */
-export const zh = {
-  label: '本机',
-  current: '工具调用在 {host} 的 {cwd} 运行',
-  stale: '主机已不可用',
-  tipLocal: '工具调用在本机运行',
-  tipHost: '工具调用在 {host} 的 {cwd} 运行。此窗口中的文件树、终端和差异仍显示本机上的项目。',
-  tipStale: '工具调用在 {handle} 的 {cwd} 运行。Host 已不再列出该执行主机。',
-  unreachable: '无法连接 {host}。请确认它正在运行且可访问',
-  missingDirectory: '{path} 不存在或不是目录。请输入其他目录路径',
-  nodeNotFound: '在 {host} 上未找到 Node.js。请安装受支持的 Node.js 版本，或将主机的 node 选项指向可执行文件',
-  nodeUnsupported: '{host} 上的 Node.js 版本不受支持。请安装受支持的版本，或将主机的 node 选项指向其他可执行文件',
-  nodeBootstrapFailed: '无法在 {host} 上安装 Node.js。请检查 bootstrap.node.version 和 bootstrap.node.sources，或将 bootstrap.node.file 指向适用于该主机的本地可执行文件',
-  sshDependencyMissing: '缺少 SSH 或 Node.js 依赖项。请检查本机的 OpenSSH 客户端和 {host} 上的 Node.js 安装',
-  sshHostKeyUntrusted: '{host} 的 SSH 主机密钥不受信任。请验证该密钥，再将其添加到 known_hosts 或配置 hostKeys',
-  daemonIncompatible: '{host} 上的执行主机守护进程不兼容。请升级 Harness 或该守护进程，使两端使用兼容版本，或改用其他守护进程路径',
-  bootstrapFailed: '执行主机守护进程未能在 {host} 上安装或启动。请检查 SSH 连接和守护进程路径的访问权限，并确认安装目录可写',
-  directoryReadFailed: '无法读取 {host} 上的 {path}。请检查执行主机是否可达以及该目录是否可读',
-  hostReadFailed: '无法读取 {host} 上的主目录。请检查执行主机是否可达以及该目录是否可读',
-  switchFailed: '无法使用 {host}。请确认该执行主机仍可用，然后重试',
-  localFailed: '无法切回本机，请重试',
-  localUnavailable: '无法切回本机。Host 无法记录工具调用的运行位置。',
-  refusedUse: '无法使用 {host}，且该会话无法更改工具调用的运行位置。请新建会话以选择执行主机。',
-  refusedLocal: '无法切回本机。该会话无法更改工具调用的运行位置。请新建会话。',
-  invalidSelection: '无法使用 {host}。该执行主机或目录已不可用，请重新打开菜单选择',
-  aliasConflict: '无法使用 {host}。某个执行主机的名称与本机别名冲突，请修改主机配置',
-}
-
 /** Every key the option translates. */
-export type ExecHostLocaleKey = keyof typeof zh
+export type ExecHostLocaleKey = keyof typeof en
 
 /** English dictionary. */
-export const en: Record<ExecHostLocaleKey, string> = {
+export const en = {
   label: 'Local machine',
   current: 'Tool calls run on {host} in {cwd}',
   stale: 'Host no longer available',
@@ -68,6 +40,7 @@ export const en: Record<ExecHostLocaleKey, string> = {
   invalidSelection: 'Couldn’t use {host}. That execution host or directory is no longer available; reopen the menu and choose again.',
   aliasConflict: 'Couldn’t use {host}. An execution host name conflicts with the local machine alias; change the host configuration.',
 }
+
 
 /** Japanese dictionary. */
 export const ja: Record<ExecHostLocaleKey, string> = {
@@ -97,6 +70,7 @@ export const ja: Record<ExecHostLocaleKey, string> = {
   aliasConflict: '{host} を使用できませんでした。実行ホストの名前がローカルマシンのエイリアスと競合しています。実行ホストの設定を変更してください。',
 }
 
+
 /** Spanish dictionary. */
 export const es: Record<ExecHostLocaleKey, string> = {
   label: 'Máquina local',
@@ -124,6 +98,7 @@ export const es: Record<ExecHostLocaleKey, string> = {
   invalidSelection: 'No se pudo usar {host}. Ese host de ejecución o directorio ya no está disponible. Vuelve a abrir el menú y elige de nuevo.',
   aliasConflict: 'No se pudo usar {host}. El nombre de un host de ejecución entra en conflicto con el alias de la máquina local. Cambia la configuración del host.',
 }
+
 
 /** French dictionary. */
 export const fr: Record<ExecHostLocaleKey, string> = {
@@ -153,6 +128,7 @@ export const fr: Record<ExecHostLocaleKey, string> = {
   aliasConflict: 'Impossible d’utiliser {host}. Le nom d’un hôte d’exécution entre en conflit avec l’alias de la machine locale. Modifiez la configuration de l’hôte.',
 }
 
+
 /** German dictionary. */
 export const de: Record<ExecHostLocaleKey, string> = {
   label: 'Lokaler Rechner',
@@ -181,6 +157,7 @@ export const de: Record<ExecHostLocaleKey, string> = {
   aliasConflict: '{host} konnte nicht verwendet werden. Der Name eines Ausführungshosts steht im Konflikt mit dem Alias des lokalen Rechners. Ändere die Hostkonfiguration.',
 }
 
+
 /** Russian dictionary. */
 export const ru: Record<ExecHostLocaleKey, string> = {
   label: 'Локальная машина',
@@ -208,6 +185,7 @@ export const ru: Record<ExecHostLocaleKey, string> = {
   invalidSelection: 'Не удалось использовать {host}. Этот хост выполнения или каталог больше недоступны. Снова откройте меню и выберите другой вариант.',
   aliasConflict: 'Не удалось использовать {host}. Имя хоста выполнения конфликтует с псевдонимом локальной машины. Измените конфигурацию хоста.',
 }
+
 
 /** Portuguese dictionary. */
 export const pt: Record<ExecHostLocaleKey, string> = {

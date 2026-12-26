@@ -10,7 +10,7 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { UiConversation } from '@kinetick-labs/kh-client-ui-conversation/src/client/conversation/assembly.ts'
-import { en, zh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
+import { en } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import type { MessageImagesOwnerProps } from '@kinetick-labs/kh-client-ui-conversation/client'
 import * as attachmentPlugin from '../src/client/index.ts'
 
@@ -25,7 +25,7 @@ async function bench() {
   const runtime = await SlotTestRuntime.create()
   onTestFinished(() => runtime.dispose())
   const locale = new LocaleRuntime(runtime.ctx)
-  locale.register('conversation', { en, zh })
+  locale.register('conversation', { en })
   locale.setLocale('en')
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)

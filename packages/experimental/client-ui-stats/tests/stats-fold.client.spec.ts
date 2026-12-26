@@ -25,18 +25,10 @@ import type {
 import type { RetryId } from '@kinetick-labs/kh-llm-retry/types'
 import { type SessionId, SessionSeq, type SessionEventMap, type SessionEventType } from '@kinetick-labs/kh-session/types'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'
-import {
-  CALL_LIMIT, fallbackState, foldEvent, isCodeMode, newState, promptOf, stepMetrics, toolSpanUnion, triggerSenderOf,
-} from '../src/client/stats-fold.ts'
-import {
-  DASH, barShare, formatChars, formatClock, formatDateTime, formatDateTimeMs, formatDateTimeShort,
-  formatMs, formatPercent, formatStepClock,
-  formatTokens, formatTokensDelta, formatTokensShort, formatTps,
-} from '../src/client/stats-format.ts'
+import { CALL_LIMIT, fallbackState, foldEvent, isCodeMode, newState, promptOf, stepMetrics, toolSpanUnion, triggerSenderOf } from '../src/client/stats-fold.ts'
+import { DASH, barShare, formatChars, formatClock, formatDateTime, formatDateTimeMs, formatDateTimeShort, formatMs, formatPercent, formatStepClock, formatTokens, formatTokensDelta, formatTokensShort, formatTps } from '../src/client/stats-format.ts'
 import type { StatsCall, StatsStepMetrics, StatsStepState } from '../src/client/stats-contract.ts'
-import {
-  cacheHitRate, cacheReadTokens, cacheWriteTokens, contextTokens, isNumber, outputTokens,
-} from '../src/client/stats-usage.ts'
+import { cacheHitRate, cacheReadTokens, cacheWriteTokens, contextTokens, isNumber, outputTokens } from '../src/client/stats-usage.ts'
 
 let seq = 0
 let clock = 0

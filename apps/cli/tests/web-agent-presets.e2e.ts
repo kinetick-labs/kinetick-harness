@@ -9,14 +9,7 @@ import { readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  initProfile,
-  createRuntimeResolution,
-  loadOverlayPatches,
-  loadProfile,
-  PluginPackages,
-  type Profile,
-} from '@kinetick-labs/kh-app-boot'
+import { initProfile, createRuntimeResolution, loadOverlayPatches, loadProfile, PluginPackages, type Profile } from '@kinetick-labs/kh-app-boot'
 import { provideCmdline } from '@kinetick-labs/kh-cmdline'
 import { type SessionId, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type { Agent } from '@kinetick-labs/kh-agent'

@@ -9,7 +9,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/callback
  */
 
-import { createHash } from 'node:crypto'
+import {createHash} from 'node:crypto'
 
 /** Most bytes the platform takes as `callback_data`. */
 export const CALLBACK_DATA_BYTES = 64

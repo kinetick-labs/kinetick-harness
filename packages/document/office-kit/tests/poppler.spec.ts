@@ -7,10 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import type { Converter, RenderImagesRequest } from '@deepseek-ai/libreoffice-kit'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  SubprocessError, SubprocessExecutableNotFoundError, SubprocessRuntime, type SubprocessCollectedOutputs,
-  type SubprocessHandle, type SubprocessOutcome, type SubprocessSpawnSpec,
-} from '@kinetick-labs/kh-subprocess'
+import { SubprocessError, SubprocessExecutableNotFoundError, SubprocessRuntime, type SubprocessCollectedOutputs, type SubprocessHandle, type SubprocessOutcome, type SubprocessSpawnSpec } from '@kinetick-labs/kh-subprocess'
 import OfficeKit, { Config, type OfficeImagesRequest, type OfficeKitSource, type OfficeSourceKey } from '../src/index.ts'
 import { resolveKitModule } from '../src/locate.ts'
 

@@ -12,12 +12,7 @@ import { scopeOf, scopeTarget } from '@kinetick-labs/kh-scope'
 import type { Scoped } from '@kinetick-labs/kh-scope'
 import { HarnessError } from '@kinetick-labs/kh-error'
 import type { Message, ToolHistory } from '@kinetick-labs/kh-llm'
-import {
-  needsInheritedSeedMarker,
-  SessionLogOffset,
-  SessionSeq,
-  validateSessionEventData,
-} from '@kinetick-labs/kh-session'
+import { needsInheritedSeedMarker, SessionLogOffset, SessionSeq, validateSessionEventData } from '@kinetick-labs/kh-session'
 import type {
   EpochHeader,
   PluginRecord,

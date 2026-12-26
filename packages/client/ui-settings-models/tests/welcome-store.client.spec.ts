@@ -6,9 +6,7 @@ import { ConfigFormController } from '@kinetick-labs/kh-client-ui-settings/src/c
 import { RemoteError, TestRemote } from '@kinetick-labs/kh-client-test-runtime'
 import { apply as applySettings, inject as settingsInject } from '@kinetick-labs/kh-client-ui-settings/client'
 import { decodeWelcomeSection, WelcomeNoticeStore, type WelcomeSection } from '../src/client/welcome-store.ts'
-import {
-  WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE, WELCOME_NOTICE_VERSION,
-} from '../src/onboarding-copy.ts'
+import { WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE, WELCOME_NOTICE_VERSION } from '../src/onboarding-copy.ts'
 
 const schemaService = new SettingsSchemaService(new Context())
 

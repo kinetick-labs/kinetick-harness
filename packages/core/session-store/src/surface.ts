@@ -7,15 +7,7 @@
  */
 
 import type { Message, ToolSchema } from '@kinetick-labs/kh-llm'
-import {
-  assertSourceEventReferences,
-  deriveEventMessage,
-  MESSAGE_PROJECTION_EVENT_TYPES,
-  SessionLogOffset,
-  SessionSeq,
-  validateSessionEventData,
-  validateSurfaceMetadata,
-} from '@kinetick-labs/kh-session'
+import { assertSourceEventReferences, deriveEventMessage, MESSAGE_PROJECTION_EVENT_TYPES, SessionLogOffset, SessionSeq, validateSessionEventData, validateSurfaceMetadata } from '@kinetick-labs/kh-session'
 import type {
   SessionEvent,
   SessionMessageProjection,

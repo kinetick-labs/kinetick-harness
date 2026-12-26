@@ -54,16 +54,16 @@ it('intercepts ESM package imports, re-exports, redirects and retained dynamic i
     'entry.mjs': 'export * from "fixture-package"',
     'node_modules/fixture-package/package.json': JSON.stringify({ type: 'module', exports: { import: './index.js', require: './missing.cjs' } }),
     'node_modules/fixture-package/index.js': `
-      import { counter, Counter } from 'runner:static';
+      import {counter, Counter} from 'runner:static';
       export { read } from 'runner:redirect';
       export { counter, Counter };
       export const next = () => counter.next();
       export const later = async () => (await import('./lazy.mjs')).run();
       export const metadata = [import.meta.url, import.meta.filename, import.meta.dirname, import.meta.main, import.meta.resolve('./lazy.mjs')];
     `,
-    'node_modules/fixture-package/read.mjs': 'import { counter } from "runner:redirected"; export const read = () => counter.value',
+    'node_modules/fixture-package/read.mjs': 'import {counter} from "runner:redirected"; export const read = () => counter.value',
     'node_modules/fixture-package/lazy.mjs': `
-      import { counter } from 'runner:lazy-static';
+      import {counter} from 'runner:lazy-static';
       export async function run() {
         const { counter: again } = await import('runner:dynamic');
         return [counter === again, again.next()];
@@ -100,7 +100,7 @@ it('intercepts ESM package imports, re-exports, redirects and retained dynamic i
 it('uses the nearest package scope to distinguish JavaScript ESM from native CommonJS', async () => {
   const fixture = await moduleFixture({
     'package.json': '{"type":"module"}',
-    'entry.mjs': 'import { value } from "./esm/index.js"; import common from "./common/index.js"; import untyped from "./untyped/index.js"; import dependency from "./node_modules/native/index.js"; export const values = [value, common, untyped, dependency]',
+    'entry.mjs': 'import {value} from "./esm/index.js"; import common from "./common/index.js"; import untyped from "./untyped/index.js"; import dependency from "./node_modules/native/index.js"; export const values = [value, common, untyped, dependency]',
     'esm/index.js': 'export { value } from "runner:value"',
     'common/package.json': '{"type":"commonjs"}',
     'common/index.js': 'module.exports = 17',
@@ -133,16 +133,16 @@ it('shares an ESM evaluation while concurrent imports wait for its top-level awa
 
 it('links ESM cycles and allows top-level await imports outside a waiting cycle', async () => {
   const fixture = await moduleFixture({
-    'a.mjs': 'import { b } from "./b.mjs"; export const a = () => "a"; export const answer = b()',
-    'b.mjs': 'import { a } from "./a.mjs"; export const b = () => "b" + a()',
-    'await.mjs': 'import { answer } from "./a.mjs"; export const result = (await import("./a.mjs")).answer + answer',
+    'a.mjs': 'import {b} from "./b.mjs"; export const a = () => "a"; export const answer = b()',
+    'b.mjs': 'import {a} from "./a.mjs"; export const b = () => "b" + a()',
+    'await.mjs': 'import {answer} from "./a.mjs"; export const result = (await import("./a.mjs")).answer + answer',
   })
   const e = evaluator('script', () => ({ type: 'default' }))
   expect(await e.expression(`(await import(${JSON.stringify(fixture.url('await.mjs'))})).result`)).toBe('baba')
 })
 
 it('isolates file ESM caches and globals between Script evaluators', async () => {
-  const fixture = await moduleFixture({ 'entry.mjs': 'import { value } from "runner:value"; globalThis.executions++; export { value }' })
+  const fixture = await moduleFixture({ 'entry.mjs': 'import {value} from "runner:value"; globalThis.executions++; export { value }' })
   const first = evaluator('script', ({ specifier }) => specifier === 'runner:value' ? { type: 'module', exports: { value: 1 } } : { type: 'default' })
   const second = evaluator('script', ({ specifier }) => specifier === 'runner:value' ? { type: 'module', exports: { value: 2 } } : { type: 'default' })
   first.globals.executions = 0
@@ -177,7 +177,7 @@ it('retains failed ESM linking and evaluation without affecting unrelated import
 })
 
 it('rejects pending ESM dependencies after cleanup without evaluating their exports or parent', async () => {
-  const fixture = await moduleFixture({ 'entry.mjs': 'import { answer } from "runner:pending"; globalThis.executed = answer' })
+  const fixture = await moduleFixture({ 'entry.mjs': 'import {answer} from "runner:pending"; globalThis.executed = answer' })
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()
   const released = Promise.withResolvers<ProgramImportResult>()
   const read = vi.fn(() => 42)
@@ -213,7 +213,7 @@ it('links native builtins, CommonJS and JSON into ESM while rejecting ESM import
 
 it('uses one handler decision for repeated static requests for the same module', async () => {
   const fixture = await moduleFixture({
-    'entry.mjs': 'import { first } from "runner:state"; import { second } from "runner:state"; export { third } from "runner:state"; export const values = [first, second]',
+    'entry.mjs': 'import {first} from "runner:state"; import {second} from "runner:state"; export { third } from "runner:state"; export const values = [first, second]',
   })
   let decisions = 0
   const e = evaluator('script', ({ specifier }) => {
@@ -251,7 +251,7 @@ it('retains ESM read and parse failures until the evaluator is recreated', async
 
 it('keeps then exports callable from static ESM imports and assimilates them from dynamic imports', async () => {
   const fixture = await moduleFixture({
-    'entry.mjs': 'import { then, answer } from "./then.mjs"; export const result = [typeof then, answer]',
+    'entry.mjs': 'import {then, answer} from "./then.mjs"; export const result = [typeof then, answer]',
     'then.mjs': 'export const answer = 42; export function then(resolve) { resolve(17) }',
   })
   const e = evaluator('script', () => ({ type: 'default' }))
@@ -262,7 +262,7 @@ it('keeps then exports callable from static ESM imports and assimilates them fro
 it('keeps every native export when a static dependency exports a callable then', async () => {
   const native = 'data:text/javascript,export const answer = 42; export function then(resolve) { resolve(17) }'
   const fixture = await moduleFixture({
-    'entry.mjs': `import { answer, then } from ${JSON.stringify(native)}; export const result = [answer, typeof then]`,
+    'entry.mjs': `import {answer, then} from ${JSON.stringify(native)}; export const result = [answer, typeof then]`,
   })
   const e = evaluator('script', () => ({ type: 'default' }))
   expect(await e.expression(`(await import(${JSON.stringify(fixture.url('entry.mjs'))})).result`)).toEqual([42, 'function'])
@@ -271,7 +271,7 @@ it('keeps every native export when a static dependency exports a callable then',
 
 it.each(['node-addons', 'module-sync'])('uses Node %s conditions for default, redirected, and import.meta resolution', async (condition) => {
   const fixture = await moduleFixture({
-    'entry.mjs': 'import { answer } from "conditional"; export { answer }; export const resolved = import.meta.resolve("conditional")',
+    'entry.mjs': 'import {answer} from "conditional"; export { answer }; export const resolved = import.meta.resolve("conditional")',
     'node_modules/conditional/package.json': JSON.stringify({ type: 'module', exports: { [condition]: './selected.js', default: './fallback.js' } }),
     'node_modules/conditional/selected.js': 'export const answer = 42',
     'node_modules/conditional/fallback.js': 'export const answer = 17',
@@ -558,7 +558,7 @@ it.each(['link', 'evaluate'] as const)('retries an ESM graph whose background %s
   const fixture = await moduleFixture({
     'entry.mjs': 'export { answer } from "./dependency.mjs"',
     'dependency.mjs': phase === 'link'
-      ? 'import { answer } from "runner:answer"; export { answer }'
+      ? 'import {answer} from "runner:answer"; export { answer }'
       : 'export const answer = (await import("runner:answer")).answer',
   })
   const entered: PromiseWithResolvers<void> = Promise.withResolvers()

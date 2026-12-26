@@ -11,12 +11,7 @@
 
 import { useCallback, useId, useState, type MouseEvent, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  Button, HoverCard, IconCheckCircleOutlineRegular, IconChevronDownOutlineRegular, IconClockOutlineRegular, IconCloseOutlineRegular,
-  IconCopyOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconTriangleRightFillRegular, Menu,
-  MenuItemButton, StateDot, Tooltip,
-  type MenuEntry, type MenuItem, type StateDotState,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, HoverCard, IconCheckCircleOutlineRegular, IconChevronDownOutlineRegular, IconClockOutlineRegular, IconCloseOutlineRegular, IconCopyOutlineRegular, IconEllipsisOutlineRegular, IconFilesDiffOutlineRegular, IconTriangleRightFillRegular, Menu, MenuItemButton, StateDot, Tooltip, type MenuEntry, type MenuItem, type StateDotState } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PanelDetailsProps } from '@kinetick-labs/kh-client-ui-session-panel/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
@@ -24,17 +19,13 @@ import type {
   MergeMethod, MergeRequest,
 } from '@kinetick-labs/kh-experimental-forge/types'
 import type { ForgePanelChangeRequest } from '../types.ts'
-import {
-  ChecksRow, IssuesRow, MergeRow, ReviewRow, RowParts, ThreadGlyph, useHeadChoiceMenu, type OverviewActions,
-} from './ChangeRequestOverview.tsx'
+import { ChecksRow, IssuesRow, MergeRow, ReviewRow, RowParts, ThreadGlyph, useHeadChoiceMenu, type OverviewActions } from './ChangeRequestOverview.tsx'
 import { openOnLabel } from './forge-copy.ts'
 import { formatAgo } from './format.ts'
 import { ChangeRequestGlyph, CheckGlyph, ForgeGlyph } from './glyphs.tsx'
 import type { ForgePanelKey, NS } from './locales.ts'
 import type { ForgeChangeRequestCardActionsProps } from './slots.ts'
-import {
-  ciSummary, flagOf, mergeBlockers, numberOf, overallStatus, TONE_LABEL, toneOf, type ChangeRequestEntry, type ChangeRequestTone,
-} from './status.ts'
+import { ciSummary, flagOf, mergeBlockers, numberOf, overallStatus, TONE_LABEL, toneOf, type ChangeRequestEntry, type ChangeRequestTone } from './status.ts'
 import css from './Forge.module.css'
 
 type Translate = PropsLocale<typeof NS>['t']
@@ -189,7 +180,7 @@ export function ChangesRow({ entry, snapshot, name, actions, locale, lines = tru
   )
 }
 
-/** The merged or closed fact with its time, such as 已合并到 main · 2 小时前. */
+/** The merged or closed fact with its time, such as merged into main · 2 hours ago. */
 function finished(snapshot: ChangeRequestSnapshot, now: number, t: Translate): string {
   const state = snapshot.state === 'merged' ? t('change.mergedTo', { base: snapshot.baseBranch }) : t('change.state.closed')
   const ago = snapshot.closedAt === null ? undefined : formatAgo(snapshot.closedAt, now, t)

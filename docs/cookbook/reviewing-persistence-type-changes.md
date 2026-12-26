@@ -60,9 +60,9 @@ Save the input as `.artifacts/persistence-change.prose.json`, creating the ignor
     "verification": "pnpm exec vitest run packages/experimental/hook-protocol/tests/events.spec.ts: 10 tests passed."
   },
   "zh": {
-    "summary": "将持久化的钩子审计决策改为可选。",
-    "compatibility": "已有记录仍然有效。钩子执行消费 HookOutput，不回放此审计字段。写入方仍然记录决策，缺失不代表 pass。",
-    "verification": "pnpm exec vitest run packages/experimental/hook-protocol/tests/events.spec.ts：10 个测试通过。"
+    "summary": "Make persistent hook audit decisions optional.",
+    "compatibility": "Recorded entries remain valid. Hook execution lines consume HookOutput and do not replay this audit field. Write side still records decisions; missing does not mean pass.",
+    "verification": "pnpm exec vitest run packages/experimental/hook-protocol/tests/events.spec.ts：10 Tests Passed."
   }
 }
 ```

@@ -10,10 +10,10 @@ const entryBundle = fileURLToPath(new URL('../lib/index.js', import.meta.url))
 const execFileAsync = promisify(execFile)
 const probe = String.raw`
 import assert from 'node:assert/strict'
-import { Context } from '@deepseek-ai/cordis'
+import {Context} from '@deepseek-ai/cordis'
 import * as ptc from '@kinetick-labs/kh-tool-registry-ptc'
 import Tools, { defineTool } from '@kinetick-labs/kh-tools'
-import { NativeToolRegistry } from '@kinetick-labs/kh-tools/pipeline'
+import {NativeToolRegistry} from '@kinetick-labs/kh-tools/pipeline'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'

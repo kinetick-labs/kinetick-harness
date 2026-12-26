@@ -1,6 +1,6 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage, type ToolCallId , createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage, type ToolCallId, createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'

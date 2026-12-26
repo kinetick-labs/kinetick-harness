@@ -26,12 +26,8 @@ import type { Session } from '@kinetick-labs/kh-session'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import type {} from '@kinetick-labs/kh-web'
 import { KinetickFetchApiProvider } from './fetch.ts'
-import {
-  DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL, KinetickSearchApiProvider,
-} from './search.ts'
-import {
-  isKinetickWebAuthReady, type KinetickWebAuth, type KinetickWebAuthSource, type KinetickWebGuidance,
-} from './transport.ts'
+import { DEEPSEEK_DEFAULT_COUNT, DEEPSEEK_SEARCH_REQUESTS_PER_SECOND, DEEPSEEK_WEB_API_BASE_URL, KinetickSearchApiProvider } from './search.ts'
+import { isKinetickWebAuthReady, type KinetickWebAuth, type KinetickWebAuthSource, type KinetickWebGuidance } from './transport.ts'
 
 export { DEEPSEEK_FETCH_API_PROVIDER_ID, KinetickFetchApiProvider } from './fetch.ts'
 export type { KinetickFetchApiOptions } from './fetch.ts'

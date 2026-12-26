@@ -19,16 +19,10 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/modes/text
  */
 
-import { type Element, h, isPhrasingContainer } from '@deepseek-ai/satori-element'
-import {
-  coreFallbacks, defineMode, ElementRegistry, type LimitViolation, type Mode, type Prepared, type RenderContext,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { Long, type tl } from '@mtcute/core'
-import {
-  ALBUM_LIMIT, buttonOf, CAPTION_LIMIT, DELETE_WINDOW_MS, ENTITY_LIMIT, type FormattedText, KEYBOARD_ROW, KEYBOARD_ROWS,
-  mediaDraft, TEXT_LIMIT, type TextDraft, type TgButton, type TgCallbacks, type TgKeyboard, type TgMedia,
-  type TgMediaDraft, type TgPayload,
-} from './shared.ts'
+import {type Element, h, isPhrasingContainer} from '@deepseek-ai/satori-element'
+import {coreFallbacks, defineMode, ElementRegistry, type LimitViolation, type Mode, type Prepared, type RenderContext} from '@deepseek-ai/cordis-plugin-im-core'
+import {Long, type tl} from '@mtcute/core'
+import {ALBUM_LIMIT, buttonOf, CAPTION_LIMIT, DELETE_WINDOW_MS, ENTITY_LIMIT, type FormattedText, KEYBOARD_ROW, KEYBOARD_ROWS, mediaDraft, TEXT_LIMIT, type TextDraft, type TgButton, type TgCallbacks, type TgKeyboard, type TgMedia, type TgMediaDraft, type TgPayload} from './shared.ts'
 
 /** A run of text with entities whose offsets are relative to `text`. */
 export interface Seg {

@@ -6,9 +6,9 @@
  */
 
 import type { QQConfig } from '../config.ts'
-import { createMarkdownMode } from './markdown.ts'
+import {createMarkdownMode} from './markdown.ts'
 import type { QqModeSettings } from './shared.ts'
-import { createTextMode } from './text.ts'
+import {createTextMode} from './text.ts'
 
 export * from './shared.ts'
 export { createTextMode, linkFallback } from './text.ts'

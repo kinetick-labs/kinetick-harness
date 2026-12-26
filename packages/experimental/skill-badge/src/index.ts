@@ -7,12 +7,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  BUNDLED_SKILL_RANK,
-  type SkillCandidate,
-  type SkillDefinition,
-  type SkillProvider,
-} from '@kinetick-labs/kh-skill'
+import { BUNDLED_SKILL_RANK, type SkillCandidate, type SkillDefinition, type SkillProvider } from '@kinetick-labs/kh-skill'
 
 const PROVIDER_NAME = 'kh-badge'
 const SKILL_BODY_URL = new URL('../assets/kh-badge.md', import.meta.url)

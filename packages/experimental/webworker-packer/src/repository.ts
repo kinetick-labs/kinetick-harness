@@ -9,9 +9,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import {
-  bundlePatchPaths, composeEntries, loadOverlayPatches, resolveBundleDir,
-} from '@kinetick-labs/kh-app-boot'
+import { bundlePatchPaths, composeEntries, loadOverlayPatches, resolveBundleDir } from '@kinetick-labs/kh-app-boot'
 import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import type { PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import { PLATFORM_ENTRY_CONFIG } from '@kinetick-labs/kh-experimental-webworker-runtime'

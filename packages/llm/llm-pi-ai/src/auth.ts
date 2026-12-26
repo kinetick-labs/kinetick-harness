@@ -13,9 +13,7 @@ import { access } from 'node:fs/promises'
 import { resolve as resolvePath } from 'node:path'
 import type { AuthContext, Credential, CredentialInfo, CredentialStore } from '@earendil-works/pi-ai'
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  credentialKey, credentialKeyId, credentialKeyScope, credentialRef, isCredentialKeySegment, isCredentialRefName,
-} from '@kinetick-labs/kh-credentials'
+import { credentialKey, credentialKeyId, credentialKeyScope, credentialRef, isCredentialKeySegment, isCredentialRefName } from '@kinetick-labs/kh-credentials'
 import type { CredentialKey, CredentialProvider, CredentialRecord } from '@kinetick-labs/kh-credentials'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import { LlmError } from '@kinetick-labs/kh-llm'

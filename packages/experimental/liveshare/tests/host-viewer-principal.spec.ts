@@ -2,9 +2,7 @@
 
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { describe, expect, it } from 'vitest'
-import {
-  isShareViewer, shareViewerOf, shareViewerPrincipal,
-} from '../src/host/viewer-principal.ts'
+import { isShareViewer, shareViewerOf, shareViewerPrincipal } from '../src/host/viewer-principal.ts'
 
 const actor = { providerId: 'feishu', tenantId: 'tenant-a', subjectId: 'ou_reader' }
 const principal = shareViewerPrincipal('share-one', actor)

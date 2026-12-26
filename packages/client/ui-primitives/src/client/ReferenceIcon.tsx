@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react'
 import { ICON_MEDIUM_STROKE, ICON_REGULAR_STROKE } from './icons/index.tsx'
 import type { IconProps } from './icons/props.ts'
-import {
-  BrowseOutlineArtwork, ChatLinesOutlineArtwork, FolderCloseArtwork,
-} from './icons/shared-artwork.tsx'
+import { BrowseOutlineArtwork, ChatLinesOutlineArtwork, FolderCloseArtwork } from './icons/shared-artwork.tsx'
 
 /** Reference domains with distinct composer and transcript glyphs. */
 export type ReferenceIconKind = 'session' | 'file' | 'folder'

@@ -11,9 +11,7 @@ import { SESSION_FORMAT_VERSION, SessionSeq, type SessionEvent, type SessionHead
 import type {} from '@kinetick-labs/kh-agent'
 import { snapshotSubagentDescriptor } from '@kinetick-labs/kh-subagent'
 import { foldStoredSession, launchWebScaffold, selectedSessionFixture, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import {
-  connectFreshWorkspace, newEnglishPage, openSettings, saveFailureShot, showSessionPanel,
-} from './support.ts'
+import { connectFreshWorkspace, newEnglishPage, openSettings, saveFailureShot, showSessionPanel } from './support.ts'
 
 const BASE_FIXTURE = fileURLToPath(new URL('../../../snapshots/web/live-interactions/session.v3.jsonl', import.meta.url))
 const LABEL = 'event-sourcing researcher'

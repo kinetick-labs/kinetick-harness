@@ -16,9 +16,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { LAUNCHER_FAILURE_EXIT } from '@deepseek-ai/node-addon-system/landlock-run'
 import { SANDBOX_UNAVAILABLE, SandboxUnavailableError } from '@kinetick-labs/kh-sandbox'
 import type { SandboxPolicy } from '@kinetick-labs/kh-sandbox'
-import {
-  LocalSandboxProvider,
-} from '@kinetick-labs/kh-sandbox-local'
+import { LocalSandboxProvider } from '@kinetick-labs/kh-sandbox-local'
 import type { Config } from '@kinetick-labs/kh-sandbox-local'
 import { bwrapProfileArgs } from '@kinetick-labs/kh-util-bwrap'
 import { landlockProfileArgs, seatbeltProfileArgs } from '../src/profiles.ts'

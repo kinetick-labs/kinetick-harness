@@ -25,24 +25,6 @@ export const en = {
 /** Locale dictionary key union. */
 export type CotTranslationKey = keyof typeof en
 
-/** Chinese copy. */
-export const zh: Record<CotTranslationKey, string> = {
-  provider: '翻译服务', google: 'Google', bing: 'Bing',
-  deepseekAccount: 'Kinetick Flash · 账号（付费）', deepseekOfficial: 'Kinetick Flash · 官方 API（付费）',
-  providerUnavailableOption: '{provider} — 不可用',
-  providerUnavailable: '此服务暂不可用，请配置 Kinetick 账号或官方 API 服务，或选择可用的翻译服务',
-  paidNotice: '每个未缓存片段都会通过所选账号或官方 API 凭据单独发送一次付费的 Kinetick Flash 请求；重新展开会复用已保存的译文，更改服务、语言、原文或请求设置可能发送新的付费请求',
-  anonymousNotice: 'Bing 和 Google 翻译无需额外登录或 API key，但匿名接口可能拒绝或限制请求', targetLanguage: '目标语言',
-  targetLanguageHint: 'auto 使用界面语言；也可填写语言代码，例如 zh、en、ja',
-  privacy: '展开的思考内容会发送给所选翻译服务，可能包含私有代码或对话细节。',
-  translation: '查看译文', original: '查看原文', retry: '重试', failed: '翻译暂不可用，已显示原文',
-  translating: '正在翻译思考内容', invalidProvider: '请选择翻译服务', invalidLanguage: '请填写 auto 或语言代码，例如 zh、en、ja',
-  overridden: '已覆盖', reset: '恢复默认',
-  unavailable: '翻译设置暂不可用', readOnly: '本部署的设置为只读',
-  saveFailed: '本部署没有接受这些值，已保留供你修改', save: '保存', saving: '保存中…',
-  copy: '复制', copied: '已复制', codeTitle: '代码块', wrap: '自动换行', unwrap: '不换行', footnotes: '脚注',
-}
-
 /**
  * Read shared form chrome from the plugin dictionary.
  * @param t - current locale reader.
@@ -51,6 +33,7 @@ export const zh: Record<CotTranslationKey, string> = {
 export function formLabels(t: (key: CotTranslationKey) => string): SettingsFormLabels {
   return { unavailable: t('unavailable'), readOnly: t('readOnly'), saveFailed: t('saveFailed'), save: t('save'), saving: t('saving') }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -88,6 +71,7 @@ export const ja = {
   'footnotes': '脚注',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   provider: 'Servicio de traducción', google: 'google', bing: 'Bing',
@@ -105,6 +89,7 @@ export const es = {
   saveFailed: 'El despliegue no aceptó estos valores; quedaron para que usted los corrigiera.', save: 'Guardar', saving: 'Guardando…',
   copy: 'Copiar', copied: 'Copiado', codeTitle: 'Bloque de código', wrap: 'Ajustar líneas', unwrap: 'Desenvolver líneas', footnotes: 'Notas a pie de página',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -124,6 +109,7 @@ export const fr = {
   copy: 'Copier', copied: 'Copié', codeTitle: 'Bloc de code', wrap: 'Activer le retour à la ligne', unwrap: 'Dérouler les lignes', footnotes: 'Notes de bas de page',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   provider: 'Übersetzungsdienst', google: 'Google', bing: 'Bing',
@@ -142,6 +128,7 @@ export const de = {
   copy: 'Kopieren', copied: 'Kopiert', codeTitle: 'Codeblock', wrap: 'Zeilen umbrechen', unwrap: 'Zeilen abwickeln', footnotes: 'Fußnoten',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   provider: 'Услуги перевода', google: 'Гугл', bing: 'Бинг',
@@ -159,6 +146,7 @@ export const ru = {
   saveFailed: 'Развертывание не приняло эти значения; их оставили вам на исправление.', save: 'Сохранить', saving: 'Сохранение…',
   copy: 'Копировать', copied: 'Скопировано', codeTitle: 'Блок кода', wrap: 'Переносить строки', unwrap: 'Развернуть линии', footnotes: 'Сноски',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

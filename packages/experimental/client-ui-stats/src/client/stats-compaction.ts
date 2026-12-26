@@ -3,9 +3,7 @@
 import type { ConversationNodeDefinition } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {} from '@kinetick-labs/kh-compaction/types'
 import type { StatsCompactionMetrics, StatsCompactionState } from './stats-contract.ts'
-import {
-  cacheHitRate, cacheReadTokens, cacheWriteTokens, contextTokens, isNumber, outputTokens,
-} from './stats-usage.ts'
+import { cacheHitRate, cacheReadTokens, cacheWriteTokens, contextTokens, isNumber, outputTokens } from './stats-usage.ts'
 
 /** Event shape a Conversation Definition receives. */
 type MatchEvent = Parameters<ConversationNodeDefinition['match']>[0]

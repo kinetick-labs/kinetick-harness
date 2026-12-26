@@ -2,10 +2,7 @@
 
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 import { inspectorId } from '../identity.ts'
-import {
-  type InspectorObjectHandle,
-  type InspectorObjectRegistryId,
-} from './ids.ts'
+import { type InspectorObjectHandle, type InspectorObjectRegistryId } from './ids.ts'
 import type { InspectorObjectReference } from './object-reference.ts'
 
 const REGISTRIES_SYMBOL = 'kh.inspector.realm-object-registries'

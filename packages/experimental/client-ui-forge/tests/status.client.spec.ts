@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  checkCounts, checkDuration, ciSummary, flagOf, mergeBlockers, numberOf, overallStatus, toneOf,
-} from '../src/client/status.ts'
+import { checkCounts, checkDuration, ciSummary, flagOf, mergeBlockers, numberOf, overallStatus, toneOf } from '../src/client/status.ts'
 import { check, ref, snapshot } from './client-fixtures.client.ts'
 
 describe('toneOf', () => {

@@ -25,21 +25,7 @@ declare module '@kinetick-labs/kh-llm' {
 import type { ContentBlock, MessageSource } from '@kinetick-labs/kh-llm'
 import type { UserMessage } from '@kinetick-labs/kh-session'
 import type { PostToolDecision, PreToolDecision, ToolExecution, ToolExecutionResult } from '@kinetick-labs/kh-tools'
-import {
-  appendHookInvoked,
-  appendHookResult,
-  createDetachedRuns,
-  DEFAULT_HOOK_TIMEOUT_MS,
-  DEFAULT_STDERR_SUMMARY_MAX_CHARS,
-  HOOK_BLOCKED,
-  HOOK_DENIED,
-  HOOK_ERROR_NAME,
-  mergeHookOutputs,
-  runHook,
-  selectHookGroups,
-  type HookOutput,
-  type MergedHookOutcome,
-} from '@kinetick-labs/kh-hook-protocol'
+import { appendHookInvoked, appendHookResult, createDetachedRuns, DEFAULT_HOOK_TIMEOUT_MS, DEFAULT_STDERR_SUMMARY_MAX_CHARS, HOOK_BLOCKED, HOOK_DENIED, HOOK_ERROR_NAME, mergeHookOutputs, runHook, selectHookGroups, type HookOutput, type MergedHookOutcome } from '@kinetick-labs/kh-hook-protocol'
 // Pulls in the declaration-merged subagent events and the identity pairing their
 // start/end edges.
 import type { SubagentRunId } from '@kinetick-labs/kh-subagent'

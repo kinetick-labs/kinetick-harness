@@ -4,9 +4,7 @@
  * the context root the tunnel dispatches at.
  */
 import { describe, expect, it } from 'vitest'
-import {
-  AsyncLocalStorage, alsCausality, captureAsyncContext, runAtAsyncContextRoot, runWithAsyncContext,
-} from '../../src/node/builtin_modules/implemented/async_hooks.ts'
+import { AsyncLocalStorage, alsCausality, captureAsyncContext, runAtAsyncContextRoot, runWithAsyncContext } from '../../src/node/builtin_modules/implemented/async_hooks.ts'
 
 describe('AsyncLocalStorage', () => {
   it('publishes the store inside run and clears it outside', () => {

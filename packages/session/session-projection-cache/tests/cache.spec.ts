@@ -17,14 +17,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { z } from 'zod'
-import {
-  checkSessionLog,
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  type SessionSeqCursor,
-} from '@kinetick-labs/kh-session'
+import { checkSessionLog, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, type SessionSeqCursor } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import { ReadonlyArraySessionData } from '@kinetick-labs/kh-session-data'
 import SessionStore, { type Session } from '@kinetick-labs/kh-session-store'
@@ -33,12 +26,8 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { ProjectionDefinition, ProjectionKeySelection, ProjectionStateMeta } from '@kinetick-labs/kh-session-projection'
 import type { SessionProjectionSummaryExcluded } from '@kinetick-labs/kh-session-projection/types'
 import Storage from '@kinetick-labs/kh-storage'
-import {
-  apply as storageJsonApply, Config as storageJsonConfig, inject as storageJsonInject, name as storageJsonName,
-} from '@kinetick-labs/kh-storage-json'
-import {
-  apply as storageDomainApply, Config as storageDomainConfig, inject as storageDomainInject, name as storageDomainName,
-} from '@kinetick-labs/kh-storage-domain'
+import { apply as storageJsonApply, Config as storageJsonConfig, inject as storageJsonInject, name as storageJsonName } from '@kinetick-labs/kh-storage-json'
+import { apply as storageDomainApply, Config as storageDomainConfig, inject as storageDomainInject, name as storageDomainName } from '@kinetick-labs/kh-storage-domain'
 import SessionProjectionCache from '../src/index.ts'
 import { checkpointRecord, projectionCacheDomainSpec } from '../src/spec.ts'
 import type { CheckpointRecord } from '../src/spec.ts'

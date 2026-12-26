@@ -1,10 +1,7 @@
 /** The deterministic identity provider tests and loopback demos stand on. */
 
 import { describe, expect, it } from 'vitest'
-import {
-  MockIdentityProvider,
-  type MockIdentityPersona,
-} from '../src/identity/mock.ts'
+import { MockIdentityProvider, type MockIdentityPersona } from '../src/identity/mock.ts'
 
 /** The personas one provider is built from; the array stays writable so a test can empty it. */
 function personas(): MockIdentityPersona[] {

@@ -9,16 +9,7 @@
 
 import { currentSessionMessageProjections } from '@kinetick-labs/kh-session-format-catalog/message-projections'
 import { createHash, randomBytes } from 'node:crypto'
-import {
-  link as fsLink,
-  lstat as fsLstat,
-  open as fsOpen,
-  readFile as fsReadFile,
-  readdir as fsReaddir,
-  rm as fsRm,
-  stat as fsStat,
-  type FileHandle,
-} from 'node:fs/promises'
+import { link as fsLink, lstat as fsLstat, open as fsOpen, readFile as fsReadFile, readdir as fsReaddir, rm as fsRm, stat as fsStat, type FileHandle } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { pipeline, Readable } from 'node:stream'
@@ -38,12 +29,7 @@ import { validateStoredEvents } from '@kinetick-labs/kh-session-persistence'
 import type { JsonlCompression } from './format.ts'
 import { generationLogFilename, logSuffix, SessionLogScanner } from './format.ts'
 import { publishNewFileWin32 } from './win32.ts'
-import {
-  compressZstdFrame,
-  createZstdFrameDecoder,
-  decompressZstdPrefix,
-  scanZstdFrames,
-} from './zstd.ts'
+import { compressZstdFrame, createZstdFrameDecoder, decompressZstdPrefix, scanZstdFrames } from './zstd.ts'
 
 /** Internal scheduling bounds: preserve old decode cadence and cap each synchronous encode slice. */
 const MIGRATION_DECODE_YIELD_INTERVAL_MS = 500

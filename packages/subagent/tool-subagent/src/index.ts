@@ -14,20 +14,9 @@ import type { ToolDefinition } from '@kinetick-labs/kh-tools'
 import type { AgentOptions } from '@kinetick-labs/kh-agent'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm/types'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
-import {
-  assertSubagentMaxDepth,
-  delegationDepthOf,
-  parentAgentOptionsForDelegation,
-  SubagentError,
-} from '@kinetick-labs/kh-subagent'
+import { assertSubagentMaxDepth, delegationDepthOf, parentAgentOptionsForDelegation, SubagentError } from '@kinetick-labs/kh-subagent'
 import type { SubagentProvider } from '@kinetick-labs/kh-subagent'
-import {
-  delegationModelRequest,
-  hasConfiguredLlmSelection,
-  hasDelegationModelRequest,
-  preflightChildLlmRoute,
-  requestedAgentOptions,
-} from './model-selection.ts'
+import { delegationModelRequest, hasConfiguredLlmSelection, hasDelegationModelRequest, preflightChildLlmRoute, requestedAgentOptions } from './model-selection.ts'
 import type { AllowedModelRoute, DelegationModelRequest } from './model-selection.ts'
 import { registerListSubagentModels } from './list-models.ts'
 import { SubagentPresetSelection, type PresetSelectionConfig, type PresetSelectionRequest } from './preset-selection.ts'

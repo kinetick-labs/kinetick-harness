@@ -4,12 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { LlmError, userAgent } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { DeepSeekFileId } from '../src/file-id.ts'
-import {
-  DeepSeekFilesClient,
-  DeepSeekFilesError,
-  isFilesQuotaError,
-  MAX_FILE_UPLOAD_BYTES,
-} from '../src/files-api.ts'
+import { DeepSeekFilesClient, DeepSeekFilesError, isFilesQuotaError, MAX_FILE_UPLOAD_BYTES } from '../src/files-api.ts'
 
 function requestUrl(input: string | URL | Request): string {
   if (typeof input === 'string') return input

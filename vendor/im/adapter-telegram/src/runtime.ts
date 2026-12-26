@@ -7,14 +7,14 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/runtime
  */
 
-import { createCipheriv, createHash, createHmac, pbkdf2, randomFillSync } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
-import { deflateSync, gunzipSync, inflateSync } from 'node:zlib'
-import { connectTcp } from '@fuman/node'
-import { type ICorePlatform, IntermediatePacketCodec, type TelegramTransport } from '@mtcute/core'
-import { BaseCryptoProvider, type IAesCtr, type IEncryptionScheme } from '@mtcute/core/utils.js'
-import { ige256Decrypt, ige256Encrypt, initSync, SIMD_AVAILABLE } from '@mtcute/wasm'
+import {createCipheriv, createHash, createHmac, pbkdf2, randomFillSync} from 'node:crypto'
+import {readFile} from 'node:fs/promises'
+import {createRequire} from 'node:module'
+import {deflateSync, gunzipSync, inflateSync} from 'node:zlib'
+import {connectTcp} from '@fuman/node'
+import {type ICorePlatform, IntermediatePacketCodec, type TelegramTransport} from '@mtcute/core'
+import {BaseCryptoProvider, type IAesCtr, type IEncryptionScheme} from '@mtcute/core/utils.js'
+import {ige256Decrypt, ige256Encrypt, initSync, SIMD_AVAILABLE} from '@mtcute/wasm'
 
 /** MTProto crypto over `node:crypto`, with AES-IGE from `@mtcute/wasm`. */
 export class NodeCrypto extends BaseCryptoProvider {

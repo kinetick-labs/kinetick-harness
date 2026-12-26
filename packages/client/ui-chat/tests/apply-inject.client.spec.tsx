@@ -1,6 +1,5 @@
 import type { CompactionRowInjected } from '../src/client/chat/CompactionItem.tsx'
 import { syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
-import { addZhTestLocale } from '@kinetick-labs/kh-client-test-runtime'
 import type { AssistantNodeInjected } from '../src/client/chat/AssistantNodeView.tsx'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
@@ -12,19 +11,12 @@ import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ISession, SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
-import {
-  SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages,
-} from '@kinetick-labs/kh-client-test-runtime'
+import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionBehaviorOverrides } from '@kinetick-labs/kh-client-test-runtime'
 import type { ClientRemote } from '@kinetick-labs/kh-api-remotes/client'
 import type { ConnectionHandle } from '@kinetick-labs/kh-client-connection/client'
-import {
-  apply as applyConversation, inject as injectConversation,
-  type GroupKey,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  apply as applyChat, inject as injectChat, type ChatFlowDataInjected, type ChatViewInjected,
-} from '@kinetick-labs/kh-client-ui-chat/client'
+import { apply as applyConversation, inject as injectConversation, type GroupKey } from '@kinetick-labs/kh-client-ui-conversation/client'
+import { apply as applyChat, inject as injectChat, type ChatFlowDataInjected, type ChatViewInjected } from '@kinetick-labs/kh-client-ui-chat/client'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import type { SessionWireEvent } from '@kinetick-labs/kh-api-session-controller/types'
 import { SessionSeq, type SessionId } from '@kinetick-labs/kh-session/types'
@@ -116,7 +108,6 @@ async function bench(initialSettings?: ChatSettings, withBrowserRegistry = true,
   const rootReference = runtime.sessions.retain(ROOT)
   await rootReference.ready
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   runtime.ctx.provide('shortcuts', { catalog: createSnapshotStore([]) })
@@ -511,14 +502,14 @@ describe('Chat inject API', () => {
           { summary: [{ type: 'image' }, { type: 'text', text: ' ' }] }].map(data => ({ ...event, data }))]
       for (const invalid of records) {
         b.events.mockResolvedValueOnce({ ok: true, value: { cursor: 42, hasMore: false, records: [{ type: 'event', event: invalid }] } })
-        expect(await row.openCompaction(42, signal)).toContain('摘要不可用')
+        expect(await row.openCompaction(42, signal)).toContain('Summary unavailable')
       }
       b.events.mockRejectedValueOnce(new Error('offline'))
-      expect(await row.openCompaction(42, signal)).toBe('无法读取摘要')
+      expect(await row.openCompaction(42, signal)).toBe('Unable to read the summary')
       b.events.mockResolvedValueOnce({ ok: false, error: new RemoteError('gateway/internal', 'offline', {}) })
-      expect(await row.openCompaction(42, signal)).toBe('无法读取摘要')
+      expect(await row.openCompaction(42, signal)).toBe('Unable to read the summary')
       b.events.mockResolvedValueOnce({ ok: true, value: { cursor: 42, hasMore: false, records: [] } })
-      expect(await row.openCompaction(42, signal)).toContain('摘要不可用')
+      expect(await row.openCompaction(42, signal)).toContain('Summary unavailable')
       expect(await row.openCompaction(42, AbortSignal.abort())).toBeNull()
       const pending = new AbortController()
       b.events.mockImplementationOnce(async () => {

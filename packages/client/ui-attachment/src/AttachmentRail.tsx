@@ -3,9 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import css from './AttachmentRail.module.css'
 
 /** One ordered draft attachment rendered by the rail owner. */

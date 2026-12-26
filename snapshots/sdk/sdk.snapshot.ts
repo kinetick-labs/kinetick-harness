@@ -9,64 +9,17 @@
  * fixtures and rewrites expected outputs.
  */
 
-import { existsSync } from 'node:fs'
-import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
-import { basename, delimiter, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { describe, expect, it } from 'vitest'
-import {
-  assertPersistedSessionVersion,
-  assertSessionFixtureVersion,
-  captureExpectedWorkspaceSnapshot,
-  captureWorkspaceSnapshot,
-  normalizeSessionFormatMetadata,
-  normalizeSessionLog,
-  normalizeSessionSnapshots,
-  normalizeStdout,
-  normalizedHeaders,
-  normalizedSystemPrompts,
-  normalizedToolSchemas,
-  parseSnapshotManifest,
-  parseToolSchemasSnapshot,
-  redactSessionSnapshotIds,
-  refreshFixtureReplacements,
-  reconcileCatalogCreationTimes,
-  REPLAY_CREDENTIAL_ENV,
-  restorePinnedToolSchemas,
-  scrubModelRequestBulk,
-  scrubSessionSnapshot,
-  scrubSystemPrompts,
-  sessionFixtureName,
-  systemPromptPrecedesRequests,
-  sessionFixtureNames,
-  sessionHeaderVersion,
-  writerSnapshotName,
-  stabilizeFixtureMessageIds,
-  stabilizeRefreshLog,
-  tokenizeSessionFixtureCwd,
-  writesCurrentSessionFixtures,
-  materializeProfilePatch,
-  formatSystemPromptSnapshot,
-  formatToolSchemasSnapshot,
-  latestPersistedSessionPaths,
-  type HarvestedLog,
-  type NormalizeContext,
-  type SnapshotManifest,
-  type WorkspaceSnapshotEntry,
-} from '@kinetick-labs/kh-session-snapshot'
-import {
-  KinetickHarness,
-  type HarnessNotification,
-  type NotificationSubscription,
-  type RunResult,
-  type SdkPromptContentBlock,
-  type SdkUserQuestionRequest,
-  type SdkUserQuestionResult,
-} from '@kinetick-labs/kh-sdk-client'
-import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
-import { deriveReplayScript, parseSessionLog } from '@kinetick-labs/kh-llm-replay'
-import { startHttpMcpFixture } from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
+import {existsSync} from 'node:fs'
+import {cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {basename, delimiter, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {describe, expect, it} from 'vitest'
+import {assertPersistedSessionVersion, assertSessionFixtureVersion, captureExpectedWorkspaceSnapshot, captureWorkspaceSnapshot, normalizeSessionFormatMetadata, normalizeSessionLog, normalizeSessionSnapshots, normalizeStdout, normalizedHeaders, normalizedSystemPrompts, normalizedToolSchemas, parseSnapshotManifest, parseToolSchemasSnapshot, redactSessionSnapshotIds, refreshFixtureReplacements, reconcileCatalogCreationTimes, REPLAY_CREDENTIAL_ENV, restorePinnedToolSchemas, scrubModelRequestBulk, scrubSessionSnapshot, scrubSystemPrompts, sessionFixtureName, systemPromptPrecedesRequests, sessionFixtureNames, sessionHeaderVersion, writerSnapshotName, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd, writesCurrentSessionFixtures, materializeProfilePatch, formatSystemPromptSnapshot, formatToolSchemasSnapshot, latestPersistedSessionPaths, type HarvestedLog, type NormalizeContext, type SnapshotManifest, type WorkspaceSnapshotEntry} from '@kinetick-labs/kh-session-snapshot'
+import {KinetickHarness, type HarnessNotification, type NotificationSubscription, type RunResult, type SdkPromptContentBlock, type SdkUserQuestionRequest, type SdkUserQuestionResult} from '@kinetick-labs/kh-sdk-client'
+import {SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
+import {deriveReplayScript, parseSessionLog} from '@kinetick-labs/kh-llm-replay'
+import {startHttpMcpFixture} from '../../packages/mcp/mcp-client/tests/http-fixture.ts'
 
 const corpusRoot = fileURLToPath(new URL('../', import.meta.url))
 

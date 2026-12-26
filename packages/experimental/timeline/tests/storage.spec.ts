@@ -123,11 +123,11 @@ describe('public Timeline storage', () => {
       const { signal } = new AbortController()
       const planning = async () => (await f.ctx.systemPrompt.assemble({ scope: f.agent }))
         .sections.find(section => section.name === 'timeline:planning')?.text
-      expect(await rpc(TIMELINE_LOCALE, 'zh-CN', signal, owner)).toEqual({ ok: true, value: null })
-      expect(await planning()).toContain('discussion replies in 简体中文')
+      expect(await rpc(TIMELINE_LOCALE, 'en', signal, owner)).toEqual({ ok: true, value: null })
+      expect(await planning()).toContain('discussion replies in English.')
       expect(await rpc(TIMELINE_LOCALE, 'fr', signal, viewer)).toMatchObject({ ok: false, error: { code: 'timeline/forbidden' } })
       expect(await rpc(TIMELINE_LOCALE, 'invalid', signal, owner)).toMatchObject({ ok: false, error: { code: 'timeline/request-failed' } })
-      expect(await planning()).toContain('discussion replies in 简体中文')
+      expect(await planning()).toContain('discussion replies in English.')
       f.ctx.provide('settings', { describe: () => [{ ns: 'locale', value: { preference: 'fr' } }] } as never)
       expect(await planning()).toContain('discussion replies in Français')
       expect(await rpc(TIMELINE_EDIT, input, signal, owner)).toMatchObject({ ok: true, value: { removed: false } })
@@ -195,9 +195,9 @@ describe('public Timeline storage', () => {
     const f = await fixture()
     const session = f.agent.session
     const change = tree(session)
-    change.tree.tasks = patchTasks([], Array.from({ length: 180 }, (_, index) => ({
-      id: taskId.parse(`task-${index}`), title: `Task ${index}`, details: '测'.repeat(4000),
-    })), 1, 180)
+    change.tree.tasks = patchTasks([], Array.from({ length: 600 }, (_, index) => ({
+      id: taskId.parse(`task-${index}`), title: `Task ${index}`, details: 'x'.repeat(4000),
+    })), 1, 600)
     await expect(f.ctx.timeline.append(session, 'plugin:timeline/tree', change))
       .rejects.toMatchObject({ code: 'TIMELINE_INVALID_ARGUMENT' })
     expect(f.records).toEqual([])

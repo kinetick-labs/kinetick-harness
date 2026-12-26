@@ -1,15 +1,15 @@
 /** Required budgets for listing, searching, and forking Sessions in corpora with the measured local length distribution. */
 
-import { mkdtemp, rm } from 'node:fs/promises'
-import { availableParallelism, cpus, tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { performance } from 'node:perf_hooks'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { PERFORMANCE_BUDGET_HEADROOM } from '../support/calibration.ts'
-import { recordPeakMemory, recordTimings, type BenchmarkCase, type Timing } from '../support/scaling-report.ts'
-import { anchorShape, ANCHOR_COUNT, sessionShape } from './corpus-shape.ts'
-import { subagentRank } from './synthetic-corpus.ts'
+import {mkdtemp, rm} from 'node:fs/promises'
+import {availableParallelism, cpus, tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {performance} from 'node:perf_hooks'
+import {afterAll, beforeAll, describe, expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {PERFORMANCE_BUDGET_HEADROOM} from '../support/calibration.ts'
+import {recordPeakMemory, recordTimings, type BenchmarkCase, type Timing} from '../support/scaling-report.ts'
+import {anchorShape, ANCHOR_COUNT, sessionShape} from './corpus-shape.ts'
+import {subagentRank} from './synthetic-corpus.ts'
 import type {
   AnchorsReport,
   ForkReport,

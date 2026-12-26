@@ -1,9 +1,9 @@
-import { fileURLToPath } from 'node:url'
-import { basename } from 'node:path'
-import { createReadStream } from 'node:fs'
-import { Readable } from 'node:stream'
-import { fileTypeFromStream } from 'file-type'
-import { contentType } from 'mime-types'
+import {fileURLToPath} from 'node:url'
+import {basename} from 'node:path'
+import {createReadStream} from 'node:fs'
+import {Readable} from 'node:stream'
+import {fileTypeFromStream} from 'file-type'
+import {contentType} from 'mime-types'
 
 namespace fetchFile {
   export interface Options {

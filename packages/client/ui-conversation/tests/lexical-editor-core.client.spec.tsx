@@ -8,33 +8,22 @@
 import { describe, expect, it } from 'vitest'
 import { createHeadlessEditor } from '@lexical/headless'
 import type { LexicalEditor, NodeKey, ParagraphNode } from 'lexical'
-import {
-  $createLineBreakNode, $createParagraphNode, $createTextNode, $getRoot, $getSelection,
-  $isTextNode, $setSelection,
-} from 'lexical'
+import { $createLineBreakNode, $createParagraphNode, $createTextNode, $getRoot, $getSelection, $isTextNode, $setSelection } from 'lexical'
 import type { ReferenceInsert } from '../src/client/contract/draft-editor.ts'
 import type { CommandClaim } from '../src/client/contract/input.ts'
-import {
-  $createReferenceChipNode, $isReferenceChipNode, ReferenceChipNode,
-} from '../src/client/input/editor/chip-node.tsx'
-import {
-  $createCommandChipNode, $isCommandChipNode, CommandChipNode, registerCommandChipSeat,
-} from '../src/client/input/editor/command-chip-node.tsx'
+import { $createReferenceChipNode, $isReferenceChipNode, ReferenceChipNode } from '../src/client/input/editor/chip-node.tsx'
+import { $createCommandChipNode, $isCommandChipNode, CommandChipNode, registerCommandChipSeat } from '../src/client/input/editor/command-chip-node.tsx'
 import { TextRefNode } from '../src/client/input/editor/text-ref.ts'
 import type { SerializedReferenceChipNode } from '../src/client/input/editor/chip-node.tsx'
-import {
-  $composerLayout, $detectOffsetOfPoint, $projectComposer, ATOMIC_CHAR,
-} from '../src/client/input/editor/projection.ts'
-import {
-  $replaceDetectSpanWithNodes, $replaceDetectSpanWithText,
-} from '../src/client/input/editor/span-map.ts'
+import { $composerLayout, $detectOffsetOfPoint, $projectComposer, ATOMIC_CHAR } from '../src/client/input/editor/projection.ts'
+import { $replaceDetectSpanWithNodes, $replaceDetectSpanWithText } from '../src/client/input/editor/span-map.ts'
 
 const SESSION_REF: ReferenceInsert = {
   source: 'session-reference',
   ref: 'session-a',
-  label: '随意回复不调用工具',
+  label: 'casuallyReplynotCallsTool',
   appearance: 'session',
-  clipboardText: '@session:随意回复不调用工具',
+  clipboardText: '@session:casuallyReplynotCallsTool',
 }
 
 const SKILL_REF: ReferenceInsert = {
@@ -85,9 +74,9 @@ describe('ReferenceChipNode', () => {
       const chip = $createReferenceChipNode(SESSION_REF)
       expect(chip.getSource()).toBe('session-reference')
       expect(chip.getReference()).toBe('session-a')
-      expect(chip.getLabel()).toBe('随意回复不调用工具')
+      expect(chip.getLabel()).toBe('casuallyReplynotCallsTool')
       expect(chip.getAppearance()).toBe('session')
-      expect(chip.getTextContent()).toBe('@session:随意回复不调用工具')
+      expect(chip.getTextContent()).toBe('@session:casuallyReplynotCallsTool')
       expect(chip.isInvalid()).toBe(false)
       expect(chip.isInline()).toBe(true)
       expect(chip.isKeyboardSelectable()).toBe(false)
@@ -175,7 +164,7 @@ describe('$projectComposer', () => {
     editor.read(() => {
       const projection = $projectComposer(idAssigner())
       expect(projection.detectText).toBe(`ask ${ATOMIC_CHAR} now`)
-      expect(projection.clipboardText).toBe('ask @session:随意回复不调用工具 now')
+      expect(projection.clipboardText).toBe('ask @session:casuallyReplynotCallsTool now')
       expect(projection.occurrences).toHaveLength(1)
       const occurrence = projection.occurrences[0]
       expect(occurrence).toMatchObject({

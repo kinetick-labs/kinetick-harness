@@ -1,17 +1,7 @@
 import { memoryContext } from './context.ts'
 import { fixtureRestored, fixtureSession } from './fixtures.ts'
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  type OptionalSessionSeq,
-  type SessionLogOffset as SessionLogOffsetType,
-  type SessionHeader,
-  type SessionSeq as SessionSeqType,
-  type SessionSeqCursor,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, type SessionLogOffset as SessionLogOffsetType, SessionSeq, type SessionSeq as SessionSeqType, type OptionalSessionSeq, type SessionHeader, type SessionSeqCursor } from '@kinetick-labs/kh-session'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 describe('Session log positions', () => {

@@ -8,22 +8,10 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  fixtureContext,
-  normalizeSessionSnapshot,
-  normalizeSessionSnapshots,
-  REPLAY_CREDENTIAL_ENV,
-  type NormalizeContext,
-} from '@kinetick-labs/kh-session-snapshot'
+import { fixtureContext, normalizeSessionSnapshot, normalizeSessionSnapshots, REPLAY_CREDENTIAL_ENV, type NormalizeContext } from '@kinetick-labs/kh-session-snapshot'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
 import { createMessage, createUserMessage } from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionSeq,
-  type SessionEvent,
-  type SessionHeader,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { logPath } from '../../../../../../packages/session/session-persistence-jsonl/src/format.ts'
 import { renderAgentInstructions } from '@kinetick-labs/kh-agent-instructions'

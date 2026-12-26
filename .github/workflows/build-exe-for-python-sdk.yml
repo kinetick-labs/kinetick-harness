@@ -150,6 +150,11 @@ jobs:
     needs: [plan, sdk-wheel]
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
+    env:
+      # GitHub Actions refuses `secrets` in step `if` expressions. Publish the secret's presence as a
+      # job-wide string so the live API steps can skip when it is absent (for example in a fork that
+      # has no DEEPSEEK_API_KEY_EXTERNAL) and stay active wherever a key is configured.
+      REAL_API_KEY_CONFIGURED: ${{ secrets.DEEPSEEK_API_KEY_EXTERNAL != '' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -317,7 +322,8 @@ jobs:
 
       - name: Preflight installed-wheel real API test
         if: >-
-          inputs.ci
+          env.REAL_API_KEY_CONFIGURED == 'true'
+          && inputs.ci
           && (github.event_name != 'pull_request'
               || !(github.event.pull_request.head.repo.fork
                    || github.event.pull_request.user.login == 'dependabot[bot]'))
@@ -332,7 +338,8 @@ jobs:
 
       - name: Run installed-wheel real API black-box test
         if: >-
-          inputs.ci
+          env.REAL_API_KEY_CONFIGURED == 'true'
+          && inputs.ci
           && runner.os != 'Windows'
           && (github.event_name != 'pull_request'
               || !(github.event.pull_request.head.repo.fork

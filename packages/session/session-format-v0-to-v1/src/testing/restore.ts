@@ -7,10 +7,7 @@ import type {
 import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec } from '../codec.ts'
 import { sessionFormatV0ToV1 } from '../migration.ts'
 import { assertReleasedV1Header } from '../validation.ts'
-import {
-  assertReleasedV1Artifact,
-  assertReleasedV1MigrationSource,
-} from './validation.ts'
+import { assertReleasedV1Artifact, assertReleasedV1MigrationSource } from './validation.ts'
 
 const unusedEncoder: SessionFormatCurrentEncoder = {
   /* v8 ignore next -- this restore-only test facade never encodes a header. */

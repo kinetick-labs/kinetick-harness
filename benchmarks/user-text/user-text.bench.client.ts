@@ -1,10 +1,10 @@
 /** Required time and allocation budgets for sent-user-text evaluation with the credential matcher. */
 
-import { join } from 'node:path'
-import { beforeAll, describe, expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { ciTimeBudget, PERFORMANCE_BUDGET_HEADROOM } from '../support/calibration.ts'
-import { recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
+import {join} from 'node:path'
+import {beforeAll, describe, expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {ciTimeBudget, PERFORMANCE_BUDGET_HEADROOM} from '../support/calibration.ts'
+import {recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
 import type {
   UserTextAllocationReport, UserTextTimeReport, UserTextWorkloadAllocation, UserTextWorkloadTiming,
 } from './user-text.worker.client.ts'

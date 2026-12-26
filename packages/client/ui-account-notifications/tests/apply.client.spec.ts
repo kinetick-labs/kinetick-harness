@@ -266,7 +266,7 @@ it('refreshes consumed notification content on a locale change without reading t
   const id = '4c1b0000-0000-4000-8000-000000000000'
   c.mock.remote.account.getNotifications.mockResolvedValue(ok(bonus(id)))
   c.mock.remote.account.reportNotificationEvent.mockResolvedValue(ok(true))
-  c.mock.remote.account.getNotificationContent.mockResolvedValue(ok(notification(id, { title: '公告', body: '新的中文内容' })))
+  c.mock.remote.account.getNotificationContent.mockResolvedValue(ok(notification(id, { title: 'Announcement', body: 'newChineseContent' })))
   c.mock.streams.push('account/watch', { type: 'snapshot', state: stored })
   await vi.waitFor(() => { expect(notificationOperations(c).hooks.notices.getSnapshot()?.[0]?.id).toBe(id) })
   notificationOperations(c).shown(id as AccountNotificationId)
@@ -276,8 +276,8 @@ it('refreshes consumed notification content on a locale change without reading t
     ns: 'locale', autoGenerate: false, schema: { type: 'object' }, value: { preference: 'zh' },
     applies: 'live', secrets: [], revision: 1,
   }))
-  if (!c.ctx.locale.getLocale().locales.some(l => l.id === 'zh')) c.ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); c.ctx.locale.setLocale('zh')
-  await vi.waitFor(() => { expect(notificationOperations(c).hooks.notices.getSnapshot()?.[0]?.body).toBe('新的中文内容') })
+  if (!c.ctx.locale.getLocale().locales.some(l => l.id === 'zh')) c.ctx.locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); c.ctx.locale.setLocale('zh')
+  await vi.waitFor(() => { expect(notificationOperations(c).hooks.notices.getSnapshot()?.[0]?.body).toBe('newChineseContent') })
   expect(c.mock.remote.account.getNotificationContent).toHaveBeenCalledWith( id, expect.objectContaining({ locale: 'zh' }))
   expect(c.mock.remote.account.getNotifications).toHaveBeenCalledTimes(reads)
   expect(c.mock.remote.account.reportNotificationEvent).toHaveBeenCalledTimes(1)
@@ -295,7 +295,7 @@ it('retains notification content when the localization RPC is refused', async ({
     ns: 'locale', autoGenerate: false, schema: { type: 'object' }, value: { preference: 'zh' },
     applies: 'live', secrets: [], revision: 1,
   }))
-  if (!c.ctx.locale.getLocale().locales.some(l => l.id === 'zh')) c.ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); c.ctx.locale.setLocale('zh')
+  if (!c.ctx.locale.getLocale().locales.some(l => l.id === 'zh')) c.ctx.locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); c.ctx.locale.setLocale('zh')
   await vi.waitFor(() => { expect(output).toHaveBeenCalledWith('[deepseek-account] notification content read failed') })
   expect(notificationOperations(c).hooks.notices.getSnapshot()?.[0]?.body).toBe('Awarded 5.00')
 }, 60_000)

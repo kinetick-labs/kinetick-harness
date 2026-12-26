@@ -6,9 +6,7 @@
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type { LocalizedText } from '@kinetick-labs/kh-package-manifest'
-import {
-  type BoundActions, type LocaleDictOf, type LocaleNamespaceMap, type Translate, type TranslateNS,
-} from '@kinetick-labs/kh-client-ui-slots/client'
+import { type BoundActions, type LocaleDictOf, type LocaleNamespaceMap, type Translate, type TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: the ctx.configForms Context merge and the settings slot types.
 // Cross-plugin collaboration goes through the service, never a value import
 // (client bundle purity gate).

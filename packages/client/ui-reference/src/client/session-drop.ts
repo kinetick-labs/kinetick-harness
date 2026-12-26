@@ -7,10 +7,7 @@ import type { SessionDragType } from '@kinetick-labs/kh-client-ui-workspace/clie
 import { formatSessionReferenceMention } from '@kinetick-labs/kh-session-reference/grammar'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { NS, type ReferenceKey } from './locales.ts'
-import {
-  ComposerDrop, SessionDropZone,
-  type ComposerDropInjected, type SessionDrag, type SessionDropTarget, type SessionDropZoneInjected,
-} from './SessionDrop.tsx'
+import { ComposerDrop, SessionDropZone, type ComposerDropInjected, type SessionDrag, type SessionDropTarget, type SessionDropZoneInjected } from './SessionDrop.tsx'
 
 /** Drag data type the Session list sets to a dragged row's Session id. */
 const SESSION_DRAG_TYPE: SessionDragType = 'application/x-kh-session'

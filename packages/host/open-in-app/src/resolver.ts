@@ -16,14 +16,9 @@ import { spawn } from 'node:child_process'
 import { readdir, readFile, stat } from 'node:fs/promises'
 import { homedir, platform as osPlatform } from 'node:os'
 import { dirname, isAbsolute, join } from 'node:path'
-import {
-  canOpenNativePath, openNativePath, runNativeCommand, desktopEntryFields, desktopDataDirectories, type NativeCommandRunner,
-} from '@kinetick-labs/kh-native-command'
+import { canOpenNativePath, openNativePath, runNativeCommand, desktopEntryFields, desktopDataDirectories, type NativeCommandRunner } from '@kinetick-labs/kh-native-command'
 import { scrubbedParentEnv } from '@kinetick-labs/kh-subprocess'
-import {
-  OPEN_IN_APP_CATALOG, PATH_TOKEN,
-  type OpenInAppApp, type OpenInAppLaunch, type OpenInAppLocator, type OpenInAppPlatformSpec,
-} from './catalog.ts'
+import { OPEN_IN_APP_CATALOG, PATH_TOKEN, type OpenInAppApp, type OpenInAppLaunch, type OpenInAppLocator, type OpenInAppPlatformSpec } from './catalog.ts'
 
 /** Where this host holds one resolved application's icon pixels. */
 export type OpenInAppIconSource =
@@ -271,7 +266,7 @@ const UNINSTALL_ROOTS = [
  * Parse `reg.exe query <root> /s` output into per-subkey string values.
  * `reg.exe` prints one key path line per subkey followed by indented value
  * lines; the value-name/type/data columns are matched by the `REG_*` type
- * token because the default-value marker localizes (`(Default)`, `(默认)`).
+ * token because the default-value marker localizes (`(Default)`, `(Default)`).
  * @param dump - raw `reg.exe` stdout.
  * @returns subkey path to its `REG_SZ`/`REG_EXPAND_SZ` values by value name
  *   (the default value under the name `(Default)` regardless of locale).

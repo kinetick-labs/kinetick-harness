@@ -113,9 +113,9 @@ describe('RepositoryCleaner', () => {
 
     await new RepositoryCleaner(root).clean()
 
-    expect(readdirSync(join(hoisted, '@deepseek-ai'))).toEqual(['kh-live'])
-    expect(readdirSync(hoisted)).toEqual(['@deepseek-ai'])
-    expect(readdirSync(join(root, 'node_modules/@deepseek-ai'))).toEqual([])
+    expect(readdirSync(join(hoisted, '@kinetick-labs'))).toEqual(['kh-live'])
+    expect(readdirSync(hoisted)).toEqual(['@kinetick-labs'])
+    expect(readdirSync(join(root, 'node_modules/@kinetick-labs'))).toEqual([])
     expect(existsSync(join(hoisted, '@kinetick-labs/kh-live/package.json'))).toBe(true)
   })
 

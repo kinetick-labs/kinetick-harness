@@ -1,14 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  collectPackageAliases,
-  collectPackageNames,
-  mappedSpecifiers,
-  renderAliases,
-  uncoveredPackages,
-  writeRegion,
-} from './gen-tsconfig-paths.ts'
+import { collectPackageAliases, collectPackageNames, mappedSpecifiers, renderAliases, uncoveredPackages, writeRegion } from './gen-tsconfig-paths.ts'
 
 const root = resolve(import.meta.dirname, '..')
 

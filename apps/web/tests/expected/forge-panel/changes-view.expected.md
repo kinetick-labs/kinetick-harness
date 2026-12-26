@@ -1,78 +1,78 @@
-- img "变更请求状态：需要处理"
+- img "Change requestsStatus：Needs attention"
 - text: "Add the pull request panel #7"
-- button "状态"
-- button "查看的提交：全部提交": 全部提交
-- button "提交评审"
-- button "在 GitHub 中打开"
-- button "全部 2 个文件"
-- button "分层透镜：全部": 全部
-- switch "隐藏测试文件"
-- progressbar "已审阅的文件": 已审阅 0 / 2
+- button "Status"
+- button "Inspect Commit: All commits": All commits
+- button "Submit review"
+- button "On GitHub MediumOpen"
+- button "All 2 files"
+- button "Review layer：All": All
+- switch "Hide test files"
+- progressbar "Viewed files": Viewed 0 / 2
 - text: +4 −2
-- button "刷新变更"
-- button "全部折叠"
-- button "左右对比" [pressed]
-- button "自动换行" [pressed]
-- region "全部 2 个文件":
-  - button "收起 panel.md" [expanded]
-  - text: docs/panel.md 新文件 +2 −0
-  - checkbox "将 panel.md 标记为已审阅"
-  - button "panel.md 的更多操作"
-  - button "选择第 R1 行": "1"
+- button "Refresh changes"
+- button "Collapse all"
+- button "Side by side" [pressed]
+- button "Wrap lines" [pressed]
+- region "All 2 files":
+  - button "Collapse panel.md" [expanded]
+  - text: docs/panel.md New file +2 −0
+  - checkbox "Mark panel.md as Viewed"
+  - button "More actions for panel.md"
+  - button "Select R1 lines": "1"
   - text: "+ # Panel"
-  - button "选择第 R2 行": "2"
+  - button "Select R2 lines": "2"
   - text: + Shows the change requests of a Session.
-  - button "收起 panel.ts" [expanded]
+  - button "Collapse panel.ts" [expanded]
   - text: src/panel.ts +2 −2
-  - checkbox "将 panel.ts 标记为已审阅"
-  - button "panel.ts 的更多操作"
-  - button "选择第 L1 行": "1"
+  - checkbox "Mark panel.ts as Viewed"
+  - button "panel.ts's More actions"
+  - button "Select L1 lines": "1"
   - text: export const n1 = 1
-  - button "选择第 R1 行": "1"
+  - button "Select R1 lines": "1"
   - text: export const n1 = 1
-  - button "选择第 L2 行": "2"
+  - button "Select L2 lines": "2"
   - text: export const n2 = 2
-  - button "选择第 R2 行": "2"
+  - button "Select R2 lines": "2"
   - text: export const n2 = 'two'
-  - button "选择第 L3 行": "3"
+  - button "Select L3 lines": "3"
   - text: export const n3 = 3
-  - button "选择第 R3 行": "3"
+  - button "Select R3 lines": "3"
   - text: export const n3 = 3
-  - button "选择第 L4 行": "4"
+  - button "Select L4 lines": "4"
   - text: export const n4 = 4
-  - button "选择第 R4 行": "4"
+  - button "Select R4 lines": "4"
   - text: export const n4 = 4
-  - button "选择第 L5 行": "5"
+  - button "Select L5 lines": "5"
   - text: export const n5 = 5
-  - button "选择第 R5 行": "5"
+  - button "Select R5 lines": "5"
   - text: export const n5 = 5
-  - button "6 行未变更"
-  - button "选择第 L12 行": "12"
+  - button "6 lines unchanged"
+  - button "Select L12 lines": "12"
   - text: export const n12 = 12
-  - button "选择第 R12 行": "12"
+  - button "Select R12 lines": "12"
   - text: export const n12 = 12
-  - button "选择第 L13 行": "13"
+  - button "Select L13 lines": "13"
   - text: export const n13 = 13
-  - button "选择第 R13 行": "13"
+  - button "Select R13 lines": "13"
   - text: export const n13 = 13
-  - button "选择第 L14 行": "14"
+  - button "Select L14 lines": "14"
   - text: export const n14 = 14
-  - button "选择第 R14 行": "14"
+  - button "Select R14 lines": "14"
   - text: export const n14 = 14
-  - button "选择第 L15 行": "15"
+  - button "Select L15 lines": "15"
   - text: export const n15 = 15
-  - button "选择第 R15 行": "15"
+  - button "Select R15 lines": "15"
   - text: export const n15 = 'fifteen'
-  - button "选择第 L16 行": "16"
+  - button "Select L16 lines": "16"
   - text: export const n16 = 16
-  - button "选择第 R16 行": "16"
+  - button "Select R16 lines": "16"
   - text: export const n16 = 16
-  - button "选择第 L17 行": "17"
+  - button "Select L17 lines": "17"
   - text: export const n17 = 17
-  - button "选择第 R17 行": "17"
+  - button "Select R17 lines": "17"
   - text: export const n17 = 17
-  - button "选择第 L18 行": "18"
+  - button "Select L18 lines": "18"
   - text: export const n18 = 18
-  - button "选择第 R18 行": "18"
+  - button "Select R18 lines": "18"
   - text: export const n18 = 18
-  - button "其余未变更的行"
+  - button "Remaining unchanged lines"

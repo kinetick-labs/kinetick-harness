@@ -1,25 +1,16 @@
 // CSS table sizing and native overflow require a browser. The keyless Session
 // fixture covers fitting, wrapping, and scrolling tables; its golden records
 // relative geometry rather than platform-specific pixel widths.
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Browser, Page } from 'playwright'
 import { chromium, webkit } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { createMessage, createUserMessage } from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { openSyntheticSession } from './synthetic-session.ts'
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  assertFixtureInventory,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/markdown-wide-table', import.meta.url))
@@ -53,7 +44,7 @@ const PROSE = 'Markdown tables exercise the wide-table layout rules.'
 const SENTENCE = 'This cell carries one full sentence so the unwrapped table is far wider than the message column.'
 /** Unbroken path-like token (no scheme, so GFM does not autolink it and no anchor joins the tab order). */
 const LONG_TOKEN = 'workspace/kinetick-harness/packages/client/ui-primitives/src/client/markdown/render.tsx/'.repeat(3)
-const CJK_SENTENCE = '这个单元格包含一段较长的中文说明，用来验证长内容在窄列宽下按最小可读宽度换行而不是把列压缩到无法阅读。'
+const CJK_SENTENCE = 'this cell containsMonlonger paragraphsChineseInstructions, To verify longContentin narrowcolumnminimum readable width under wideWrapbut notYesPutcolumnCompactionarriveNoneread.'
 
 /** The assistant markdown includes fitting and overflowing wide tables. */
 function tablesMarkdown(): string {
@@ -344,7 +335,10 @@ describe('web e2e: Markdown tables wrap before scrolling inside the message colu
     expect(tripwire.pageErrors).toEqual([])
   }, 120_000)
 
-  it.each(['chromium', 'webkit'] as const)('keeps wide tables horizontally scrollable without hover in %s', async (engine) => {
+  for (const engine of ['chromium', 'webkit'] as const) {
+    // Environment-only: hosts without Playwright WebKit installed skip the WebKit leg.
+    const register = engine === 'webkit' && !existsSync(webkit.executablePath()) ? it.skip : it
+    register(`keeps wide tables horizontally scrollable without hover in ${engine}`, async () => {
     const touchBrowser = await ({ chromium, webkit })[engine].launch()
     onTestFinished(() => touchBrowser.close())
     // Mobile WebKit has no wheel driver; touch emulation also disables hover in its desktop viewport.
@@ -384,7 +378,8 @@ describe('web e2e: Markdown tables wrap before scrolling inside the message colu
     expect(await touchPage.locator('[data-conversation-scroll]').evaluate(element => element.scrollLeft)).toBe(0)
     expect(await touchPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
     expect(touchConsole.pageErrors).toEqual([])
-  })
+  }, 120_000)
+  }
 
   it('keeps the wide table natively scrollable without changing its height on hover', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-markdown-wide-table-scrollbar'))

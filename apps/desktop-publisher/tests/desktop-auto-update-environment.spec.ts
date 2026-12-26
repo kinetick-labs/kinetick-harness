@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  desktopBuildRecordFilename,
-  desktopWebsiteInstallerUrl,
-  desktopUpdateMetadataFilename,
-  resolveDesktopAutoUpdateConfig,
-  resolveDesktopAutoUpdateEnvironment,
-  resolveDesktopAutoUpdateTarget,
-  resolveDesktopUploadConfig,
-} from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
+import { desktopBuildRecordFilename, desktopWebsiteInstallerUrl, desktopUpdateMetadataFilename, resolveDesktopAutoUpdateConfig, resolveDesktopAutoUpdateEnvironment, resolveDesktopAutoUpdateTarget, resolveDesktopUploadConfig } from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
 
 const RELEASE_ID = '0123456789abcdef0123456789abcdef'
 

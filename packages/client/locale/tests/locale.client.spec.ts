@@ -17,7 +17,7 @@ const make = (host?: StubConfigForm<LocaleSettings>): {
 
 /** Register Simplified Chinese. The shipped catalog is English only. */
 function registerZh(svc: LocaleRuntime): void {
-  svc.addLanguage({ id: 'zh', label: '中文', fallback: 'en' })
+  svc.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' })
 }
 
 /**
@@ -44,11 +44,11 @@ describe('LocaleRuntime', () => {
   it('translates through the active-locale -> en -> key chain', () => {
     const { svc } = make()
     registerZh(svc)
-    svc.register('ns', 'zh', { hello: '你好' })
+    svc.register('ns', 'zh', { hello: 'Hello!!' })
     svc.register('ns', 'en', { hello: 'Hello', onlyEn: 'English only' })
     const t = svc.bind('ns')
     expect(svc.getLocale().active).toBe('zh')
-    expect(t('hello')).toBe('你好')
+    expect(t('hello')).toBe('Hello!!')
     // The active locale misses this key; the en fallback supplies it.
     expect(t('onlyEn')).toBe('English only')
     svc.setLocale('en')
@@ -61,11 +61,11 @@ describe('LocaleRuntime', () => {
     registerZh(svc)
     // The shipped common pair is registered by apply; the bench registers it
     // directly to pin the production chain: ns -> common -> en -> key.
-    svc.register('common', 'zh', { retry: '重试' })
+    svc.register('common', 'zh', { retry: 'Retry' })
     svc.register('common', 'en', { retry: 'Retry' })
     svc.register('ns', 'en', { own: 'Own' })
     const t = svc.bind('ns')
-    expect(t('retry')).toBe('重试')
+    expect(t('retry')).toBe('Retry')
     // zh is active and `ns` has no zh dictionary at all: the en fallback answers.
     expect(t('own')).toBe('Own')
     svc.setLocale('en')
@@ -80,10 +80,10 @@ describe('LocaleRuntime', () => {
   it('interpolates {name} params and leaves unknown placeholders intact', () => {
     const { svc } = make()
     registerZh(svc)
-    svc.register('ns', 'zh', { greet: '你好，{name}！第 {n} 次', partial: '{known} 与 {unknown}' })
+    svc.register('ns', 'zh', { greet: 'Hello {name}! Time {n}', partial: '{known} and {unknown}' })
     const t = svc.bind('ns')
-    expect(t('greet', { name: '世界', n: 2 })).toBe('你好，世界！第 2 次')
-    expect(t('partial', { known: 'A' })).toBe('A 与 {unknown}')
+    expect(t('greet', { name: 'world', n: 2 })).toBe('Hello world! Time 2')
+    expect(t('partial', { known: 'A' })).toBe('A and {unknown}')
   })
 
   it('bind returns a stable per-namespace function identity', () => {
@@ -114,7 +114,7 @@ describe('LocaleRuntime', () => {
     const r0 = svc.getSnapshot().revision
     svc.register('ns', 'zh', { k: 'v' })
     expect(svc.getSnapshot().revision).toBe(r0 + 1)
-    svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+    svc.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
     svc.setLocale('ja')
     expect(seen).toEqual([r0 + 1, r0 + 2, r0 + 3])
     off()
@@ -129,7 +129,7 @@ describe('LocaleRuntime', () => {
       const seen: number[] = []
       svc.subscribe(() => { throw new Error('boom') })
       svc.subscribe(() => { seen.push(svc.getSnapshot().revision) })
-      svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      svc.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
       expect(seen).toEqual([1])
       expect(spy).toHaveBeenCalledOnce()
     } finally {
@@ -197,8 +197,8 @@ describe('LocaleRuntime', () => {
     const { svc, events } = make(host)
     svc.register('ns', 'en', { hello: 'Hello' })
     svc.register('ns', 'JA', { hello: 'こんにちは' })
-    const dispose = svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'EN' })
-    expect(svc.getLocale().locales).toContainEqual({ id: 'ja', label: '日本語', fallback: 'en' })
+    const dispose = svc.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'EN' })
+    expect(svc.getLocale().locales).toContainEqual({ id: 'ja', label: 'Japanese', fallback: 'en' })
 
     svc.setLocale('JA')
     expect(svc.getLocale().active).toBe('ja')
@@ -218,7 +218,7 @@ describe('LocaleRuntime', () => {
   it('uses fallback copy until a language dictionary registers later', () => {
     const { svc } = make()
     svc.register('ns', 'en', { hello: 'Hello' })
-    svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+    svc.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
     svc.setLocale('ja')
     expect(svc.bind('ns')('hello')).toBe('Hello')
 
@@ -292,7 +292,7 @@ describe('LocaleRuntime', () => {
     host.publish({ status: 'ready', value: { preference: 'ja' }, revision: 1, writable: true })
     expect(svc.getLocale().active).toBe('en')
 
-    svc.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+    svc.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
     expect(svc.getLocale().active).toBe('ja')
     expect(events.map(snapshot => snapshot.active)).toEqual(['ja'])
     expect(host.set).not.toHaveBeenCalled()
@@ -367,7 +367,7 @@ describe('LocaleRuntime', () => {
     const { svc } = make()
     expect(svc.getLocale().active).toBe('en')
     registerZh(svc)
-    if (!svc.getLocale().locales.some(l => l.id === 'zh')) svc.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); svc.setLocale('zh')
+    if (!svc.getLocale().locales.some(l => l.id === 'zh')) svc.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); svc.setLocale('zh')
     expect(svc.getLocale().active).toBe('zh')
   })
 
@@ -375,7 +375,7 @@ describe('LocaleRuntime', () => {
     stubLanguages('en-US')
     const { svc } = make()
     registerZh(svc)
-    if (!svc.getLocale().locales.some(l => l.id === 'zh')) svc.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); svc.setLocale('zh')
+    if (!svc.getLocale().locales.some(l => l.id === 'zh')) svc.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); svc.setLocale('zh')
     expect(svc.getLocale().active).toBe('zh')
   })
 
@@ -391,12 +391,12 @@ describe('LocaleRuntime', () => {
     registerZh(svc)
     svc.register('ns', 'zh', {})
     svc.register('ns', 'en', { onlyEn: 'English only' })
-    if (!svc.getLocale().locales.some(l => l.id === 'zh')) svc.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); svc.setLocale('zh')
+    if (!svc.getLocale().locales.some(l => l.id === 'zh')) svc.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); svc.setLocale('zh')
     expect(svc.getLocale().active).toBe('zh')
     expect(svc.bind('ns')('onlyEn')).toBe('English only')
     // The reverse no longer resolves: a zh-only key is unreachable from en, so
     // the key itself surfaces (fail loud) rather than silently rendering zh.
-    svc.register('ns2', 'zh', { onlyZh: '仅中文' })
+    svc.register('ns2', 'zh', { onlyZh: 'onlyChinese' })
     svc.register('ns2', 'en', {})
     svc.setLocale('en')
     expect(svc.bind('ns2')('onlyZh')).toBe('onlyZh')

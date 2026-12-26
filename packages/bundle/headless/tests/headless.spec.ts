@@ -24,10 +24,7 @@ import ApprovalService, { setApprovalPolicy, type ApprovalPolicy } from '@kineti
 import type { Session, SessionId, UserMessage } from '@kinetick-labs/kh-session'
 import { SessionQueryError } from '@kinetick-labs/kh-session-query'
 import { AgentModel, modelSelectionProjectionDefinition } from '@kinetick-labs/kh-agent'
-import {
-  MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture,
-  registerTestAgent,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createInboxStub, createLiveSession, provideWorkingDirectoryFixture, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
 import { apply, Config } from '../src/index.ts'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import { internals } from '../src/runner-internals.ts'

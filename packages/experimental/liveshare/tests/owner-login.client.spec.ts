@@ -2,11 +2,7 @@
 /** The owner's Relay sign-in: what the page asks its host, what it opens, and what it states. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  beginOwnerLogin, hostOwnerLogin, readOwnerLoginFailure,
-  type OwnerLoginHost, type OwnerLoginPage, type OwnerLoginPhase, type OwnerLoginResult,
-  type OwnerLoginStatusResult, type OwnerLoginTicket,
-} from '../src/client/owner-login.ts'
+import { beginOwnerLogin, hostOwnerLogin, readOwnerLoginFailure, type OwnerLoginHost, type OwnerLoginPage, type OwnerLoginPhase, type OwnerLoginResult, type OwnerLoginStatusResult, type OwnerLoginTicket } from '../src/client/owner-login.ts'
 
 const ORIGIN = 'https://relay.example.test'
 const OTHER_RELAY = 'https://other.example.test'

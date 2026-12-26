@@ -1,11 +1,11 @@
 /** End-to-end SDK continuation through built kh sdk-minimal with an explicitly mounted file editor. */
 
-import { mkdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { performance } from 'node:perf_hooks'
-import { KinetickHarness } from '@kinetick-labs/kh-sdk-client'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { PARENT_ID, resultText, WORKLOAD } from './workload.ts'
+import {mkdir, writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {performance} from 'node:perf_hooks'
+import {KinetickHarness} from '@kinetick-labs/kh-sdk-client'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {PARENT_ID, resultText, WORKLOAD} from './workload.ts'
 
 /** Parent-observed wall time, including profile launch and SDK shutdown. */
 export interface ProfileReport {

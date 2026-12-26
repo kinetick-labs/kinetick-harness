@@ -7,14 +7,7 @@ import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { z } from 'zod'
 import { RemoteMock } from '@kinetick-labs/kh-remote-mock'
 import { openConnectionWebSocket } from '@kinetick-labs/kh-client-connection/src/client/socket.ts'
-import {
-  apply as applyConnection,
-  installConnection,
-  type ClientTransportHooks,
-  type ConnectionGeneration,
-  type ConnectionGenerationSource,
-  type ConnectionHandle,
-} from '@kinetick-labs/kh-client-connection/client'
+import { apply as applyConnection, installConnection, type ClientTransportHooks, type ConnectionGeneration, type ConnectionGenerationSource, type ConnectionHandle } from '@kinetick-labs/kh-client-connection/client'
 import type {
   InvocationDescriptor,
   RemoteResult,
@@ -29,11 +22,7 @@ import type {
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import type { ClientRemote } from '../src/client/index.ts'
 import { apply, inject, isRemoteFailure, RemoteStream } from '../src/client/index.ts'
-import {
-  ClientUplinkQueue,
-  RemoteStreamCarrierError,
-  RemoteStreamMuxClient,
-} from '../src/client/stream-client.ts'
+import { ClientUplinkQueue, RemoteStreamCarrierError, RemoteStreamMuxClient } from '../src/client/stream-client.ts'
 import { parseRemoteStreamClientMessage } from '../src/stream-protocol.ts'
 
 type FixtureApprovalOutcome = 'allowed' | 'unavailable'

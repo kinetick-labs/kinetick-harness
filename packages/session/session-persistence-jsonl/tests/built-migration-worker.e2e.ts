@@ -12,12 +12,10 @@ const built = ['lib/index.js', 'lib/worker.cjs']
 describe.skipIf(!built)('built migration verifier (plain node)', () => {
   it('publishes history and verifies it without runtime workspace imports', async () => {
     const script = `
-      import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-      import { tmpdir } from 'node:os'
-      import { join } from 'node:path'
-      import { Worker } from 'node:worker_threads'
-      import { Context } from '@deepseek-ai/cordis'
-      import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
+import {copyFile, mkdir, mkdtemp, readFile, rm, writeFile} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {Worker} from 'node:worker_threads'
+import {Context} from '@deepseek-ai/cordis'
       import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 
       const terminate = Worker.prototype.terminate

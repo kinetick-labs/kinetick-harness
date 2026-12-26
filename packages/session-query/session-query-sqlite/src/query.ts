@@ -1,10 +1,6 @@
 /** Request normalization, parameterized predicates, and result presentation. */
 
-import {
-  SessionQueryError,
-  materializeSessionEventResultFilters,
-  materializeSessionResultFilters,
-} from '@kinetick-labs/kh-session-query'
+import { SessionQueryError, materializeSessionEventResultFilters, materializeSessionResultFilters } from '@kinetick-labs/kh-session-query'
 import type {
   SessionAvailability,
   SessionEventMetadataFilter,

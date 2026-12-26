@@ -4,20 +4,9 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  normalizeSessionLog,
-  normalizeSessionSnapshot,
-  normalizeSessionSnapshots,
-  REPLAY_CREDENTIAL_ENV,
-  normalizeStdout,
-  scrubModelRequestBulk,
-  type NormalizeContext,
-} from '@kinetick-labs/kh-session-snapshot'
+import { normalizeSessionLog, normalizeSessionSnapshot, normalizeSessionSnapshots, REPLAY_CREDENTIAL_ENV, normalizeStdout, scrubModelRequestBulk, type NormalizeContext } from '@kinetick-labs/kh-session-snapshot'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@kinetick-labs/kh-loader-smoke'
-import {
-  decompressZstdFrame,
-  scanZstdFrames,
-} from '@kinetick-labs/kh-session-persistence-jsonl/src/zstd.ts'
+import { decompressZstdFrame, scanZstdFrames } from '@kinetick-labs/kh-session-persistence-jsonl/src/zstd.ts'
 import { describe, expect, it } from 'vitest'
 
 const goldensDir = fileURLToPath(new URL('./expected/', import.meta.url))
@@ -1100,7 +1089,7 @@ describe('headless stream-json snapshots', () => {
       configPath: teamConfigPath,
       binArgs: [
         teamConfigPath,
-        '请先运行 workflow 检查，再使用 Agent Teams 把调研和实现拆给两个 teammate，等待完成后汇总。',
+        'Please run workflow Checks first, then use Agent Teams to assign research and Implementation to two teammates, and summarize after Done.',
       ],
       tsconfigPath,
       processTimeoutMs: 60_000,

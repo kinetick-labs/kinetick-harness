@@ -6,21 +6,11 @@
  * Every request goes through the `http/fetch` hook and every socket through `http/websocket`, so no test touches the
  * network.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {afterEach, describe, expect, it, vi} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  PlatformError,
-  Satori,
-  Status,
-  createResourceFetcher,
-  normalize,
-  ResourceTimeoutError,
-  ResourceTooLargeError,
-  type InboundMessage,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { h } from '@deepseek-ai/satori-element'
+import {PlatformError, Satori, Status, createResourceFetcher, normalize, ResourceTimeoutError, ResourceTooLargeError, type InboundMessage, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {h} from '@deepseek-ai/satori-element'
 import LarkBot, {
   AccessToken,
   Config,
@@ -183,7 +173,7 @@ describe('LarkBot shell', () => {
       '/open-apis/im/v1/chats/oc_probe/members': () => Response.json({
         code: 0,
         data: {
-          items: [{ member_id: 'ou_a', name: '张三', member_id_type: 'open_id' }, { name: 'no id' }],
+          items: [{ member_id: 'ou_a', name: 'pageWed', member_id_type: 'open_id' }, { name: 'no id' }],
           has_more: true,
           page_token: 'p2',
         },
@@ -191,7 +181,7 @@ describe('LarkBot shell', () => {
     })
     const page = await bot.members({ id: 'oc_probe', type: 'group' })
     // The id a mention addresses is the `open_id`, and a member reported without one addresses nobody.
-    expect(page.data).toEqual([{ id: 'ou_a', name: '张三' }])
+    expect(page.data).toEqual([{ id: 'ou_a', name: 'pageWed' }])
     expect(page.next).toBe('p2')
     expect(calls.filter(call => call.path.endsWith('/members'))).toHaveLength(1)
   })

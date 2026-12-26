@@ -9,10 +9,7 @@ import type {
   SessionFormatMigrationContext,
   SessionFormatRecovery,
 } from '@kinetick-labs/kh-session-format'
-import {
-  releasedV0SessionFormatCodec,
-  releasedV1SessionFormatCodec,
-} from '../src/index.ts'
+import { releasedV0SessionFormatCodec, releasedV1SessionFormatCodec } from '../src/index.ts'
 
 const fullHeader = {
   type: 'session', version: 1, id: 'codec', createdAt: 1, cwd: '/work', parentSession: 'parent',

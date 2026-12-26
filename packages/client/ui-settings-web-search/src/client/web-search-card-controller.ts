@@ -32,10 +32,7 @@ import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-api-remotes/client'
 import type { WebProviderInfo, WebProviderList as ProviderList } from '@kinetick-labs/kh-web/types'
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
-import {
-  SettingsFormModel, settingsNumberField, settingsTextField,
-  type SettingsFieldState, type SettingsFormActions, type SettingsFormShell, type SettingsFormScope,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { SettingsFormModel, settingsNumberField, settingsTextField, type SettingsFieldState, type SettingsFormActions, type SettingsFormShell, type SettingsFormScope } from '@kinetick-labs/kh-client-ui-primitives/client'
 
 /**
  * Namespaces this page edits. Spelled here rather than imported: a client

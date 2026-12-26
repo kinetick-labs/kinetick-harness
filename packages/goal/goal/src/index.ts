@@ -18,15 +18,9 @@ import type { Session, SessionEvent, SessionLogOffset } from '@kinetick-labs/kh-
 import { TypertRemoteService, Remote } from '@kinetick-labs/kh-typert-protocol'
 import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import type { ProjectionDefinition } from '@kinetick-labs/kh-session-projection'
-import {
-  applyGoalEvent,
-  goalChangeRef,
-} from './fold.ts'
+import { applyGoalEvent, goalChangeRef } from './fold.ts'
 import type { GoalFoldState } from './fold.ts'
-import {
-  GOAL_CHANGE_VERSION,
-  GoalError,
-} from './runtime.ts'
+import { GOAL_CHANGE_VERSION, GoalError } from './runtime.ts'
 import type {
   CreateGoalRequest,
   CreateGoalResult,

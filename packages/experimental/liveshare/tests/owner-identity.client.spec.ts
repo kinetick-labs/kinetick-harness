@@ -2,9 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { identitySubjectLabel } from '../src/owner-identity.ts'
-import {
-  loginReturnUrl, mayCreateShare, ownerLoginHref, readOwnerIdentity, UNKNOWN_OWNER_IDENTITY,
-} from '../src/client/owner-identity.ts'
+import { loginReturnUrl, mayCreateShare, ownerLoginHref, readOwnerIdentity, UNKNOWN_OWNER_IDENTITY } from '../src/client/owner-identity.ts'
 
 const RELAY = 'https://relay.example.test'
 
@@ -13,7 +11,7 @@ describe('owner identity status', () => {
     const status = readOwnerIdentity({
       state: 'verified',
       relay: RELAY,
-      displayName: '许翰翔',
+      displayName: 'Xu Hanxiang',
       subjectId: 'feishu:tenant:ou_9f2c',
       avatarUrl: 'https://cdn.example/owner.png',
       expiresAt: '2026-09-11T22:00:00Z',
@@ -22,7 +20,7 @@ describe('owner identity status', () => {
     expect(status).toEqual({
       state: 'verified',
       relay: RELAY,
-      displayName: '许翰翔',
+      displayName: 'Xu Hanxiang',
       subjectId: 'feishu:tenant:ou_9f2c',
       avatarUrl: 'https://cdn.example/owner.png',
       expiresAt: '2026-09-11T22:00:00Z',
@@ -43,7 +41,7 @@ describe('owner identity status', () => {
 
   it('refuses to reuse a status read for another Relay address', () => {
     const status = readOwnerIdentity({
-      state: 'verified', relay: 'https://other.example.test', displayName: '许翰翔',
+      state: 'verified', relay: 'https://other.example.test', displayName: 'Xu Hanxiang',
     }, RELAY)
     expect(status.state).toBe('relay-changed')
     expect(status.relay).toBe(RELAY)

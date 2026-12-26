@@ -1,11 +1,6 @@
 import koffi from 'koffi'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  drainPipe,
-  spawnInheritedJobProcess,
-  spawnPipedProcess,
-  waitForProcessExit,
-} from '../src/index.ts'
+import { drainPipe, spawnInheritedJobProcess, spawnPipedProcess, waitForProcessExit } from '../src/index.ts'
 import * as ffi from '../src/ffi.ts'
 import { processInformationType } from '../src/ffi.ts'
 import * as koffiLoader from '../src/koffi.ts'

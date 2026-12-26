@@ -6,10 +6,7 @@ import { dirname, isAbsolute, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Context, FiberState, type Plugin } from '@deepseek-ai/cordis'
 import Loader, { ModuleLoader, type Entry } from '@deepseek-ai/cordis-plugin-loader'
-import {
-  boot, initProfile, ProfileRuntimeResolution, readProfileManifest, readProfilePatches, reconcileProfilePatches, ResolutionRestartRequired,
-  type PluginPackages, type ProfileContext, type RuntimeResolution,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, initProfile, ProfileRuntimeResolution, readProfileManifest, readProfilePatches, reconcileProfilePatches, ResolutionRestartRequired, type PluginPackages, type ProfileContext, type RuntimeResolution } from '@kinetick-labs/kh-app-boot'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Hmr from '../src/index.ts'
@@ -37,7 +34,7 @@ function file(path: string, source: string): void {
 }
 
 function plugin(version: string, imports = 'shared-lib'): string {
-  return `import { value } from '${imports}'
+  return `import {value} from '${imports}'
 export const name = 'addon-${version}'
 export function apply(ctx, config = {}) {
   ctx.get('reloadTrace').push('start:${version}:' + value + ':' + (config.mode ?? '-'))
@@ -205,7 +202,7 @@ it('links an entry inserted by the upgraded bundle to the current files of a cha
   f.trace.length = 0
   shared(f.dir, 2)
   addon(f.dir, '1')
-  file(extra, `import { value } from 'shared-lib'
+  file(extra, `import {value} from 'shared-lib'
 export function apply(ctx) { ctx.get('reloadTrace').push('start:extra:' + value) }
 `)
   file(join(f.dir, 'node_modules', 'addon', 'cordis.patch.yml'), '- insert:\n    - id: addon\n      name: addon\n    - id: extra\n      name: ./extra.mjs\n')
@@ -642,9 +639,9 @@ it('replaces a module first loaded during a recomposition whose file changed bef
     const root = join(dir, 'node_modules', 'other')
     file(join(root, 'dep.mjs'), 'export const value = 1\n')
     // The write lands well after the comparison; file clocks can date a write within one tick of it earlier.
-    file(join(root, 'index.mjs'), `import { writeFileSync } from 'node:fs'
-import { setTimeout } from 'node:timers/promises'
-import { value } from './dep.mjs'
+    file(join(root, 'index.mjs'), `import {writeFileSync} from 'node:fs'
+import {setTimeout} from 'node:timers/promises'
+import {value} from './dep.mjs'
 export async function apply(ctx) {
   ctx.get('reloadTrace').push('start:other:' + value)
   await setTimeout(50)
@@ -1243,7 +1240,7 @@ it('keeps CommonJS plugins and their caches pending when no ES module jobs are a
 it.each(['disabled', 'removed', 'incompatible', 'dynamic'] as const)('never evaluates the replacement of a %s row', async (kind) => {
   const f = await fixture()
   const marker = join(f.home, 'evaluated')
-  addon(f.dir, '2', `import { writeFileSync } from 'node:fs'; writeFileSync(${JSON.stringify(marker)}, 'yes');\n` + plugin('2'))
+  addon(f.dir, '2', `import {writeFileSync} from 'node:fs'; writeFileSync(${JSON.stringify(marker)}, 'yes');\n` + plugin('2'))
   if (kind === 'incompatible') {
     const path = join(f.dir, 'node_modules', 'addon', 'package.json')
     file(path, JSON.stringify({ name: 'addon', version: '2.0.0', type: 'module', exports: './index.mjs',

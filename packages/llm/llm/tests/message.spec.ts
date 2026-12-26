@@ -1,19 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { AttachmentId } from '@kinetick-labs/kh-attachment'
-import {
-  type ContentBlock,
-  type ToolCallId,
-  boundContextSummary,
-  CONTEXT_SUMMARY_MAX_CHARS,
-  createAssistantMessage,
-  createDeveloperMessage,
-  createSystemMessage,
-  createToolResultMessage,
-  createUserMessage,
-  freezeMessage,
-  type MessageId,
-} from '@kinetick-labs/kh-llm'
+import { type ContentBlock, type ToolCallId, boundContextSummary, CONTEXT_SUMMARY_MAX_CHARS, createAssistantMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, freezeMessage, type MessageId } from '@kinetick-labs/kh-llm'
 import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 
 describe('extractTextContent', () => {

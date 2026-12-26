@@ -6,9 +6,7 @@ import type {
   ClientRuntimeRemoteObject,
   ClientRuntimeResult,
 } from '../../../shared/bridge/messages/runtime/index.ts'
-import {
-  type ClientRemoteObjectHandle,
-} from '../../../shared/bridge/ids.ts'
+import { type ClientRemoteObjectHandle } from '../../../shared/bridge/ids.ts'
 import { inspectorId } from '../../../shared/identity.ts'
 import type { RuntimeBackendObjectHandle, RuntimeScriptKey } from '../../../shared/cdp/ids.ts'
 import type {

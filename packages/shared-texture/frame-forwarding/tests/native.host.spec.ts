@@ -7,9 +7,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
-import {
-  FRAME_FORWARDING_CAPABILITIES, FRAME_FORWARDING_PROTOCOL_VERSION, loadFrameForwardingBindings,
-} from '../src/host/native.ts'
+import { FRAME_FORWARDING_CAPABILITIES, FRAME_FORWARDING_PROTOCOL_VERSION, loadFrameForwardingBindings } from '../src/host/native.ts'
 import type { FrameConnectionId } from '../src/types.ts'
 import type { FrameForwardingReceiverEvent } from '../src/host/native.ts'
 

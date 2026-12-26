@@ -6,16 +6,16 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/modes/text
  */
 
-import { type Element, type Fragment, toText } from '@deepseek-ai/satori-element'
-import { defineMode, ElementRegistry, type Mode } from '@deepseek-ai/cordis-plugin-im-core'
-import { assemble, block, mediaNode, modeBase, type QqModeSettings, type QqTypes } from './shared.ts'
+import {type Element, type Fragment, toText} from '@deepseek-ai/satori-element'
+import {defineMode, ElementRegistry, type Mode} from '@deepseek-ai/cordis-plugin-im-core'
+import {assemble, block, mediaNode, modeBase, type QqModeSettings, type QqTypes} from './shared.ts'
 
 /** Mode-level fallback of `<a>` (both modes): the label, plus ` (href)` when `linkPolicy` keeps URLs. */
 export function linkFallback(settings: QqModeSettings) {
   const keep = settings.linkPolicy === 'keep'
   return (el: Element<'a'>): Fragment => {
     const label = toText(el.children).trim()
-    if (!label) return keep ? el.attrs.href : '[链接]'
+    if (!label) return keep ? el.attrs.href : '[Link]'
     if (!keep || label === el.attrs.href) return el.children
     return [...el.children, ` (${el.attrs.href})`]
   }

@@ -902,7 +902,7 @@ export class DeepSeekAccount extends TypertRemoteService {
   private finishFailedCallback(attempt: Attempt): void {
     if (attempt.loginSource === 'web') {
       const nonce = randomBytes(16).toString('base64url')
-      const message = attempt.locale === 'zh_CN' ? '登录失败，请关闭此标签页并在原页面重试。'
+      const message = attempt.locale === 'zh_CN' ? 'Could not sign in, pleaseClosethisLabelsPage and originalPageRetry。'
         : 'Sign-in failed. Close this tab and try again in the original tab.'
       attempt.callback?.writeHead(200, {
         'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store',

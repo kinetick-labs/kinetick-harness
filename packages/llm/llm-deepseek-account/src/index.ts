@@ -4,9 +4,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import { ACCOUNT_QUOTA_EXCEEDED_CODE, APP_IDENTITY, LlmError, QUOTA_EXCEEDED_CODE } from '@kinetick-labs/kh-llm'
 import type { KinetickAuthorization } from '@kinetick-labs/kh-deepseek-auth'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
-import {
-  catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveAdapterOptions, resolveListedCatalog,
-} from '@kinetick-labs/kh-llm-deepseek'
+import { catalogModelInfo, createModelListingCache, refuseListedModel, registerDeepSeekProvider, resolveAdapterOptions, resolveListedCatalog } from '@kinetick-labs/kh-llm-deepseek'
 import type { DeepSeekRequestAuth, ListedCatalog, ListingView, ModelListing, ResolvedDeepSeekOptions } from '@kinetick-labs/kh-llm-deepseek'
 import { cancelAccountTasks, installAccountTaskCancellation } from './account-tasks.ts'
 import { Config, plainAccountOptions, resolveAccountOptions } from './config.ts'

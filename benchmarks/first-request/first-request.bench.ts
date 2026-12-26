@@ -1,13 +1,13 @@
 /** Budget for the extra latency of the first new conversation after KH starts, through the shipped sdk profile. */
 
-import { mkdtemp, rm } from 'node:fs/promises'
-import { availableParallelism, cpus, tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { ciTimeBudget } from '../support/calibration.ts'
-import { recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
-import { CONVERSATIONS, WORKER_DEADLINE_MS } from './first-request.constants.ts'
+import {mkdtemp, rm} from 'node:fs/promises'
+import {availableParallelism, cpus, tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {afterAll, beforeAll, describe, expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {ciTimeBudget} from '../support/calibration.ts'
+import {recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
+import {CONVERSATIONS, WORKER_DEADLINE_MS} from './first-request.constants.ts'
 import type { FirstRequestReport } from './first-request.worker.ts'
 
 /** Fresh KH processes; the median of their samples decides the verdict. */

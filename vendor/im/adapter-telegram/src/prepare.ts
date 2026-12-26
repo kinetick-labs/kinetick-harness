@@ -9,7 +9,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/prepare
  */
 
-import { PlatformError, type PrepareContext, type ResolvedResource, type ResourceRef } from '@deepseek-ai/cordis-plugin-im-core'
+import {PlatformError, type PrepareContext, type ResolvedResource, type ResourceRef} from '@deepseek-ai/cordis-plugin-im-core'
 import type { InputMediaLike } from '@mtcute/core'
 import type { TelegramBot } from './bot.ts'
 import type { TgMediaType } from './modes/shared.ts'

@@ -1,7 +1,7 @@
 // Replay Theater's test, in the style of the Token Weather test from
 // "Getting started with Claude Code mods" (https://claude.dev/blog/getting-started-with-claude-code-mods/).
 // The post publishes no test for this mod; this one covers the behavior it describes.
-import { describe, expect, test } from 'claude-code/testing'
+import {describe, expect, test} from 'claude-code/testing'
 
 describe('replay-theater', () => {
   test("records a turn's edits, hints above the prompt, and steps through the diffs from /replay", async ($, on) => {

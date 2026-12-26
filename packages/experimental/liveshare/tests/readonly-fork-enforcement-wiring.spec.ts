@@ -20,16 +20,7 @@ import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persiste
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  installForkEnforcement,
-  installForkEnforcementForAgent,
-  installHostForkEnforcement,
-  installSourceSessionAccess,
-  preflightForkChild,
-  type ForkEnforcementFailure,
-  type ForkEnforcementFs,
-  type ForkToolRegistry,
-} from '../src/host/fork-enforcement.ts'
+import { installForkEnforcement, installForkEnforcementForAgent, installHostForkEnforcement, installSourceSessionAccess, preflightForkChild, type ForkEnforcementFailure, type ForkEnforcementFs, type ForkToolRegistry } from '../src/host/fork-enforcement.ts'
 import { ForkRegistry } from '../src/host/fork-registry.ts'
 import { SHARED_TOOL_PROFILES } from '../src/host/shared-tools.ts'
 import type { ForkToolExecution } from '../src/host/fork-tool-guard.ts'

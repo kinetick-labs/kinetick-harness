@@ -1,9 +1,7 @@
 /** Rows of a file diff: numbering, side-by-side pairing, and unchanged lines between hunks. */
 import { describe, expect, it } from 'vitest'
 import type { ForgeDiffFile, ForgeDiffHunk } from '../src/types.ts'
-import {
-  drawnLines, EXPAND_STEP, hidesLine, hunkRows, matchesHunks, revealGap, segmentsOf, splitRows, textLines, type DiffSegment, type GapReveal,
-} from '../src/client/diff-rows.ts'
+import { drawnLines, EXPAND_STEP, hidesLine, hunkRows, matchesHunks, revealGap, segmentsOf, splitRows, textLines, type DiffSegment, type GapReveal } from '../src/client/diff-rows.ts'
 
 /** Modified file whose hunks change lines 3–6 and 11 of its 13 new lines. */
 const NEW_SIDE = ['a1', 'a2', 'a3', 'y', 'z', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 't12', 't13']

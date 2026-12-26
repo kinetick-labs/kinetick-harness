@@ -9,12 +9,7 @@ import type {
   ClientRuntimeResponseFrame,
   ClientRuntimeResult,
 } from '../../shared/bridge/messages/runtime/index.ts'
-import {
-  inspectorId,
-  type ClientRemoteObjectHandle,
-  type ClientRuntimeRequestId,
-  type ClientRuntimeSessionId,
-} from '../../shared/bridge/ids.ts'
+import { inspectorId, type ClientRemoteObjectHandle, type ClientRuntimeRequestId, type ClientRuntimeSessionId } from '../../shared/bridge/ids.ts'
 import { INSPECTOR_PROTOCOL_VERSION, type InspectorSourceDescriptor } from '../../shared/bridge/messages/observation.ts'
 import { sendClientSessionClosed } from './session.ts'
 import type { InspectorSourceEvent, InspectorSourceRegistry } from './hub.ts'

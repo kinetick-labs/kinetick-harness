@@ -44,7 +44,7 @@ describe('native locale initialization', () => {
       expect(locale.getSnapshot().active).toBe('en')
       locale.register('native-test', 'en', {})
       expect(locale.getSnapshot().active).toBe('en')
-      locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
       expect(locale.getSnapshot().active).toBe('en')
     } finally {
       await ctx.fiber.dispose()
@@ -56,7 +56,7 @@ describe('native locale initialization', () => {
     try {
       const locale = new LocaleRuntime(ctx, undefined, { languages: ['zh-CN'], preference: 'ja' })
       expect(locale.getSnapshot().active).toBe('en')
-      const remove = locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      const remove = locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
       expect(locale.getSnapshot().active).toBe('ja')
       remove()
       expect(locale.getSnapshot().active).toBe('en')

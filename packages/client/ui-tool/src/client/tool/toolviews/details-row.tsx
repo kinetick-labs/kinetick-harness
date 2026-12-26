@@ -1,11 +1,7 @@
 /** Keyed recorded-result rows sharing the compact detail body. */
 import { useMemo } from 'react'
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  IconAgentPresetOutlineRegular, IconAgentsOutlineRegular, IconBranchOutlineRegular, IconChecklistOutlineRegular,
-  IconClockOutlineRegular, IconCodeOutlineRegular, IconCordisPluginOutlineRegular, IconGoalOutlineRegular,
-  IconSearchOutlineRegular, IconTerminalOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconAgentPresetOutlineRegular, IconAgentsOutlineRegular, IconBranchOutlineRegular, IconChecklistOutlineRegular, IconClockOutlineRegular, IconCodeOutlineRegular, IconCordisPluginOutlineRegular, IconGoalOutlineRegular, IconSearchOutlineRegular, IconTerminalOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ToolCallViewProps } from '../../contract/slots.ts'
 import { CONVERSATION_NS as NS } from '../../locale.ts'

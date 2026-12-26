@@ -16,13 +16,7 @@ import { scopeOf } from '@kinetick-labs/kh-scope'
 import type { SandboxExecutionPolicy } from '@kinetick-labs/kh-sandbox'
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { identityKeyOf } from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import {
-  installSourceSessionAccess,
-  type ForkEnforcementFs,
-  type ForkToolPaths,
-  type ForkToolRegistry,
-  type SourceSessionAccessInstallation,
-} from './fork-enforcement.ts'
+import { installSourceSessionAccess, type ForkEnforcementFs, type ForkToolPaths, type ForkToolRegistry, type SourceSessionAccessInstallation } from './fork-enforcement.ts'
 import type { ForkToolExecution } from './fork-tool-guard.ts'
 import { errorMessage } from '@kinetick-labs/kh-error'
 import { isExpired, type ViewerSessionMode } from './fork-policy.ts'

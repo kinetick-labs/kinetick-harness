@@ -9,10 +9,7 @@ import { ModuleLoader } from '@deepseek-ai/cordis-plugin-loader'
 import type { PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { installRuntimeInterception, type RuntimeInterception } from '../src/profile-resolution/resolver.ts'
-import {
-  createRuntimeResolution, initProfile, loadProfileDirectory, reportBundlePluginWarnings,
-  type Profile, type ProfileLayer, type RuntimeResolution,
-} from '../src/profile.ts'
+import { createRuntimeResolution, initProfile, loadProfileDirectory, reportBundlePluginWarnings, type Profile, type ProfileLayer, type RuntimeResolution } from '../src/profile.ts'
 
 const roots: string[] = []
 const registrations: RuntimeInterception[] = []
@@ -72,7 +69,7 @@ function world() {
   roots.push(root)
   const installDir = join(root, 'install')
   const installAnchor = pkg(installDir, '@kinetick-labs/kh', 0, { dependencies: { '@kinetick-labs/kh-base': '*' } })
-  const baseDir = join(installDir, 'node_modules', '@deepseek-ai', 'kh-base')
+  const baseDir = join(installDir, 'node_modules', '@kinetick-labs', 'kh-base')
   pkg(baseDir, '@kinetick-labs/kh-base', 1, { dependencies: { storage: '*' } })
   const installedStorage = join(installDir, 'node_modules', 'storage')
   pkg(installedStorage, 'storage', 1)

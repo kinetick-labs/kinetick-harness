@@ -1,10 +1,10 @@
 /** Terminal output ingestion and readiness with a deterministic provider boundary. */
-import { Buffer } from 'node:buffer'
-import { performance } from 'node:perf_hooks'
-import { Readable } from 'node:stream'
+import {Buffer} from 'node:buffer'
+import {performance} from 'node:perf_hooks'
+import {Readable} from 'node:stream'
 import type { SubprocessOutcome, SubprocessTerminalHandle } from '@kinetick-labs/kh-subprocess'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { LocalPtySession } from './session-adapter.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {LocalPtySession} from './session-adapter.ts'
 
 const MIB = 1024 * 1024
 const CHUNK_BYTES = 16 * 1024

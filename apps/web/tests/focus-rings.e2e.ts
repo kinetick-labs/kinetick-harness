@@ -202,9 +202,9 @@ async function compileFixture(): Promise<{ script: string; css: string }> {
   const entry = join(REPO_ROOT, 'apps/web/focus-rings-fixture.tsx').replaceAll('\\', '/')
   const code = `
     import React, { useState } from 'react'
-    import { createRoot } from 'react-dom/client'
-    import { Menu } from ${source('ui-primitives/src/client/Menu.tsx')}
-    import { Switch } from ${source('ui-primitives/src/client/Switch.tsx')}
+import {createRoot} from 'react-dom/client'
+    import {Menu} from ${source('ui-primitives/src/client/Menu.tsx')}
+    import {Switch} from ${source('ui-primitives/src/client/Switch.tsx')}
     import ${source('ui-primitives/src/client/input-modality.ts')}
     import ${source('ui-theme/src/styles/base.css')}
     import ${source('ui-theme/src/styles/design-platform.css')}

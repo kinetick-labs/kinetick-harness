@@ -1,13 +1,7 @@
 /** ACL/token bindings layered on the shared Win32 process owner. */
 
 import { createLazyRequire } from '@kinetick-labs/kh-lazy-require'
-import {
-  ERROR_INSUFFICIENT_BUFFER,
-  Win32Error,
-  extendWin32ProcessBindings,
-  isNullPtr,
-  throwLastError,
-} from '@kinetick-labs/kh-win32-process'
+import { ERROR_INSUFFICIENT_BUFFER, Win32Error, extendWin32ProcessBindings, isNullPtr, throwLastError } from '@kinetick-labs/kh-win32-process'
 import type { NativePtr, Win32ProcessBindings } from '@kinetick-labs/kh-win32-process'
 import * as abi from './win32-abi.ts'
 

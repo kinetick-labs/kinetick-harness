@@ -1,18 +1,18 @@
 /** Plain-Node measurements of active request history and cold tool-heavy continuation. */
 
-import { performance } from 'node:perf_hooks'
-import { scheduler } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
+import {performance} from 'node:perf_hooks'
+import {scheduler} from 'node:timers/promises'
+import {Context} from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
 import type { Agent, AgentHandle } from '@kinetick-labs/kh-agent'
-import { MemorySessionDataService, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import { createUserMessage, LlmAdapter } from '@kinetick-labs/kh-llm'
+import {MemorySessionDataService, mountAgentLoopTestDependencies} from '@kinetick-labs/kh-agent-loop-testkit'
+import {createUserMessage, LlmAdapter} from '@kinetick-labs/kh-llm'
 import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@kinetick-labs/kh-llm'
-import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
+import {SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
-import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { PARENT_ID, response, resultText, syntheticHistory, TIME_ZERO, WORKLOAD } from './workload.ts'
+import {defineContentToolFixture} from '@kinetick-labs/kh-tool-testkit'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {PARENT_ID, response, resultText, syntheticHistory, TIME_ZERO, WORKLOAD} from './workload.ts'
 
 /** Raw timing and retained-memory report from one isolated backend process. */
 export interface ContinuationReport {

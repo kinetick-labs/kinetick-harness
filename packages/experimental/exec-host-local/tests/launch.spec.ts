@@ -32,7 +32,7 @@ describe('daemon launch vector', () => {
     expect(flag).toBe('--import')
     expect(launched).toBe(entry)
     const text = registration(hook as string)
-    expect(text).toContain('import { register } from "file://')
+    expect(text).toContain('import {register} from "file://')
     expect(text).toContain('/tsx/dist/esm/api/index.mjs"')
     expect(text).toContain(`register({ tsconfig: ${JSON.stringify(repoConfig)} })`)
   })

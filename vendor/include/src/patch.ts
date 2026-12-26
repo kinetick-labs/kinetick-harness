@@ -1,6 +1,6 @@
 import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import type { Dict } from '@deepseek-ai/cosmokit'
-import { applyChanges, detach, flatten, type Journal, place } from './journal.ts'
+import {applyChanges, detach, flatten, type Journal, place} from './journal.ts'
 
 export interface PatchOptions {
   id?: string

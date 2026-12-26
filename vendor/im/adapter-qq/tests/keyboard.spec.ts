@@ -1,8 +1,8 @@
 /** QQ custom keyboards: hoisting, 5 × 5 grid, labels, button mapping and the config-dependent element table. */
-import { describe, expect, it } from 'vitest'
-import { h } from '@deepseek-ai/satori-element'
-import { expectGolden, renderCorpus, runConformance } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { goldens, group, mountQQ } from './mount.ts'
+import {describe, expect, it} from 'vitest'
+import {h} from '@deepseek-ai/satori-element'
+import {expectGolden, renderCorpus, runConformance} from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import {goldens, group, mountQQ} from './mount.ts'
 
 const onClick = () => {}
 
@@ -68,7 +68,7 @@ describe('QQ keyboard', () => {
         }],
       },
     ])
-    // Regression (live 40011000 请求数据异常): a row is a `{"buttons": […]}` object, never a bare button array.
+    // Regression (live 40011000 request DataProblem): a row is a `{"buttons": […]}` object, never a bare button array.
     for (const row of payload.keyboard.content.rows) {
       expect(Array.isArray(row)).toBe(false)
       expect(Array.isArray(row.buttons)).toBe(true)

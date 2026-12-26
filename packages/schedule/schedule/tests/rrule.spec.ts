@@ -3,10 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { MAX_FOUR_DIGIT_YEAR_MS, MIN_FOUR_DIGIT_YEAR_MS } from '@kinetick-labs/kh-util-time'
 import type { ScheduleId } from '../src/types.ts'
 import type { RecurringOccurrence } from '../src/domain.ts'
-import {
-  createRRuleScheduleRecord, decodeRRuleScheduleRecord, formatScheduleLocalTime,
-  normalizeRRule, resolveRRuleOccurrence, updateRRuleScheduleRecord,
-} from '../src/domain.ts'
+import { createRRuleScheduleRecord, decodeRRuleScheduleRecord, formatScheduleLocalTime, normalizeRRule, resolveRRuleOccurrence, updateRRuleScheduleRecord } from '../src/domain.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 /** Join a DTSTART line and an RRULE body. */

@@ -9,10 +9,7 @@ import { PlatformError, Satori, h } from '@deepseek-ai/cordis-plugin-im-core'
 import type { InboundMessage } from '@deepseek-ai/cordis-plugin-im-core'
 import { createTextMode, FakeAdapter } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import { SessionId } from '@kinetick-labs/kh-session'
-import {
-  ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImMessageEvent,
-  type ImOutcome, type ImSourceInput,
-} from '../src/api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImChat, type ImMessageEvent, type ImOutcome, type ImSourceInput } from '../src/api.ts'
 import { Config, SourceConfig } from '../src/config.ts'
 import { ImSourceRegistry } from '../src/sources.ts'
 import { ImError } from '../src/error.ts'
@@ -190,10 +187,10 @@ describe('ImService facade', () => {
 
     // The store keeps the reference the event carried; the read is what brings its contents.
     bot.getMessage = async () => inbound('m1', {
-      content: h('message', h('forward', { id: 'm1' }, h.text('user-1: 原文'))),
+      content: h('message', h('forward', { id: 'm1' }, h.text('user-1: Original text'))),
     })
     const message = await service.readMessage(CHAT, 'm1')
-    expect(message.text).toBe('user-1: 原文')
+    expect(message.text).toBe('user-1: Original text')
     expect(message.seq).toBe(1)
   })
 

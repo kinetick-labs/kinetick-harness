@@ -1,11 +1,11 @@
 /** Required browser budgets for restyles and script-nested layout while dragging the right Sidebar beside a long history. */
-import { chromium, type Browser, type Page } from 'playwright'
-import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
-import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode } from '../../apps/web/tests/scaffold.ts'
-import { newEnglishPage } from '../../apps/web/tests/support.ts'
-import { HISTORY_TURNS, SESSION_ID, syntheticHistory } from './synthetic-history.ts'
+import {chromium, type Browser, type Page} from 'playwright'
+import {expect, it, onTestFinished} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
+import {MemorySessionDataService} from '@kinetick-labs/kh-agent-loop-testkit'
+import {launchWebScaffold, seedSession, watchConsole, webSnapshotMode} from '../../apps/web/tests/scaffold.ts'
+import {newEnglishPage} from '../../apps/web/tests/support.ts'
+import {HISTORY_TURNS, SESSION_ID, syntheticHistory} from './synthetic-history.ts'
 
 const SAMPLES = 2
 /** Below the content width's 680px floor at this width, so the drag changes the column but not the resolved content width. */

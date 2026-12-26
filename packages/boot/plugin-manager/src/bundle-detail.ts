@@ -6,10 +6,7 @@
 import semver from 'semver'
 import { resolveBundleDir } from '@kinetick-labs/kh-app-boot'
 import type { ProfileContext } from '@kinetick-labs/kh-app-boot'
-import {
-  DetailFailure, detailImage, languageChain, localFiles, npmFileSourceOrder, npmFiles, readPackageDocument,
-  type DetailFiles, type NpmFileSource,
-} from '@kinetick-labs/kh-plugin-detail'
+import { DetailFailure, detailImage, languageChain, localFiles, npmFileSourceOrder, npmFiles, readPackageDocument, type DetailFiles, type NpmFileSource } from '@kinetick-labs/kh-plugin-detail'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import type { BundleDetail, BundleInfo } from './types.ts'
 

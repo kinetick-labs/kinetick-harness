@@ -1,13 +1,6 @@
-import {
-  useCallback, useEffect, useId, useMemo, useRef, useState,
-  type ChangeEvent, type FocusEvent, type KeyboardEvent, type RefObject,
-} from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent, type RefObject } from 'react'
 import clsx from 'clsx'
-import {
-  Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineRegular,
-  IconChevronRightOutlineRegular, IconChevronUpOutlineRegular, IconCloseOutlineRegular,
-  IconEditOutlineRegular, MarkdownText, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconChevronUpOutlineRegular, IconCloseOutlineRegular, IconEditOutlineRegular, MarkdownText, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { planReviewOf, type QuestionAnswer, type QuestionCardSnapshot, type QuestionComposerProps } from './contract/slots.ts'
 import type { PendingQuestion } from './contract/slots.ts'
 import type { AskUserQuestionAnswerItem } from '@kinetick-labs/kh-user-questions/types'

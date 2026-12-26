@@ -28,30 +28,21 @@
  * id as one more chunk that `client.js` carries, and names the ids in the
  * `provides` field of the entry registration.
  */
-import { randomBytes } from 'node:crypto'
-import { readFile, readdir, rm, rmdir, stat, utimes } from 'node:fs/promises'
-import { existsSync, readFileSync, realpathSync } from 'node:fs'
-import { createRequire, isBuiltin } from 'node:module'
-import { basename, dirname, isAbsolute, join, posix, relative, resolve as resolvePath, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { Rolldown, type TsdownPlugin, type UserConfig } from 'tsdown'
-import { transform, type CSSModuleExports, type CustomAtRules, type Url, type Visitor } from 'lightningcss'
-import {
-  PACKAGE_ASSET_EXPORT,
-  PACKAGE_ASSET_EXPORT_TARGET,
-  PACKAGE_ASSET_FILES_ENTRY,
-  PACKAGE_ASSET_MEDIA_TYPES,
-  packageAssetMediaType,
-  packageAssetReference,
-  packageAssetRevision,
-  packageAssetRevisionedPath,
-} from './modules/src/assets.ts'
-import { CLIENT_CHUNK_FILE } from './modules/src/chunks.ts'
-import { optionalStringArray, stripClientSuffix } from './modules/src/client/manifest.ts'
-import { PLATFORM_MODULES, PRELOADED_CLIENT_EXTERNALS, STATIC_MODULE_MANIFEST_EXPORT } from './web/src/platform.ts'
-import { clientBuildEnvironmentDefines, clientBuildValueDefines } from '../../scripts/client-build-environment.ts'
-import { isExperimentalPackageName } from '../../scripts/experimental-package-policy.ts'
-import { BundleInputIsolation, physicalBundleInput } from '../../scripts/bundle-input-isolation.ts'
+import {randomBytes} from 'node:crypto'
+import {readFile, readdir, rm, rmdir, stat, utimes} from 'node:fs/promises'
+import {existsSync, readFileSync, realpathSync} from 'node:fs'
+import {createRequire, isBuiltin} from 'node:module'
+import {basename, dirname, isAbsolute, join, posix, relative, resolve as resolvePath, sep} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {Rolldown, type TsdownPlugin, type UserConfig} from 'tsdown'
+import {transform, type CSSModuleExports, type CustomAtRules, type Url, type Visitor} from 'lightningcss'
+import {PACKAGE_ASSET_EXPORT, PACKAGE_ASSET_EXPORT_TARGET, PACKAGE_ASSET_FILES_ENTRY, PACKAGE_ASSET_MEDIA_TYPES, packageAssetMediaType, packageAssetReference, packageAssetRevision, packageAssetRevisionedPath} from './modules/src/assets.ts'
+import {CLIENT_CHUNK_FILE} from './modules/src/chunks.ts'
+import {optionalStringArray, stripClientSuffix} from './modules/src/client/manifest.ts'
+import {PLATFORM_MODULES, PRELOADED_CLIENT_EXTERNALS, STATIC_MODULE_MANIFEST_EXPORT} from './web/src/platform.ts'
+import {clientBuildEnvironmentDefines, clientBuildValueDefines} from '../../scripts/client-build-environment.ts'
+import {isExperimentalPackageName} from '../../scripts/experimental-package-policy.ts'
+import {BundleInputIsolation, physicalBundleInput} from '../../scripts/bundle-input-isolation.ts'
 
 /**
  * Virtual-id wrapper keeping module CSS away from tsdown's own css pipeline

@@ -13,15 +13,8 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { type ToolCallId, expandAssistantStream, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type { ReplayEntry, ReplayOverrideDoc } from '@kinetick-labs/kh-llm-replay'
 import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session'
-import {
-  launchWebScaffold,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
-import {
-  connectFreshWorkspace, conversationContextKey, expandOwningTurnProcess, newEnglishPage, saveFailureShot,
-} from './support.ts'
+import { launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
+import { connectFreshWorkspace, conversationContextKey, expandOwningTurnProcess, newEnglishPage, saveFailureShot } from './support.ts'
 
 const MODE = webSnapshotMode()
 const TURN_COUNT = 12

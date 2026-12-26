@@ -21,10 +21,7 @@ import { pool } from './pool.ts'
 import type { VersionFile } from './position.ts'
 import { readReviewThreads } from './review.ts'
 import type { PositionFile } from './review.ts'
-import {
-  closingIssuesOf, JOB_PAGE, jobsPageSchema, JOBS_QUERY, needsMergeCheck, POLL_JOBS, projectSchema, snapshotOf, statusQuery,
-  statusViewer,
-} from './status.ts'
+import { closingIssuesOf, JOB_PAGE, jobsPageSchema, JOBS_QUERY, needsMergeCheck, POLL_JOBS, projectSchema, snapshotOf, statusQuery, statusViewer } from './status.ts'
 import type { JobNode, StatusParts } from './status.ts'
 import { checkedProject, encodedPath, mergeRequestPath, parseMergeRequestUrl, parseRemoteUrl, repositoryOf } from './urls.ts'
 import { countViewerLists, readInvolvedList, readViewerList, readViewerName, VIEWER_FILTERS, VIEWER_PAGE } from './viewer.ts'

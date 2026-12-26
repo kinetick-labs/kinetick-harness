@@ -28,9 +28,9 @@ describe.skipIf(!built)('built workflow PTC runtime', () => {
       await writeFile(outside, 'unchanged')
       const driver = join(driverRoot, 'driver.mjs')
       await writeFile(driver, `
-import { Context } from '@deepseek-ai/cordis'
+import {Context} from '@deepseek-ai/cordis'
 import PtcWorkflowEngine from '@kinetick-labs/kh-workflow-ptc'
-import { createLiveSession, MemorySessionDataService, registerTestAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import {createLiveSession, MemorySessionDataService, registerTestAgent} from '@kinetick-labs/kh-agent-loop-testkit'
 const ctx = new Context()
 try {
   for (const name of ['session-store', 'session-projection', 'agent', 'system-prompt', 'fs-local', 'working-directory', 'subprocess-local', 'sandbox-local']) {

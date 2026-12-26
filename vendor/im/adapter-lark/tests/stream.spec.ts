@@ -12,11 +12,11 @@
  * Every request is answered by a stubbed transport; nothing touches the network.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { Satori, type Target } from '@deepseek-ai/cordis-plugin-im-core'
-import { streamingScripts } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import {Satori, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {streamingScripts} from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
 import LarkBot, { Config, type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
 

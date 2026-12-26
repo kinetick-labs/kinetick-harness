@@ -6,22 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
-import {
-  SessionAlreadyExistsError,
-  SessionAlreadyOwnedError,
-  SessionFormatUnsupportedError,
-  SessionHandleClosedError,
-  SessionOwnershipLostError,
-  SessionPersistenceCorruptionError,
-  SessionPersistenceNotFoundError,
-  SessionReadOnlyError,
-  assertContiguous,
-  assertStoredId,
-  assertVersion,
-  materializeAppendBatch,
-  sessionFormatVersionRefusal,
-  validateStoredEvents,
-} from '../src/index.ts'
+import { SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionOwnershipLostError, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionReadOnlyError, assertContiguous, assertStoredId, assertVersion, materializeAppendBatch, sessionFormatVersionRefusal, validateStoredEvents } from '../src/index.ts'
 import type { SessionLocation } from '../src/index.ts'
 import { meta } from './contract.ts'
 import { brandString } from '@kinetick-labs/kh-brand'

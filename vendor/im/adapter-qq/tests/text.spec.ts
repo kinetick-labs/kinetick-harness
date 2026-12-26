@@ -1,8 +1,8 @@
 /** QQ `text` mode : conformance, goldens, media split, linkPolicy and the passive parts budget. */
-import { describe, expect, it } from 'vitest'
-import { h } from '@deepseek-ai/satori-element'
-import { expectGolden, renderCorpus, runConformance } from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
-import { direct, goldens, group, mountQQ } from './mount.ts'
+import {describe, expect, it} from 'vitest'
+import {h} from '@deepseek-ai/satori-element'
+import {expectGolden, renderCorpus, runConformance} from '@deepseek-ai/cordis-plugin-im-core/src/testing.ts'
+import {direct, goldens, group, mountQQ} from './mount.ts'
 
 describe('QQ text mode', () => {
   it('passes conformance', async () => {
@@ -50,7 +50,7 @@ describe('QQ text mode', () => {
       h('img', { src: 'https://example.com/2.png' }),
     ])
     expect(payloads).toEqual([
-      { msg_type: 0, content: 'one\ntwo\n[图片]' },
+      { msg_type: 0, content: 'one\ntwo\n[Image]' },
       { msg_type: 7, media: { file_info: expect.any(String) } },
     ])
     expect(report.degraded).toContainEqual(expect.objectContaining({ tag: 'img', via: 'qq-parts-limit' }))

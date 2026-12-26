@@ -2,13 +2,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  DESKTOP_BUILD_COMMIT_ENV,
-  DESKTOP_BUILD_DIRTY_ENV,
-  desktopBuildCommitEnvironment,
-  readDesktopBuildCommit,
-  resolveDesktopBuildCommit,
-} from '../scripts/desktop-build-commit.mjs'
+import { DESKTOP_BUILD_COMMIT_ENV, DESKTOP_BUILD_DIRTY_ENV, desktopBuildCommitEnvironment, readDesktopBuildCommit, resolveDesktopBuildCommit } from '../scripts/desktop-build-commit.mjs'
 import { probeDesktopToolchain } from '../scripts/desktop-toolchain-preflight.ts'
 
 const COMMIT = '0123456789abcdef0123456789abcdef01234567'

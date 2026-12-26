@@ -3,12 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { MemorySessionDataService, createUnpublishedSession } from '@kinetick-labs/kh-agent-loop-testkit'
-import { type ToolCallId , createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
+import { type ToolCallId, createMessage, createToolResultMessage } from '@kinetick-labs/kh-llm'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
-import {
-  type SessionId,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import type { Session } from '@kinetick-labs/kh-session-store'
 import type { SurfaceEvent } from '@kinetick-labs/kh-session'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'

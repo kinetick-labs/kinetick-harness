@@ -3,9 +3,7 @@
  * confirmation of a local command the save starts.
  */
 import { useCallback, useState, type ChangeEvent, type ReactNode } from 'react'
-import {
-  Button, Checkbox, IconPlusOutlineRegular, IconTrashOutlineRegular, Input, Modal, RiskConfirmation, SegmentedControl, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, Checkbox, IconPlusOutlineRegular, IconTrashOutlineRegular, Input, Modal, RiskConfirmation, SegmentedControl, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { Translate } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import type { ProbeState } from './custom-servers-store.ts'

@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import fc from 'fast-check'
-import {
-  createEveryScheduleRecord,
-  resolveEveryOccurrence,
-} from '../src/domain.ts'
+import { createEveryScheduleRecord, resolveEveryOccurrence } from '../src/domain.ts'
 import type { ScheduleId } from '../src/types.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

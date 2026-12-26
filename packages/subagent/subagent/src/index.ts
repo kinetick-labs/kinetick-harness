@@ -43,9 +43,7 @@ import type { Agent, ModelSelection } from '@kinetick-labs/kh-agent'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { canonicalClientTimeZone } from '@kinetick-labs/kh-util-time'
 import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@kinetick-labs/kh-typert-protocol'
-import {
-  rejectModelSelection, rejectPrompt, validateControlRequest,
-} from './control.ts'
+import { rejectModelSelection, rejectPrompt, validateControlRequest } from './control.ts'
 import type {
   SubagentInterruptReceipt,
   SubagentPromptReceipt,

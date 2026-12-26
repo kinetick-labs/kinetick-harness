@@ -1,1 +1,1 @@
-![GitHub のプルリクエストに関連付けられた会話、チェックとレビューの状況、コードの差分、独立したワークツリー](preview.svg)
+![GitHub pull request conversation, checks and review status, code diff minutes, and isolated worktrees](preview.svg)

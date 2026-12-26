@@ -10,11 +10,7 @@ import type { SummarizationInput, SummaryResult } from '@kinetick-labs/kh-compac
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
 import { toolPairingBalancedAfter, toolPairingBalancedBefore } from '@kinetick-labs/kh-compaction'
-import {
-  resolveCompactSpec,
-  resolveConfig,
-  resolveTargetPolicy,
-} from '@kinetick-labs/kh-compaction-basic/src/config.ts'
+import { resolveCompactSpec, resolveConfig, resolveTargetPolicy } from '@kinetick-labs/kh-compaction-basic/src/config.ts'
 import type { CompactionResult } from '@kinetick-labs/kh-compaction'
 import LlmRuntime, { createUserMessage, type ToolCallId, CONTEXT_WINDOW_EXCEEDED_CODE, createSystemMessage, createToolResultMessage, LlmAdapter , createMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed, ReasoningEffortId } from '@kinetick-labs/kh-llm'
@@ -1449,7 +1445,7 @@ function memoryProvider(ctx: Context): MemorySessionDataService {
 
 describe('default one-shot summarizer', () => {
 
-  it.each([undefined, '', 'SYSTEM HEAD\n精确前缀\n'])('preserves the routed prefix through region summarization with system %j', async (system) => {
+  it.each([undefined, '', 'SYSTEM HEAD\nprecise prefix\n'])('preserves the routed prefix through region summarization with system %j', async (system) => {
     const { adapter, compact, ctx } = await summarizerHarness([{ type: 'text', text: 'summary' }])
     const session = await conversation(ctx, 3, undefined, system)
     const tools = [{ name: 'do_thing', description: 'd', parameters: { type: 'object' } }]

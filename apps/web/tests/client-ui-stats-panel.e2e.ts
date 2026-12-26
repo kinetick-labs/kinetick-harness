@@ -10,17 +10,9 @@ import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
 import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { AttachmentId, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
-import {
-  createAssistantMessage, createMessage, createUserMessage, type ToolCallId,
-  type AssistantStreamRecord, type TokenUsage,
-} from '@kinetick-labs/kh-llm'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden,
-  launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
-import {
-  connectFreshWorkspace, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot,
-} from './support.ts'
+import { createAssistantMessage, createMessage, createUserMessage, type ToolCallId, type AssistantStreamRecord, type TokenUsage } from '@kinetick-labs/kh-llm'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
+import { connectFreshWorkspace, newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./snapshots/client-ui-stats-panel', import.meta.url))
 const PANEL_EXPECTED = join(SNAPSHOT_DIR, 'panel.expected.md')

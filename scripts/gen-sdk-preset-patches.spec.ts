@@ -2,14 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it, onTestFinished } from 'vitest'
-import {
-  expectedSdkPresetPatches,
-  presetPatchFiles,
-  publishedFiles,
-  renderCopy,
-  sdkPresetPatchDrift,
-  writeSdkPresetPatches,
-} from './gen-sdk-preset-patches.ts'
+import { expectedSdkPresetPatches, presetPatchFiles, publishedFiles, renderCopy, sdkPresetPatchDrift, writeSdkPresetPatches } from './gen-sdk-preset-patches.ts'
 
 /** A repository with one Web preset declaration and an SDK preset bundle that lists only its own patch. */
 function repository(): string {

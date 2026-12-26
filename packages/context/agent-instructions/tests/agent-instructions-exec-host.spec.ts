@@ -14,21 +14,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import * as AgentInstructions from '@kinetick-labs/kh-agent-instructions'
 import { inspectProjectInstructions, snapshotFileSystem } from '@kinetick-labs/kh-agent-instructions/src/snapshot.ts'
-import {
-  executionHostHomeFiles,
-  scopeInstructionFile,
-  type InstructionFileSystem,
-} from '@kinetick-labs/kh-agent-instructions/src/files.ts'
-import {
-  decodeScopeKey,
-  escapeProjectDisplayPath,
-  instructionCandidateGroup,
-  instructionScopeKey,
-  inUserGlobalChain,
-  renderAgentInstructionSet,
-  renderInstructionChanges,
-  scopeForDisplayPath,
-} from '@kinetick-labs/kh-agent-instructions/src/render.ts'
+import { executionHostHomeFiles, scopeInstructionFile, type InstructionFileSystem } from '@kinetick-labs/kh-agent-instructions/src/files.ts'
+import { decodeScopeKey, escapeProjectDisplayPath, instructionCandidateGroup, instructionScopeKey, inUserGlobalChain, renderAgentInstructionSet, renderInstructionChanges, scopeForDisplayPath } from '@kinetick-labs/kh-agent-instructions/src/render.ts'
 import { resolveConfig } from '@kinetick-labs/kh-agent-instructions/src/config.ts'
 import { instructionContentSha1 } from '@kinetick-labs/kh-agent-instructions/src/digest.ts'
 import { agentEvents, type Agent } from '@kinetick-labs/kh-agent'

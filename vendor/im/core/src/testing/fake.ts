@@ -15,15 +15,15 @@
  * {@link mountFakeAdapter}); `bot.send` and friends are core code, so a fake test exercises the real pipeline.
  */
 
-import { createHash } from 'node:crypto'
-import { Context } from '@deepseek-ai/cordis'
-import { Adapter, type MessageHandle, type SendContext, type SentPart } from '../bot.ts'
-import { PlatformError, StreamLimitError } from '../errors.ts'
-import { Satori } from '../index.ts'
+import {createHash} from 'node:crypto'
+import {Context} from '@deepseek-ai/cordis'
+import {Adapter, type MessageHandle, type SendContext, type SentPart} from '../bot.ts'
+import {PlatformError, StreamLimitError} from '../errors.ts'
+import {Satori} from '../index.ts'
 import type { Mode } from '../mode.ts'
 import type { Target } from '../protocol.ts'
 import type { PrepareContext, ResolvedResource, ResourceKind, ResourceRef } from '../resource.ts'
-import { createEditDriver, type EditDriverAdapter, type StreamDriver, type StreamTickContext } from '../stream.ts'
+import {createEditDriver, type EditDriverAdapter, type StreamDriver, type StreamTickContext} from '../stream.ts'
 
 export interface FakeAdapterConfig {
   /** Default `fake:bot`. */

@@ -34,7 +34,7 @@ export interface NativeRequest {
 }
 
 /** Native SSE text reply; alternate stop reasons exercise incomplete output. */
-export function replyEvents(text = '翻译结果', stop = 'end_turn'): Record<string, unknown>[] {
+export function replyEvents(text = 'TranslateResult', stop = 'end_turn'): Record<string, unknown>[] {
   return [
     { type: 'message_start', message: { id: 'translation-response', model: 'deepseek-flash', usage: { input_tokens: 3, output_tokens: 0 } } },
     { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
@@ -194,7 +194,7 @@ export async function paidFixture(cleanups: Array<() => Promise<void>>, options:
     session = await createLiveSession(ctx, { id: auditId, meta: { cwd: root } })
   }
   const translate = (provider: 'deepseek-account' | 'deepseek-official', text = 'Original paragraph', signal?: AbortSignal) =>
-    ctx.translator.translate(ctx.translator.resolve({ text, targetLanguage: 'zh', provider,
+    ctx.translator.translate(ctx.translator.resolve({ text, targetLanguage: 'en', provider,
       ...session === undefined ? {} : { sessionId: session.id } }), signal)
   return { get ctx() { return ctx }, get session() { return session }, root, requests, errors, translate, readEvents,
     async activate(id: SessionId = auditId) {

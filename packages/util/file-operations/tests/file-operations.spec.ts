@@ -10,10 +10,7 @@ import { tmpdir } from 'node:os'
 import * as path from 'node:path'
 import { describe, expect, it, vi, type TestContext } from 'vitest'
 import { FsTargetKey } from '@kinetick-labs/kh-fs'
-import {
-  fileOperation, fileOperationError, fileOperations,
-  type FileOperationEnv, type FileOperationHooks, type FileOperationRequest, type FileOperationRunner,
-} from '@kinetick-labs/kh-util-file-operations'
+import { fileOperation, fileOperationError, fileOperations, type FileOperationEnv, type FileOperationHooks, type FileOperationRequest, type FileOperationRunner } from '@kinetick-labs/kh-util-file-operations'
 
 /** A directory owned by one test and removed when it finishes. */
 async function testDirectory(context: TestContext): Promise<string> {

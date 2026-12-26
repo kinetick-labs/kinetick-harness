@@ -18,12 +18,7 @@ import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
 import { checkpointRowsOf, createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import { contextBreakdownProjectionDefinition } from '../src/breakdown-projection.ts'
-import {
-  estimateContent,
-  estimateMessage,
-  estimateSystemMessage,
-  estimateToolsTokens,
-} from '../src/estimate.ts'
+import { estimateContent, estimateMessage, estimateSystemMessage, estimateToolsTokens } from '../src/estimate.ts'
 
 declare module '@kinetick-labs/kh-llm' {
   interface MessageSourceMap {

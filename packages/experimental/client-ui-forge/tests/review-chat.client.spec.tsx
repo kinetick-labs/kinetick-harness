@@ -17,10 +17,7 @@ import type { RenderFactorySlot, SessionAreaProps } from '@kinetick-labs/kh-clie
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { en } from '../src/client/locales.ts'
-import {
-  ReviewChat, ReviewChatView, ReviewConversation, useReviewConversation, type ReviewChatFace, type ReviewChatProps,
-  type ReviewConversationProps,
-} from '../src/client/review-page/ReviewChat.tsx'
+import { ReviewChat, ReviewChatView, ReviewConversation, useReviewConversation, type ReviewChatFace, type ReviewChatProps, type ReviewConversationProps } from '../src/client/review-page/ReviewChat.tsx'
 import type { ForgeReviewConversationProps } from '../src/client/slots.ts'
 import type { ForgeReviewChangeRequest } from '../src/types.ts'
 import { snapshot } from './client-fixtures.client.ts'

@@ -9,15 +9,7 @@ import type { WorkspaceId } from '@kinetick-labs/kh-api-workspace-controller/cli
 import type { MainPanelId, PanelInfo } from '@kinetick-labs/kh-client-ui-layout/client'
 import type { PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  allowAllAccess,
-  bindSnapshotSelector,
-  chatSnapshot,
-  conversationSnapshot,
-  responsiveHooks,
-  SlotTestRuntime,
-  usePinnedBrowserLanguages,
-} from '../src/index.ts'
+import { allowAllAccess, bindSnapshotSelector, chatSnapshot, conversationSnapshot, responsiveHooks, SlotTestRuntime, usePinnedBrowserLanguages } from '../src/index.ts'
 
 const originalLanguages = [...navigator.languages]
 const originalLanguage = navigator.language

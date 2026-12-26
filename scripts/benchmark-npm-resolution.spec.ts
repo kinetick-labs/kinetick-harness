@@ -2,15 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  benchmarkNpmResolution,
-  buildRegistryIndex,
-  parseBenchmarkOptions,
-  publishWorkspaceRange,
-  resolveNpmPackageLock,
-  runCommandWithTimeout,
-  type RegistryIndex,
-} from './benchmark-npm-resolution.ts'
+import { benchmarkNpmResolution, buildRegistryIndex, parseBenchmarkOptions, publishWorkspaceRange, resolveNpmPackageLock, runCommandWithTimeout, type RegistryIndex } from './benchmark-npm-resolution.ts'
 
 const roots: string[] = []
 

@@ -1,14 +1,6 @@
 import { useCallback, useId, useMemo } from 'react'
 import type { ReactNode } from 'react'
-import {
-  Button,
-  DisclosureRow,
-  IconCheckOutlineRegular,
-  IconChevronRightOutlineRegular,
-  IconClockOutlineRegular,
-  IconRightUpOutlineRegular,
-  Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, DisclosureRow, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconClockOutlineRegular, IconRightUpOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ToolCallViewProps } from '@kinetick-labs/kh-client-ui-tool/client'
 import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'

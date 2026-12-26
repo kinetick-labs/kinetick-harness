@@ -67,8 +67,8 @@ describe('import cycles', () => {
     // core.js starts first and requires util.js, which requires core.js back while
     // core.js has not yet reached `globalConfig` (the shape of zod's core/util pair).
     const core = loadGraph({
-      'core.js': "import { members } from './util.js'\nexport function make() { return members() }\nexport const globalConfig = { jitless: true }\n",
-      'util.js': "import { globalConfig } from './core.js'\nexport function members() { return globalConfig.jitless }\n",
+      'core.js': "import {members} from './util.js'\nexport function make() { return members() }\nexport const globalConfig = { jitless: true }\n",
+      'util.js': "import {globalConfig} from './core.js'\nexport function members() { return globalConfig.jitless }\n",
     }, 'core.js')
     expect((core.make as () => boolean)()).toBe(true)
   })
@@ -85,7 +85,7 @@ describe('import cycles', () => {
 describe('live reads', () => {
   test('a named import observes a later change on its module', () => {
     const module: Record<string, unknown> = { counter: 1 }
-    const exports = runBody(transformModule("import { counter } from 'p'\nexport const read = () => counter\n"), () => module)
+    const exports = runBody(transformModule("import {counter} from 'p'\nexport const read = () => counter\n"), () => module)
     module.counter = 2
     expect((exports.read as () => number)()).toBe(2)
   })
@@ -99,7 +99,7 @@ describe('live reads', () => {
 
   test('re-exporting an import through a local export clause stays live', () => {
     const module: Record<string, unknown> = { a: 1 }
-    const exports = runBody(transformModule("import { a } from 'p'\nexport { a, a as alias }\n"), () => module)
+    const exports = runBody(transformModule("import {a} from 'p'\nexport { a, a as alias }\n"), () => module)
     module.a = 2
     expect([exports.a, exports.alias]).toEqual([2, 2])
   })
@@ -116,17 +116,17 @@ describe('rewritten references keep their operation', () => {
   const receiver = function (this: unknown): unknown { return this }
 
   test('calling a named import passes no receiver', () => {
-    const exports = runBody(transformModule("import { f } from 'p'\nexport const seen = f()\n"), () => ({ f: receiver }))
+    const exports = runBody(transformModule("import {f} from 'p'\nexport const seen = f()\n"), () => ({ f: receiver }))
     expect(exports.seen).toBeUndefined()
   })
 
   test('an optional call of a named import passes no receiver', () => {
-    const exports = runBody(transformModule("import { f } from 'p'\nexport const seen = f?.()\n"), () => ({ f: receiver }))
+    const exports = runBody(transformModule("import {f} from 'p'\nexport const seen = f?.()\n"), () => ({ f: receiver }))
     expect(exports.seen).toBeUndefined()
   })
 
   test('a named import used as a template tag passes no receiver', () => {
-    const exports = runBody(transformModule("import { f } from 'p'\nexport const seen = f`x`\n"), () => ({ f: receiver }))
+    const exports = runBody(transformModule("import {f} from 'p'\nexport const seen = f`x`\n"), () => ({ f: receiver }))
     expect(exports.seen).toBeUndefined()
   })
 
@@ -144,14 +144,14 @@ describe('rewritten references keep their operation', () => {
   })
 
   test('a shorthand property keeps its key and reads the import', () => {
-    const exports = runBody(transformModule("import { a } from 'p'\nexport const object = { a }\n"), () => ({ a: 1 }))
+    const exports = runBody(transformModule("import {a} from 'p'\nexport const object = { a }\n"), () => ({ a: 1 }))
     expect(exports.object).toEqual({ a: 1 })
   })
 
   test('computed keys, class heritage, typeof, spread, and default export read the import', () => {
     class Base { readonly base = true }
     const code = transformModule([
-      "import { key, Base, list } from 'p'",
+      "import {key, Base, list} from 'p'",
       'export const object = { [key]: typeof Base, ...list }',
       'export class Derived extends Base {}',
       'export default key',
@@ -171,7 +171,7 @@ describe('rewritten references keep their operation', () => {
 
   test('a call as the body of an if statement stays conditional', () => {
     let calls = 0
-    runBody(transformModule("import { f } from 'p'\nif (false) f()\n"), () => ({ f: () => { calls += 1 } }))
+    runBody(transformModule("import {f} from 'p'\nif (false) f()\n"), () => ({ f: () => { calls += 1 } }))
     expect(calls).toBe(0)
   })
 
@@ -186,7 +186,7 @@ describe('rewritten references keep their operation', () => {
 
   test('references inside rewritten suspension points are rewritten too', async () => {
     const code = transformModule([
-      "import { source, value } from 'p'",
+      "import {source, value} from 'p'",
       'export const run = async () => { const seen = []; for await (const item of source) seen.push(item + await value); return seen }',
     ].join('\n'))
     const als = {
@@ -216,7 +216,7 @@ describe('emitted import statements', () => {
   })
 
   test('a reference ahead of its import declaration reads the same module', () => {
-    const exports = runBody(transformModule("export const read = () => a\nimport { a } from 'p'\n"), () => ({ a: 1 }))
+    const exports = runBody(transformModule("export const read = () => a\nimport {a} from 'p'\n"), () => ({ a: 1 }))
     expect((exports.read as () => number)()).toBe(1)
   })
 
@@ -279,7 +279,7 @@ describe('a reference reads the import exactly where ES module scoping resolves 
         seen.push('local')
       }
     }
-    const code = transformModule(`import { x } from 'm'\nimport { probe } from 'probe'\n${body}\n`)
+    const code = transformModule(`import {x} from 'm'\nimport {probe} from 'probe'\n${body}\n`)
     runBody(code, specifier => (specifier === 'm' ? { x: imported } : { probe }))
     expect(seen).toEqual([expected])
   })
@@ -287,21 +287,21 @@ describe('a reference reads the import exactly where ES module scoping resolves 
 
 describe('refused forms', () => {
   test.each([
-    ['assigning a named import', "import { x } from 'p'\nx = 1\n"],
-    ['updating a named import', "import { x } from 'p'\nexport const f = () => x++\n"],
-    ['destructuring into a named import', "import { x } from 'p'\n;({ x } = {})\n"],
+    ['assigning a named import', "import {x} from 'p'\nx = 1\n"],
+    ['updating a named import', "import {x} from 'p'\nexport const f = () => x++\n"],
+    ['destructuring into a named import', "import {x} from 'p'\n;({ x } = {})\n"],
     ['assigning a default import', "import d from 'p'\nexport const f = () => { d = 1 }\n"],
-    ['assigning a named import in a for-of head', "import { x } from 'p'\nfor (x of []) {}\n"],
+    ['assigning a named import in a for-of head', "import {x} from 'p'\nfor (x of []) {}\n"],
   ])('%s fails the transform', (_name, source) => {
     expect(refusal(source)).toMatch(/the import \w+ cannot be assigned \(probe\.js:\d+\)/)
   })
 
   test('a direct eval in a module with named imports fails the transform', () => {
-    expect(refusal("import { x } from 'p'\nexport const f = () => eval('x')\n")).toContain('direct eval')
+    expect(refusal("import {x} from 'p'\nexport const f = () => eval('x')\n")).toContain('direct eval')
   })
 
   test('an optional call of eval is indirect and still lowers', () => {
-    expect(refusal("import { x } from 'p'\nexport const f = () => [x, eval?.('1')]\n")).toBeUndefined()
+    expect(refusal("import {x} from 'p'\nexport const f = () => [x, eval?.('1')]\n")).toBeUndefined()
   })
 
   test('a direct eval in a module without named or default imports still lowers', () => {
@@ -309,6 +309,6 @@ describe('refused forms', () => {
   })
 
   test('a declaration using the reserved prefix fails the transform', () => {
-    expect(refusal("import { x } from 'p'\nfunction f() { const __kh$m1 = x }\n")).toContain('reserved __kh$ prefix')
+    expect(refusal("import {x} from 'p'\nfunction f() { const __kh$m1 = x }\n")).toContain('reserved __kh$ prefix')
   })
 })

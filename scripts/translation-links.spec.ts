@@ -4,12 +4,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  normalizeTranslationMarkdownLinks,
-  rewriteTranslationLinkLocales,
-  translationLinkLocaleViolations,
-  type TranslationLinkContext,
-} from './translation-links.ts'
+import { normalizeTranslationMarkdownLinks, rewriteTranslationLinkLocales, translationLinkLocaleViolations, type TranslationLinkContext } from './translation-links.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
 
 const roots: string[] = []
@@ -24,14 +19,14 @@ function fixture(): string {
   mkdirSync(join(root, 'docs/section'), { recursive: true })
   mkdirSync(join(root, 'packages'), { recursive: true })
   writeFileSync(join(root, 'docs/guide.md'), '# Guide\n')
-  writeFileSync(join(root, 'docs/guide.zh.md'), '# 指南\n')
+  writeFileSync(join(root, 'docs/guide.zh.md'), '# Guide\n')
   writeFileSync(join(root, 'docs/reference.md'), '# Overview\n')
-  writeFileSync(join(root, 'docs/reference.zh.md'), '# 概览\n')
+  writeFileSync(join(root, 'docs/reference.zh.md'), '# overview\n')
   writeFileSync(join(root, 'docs/unpaired.md'), '# Only\n')
   writeFileSync(join(root, 'docs/section/index.md'), '# Section\n')
-  writeFileSync(join(root, 'docs/section/index.zh.md'), '# 章节\n')
+  writeFileSync(join(root, 'docs/section/index.zh.md'), '# chapter\n')
   writeFileSync(join(root, 'packages/outside.md'), '# Outside\n')
-  writeFileSync(join(root, 'packages/outside.zh.md'), '# 范围外\n')
+  writeFileSync(join(root, 'packages/outside.zh.md'), '# Out of scope\n')
   return root
 }
 
@@ -59,7 +54,7 @@ describe('translation link locale validation', () => {
   it('rejects a Chinese link to the English sibling with an exact diagnostic', () => {
     const root = fixture()
     expect(translationLinkLocaleViolations(
-      '# 指南\n\n正文。\n\n[概览](reference.md?view=full#overview)\n',
+      '# Guide\n\nBody text.\n\n[Overview](reference.md?view=full#overview)\n',
       linkContext(root, 'docs/guide.zh.md'),
     )).toEqual([{
       sourcePath: 'docs/guide.zh.md',
@@ -71,7 +66,7 @@ describe('translation link locale validation', () => {
 
   it('rewrites an encoded exact filename without changing its query or fragment suffix', () => {
     const root = fixture()
-    const input = '[概览](reference%2Emd?view=full&amp;mode=all#overview)\n'
+    const input = '[overview](reference%2Emd?view=full&amp;mode=all#overview)\n'
     expect(translationLinkLocaleViolations(
       input,
       linkContext(root, 'docs/guide.zh.md'),
@@ -80,20 +75,20 @@ describe('translation link locale validation', () => {
       expectedUrl: 'reference.zh.md?view=full&amp;mode=all#overview',
     })
     expect(rewriteTranslationLinkLocales(input, linkContext(root, 'docs/guide.zh.md'))).toEqual({
-      content: '[概览](reference.zh.md?view=full&amp;mode=all#overview)\n',
+      content: '[overview](reference.zh.md?view=full&amp;mode=all#overview)\n',
       rewritten: 1,
     })
   })
 
   it('encodes each exact path segment with only RFC 3986 unreserved characters', () => {
     const root = fixture()
-    const input = '[保留](a%29%23%3Fb%2Emd?view=full#section)\n'
+    const input = '[Reserve](a%29%23%3Fb%2Emd?view=full#section)\n'
     const repositoryFiles = new Set(['docs/a)#?b.md', 'docs/a)#?b.zh.md'])
     expect(rewriteTranslationLinkLocales(
       input,
       linkContext(root, 'docs/guide.zh.md', path => repositoryFiles.has(path)),
     )).toEqual({
-      content: '[保留](a%29%23%3Fb.zh.md?view=full#section)\n',
+      content: '[Reserve](a%29%23%3Fb.zh.md?view=full#section)\n',
       rewritten: 1,
     })
   })
@@ -136,7 +131,7 @@ describe('translation link locale validation', () => {
   it('exempts the language switcher target explicitly', () => {
     const root = fixture()
     expect(translationLinkLocaleViolations(
-      '# 指南\n\n[English](guide.md) | 中文\n',
+      '# Guide\n\n[English](guide.md) | Chinese\n',
       linkContext(root, 'docs/guide.zh.md'),
       ['guide.md'],
     )).toEqual([])
@@ -144,7 +139,7 @@ describe('translation link locale validation', () => {
 
   it('does not exempt an ordinary body link to the counterpart', () => {
     const root = fixture()
-    const markdown = '# 指南\n\n[English](guide.md) | 中文\n\n[正文](guide.md)\n'
+    const markdown = '# Guide\n\n[English](guide.md) | Chinese\n\n[main text](guide.md)\n'
     expect(translationLinkLocaleViolations(
       markdown,
       linkContext(root, 'docs/guide.zh.md'),
@@ -159,24 +154,24 @@ describe('translation link locale validation', () => {
       markdown,
       linkContext(root, 'docs/guide.zh.md'),
       ['guide.md'],
-    ).content).toBe('# 指南\n\n[English](guide.md) | 中文\n\n[正文](guide.zh.md)\n')
+    ).content).toBe('# Guide\n\n[English](guide.md) | Chinese\n\n[main text](guide.zh.md)\n')
   })
 
   it('uses the selected content plane for target existence without deriving scope from siblings', () => {
     const root = fixture()
     const staged = new Set(['docs/reference.md', 'docs/reference.zh.md'])
     expect(translationLinkLocaleViolations(
-      '[概览](reference.md)\n',
+      '[Overview](reference.md)\n',
       linkContext(root, 'docs/guide.zh.md', path => staged.has(path)),
     )).toHaveLength(1)
     staged.delete('docs/reference.zh.md')
     expect(translationLinkLocaleViolations(
-      '[概览](reference.md)\n',
+      '[Overview](reference.md)\n',
       linkContext(root, 'docs/guide.zh.md', path => staged.has(path)),
     )).toHaveLength(1)
     staged.delete('docs/reference.md')
     expect(translationLinkLocaleViolations(
-      '[概览](reference.md)\n',
+      '[Overview](reference.md)\n',
       linkContext(root, 'docs/guide.zh.md', path => staged.has(path)),
     )).toEqual([])
   })
@@ -185,12 +180,12 @@ describe('translation link locale validation', () => {
 describe('translation link rewriting and normalization', () => {
   it('rewrites only the destination while preserving the suffix and title', () => {
     const root = fixture()
-    const input = '[概览](reference.md?view=full&amp;mode=all#overview "reference.md title")\n'
+    const input = '[overview](reference.md?view=full&amp;mode=all#overview "reference.md title")\n'
     expect(rewriteTranslationLinkLocales(
       input,
       linkContext(root, 'docs/guide.zh.md'),
     )).toEqual({
-      content: '[概览](reference.zh.md?view=full&amp;mode=all#overview "reference.md title")\n',
+      content: '[overview](reference.zh.md?view=full&amp;mode=all#overview "reference.md title")\n',
       rewritten: 1,
     })
   })
@@ -198,15 +193,15 @@ describe('translation link rewriting and normalization', () => {
   it('rewrites link definitions without changing their labels', () => {
     const root = fixture()
     expect(rewriteTranslationLinkLocales(
-      '[概览][ref]\n\n[ref]: <reference.md#overview> "title"\n',
+      '[Overview][ref]\n\n[ref]: <reference.md#overview> "title"\n',
       linkContext(root, 'docs/guide.zh.md'),
-    ).content).toBe('[概览][ref]\n\n[ref]: <reference.zh.md#overview> "title"\n')
+    ).content).toBe('[Overview][ref]\n\n[ref]: <reference.zh.md#overview> "title"\n')
   })
 
   it('uses only the first duplicate reference definition', () => {
     const root = fixture()
     expect(translationLinkLocaleViolations(
-      '[概览][ref]\n\n[ref]: reference.zh.md\n[ref]: reference.md\n',
+      '[Overview][ref]\n\n[ref]: reference.zh.md\n[ref]: reference.md\n',
       linkContext(root, 'docs/guide.zh.md'),
     )).toEqual([])
   })

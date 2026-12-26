@@ -7,13 +7,7 @@
  */
 import { spawn } from 'node:child_process'
 import { pnpmInvocation } from './pnpm-invocation.ts'
-import {
-  WEB_SNAPSHOT_POOL_PROJECTS,
-  WEB_SNAPSHOT_SERIAL_FILES,
-  WEB_SNAPSHOT_SERIAL_PROJECT,
-  ownsWebSnapshotSerialFiles,
-  parseWebSnapshotShard,
-} from './web-snapshot-projects.ts'
+import { WEB_SNAPSHOT_POOL_PROJECTS, WEB_SNAPSHOT_SERIAL_FILES, WEB_SNAPSHOT_SERIAL_PROJECT, ownsWebSnapshotSerialFiles, parseWebSnapshotShard } from './web-snapshot-projects.ts'
 
 const workerRaw = process.env.KH_WEB_SNAPSHOT_WORKERS
 const workers = Number.parseInt(workerRaw ?? '', 10)

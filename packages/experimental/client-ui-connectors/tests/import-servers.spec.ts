@@ -6,9 +6,7 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context, FiberState } from '@deepseek-ai/cordis'
-import {
-  createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput,
-} from '@kinetick-labs/kh-launch-environment'
+import { createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, type LaunchEnvironmentLayerInput } from '@kinetick-labs/kh-launch-environment'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Connectors from '../src/index.ts'
 import type { ImportItem, ImportPick, ImportResult } from '../src/types.ts'

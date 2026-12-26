@@ -3,16 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  DESKTOP_PACKAGES_DIR,
-  DESKTOP_PACKAGE_SET_FILE,
-  desktopCorePackageOverrides,
-  desktopKhPackageSpec,
-  parseDesktopCorePackageSet,
-  verifyDesktopCoreLockfile,
-  verifyDesktopCorePackageSet,
-  type DesktopCorePackageRecord,
-} from '../src/core-package-set.ts'
+import { DESKTOP_PACKAGES_DIR, DESKTOP_PACKAGE_SET_FILE, desktopCorePackageOverrides, desktopKhPackageSpec, parseDesktopCorePackageSet, verifyDesktopCoreLockfile, verifyDesktopCorePackageSet, type DesktopCorePackageRecord } from '../src/core-package-set.ts'
 
 const roots: string[] = []
 

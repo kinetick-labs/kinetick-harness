@@ -14,13 +14,11 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/send
  */
 
-import { createHash } from 'node:crypto'
-import {
-  type MessageHandle, PlatformError, type SendContext, type SentPart, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { BotKeyboard, type InlineKeyboardMarkup, type InputMediaLike, Long, type Message, type tl } from '@mtcute/core'
+import {createHash} from 'node:crypto'
+import {type MessageHandle, PlatformError, type SendContext, type SentPart, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {BotKeyboard, type InlineKeyboardMarkup, type InputMediaLike, Long, type Message, type tl} from '@mtcute/core'
 import type { TelegramBot } from './bot.ts'
-import { isNotModified } from './errors.ts'
+import {isNotModified} from './errors.ts'
 import type { TgButton, TgButtonStyle, TgKeyboard, TgMedia, TgPayload } from './modes/shared.ts'
 
 /** What a sent part records about itself (`SentPart.raw`). */

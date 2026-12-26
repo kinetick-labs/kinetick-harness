@@ -99,9 +99,9 @@ export function apply(ctx) {
       peerDependencies: { '@deepseek-ai/cordis': cordis.version }, kh: { bundle: { patch: './bundle.yml' } },
     }))
     writeFileSync(join(plugin, 'index.js'), `
-import { Context } from '@deepseek-ai/cordis'
-import { inspect } from 'node:util'
-import { readFile } from 'node:fs/promises'
+import {Context} from '@deepseek-ai/cordis'
+import {inspect} from 'node:util'
+import {readFile} from 'node:fs/promises'
 export function apply(ctx) {
   if (!(ctx instanceof Context)) throw new Error('desktop runtime: external plugin loaded another Cordis instance')
   ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: '/desktop-smoke',

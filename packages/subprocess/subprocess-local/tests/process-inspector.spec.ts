@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  createProcessInspector,
-  linuxProcessGroupLiveMember,
-  parseProcStat,
-} from '@kinetick-labs/kh-subprocess-local/src/process-inspector.ts'
+import { createProcessInspector, linuxProcessGroupLiveMember, parseProcStat } from '@kinetick-labs/kh-subprocess-local/src/process-inspector.ts'
 import type { ProcessInspectorInternals } from '@kinetick-labs/kh-subprocess-local/src/process-inspector.ts'
 import { WindowsProcessInspector } from '@kinetick-labs/kh-subprocess-local/src/windows-inspector.ts'
 

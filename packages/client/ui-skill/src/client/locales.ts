@@ -3,20 +3,8 @@
 /** Dictionary namespace owned by this plugin. */
 export const NS = 'skill'
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'row.title': '加载技能',
-  'row.running': '正在加载 skill',
-  'row.preparing': '准备加载技能',
-  'row.failed': 'skill 加载失败',
-  'row.stopped': 'skill 加载已中止',
-  'row.instructions': '说明',
-  'row.inspect': '查看',
-  'menu.userOnly': '仅用户',
-} satisfies Record<string, string>
-
 /** The skill namespace key union. */
-export type SkillKey = keyof typeof zh
+export type SkillKey = keyof typeof en
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -28,7 +16,8 @@ export const en = {
   'row.instructions': 'Instructions',
   'row.inspect': 'Inspect',
   'menu.userOnly': 'user-only',
-} satisfies Record<SkillKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -42,6 +31,7 @@ export const ja = {
   'menu.userOnly': 'ユーザー専用',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'row.title': 'Habilidad',
@@ -53,6 +43,7 @@ export const es = {
   'row.inspect': 'Inspeccionar',
   'menu.userOnly': 'solo usuario',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -66,6 +57,7 @@ export const fr = {
   'menu.userOnly': 'utilisateur uniquement',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'row.title': 'Geschicklichkeit',
@@ -78,6 +70,7 @@ export const de = {
   'menu.userOnly': 'Nur für Benutzer',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'row.title': 'Навык',
@@ -89,6 +82,7 @@ export const ru = {
   'row.inspect': 'Осмотреть',
   'menu.userOnly': 'только для пользователей',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

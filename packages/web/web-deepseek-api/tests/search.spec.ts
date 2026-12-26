@@ -7,12 +7,7 @@ import type { Session } from '@kinetick-labs/kh-session'
 import WebRuntime from '@kinetick-labs/kh-web'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  KinetickSearchApiProvider,
-  DEEPSEEK_WEB_API_BASE_URL,
-  mapSearchResponse,
-  type KinetickSearchApiOptions,
-} from '@kinetick-labs/kh-web-deepseek-api'
+import { KinetickSearchApiProvider, DEEPSEEK_WEB_API_BASE_URL, mapSearchResponse, type KinetickSearchApiOptions } from '@kinetick-labs/kh-web-deepseek-api'
 import * as webApiPlugin from '@kinetick-labs/kh-web-deepseek-api'
 import { KH_LAUNCH_ENVIRONMENT_KEY, createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { customGuidance } from './guidance.ts'

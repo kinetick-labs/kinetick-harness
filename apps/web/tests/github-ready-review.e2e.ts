@@ -10,15 +10,7 @@ import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished
 import type { GenerateOptions, StreamChunk } from '@kinetick-labs/kh-llm'
 import { LlmAdapter } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-webhook'
-import {
-  captureExpandedTurnProcessAria,
-  captureStableAria,
-  compareOrRefreshGolden,
-  launchWebScaffold,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { captureExpandedTurnProcessAria, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { saveFailureShot, startWithSessionPanelHidden } from './support.ts'
 
 const MODE = webSnapshotMode()

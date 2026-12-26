@@ -1,28 +1,11 @@
 /** Select and copy the local npm tarball closures that supply Desktop kh and its private Host. */
 
 import { createHash } from 'node:crypto'
-import {
-  constants,
-  copyFileSync,
-  globSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs'
+import { constants, copyFileSync, globSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import * as yaml from 'js-yaml'
-import {
-  DESKTOP_HOST_PACKAGE,
-  DESKTOP_HOST_RUNTIME_FILES,
-  DESKTOP_PACKAGES_DIR,
-  DESKTOP_PACKAGE_SET_FILE,
-  parseDesktopCorePackageSet,
-  type DesktopCorePackageRecord,
-} from '../src/core-package-set.ts'
+import { DESKTOP_HOST_PACKAGE, DESKTOP_HOST_RUNTIME_FILES, DESKTOP_PACKAGES_DIR, DESKTOP_PACKAGE_SET_FILE, parseDesktopCorePackageSet, type DesktopCorePackageRecord } from '../src/core-package-set.ts'
 import { capture } from '../../../scripts/release/process.ts'
 import { tarballFiles } from '../../../scripts/release/tarball.ts'
 import { desktopTargetPlatform, resolveDesktopPackagingTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'

@@ -1,11 +1,6 @@
 /** Run publint over the exact manifest-declared publication view of every package. */
 
-import {
-  globSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-} from 'node:fs'
+import { globSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, posix, relative, resolve, sep } from 'node:path'
 import { parseArgs } from 'node:util'
 import { publint, type Message, type PackFile } from 'publint'

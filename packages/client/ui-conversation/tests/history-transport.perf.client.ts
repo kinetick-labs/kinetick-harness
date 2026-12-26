@@ -6,11 +6,7 @@ import { performance } from 'node:perf_hooks'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
 import { expect, it } from 'vitest'
 import { z } from 'zod'
-import {
-  createAssistantMessage,
-  createUserMessage,
-  expandAssistantStream,
-} from '@kinetick-labs/kh-llm'
+import { createAssistantMessage, createUserMessage, expandAssistantStream } from '@kinetick-labs/kh-llm'
 import type { AssistantStreamRecord } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { SessionEvent, SessionEventMap } from '@kinetick-labs/kh-session/types'

@@ -75,7 +75,7 @@ describe('browser dependency discovery', () => {
     library(root, 'transitive-lib')
     dynamicPlugin(root, [
       'import type { MissingType } from "type-only-lib"',
-      'import { value } from "browser-lib"',
+      'import {value} from "browser-lib"',
       'export const output: MissingType = value',
     ].join('\n'))
 
@@ -87,13 +87,13 @@ describe('browser dependency discovery', () => {
     const root = fixture()
     library(root, 'browser-lib')
     dynamicPlugin(root, [
-      'import { value } from "browser-lib"',
+      'import {value} from "browser-lib"',
       ...(styles ? ['import "./theme.css"'] : []),
       'export const output = value',
     ].join('\n'))
     if (styles) write(root, 'packages/client/dynamic/src/client/theme.css', '.fixture { color: red }')
     write(root, 'packages/client/dynamic/tsdown.config.ts', `
-      import { clientBundle } from ${JSON.stringify(pathToFileURL(resolve(repositoryRoot, 'packages/client/tsdown.client.ts')).href)}
+      import {clientBundle} from ${JSON.stringify(pathToFileURL(resolve(repositoryRoot, 'packages/client/tsdown.client.ts')).href)}
       export default async (...args) => {
         const configs = await clientBundle(import.meta.dirname, ['src/index.ts'], {
           clientBanner: () => '/* fixture-client-banner */',
@@ -160,7 +160,7 @@ describe('browser dependency discovery', () => {
     write(root, 'node_modules/asset-lib/theme.css', '.fixture { color: red }')
     write(root, 'packages/client/static/package.json', '{"name":"@fixture/static"}')
     write(root, 'packages/client/static/src/index.ts', [
-      'import { value } from "shell-lib"',
+      'import {value} from "shell-lib"',
       'import "asset-lib/theme.css"',
       'export const output = value',
       'export const lazy = () => import("lazy-lib")',
@@ -175,9 +175,9 @@ describe('browser dependency discovery', () => {
     symlinkSync(viteDirectory, viteLink, 'junction')
     dependencyLinks.push(viteLink)
     write(root, 'apps/web/index.html', '<script type="module" src="./main.ts"></script>')
-    write(root, 'apps/web/main.ts', 'import { output, lazy } from "@fixture/static"; console.log(output); void lazy()')
+    write(root, 'apps/web/main.ts', 'import {output, lazy} from "@fixture/static"; console.log(output); void lazy()')
     write(root, 'apps/web/vite.config.ts', `
-      import { productWebBundleIsolation } from ${JSON.stringify(resolve(repositoryRoot, 'apps/web/product-isolation.ts').replaceAll('\\', '/'))}
+      import {productWebBundleIsolation} from ${JSON.stringify(resolve(repositoryRoot, 'apps/web/product-isolation.ts').replaceAll('\\', '/'))}
       export default ({ mode }) => {
         if (mode !== 'production') throw new Error('notice discovery must use the production build mode')
         return {

@@ -11,10 +11,7 @@
  * so typing and arrows keep their plain-text behavior.
  */
 import type { LexicalEditor, NodeKey } from 'lexical'
-import {
-  $getAdjacentNode, $getSelection, $isRangeSelection, BEFORE_INPUT_COMMAND, BLUR_COMMAND, CLICK_COMMAND,
-  COMMAND_PRIORITY_CRITICAL, COMMAND_PRIORITY_HIGH, DELETE_CHARACTER_COMMAND, KEY_DOWN_COMMAND,
-} from 'lexical'
+import { $getAdjacentNode, $getSelection, $isRangeSelection, BEFORE_INPUT_COMMAND, BLUR_COMMAND, CLICK_COMMAND, COMMAND_PRIORITY_CRITICAL, COMMAND_PRIORITY_HIGH, DELETE_CHARACTER_COMMAND, KEY_DOWN_COMMAND } from 'lexical'
 import { mergeRegister } from '@lexical/utils'
 import { $isCommandChipNode } from './command-chip-node.tsx'
 import type { CommandChipNode } from './command-chip-node.tsx'

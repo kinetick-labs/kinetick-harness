@@ -33,12 +33,7 @@ import type {
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { identityKeyOf } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import type { Workspace } from '@kinetick-labs/kh-workspace/types'
-import {
-  VIEWER_ENDPOINT_CLASSES,
-  VIEWER_FORWARDED_EVENTS,
-  assertSameViewerActions,
-  readerPolicyEndpoints,
-} from '../endpoint-classification.ts'
+import { VIEWER_ENDPOINT_CLASSES, VIEWER_FORWARDED_EVENTS, assertSameViewerActions, readerPolicyEndpoints } from '../endpoint-classification.ts'
 import { VIEWER_READ_ONLY_CODE } from '../viewer-channel.ts'
 import type { ForkRecord, ForkRegistry } from './fork-registry.ts'
 import { isExpired, type ForkShareState, type ViewerSessionMode } from './fork-policy.ts'

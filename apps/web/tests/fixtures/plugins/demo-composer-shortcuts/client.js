@@ -15,12 +15,12 @@ window.__ModuleLoader__.load({
         criteria: 'Success criteria',
       },
       zh: {
-        commands: '浏览命令',
-        mentions: '引用文件或会话',
-        plan: '规划提纲',
-        goal: '目标',
-        constraints: '约束',
-        criteria: '验收标准',
+        commands: 'browse command',
+        mentions: 'quotefile or Sessions',
+        plan: 'planning outline',
+        goal: 'Goal',
+        constraints: 'Constraint',
+        criteria: 'acceptanceStandard',
       },
     }
     const fieldStyle = {

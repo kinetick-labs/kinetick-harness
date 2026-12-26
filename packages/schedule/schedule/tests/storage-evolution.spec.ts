@@ -6,15 +6,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { JsonStorageBackend } from '@kinetick-labs/kh-storage-json'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import {
-  createAfterScheduleRecord,
-  createAtScheduleRecord,
-  createEveryScheduleRecord,
-  createDailyScheduleRecord,
-  createWeeklyScheduleRecord,
-  createCronScheduleRecord,
-  createRRuleScheduleRecord,
-} from '../src/domain.ts'
+import { createAfterScheduleRecord, createAtScheduleRecord, createEveryScheduleRecord, createDailyScheduleRecord, createWeeklyScheduleRecord, createCronScheduleRecord, createRRuleScheduleRecord } from '../src/domain.ts'
 import type { ScheduleId } from '../src/types.ts'
 import { agentFor, harness, storedUnit } from './harness.ts'
 import { brandString } from '@kinetick-labs/kh-brand'

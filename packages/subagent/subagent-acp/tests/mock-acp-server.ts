@@ -64,24 +64,7 @@ import { randomUUID } from 'node:crypto'
 import { existsSync, watch, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { Readable, Writable } from 'node:stream'
-import {
-  agent as createAcpAgentApp,
-  methods,
-  ndJsonStream,
-  PROTOCOL_VERSION,
-  type AgentContext,
-  type CancelNotification,
-  type AuthenticateRequest,
-  type InitializeRequest,
-  type InitializeResponse,
-  type NewSessionRequest,
-  type NewSessionResponse,
-  type PromptRequest,
-  type PromptResponse,
-  type RequestPermissionResponse,
-  type StopReason,
-  type ToolKind,
-} from '@agentclientprotocol/sdk'
+import { agent as createAcpAgentApp, methods, ndJsonStream, PROTOCOL_VERSION, type AgentContext, type CancelNotification, type AuthenticateRequest, type InitializeRequest, type InitializeResponse, type NewSessionRequest, type NewSessionResponse, type PromptRequest, type PromptResponse, type RequestPermissionResponse, type StopReason, type ToolKind } from '@agentclientprotocol/sdk'
 
 // When MOCK_ECHO_ENV names a variable, stream that variable's value in place
 // of MOCK_TEXT — lets a test assert exactly what env reached this process.

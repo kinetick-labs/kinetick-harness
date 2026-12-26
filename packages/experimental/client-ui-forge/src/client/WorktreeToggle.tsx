@@ -2,10 +2,7 @@
 
 import { useCallback, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconEditOutlineRegular, IconPlusOutlineRegular,
-  Menu, MenuItemButton, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconEditOutlineRegular, IconPlusOutlineRegular, Menu, MenuItemButton, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { HostObservable, InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'

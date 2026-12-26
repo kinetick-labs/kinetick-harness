@@ -6,10 +6,7 @@ import type { PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slot
 // declare) and the payload type. Type-only by construction — the outlet is
 // free of host value imports, so no host Context merge enters this program.
 import type { TodoItem } from '@kinetick-labs/kh-tool-todo/client'
-import {
-  IconChecklistOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, StateDot,
-  type StateDotState,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChecklistOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, StateDot, type StateDotState } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { NS } from '../locales.ts'
 import css from './TodoPanel.module.css'
 

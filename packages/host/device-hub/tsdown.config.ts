@@ -1,6 +1,6 @@
-import { globSync } from 'node:fs'
-import { sep } from 'node:path'
-import { clientBundle } from '../../client/tsdown.client.ts'
+import {globSync} from 'node:fs'
+import {sep} from 'node:path'
+import {clientBundle} from '../../client/tsdown.client.ts'
 
 // Incremental tsc retains outputs for deleted sources. The package ships declaration and source maps from this tree.
 const compilerOutputs = '{js,js.map,d.ts,d.ts.map}'

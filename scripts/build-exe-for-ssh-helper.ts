@@ -146,7 +146,7 @@ export async function buildSshHelper(argv: string[]): Promise<void> {
     await prepareNative(staging, product, process.platform, process.arch as 'x64' | 'arm64')
     await verifyNativePayload(join(staging, 'node_modules'), target)
     const stagedManifest = await manifest(join(staging, 'package.json'))
-    await writeFile(join(staging, 'runtime-bootstrap.mjs'), 'import { runSshHelperRuntime } from "./lib/index.js";\nawait runSshHelperRuntime();\n')
+    await writeFile(join(staging, 'runtime-bootstrap.mjs'), 'import {runSshHelperRuntime} from "./lib/index.js";\nawait runSshHelperRuntime();\n')
     await writeFile(join(staging, 'package.json'), `${JSON.stringify({ ...stagedManifest,
       bin: 'runtime-bootstrap.mjs', pkg: { assets, ignore: ['node_modules/@deepseek-ai/node-addon-system-*/**/*'] },
     }, null, 2)}\n`)

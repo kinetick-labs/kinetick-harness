@@ -7,9 +7,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  IconChevronDownOutlineRegular, Menu, RiskConfirmation,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, Menu, RiskConfirmation } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PermissionSettingsState } from './settings-store.ts'
 import type { PermissionSettingsKey } from './locales.ts'
 import { displayPermissionPreset, FULL_ACCESS_PRESET } from './presentation.ts'

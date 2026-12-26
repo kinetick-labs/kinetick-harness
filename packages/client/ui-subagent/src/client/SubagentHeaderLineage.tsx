@@ -5,9 +5,7 @@ import { MenuSurface } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { GlobalStandardProps, InjectFace, PropsLocale, PropsRuntime, TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import { NS } from './locales.ts'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  CatalogTree, deriveCatalogs, entryName, levelPreparer, treeItems, type SubagentCatalogInjected, type SubagentCatalogSnapshot,
-} from './SubagentCatalog.tsx'
+import { CatalogTree, deriveCatalogs, entryName, levelPreparer, treeItems, type SubagentCatalogInjected, type SubagentCatalogSnapshot } from './SubagentCatalog.tsx'
 import css from './SubagentCatalog.module.css'
 
 export type { SubagentCatalogInjected } from './SubagentCatalog.tsx'

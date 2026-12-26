@@ -1,7 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import {
-  Button, extractMarkdownPlainText, IconEditOutlineRegular, StateDot,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, extractMarkdownPlainText, IconEditOutlineRegular, StateDot } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PendingQuestion, PlanReview, QuestionComposerProps } from './contract/slots.ts'
 import css from './PlanReviewPanel.module.css'
 

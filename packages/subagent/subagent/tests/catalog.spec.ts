@@ -4,18 +4,9 @@ import { Context } from '@deepseek-ai/cordis'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
-import {
-  SessionLogOffset,
-  SessionSeq,
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-} from '@kinetick-labs/kh-session'
+import { SessionLogOffset, SessionSeq, SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
-import {
-  catalogNames,
-  establishExternalCatalogChild,
-  subagentCatalogProjectionDefinition,
-} from '../src/catalog.ts'
+import { catalogNames, establishExternalCatalogChild, subagentCatalogProjectionDefinition } from '../src/catalog.ts'
 import type { SubagentCatalogState } from '../src/catalog.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createLiveSession, MemorySessionDataService, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'

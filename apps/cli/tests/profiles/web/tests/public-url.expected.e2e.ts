@@ -84,7 +84,7 @@ async function bootWeb(root: string, flags: string[]): Promise<RunningWeb> {
   const marker = join(root, 'listen-port.mjs')
   const interrupt = join(root, 'interrupt')
   writeFileSync(marker, [
-    "import { existsSync } from 'node:fs'",
+    "import {existsSync} from 'node:fs'",
     "export const name = 'public-url-listen-port'",
     "export const inject = ['webServer']",
     'export function apply(ctx) {',

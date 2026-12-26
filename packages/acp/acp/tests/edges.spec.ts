@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PROTOCOL_VERSION } from '@agentclientprotocol/sdk'
 import { brandString } from '@kinetick-labs/kh-brand'
-import { createUserMessage, type ToolCallId, type StreamChunk  } from '@kinetick-labs/kh-llm'
+import { createUserMessage, type ToolCallId, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'

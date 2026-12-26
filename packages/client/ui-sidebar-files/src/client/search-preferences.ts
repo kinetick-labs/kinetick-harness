@@ -12,9 +12,7 @@
  */
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  changedSearchPreferences, defaultSearchPreferences, readSearchPreferences, type WorkspaceSearchPreferences,
-} from './search-rules.ts'
+import { changedSearchPreferences, defaultSearchPreferences, readSearchPreferences, type WorkspaceSearchPreferences } from './search-rules.ts'
 
 /**
  * The localStorage key the preferences of every workspace are stored under.

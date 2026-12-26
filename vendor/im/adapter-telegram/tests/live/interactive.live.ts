@@ -1,12 +1,12 @@
 /** Live, interactive: button clicks, inbound albums and files, downloads. Needs a person in the chat. */
-import { createHash } from 'node:crypto'
-import { appendFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { type Element, h } from '@deepseek-ai/satori-element'
+import {createHash} from 'node:crypto'
+import {appendFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {describe, expect, it} from 'vitest'
+import {type Element, h} from '@deepseek-ai/satori-element'
 import type { MessageHandle, Session } from '@deepseek-ai/cordis-plugin-im-core'
-import { direct, mountLive, token } from './harness.ts'
+import {direct, mountLive, token} from './harness.ts'
 
 const LOG = join(tmpdir(), 'kh-telegram-interactive.log')
 const log = (line: string) => {

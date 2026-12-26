@@ -9,9 +9,7 @@ import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
 import { UiConversation } from '@kinetick-labs/kh-client-ui-conversation/src/client/conversation/assembly.ts'
-import {
-  FileReference, FolderReference, type FileReferenceInjected, type PathPresenceInjected,
-} from '../src/client/FileReference.tsx'
+import { FileReference, FolderReference, type FileReferenceInjected, type PathPresenceInjected } from '../src/client/FileReference.tsx'
 import type { PathStat } from '../src/client/path-presence.ts'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { RemoteError, TestSessions } from '@kinetick-labs/kh-client-test-runtime'

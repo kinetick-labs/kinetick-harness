@@ -6,9 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, Menu, MenuItemButton, StateDot, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCheckOutlineRegular, IconChevronDownOutlineRegular, Menu, MenuItemButton, StateDot, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ForgeCommit, ForgeCommitList } from '@kinetick-labs/kh-experimental-forge/types'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'

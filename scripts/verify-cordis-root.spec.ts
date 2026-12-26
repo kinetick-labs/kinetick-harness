@@ -2,17 +2,11 @@ import { readFileSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createInventoryRepo, gitFixture as git, removeInventoryRepos, writeFixture as write } from './baseline-inventory.fixture.ts'
-import {
-  CORDIS_ROOT_EXEMPTIONS,
-  countCordisRootReads,
-  findCordisRootReads,
-  scanCordisRootReads,
-  verifyCordisRoot,
-} from './verify-cordis-root.ts'
+import { CORDIS_ROOT_EXEMPTIONS, countCordisRootReads, findCordisRootReads, scanCordisRootReads, verifyCordisRoot } from './verify-cordis-root.ts'
 
 const baselinePath = 'scripts/cordis-root.baseline.json'
 const sourcePath = 'packages/example/src/index.ts'
-const header = "import { Context } from '@deepseek-ai/cordis'\n"
+const header = "import {Context} from '@deepseek-ai/cordis'\n"
 const read = `${header}export const root = (ctx: Context) => ctx[Context.root]\n`
 const none = {}
 
@@ -37,18 +31,18 @@ describe('Cordis root read syntax', () => {
     ['a string-keyed read', `${header}ctx[Context['root']]`, 1],
     ['a destructured read', `${header}const { root } = Context`, 1],
     ['a renamed destructured read', `${header}const { root: key } = Context`, 1],
-    ['a renamed import', "import { Context as CordisContext } from '@deepseek-ai/cordis'\nctx[CordisContext.root]", 1],
+    ['a renamed import', "import {Context as CordisContext} from '@deepseek-ai/cordis'\nctx[CordisContext.root]", 1],
     ['a namespace import', "import * as cordis from '@deepseek-ai/cordis'\nctx[cordis.Context.root]", 1],
     ['a global symbol key', "ctx[Symbol.for('cordis.root')]", 1],
     ['a template symbol key', 'ctx[Symbol.for(`cordis.root`)]', 1],
     ['a symbol key held in a constant', "const key = 'cordis.root'", 1],
     ['several reads', `${header}ctx[Context.root].on('a', f); ctx[Context.root].on('b', g)`, 2],
     ['a TSX expression', `${header}export const view = <View ctx={ctx[Context.root]} />`, 1],
-    ['the symbols table', "import { symbols } from '@deepseek-ai/cordis'\nctx[symbols.root]", 1],
-    ['a renamed symbols table', "import { symbols as cordisSymbols } from '@deepseek-ai/cordis'\nctx[cordisSymbols['root']]", 1],
+    ['the symbols table', "import {symbols} from '@deepseek-ai/cordis'\nctx[symbols.root]", 1],
+    ['a renamed symbols table', "import {symbols as cordisSymbols} from '@deepseek-ai/cordis'\nctx[cordisSymbols['root']]", 1],
     ['the symbols table of a namespace', "import * as cordis from '@deepseek-ai/cordis'\nctx[cordis.symbols.root]", 1],
-    ['root destructured from the symbols table', "import { symbols } from '@deepseek-ai/cordis'\nconst { root } = symbols", 1],
-    ['a subpath import', "import { Context } from '@deepseek-ai/cordis/src/index.ts'\nctx[Context.root]", 1],
+    ['root destructured from the symbols table', "import {symbols} from '@deepseek-ai/cordis'\nconst { root } = symbols", 1],
+    ['a subpath import', "import {Context} from '@deepseek-ai/cordis/src/index.ts'\nctx[Context.root]", 1],
     ['a default import', "import cordis from '@deepseek-ai/cordis'\nctx[cordis.Context.root]", 1],
     ['an import-equals namespace', "import cordis = require('@deepseek-ai/cordis')\nctx[cordis.Context.root]", 1],
     ['a destructured dynamic import', "const { Context } = await import('@deepseek-ai/cordis')\nctx[Context.root]", 1],
@@ -72,8 +66,8 @@ describe('Cordis root read syntax', () => {
     ['a type query', `${header}type Root = typeof Context.root`],
     ['a literal type', "type Key = 'cordis.root'"],
     ['a type-only import', "import type { Context } from '@deepseek-ai/cordis'\nctx[Context.root]"],
-    ['a type-only specifier', "import { type Context } from '@deepseek-ai/cordis'\nctx[Context.root]"],
-    ['a Context from another module', "import { Context } from './context.ts'\nctx[Context.root]"],
+    ['a type-only specifier', "import {type Context} from '@deepseek-ai/cordis'\nctx[Context.root]"],
+    ['a Context from another module', "import {Context} from './context.ts'\nctx[Context.root]"],
     ['another static of Context', `${header}ctx[Context.isolate]`],
     ['a root member of another value', `${header}const dir = project.root`],
     ['a destructured root of another value', `${header}const { root } = project`],
@@ -86,7 +80,7 @@ describe('Cordis root read syntax', () => {
     ['an ambient module member', `${header}declare module 'x' { const key: typeof Context.root; export const value = Context.root }`],
     ['an ambient class field', `${header}class Holder { declare [Context.root]: Context }`],
     ['an implements clause', `${header}class Holder implements Base<typeof Context.root> {}`],
-    ['another member of the symbols table', "import { symbols } from '@deepseek-ai/cordis'\nctx[symbols.original]"],
+    ['another member of the symbols table', "import {symbols} from '@deepseek-ai/cordis'\nctx[symbols.original]"],
     ['a dynamic import of another module', "const { Context } = await import('./context.ts')\nctx[Context.root]"],
     ['a destructuring assignment of another member', `${header}let isolate; ({ isolate } = Context)`],
   ])('ignores %s', (_name, text) => {

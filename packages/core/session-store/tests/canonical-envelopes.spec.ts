@@ -4,19 +4,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
 import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
-import {
-  adoptSessionEvent,
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  snapshotSessionEvent,
-  type SessionEvent,
-  type SurfaceEvent,
-  type SurfaceEventType,
-  type SurfaceIntent,
-  type SurfaceOp,
-} from '@kinetick-labs/kh-session'
+import { adoptSessionEvent, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, snapshotSessionEvent, type SessionEvent, type SurfaceEvent, type SurfaceEventType, type SurfaceIntent, type SurfaceOp } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import { brandString } from '@kinetick-labs/kh-brand'

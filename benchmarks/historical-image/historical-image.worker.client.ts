@@ -1,16 +1,16 @@
 /** Compiled worker for decoding one stored Conversation image through the production Client Session. */
 
-import { performance } from 'node:perf_hooks'
+import {performance} from 'node:perf_hooks'
 import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 import type { SessionRemote } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionAttachmentValue } from '@kinetick-labs/kh-api-session-controller/types'
-import { brandString } from '@kinetick-labs/kh-brand'
+import {brandString} from '@kinetick-labs/kh-brand'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 // The Client Session class has no plain-Node export; only this adapter is bundled.
-import { Session } from '../../packages/api/session-controller/src/client/sessions/session.ts'
+import {Session} from '../../packages/api/session-controller/src/client/sessions/session.ts'
 import type { SessionRemotes } from '../../packages/api/session-controller/src/client/sessions/remotes.ts'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
 
 /** Which base64 decoder the runtime offers: `Uint8Array.fromBase64` or `atob` alone. */
 export type HistoricalImageDecoder = 'fromBase64' | 'atob'

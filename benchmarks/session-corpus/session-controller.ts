@@ -1,6 +1,6 @@
 /** Session-controller initialization for synthetic corpus workers without attachment I/O. */
 
-import { Service, type Context } from '@deepseek-ai/cordis'
+import {Service, type Context} from '@deepseek-ai/cordis'
 import SessionController, { type Config } from '@kinetick-labs/kh-api-session-controller'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 

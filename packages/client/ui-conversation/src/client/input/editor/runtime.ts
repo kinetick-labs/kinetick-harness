@@ -2,13 +2,7 @@
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { LexicalEditor, NodeKey } from 'lexical'
 import type { QuoteSummary } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  $addUpdateTag, $createParagraphNode, $createTextNode, $getAdjacentNode, $isTextNode,
-  $getRoot, $getSelection, $getNodeByKey, $isRangeSelection, $setSelection,
-  BLUR_COMMAND, CLEAR_HISTORY_COMMAND, COMMAND_PRIORITY_BEFORE_CRITICAL, COMMAND_PRIORITY_CRITICAL, createEditor,
-  HISTORY_MERGE_TAG, PASTE_TAG,
-  RootNode, SELECTION_CHANGE_COMMAND, SKIP_DOM_SELECTION_TAG, KEY_BACKSPACE_COMMAND, KEY_DELETE_COMMAND, HISTORY_PUSH_TAG,
-} from 'lexical'
+import { $addUpdateTag, $createParagraphNode, $createTextNode, $getAdjacentNode, $isTextNode, $getRoot, $getSelection, $getNodeByKey, $isRangeSelection, $setSelection, BLUR_COMMAND, CLEAR_HISTORY_COMMAND, COMMAND_PRIORITY_BEFORE_CRITICAL, COMMAND_PRIORITY_CRITICAL, createEditor, HISTORY_MERGE_TAG, PASTE_TAG, RootNode, SELECTION_CHANGE_COMMAND, SKIP_DOM_SELECTION_TAG, KEY_BACKSPACE_COMMAND, KEY_DELETE_COMMAND, HISTORY_PUSH_TAG } from 'lexical'
 import { registerPlainText } from '@lexical/plain-text'
 import { createEmptyHistoryState, registerHistory } from '@lexical/history'
 import type { HistoryState } from '@lexical/history'

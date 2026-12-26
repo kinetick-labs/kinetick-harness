@@ -1,9 +1,6 @@
 /** CDP-independent snapshot model for a Cordis Context and Fiber tree. */
 
-import {
-  type InspectorObjectHandle,
-  type InspectorObjectRegistryId,
-} from './ids.ts'
+import { type InspectorObjectHandle, type InspectorObjectRegistryId } from './ids.ts'
 import { isPlainObject } from '../json.ts'
 import { exactKeys, exactObject, wireId } from '../validation.ts'
 

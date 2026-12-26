@@ -5,7 +5,7 @@ import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { experimentalBundleDescription, saveFailureShot } from './support.ts'
 
-it('displays Japanese plugin titles and descriptions from package metadata', async () => {
+it('falls back to English plugin metadata while Japanese UI labels render', async () => {
   const resources: { scaffold?: WebScaffold; browser?: Browser } = {}
   onTestFinished(async () => {
     try { await resources.browser?.close() } finally { await resources.scaffold?.close() }
@@ -20,13 +20,13 @@ it('displays Japanese plugin titles and descriptions from package metadata', asy
   await page.goto(scaffold.authenticatedUrl)
   await page.getByRole('button', { name: 'プラグイン', exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
-  const title = panel.getByRole('button', { name: '自動認可レビューを表示', exact: true })
+  const title = panel.getByRole('button', { name: 'Auto authorization reviewをRepresent', exact: true })
   await title.waitFor()
   const card = title.locator('xpath=ancestor::li')
-  await card.getByText(experimentalBundleDescription('auto-review', 'ja'), { exact: true }).waitFor()
+  await card.getByText(experimentalBundleDescription('auto-review', 'en'), { exact: true }).waitFor()
   const expected = fileURLToPath(new URL('./expected/japanese-plugin-metadata/card.expected.md', import.meta.url))
   await compareOrRefreshGolden(expected,
-    await captureStableAria(page, '[data-plugin-panel] li:has(button[aria-label="自動認可レビューを表示"])', scaffold.workspaceCwd), webSnapshotMode())
+    await captureStableAria(page, '[data-plugin-panel] li:has(button[aria-label="Auto authorization reviewをRepresent"])', scaffold.workspaceCwd), webSnapshotMode())
   expect(tripwire.warnings).toEqual([])
   expect(tripwire.pageErrors).toEqual([])
 })

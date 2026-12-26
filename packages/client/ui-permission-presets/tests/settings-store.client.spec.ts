@@ -3,9 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { SettingsNamespaceView } from '@kinetick-labs/kh-api-remotes/client'
 import { SettingsDescribeMirror } from '@kinetick-labs/kh-client-ui-settings/src/client/settings-mirror.ts'
 import { RemoteError } from '@kinetick-labs/kh-client-test-runtime'
-import {
-  PermissionPresetSettingsController, permissionDefaultOf,
-} from '../src/client/settings-store.ts'
+import { PermissionPresetSettingsController, permissionDefaultOf } from '../src/client/settings-store.ts'
 
 const SCHEMA = {
   uid: 6,

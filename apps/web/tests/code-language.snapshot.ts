@@ -4,10 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
 import { expect, it } from 'vitest'
-import {
-  captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold,
-  recordFixture, watchConsole, webSnapshotMode,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, recordFixture, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { connectFreshWorkspace, expandTurnProcesses, newEnglishPage } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/code-language', import.meta.url))

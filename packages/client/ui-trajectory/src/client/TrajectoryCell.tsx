@@ -1,10 +1,6 @@
 // Legacy standalone trajectory cell retained for direct consumers and specs.
 
-import {
-  formatElapsedSeconds,
-  type TrajectoryCellKind,
-  type TrajectoryCellProps,
-} from './trajectory-record.ts'
+import { formatElapsedSeconds, type TrajectoryCellKind, type TrajectoryCellProps } from './trajectory-record.ts'
 import type { TrajectoryKey, TrajectoryTranslate } from './locales.ts'
 import css from './TrajectoryCell.module.css'
 

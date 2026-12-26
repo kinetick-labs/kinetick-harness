@@ -1,15 +1,15 @@
 /** Deterministic current-generation Zstandard Session whose turns retry a failing request many times. */
 
-import { mkdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { brandString } from '@kinetick-labs/kh-brand'
+import {mkdir, writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {brandString} from '@kinetick-labs/kh-brand'
 import type { ContentBlock, LlmFailure, MessageId, StreamChunk } from '@kinetick-labs/kh-llm'
-import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
-import { SESSION_FORMAT_VERSION, type SessionEvent, type SessionId } from '@kinetick-labs/kh-session'
-import { eventLines, toHeaderLine } from '../../packages/session/session-persistence-jsonl/src/format.ts'
-import { compressZstdFrame } from '../../packages/session/session-persistence-jsonl/src/zstd.ts'
-import { SYNTHETIC_SESSION_CWD, SYNTHETIC_SESSION_DIRECTORY, SYNTHETIC_SESSION_ID } from './session-open.constants.ts'
-import { SYNTHETIC_CURRENT_FILENAME } from './synthetic-released-v0-session.ts'
+import {AssistantStreamAccumulator} from '@kinetick-labs/kh-llm/assistant-stream'
+import {SESSION_FORMAT_VERSION, type SessionEvent, type SessionId} from '@kinetick-labs/kh-session'
+import {eventLines, toHeaderLine} from '../../packages/session/session-persistence-jsonl/src/format.ts'
+import {compressZstdFrame} from '../../packages/session/session-persistence-jsonl/src/zstd.ts'
+import {SYNTHETIC_SESSION_CWD, SYNTHETIC_SESSION_DIRECTORY, SYNTHETIC_SESSION_ID} from './session-open.constants.ts'
+import {SYNTHETIC_CURRENT_FILENAME} from './synthetic-released-v0-session.ts'
 
 /** Fixed workload parameters of the retry-heavy Session. */
 export interface SyntheticRetrySessionShape {

@@ -2,17 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createInventoryRepo, removeInventoryRepos, writeFixture } from './baseline-inventory.fixture.ts'
-import {
-  BASELINE_PATH,
-  checkStylesheet,
-  compareBaseline,
-  countFindings,
-  listStylesheets,
-  main,
-  parseBaseline,
-  verifyCssSelectors,
-  type CssSelectorDefect,
-} from './verify-css-selectors.ts'
+import { BASELINE_PATH, checkStylesheet, compareBaseline, countFindings, listStylesheets, main, parseBaseline, verifyCssSelectors, type CssSelectorDefect } from './verify-css-selectors.ts'
 
 afterEach(removeInventoryRepos)
 

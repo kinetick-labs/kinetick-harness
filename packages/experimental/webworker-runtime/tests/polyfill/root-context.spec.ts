@@ -1,8 +1,6 @@
 /** Explicit Worker root contexts remain attached to deferred callbacks. */
 import { expect, it } from 'vitest'
-import {
-  AsyncLocalStorage, __restoreAll, __snapshotAll, bindAsyncContext, runAtAsyncContextRoot,
-} from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/builtin_modules/implemented/async_hooks.ts'
+import { AsyncLocalStorage, __restoreAll, __snapshotAll, bindAsyncContext, runAtAsyncContextRoot } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/builtin_modules/implemented/async_hooks.ts'
 import { installTimerGlobals } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/globals/timers.ts'
 
 it('keeps a root-bound callback outside a later transaction and restores its caller', () => {

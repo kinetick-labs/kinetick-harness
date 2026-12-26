@@ -17,7 +17,7 @@
  */
 
 import z from '@deepseek-ai/schemastery'
-import { WsClientConfig } from '@deepseek-ai/cordis-plugin-im-core'
+import {WsClientConfig} from '@deepseek-ai/cordis-plugin-im-core'
 
 /** OpenAPI hosts of the two products, with the trailing slash route resolution relies on. */
 export const DEFAULT_BASE_URLS = {
@@ -52,16 +52,16 @@ export interface LarkWsConfig extends WsClientConfig {
 }
 
 export const WsConfig: z<LarkWsConfig> = z.object({
-  retryTimes: z.natural().description('初次连接时的最大重试次数。').default(6),
-  retryInterval: z.natural().role('ms').description('初次连接时的重试时间间隔。').default(5 * 1000),
-  retryLazy: z.natural().role('ms').description('连接关闭后的重试时间间隔。').default(60 * 1000),
-  maxFrameBytes: z.natural().min(1).default(1024 * 1024).description('单个长连接帧的最大字节数。'),
-  maxFrameParts: z.natural().min(1).default(128).description('单条消息最多拆分的帧数。'),
-  maxPendingFrames: z.natural().min(1).default(64).description('同时重组的消息上限。'),
-  maxPendingEvents: z.natural().min(1).default(64).description('已接收但尚未入库的事件上限。'),
-  frameTimeoutMs: z.natural().min(1).role('ms').default(30_000).description('未完成消息的重组超时。'),
-  pongTimeoutMs: z.natural().min(1).role('ms').default(30_000).description('心跳发出后等待网关 pong 的超时时间。'),
-}).description('长连接设置')
+  retryTimes: z.natural().description('first connectionHourofMax retries。').default(6),
+  retryInterval: z.natural().role('ms').description('first connectionHourofRetryTimeinterval.').default(5 * 1000),
+  retryLazy: z.natural().role('ms').description('connectCloseof afterRetryTimeinterval.').default(60 * 1000),
+  maxFrameBytes: z.natural().min(1).default(1024 * 1024).description('maximum bytes per single long connection frame.'),
+  maxFrameParts: z.natural().min(1).default(128).description('single (item)MessageMaximum splitMinuteframe count.'),
+  maxPendingFrames: z.natural().min(1).default(64).description('sameHourReorganizedMessageupper limit.'),
+  maxPendingEvents: z.natural().min(1).default(64).description('Acceptedbut the upper limit for events not yet in the database.'),
+  frameTimeoutMs: z.natural().min(1).role('ms').default(30_000).description('unsettledMessageof the reorganizationTimeout。'),
+  pongTimeoutMs: z.natural().min(1).role('ms').default(30_000).description('wait for gateway after heartbeat pong ofTimeoutTime。'),
+}).description('Long connectionSettings')
 
 /** Adapter configuration. */
 export interface LarkConfig {
@@ -89,17 +89,17 @@ export interface LarkConfig {
 }
 
 export const Config: z<LarkConfig> = z.object({
-  platform: z.union(['feishu', 'lark'] as const).default('feishu').description('平台：feishu 或 lark。'),
-  appId: z.string().required().description('机器人的应用 ID (App ID)。'),
-  appSecret: z.string().role('secret').required().description('机器人的应用密钥 (App Secret)。'),
-  baseUrl: z.string().role('url').description('OpenAPI 根地址；默认按平台选择。'),
-  cardStreaming: z.boolean().default(true).description('卡片模式下随状态流式编辑同一条卡片消息；关闭后缓冲状态，结束只发一次 PATCH。'),
-  callbacks: z.boolean().default(true).description('接收 card.action.trigger 卡片回调。'),
+  platform: z.union(['feishu', 'lark'] as const).default('feishu').description('Platform：feishu  or  lark。'),
+  appId: z.string().required().description('BotsofApp ID (App ID)。'),
+  appSecret: z.string().role('secret').required().description('BotsofApp secret (App Secret)。'),
+  baseUrl: z.string().role('url').description('OpenAPI root address;DefaultByPlatformSelect.'),
+  cardStreaming: z.boolean().default(true).description('In card mode, followStatusstreamingEditsameMonitem cardMessage；Closepost-bufferStatus, end only sendMontime PATCH。'),
+  callbacks: z.boolean().default(true).description('Receive card.action.trigger card callback.'),
   callbackAnswerMs: z.natural().max(2_500).role('ms').default(1_500)
-    .description('卡片回调等待监听器应答（如 toast）的最长时间；超时后回复空应答。平台要求 3 秒内应答。'),
-  allowAtAll: z.boolean().description('是否声明 @所有人 提及；默认开启，显式设为 false 时 @所有人 降级为文本。'),
+    .description('The maximum time for the card callback to wait for listener response (e.g., toast); ReplyEmpty response after timeout. Platform requires response within 3 seconds.'),
+  allowAtAll: z.boolean().description('YesNoDeclaration @Everyone Mention;DefaultOn, explicitly set to false Hour @Everyone downgrade toText。'),
   ws: WsConfig,
-}).description('飞书 / Lark 适配器设置')
+}).description('Feishu / Lark adapterSettings')
 
 /**
  * OpenAPI root actually used, ending in `/`.

@@ -1,8 +1,8 @@
-import { readFileSync, readdirSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
-import { Rolldown, type UserConfig } from 'tsdown'
-import { clientBundle } from '../tsdown.client.ts'
+import {readFileSync, readdirSync} from 'node:fs'
+import {createRequire} from 'node:module'
+import {dirname, join} from 'node:path'
+import {Rolldown, type UserConfig} from 'tsdown'
+import {clientBundle} from '../tsdown.client.ts'
 
 const require = createRequire(import.meta.url)
 const workerSpecifier = 'pdfjs-dist/build/pdf.worker.min.mjs?raw'

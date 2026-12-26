@@ -1,16 +1,6 @@
 import { EventEmitter } from 'node:events'
 import { spawnSync } from 'node:child_process'
-import {
-  existsSync,
-  mkdtempSync,
-  mkdirSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  symlinkSync,
-  unlinkSync,
-  writeFileSync,
-} from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, posix, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -19,35 +9,9 @@ import type {
   CurrentTokenProcessBindings,
   NativePtr,
 } from '@kinetick-labs/kh-win32-process'
-import {
-  cleanupLinuxLaunchFiles,
-  consumeLinuxLaunchRequest,
-  createLinuxLaunchFiles,
-  deserializeRunnerError,
-  isWindowsTerminateRequest,
-  linuxLaunchFilesFromLocator,
-  parseWindowsRunnerResult,
-  parseWindowsStartRequest,
-  readLinuxStartupError,
-  serializeRunnerError,
-  writeLinuxStartupError,
-} from '../src/runner-protocol.ts'
-import {
-  consumeRunnerSelection,
-  parseRunnerTargetArgv,
-  runnerEnvironment,
-  runnerInvocationAvailable,
-  runnerStdio,
-  resolveWindowsExecutable,
-  spawnRunnerInvocation,
-  SUBPROCESS_RUNNER_ENV,
-  targetEnvironment,
-  WINDOWS_RUNNER_SELECTION,
-} from '../src/runner-launch.ts'
-import {
-  reportSpawnRunnerFailure,
-  runSpawnRunner,
-} from '../src/spawn-runner.ts'
+import { cleanupLinuxLaunchFiles, consumeLinuxLaunchRequest, createLinuxLaunchFiles, deserializeRunnerError, isWindowsTerminateRequest, linuxLaunchFilesFromLocator, parseWindowsRunnerResult, parseWindowsStartRequest, readLinuxStartupError, serializeRunnerError, writeLinuxStartupError } from '../src/runner-protocol.ts'
+import { consumeRunnerSelection, parseRunnerTargetArgv, runnerEnvironment, runnerInvocationAvailable, runnerStdio, resolveWindowsExecutable, spawnRunnerInvocation, SUBPROCESS_RUNNER_ENV, targetEnvironment, WINDOWS_RUNNER_SELECTION } from '../src/runner-launch.ts'
+import { reportSpawnRunnerFailure, runSpawnRunner } from '../src/spawn-runner.ts'
 import type { SpawnRunnerInternals } from '../src/spawn-runner.ts'
 
 const scratch: string[] = []

@@ -11,9 +11,7 @@ import type {
 } from './ingress.ts'
 import { SharedTextureImportCache, type SharedTextureImportLease } from './import-cache.ts'
 import { probeSharedTexture } from './probe.ts'
-import {
-  sendSharedTexture, type SentSharedTexture, type SentSharedTextureSettlement, type SharedTextureRendererImport,
-} from './transfer.ts'
+import { sendSharedTexture, type SentSharedTexture, type SentSharedTextureSettlement, type SharedTextureRendererImport } from './transfer.ts'
 import type { SharedTextureHostRequest, SharedTextureMainCapabilities } from '@kinetick-labs/kh-desktop-host/types'
 
 /** The requesting Desktop Host: the only process whose ingress connection Main accepts. */

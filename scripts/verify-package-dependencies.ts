@@ -15,27 +15,12 @@ import { PACKAGE_ASSET_EXPORT } from '../packages/client/modules/src/assets.ts'
 import { bundlePatchPaths } from '../packages/boot/app-boot/src/profile.ts'
 import type { KhBundleManifest } from '../packages/util/package-manifest/src/types.ts'
 import { isAgentPresetEntry, isCordisGroupEntry, loadCordisYaml } from './cordis-yaml.ts'
-import {
-  hasClientDeclaration,
-  PACKAGE_DEPENDENCY_POLICY,
-  type PackageDependencyPolicy,
-} from './package-dependency-policy.ts'
+import { hasClientDeclaration, PACKAGE_DEPENDENCY_POLICY, type PackageDependencyPolicy } from './package-dependency-policy.ts'
 import type {
   SourceUsesWorkerRequest,
   SourceUsesWorkerResult,
 } from './package-source-uses.worker.ts'
-import {
-  ROOT_TYPE_PACKAGES,
-  addUse,
-  normalizePath,
-  collectRuntimeLocalSourceSpecifiers,
-  declaredSections,
-  mutableSection,
-  packageNameOf,
-  readAllSourceUses,
-  section,
-  type DependencySection,
-} from './source-parse-uses.ts'
+import { ROOT_TYPE_PACKAGES, addUse, normalizePath, collectRuntimeLocalSourceSpecifiers, declaredSections, mutableSection, packageNameOf, readAllSourceUses, section, type DependencySection } from './source-parse-uses.ts'
 
 const GATE = 'verify-package-dependencies'
 const CORDIS = '@deepseek-ai/cordis'

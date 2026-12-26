@@ -13,16 +13,10 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/modes/rich
  */
 
-import { type Element, isPhrasingContainer } from '@deepseek-ai/satori-element'
-import {
-  defineMode, ElementRegistry, type Envelope, type LimitViolation, type Mode, type Prepared, type RenderContext,
-  ResourceRef,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { Long, type tl } from '@mtcute/core'
-import {
-  buttonOf, buttonStyle, DELETE_WINDOW_MS, mediaDraft, type RichBlockDraft, type RichBlockPayload, type RichDraft,
-  type TgButton, type TgButtonStyle, type TgCallbacks, type TgPayload,
-} from './shared.ts'
+import {type Element, isPhrasingContainer} from '@deepseek-ai/satori-element'
+import {defineMode, ElementRegistry, type Envelope, type LimitViolation, type Mode, type Prepared, type RenderContext, ResourceRef} from '@deepseek-ai/cordis-plugin-im-core'
+import {Long, type tl} from '@mtcute/core'
+import {buttonOf, buttonStyle, DELETE_WINDOW_MS, mediaDraft, type RichBlockDraft, type RichBlockPayload, type RichDraft, type TgButton, type TgButtonStyle, type TgCallbacks, type TgPayload} from './shared.ts'
 
 /** Inline rich text. */
 export interface RichInline {

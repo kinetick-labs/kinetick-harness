@@ -18,14 +18,7 @@ import type { KinetickAuthRequest } from '@kinetick-labs/kh-deepseek-auth'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import type {} from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-web'
-import {
-  DeepSeekSearchProvider,
-  DEEPSEEK_DEFAULT_API_VERSION,
-  DEEPSEEK_DEFAULT_BASE_URL,
-  DEEPSEEK_DEFAULT_MAX_TOKENS,
-  DEEPSEEK_DEFAULT_MAX_USES,
-  DEEPSEEK_DEFAULT_MODEL,
-} from './provider.ts'
+import { DeepSeekSearchProvider, DEEPSEEK_DEFAULT_API_VERSION, DEEPSEEK_DEFAULT_BASE_URL, DEEPSEEK_DEFAULT_MAX_TOKENS, DEEPSEEK_DEFAULT_MAX_USES, DEEPSEEK_DEFAULT_MODEL } from './provider.ts'
 import type { DeepSeekSearchProviderOptions } from './provider.ts'
 
 export {

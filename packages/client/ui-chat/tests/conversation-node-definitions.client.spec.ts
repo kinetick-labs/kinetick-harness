@@ -5,11 +5,7 @@ import type {
 import type {
   SessionEventLikeEntry, SessionLiveEventEntry,
 } from '@kinetick-labs/kh-api-session-controller/client'
-import {
-  ConversationNodeAssembler,
-  type ConversationNodeDefinition,
-  type ConversationViewDefinition,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { ConversationNodeAssembler, type ConversationNodeDefinition, type ConversationViewDefinition } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import { inspectSystemPrompt } from '../../ui-conversation/src/client/contract/system-prompt.ts'
 import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'

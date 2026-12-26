@@ -8,13 +8,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import koffi from 'koffi'
 
-import {
-  Win32Error,
-  drainPipe,
-  spawnInheritedJobProcess,
-  spawnPipedProcess,
-  waitForProcessExit,
-} from '../src/index.ts'
+import { Win32Error, drainPipe, spawnInheritedJobProcess, spawnPipedProcess, waitForProcessExit } from '../src/index.ts'
 import type { NativePtr, Win32ProcessBindings } from '../src/index.ts'
 import * as abi from '../src/abi.ts'
 import { processInformationType } from '../src/ffi.ts'

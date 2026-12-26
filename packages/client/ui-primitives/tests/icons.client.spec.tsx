@@ -2,14 +2,9 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import * as primitives from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  IconAlarmClockOutlineRegular, IconApiOutlineRegular, IconArchiveOutlineRegular, IconFolderCloseRegular,
-  IconAppsAddOutlineMedium, IconGoalOutlineRegular, IconSendOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconAlarmClockOutlineRegular, IconApiOutlineRegular, IconArchiveOutlineRegular, IconFolderCloseRegular, IconAppsAddOutlineMedium, IconGoalOutlineRegular, IconSendOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { ICON_ARTWORK, type IconGlyph, type IconWeight } from '../src/client/icons/artwork.ts'
-import {
-  BrowseOutlineArtwork, ChatLinesOutlineArtwork, CodeBracketsArtwork, FolderCloseArtwork, GlobeOutlineArtwork,
-} from '../src/client/icons/shared-artwork.tsx'
+import { BrowseOutlineArtwork, ChatLinesOutlineArtwork, CodeBracketsArtwork, FolderCloseArtwork, GlobeOutlineArtwork } from '../src/client/icons/shared-artwork.tsx'
 
 afterEach(cleanup)
 

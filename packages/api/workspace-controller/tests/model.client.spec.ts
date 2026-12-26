@@ -1,7 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import {
-  ClientWorkspaceModel, type WorkspaceRemote,
-} from '../src/client/index.ts'
+import { ClientWorkspaceModel, type WorkspaceRemote } from '../src/client/index.ts'
 import type {
   WorkspaceArchiveSessionRequest,
   WorkspaceArchiveValue,

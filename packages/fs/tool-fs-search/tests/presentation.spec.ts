@@ -10,12 +10,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
-import {
-  globSearchMeta,
-  grepSearchMeta,
-  groupMatchesByFile,
-  searchViewFromMeta,
-} from '../src/presentation.ts'
+import { globSearchMeta, grepSearchMeta, groupMatchesByFile, searchViewFromMeta } from '../src/presentation.ts'
 import type { GrepMatch } from '../src/search-core.ts'
 import { retainGlobPaths, retainGrepMatches } from '../src/search-core.ts'
 

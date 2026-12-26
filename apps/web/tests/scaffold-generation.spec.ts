@@ -3,14 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
-import {
-  assertFixtureInventory,
-  normalizeWebSessionVolatiles,
-  parseSeedFixture,
-  recordedSessionFixturePath,
-  resolveWebSidecar,
-  selectedSessionFixture,
-} from './scaffold.ts'
+import { assertFixtureInventory, normalizeWebSessionVolatiles, parseSeedFixture, recordedSessionFixturePath, resolveWebSidecar, selectedSessionFixture } from './scaffold.ts'
 import { REPO_ROOT } from './support.ts'
 
 const roots: string[] = []

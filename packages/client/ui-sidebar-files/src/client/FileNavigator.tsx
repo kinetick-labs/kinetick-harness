@@ -15,19 +15,14 @@ import type { RemoteFailure } from '@kinetick-labs/kh-api-remotes/client'
 import type { UseSidebarRightTabInfo } from '@kinetick-labs/kh-client-ui-sidebar-right/client'
 import type { FileTreeInput, TreeEntry } from './FileTree.tsx'
 import type { FactoryComponentPropsOf, RenderFactorySlot, TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  Button, IconCloseOutlineRegular, IconEyeOffOutlineRegular, IconEyeOutlineRegular, IconInfoOutlineRegular, IconSearchOutlineRegular,
-  StateDot, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCloseOutlineRegular, IconEyeOffOutlineRegular, IconEyeOutlineRegular, IconInfoOutlineRegular, IconSearchOutlineRegular, StateDot, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { fileAddressFor, relativeDirectoryUnder, resolveWorkspacePath } from '@kinetick-labs/kh-util-workspace-path'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { FilesInjected } from './face.ts'
 import type { SidebarFilesKey } from './locales.ts'
 import { SearchSettings } from './SearchSettings.tsx'
 import { defaultSearchPreferences, type ExclusionRule, type WorkspaceSearchPreferences } from './search-rules.ts'
-import {
-  DEFAULT_NAVIGATOR_WIDTH, PUSH_FROM, locateFile, navigatorGeometry, relativeFileOf, type FilesTreeState, type createFilesStore,
-} from './store.ts'
+import { DEFAULT_NAVIGATOR_WIDTH, PUSH_FROM, locateFile, navigatorGeometry, relativeFileOf, type FilesTreeState, type createFilesStore } from './store.ts'
 import type { FilesSearchResult, FilesSearchState } from './store.ts'
 import { failureLine, parentOf, searchDirectories, treeRootOf, workspaceDirectories, workspaceEntries } from './workspace-tree.ts'
 import { FILL_BELOW } from './navigator-layout.ts'

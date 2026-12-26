@@ -3,15 +3,7 @@ import { Context } from '@deepseek-ai/cordis'
 import TypertGatewayService from '@kinetick-labs/kh-api-gateway'
 import { Peer } from '@kinetick-labs/kh-client-connection'
 import type { IndexInjection } from '@kinetick-labs/kh-host-webserver'
-import {
-  Remote,
-  TypertRemoteService,
-  type PeerScope,
-  type Principal,
-  type PrincipalMap,
-  type RemoteInvocation,
-  type TypertResource,
-} from '@kinetick-labs/kh-typert-protocol'
+import { Remote, TypertRemoteService, type PeerScope, type Principal, type PrincipalMap, type RemoteInvocation, type TypertResource } from '@kinetick-labs/kh-typert-protocol'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import RemoteAccessService, {
   REMOTE_ACCESS_SNAPSHOT_KEY,

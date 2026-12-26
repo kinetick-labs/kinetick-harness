@@ -20,10 +20,7 @@ import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent
 import { TestSessionQuery } from './test-session-query.ts'
 import { mountLocalActivations, startTestActivation } from './local-activation.ts'
 import { subagentManager } from './manager-internals.ts'
-import {
-  STRUCTURED_OUTPUT_INSTRUCTION,
-  STRUCTURED_OUTPUT_TOOL,
-} from '../src/structured.ts'
+import { STRUCTURED_OUTPUT_INSTRUCTION, STRUCTURED_OUTPUT_TOOL } from '../src/structured.ts'
 
 const testToolSignal = new AbortController().signal
 

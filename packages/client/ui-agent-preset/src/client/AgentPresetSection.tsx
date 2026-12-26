@@ -1,9 +1,7 @@
 /** Preset selection settings: the roster, its default, mode help, a read-only view of each composition, and the Creator-mode entry. */
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
-import {
-  Button, IconBrowseOutlineRegular, IconPlusOutlineRegular, Modal, Tag, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconBrowseOutlineRegular, IconPlusOutlineRegular, Modal, Tag, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ObservableSnapshot, SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { AgentPresetSectionState } from './section-store.ts'

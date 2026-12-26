@@ -32,26 +32,20 @@ import { formatReviewComment, reviewQuoteSummary, type ReviewSelection } from '.
 import { formatThreadQuote, threadQuoteSummary } from './review-threads.ts'
 import { ActionToast } from './ActionToast.tsx'
 import { CHANGES_ID, CHANGES_KIND, changesAddress, changesDefinition, parseChangesAddress, type ChangesSource } from './changes-address.ts'
-import {
-  ChangeRequestsActions, ChangeRequestsSection, type ChangeRequestsActionsInjected, type ChangeRequestsSectionInjected,
-} from './ChangeRequestsSection.tsx'
+import { ChangeRequestsActions, ChangeRequestsSection, type ChangeRequestsActionsInjected, type ChangeRequestsSectionInjected } from './ChangeRequestsSection.tsx'
 import { createChangeRequestsSectionStore } from './change-requests-store.ts'
 import { createChangesStore } from './changes-store.ts'
 import { ChangesTab, type ChangesTabInjected } from './ChangesTab.tsx'
 import { ChangesTabTitle } from './ChangesTabTitle.tsx'
-import {
-  CheckoutRow, ConnectionRow, LocalChangesRow, type CheckoutRowInjected, type ConnectionRowInjected, type LocalChangesRowInjected,
-} from './EnvironmentRows.tsx'
+import { CheckoutRow, ConnectionRow, LocalChangesRow, type CheckoutRowInjected, type ConnectionRowInjected, type LocalChangesRowInjected } from './EnvironmentRows.tsx'
 import { HostSettings, type HostForge, type HostSettingsInjected } from './HostSettings.tsx'
 import { HostSettingsForm, type HostSettings as HostSettingsFields } from './host-settings-form.ts'
 import { HostSignInStates } from './host-sign-in.ts'
-import { de, en, es, fr, ja, NS, pt, ru, zh, type ForgePanelKey } from './locales.ts'
+import { de, en, es, fr, ja, NS, pt, ru, type ForgePanelKey } from './locales.ts'
 import type { SessionListInjected } from './session-list.ts'
 import { SessionHoverForge } from './SessionHoverForge.tsx'
 import { SessionRowForge } from './SessionRowForge.tsx'
-import {
-  createNoticeSource, createPanelSource, createStreamSource, foldStates, pageVisibility, type PanelSource, type PanelStream,
-} from './source.ts'
+import { createNoticeSource, createPanelSource, createStreamSource, foldStates, pageVisibility, type PanelSource, type PanelStream } from './source.ts'
 import { numberOf, type ChangeRequestEntry } from './status.ts'
 import type { WorktreeRequestResult } from './WorktreeNameDialog.tsx'
 import { createWorktreePrefixChoice } from './worktree-prefix-store.ts'
@@ -115,7 +109,7 @@ interface SessionStores {
 const AUTO_REFRESH_MIN_MS = 10_000
 
 function registerUi(ctx: Context): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'forge-panel: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'forge-panel: dictionaries')
   const t = ctx.locale.bind(NS)
   const notices = createNoticeSource()
   const lifetime = new AbortController()

@@ -14,11 +14,7 @@ import type {} from '@kinetick-labs/kh-compaction'
 import type {} from '@kinetick-labs/kh-deepseek-llm-api-extensions'
 import { SESSION_FORMAT_VERSION, SessionLogOffset, type SessionEvent } from '@kinetick-labs/kh-session'
 import type { SessionLogOffset as SessionLogOffsetType } from '@kinetick-labs/kh-session'
-import {
-  createSessionFormatCatalogWithChildren,
-  SessionFormatUnsupportedMigrationError,
-  sessionFormatCatalog,
-} from '@kinetick-labs/kh-session-format-catalog'
+import { createSessionFormatCatalogWithChildren, SessionFormatUnsupportedMigrationError, sessionFormatCatalog } from '@kinetick-labs/kh-session-format-catalog'
 import type {
   ContentBlock,
   GenerateOptions,

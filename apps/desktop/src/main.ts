@@ -16,24 +16,7 @@ import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 import { access, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  app,
-  BrowserWindow,
-  clipboard,
-  dialog,
-  ipcMain,
-  Menu,
-  powerMonitor,
-  nativeImage,
-  nativeTheme,
-  protocol,
-  session,
-  shell,
-  type IpcMainEvent,
-  safeStorage,
-  type IpcMainInvokeEvent,
-  type MenuItemConstructorOptions,
-} from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, powerMonitor, nativeImage, nativeTheme, protocol, session, shell, type IpcMainEvent, safeStorage, type IpcMainInvokeEvent, type MenuItemConstructorOptions } from 'electron'
 import { resolveDesktopPaths } from './paths.ts'
 import { DesktopProjectManager } from './project-manager.ts'
 import { createDesktopSharedTextures } from './shared-texture/main.ts'

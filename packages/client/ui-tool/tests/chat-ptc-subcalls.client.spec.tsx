@@ -12,11 +12,9 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { SlotTestRuntime, stubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
-import {
-  ConversationEventRegistry, ConversationViewRegistry, EMPTY_CONVERSATION_SNAPSHOT, type ConvViewOwnerProps,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { ConversationEventRegistry, ConversationViewRegistry, EMPTY_CONVERSATION_SNAPSHOT, type ConvViewOwnerProps } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { ConversationInteractionRegistry } from '@kinetick-labs/kh-client-ui-conversation/src/client/conversation/interaction-registry.ts'
-import { en as conversationEn, NS as CONVERSATION_NS, zh as conversationZh } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
+import { en as conversationEn, NS as CONVERSATION_NS } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import { apply as applyChat, inject as injectChat } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { ChatSettings, TranscriptViewMode } from '@kinetick-labs/kh-client-ui-chat/src/chat-settings.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
@@ -155,7 +153,7 @@ async function bench(snapshot: ChatSnapshot, transcriptView?: TranscriptViewMode
   runtime.remote.provideNamespaces({ session: {}, desktopFiles: { open } })
   const locale = new LocaleRuntime(ctx)
   ctx.provide('locale', locale)
-  locale.register(CONVERSATION_NS, { zh: conversationZh, en: conversationEn })
+  locale.register(CONVERSATION_NS, { en: conversationEn })
   runtime.slots.installLocale(locale)
   runtime.ctx.provide('shortcuts', { catalog: createSnapshotStore([]) })
   await runtime.mount({ inject: [...injectMenus], apply: applyMenus }, syncedConfig({ resolutionTimeoutMs: 1000 }))

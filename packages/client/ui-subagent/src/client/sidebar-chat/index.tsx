@@ -13,9 +13,7 @@ import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
 import { NS } from '../locales.ts'
 import css from './SidebarChat.module.css'
-import {
-  SESSION_DRAG_TYPE, SessionDropZone, type SessionDrag, type SessionDropTarget, type SessionDropZoneInjected,
-} from './SessionDropZone.tsx'
+import { SESSION_DRAG_TYPE, SessionDropZone, type SessionDrag, type SessionDropTarget, type SessionDropZoneInjected } from './SessionDropZone.tsx'
 
 /** Stable implementation identity for the Sidebar tab body. */
 export const SUBAGENT_CHAT_ID = '@kinetick-labs/kh-client-ui-subagent'

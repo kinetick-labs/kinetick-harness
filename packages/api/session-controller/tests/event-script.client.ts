@@ -1,7 +1,5 @@
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  type ToolCallId, createMessage, createToolResultMessage, createUserMessage,
-} from '@kinetick-labs/kh-llm'
+import { type ToolCallId, createMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 // Minimal SessionEvent builders for orchestration tests (shape mirrors what the
 // host emits; only the fields the object layer reads).

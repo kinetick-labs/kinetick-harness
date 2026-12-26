@@ -390,7 +390,7 @@ declare module '@fixture/remote/types' {
 
   constructor() {`)}`)
     const [artifact] = new WorkspaceTypertGenerator(root).generate()
-    assertConsumerTypechecks(root, artifact!.remote!.dts, `import { TYPERT_REMOTE } from '@fixture/remote/remote'
+    assertConsumerTypechecks(root, artifact!.remote!.dts, `import {TYPERT_REMOTE} from '@fixture/remote/remote'
 import type { InvocationDescriptor, TypertClientRemote, TypertRemoteInfo, TypertRemoteInputOptions, TypertRemoteMethod, TypertRemoteValue, RemoteResult, RemoteStreamHandle, TypertRemoteScopeMap } from '@kinetick-labs/kh-typert-protocol'
 import type { CreateGoalRequest, CreateGoalResult } from '@fixture/remote/types'
 declare const remote: TypertClientRemote
@@ -529,7 +529,7 @@ void [strictParsed, normalInput, wrongInput, output, value, wrongResult, wrongOu
 
   it('supplies Zod to parameterless Host and Remote artifacts without exported schemas', async () => {
     const root = fixture()
-    editFile(root, 'packages/remote/src/index.ts', () => `import { TypertRemoteService, Remote } from '@kinetick-labs/kh-typert-protocol'
+    editFile(root, 'packages/remote/src/index.ts', () => `import {TypertRemoteService, Remote} from '@kinetick-labs/kh-typert-protocol'
 export class GoalService extends TypertRemoteService {
   constructor() { super(undefined, 'goals') }
   @Remote
@@ -591,7 +591,7 @@ export class GoalService extends TypertRemoteService {
     const callLabelled = vi.fn(async () => ({ ok: true, value: 'goal' }))
     await labelled.invoke({ goals: { labelled: callLabelled } }, { id: 'goal' })
     expect(callLabelled).toHaveBeenCalledWith('goal', undefined)
-    assertConsumerTypechecks(root, artifact!.remote!.dts, `import { TYPERT_REMOTE } from '@fixture/remote/remote'
+    assertConsumerTypechecks(root, artifact!.remote!.dts, `import {TYPERT_REMOTE} from '@fixture/remote/remote'
 import type { TypertClientRemote, RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 declare const remote: TypertClientRemote
 const ready: Promise<RemoteResult<boolean>> = TYPERT_REMOTE.methods['goals/ready'].invoke(remote, {})

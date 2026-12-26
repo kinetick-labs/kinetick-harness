@@ -12,8 +12,8 @@ it.each(['../lib/index.js', '../lib/types/remote-info.js'])(
 
 it('recognizes source and built Cordis Contexts in an active built RemoteAccess plugin', () => {
   const script = `
-    import { Context as SourceContext } from '@deepseek-ai/cordis/src/index.ts'
-    import { Context as BuiltContext } from '@deepseek-ai/cordis'
+import {Context as SourceContext} from '@deepseek-ai/cordis/src/index.ts'
+import {Context as BuiltContext} from '@deepseek-ai/cordis'
     import RemoteAccess from '@kinetick-labs/kh-api-remote-access'
 
     const observations = []

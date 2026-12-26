@@ -3,16 +3,8 @@
 // persisted conversations, while unique markers identify semantic rows
 // without depending on CSS-module names or virtualizer DOM positions.
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  type ToolCallId,
-  createAssistantMessage,
-  createSystemMessage,
-  createToolResultMessage,
-  createUserMessage,
-} from '@kinetick-labs/kh-llm'
-import {
-  SESSION_FORMAT_VERSION,
-} from '@kinetick-labs/kh-session'
+import { type ToolCallId, createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm'
+import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { openSyntheticSession, type SyntheticHistorySession } from './synthetic-session.ts'
 // Carries the session/title event declaration into this fixture builder.
 import type {} from '@kinetick-labs/kh-session-title'

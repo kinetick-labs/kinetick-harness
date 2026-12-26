@@ -21,7 +21,7 @@
  * @module @deepseek-ai/cordis-plugin-im-core/directives
  */
 
-import { type Child, type Element, h } from '@deepseek-ai/satori-element'
+import {type Child, type Element, h} from '@deepseek-ai/satori-element'
 
 /** Name of the directive that asks for a streamable mode. */
 export const STREAMABLE_DIRECTIVE = 'prefer-streamable-mode'

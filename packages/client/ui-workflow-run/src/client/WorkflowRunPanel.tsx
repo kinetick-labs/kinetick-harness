@@ -1,11 +1,5 @@
-import {
-  useCallback, useLayoutEffect, useMemo, useRef, useState,
-  type FocusEvent, type MouseEvent, type ReactNode, type RefObject,
-} from 'react'
-import {
-  DisclosureRow, IconChevronRightOutlineRegular, StateDot,
-  type DisclosureRowProps, type StateDotState,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type MouseEvent, type ReactNode, type RefObject } from 'react'
+import { DisclosureRow, IconChevronRightOutlineRegular, StateDot, type DisclosureRowProps, type StateDotState } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionListState, SessionTarget } from '@kinetick-labs/kh-api-session-controller/client'
 import { shallowEqual } from '@kinetick-labs/kh-client-store'

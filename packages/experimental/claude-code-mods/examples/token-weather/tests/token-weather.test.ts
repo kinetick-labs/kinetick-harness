@@ -2,7 +2,7 @@
 // (https://claude.dev/blog/getting-started-with-claude-code-mods/, Anthropic, 2026-10-01).
 // Unchanged apart from the three `as any` casts the published file needed, which
 // this host's typed test kit does not.
-import { describe, expect, test } from 'claude-code/testing'
+import {describe, expect, test} from 'claude-code/testing'
 
 describe('token-weather', () => {
   test('the band follows the context window', async ($, on) => {

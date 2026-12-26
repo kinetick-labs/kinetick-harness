@@ -1,15 +1,15 @@
 /** Seeds a private KH home with synthetic projection-cache records, or times one built `kh --profile web` launch over it. */
 
-import { spawn } from 'node:child_process'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { performance } from 'node:perf_hooks'
-import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
-import { projectionCacheDomainSpec } from '@kinetick-labs/kh-session-projection-cache'
-import { startMockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
-import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { syntheticRecord } from './projection-cache-shape.ts'
+import {spawn} from 'node:child_process'
+import {mkdir, readFile, writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {performance} from 'node:perf_hooks'
+import {SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
+import {projectionCacheDomainSpec} from '@kinetick-labs/kh-session-projection-cache'
+import {startMockLlmServer} from '@kinetick-labs/kh-llm-mock-server'
+import {serializeRecord} from '../../packages/storage/storage-json/src/format.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {syntheticRecord} from './projection-cache-shape.ts'
 
 /** Facts of one seeded projection cache. */
 export interface SeedReport {

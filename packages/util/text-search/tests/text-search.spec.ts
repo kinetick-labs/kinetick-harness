@@ -22,7 +22,7 @@ describe('localizedValues', () => {
   it('returns every language of a localized value', () => {
     expect(localizedValues(undefined)).toEqual([])
     expect(localizedValues('Plain')).toEqual(['Plain'])
-    expect(localizedValues({ en: 'Filter', zh: '筛选' })).toEqual(['Filter', '筛选'])
+    expect(localizedValues({ en: 'Filter', fr: 'Filtrer' })).toEqual(['Filter', 'Filtrer'])
   })
 })
 
@@ -65,7 +65,7 @@ describe('TextSearchIndex.search', () => {
     ]
     expect(ids('fab', items)).toEqual([])
     expect(ids('rbp', items)).toEqual(['refactor'])
-    expect(ids('sflsh', items)).toEqual(['flash'])
+    expect(ids('kflsh', items)).toEqual(['flash'])
     expect(ids('件选', items)).toEqual(['zh'])
     // A word start after a separator also begins a match.
     expect(ids('bz', [{ id: 'foo-bar baz' }])).toEqual(['foo-bar baz'])
@@ -105,16 +105,16 @@ describe('TextSearchIndex.search', () => {
 
   it('matches every language of localized values', () => {
     const items = [
-      { id: 'plugin-filter', title: { en: 'Plugin filter', zh: '插件筛选' }, description: { en: 'Filter by name', zh: '按名称筛选' } },
+      { id: 'plugin-filter', title: { en: 'Plugin filter', fr: 'Filtre de plugin' }, description: { en: 'Filter by name', fr: 'Filtrer par nom' } },
     ]
     const localizedKeys = (item: typeof items[number]): SearchKeys => ({
       fuzzy: [item.id, ...localizedValues(item.title)],
       substring: localizedValues(item.description),
     })
-    expect(search(items, '筛选', localizedKeys)).toEqual(items)
-    expect(search(items, '名称', localizedKeys)).toEqual(items)
-    expect(search(items, 'plugin 筛选', localizedKeys)).toEqual(items)
-    expect(search(items, '选筛', localizedKeys)).toEqual([])
+    expect(search(items, 'Filtre', localizedKeys)).toEqual(items)
+    expect(search(items, 'nom', localizedKeys)).toEqual(items)
+    expect(search(items, 'plugin Filtre', localizedKeys)).toEqual(items)
+    expect(search(items, 'inconnu', localizedKeys)).toEqual([])
   })
 
   it('ignores case, width, and diacritics', () => {

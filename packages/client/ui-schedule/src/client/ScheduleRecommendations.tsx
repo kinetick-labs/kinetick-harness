@@ -2,10 +2,7 @@
 import { useCallback, useId, type ReactNode } from 'react'
 import { Button, IconClockOutlineRegular, IconPlusOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { TaskManagerKey } from './task-manager-locales.ts'
-import {
-  BranchGlyph, CalendarCheckGlyph, CloudSunGlyph, DumbbellGlyph, IssueGlyph, NewspaperGlyph, PluginCheckGlyph,
-  SunriseGlyph, type TileGlyphProps,
-} from './RecommendationArtwork.tsx'
+import { BranchGlyph, CalendarCheckGlyph, CloudSunGlyph, DumbbellGlyph, IssueGlyph, NewspaperGlyph, PluginCheckGlyph, SunriseGlyph, type TileGlyphProps } from './RecommendationArtwork.tsx'
 import css from './TaskManagerPage.module.css'
 
 const RECOMMENDATIONS = [

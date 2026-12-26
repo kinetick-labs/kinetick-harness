@@ -9,16 +9,6 @@ export const en = {
   'createPrompt.rightbar': 'Create a KH plugin with a right sidebar entry.',
 } as const
 
-/** Chinese counterpart of the entry-customization dictionary. */
-export const zh: Record<keyof typeof en, string> = {
-  'pinTooltip': '固定到左侧栏',
-  'pin': '将{name}固定到侧边栏',
-  install: '浏览更多插件',
-  create: '创建你的插件',
-  'createPrompt.sidebar': '创建一个带左侧栏入口的 KH 插件。',
-  'createPrompt.conversation': '创建一个 KH 会话视图插件。',
-  'createPrompt.rightbar': '创建一个带右侧栏入口的 KH 插件。',
-}
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -31,6 +21,7 @@ export const ja = {
   'createPrompt.rightbar': '右サイドバーにエントリを持つ KH プラグインを作成します。',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'pinTooltip': 'Fijar a la barra lateral izquierda',
@@ -41,6 +32,7 @@ export const es = {
   'createPrompt.conversation': 'Cree un complemento de vista de conversación KH.',
   'createPrompt.rightbar': 'Cree un complemento KH con una entrada en la barra lateral derecha.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -53,6 +45,7 @@ export const fr = {
   'createPrompt.rightbar': 'Créez un plugin KH avec une entrée dans la barre latérale droite.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'pinTooltip': 'An die linke Seitenleiste anpinnen',
@@ -64,6 +57,7 @@ export const de = {
   'createPrompt.rightbar': 'Erstellen Sie ein KH-Plugin mit einem Eintrag in der rechten Seitenleiste.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'pinTooltip': 'Закрепить на левой боковой панели',
@@ -74,6 +68,7 @@ export const ru = {
   'createPrompt.conversation': 'Создайте плагин просмотра диалога KH.',
   'createPrompt.rightbar': 'Создайте плагин KH с записью на правой боковой панели.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

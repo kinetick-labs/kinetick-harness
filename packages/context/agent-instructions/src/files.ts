@@ -12,21 +12,7 @@ import { AGENTS_HOME_DIR_NAME, KH_HOME_DIR_NAME, agentsHomeDisplay, khHomeDispla
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import { resolveConfig, resolveDiscoveryConfig, type ResolvedConfig, type ResolvedDiscoveryConfig } from './config.ts'
 import { trimmedInstructionDigest } from './digest.ts'
-import {
-  AGENTS_GLOBAL_DIRECTORY,
-  decodeScopeKey,
-  displayPathFunctions,
-  escapeProjectDisplayPath,
-  instructionCandidateGroup,
-  isExecutionHostHomeDirectory,
-  renderAgentInstructionSet,
-  scopeForDisplayPath,
-  type InstructionHosts,
-  type RenderedAgentInstructions,
-  USER_GLOBAL_DIRECTORY,
-  USER_GLOBAL_DIRECTORIES,
-  USER_GLOBAL_FILE,
-} from './render.ts'
+import { AGENTS_GLOBAL_DIRECTORY, decodeScopeKey, displayPathFunctions, escapeProjectDisplayPath, instructionCandidateGroup, isExecutionHostHomeDirectory, renderAgentInstructionSet, scopeForDisplayPath, type InstructionHosts, type RenderedAgentInstructions, USER_GLOBAL_DIRECTORY, USER_GLOBAL_DIRECTORIES, USER_GLOBAL_FILE } from './render.ts'
 
 /** An instruction candidate identified by absolute and model-facing paths. */
 export interface InstructionFile {

@@ -1,19 +1,5 @@
 /** Node differential checks for the Worker filesystem watcher and stream faces. */
-import {
-  closeSync as closeNodeSync,
-  createReadStream as createNodeReadStream,
-  createWriteStream as createNodeWriteStream,
-  mkdtempSync,
-  openSync as openNodeSync,
-  readSync as readNodeSync,
-  readFileSync,
-  renameSync as renameNodeSync,
-  rmSync,
-  unwatchFile as unwatchNodeFile,
-  watchFile as watchNodeFile,
-  writeSync as writeNodeSync,
-  writeFileSync,
-} from 'node:fs'
+import { closeSync as closeNodeSync, createReadStream as createNodeReadStream, createWriteStream as createNodeWriteStream, mkdtempSync, openSync as openNodeSync, readSync as readNodeSync, readFileSync, renameSync as renameNodeSync, rmSync, unwatchFile as unwatchNodeFile, watchFile as watchNodeFile, writeSync as writeNodeSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

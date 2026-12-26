@@ -1,17 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import {
-  RUSTXNG_DEFAULT_BASE_URL,
-  RUSTXNG_DEFAULT_TIMEOUT_MS,
-  RUSTXNG_MAX_RESULTS,
-  RUSTXNG_PROVIDER_ID,
-  RustxngSearchProvider,
-  isRustxngTimeout,
-  mapSearchResponse,
-  parseRustxngBaseURL,
-  type RustxngSearchOptions,
-} from '../src/provider.ts'
+import { RUSTXNG_DEFAULT_BASE_URL, RUSTXNG_DEFAULT_TIMEOUT_MS, RUSTXNG_MAX_RESULTS, RUSTXNG_PROVIDER_ID, RustxngSearchProvider, isRustxngTimeout, mapSearchResponse, parseRustxngBaseURL, type RustxngSearchOptions } from '../src/provider.ts'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 
 let server: Server

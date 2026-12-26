@@ -222,8 +222,8 @@ it.each(['apply', 'changed-approval', 'replaced-feed', 'website'] as const)('che
     expect(await readFile(env.GITHUB_OUTPUT, 'utf8')).toContain(`rollout-requested=${scenario !== 'website'}\n`)
     if (scenario === 'website') {
       const summary = await readFile(env.GITHUB_STEP_SUMMARY, 'utf8')
-      expect(summary).toContain('仅官网发布跳过渠道首次发布记录校验')
-      expect(summary).toContain('固定下载地址无防降级保护，发布较早版本会替换较新安装包')
+      expect(summary).toContain('Only official website release Skip channel first release record verification')
+      expect(summary).toContain('Fixed Download address has no downgrade protection')
     }
     const mock = transport(dump({ ...(load(nightlyPlan.expected) as object), stagingPercentage: 10 }))
     if (scenario === 'replaced-feed') mock.replace(null)

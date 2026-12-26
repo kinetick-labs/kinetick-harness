@@ -9,20 +9,7 @@ import RemoteAccessService, {
   type RemoteAccessResourceKind,
   type RemoteAccessRole,
 } from '@kinetick-labs/kh-api-remote-access'
-import {
-  Remote,
-  RemoteScope,
-  TypertRemoteService,
-  type InvocationDescriptor,
-  type InvocationParameterDescriptor,
-  type PeerScope,
-  type Principal,
-  type PrincipalMap,
-  type TypertContext,
-  type TypertLookup,
-  type TypertResource,
-  type TypertResourceResolveInput,
-} from '@kinetick-labs/kh-typert-protocol'
+import { Remote, RemoteScope, TypertRemoteService, type InvocationDescriptor, type InvocationParameterDescriptor, type PeerScope, type Principal, type PrincipalMap, type TypertContext, type TypertLookup, type TypertResource, type TypertResourceResolveInput } from '@kinetick-labs/kh-typert-protocol'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import { z } from 'zod'
 import TypertGatewayService, { type TypertRemoteEventDispatch } from '@kinetick-labs/kh-api-gateway'

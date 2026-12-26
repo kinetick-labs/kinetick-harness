@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Build the provider and its path-loaded SQLite compactor separately. */
 export default defineConfig(({ env }) => env?.KH_BUILD_FACE === 'client' ? [] : [

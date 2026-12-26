@@ -10,11 +10,7 @@ import type { ReplayOverrideDoc } from '@kinetick-labs/kh-llm-replay'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { formatSessionReferenceMention } from '@kinetick-labs/kh-session-reference'
 import { formatQuoteText } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold,
-  parseSeedFixture, renderSeedFixture, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, parseSeedFixture, renderSeedFixture, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, pinBrowserClock, pinHostClock, saveFailureShot } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

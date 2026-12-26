@@ -8,10 +8,7 @@ import type {
 } from '@kinetick-labs/kh-schedule/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SessionSummary } from '@kinetick-labs/kh-api-session-controller/client'
-import {
-  Button, IconCloseOutlineRegular, IconEllipsisOutlineRegular, IconPauseOutlineRegular, IconPlayOutlineRegular,
-  IconChevronRightOutlineRegular, Menu, MenuItemButton, Modal, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconCloseOutlineRegular, IconEllipsisOutlineRegular, IconPauseOutlineRegular, IconPlayOutlineRegular, IconChevronRightOutlineRegular, Menu, MenuItemButton, Modal, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { CatalogFeedback } from './CatalogFeedback.tsx'
 import { DeliveryHistory, type DeliveryHistoryInjected } from './DeliveryHistory.tsx'
 import type { CatalogDeleteOutcome, CatalogSnapshot } from './catalog-source.ts'

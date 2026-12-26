@@ -6,20 +6,11 @@
  * (the stream scheduler) under fake timers, where a non-prefix change has to end in the recall + resend and a group
  * has to send exactly once. Every request is answered by a scripted transport; no test leaves the process.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  createRenderReport,
-  PlatformError,
-  Satori,
-  StreamLimitError,
-  type Prepared,
-  type SendOptions,
-  type StreamTickContext,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { h, normalize } from '@deepseek-ai/satori-element'
+import {createRenderReport, PlatformError, Satori, StreamLimitError, type Prepared, type SendOptions, type StreamTickContext, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {h, normalize} from '@deepseek-ai/satori-element'
 import QQBot, {
   Config,
   type QqMessageRequest,
@@ -27,7 +18,7 @@ import QQBot, {
 } from '@deepseek-ai/cordis-plugin-im-adapter-qq'
 import type { QQReferrer } from '../src/decode.ts'
 import type { QqDraft } from '../src/modes/shared.ts'
-import { createStreamDriver, INPUT_STATE_CLOSE, INPUT_STATE_OPEN, type QqStreamState } from '../src/stream.ts'
+import {createStreamDriver, INPUT_STATE_CLOSE, INPUT_STATE_OPEN, type QqStreamState} from '../src/stream.ts'
 import * as Markdown from '@deepseek-ai/cordis-plugin-im-markdown'
 
 const GROUP = 'group:FBB1D91204242AAB8B61A0179A6245B0'
@@ -59,7 +50,7 @@ interface Answer {
 const STREAM_ANSWER: Answer = { body: { id: 'stream-1', remain_msg_len: 1000 } }
 
 /** A `40054005` answer, i.e. `(msg_id, msg_seq)` already used . */
-const DEDUPE: Answer = { status: 400, body: { code: 40054005, message: '消息被去重' } }
+const DEDUPE: Answer = { status: 400, body: { code: 40054005, message: 'Messagededuplicated' } }
 
 /**
  * Mount the adapter on a context whose only transport is the scripted `http/fetch` hook.
@@ -145,7 +136,7 @@ describe('driver installation', () => {
     const { bot } = await mount()
     expect(bot.streamDriver('text', direct())?.strategy).toBe('append')
     expect(bot.streamDriver('markdown', direct())?.strategy).toBe('append')
-    // 群消息不支持流式参数, so a group keeps the core `final` strategy.
+    // Group messages unsupported in streaming args, so a group keeps the core `final` strategy.
     expect(bot.streamDriver('text', group)).toBeUndefined()
   })
 })
@@ -366,22 +357,22 @@ describe('through the scheduler', () => {
     const stream = bot.stream(direct())
 
     // Nothing is settled while the only block is still being written: no request at all.
-    stream.update(h.markdown('**未闭'))
+    stream.update(h.markdown('**not closed'))
     await flush()
     expect(calls).toHaveLength(0)
-    stream.update(h.markdown('**加粗** 一段\n\n第二段 **未闭'))
+    stream.update(h.markdown('**Bold** Monparagraph\n\ntheTueparagraph **not closed'))
     await advance(300)
     // The second paragraph's emphasis closes later, which re-parses it; it stays back until the stream closes.
-    stream.update(h.markdown('**加粗** 一段\n\n第二段 **未闭合** 继续'))
+    stream.update(h.markdown('**Bold** Monparagraph\n\ntheTueparagraph **not closed** Resume'))
     await advance(300)
-    const done = stream.close(h.markdown('**加粗** 一段\n\n第二段 **未闭合** 继续'))
+    const done = stream.close(h.markdown('**Bold** Monparagraph\n\ntheTueparagraph **not closed** Resume'))
     done.catch(() => {})
     await advance(3000)
     await done
 
     expect(calls.map(call => ({ method: call.method, data: call.data }))).toMatchObject([
-      { method: 'POST', data: { content_type: 'markdown', content_raw: '**加粗** 一段', input_state: INPUT_STATE_OPEN } },
-      { method: 'POST', data: { content_raw: '**加粗** 一段\n\n第二段 **未闭合** 继续', input_state: INPUT_STATE_CLOSE } },
+      { method: 'POST', data: { content_type: 'markdown', content_raw: '**Bold** Monparagraph', input_state: INPUT_STATE_OPEN } },
+      { method: 'POST', data: { content_raw: '**Bold** Monparagraph\n\ntheTueparagraph **not closed** Resume', input_state: INPUT_STATE_CLOSE } },
     ])
   })
 
@@ -513,7 +504,7 @@ describe('through the scheduler', () => {
 
   it('settles the stream and resends when the final state does not extend it and recall is refused', async () => {
     // QQ refuses to delete a streamed message, so the partial is closed where it stands instead of staying on
-    // 生成中 forever, and the final state goes out as a fresh message.
+    // generating forever, and the final state goes out as a fresh message.
     const { bot, calls } = await mount(call => (call.method === 'DELETE' ? { status: 400, body: { code: 40054007, message: 'no permission' } } : STREAM_ANSWER))
     const stream = bot.stream(direct())
     stream.update('abc')

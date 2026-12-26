@@ -1,18 +1,18 @@
 /** Isolated worker that seeds the synthetic corpus or measures one Session-controller operation over it. */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
-import { performance } from 'node:perf_hooks'
-import { scheduler } from 'node:timers/promises'
-import { Context } from '@deepseek-ai/cordis'
+import {mkdir, readFile, writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {performance} from 'node:perf_hooks'
+import {scheduler} from 'node:timers/promises'
+import {Context} from '@deepseek-ai/cordis'
 import AgentLoop from '@kinetick-labs/kh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
-import { agentPresetProjectionDefinition } from '@kinetick-labs/kh-agent-preset-registry'
+import {mountAgentLoopTestDependencies} from '@kinetick-labs/kh-agent-loop-testkit'
+import {agentPresetProjectionDefinition} from '@kinetick-labs/kh-agent-preset-registry'
 import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
 import type SessionController from '@kinetick-labs/kh-api-session-controller'
-import { currentSessionMessageProjections } from '@kinetick-labs/kh-session-format-catalog/message-projections'
-import { SessionLogOffset } from '@kinetick-labs/kh-session'
-import { Session, validateSessionLog } from '@kinetick-labs/kh-session-store'
+import {currentSessionMessageProjections} from '@kinetick-labs/kh-session-format-catalog/message-projections'
+import {SessionLogOffset} from '@kinetick-labs/kh-session'
+import {Session, validateSessionLog} from '@kinetick-labs/kh-session-store'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import SessionProjectionCache, { checkpointRecord, projectionCacheDomainSpec } from '@kinetick-labs/kh-session-projection-cache'
@@ -26,20 +26,11 @@ import * as StorageDomain from '@kinetick-labs/kh-storage-domain'
 import type { KvTable } from '@kinetick-labs/kh-storage-domain'
 import * as StorageJson from '@kinetick-labs/kh-storage-json'
 import TokenMeter from '@kinetick-labs/kh-token-meter'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
-import { serializeRecord } from '../../packages/storage/storage-json/src/format.ts'
-import { ANCHOR_COUNT } from './corpus-shape.ts'
-import { createBenchmarkSessionController } from './session-controller.ts'
-import {
-  anchorHeader,
-  corpusSessionId,
-  forEachConcurrently,
-  SEARCH_QUERIES,
-  SyntheticCorpusWriter,
-  type AnchorBodyFacts,
-  type SyntheticCorpusFacts,
-  type WrittenSession,
-} from './synthetic-corpus.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
+import {serializeRecord} from '../../packages/storage/storage-json/src/format.ts'
+import {ANCHOR_COUNT} from './corpus-shape.ts'
+import {createBenchmarkSessionController} from './session-controller.ts'
+import {anchorHeader, corpusSessionId, forEachConcurrently, SEARCH_QUERIES, SyntheticCorpusWriter, type AnchorBodyFacts, type SyntheticCorpusFacts, type WrittenSession} from './synthetic-corpus.ts'
 
 /** Process memory after the measured endpoint, with its result still reachable. */
 export interface CorpusMemory {

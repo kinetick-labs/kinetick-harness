@@ -45,7 +45,7 @@ test.each([
     ? 'export {}'
     : 'throw new Error("corpus-negative-control")'
   const script = `
-    import { registerHooks } from 'node:module'
+import {registerHooks} from 'node:module'
     const target = ${JSON.stringify(new URL(bundle, root).href)}
     registerHooks({
       resolve(specifier, context, nextResolve) {

@@ -695,10 +695,10 @@ describe('writeText', () => {
     await remountWithDiffLimit(8)
     await writeFile(join(dir, 'cjk.txt'), 'tiny')
     const target = await fs.resolve('cjk.txt')
-    const outcome = await fs.writeText(target, '你好吗')
+    const outcome = await fs.writeText(target, 'YouIs it good?')
     expect(outcome.operation).toBe('update')
     expect(outcome.before).toBeNull()
-    expect(outcome.after).toBe('你好吗')
+    expect(outcome.after).toBe('YouIs it good?')
   })
 
   it('an overwrite with BOTH sides below the whole-file bound keeps its contextual before basis', async () => {

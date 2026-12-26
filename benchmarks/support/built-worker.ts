@@ -1,6 +1,6 @@
 /** Plain-Node launcher for compiled benchmark workers. */
 
-import { spawn } from 'node:child_process'
+import {spawn} from 'node:child_process'
 
 /** Process outcome and optional JSON report from one compiled benchmark worker. */
 export interface BuiltBenchmarkWorkerRun<Report> {

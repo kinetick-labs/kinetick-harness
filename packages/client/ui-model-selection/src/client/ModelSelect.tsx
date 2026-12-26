@@ -28,17 +28,11 @@
  * of its check mark.
  */
 import { MenuGroup, MenuSurface, observeStickyMenuGroups } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
-  type ChangeEvent, type CSSProperties, type KeyboardEvent, type FocusEvent,
-} from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type KeyboardEvent, type FocusEvent } from 'react'
 import clsx from 'clsx'
 import type { ModelSelection } from '@kinetick-labs/kh-api-remotes/client'
 import type { ModelReasoningEffort } from '@kinetick-labs/kh-api-settings-controller/types'
-import {
-  IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular,
-  IconDataOutlineRegular, IconWarningOutlineRegular, Input, StateDot, Tag, Toast,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconCloseFillRegular, IconDataOutlineRegular, IconWarningOutlineRegular, Input, StateDot, Tag, Toast } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale, PropsRenderSlots, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: the `useMobile` standard prop merge.
 import type {} from '@kinetick-labs/kh-client-ui-responsive/client'

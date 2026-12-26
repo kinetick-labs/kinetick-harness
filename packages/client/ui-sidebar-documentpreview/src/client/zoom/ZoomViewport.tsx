@@ -1,6 +1,5 @@
 /** Shared zoom viewport, gesture handling, anchoring, and fit-width measurement. */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent,
-  type ReactNode, type RefCallback } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefCallback } from 'react'
 import { DOCUMENT_ZOOM, ZoomControls, type ZoomControlsHandle } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { FIT_WIDTH, type ZoomLabels, type ZoomPreference } from './types.ts'
 import css from './ZoomViewport.module.css'

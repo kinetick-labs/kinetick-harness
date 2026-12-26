@@ -11,9 +11,7 @@ import { remoteDefaultResponses } from '@kinetick-labs/kh-client-test-runtime/sr
 import { ok, RemoteMock } from '@kinetick-labs/kh-remote-mock'
 import { apply as settingsApply, inject as settingsInject } from '@kinetick-labs/kh-client-ui-settings/client'
 import { apply, inject, refreshIfLoaded } from '@kinetick-labs/kh-client-ui-settings-models/client'
-import {
-  WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE, WELCOME_NOTICE_VERSION,
-} from '../src/onboarding-copy.ts'
+import { WELCOME_NOTICE_ACK_FIELD, WELCOME_NOTICE_SETTINGS_NAMESPACE, WELCOME_NOTICE_VERSION } from '../src/onboarding-copy.ts'
 import { ModelsSection } from '../src/client/ModelsSection.tsx'
 import { DeepSeekOnboardingDialog } from '../src/client/DeepSeekOnboardingDialog.tsx'
 import { WelcomeNotice } from '../src/client/WelcomeNotice.tsx'

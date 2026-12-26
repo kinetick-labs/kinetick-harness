@@ -206,7 +206,7 @@ function spawnWorker(request: WorkspaceWorkerRequest): Worker {
   }
   // Source runs load the TypeScript worker entry through tsx.
   const bootstrap = [
-    `import { register } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}`,
+    `import {register} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}`,
     'register()',
     `await import(${JSON.stringify(new URL('./worker.ts', import.meta.url).href)})`,
   ].join('\n')

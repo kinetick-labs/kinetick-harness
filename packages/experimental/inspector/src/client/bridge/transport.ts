@@ -8,20 +8,11 @@ import type {
   InspectorSourceGeneration,
 } from '../../shared/bridge/ids.ts'
 import { isJsonValue, jsonByteLength } from '../../shared/json.ts'
-import {
-  INSPECTOR_PROTOCOL_VERSION,
-  parseWorkerSourceFrame,
-  type SourceCloseFrame,
-  type SourceOpenFrame,
-} from '../../shared/bridge/messages/observation.ts'
+import { INSPECTOR_PROTOCOL_VERSION, parseWorkerSourceFrame, type SourceCloseFrame, type SourceOpenFrame } from '../../shared/bridge/messages/observation.ts'
 import { InspectorSourceConnection } from '../../shared/bridge/publisher.ts'
 import { ClientConsoleObserver } from '../cdp/console.ts'
 import { ClientRuntimeExecutor } from '../cdp/runtime.ts'
-import {
-  ClientSourceCatalog,
-  ClientSourceCatalogError,
-  discoverInspectorClientSourceCatalog,
-} from '../cdp/sources.ts'
+import { ClientSourceCatalog, ClientSourceCatalogError, discoverInspectorClientSourceCatalog } from '../cdp/sources.ts'
 import type { ClientSourceRequestFrame, ClientSourceResponseFrame } from '../../shared/bridge/messages/sources/index.ts'
 import { ClientRealmSource } from '../inspection/realm.ts'
 import { NETWORK_TOPICS } from '../inspection/network.ts'

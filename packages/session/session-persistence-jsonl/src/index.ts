@@ -8,11 +8,7 @@
 
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import {
-  createSessionFormatCatalogWithChildren,
-  SessionFormatUnsupportedMigrationError,
-  sessionFormatCatalog,
-} from '@kinetick-labs/kh-session-format-catalog'
+import { createSessionFormatCatalogWithChildren, SessionFormatUnsupportedMigrationError, sessionFormatCatalog } from '@kinetick-labs/kh-session-format-catalog'
 import { readdirSync, type Dirent } from 'node:fs'
 import { open, mkdir, readdir, realpath, link, rm, stat, truncate } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
@@ -20,43 +16,18 @@ import { performance } from 'node:perf_hooks'
 import { scheduler } from 'node:timers/promises'
 import { createHash, randomBytes } from 'node:crypto'
 import pLimit, { type LimitFunction } from 'p-limit'
-import {
-  SessionPersistence, SessionFormatUnsupportedError,
-  SessionPersistenceCorruptionError,
-  SessionAlreadyExistsError, SessionPersistenceNotFoundError,
-  assertStoredId, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents,
-  type SessionAccess, type SessionHandle,
-  type SessionHandleReadResult,
-  type SessionLocation, type SessionPersistenceCreateOptions,
-  type SessionPersistenceListOptions, type SessionPersistenceOpenOptions,
-  type SessionPersistenceSnapshot, type SessionPersistenceStatOptions,
-  type SessionPersistenceRevision as PersistenceRevision,
-} from '@kinetick-labs/kh-session-persistence'
+import { SessionPersistence, SessionFormatUnsupportedError, SessionPersistenceCorruptionError, SessionAlreadyExistsError, SessionPersistenceNotFoundError, assertStoredId, materializeCreateHeader, sessionFormatVersionRefusal, validateStoredEvents, type SessionAccess, type SessionHandle, type SessionHandleReadResult, type SessionLocation, type SessionPersistenceCreateOptions, type SessionPersistenceListOptions, type SessionPersistenceOpenOptions, type SessionPersistenceSnapshot, type SessionPersistenceStatOptions, type SessionPersistenceRevision as PersistenceRevision } from '@kinetick-labs/kh-session-persistence'
 import { JsonlBackendTracker, JsonlSessionHandle, type StorageHandleState } from './storage.ts'
 import { SessionWriteLease } from './lease.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { SESSION_FORMAT_VERSION, SessionLogOffset } from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionId, SessionHeader, SessionOrigin, SessionLogOffset as SessionLogOffsetType } from '@kinetick-labs/kh-session'
-import {
-  assertNoRetiredHeaderFields, encodeSegment, eventLines, generationLogFilename, generationLogPath, logPath, logSuffix,
-  parseGenerationLogFilename, projectDir, scanLog, sessionDir, SessionLogScanner, toHeaderLine,
-  type JsonlCompression,
-} from './format.ts'
-import {
-  compressZstdFrame, createZstdFrameDecoder, decompressZstdFrame, decompressZstdPrefix, scanZstdFrames,
-} from './zstd.ts'
+import { assertNoRetiredHeaderFields, encodeSegment, eventLines, generationLogFilename, generationLogPath, logPath, logSuffix, parseGenerationLogFilename, projectDir, scanLog, sessionDir, SessionLogScanner, toHeaderLine, type JsonlCompression } from './format.ts'
+import { compressZstdFrame, createZstdFrameDecoder, decompressZstdFrame, decompressZstdPrefix, scanZstdFrames } from './zstd.ts'
 import { ensureDurableDirectoryWin32, publishNewFileWin32 } from './win32.ts'
 import { verifyCurrentGenerationInWorker } from './migration-verifier.ts'
 import { prepareCatalogFacts } from './catalog-migration.ts'
-import {
-  JsonlGenerationSourceChangedError,
-  JsonlGenerationUnsupportedMigrationError,
-  prepareJsonlMigration,
-  readStableJsonlFile,
-  type JsonlGenerationFormatAdapter,
-  type JsonlPhysicalIdentity,
-  type PreparedJsonlMigration,
-} from './generation.ts'
+import { JsonlGenerationSourceChangedError, JsonlGenerationUnsupportedMigrationError, prepareJsonlMigration, readStableJsonlFile, type JsonlGenerationFormatAdapter, type JsonlPhysicalIdentity, type PreparedJsonlMigration } from './generation.ts'
 
 /** Logical JSONL history retained until its destination commits under write ownership. */
 interface LegacySessionSnapshot {

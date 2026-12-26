@@ -1,11 +1,6 @@
 /** Typed timing construction and edits shared by all Schedule management callers. */
 import { isDeepStrictEqual } from 'node:util'
-import {
-  createAfterScheduleRecord, createAtScheduleRecord, createCronScheduleRecord,
-  createDailyScheduleRecord, createEveryScheduleRecord, createWeeklyScheduleRecord, createRRuleScheduleRecord,
-  parseAtInput, parseCronInput, parseDailyInput, parseWeeklyInput,
-  normalizeRRule, updateRRuleScheduleRecord, ScheduleInputError, scheduleTitle, isRecord, hasExactKeys,
-} from './domain.ts'
+import { createAfterScheduleRecord, createAtScheduleRecord, createCronScheduleRecord, createDailyScheduleRecord, createEveryScheduleRecord, createWeeklyScheduleRecord, createRRuleScheduleRecord, parseAtInput, parseCronInput, parseDailyInput, parseWeeklyInput, normalizeRRule, updateRRuleScheduleRecord, ScheduleInputError, scheduleTitle, isRecord, hasExactKeys } from './domain.ts'
 import type { ScheduleId, SchedulePatch, ScheduleRecord, ScheduleTiming } from './types.ts'
 
 /** Read exactly one matching timing payload at the untrusted management boundary. */

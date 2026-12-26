@@ -7,10 +7,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { HarnessError } from '@kinetick-labs/kh-llm'
-import {
-  type SessionHeader,
-  type SessionId as SessionIdValue,
-} from '@kinetick-labs/kh-session'
+import { type SessionHeader, type SessionId as SessionIdValue } from '@kinetick-labs/kh-session'
 import type { TurnBoundaryProjection } from '@kinetick-labs/kh-agent'
 import type {
   SessionLineageNode,

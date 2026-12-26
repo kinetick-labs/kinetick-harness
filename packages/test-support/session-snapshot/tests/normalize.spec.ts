@@ -1,20 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
-import {
-  type NormalizeContext,
-  extractSnapshotSpillPaths,
-  normalizeSessionLog,
-  normalizeSessionFormatMetadata,
-  normalizeSessionSnapshot,
-  normalizeSessionSnapshots,
-  normalizeStdout,
-  scrubModelRequestBulk,
-  scrubSessionSnapshot,
-  scrubSystemPrompts,
-  scrubToolSchemas,
-  tokenizeSessionFixtureCwd,
-} from '../src/normalize.ts'
+import { type NormalizeContext, extractSnapshotSpillPaths, normalizeSessionLog, normalizeSessionFormatMetadata, normalizeSessionSnapshot, normalizeSessionSnapshots, normalizeStdout, scrubModelRequestBulk, scrubSessionSnapshot, scrubSystemPrompts, scrubToolSchemas, tokenizeSessionFixtureCwd } from '../src/normalize.ts'
 
 /**
  * Unit tests for the pure snapshot normalizers. Live as a *.spec.ts (runs in

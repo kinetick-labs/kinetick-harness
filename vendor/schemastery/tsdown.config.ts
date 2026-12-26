@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /**
  * Schemastery publishes dual-format output (package.json: main → lib/index.cjs,

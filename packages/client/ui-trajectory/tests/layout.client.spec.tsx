@@ -12,10 +12,7 @@ import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import { TrajectoryGroupHeader } from '../src/client/TrajectoryGroupHeader.tsx'
 import { TrajectoryTurn } from '../src/client/TrajectoryTurn.tsx'
 import { TrajectoryTurnHeader } from '../src/client/TrajectoryTurnHeader.tsx'
-import {
-  appendTrajectoryPartialLayout as appendTrajectoryPartialLayoutWithLocale,
-  deriveTrajectoryLayout as deriveTrajectoryLayoutWithLocale,
-} from '../src/client/layout.ts'
+import { appendTrajectoryPartialLayout as appendTrajectoryPartialLayoutWithLocale, deriveTrajectoryLayout as deriveTrajectoryLayoutWithLocale } from '../src/client/layout.ts'
 import { t } from './locale.client.ts'
 
 const deriveTrajectoryLayout = (
@@ -645,13 +642,13 @@ describe('run_code sub-dispatch cells', () => {
     {
       kind: 'assistant', seq: 2, time: 6_000, turn: 1, step: 1,
       blocks: [
-        { kind: 'tool-call', callId: 'p1', name: 'run_code', argsRaw: '{"code":"…","description":"批量读取"}' },
+        { kind: 'tool-call', callId: 'p1', name: 'run_code', argsRaw: '{"code":"…","description":"BatchRead"}' },
       ],
     },
     {
       kind: 'tool-result', seq: 3, time: 9_000, callId: 'p1',
-      name: 'run_code', args: PartialArguments.fromText('{"code":"…","description":"批量读取"}'),
-      call: { name: 'run_code', argsRaw: '{"code":"…","description":"批量读取"}' }, callTime: 6_200,
+      name: 'run_code', args: PartialArguments.fromText('{"code":"…","description":"BatchRead"}'),
+      call: { name: 'run_code', argsRaw: '{"code":"…","description":"BatchRead"}' }, callTime: 6_200,
       content: [{ type: 'text', text: 'done' }], isError: false,
       subCalls: [],
     },

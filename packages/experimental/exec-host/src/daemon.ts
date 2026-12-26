@@ -14,14 +14,8 @@ import type { Readable, Writable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import { Worker } from 'node:worker_threads'
 import { z } from 'zod'
-import {
-  asError, definitionHash, HANKHAKE_LIMITS, EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_UNSUPPORTED,
-  EXEC_HOST_PROTOCOL_VERSION, MIN_LIMIT_BYTES, RpcPeer, missingCapabilities, protocolUnsupportedMessage,
-  type ExecHostDaemonIdentity, type RunDefinition, type ThrownFields,
-} from './protocol.ts'
-import {
-  confinedExec, daemonCapability, execFacts, runSandbox, runnerFailure, spawnFailure, type RunSandbox,
-} from './sandbox.ts'
+import { asError, definitionHash, HANKHAKE_LIMITS, EXEC_HOST_CAPABILITIES, EXEC_HOST_PROTOCOL_UNSUPPORTED, EXEC_HOST_PROTOCOL_VERSION, MIN_LIMIT_BYTES, RpcPeer, missingCapabilities, protocolUnsupportedMessage, type ExecHostDaemonIdentity, type RunDefinition, type ThrownFields } from './protocol.ts'
+import { confinedExec, daemonCapability, execFacts, runSandbox, runnerFailure, spawnFailure, type RunSandbox } from './sandbox.ts'
 import type { SandboxExecutionPolicy } from '@kinetick-labs/kh-sandbox'
 import type { ExecHostAuthMechanism, ExecHostExecResult, ExecHostSandboxCapability } from './types.ts'
 import type { FromWorker, ToWorker, WorkerError } from './worker-loop.ts'
@@ -91,7 +85,7 @@ function spawnWorker(): Worker {
   }
   const loader = tsconfig === undefined
     ? ''
-    : `import { register } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))};\nregister({ tsconfig: ${JSON.stringify(tsconfig)} });\n`
+    : `import {register} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))};\nregister({ tsconfig: ${JSON.stringify(tsconfig)} });\n`
   return new Worker(`${loader}await import(${JSON.stringify(entry.href)});\n`, { eval: true, stdout: true, execArgv: [] })
 }
 /* v8 ignore stop */

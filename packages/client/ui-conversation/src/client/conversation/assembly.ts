@@ -6,9 +6,7 @@ import type {
 } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session/types'
 import { WeakMapWithValues } from '@kinetick-labs/kh-util-values'
-import {
-  createSnapshotStore, type ObservableSnapshot, type SnapshotStore,
-} from '@kinetick-labs/kh-client-store'
+import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type {
   ConversationPublication, ConversationViewSnapshotMap,
   ConversationViewSnapshotStore,

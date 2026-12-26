@@ -6,9 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SlotRegistry } from '@kinetick-labs/kh-client-ui-renderer/client'
 import { apply as settingsApply, inject as settingsInject } from '@kinetick-labs/kh-client-ui-settings/client'
 import { TestRemote } from '@kinetick-labs/kh-client-test-runtime'
-import {
-  apply, inject, SETTINGS_NS,
-} from '@kinetick-labs/kh-client-locale/client'
+import { apply, inject, SETTINGS_NS } from '@kinetick-labs/kh-client-locale/client'
 import type { LanguageRowInjected, LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { LOCALE_SETTINGS_NAMESPACE, LocaleSettingsSchema } from '../src/locale-settings.ts'
 import { LanguageRow } from '../src/client/LanguageRow.tsx'
@@ -99,7 +97,7 @@ describe('locale apply', () => {
       const locale = b.ctx.get('locale') as LocaleRuntime
       expect(locale.getSnapshot().active).toBe('en')
       expect(onChange).toHaveBeenLastCalledWith('en')
-      locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+      locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
       locale.setLocale('ja')
       expect(onChange).toHaveBeenLastCalledWith('ja')
       locale.setLocale('en')
@@ -177,14 +175,14 @@ describe('locale apply', () => {
     const languagePack = b.ctx.plugin({
       inject: ['locale'],
       apply: packCtx => packCtx.effect(
-        () => packCtx.locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' }),
+        () => packCtx.locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' }),
         'test language pack registration',
       ),
     })
     await languagePack.await()
     expect(instance.getSnapshot().options).toEqual([
       { id: 'en', label: 'English' },
-      { id: 'ja', label: '日本語' },
+      { id: 'ja', label: 'Japanese' },
     ])
 
     await languagePack.dispose()
@@ -200,7 +198,7 @@ describe('locale apply', () => {
     declareItems(b.slots)
     await b.ctx.plugin({ inject: [...inject], apply }).await()
     const locale = b.ctx.get('locale') as LocaleRuntime
-    locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
+    locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
     b.setHostPreference('ja')
     b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])
     await vi.waitFor(() => { expect(locale.getLocale().active).toBe('ja') })

@@ -4,10 +4,7 @@
  * chunks only.
  */
 import { describe, expect, it } from 'vitest'
-import {
-  createClientModuleSystem,
-  type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget,
-} from '../src/client/index.ts'
+import { createClientModuleSystem, type ClientBundleRegistration, type ClientModuleLoader, type ClientModuleLoaderTarget } from '../src/client/index.ts'
 
 const OWNER = 'pkg'
 const BATCH_URL = `plugins/??${OWNER}/client.js&rev=app`

@@ -12,10 +12,7 @@ import type { SessionEventReadRequest } from '@kinetick-labs/kh-session-query'
 import type { WorkspaceChangedFile, WorkspaceChangesSummary, WorkspaceFileDiff } from '@kinetick-labs/kh-workspace-changes/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as deliverables from '../src/index.ts'
-import {
-  changedFileUrl, changesDiffUrl, changesSummaryUrl, CHANGES_DIFF_PATH, CHANGES_OPEN_PATH, CHANGED_FILES_PATH, isChangedFile, isChangesDiff,
-  isChangesEvent, isChangesSummary,
-} from '../src/changes.ts'
+import { changedFileUrl, changesDiffUrl, changesSummaryUrl, CHANGES_DIFF_PATH, CHANGES_OPEN_PATH, CHANGED_FILES_PATH, isChangedFile, isChangesDiff, isChangesEvent, isChangesSummary } from '../src/changes.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const cleanups: Array<() => Promise<unknown>> = []

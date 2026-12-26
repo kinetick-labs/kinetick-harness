@@ -7,10 +7,7 @@
 import { Context, type Plugin } from '@deepseek-ai/cordis'
 import type { Entry } from '@deepseek-ai/cordis-plugin-loader'
 import { tearDownEntryFiber } from '@kinetick-labs/kh-client-modules/client'
-import {
-  installConnection,
-  type ConnectionHandle,
-} from '@kinetick-labs/kh-client-connection/client'
+import { installConnection, type ConnectionHandle } from '@kinetick-labs/kh-client-connection/client'
 import { assertEntriesActive, bootClient } from '@kinetick-labs/kh-client-web/src/boot-client.ts'
 import { mountClient } from '@kinetick-labs/kh-client-web/src/mount.ts'
 import type { RemoteMock } from '@kinetick-labs/kh-remote-mock'

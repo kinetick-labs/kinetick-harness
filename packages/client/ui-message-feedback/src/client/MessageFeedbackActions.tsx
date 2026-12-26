@@ -8,9 +8,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  IconDislikeFillRegular, IconDislikeOutlineRegular, IconLikeFillRegular, IconLikeOutlineRegular, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconDislikeFillRegular, IconDislikeOutlineRegular, IconLikeFillRegular, IconLikeOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { MessageFeedbackRating } from '@kinetick-labs/kh-message-feedback/types'
 import type { MessageFeedbackActionFailure } from './controller.ts'
 import type { MessageFeedbackActionProps } from './slots.ts'

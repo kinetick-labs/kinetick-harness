@@ -30,12 +30,7 @@ import Storage from '@kinetick-labs/kh-storage'
 import * as StorageDomain from '@kinetick-labs/kh-storage-domain'
 import * as StorageJson from '@kinetick-labs/kh-storage-json'
 import type { SessionControlFrame, SessionFollowFrame } from '@kinetick-labs/kh-api-session-controller/types'
-import {
-  createLiveSession,
-  MemorySessionDataService,
-  mountAgentLoopTestDependencies,
-  mountAgentLoopTestHarness,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { createLiveSession, MemorySessionDataService, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import { createSessionTestRemote, testSessionPersistence, type TestSessionRemote } from './test-remote.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

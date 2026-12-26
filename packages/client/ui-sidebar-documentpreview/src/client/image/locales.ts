@@ -1,17 +1,7 @@
-import { zoomEn, zoomJa, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt, zoomZh } from '../zoom/locales.ts'
-
-/** Locale-owned image renderer labels and status text. */
-export const zh = {
-  ...zoomZh,
-  title: '图片',
-  preview: '图片预览：{name}',
-  loading: '文档渲染中...',
-  failed: '无法显示这张图片',
-  unsupported: '图片预览需要完整文件内容',
-} satisfies Record<string, string>
+import { zoomEn, zoomJa, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt } from '../zoom/locales.ts'
 
 /** Image renderer dictionary keys. */
-export type ImagePreviewKey = keyof typeof zh
+export type ImagePreviewKey = keyof typeof en
 
 /** English dictionary with the same keys as the Chinese dictionary. */
 export const en = {
@@ -21,7 +11,7 @@ export const en = {
   loading: 'Rendering document...',
   failed: 'This image could not be displayed.',
   unsupported: 'Image preview requires the complete file contents.',
-} satisfies Record<ImagePreviewKey, string>
+}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -29,6 +19,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
     sidebarImage: ImagePreviewKey
   }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -40,6 +31,7 @@ export const ja = {
   'unsupported': '画像プレビューには完全なファイル内容が必要です。',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   ...zoomEs,
@@ -49,6 +41,7 @@ export const es = {
   failed: 'Esta imagen no se pudo mostrar.',
   unsupported: 'La vista previa de la imagen requiere el contenido completo del archivo.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -60,6 +53,7 @@ export const fr = {
   unsupported: "L'aperçu de l'image nécessite le contenu complet du fichier.",
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   ...zoomDe,
@@ -70,6 +64,7 @@ export const de = {
   unsupported: 'Für die Bildvorschau ist der vollständige Dateiinhalt erforderlich.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   ...zoomRu,
@@ -79,6 +74,7 @@ export const ru = {
   failed: 'Это изображение не может быть отображено.',
   unsupported: 'Для предварительного просмотра изображения требуется полное содержимое файла.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

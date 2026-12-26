@@ -5,10 +5,7 @@
  * backend's `Path=/` cookies to the mount. TLS terminates at the real
  * deployment's proxy; this fixture stays plain HTTP.
  */
-import {
-  createServer as createHttpServer, request as httpRequest,
-  type IncomingMessage, type OutgoingHttpHeaders, type ServerResponse,
-} from 'node:http'
+import { createServer as createHttpServer, request as httpRequest, type IncomingMessage, type OutgoingHttpHeaders, type ServerResponse } from 'node:http'
 import { connect as netConnect, type AddressInfo, type Socket } from 'node:net'
 
 /** Headers that describe one hop and must not reach the origin. */

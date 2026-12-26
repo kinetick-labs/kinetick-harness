@@ -4,33 +4,8 @@ import type {} from '@kinetick-labs/kh-client-ui-slots/client'
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** New file preview editor controls and its General settings switch. */
-    sidebarSourcePreview: keyof typeof zh
+    sidebarSourcePreview: keyof typeof en
   }
-}
-
-/** Simplified Chinese dictionary and key source. */
-export const zh = {
-  editor: '代码',
-  loading: '文档渲染中...',
-  copy: '复制',
-  copied: '已复制',
-  copyFailed: '复制失败，请重试',
-  search: '在文件中查找',
-  find: '查找',
-  next: '下一处',
-  previous: '上一处',
-  all: '选择全部匹配项',
-  matchCase: '区分大小写',
-  regexp: '正则表达式',
-  wholeWord: '整词匹配',
-  close: '关闭查找',
-  currentMatch: '当前匹配项',
-  onLine: '行号',
-  partial: '搜索仅包含已加载内容',
-  highlightFailed: '语法高亮加载失败',
-  selectionLimited: '仅选中了前 {count} 个匹配项。',
-  'settings.title': '启用新版文件预览',
-  'settings.error': '无法保存此设置，请重试。',
 }
 
 /** English dictionary with the same keys. */
@@ -56,7 +31,8 @@ export const en = {
   selectionLimited: 'Selected the first {count} matches only.',
   'settings.title': 'Enable new file preview',
   'settings.error': "Couldn't save this setting. Try again.",
-} satisfies Record<keyof typeof zh, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -83,6 +59,7 @@ export const ja = {
   'settings.error': 'この設定を保存できませんでした。もう一度お試しください。',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   editor: 'Código',
@@ -107,6 +84,7 @@ export const es = {
   'settings.title': 'Habilitar la nueva vista previa de archivos',
   'settings.error': 'No se pudo guardar esta configuración. Inténtelo de nuevo.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -133,6 +111,7 @@ export const fr = {
   'settings.error': "Impossible d'enregistrer ce paramètre. Réessayez.",
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   editor: 'Code',
@@ -158,6 +137,7 @@ export const de = {
   'settings.error': 'Diese Einstellung konnte nicht gespeichert werden. Versuchen Sie es erneut.',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   editor: 'Код',
@@ -182,6 +162,7 @@ export const ru = {
   'settings.title': 'Включить новый предпросмотр файлов',
   'settings.error': 'Не удалось сохранить этот параметр. Повторите попытку.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

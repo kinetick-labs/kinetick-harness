@@ -6,10 +6,7 @@
 import { selectSessionDirectory } from '@kinetick-labs/kh-api-session-controller/client/directories'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import {
-  IconChevronDownOutlineRegular, IconCompareSplitOutlineRegular, IconInspectOutlineRegular,
-  IconNowrapFillRegular, IconWrapFillRegular, Menu, PathLabel, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronDownOutlineRegular, IconCompareSplitOutlineRegular, IconInspectOutlineRegular, IconNowrapFillRegular, IconWrapFillRegular, Menu, PathLabel, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import { fileAddressFor, resolveWorkspacePath } from '@kinetick-labs/kh-util-workspace-path'

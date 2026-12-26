@@ -22,9 +22,7 @@ import { assertNever, deepEqualJson, type JsonValue } from '@kinetick-labs/kh-ut
 import type { ServerContext } from './server-context.ts'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import { withDeadline } from './deadline.ts'
-import {
-  eventStreamRefused, McpAuthorizationRequired, McpLocalError, mcpRequestError, McpToolError, oauthFailure, sessionRejected,
-} from './diagnostic.ts'
+import { eventStreamRefused, McpAuthorizationRequired, McpLocalError, mcpRequestError, McpToolError, oauthFailure, sessionRejected } from './diagnostic.ts'
 import type { McpOAuthCredentials, McpOAuthGrant } from './oauth-credentials.ts'
 import type { McpStatusCell } from './status.ts'
 import type { McpCloseResult } from './types.ts'

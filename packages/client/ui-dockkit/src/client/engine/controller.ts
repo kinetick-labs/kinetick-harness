@@ -17,11 +17,7 @@ import type {
 } from '../contract/types.ts'
 import { canSplit } from './constraints.ts'
 import { createIdMinter, createInitialState, type IdMinter, type TabFactory } from './initial.ts'
-import {
-  activeDockPaneId as dockedActivePane, planAddTab, planDropTab, planDuplicateTab, planFloatTab, planOpenContent, planPlaceTab,
-  planResizeSplit, planSetExpanded, planSetMode, planSplitPane, planUnfloatPane,
-  type OpenContentInput,
-} from './planner.ts'
+import { activeDockPaneId as dockedActivePane, planAddTab, planDropTab, planDuplicateTab, planFloatTab, planOpenContent, planPlaceTab, planResizeSplit, planSetExpanded, planSetMode, planSplitPane, planUnfloatPane, type OpenContentInput } from './planner.ts'
 import type { Mint } from './planner.ts'
 import { Sequencer } from './sequence.ts'
 

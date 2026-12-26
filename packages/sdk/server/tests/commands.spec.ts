@@ -210,11 +210,11 @@ describe('SDK command dispatch', () => {
   })
 
   it.each([
-    ['compact', '@kinetick-labs/kh-command-compact', '/compact', '/压缩'],
-    ['permission', '@kinetick-labs/kh-permission-presets', '/permission read-only', '/权限 read-only'],
-    ['plan', '@kinetick-labs/kh-plan-mode', '/plan', '/计划'],
-    ['goal', '@kinetick-labs/kh-command-goal', '/goal', '/目标'],
-  ])('accepts the %s English and Chinese aliases and delivers their lifecycle before resolution', async (name, definitionId, line, alias) => {
+    ['compact', '@kinetick-labs/kh-command-compact', '/compact', '/compact'],
+    ['permission', '@kinetick-labs/kh-permission-presets', '/permission read-only', '/permission read-only'],
+    ['plan', '@kinetick-labs/kh-plan-mode', '/plan', '/plan'],
+    ['goal', '@kinetick-labs/kh-command-goal', '/goal', '/goal'],
+  ])('accepts the %s English spelling and delivers its lifecycle before resolution', async (name, definitionId, line, alias) => {
     const input = new PassThrough()
     const output = new PassThrough()
     const serverWire = new JsonRpcLineTransport(input, output)
@@ -261,11 +261,11 @@ describe('SDK command dispatch', () => {
   })
 
   it.each([
-    ['compact', '@kinetick-labs/kh-command-compact', '压缩', ''],
-    ['permission', '@kinetick-labs/kh-permission-presets', '权限', ' read-only'],
-    ['plan', '@kinetick-labs/kh-plan-mode', '计划', ' task'],
-    ['goal', '@kinetick-labs/kh-command-goal', '目标', ' task'],
-  ])('dispatches the renamed %s definition through its registered name and aliases', async (name, id, alias, args) => {
+    ['compact', '@kinetick-labs/kh-command-compact', ''],
+    ['permission', '@kinetick-labs/kh-permission-presets', ' read-only'],
+    ['plan', '@kinetick-labs/kh-plan-mode', ' task'],
+    ['goal', '@kinetick-labs/kh-command-goal', ' task'],
+  ])('dispatches the renamed %s definition through its canonical and registered names', async (name, id, args) => {
     const h = await setup()
     await h.initialize()
     const registered = `renamed-${name}`
@@ -274,16 +274,16 @@ describe('SDK command dispatch', () => {
       name: registered, definitionId: brandString<CommandDefinitionId>(id), description: 'Renamed builtin', handler,
     }))
     const sessionId = brandString<SessionId>('renamed')
-    for (const token of [name, alias, registered]) {
+    for (const token of [name, registered]) {
       await expect(h.server.handleRequest('session/query', {
         sessionId, contentBlocks: [{ type: 'text', text: `/${token}${args}` }],
       })).resolves.toMatchObject({ kind: 'command', execution: { result: { kind: 'success' } } })
     }
-    expect(handler).toHaveBeenCalledTimes(3)
-    expect(handler.mock.calls.map(([invocation]) => invocation.rawInput)).toEqual(Array.from({ length: 3 }, () => args))
+    expect(handler).toHaveBeenCalledTimes(2)
+    expect(handler.mock.calls.map(([invocation]) => invocation.rawInput)).toEqual(Array.from({ length: 2 }, () => args))
     const events = h.ctx.agents.get(sessionId)!.session.snapshotEvents()
     expect(events.filter(event => event.type === 'command/run').map(event => event.data.name))
-      .toEqual(Array.from({ length: 3 }, () => registered))
+      .toEqual(Array.from({ length: 2 }, () => registered))
     expect(events.every(event => event.type === 'command/run' || event.type === 'command/done')).toBe(true)
   })
 
@@ -368,11 +368,11 @@ describe('SDK command dispatch', () => {
 
   it.each([
     ['/plan\u3000Inspect\u3000the\nchange', 'plan', '@kinetick-labs/kh-plan-mode', ' Inspect\u3000the\nchange'],
-    ['/计划\u00a0\t设计\u00a0方案', 'plan', '@kinetick-labs/kh-plan-mode', ' \t设计\u00a0方案'],
+    ['/plan\u00a0\tDesign\u00a0Plan', 'plan', '@kinetick-labs/kh-plan-mode', ' \tDesign\u00a0Plan'],
     ['/goal\u2003Finish\u3000the task', 'goal', '@kinetick-labs/kh-command-goal', ' Finish\u3000the task'],
-    ['/目标\u3000\u00a0完成任务', 'goal', '@kinetick-labs/kh-command-goal', ' \u00a0完成任务'],
+    ['/goal\u3000\u00a0DoneTask', 'goal', '@kinetick-labs/kh-command-goal', ' \u00a0DoneTask'],
     ['/permission\u00a0read-only', 'permission', '@kinetick-labs/kh-permission-presets', ' read-only'],
-    ['/权限\u202f\tread-only', 'permission', '@kinetick-labs/kh-permission-presets', ' \tread-only'],
+    ['/permission\u202f\tread-only', 'permission', '@kinetick-labs/kh-permission-presets', ' \tread-only'],
   ])('executes Unicode-separated input %j through its native handler', async (line, name, definitionId, rawInput) => {
     const h = await setup()
     await h.initialize()
@@ -550,7 +550,7 @@ describe('SDK query dispatch', () => {
     expect(agent.session.snapshotEvents().map(event => event.type)).toEqual(['command/run', 'command/done'])
   })
 
-  it.each(['/feedback inspect', '/model', '/file', '/export', '/permission', ' \n/权限\t '])('preserves existing prompt behavior for unimplemented input %s', async (text) => {
+  it.each(['/feedback inspect', '/model', '/file', '/export', '/permission', ' \n/permission\t '])('preserves existing prompt behavior for unimplemented input %s', async (text) => {
     const h = await setup()
     const model = new TextModel()
     h.ctx.effect(() => h.ctx.llm.registerAdapter(['query-model'], model))

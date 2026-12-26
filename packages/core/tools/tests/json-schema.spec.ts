@@ -1,13 +1,6 @@
 import { runInNewContext } from 'node:vm'
 import { describe, expect, it } from 'vitest'
-import {
-  assertObjectJsonSchema,
-  assertSupportedJsonSchema,
-  JsonSchemaError,
-  validateJsonSchemaValue,
-  type JsonSchemaNode,
-  type ObjectJsonSchema,
-} from '../src/index.ts'
+import { assertObjectJsonSchema, assertSupportedJsonSchema, JsonSchemaError, validateJsonSchemaValue, type JsonSchemaNode, type ObjectJsonSchema } from '../src/index.ts'
 
 function asserted(schema: unknown): JsonSchemaNode {
   assertSupportedJsonSchema(schema)

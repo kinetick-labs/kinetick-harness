@@ -1,11 +1,11 @@
 /** Synthetic current-generation history and paced reply for browser measurements. */
 import type { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession } from '@kinetick-labs/kh-agent-loop-testkit'
-import { brandString } from '@kinetick-labs/kh-brand'
-import { createAssistantMessage, createSystemMessage, createUserMessage, createToolResultMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
+import {createUnpublishedSession} from '@kinetick-labs/kh-agent-loop-testkit'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {createAssistantMessage, createSystemMessage, createUserMessage, createToolResultMessage, type ToolCallId} from '@kinetick-labs/kh-llm'
 import type { StreamChunk } from '@kinetick-labs/kh-llm'
-import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
+import {AssistantStreamAccumulator} from '@kinetick-labs/kh-llm/assistant-stream'
+import {type SessionId, SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-session-title'
 
 /** Closed turns in the browser history workload. */
@@ -35,7 +35,7 @@ export async function syntheticHistory(ctx: Context): Promise<string> {
       turn, step: 1, message: createSystemMessage(''),
     }, { surfaceOp: 'append' })
     const user = session.append('user/message', createUserMessage({
-      content: [{ type: 'text', text: 'Review synthetic change ' + String(turn) + ': 检查增量渲染。 '.repeat(30) }],
+      content: [{ type: 'text', text: 'Review synthetic change ' + String(turn) + ': Checksincremental rendering. '.repeat(30) }],
       source: { kind: 'user' },
     }), { surfaceOp: 'append' })
     if (turn === 1) session.append('session/title', { title: TITLE, messageSeqs: [user.seq], source: { kind: 'fallback' } })

@@ -27,19 +27,13 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/ws
  */
 
-import { type Context } from '@deepseek-ai/cordis'
-import {
-  type ButtonAnswer, type ButtonEvent, type ChatRef, type CheckEvent, type SelectEvent, type Session, Status,
-  type UserRef, WsClientBase, type WebSocket,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import {} from '@deepseek-ai/cordis-plugin-http'
+import {type Context} from '@deepseek-ai/cordis'
+import {type ButtonAnswer, type ButtonEvent, type ChatRef, type CheckEvent, type SelectEvent, type Session, Status, type UserRef, WsClientBase, type WebSocket} from '@deepseek-ai/cordis-plugin-im-core'
+
 import pb from 'protobufjs/light.js'
-import {
-  type LarkCardActionEvent, cardFormValues, cardOptionValues, decodeTimestamp, isDict, nonEmpty,
-  parseEventEnvelope, type LarkRawEvent, type LarkReferrer,
-} from './api/events.ts'
-import { type LarkBot } from './bot.ts'
-import { resolveBaseUrl } from './config.ts'
+import {type LarkCardActionEvent, cardFormValues, cardOptionValues, decodeTimestamp, isDict, nonEmpty, parseEventEnvelope, type LarkRawEvent, type LarkReferrer} from './api/events.ts'
+import {type LarkBot} from './bot.ts'
+import {resolveBaseUrl} from './config.ts'
 
 /** Frame method: control frames carry the protocol itself, data frames carry one callback. */
 export enum FrameType {
@@ -171,7 +165,7 @@ export async function cardActionSession(
     return bot.session({ type: 'interaction/select', id: raw.header.event_id, timestamp: time, select, referrer })
   }
   if (tag === 'checker') {
-    // A checkbox reports its own toggles (`勾选器回调示例`: `action.checked`), unlike a text input.
+    // Checkboxes report their own state changes (`checker callback example`: `action.checked`), unlike text inputs.
     const check: CheckEvent & { user: UserRef; chat: ChatRef } = {
       bot,
       id,

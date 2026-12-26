@@ -136,13 +136,6 @@ function isAborted(signal: AbortSignal | undefined): boolean {
 
 const RUSTXNG_DESCRIPTION = {
   en: 'Free and needs no API key; searches through a self-hosted RustXNG metasearch server, so result quality and engine policy follow that server.',
-  zh: '免费且无需 API 密钥；通过自托管的 RustXNG 元搜索服务器搜索，结果质量和引擎策略取决于该服务器。',
-  ja: '無料で API キー不要。セルフホストの RustXNG メタサーチサーバー経由で検索するため、結果の品質とエンジンの方針はそのサーバーに従います。',
-  es: 'Gratuito y no requiere clave de API; busca a través de un servidor de metabúsqueda RustXNG autoalojado, así que la calidad de los resultados y la política de motores dependen de ese servidor.',
-  fr: 'Gratuit et sans clé d’API ; recherche via un serveur de métarecherche RustXNG auto-hébergé, donc la qualité des résultats et la politique des moteurs suivent ce serveur.',
-  de: 'Kostenlos und ohne API-Schlüssel; sucht über einen selbst gehosteten RustXNG-Metasuchserver, daher richten sich Ergebnisqualität und Engine-Richtlinie nach diesem Server.',
-  ru: 'Бесплатно и без API-ключа; поиск идёт через самостоятельно размещённый метапоисковый сервер RustXNG, поэтому качество результатов и политика движков зависят от этого сервера.',
-  pt: 'Gratuito e sem chave de API; pesquisa através de um servidor de metabusca RustXNG auto-hospedado, portanto a qualidade dos resultados e a política dos mecanismos seguem esse servidor.',
 } as const
 
 /** Normalized search through a running RustXNG instance. */

@@ -20,13 +20,7 @@ import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-import {
-  lowerModuleSource, MemoryVfs, packTar, WorkerModuleLoader,
-  DEFAULT_ROOT, IMAGE_EMPTY_DIRECTORIES, IMAGE_HOME_DIRECTORY, IMAGE_LAZY_DIRECTORY, IMAGE_MANIFEST_PATH,
-  IMAGE_OVERLAY_DIRECTORIES,
-  MODULE_PROXIES, MODULE_PROXY_PREFIXES, REPLACED_EXTERNAL_PACKAGES,
-  type ImageLazyArchive, type ImageManifest,
-} from '@kinetick-labs/kh-experimental-webworker-runtime'
+import { lowerModuleSource, MemoryVfs, packTar, WorkerModuleLoader, DEFAULT_ROOT, IMAGE_EMPTY_DIRECTORIES, IMAGE_HOME_DIRECTORY, IMAGE_LAZY_DIRECTORY, IMAGE_MANIFEST_PATH, IMAGE_OVERLAY_DIRECTORIES, MODULE_PROXIES, MODULE_PROXY_PREFIXES, REPLACED_EXTERNAL_PACKAGES, type ImageLazyArchive, type ImageManifest } from '@kinetick-labs/kh-experimental-webworker-runtime'
 import picomatch from 'picomatch'
 import { parseEntryYaml, stringifyEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import { PROFILE_PATCH_FILENAME, PROFILES_DIR } from '@kinetick-labs/kh-app-boot'

@@ -8,18 +8,7 @@ import { apply as applyConnection, inject as connectionInject } from '@kinetick-
 import WebServer from '@kinetick-labs/kh-host-webserver'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import type { AppReady } from '@kinetick-labs/kh-cmdline'
-import {
-  Remote,
-  remoteErrorOf,
-  TypertRemoteService,
-  type InvocationDescriptor,
-  type PeerScope,
-  type RemoteInvocation,
-  type RemoteStream,
-  type TypertContextMap,
-  type TypertContextWire,
-  RemoteError,
-} from '@kinetick-labs/kh-typert-protocol'
+import { Remote, remoteErrorOf, TypertRemoteService, type InvocationDescriptor, type PeerScope, type RemoteInvocation, type RemoteStream, type TypertContextMap, type TypertContextWire, RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import TypertRegistry from '@kinetick-labs/kh-typert-registry'
 import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
 
@@ -834,11 +823,11 @@ describe('Typert Remote streams', () => {
     const socket = new WebSocket(`ws://127.0.0.1:${String(ctx.webServer.port)}/api/remote.mux`, { headers: { cookie: await browserCookie(ctx) } })
     await once(socket, 'open')
     try {
-      const streamId = '界"window'
+      const streamId = 'field"window'
       sendOpen(socket, streamId, 'feed/echo', { prefix: '' })
       socket.send(JSON.stringify({ type: 'end', streamId }))
       await vi.waitFor(() => { expect(service.windows).toHaveLength(1) })
-      const value = 'line\n界'
+      const value = 'line\nfield'
       const complete = JSON.stringify({ type: 'item', streamId, value })
       expect(service.windows[0]).toEqual({
         maxBytes: 512, frameOverheadBytes: Buffer.byteLength(complete, 'utf8') - Buffer.byteLength(JSON.stringify(value), 'utf8'),

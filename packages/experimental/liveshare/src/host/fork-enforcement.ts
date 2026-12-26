@@ -33,13 +33,7 @@ import { forkToolDenial, LiveshareForkDeniedError } from './fork-errors.ts'
 import { forkToolGuard, installChildEnforcement, type ForkToolExecution } from './fork-tool-guard.ts'
 import { READ_ONLY_FORK_CEILING, WRITE_FORK_CEILING } from './fork-policy.ts'
 import type { ForkRegistry } from './fork-registry.ts'
-import {
-  RUN_CODE_NAME,
-  SHARED_TOOL_PROFILES,
-  sharedEditArguments,
-  withDefaultSearchRoot,
-  type SharedToolProfile,
-} from './shared-tools.ts'
+import { RUN_CODE_NAME, SHARED_TOOL_PROFILES, sharedEditArguments, withDefaultSearchRoot, type SharedToolProfile } from './shared-tools.ts'
 import { isRecord } from './wire-json.ts'
 
 /** Name of the read tool whose fork-scoped replacement this host installs. */

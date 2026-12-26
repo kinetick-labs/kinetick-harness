@@ -24,28 +24,12 @@ import { spawnSync } from 'node:child_process'
 import { rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import {
-  CLIENT_BUILD_RECORD_PATH,
-  CLIENT_BUILD_PROFILE_SELECTOR,
-  clientBuildProcessEnvironment,
-  repositoryClientBuildEnvironment,
-  resolveClientBuildEnvironment,
-  writeClientBuildRecord,
-} from './client-build-environment.ts'
+import { CLIENT_BUILD_RECORD_PATH, CLIENT_BUILD_PROFILE_SELECTOR, clientBuildProcessEnvironment, repositoryClientBuildEnvironment, resolveClientBuildEnvironment, writeClientBuildRecord } from './client-build-environment.ts'
 import { aggregateBuildArgs, aggregateCheckArgs, contractSteps, libraryBuildSteps } from './compile-referenced-projects.ts'
 import type { LibraryStep } from './compile-referenced-projects.ts'
 import { pnpmCommand } from './release/process.ts'
 import { defaultParallelism, describeDefaultParallelism } from './parallelism.ts'
-import {
-  COMPILER_SELECTOR,
-  IMPLEMENTATIONS,
-  compilerDisplayCommand,
-  describeCompiler,
-  describeCompilerSelection,
-  implementationArgs,
-  resolveCommandCompiler,
-  resolveCompilerSelection,
-} from './typescript-compiler.ts'
+import { COMPILER_SELECTOR, IMPLEMENTATIONS, compilerDisplayCommand, describeCompiler, describeCompilerSelection, implementationArgs, resolveCommandCompiler, resolveCompilerSelection } from './typescript-compiler.ts'
 import type { TypeScriptCompiler } from './typescript-compiler.ts'
 import { runAggregate } from './run-gates.ts'
 import type { Gate } from './run-gates.ts'

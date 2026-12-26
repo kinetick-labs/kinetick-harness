@@ -2,12 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  createMacOSAppUpdateConfig,
-  resolveMacOSAppUpdateFeed,
-  verifyMacOSAppUpdateConfig,
-  writeMacOSAppUpdateConfig,
-} from '../scripts/macos-app-update-config.mjs'
+import { createMacOSAppUpdateConfig, resolveMacOSAppUpdateFeed, verifyMacOSAppUpdateConfig, writeMacOSAppUpdateConfig } from '../scripts/macos-app-update-config.mjs'
 
 const roots: string[] = []
 const update = { publicUrl: 'https://desktop-updates.example.com/kh-desk/feeds/mac-arm64/' }

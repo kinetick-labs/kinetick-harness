@@ -1,9 +1,9 @@
 /** Synthetic current-generation history whose rows wrap, for measuring transcript restyles during a resize. */
 import type { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession } from '@kinetick-labs/kh-agent-loop-testkit'
-import { brandString } from '@kinetick-labs/kh-brand'
-import { createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
-import { type SessionId, SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
+import {createUnpublishedSession} from '@kinetick-labs/kh-agent-loop-testkit'
+import {brandString} from '@kinetick-labs/kh-brand'
+import {createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId} from '@kinetick-labs/kh-llm'
+import {type SessionId, SESSION_FORMAT_VERSION} from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-session-title'
 
 /** Closed turns in the workload; every one is loaded before the drag. */
@@ -13,7 +13,7 @@ export const SESSION_ID = 'benchmark-rightbar-drag'
 const TITLE = 'SYNTHETIC_RIGHTBAR_DRAG'
 
 function prose(turn: number): string {
-  const paragraph = `Turn ${String(turn)} synthetic analysis: the renderer measures every row, wraps mixed text 混合中文段落用于换行测量, and keeps \`inline code\` beside **bold** words. `
+  const paragraph = `Turn ${String(turn)} synthetic analysis: the renderer measures every row, wraps mixed text mixChineseparagraphs used forWrapmeasure, and keeps \`inline code\` beside **bold** words. `
   const parts = [paragraph.repeat(6), paragraph.repeat(4)]
   parts.push(Array.from({ length: 6 }, (_, i) => `- item ${String(i)}: ${paragraph.slice(0, 120)}`).join('\n'))
   if (turn % 10 === 0) {
@@ -37,7 +37,7 @@ export async function syntheticHistory(ctx: Context): Promise<string> {
     session.append('step/start', { turn, step: 1 })
     if (turn === 1) session.append('system/message', { turn, step: 1, message: createSystemMessage('') }, { surfaceOp: 'append' })
     const user = session.append('user/message', createUserMessage({
-      content: [{ type: 'text', text: `Question ${String(turn)}: ` + '请检查宽度变化时的排版。 '.repeat(12) }],
+      content: [{ type: 'text', text: `Question ${String(turn)}: ` + 'pleaseCheckswidth changeHourtypesetting. '.repeat(12) }],
       source: { kind: 'user' },
     }), { surfaceOp: 'append' })
     if (turn === 1) session.append('session/title', { title: TITLE, messageSeqs: [user.seq], source: { kind: 'fallback' } })

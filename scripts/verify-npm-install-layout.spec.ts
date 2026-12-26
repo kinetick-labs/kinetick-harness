@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resolveNpmPackageLock, type NpmPackageLock, type RegistryIndex } from './benchmark-npm-resolution.ts'
-import {
-  assertDualKhInstallLayout,
-  assertRequiredPeerDeclared,
-  assertResolutionWorkBudget,
-  assertSingleExternalInstallation,
-  buildDualKhRegistry,
-  MAX_RESOLUTION_WORK_UNITS,
-  withNewerExternalRelease,
-} from './verify-npm-install-layout.ts'
+import { assertDualKhInstallLayout, assertRequiredPeerDeclared, assertResolutionWorkBudget, assertSingleExternalInstallation, buildDualKhRegistry, MAX_RESOLUTION_WORK_UNITS, withNewerExternalRelease } from './verify-npm-install-layout.ts'
 
 function validLayout(): NpmPackageLock {
   return {

@@ -12,9 +12,7 @@ import { SandboxInvalidRootError, canonicalPath } from '@kinetick-labs/kh-sandbo
 import type { ConfinedSandboxMode } from '@kinetick-labs/kh-sandbox'
 import { bwrapProfileArgs } from '@kinetick-labs/kh-util-bwrap'
 import { SANDBOX_UNAVAILABLE } from '../src/errors.ts'
-import {
-  confinedExec, daemonCapability, execFacts, probeRunner, runSandbox, runnerFailure, sandboxCapability, spawnFailure,
-} from '../src/sandbox.ts'
+import { confinedExec, daemonCapability, execFacts, probeRunner, runSandbox, runnerFailure, sandboxCapability, spawnFailure } from '../src/sandbox.ts'
 import type { ConfinedRun, RunSandbox } from '../src/sandbox.ts'
 
 /** A workspace that exists, so the policy's roots resolve to it. */

@@ -2,22 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttachmentId, ImageVariantId } from '@kinetick-labs/kh-attachment/types'
 import type { AttachmentStore, ImageMediaType } from '@kinetick-labs/kh-attachment'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  type ToolCallId,
-  contentHasFile,
-  createDeveloperMessage,
-  createToolResultMessage,
-  createUserMessage,
-  fileHandleText,
-  projectFilesToText,
-  offloadedImageText,
-  projectImagesForTextModel,
-  projectOffloadedImages,
-  projectToolUpdates,
-  requiredImageOffload,
-  resolveImageAttachmentAccess,
-  requestImageHandleText,
-} from '../src/index.ts'
+import { type ToolCallId, contentHasFile, createDeveloperMessage, createToolResultMessage, createUserMessage, fileHandleText, projectFilesToText, offloadedImageText, projectImagesForTextModel, projectOffloadedImages, projectToolUpdates, requiredImageOffload, resolveImageAttachmentAccess, requestImageHandleText } from '../src/index.ts'
 import type { ContentBlock, RequestMessage, RequestUserInput, ToolHistory, ToolSchema } from '../src/index.ts'
 
 const source = { kind: 'test' as const }

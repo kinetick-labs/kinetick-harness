@@ -1,11 +1,6 @@
 import { spawnSync as nodeSpawnSync } from 'node:child_process'
 import { describe, expect, it, vi } from 'vitest'
-import {
-  createWindowsProcessInspector,
-  isInvalidHandle,
-  windowsProcessTree,
-  WindowsProcessInspector,
-} from '@kinetick-labs/kh-subprocess-local/src/windows-inspector.ts'
+import { createWindowsProcessInspector, isInvalidHandle, windowsProcessTree, WindowsProcessInspector } from '@kinetick-labs/kh-subprocess-local/src/windows-inspector.ts'
 import type {
   NativePtr,
   ProcessEntry,

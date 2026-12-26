@@ -6,10 +6,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { HarnessError } from '@kinetick-labs/kh-llm'
-import {
-  SessionQueryError,
-  type SessionQueryErrorCode,
-} from '@kinetick-labs/kh-session-query'
+import { SessionQueryError, type SessionQueryErrorCode } from '@kinetick-labs/kh-session-query'
 
 interface ModelSafeServiceFailure {
   readonly code: SessionQueryErrorCode | 'SESSION_QUERY_TOOL_FAILED'

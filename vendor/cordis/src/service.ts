@@ -1,7 +1,7 @@
-import { defineProperty, isNullable } from '@deepseek-ai/cosmokit'
-import { Context } from './context.ts'
-import { locate } from './reflect.ts'
-import { createCallable, joinPrototype, symbols, type Tracker } from './utils.ts'
+import {defineProperty, isNullable} from '@deepseek-ai/cosmokit'
+import {Context} from './context.ts'
+import {locate} from './reflect.ts'
+import {createCallable, joinPrototype, symbols, type Tracker} from './utils.ts'
 
 /**
  * Base class for services that expose a named API on `ctx`.

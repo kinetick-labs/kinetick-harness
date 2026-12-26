@@ -1,4 +1,4 @@
-import { clientLibrary } from '../../client/tsdown.client.ts'
+import {clientLibrary} from '../../client/tsdown.client.ts'
 
 export default clientLibrary(
   import.meta.dirname,

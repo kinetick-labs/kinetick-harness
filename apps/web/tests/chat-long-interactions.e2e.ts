@@ -12,13 +12,7 @@ import type { StreamChunk } from '@kinetick-labs/kh-llm'
 import type { ReplayEntry, ReplayOverrideDoc } from '@kinetick-labs/kh-llm-replay'
 import type { SessionId, SessionEvent } from '@kinetick-labs/kh-session'
 import { createChatScrollFixture } from './chat-scroll-fixture.ts'
-import {
-  launchWebScaffold,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { conversationContextKey, expandOwningTurnProcess, loadEarlierChatPage, newEnglishPage, saveFailureShot } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

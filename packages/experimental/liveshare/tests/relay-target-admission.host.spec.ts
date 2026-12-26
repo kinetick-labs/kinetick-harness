@@ -7,9 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import {
-  MemorySessionDataService, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { MemorySessionDataService, createUnpublishedSession, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import TypertGateway from '@kinetick-labs/kh-api-gateway'
 import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
 import type { SessionRequestId } from '@kinetick-labs/kh-api-session-controller'

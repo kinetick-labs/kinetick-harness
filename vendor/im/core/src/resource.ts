@@ -9,10 +9,10 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { Binary } from '@deepseek-ai/cosmokit'
-import { createHash } from 'node:crypto'
+import {Binary} from '@deepseek-ai/cosmokit'
+import {createHash} from 'node:crypto'
 import type { Adapter } from './bot.ts'
-import { ResourceTimeoutError, ResourceTooLargeError } from './errors.ts'
+import {ResourceTimeoutError, ResourceTooLargeError} from './errors.ts'
 import type { Target } from './protocol.ts'
 
 export type ResourceKind = 'image' | 'audio' | 'video' | 'file'

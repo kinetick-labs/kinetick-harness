@@ -29,9 +29,7 @@ import type { ISessions } from '@kinetick-labs/kh-api-session-controller/client'
 import { sessionDirectory } from '@kinetick-labs/kh-api-session-controller/client/directories'
 import { relativeTime } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { UserTextNodeProps } from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  FileReference, FolderReference, type FileReferenceInjected, type PathPresenceInjected,
-} from './FileReference.tsx'
+import { FileReference, FolderReference, type FileReferenceInjected, type PathPresenceInjected } from './FileReference.tsx'
 import { createPathPresence, type MentionSessionId } from './path-presence.ts'
 import { fileReferenceRule, folderReferenceRule, mentionPath } from './user-text-rules.ts'
 export type {} from './user-text-rules.ts'
@@ -42,7 +40,7 @@ import { formatFileMention } from '@kinetick-labs/kh-file-reference/grammar'
 import type { FileReferenceCandidate } from '@kinetick-labs/kh-file-reference/types'
 import type { SessionReferenceMentionCandidate } from '@kinetick-labs/kh-session-reference/types'
 import { abbreviateHomePath, fileAddressFor, resolveWorkspacePath } from '@kinetick-labs/kh-util-workspace-path'
-import { en, ja, es, fr, de, ru, pt, NS, zh, type ReferenceKey } from './locales.ts'
+import { en, ja, es, fr, de, ru, pt, NS, type ReferenceKey } from './locales.ts'
 import { registerReferenceMenu } from './context-menu.ts'
 import { registerSessionDrop } from './session-drop.ts'
 
@@ -64,7 +62,7 @@ export const inject = [
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'ui-reference: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { en, ja, es, fr, de, ru, pt }), 'ui-reference: dictionaries')
   const t = ctx.locale.bind(NS)
   ctx.inject(['contextMenus', 'conversation'], (menuCtx) => { registerReferenceMenu(menuCtx, t) })
   ctx.inject(['conversation'], (dropCtx) => { registerSessionDrop(dropCtx, t) })

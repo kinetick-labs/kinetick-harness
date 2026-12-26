@@ -1,16 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import {
-  createSessionFormatChain,
-  defineSessionFormatMigration,
-  SessionFormatEventCollector,
-  SessionFormatUnsupportedMigrationError,
-  type SessionFormatEvent,
-  type SessionFormatEventRun,
-  type SessionFormatHeader,
-  type SessionFormatMigration,
-  type SessionFormatMigrationContext,
-  type SessionFormatMigrationStageInput,
-} from '../src/index.ts'
+import { createSessionFormatChain, defineSessionFormatMigration, SessionFormatEventCollector, SessionFormatUnsupportedMigrationError, type SessionFormatEvent, type SessionFormatEventRun, type SessionFormatHeader, type SessionFormatMigration, type SessionFormatMigrationContext, type SessionFormatMigrationStageInput } from '../src/index.ts'
 
 const currentHeader: SessionFormatHeader = {
   version: 1,

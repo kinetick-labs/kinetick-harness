@@ -5,10 +5,7 @@ import type { AssistantStreamFrame } from '@kinetick-labs/kh-agent'
 import { createToolResultMessage, LlmAttemptId, ToolCallId, type StreamChunk } from '@kinetick-labs/kh-llm'
 import { SessionSeq } from '@kinetick-labs/kh-session'
 import { ACTIVITY_PREVIEW_CHARS } from '../src/activity.ts'
-import {
-  BareActivity, blocked, bootActivity, call, failing, finish, hostedRecord, parts, script, text,
-  type ActivityHarness,
-} from './support/activity-harness.ts'
+import { BareActivity, blocked, bootActivity, call, failing, finish, hostedRecord, parts, script, text, type ActivityHarness } from './support/activity-harness.ts'
 import { cleanRoots } from './support/sessions-harness.ts'
 
 const open: ActivityHarness[] = []

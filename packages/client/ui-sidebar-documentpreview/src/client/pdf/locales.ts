@@ -1,21 +1,7 @@
-import { zoomEn, zoomJa, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt, zoomZh } from '../zoom/locales.ts'
-
-/** Copy owned by the PDF renderer. */
-export const zh = {
-  ...zoomZh,
-  title: 'PDF',
-  pageImage: 'PDF 第 {page} 页',
-  loading: '文档渲染中...',
-  rendering: '正在绘制页面…',
-  failed: '无法显示 PDF：{message}',
-  password: '此 PDF 需要密码，暂不支持预览',
-  workerFailed: 'PDF 渲染进程无法继续，请重试',
-  unsupported: 'PDF 预览需要完整文件内容',
-  retry: '重试',
-} satisfies Record<string, string>
+import { zoomEn, zoomJa, zoomEs, zoomFr, zoomDe, zoomRu, zoomPt } from '../zoom/locales.ts'
 
 /** PDF translation keys shared by both dictionaries. */
-export type PdfLocaleKey = keyof typeof zh
+export type PdfLocaleKey = keyof typeof en
 
 /** English PDF-renderer dictionary. */
 export const en = {
@@ -29,7 +15,7 @@ export const en = {
   workerFailed: 'The PDF rendering process could not continue. Please retry.',
   unsupported: 'PDF preview requires the complete file contents.',
   retry: 'Retry',
-} satisfies Record<PdfLocaleKey, string>
+}
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
@@ -37,6 +23,7 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
     sidebarPdf: PdfLocaleKey
   }
 }
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -52,6 +39,7 @@ export const ja = {
   'retry': '再試行',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   ...zoomEs,
@@ -65,6 +53,7 @@ export const es = {
   unsupported: 'La vista previa de PDF requiere el contenido completo del archivo.',
   retry: 'Reintentar',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -80,6 +69,7 @@ export const fr = {
   retry: 'Réessayer',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   ...zoomDe,
@@ -94,6 +84,7 @@ export const de = {
   retry: 'Erneut versuchen',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   ...zoomRu,
@@ -107,6 +98,7 @@ export const ru = {
   unsupported: 'Для предварительного просмотра PDF требуется полное содержимое файла.',
   retry: 'Повторить',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

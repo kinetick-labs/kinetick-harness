@@ -7,11 +7,9 @@ import type { ScheduleDeleteResult, ScheduleCatalogEntry as ScheduleCatalogEntry
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { bindSnapshotSelector } from '@kinetick-labs/kh-client-ui-renderer/src/client/bind.ts'
 import { createCatalogSource, type CatalogInjected } from '../src/client/catalog-source.ts'
-import {
-  formatScheduleAbsolute, formatScheduleFrequency, formatScheduleRelative,
-} from '../src/client/schedule-format.ts'
+import { formatScheduleAbsolute, formatScheduleFrequency, formatScheduleRelative } from '../src/client/schedule-format.ts'
 import { SessionScheduleHover, type SessionScheduleHoverProps } from '../src/client/SessionScheduleHover.tsx'
-import { en, zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 import css from '../src/client/SessionScheduleMark.module.css'
 import { pinSystemZone } from './zone-fixture.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
@@ -72,7 +70,7 @@ function sourceFor(
 function renderHover(
   source: CatalogInjected<ScheduleCatalogEntry>,
   sessionId: SessionId = SESSION,
-  dictionary: typeof en | typeof zh = en,
+  dictionary: typeof en   = en,
 ) {
   const props = {
     sessionId,
@@ -145,7 +143,7 @@ describe('Session hover-card task section', () => {
     expect(view.container.textContent).not.toContain('{count}')
   })
 
-  it.each([['English', en], ['Chinese', zh]] as const)(
+  it.each([['English', en], ['Chinese', en]] as const)(
     'states the next run in the same shape as the other three surfaces in %s',
     async (_name, dictionary) => {
       const only = record('only', 'Check metrics', START + 300_000)

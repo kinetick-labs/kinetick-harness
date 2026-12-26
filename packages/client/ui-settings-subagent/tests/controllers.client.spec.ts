@@ -3,11 +3,7 @@ import type { SettingsPathOpView } from '@kinetick-labs/kh-api-remotes/client'
 import { RemoteError, stubConfigForm, type StubConfigForm } from '@kinetick-labs/kh-client-test-runtime'
 import { SubagentLimitsCardController, type SubagentLimitsSettings } from '../src/client/subagent-limits-card-controller.ts'
 import { subagentCardFace, subagentCardShell } from '../src/client/subagent-card-controller.ts'
-import {
-  SubagentModelSelectionCardController,
-  subagentModelCandidates,
-  type SubagentModelSelectionSettings,
-} from '../src/client/subagent-model-selection-card-controller.ts'
+import { SubagentModelSelectionCardController, subagentModelCandidates, type SubagentModelSelectionSettings } from '../src/client/subagent-model-selection-card-controller.ts'
 
 /** Make the stub behave like a Host that accepts every write. */
 function acceptWrites<T>(host: StubConfigForm<T>): void {

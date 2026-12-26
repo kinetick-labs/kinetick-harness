@@ -6,22 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { pnpmInvocation } from './pnpm-invocation.ts'
 import { removeFixtureSafely } from './test-fixture-cleanup.ts'
-import {
-  COMPILER_SELECTOR,
-  DEFAULT_COMPILER,
-  EXPERIMENTAL_COMPILERS,
-  EXPERIMENTAL_COMPILER_SWITCH,
-  IMPLEMENTATIONS,
-  compilerDisplayCommand,
-  compilerManifest,
-  describeCompiler,
-  describeCompilerSelection,
-  implementationArgs,
-  isCompiler,
-  resolveCommandCompiler,
-  resolveCompiler,
-  resolveCompilerSelection,
-} from './typescript-compiler.ts'
+import { COMPILER_SELECTOR, DEFAULT_COMPILER, EXPERIMENTAL_COMPILERS, EXPERIMENTAL_COMPILER_SWITCH, IMPLEMENTATIONS, compilerDisplayCommand, compilerManifest, describeCompiler, describeCompilerSelection, implementationArgs, isCompiler, resolveCommandCompiler, resolveCompiler, resolveCompilerSelection } from './typescript-compiler.ts'
 import type { TypeScriptCompiler } from './typescript-compiler.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -312,7 +297,7 @@ describe('the tsc-compat command', () => {
 
   it('is a local dependency of the root manifest, so one installation serves every workspace package', () => {
     const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as { devDependencies: Record<string, string> }
-    expect(manifest.devDependencies[commandManifest.name]).toBe('link:./scripts/tsc-compat')
+    expect(manifest.devDependencies[commandManifest.name]).toBe('workspace:*')
     expect(commandManifest).toMatchObject({ name: 'tsc-compat', private: true, bin: { 'tsc-compat': './bin.ts' } })
   })
 

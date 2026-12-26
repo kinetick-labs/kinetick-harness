@@ -6,16 +6,12 @@
  * Every request is answered by a stubbed transport: nothing touches the network.
  */
 
-import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import {afterEach, describe, expect, it} from 'vitest'
+import {Context} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import {
-  MemoryResourceCache, PlatformError, prepare, ResourceRef, Satori, type PrepareContext, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {MemoryResourceCache, PlatformError, prepare, ResourceRef, Satori, type PrepareContext, type Target} from '@deepseek-ai/cordis-plugin-im-core'
 import LarkBot, { Config, type LarkConfig } from '@deepseek-ai/cordis-plugin-im-adapter-lark'
-import {
-  FILE_LIMIT_BYTES, IMAGE_LIMIT_BYTES, uploadFileType, uploadResource,
-} from '../src/prepare.ts'
+import {FILE_LIMIT_BYTES, IMAGE_LIMIT_BYTES, uploadFileType, uploadResource} from '../src/prepare.ts'
 
 const group: Target = { chat: { id: 'oc_chat', type: 'group' } }
 

@@ -13,9 +13,7 @@ import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { SessionLiveEventEntry, SessionReference } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
-import {
-  apply as applyConversation, inject as injectConversation,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { apply as applyConversation, inject as injectConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import { apply as applyChat, inject as injectChat } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { QuotaNoticeInjected } from '@kinetick-labs/kh-client-ui-chat/client'
 import { CHAT_SETTINGS_NAMESPACE, type ChatSettings } from '../src/chat-settings.ts'

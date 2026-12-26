@@ -1,6 +1,6 @@
-import { globSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { defineConfig } from 'tsdown'
+import {globSync, readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {defineConfig} from 'tsdown'
 
 const repositoryRoot = join(import.meta.dirname, '..')
 

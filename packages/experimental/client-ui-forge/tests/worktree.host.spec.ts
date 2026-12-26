@@ -14,9 +14,7 @@ import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import type {} from '@kinetick-labs/kh-working-directory'
 import type { ForgeSessionWorktree, ForgeWorktreeCreation, ForgeWorktreeState } from '../src/index.ts'
 import { CreationFailure, forgeWorktreeProjection, WORKTREE_RECORD, WorktreeCreations } from '../src/worktree.ts'
-import {
-  branches, commitAt, git, hold, notice, plainSession, prompt, proposeStep, rejectionOf, repository, runtime, scratch, startStep, startTurn,
-} from './harness.ts'
+import { branches, commitAt, git, hold, notice, plainSession, prompt, proposeStep, rejectionOf, repository, runtime, scratch, startStep, startTurn } from './harness.ts'
 import type { Runtime } from './harness.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'

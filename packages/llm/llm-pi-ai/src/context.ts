@@ -19,12 +19,7 @@ import type { Context as PiContext, ImageContent, Message as PiMessage, SystemMe
 import { toPiAssistant } from './replay.ts'
 import type { PrefixDigests } from './prefix-binding.ts'
 import { requestImageDimensions } from '@kinetick-labs/kh-attachment'
-import {
-  DEFAULT_REQUEST_IMAGE_MAX_BYTES,
-  DEFAULT_REQUEST_IMAGE_MAX_HEIGHT,
-  DEFAULT_REQUEST_IMAGE_MAX_WIDTH,
-  DEFAULT_REQUEST_IMAGE_PIXEL_BUDGET,
-} from './config.ts'
+import { DEFAULT_REQUEST_IMAGE_MAX_BYTES, DEFAULT_REQUEST_IMAGE_MAX_HEIGHT, DEFAULT_REQUEST_IMAGE_MAX_WIDTH, DEFAULT_REQUEST_IMAGE_PIXEL_BUDGET } from './config.ts'
 
 function textBlocks(content: readonly ContentBlock[]): TextContent[] {
   return content.filter((block): block is TextContent => block.type === 'text' && block.text.length > 0)

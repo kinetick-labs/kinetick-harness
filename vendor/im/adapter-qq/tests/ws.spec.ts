@@ -4,10 +4,10 @@
  *
  * Every test drives a fake socket through the `http/websocket` hook, so nothing leaves the process.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context, type Events } from '@deepseek-ai/cordis'
+import {afterEach, describe, expect, it, vi} from 'vitest'
+import {Context, type Events} from '@deepseek-ai/cordis'
 import Http from '@deepseek-ai/cordis-plugin-http'
-import { Satori, Status } from '@deepseek-ai/cordis-plugin-im-core'
+import {Satori, Status} from '@deepseek-ai/cordis-plugin-im-core'
 import QQBot, {
   Config,
   DEFAULT_INTENTS,

@@ -1,9 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  classifyFileType, fileExtension, FileTypeIcon, type FileTypeKind,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { classifyFileType, fileExtension, FileTypeIcon, type FileTypeKind } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { classifyCodeFileType } from '../src/client/code-file-types.ts'
 import css from '../src/client/FileTypeIcon.module.css'
 

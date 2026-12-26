@@ -9,10 +9,7 @@ import type { Agent, AgentStatus, AssistantStreamFrame } from '@kinetick-labs/kh
 import { ToolCallId, type GenerateOptions, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type { Session, SessionEvent, SessionId } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-tools'
-import {
-  ImChatKey, ImMessageKey, ImSourceId,
-  type ImActivity, type ImActivityChange, type ImChat, type ImMessage, type ImSessionRecord, type ImSessionSpec,
-} from '../../src/api.ts'
+import { ImChatKey, ImMessageKey, ImSourceId, type ImActivity, type ImActivityChange, type ImChat, type ImMessage, type ImSessionRecord, type ImSessionSpec } from '../../src/api.ts'
 import { ImActivityTracker } from '../../src/activity.ts'
 import { sessionIdOf } from '../../src/hosting.ts'
 import { boot, COMPOSITION, type SessionsHarness } from './sessions-harness.ts'

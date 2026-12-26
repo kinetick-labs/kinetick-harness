@@ -8,13 +8,7 @@ import type { ProjectionDefinition } from '@kinetick-labs/kh-session-projection'
 import { Session } from '@kinetick-labs/kh-session-store'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { z } from 'zod'
-import {
-  checkpointRowsOf,
-  createUnpublishedSession,
-  MemorySessionDataService,
-  mountAgentLoopTestDependencies,
-  restoreCheckpoint,
-} from '../src/index.ts'
+import { checkpointRowsOf, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, restoreCheckpoint } from '../src/index.ts'
 import type { CheckpointRows, DecodedSessionLog } from '../src/index.ts'
 
 declare module '@kinetick-labs/kh-session-projection/types' {

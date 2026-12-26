@@ -6,11 +6,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { FiberState, type Context, type Plugin } from '@deepseek-ai/cordis'
 import Timer from '@deepseek-ai/cordis-plugin-timer'
-import {
-  boot, createRuntimeResolution, initProfile, loadProfileDirectory, PluginPackages, ProfileRuntimeResolution,
-  readProfileManifest, readProfilePatches, type ProfileContext,
-  ResolutionRestartRequired,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, createRuntimeResolution, initProfile, loadProfileDirectory, PluginPackages, ProfileRuntimeResolution, readProfileManifest, readProfilePatches, type ProfileContext, ResolutionRestartRequired } from '@kinetick-labs/kh-app-boot'
 import Hmr from '@kinetick-labs/kh-hmr'
 import type { ChokidarOptions } from 'chokidar'
 import { expect, it, onTestFinished, vi } from 'vitest'
@@ -42,7 +38,7 @@ function writeBundle(dir: string, version: number): void {
     name: 'addon-plugin', version: `${version}.0.0`, type: 'module', exports: './plugin.mjs',
   }))
   writeFileSync(join(pluginDir, 'plugin.mjs'), `
-import { appendFileSync } from 'node:fs';
+import {appendFileSync} from 'node:fs';
 appendFileSync(${JSON.stringify(join(dir, 'addon-evaluations.log'))}, ${JSON.stringify(`addon:${version}\n`)});
 export function apply(ctx) {
   ctx.get('packageReloadTrace').push('start:addon:${version}');

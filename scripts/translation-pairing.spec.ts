@@ -6,30 +6,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { gitIndexPaths, readGitIndexBlob } from './translation-pairing-git.ts'
-import {
-  computeTranslationPairingRecord,
-  parseTranslationPairingRecord,
-  renderTranslationPairingRecord,
-  translationPairingRecordDiff,
-  translationPairPaths,
-  type TranslationPairingRecord,
-} from './translation-pairing-record.ts'
-import {
-  isTranslationPairingManifestExcluded,
-  isTranslationScopeFile,
-  languageSwitcherTargets,
-  pairAnchorOfArgument,
-  parseTranslationMarkdown,
-  parseTranslationPairingCliArgs,
-  parseTranslationPairingManifest,
-  generatedRegions,
-  renderGeneratedRegion,
-  spliceGeneratedRegion,
-  requiresSourceLanguageSwitcher,
-  translationPairSourcePredicate,
-  translationStructureDiff,
-  translationStructureSignature,
-} from './translation-pairing.ts'
+import { computeTranslationPairingRecord, parseTranslationPairingRecord, renderTranslationPairingRecord, translationPairingRecordDiff, translationPairPaths, type TranslationPairingRecord } from './translation-pairing-record.ts'
+import { isTranslationPairingManifestExcluded, isTranslationScopeFile, languageSwitcherTargets, pairAnchorOfArgument, parseTranslationMarkdown, parseTranslationPairingCliArgs, parseTranslationPairingManifest, generatedRegions, renderGeneratedRegion, spliceGeneratedRegion, requiresSourceLanguageSwitcher, translationPairSourcePredicate, translationStructureDiff, translationStructureSignature } from './translation-pairing.ts'
 
 const fixturePairSource = (): boolean => true
 
@@ -85,7 +63,7 @@ describe('translation pairing index reads', () => {
       })
       mkdirSync(join(root, 'docs'), { recursive: true })
       writeFileSync(join(root, 'docs/reference.md'), '# Reference\n')
-      writeFileSync(join(root, 'docs/reference.zh.md'), '# 参考\n')
+      writeFileSync(join(root, 'docs/reference.zh.md'), '# Reference\n')
       execFileSync('git', ['-C', root, 'add', 'docs'])
 
       expect(gitIndexPaths(root)).toEqual(new Set([
@@ -142,9 +120,9 @@ describe('translation pairing switchers', () => {
 
   it('accepts only the canonical public URL for an absolute switcher', () => {
     const targets = languageSwitcherTargets('python/sdk/README.zh.md')
-    const canonicalMarkdown = '# README\n\nEnglish | [中文](https://github.com/kinetick-labs/KinetickHarness/blob/master/python/sdk/README.zh.md)\n'
+    const canonicalMarkdown = '# README\n\nEnglish | [Chinese](https://github.com/kinetick-labs/KinetickHarness/blob/master/python/sdk/README.zh.md)\n'
     const canonical = parseTranslationMarkdown(canonicalMarkdown)
-    const wrongMarkdown = '# README\n\nEnglish | [中文](https://github.com/kinetick-labs/KinetickHarness/blob/master/other/README.zh.md)\n'
+    const wrongMarkdown = '# README\n\nEnglish | [Chinese](https://github.com/kinetick-labs/KinetickHarness/blob/master/other/README.zh.md)\n'
     const wrongPath = parseTranslationMarkdown(wrongMarkdown)
 
     expect(translationStructureSignature(canonical, targets, {
@@ -167,8 +145,8 @@ describe('translation pairing switchers', () => {
     const root = mkdtempSync(join(tmpdir(), 'kh-translation-switcher-'))
     try {
       writeFileSync(join(root, 'guide.md'), '# Guide\n')
-      writeFileSync(join(root, 'guide.zh.md'), '# 指南\n')
-      const markdown = '# 指南\n\n[English](guide.md) | 中文\n\n[正文](guide.md)\n'
+      writeFileSync(join(root, 'guide.zh.md'), '# Guide\n')
+      const markdown = '# Guide\n\n[English](guide.md) | Chinese\n\n[main text](guide.md)\n'
       expect(translationStructureSignature(
         parseTranslationMarkdown(markdown),
         languageSwitcherTargets('guide.md'),
@@ -186,7 +164,7 @@ describe('translation pairing switchers', () => {
 describe('translation pairing link language parity', () => {
   it('compares a .zh.md target and its .md sibling as the same document', () => {
     const en = 'See [docs](persistence.md) and [notes](note.md#anchor).'
-    const zh = '参见[文档](persistence.zh.md)与[笔记](note.zh.md#anchor)。'
+    const zh = 'See[document](persistence.zh.md)and[note](note.zh.md#anchor)。'
     expect(
       translationStructureDiff(
         signature(en),
@@ -197,7 +175,7 @@ describe('translation pairing link language parity', () => {
 
   it('still rejects a genuinely different target', () => {
     const en = 'See [docs](persistence.md).'
-    const zh = '参见[文档](other.md)。'
+    const zh = 'See[document](other.md)。'
     expect(
       translationStructureDiff(
         signature(en),
@@ -214,14 +192,14 @@ describe('translation pairing records', () => {
     computeTranslationPairingRecord(paths, en, zh, context)
   )
   const en = [
-    '# Guide', '', 'English | [中文](foo.zh.md)', '', 'Intro.', '',
+    '# Guide', '', 'English | [Chinese](foo.zh.md)', '', 'Intro.', '',
     '## Events', '', 'Event table.', '', '| Event | Mode |', '| --- | --- |', '| `a` | `emit` |', '| `b` | `emit` |', '',
     '## Code', '', '```sh', 'pnpm run x', '```', '',
   ].join('\n')
   const zh = [
-    '# 指南', '', '[English](foo.md) | 中文', '', '简介。', '',
-    '## 事件', '', '事件表。', '', '| Event | Mode |', '| --- | --- |', '| `a` | `emit` |', '| `b` | `emit` |', '',
-    '## 代码', '', '```sh', 'pnpm run x', '```', '',
+    '# Guide', '', '[English](foo.md) | Chinese', '', 'Introduction.', '',
+    '## Events', '', 'Event Table.', '', '| Event | Mode |', '| --- | --- |', '| `a` | `emit` |', '| `b` | `emit` |', '',
+    '## Code', '', '```sh', 'pnpm run x', '```', '',
   ].join('\n')
 
   it('keys sections by English heading path and hashes everything outside code blocks and generated regions', () => {
@@ -243,7 +221,7 @@ describe('translation pairing records', () => {
   it('treats locale-localized paired links, frontmatter, and repeated headings deterministically', () => {
     const computed = record(
       `---\nkind: guide\n---\n${en}\nSee [bar](bar.md).\n\n## Events\n\nAgain.\n`,
-      `---\nkind: 指南\n---\n${zh}\nSee [bar](bar.zh.md).\n\n## 事件\n\n再次。\n`,
+      `---\nkind: Guide\n---\n${zh}\nSee [bar](bar.zh.md).\n\n## event\n\nRepeat.\n`,
     )
     expect([...computed.keys()]).toEqual(['/', '/guide', '/guide/events', '/guide/code', '/guide/events~2'])
     expect(record(`${en}\nSee [bar](bar.md).\n`, `${zh}\nSee [bar](bar.zh.md).\n`))
@@ -251,7 +229,7 @@ describe('translation pairing records', () => {
   })
 
   it('refuses sides with different heading counts', () => {
-    expect(() => record(en, `${zh}\n## 额外\n`)).toThrow('docs/foo.md has 3 heading(s) but docs/foo.zh.md has 4')
+    expect(() => record(en, `${zh}\n## extra\n`)).toThrow('docs/foo.md has 3 heading(s) but docs/foo.zh.md has 4')
   })
 
   it('round-trips the canonical record and rejects malformed entries', () => {
@@ -271,7 +249,7 @@ describe('translation pairing records', () => {
     expect(translationPairingRecordDiff(confirmed, confirmed)).toEqual([])
     expect(translationPairingRecordDiff(confirmed, record(en.replace('Intro.', 'Intro!'), zh)))
       .toEqual(['section /guide changed since confirmation (en)'])
-    expect(translationPairingRecordDiff(confirmed, record(`${en}\n## Tail\n\nx\n`, `${zh}\n## 尾部\n\ny\n`)))
+    expect(translationPairingRecordDiff(confirmed, record(`${en}\n## Tail\n\nx\n`, `${zh}\n## Tail end\n\ny\n`)))
       .toEqual(['section /guide/tail has unconfirmed translated content'])
     expect(translationPairingRecordDiff(
       new Map([...confirmed, ['/gone', { en: '0'.repeat(16), zh: '0'.repeat(16) }]]),
@@ -282,18 +260,18 @@ describe('translation pairing records', () => {
   it('merges records of edits to different sections with the default text merge', () => {
     const edit = (heading: string, english: string, chinese: string): string => renderTranslationPairingRecord(
       paths,
-      record(en.replace(heading, english), zh.replace(heading === 'Intro.' ? '简介。' : '事件表。', chinese)),
+      record(en.replace(heading, english), zh.replace(heading === 'Intro.' ? 'introduction.' : 'event table.', chinese)),
     )
     const root = mkdtempSync(join(tmpdir(), 'kh-translation-pairing-merge-'))
     try {
       writeFileSync(join(root, 'base'), renderTranslationPairingRecord(paths, record(en, zh)))
-      writeFileSync(join(root, 'current'), edit('Intro.', 'New intro.', '新简介。'))
-      writeFileSync(join(root, 'other'), edit('Event table.', 'New table.', '新表。'))
+      writeFileSync(join(root, 'current'), edit('Intro.', 'New intro.', 'new description.'))
+      writeFileSync(join(root, 'other'), edit('Event table.', 'New table.', 'new table.'))
       const merged = spawnSync('git', ['merge-file', '-p', 'current', 'base', 'other'], { cwd: root, encoding: 'utf8' })
       expect(merged.status).toBe(0)
       expect(merged.stdout).toBe(renderTranslationPairingRecord(paths, record(
         en.replace('Intro.', 'New intro.').replace('Event table.', 'New table.'),
-        zh.replace('简介。', '新简介。').replace('事件表。', '新表。'),
+        zh.replace('introduction.', 'new description.').replace('event table.', 'new table.'),
       )))
     } finally {
       rmSync(root, { recursive: true, force: true })
@@ -364,9 +342,9 @@ describe('translation structural signature', () => {
     const root = mkdtempSync(join(tmpdir(), 'kh-translation-structure-'))
     try {
       writeFileSync(join(root, 'reference.md'), '# Reference\n')
-      writeFileSync(join(root, 'reference.zh.md'), '# 参考\n')
+      writeFileSync(join(root, 'reference.zh.md'), '# Reference\n')
       const sourceMarkdown = '[Reference](reference.md?view=full#section)\n'
-      const counterpartMarkdown = '[参考](reference.zh.md?view=full#section)\n'
+      const counterpartMarkdown = '[Reference](reference.zh.md?view=full#section)\n'
       const source = fixtureSignature(root, 'guide.md', sourceMarkdown, 'guide.zh.md')
       const counterpart = fixtureSignature(root, 'guide.zh.md', counterpartMarkdown, 'guide.md')
       expect(translationStructureDiff(source, counterpart)).toEqual([])
@@ -379,7 +357,7 @@ describe('translation structural signature', () => {
     const root = mkdtempSync(join(tmpdir(), 'kh-translation-structure-'))
     try {
       writeFileSync(join(root, 'reference.md'), '# Reference\n')
-      writeFileSync(join(root, 'reference.zh.md'), '# 参考\n')
+      writeFileSync(join(root, 'reference.zh.md'), '# Reference\n')
       const markdown = [
         '[Reference][doc]',
         '',
@@ -410,7 +388,7 @@ describe('translation structural signature', () => {
         writeFileSync(join(root, `${name}.zh.md`), `# ${name} zh\n`)
       }
       const sourceMarkdown = '[Reference][ref]\n\n[ref]: reference.md\n[ref]: other.md\n'
-      const counterpartMarkdown = '[参考][ref]\n\n[ref]: different.zh.md\n[ref]: other.zh.md\n'
+      const counterpartMarkdown = '[Reference][ref]\n\n[ref]: different.zh.md\n[ref]: other.zh.md\n'
       const source = fixtureSignature(root, 'guide.md', sourceMarkdown, 'guide.zh.md')
       const counterpart = fixtureSignature(root, 'guide.zh.md', counterpartMarkdown, 'guide.md')
       expect(translationStructureDiff(source, counterpart)).toEqual([
@@ -423,13 +401,13 @@ describe('translation structural signature', () => {
 
   it('accepts matching list kinds, starts, and item counts', () => {
     const source = signature('3. One\n4. Two\n\n- A\n- B\n')
-    const counterpart = signature('3. 一\n4. 二\n\n- 甲\n- 乙\n')
+    const counterpart = signature('3. Mon\n4. Tue\n\n- A\n- B\n')
     expect(translationStructureDiff(source, counterpart)).toEqual([])
   })
 
   it('rejects an altered ordered-list start', () => {
     const source = signature('3. One\n4. Two\n\n- A\n- B\n')
-    const counterpart = signature('1. 一\n2. 二\n\n- 甲\n- 乙\n')
+    const counterpart = signature('1. Mon\n2. Tue\n\n- A\n- B\n')
     expect(translationStructureDiff(source, counterpart)).toEqual([
       'list (kind, start, item count) #1 diverges between the pair: "ordered:start=3:items=2" vs "ordered:start=1:items=2"',
     ])
@@ -437,7 +415,7 @@ describe('translation structural signature', () => {
 
   it('rejects a missing list item', () => {
     const source = signature('- A\n- B\n')
-    const counterpart = signature('- 甲\n')
+    const counterpart = signature('- A\n')
     expect(translationStructureDiff(source, counterpart)).toEqual([
       'list (kind, start, item count) #1 diverges between the pair: "bullet:items=2" vs "bullet:items=1"',
     ])
@@ -445,7 +423,7 @@ describe('translation structural signature', () => {
 
   it('rejects altered table row or column counts', () => {
     const source = signature('| A | B |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n')
-    const counterpart = signature('| 甲 | 乙 |\n|---|---|\n| 一 | 二 |\n')
+    const counterpart = signature('| A | B |\n|---|---|\n| Mon | Tue |\n')
     expect(translationStructureDiff(source, counterpart)).toEqual([
       'table (row x column count) #1 diverges between the pair: "3x2" vs "2x2"',
     ])

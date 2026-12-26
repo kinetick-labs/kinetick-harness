@@ -1,12 +1,12 @@
 /** Compiled production Client fold for a reconnect during a long Assistant attempt. */
-import { performance } from 'node:perf_hooks'
-import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
-import { brandString } from '@kinetick-labs/kh-brand'
+import {performance} from 'node:perf_hooks'
+import {AssistantStreamAccumulator} from '@kinetick-labs/kh-llm/assistant-stream'
+import {brandString} from '@kinetick-labs/kh-brand'
 import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
 import type { SessionAssistantStreamBaseline } from '@kinetick-labs/kh-api-session-controller/types'
 // The Client implementation has no plain-Node export; only this adapter is bundled.
-import { ClientAssistantStream } from '../../packages/api/session-controller/src/client/sessions/assistant-stream.ts'
-import { assertBuiltBenchmarkRuntime } from '../support/built-worker.ts'
+import {ClientAssistantStream} from '../../packages/api/session-controller/src/client/sessions/assistant-stream.ts'
+import {assertBuiltBenchmarkRuntime} from '../support/built-worker.ts'
 
 /** Measurements of replace() only; fixture construction and forced GC are excluded. */
 export interface ReconnectReport {

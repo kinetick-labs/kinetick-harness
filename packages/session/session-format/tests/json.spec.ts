@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  inspectSessionFormatVersion,
-  sessionFormatCount,
-  sessionFormatSafeInteger,
-  snapshotSessionFormatHeader,
-  snapshotSessionFormatJson,
-} from '../src/index.ts'
+import { inspectSessionFormatVersion, sessionFormatCount, sessionFormatSafeInteger, snapshotSessionFormatHeader, snapshotSessionFormatJson } from '../src/index.ts'
 
 describe('lossless Session format JSON snapshots', () => {
   it.each([

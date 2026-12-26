@@ -1,12 +1,6 @@
-import {
-  useEffect, useId, useMemo, useRef, useState, type KeyboardEvent,
-} from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
-import {
-  IconClockOutlineRegular,
-  IconTrashOutlineRegular,
-  useDismissOnOutsidePointer,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconClockOutlineRegular, IconTrashOutlineRegular, useDismissOnOutsidePointer } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { ScheduleId, ScheduleCatalogEntry } from '@kinetick-labs/kh-schedule/client'
@@ -14,9 +8,7 @@ import type { CatalogInjected } from './catalog-source.ts'
 import { NS } from './locales.ts'
 import { taskNextRunAt } from './task-record.ts'
 import { selectSessionScheduleFacts } from './session-schedule-state.ts'
-import {
-  formatScheduleFrequency, nextRunParts, orderScheduleRecords, taskName,
-} from './schedule-format.ts'
+import { formatScheduleFrequency, nextRunParts, orderScheduleRecords, taskName } from './schedule-format.ts'
 import css from './ScheduleCatalogAction.module.css'
 
 /** Full props for the Session-header Schedule catalog action. */

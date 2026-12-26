@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  parseBaseBranches, parseName, parseRemotes, parseTopLevel, parseWorktreeBases, parseWorktrees, remoteOrder, remoteRepository,
-  upstreamBranch,
-} from '../src/parse.ts'
+import { parseBaseBranches, parseName, parseRemotes, parseTopLevel, parseWorktreeBases, parseWorktrees, remoteOrder, remoteRepository, upstreamBranch } from '../src/parse.ts'
 import type { GitRemote } from '../src/parse.ts'
 
 describe('parseTopLevel', () => {

@@ -17,29 +17,24 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-telegram/bot
  */
 
-import {
-  Adapter, type ButtonAnswer, type ChatRef, type InboundMessage, type MessageHandle, type MessageRef,
-  type MessageStream, type Mode, PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind,
-  type ResourceRef, type SendContext, type SentPart, type Session, Status, type StreamDriver, type StreamOptions,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import {Adapter, type ButtonAnswer, type ChatRef, type InboundMessage, type MessageHandle, type MessageRef, type MessageStream, type Mode, PlatformError, type PrepareContext, type ResolvedResource, type ResourceKind, type ResourceRef, type SendContext, type SentPart, type Session, Status, type StreamDriver, type StreamOptions, type Target} from '@deepseek-ai/cordis-plugin-im-core'
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/cordis-plugin-http'
-import { type CallbackQuery, tl, type User } from '@mtcute/core'
-import { BaseTelegramClient, TelegramClient } from '@mtcute/core/client.js'
-import { readStringSession } from '@mtcute/core/utils.js'
-import { decodeCallback } from './callback.ts'
-import { accountId, Config, richEnabled, type TelegramConfig } from './config.ts'
-import { buttonSession, decodeMessages, messageSession } from './decode.ts'
-import { classify, isAuthRejected } from './errors.ts'
-import { createRichMode } from './modes/rich.ts'
+import {type CallbackQuery, tl, type User} from '@mtcute/core'
+import {BaseTelegramClient, TelegramClient} from '@mtcute/core/client.js'
+import {readStringSession} from '@mtcute/core/utils.js'
+import {decodeCallback} from './callback.ts'
+import {accountId, Config, richEnabled, type TelegramConfig} from './config.ts'
+import {buttonSession, decodeMessages, messageSession} from './decode.ts'
+import {classify, isAuthRejected} from './errors.ts'
+import {createRichMode} from './modes/rich.ts'
 import type { TgPayload } from './modes/shared.ts'
-import { createTextMode } from './modes/text.ts'
-import { uploadResource } from './prepare.ts'
-import { createNodePlatform, NodeCrypto, tcpTransport } from './runtime.ts'
-import { deletePart, editPayload, sendPayload } from './send.ts'
-import { TelegramStorage } from './storage.ts'
-import { createDraftDriver, createMessageEditDriver, disposeDraft, type DraftState } from './stream.ts'
+import {createTextMode} from './modes/text.ts'
+import {uploadResource} from './prepare.ts'
+import {createNodePlatform, NodeCrypto, tcpTransport} from './runtime.ts'
+import {deletePart, editPayload, sendPayload} from './send.ts'
+import {TelegramStorage} from './storage.ts'
+import {createDraftDriver, createMessageEditDriver, disposeDraft, type DraftState} from './stream.ts'
 
 /** Mode ids: a text message with entities, and a rich message of page blocks. */
 export type TelegramModeId = 'text' | 'rich'

@@ -24,7 +24,7 @@ async function node(script: string): Promise<unknown> {
 describe.skipIf(!built)('built index parsing (plain node)', () => {
   it('searches a valid index and reports an invalid one through the bundled Worker', async () => {
     const result = await node(`
-      import { Context, Service } from '@deepseek-ai/cordis'
+import {Context, Service} from '@deepseek-ai/cordis'
       import PluginMarket from './lib/index.js'
 
       const bodies = {
@@ -58,10 +58,9 @@ describe.skipIf(!built)('built index parsing (plain node)', () => {
 
   it('runs the Worker bundle without workspace packages and refuses a malformed request', async () => {
     const result = await node(`
-      import { copyFile, mkdtemp, rm } from 'node:fs/promises'
-      import { tmpdir } from 'node:os'
-      import { join } from 'node:path'
-      import { Worker } from 'node:worker_threads'
+import {copyFile, mkdtemp, rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {Worker} from 'node:worker_threads'
 
       const root = await mkdtemp(join(tmpdir(), 'kh-built-market-worker-'))
       const path = join(root, 'worker.cjs')

@@ -11,9 +11,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { AnnotationView } from '../src/client/annotations.ts'
 import { changesAddress, type ChangesTarget } from '../src/client/changes-address.ts'
-import {
-  ForgeChangesService, type ForgeAnnotationSource, type ForgeLensDescription, type ForgeLineAnnotation,
-} from '../src/client/changes-service.ts'
+import { ForgeChangesService, type ForgeAnnotationSource, type ForgeLensDescription, type ForgeLineAnnotation } from '../src/client/changes-service.ts'
 import { foldedHunks, useLensRun, type LensRunInput } from '../src/client/lens-filter.ts'
 import { LensFilterMenu, lensOfRow, lensRowId, NO_LENS, type LensChoice } from '../src/client/LensFilter.tsx'
 import { en } from '../src/client/locales.ts'

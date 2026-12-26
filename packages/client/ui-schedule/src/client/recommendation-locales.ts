@@ -37,42 +37,6 @@ export const recommendationEn = {
   'recommend.workout.prompt': 'Create an automation task named "Weekly workout plan": every Sunday at 20:00, plan my workouts for next week around my goals and the days I can train, without asking me anything when it runs. Before creating it, ask me about my goals, how many days a week I can train, which days I am free, and where I train.',
 } as const
 
-/** Simplified Chinese recommendation copy. */
-export const recommendationZh: Record<keyof typeof recommendationEn, string> = {
-  'recommend.heading': '推荐',
-  'recommend.dailyBrief.title': '每日简报',
-  'recommend.dailyBrief.description': '汇总工作区最近的变化和待跟进的事，列出今天先做什么。',
-  'recommend.dailyBrief.schedule': '工作日 9:00',
-  'recommend.dailyBrief.prompt': '创建一个名为「每日简报」的自动化任务：每个工作日 9:00 查看当前工作区过去 24 小时的变化，列出需要我跟进的事和今天先做的事；工作区是代码仓库时，也看新提交、待我评审的 PR 和失败的 CI。',
-  'recommend.weeklyReview.title': '每周回顾',
-  'recommend.weeklyReview.description': '回顾自己这周在工作区做的事，列出没收尾的事和下周先做什么。',
-  'recommend.weeklyReview.schedule': '周五 16:00',
-  'recommend.weeklyReview.prompt': '创建一个名为「每周回顾」的自动化任务：每周五 16:00 回顾我这一周在当前工作区做了什么，列出还没收尾的事和下周先做的事；工作区是代码仓库时，只看我这周的提交，以及我提的、这周合入或还开着的 PR。只在这里汇总，不改工作区里的文件。',
-  'recommend.issueScan.title': 'Issue 扫描',
-  'recommend.issueScan.description': '把新开的 issue 分成 bug、需求、提问，标出重复的和需要回复的。',
-  'recommend.issueScan.schedule': '工作日 10:00',
-  'recommend.issueScan.prompt': '创建一个名为「Issue 扫描」的自动化任务：每个工作日 10:00 扫描当前工作区仓库新开的 issue，分成 bug、需求、提问，标出重复的和需要我回复的，只在这里汇总，不在 GitHub 上回复。',
-  'recommend.pluginCompat.title': '插件兼容检查',
-  'recommend.pluginCompat.description': 'KH 出新版本时，检查已装的插件和自己做的插件要不要改。',
-  'recommend.pluginCompat.schedule': '每天 10:00',
-  'recommend.pluginCompat.prompt': '创建一个名为「插件兼容检查」的自动化任务：每天 10:00 检查 KH 有没有新版本；有的话读这个版本的升级指引，逐个检查我装的非官方插件和自己做的插件会不会受影响，列出要改的地方和改法。',
-  'recommend.topicTracking.title': '主题和论文追踪',
-  'recommend.topicTracking.description': '搜索关注主题的新消息和 arXiv 新论文，各列几条要点。',
-  'recommend.topicTracking.schedule': '每天 9:00',
-  'recommend.topicTracking.prompt': '创建一个名为「主题和论文追踪」的自动化任务：每天 9:00 搜索我关注主题的新消息和 arXiv 新论文，各列几条要点。创建前先问我主题、关键词和来源。',
-  'recommend.branchCleanup.title': '分支和 worktree 清理',
-  'recommend.branchCleanup.description': '列出 PR 已合并或关闭的本地分支和 worktree，确认后再删。',
-  'recommend.branchCleanup.schedule': '周五 17:00',
-  'recommend.branchCleanup.prompt': '创建一个名为「分支和 worktree 清理」的自动化任务：每周五 17:00 列出当前工作区里 PR 已合并或关闭的本地分支和 worktree，我确认后再删。',
-  'recommend.weather.title': '天气和出行',
-  'recommend.weather.description': '今天和接下来三天的天气，要带伞或加衣时提一句。',
-  'recommend.weather.schedule': '每天 7:30',
-  'recommend.weather.prompt': '创建一个名为「天气和出行」的自动化任务：每天 7:30 告诉我所在城市今天和接下来三天的天气，要带伞、加衣或出行受影响时单独提一句。创建前先问我城市。',
-  'recommend.workout.title': '一周运动计划',
-  'recommend.workout.description': '按目标和每周能练的日子排好下周的运动计划。',
-  'recommend.workout.schedule': '周日 20:00',
-  'recommend.workout.prompt': '创建一个名为「一周运动计划」的自动化任务：每周日 20:00 按我的目标和每周能练的日子排好下周的运动计划，运行时不再问我。创建前先问我目标、每周能练几天、哪几天有空、在哪练。',
-}
 
 /** Japanese recommendation copy. */
 export const recommendationJa: Record<keyof typeof recommendationEn, string> = {
@@ -111,6 +75,7 @@ export const recommendationJa: Record<keyof typeof recommendationEn, string> = {
   'recommend.workout.prompt': '「1週間の運動プラン」という名前の自動化タスクを作成してください。毎週日曜日の 20:00 に、私の目標と運動できる曜日に合わせて翌週の運動プランを立ててください。実行時には私に質問しないでください。作成する前に、目標、週に何日運動できるか、何曜日が空いているか、どこで運動するかを私に聞いてください。',
 }
 
+
 /** Spanish recommendation copy. */
 export const recommendationEs: Record<keyof typeof recommendationEn, string> = {
   'recommend.heading': 'Recomendadas',
@@ -147,6 +112,7 @@ export const recommendationEs: Record<keyof typeof recommendationEn, string> = {
   'recommend.workout.schedule': 'Los domingos a las 20:00',
   'recommend.workout.prompt': 'Crea una tarea de automatización llamada «Plan de entrenamiento semanal»: todos los domingos a las 20:00, planifica mis entrenamientos de la próxima semana según mis objetivos y los días en que puedo entrenar, sin preguntarme nada cuando se ejecute. Antes de crearla, pregúntame por mis objetivos, cuántos días a la semana puedo entrenar, qué días tengo libres y dónde entreno.',
 }
+
 
 /** French recommendation copy. */
 export const recommendationFr: Record<keyof typeof recommendationEn, string> = {
@@ -185,6 +151,7 @@ export const recommendationFr: Record<keyof typeof recommendationEn, string> = {
   'recommend.workout.prompt': 'Crée une tâche d\'automatisation nommée « Plan d\'entraînement hebdomadaire » : tous les dimanches à 20:00, planifie mes entraînements de la semaine suivante en fonction de mes objectifs et des jours où je peux m\'entraîner, sans me poser de question pendant l\'exécution. Avant de la créer, demande-moi mes objectifs, combien de jours par semaine je peux m\'entraîner, quels jours je suis libre et où je m\'entraîne.',
 }
 
+
 /** German recommendation copy. */
 export const recommendationDe: Record<keyof typeof recommendationEn, string> = {
   'recommend.heading': 'Empfohlen',
@@ -222,6 +189,7 @@ export const recommendationDe: Record<keyof typeof recommendationEn, string> = {
   'recommend.workout.prompt': 'Erstelle eine Automatisierungsaufgabe namens „Wöchentlicher Trainingsplan“: Plane sonntags um 20:00 Uhr meine Trainingseinheiten für die nächste Woche passend zu meinen Zielen und den Tagen, an denen ich trainieren kann, ohne mich bei der Ausführung etwas zu fragen. Frag mich vor dem Erstellen nach meinen Zielen, wie viele Tage pro Woche ich trainieren kann, an welchen Tagen ich frei bin und wo ich trainiere.',
 }
 
+
 /** Russian recommendation copy. */
 export const recommendationRu: Record<keyof typeof recommendationEn, string> = {
   'recommend.heading': 'Рекомендуемые',
@@ -258,6 +226,7 @@ export const recommendationRu: Record<keyof typeof recommendationEn, string> = {
   'recommend.workout.schedule': 'По воскресеньям в 20:00',
   'recommend.workout.prompt': 'Создай задачу автоматизации под названием «План тренировок на неделю»: по воскресеньям в 20:00 составляй мне план тренировок на следующую неделю с учётом моих целей и дней, когда я могу тренироваться, ничего не спрашивая у меня во время запуска. Перед созданием спроси у меня о целях, сколько дней в неделю я могу тренироваться, в какие дни я свободен и где тренируюсь.',
 }
+
 
 /** Portuguese recommendation copy. */
 export const recommendationPt: Record<keyof typeof recommendationEn, string> = {

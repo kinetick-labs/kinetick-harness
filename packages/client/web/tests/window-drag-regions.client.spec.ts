@@ -7,9 +7,7 @@
  * earlier `no-drag` removed) and the edge semantics callers rely on.
  */
 import { describe, expect, it } from 'vitest'
-import {
-  INTERACTIVE_SELECTOR, containsPoint, isDraggableAt, type RegionRect,
-} from '../src/window-drag/regions.ts'
+import { INTERACTIVE_SELECTOR, containsPoint, isDraggableAt, type RegionRect } from '../src/window-drag/regions.ts'
 
 const box = (x: number, y: number, width: number, height: number, draggable: boolean): RegionRect =>
   ({ x, y, width, height, draggable })

@@ -4,15 +4,7 @@
  * @module @kinetick-labs/kh-tool-session-query/presentation
  */
 
-import {
-  extractSessionEventText,
-  type SessionEventSearchHit,
-  type SessionEventTraceObservation,
-  type SessionEventWindow,
-  type SessionLineageTrace,
-  type SessionRecord,
-  type SessionSearchHit,
-} from '@kinetick-labs/kh-session-query'
+import { extractSessionEventText, type SessionEventSearchHit, type SessionEventTraceObservation, type SessionEventWindow, type SessionLineageTrace, type SessionRecord, type SessionSearchHit } from '@kinetick-labs/kh-session-query'
 import type {
   SessionEvent,
   SessionId,

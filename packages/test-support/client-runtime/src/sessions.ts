@@ -1,9 +1,7 @@
 /** Test-owned Session Controller faces over declarative fixtures. */
 import type { Context } from '@deepseek-ai/cordis'
 import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
-import {
-  createScope, MutableSessionEventSource, scopeOf, SESSION_SEARCH_RESULT_LIMIT,
-} from '@kinetick-labs/kh-api-session-controller/client'
+import { createScope, MutableSessionEventSource, scopeOf, SESSION_SEARCH_RESULT_LIMIT } from '@kinetick-labs/kh-api-session-controller/client'
 import type {
   AgentContext, ISessions, ProjectionsFace, SessionBinding, SessionFace, SessionListState,
   SessionEventLikeEntry, SessionLiveEventEntry, SessionSearchResultItem,
@@ -11,11 +9,7 @@ import type {
   SessionSnapshot, SessionSummary, SessionTarget, SubmissionHandle,
 } from '@kinetick-labs/kh-api-session-controller/client'
 import { scopeIdentityOf } from '@kinetick-labs/kh-api-session-controller/src/client/scope.ts'
-import {
-  EMPTY_RETAIN_INFO,
-  heldFacets,
-  shiftRetention,
-} from '@kinetick-labs/kh-api-session-controller/src/client/sessions/facets.ts'
+import { EMPTY_RETAIN_INFO, heldFacets, shiftRetention } from '@kinetick-labs/kh-api-session-controller/src/client/sessions/facets.ts'
 import type { SessionRequestId } from '@kinetick-labs/kh-api-session-controller/types'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'

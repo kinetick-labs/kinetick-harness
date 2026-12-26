@@ -1,43 +1,43 @@
 - banner:
-  - navigation "セッション階層": "Using ONE run_code program: run"
+  - navigation "セッションHierarchy": "Using ONE run_code program: run"
   - text: PTC モード
   - button "セッションパネル"
-  - button "その他の操作"
-  - button "右サイドバーを開く"
+  - button "Other Operations"
+  - button "Open Right Sidebar"
   - tablist:
     - tab "チャット" [selected]
-    - tab "軌跡"
-  - button "その他の会話ビュー"
+    - tab "Traces"
+  - button "Other Conversation Views"
 - text: "Using ONE run_code program: run bash `echo CODE_ROUND_OK`, then read the file missing.txt catching its error in the program. Use `inspect(...)` to display an object with both outcomes. Then reply DONE and stop. {{clock}}"
 - button "コピー"
-- status: 完了
-- button "完了まで {{duration}}" [expanded]
-- button "コードを実行しました、コマンドを実行しました、ファイルを読み取りました" [expanded]
-- button "コンテキスト注入 runtime-context"
-- button "コンテキスト注入 skill-catalog"
-- button "コンテキスト注入 time-context"
-- 'button "思考 The user wants me to write a single `run_code` program that:"'
-- button "ツール呼び出し ×2 Run bash echo and catch missing file read" [expanded]
+- status: Done
+- button "Complete in {{duration}}" [expanded]
+- button "Code implemented, command implemented, file read" [expanded]
+- button "Context Injection runtime-context"
+- button "Context injection skill-catalog"
+- button "Context injection time-context"
+- 'button "Thinking The user wants me to write a single `run_code` program that:"'
+- button "Tool calls ×2 Run bash echo and catch missing file read" [expanded]
 - button "ソースコード"
 - button "Bash Echo CODE_ROUND_OK" [expanded]
-- text: 完了 workspace echo CODE_ROUND_OK
+- text: Workspace echo CODE_ROUND_OK completed
 - button "コピー"
 - text: CODE_ROUND_OK
-- button "検査"
-- text: 失敗
-- 'button "読み取り Error: cannot read \"{{cwd}}/workspace/missing.txt\": not found"'
-- button "思考 The program ran successfully. Let me now reply DONE as instructed."
+- button "Inspect"
+- text: Failure
+- 'button "Read Error: cannot read \"{{cwd}}/workspace/missing.txt\": not found"'
+- button "Thinking The program ran successfully. Let me now reply DONE as instructed."
 - paragraph: DONE
 - button "コピー"
-- button "良い回答"
-- button "悪い回答"
-- button "新しい会話に分岐"
+- button "Good Answer"
+- button "Bad Answer"
+- button "New Conversation Minute Fork"
 - text: {{clock}}
-- textbox "メッセージを送信するかタスクを実行、/ コマンド、@ ファイルやセッション"
-- button "ファイルを追加またはコマンドを実行"
-- 'button "アクセスモード、現在: ワークスペース書き込み"': ワークスペース書き込み
-- button "モデルを選択、現在 Kinetick-V4-Flash": Kinetick-V4-Flash
-- button "メッセージを送信" [disabled]
+- textbox "メッセージをdeliverするかタスクを実lines、/ コマンド、@ ファイルやセッション"
+- button "Append file or execute command lines"
+- 'button "Access mode, current: workspace write"': workspace write
+- button "Select model, current Kinetick-V4-Flash": Kinetick-V4-Flash
+- button "Send message" [disabled]
 - button "1ターン 2ステップ · {{throughput}} tok/s": 1ターン 2ステップ{{throughput}} tok/s
 - button "17.5K tok · キャッシュヒット 52%": 17.5K tokキャッシュヒット 52%
-- button "コンテキストの7%を使用中": 7%
+- button "Use 7% of Context Medium": 7%

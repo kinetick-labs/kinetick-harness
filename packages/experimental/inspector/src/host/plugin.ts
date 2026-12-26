@@ -11,25 +11,12 @@ import type {} from '@kinetick-labs/kh-cmdline'
 // Type-only: the Loader's `loader/volatile-update` event and the optional `settings` service.
 import type {} from '@deepseek-ai/cordis-plugin-loader'
 import type {} from '@kinetick-labs/kh-settings'
-import {
-  resolveInspectorOptions,
-  startInspector,
-  type InspectorHandle,
-  type InspectorOptions,
-} from './bridge/controller.ts'
+import { resolveInspectorOptions, startInspector, type InspectorHandle, type InspectorOptions } from './bridge/controller.ts'
 import type { InspectorClientBootstrap } from '../shared/bridge/messages/control.ts'
 import { createInspectorService } from '../shared/service.ts'
 import { publishCordisTree } from './inspection/cordis.ts'
 import { maxStatePayloadBytes } from '../shared/bridge/buffer.ts'
-import {
-  INSPECTOR_BOOTSTRAP_PATH,
-  INSPECTOR_CLIENT_QUERY,
-  INSPECTOR_DEVTOOLS_PATH,
-  INSPECTOR_STALL_PROFILE_PATH,
-  readInspectorClientSelection,
-  STALL_CAPTURED_AT_QUERY,
-  WORKER_STALL_PROFILE_PREFIX,
-} from '../shared/web.ts'
+import { INSPECTOR_BOOTSTRAP_PATH, INSPECTOR_CLIENT_QUERY, INSPECTOR_DEVTOOLS_PATH, INSPECTOR_STALL_PROFILE_PATH, readInspectorClientSelection, STALL_CAPTURED_AT_QUERY, WORKER_STALL_PROFILE_PREFIX } from '../shared/web.ts'
 import { disposeInspectorResources } from '../shared/dispose.ts'
 import { InspectorError } from '../shared/error.ts'
 import { registerTraceSkill } from '../skill/index.ts'

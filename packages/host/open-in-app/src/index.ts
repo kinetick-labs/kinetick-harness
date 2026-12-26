@@ -25,15 +25,10 @@ import type {} from '@kinetick-labs/kh-subprocess'
 import { launchedThroughSsh, launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import z from '@deepseek-ai/schemastery'
 import { OPEN_IN_APP_CATALOG, type OpenInAppApp } from './catalog.ts'
-import {
-  launchResolved, resolveLaunch, resolveOpenInAppApps,
-  type OpenInAppInternals, type OpenInAppResolvedLaunch,
-} from './resolver.ts'
+import { launchResolved, resolveLaunch, resolveOpenInAppApps, type OpenInAppInternals, type OpenInAppResolvedLaunch } from './resolver.ts'
 import { extractAppIcon, type OpenInAppIcon } from './icons.ts'
 import { internals } from './internals.ts'
-import {
-  OPEN_IN_APP_APPS_PATH, OPEN_IN_APP_ICON_PREFIX_PATH, OPEN_IN_APP_OPEN_PATH,
-} from './shared.ts'
+import { OPEN_IN_APP_APPS_PATH, OPEN_IN_APP_ICON_PREFIX_PATH, OPEN_IN_APP_OPEN_PATH } from './shared.ts'
 
 export type * from './shared.ts'
 

@@ -35,9 +35,9 @@ const keys = (row: Row): SearchKeys => ({
   substring: localizedValues(row.meta?.description),
 })
 
-const rows: readonly Row[] = [{ id: 'plugin-filter', meta: { title: { en: 'Plugin filter', zh: '插件筛选' } } }]
+const rows: readonly Row[] = [{ id: 'plugin-filter', meta: { title: { en: 'Plugin filter', zh: 'PluginFilter' } } }]
 const index = new TextSearchIndex(rows, keys)
-const shown = index.search('筛选')
+const shown = index.search('Filter')
 
 const next = index.update([...rows, { id: 'session-search' }], keys)
 ```

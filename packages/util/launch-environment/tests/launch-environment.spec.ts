@@ -1,8 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, launchedThroughSsh, launchEnvironmentOf,
-} from '../src/index.ts'
+import { createLaunchEnvironmentSnapshot, KH_LAUNCH_ENVIRONMENT_KEY, launchedThroughSsh, launchEnvironmentOf } from '../src/index.ts'
 
 const layered = createLaunchEnvironmentSnapshot([
   { source: 'process', values: { SHARED: 'from-process', ONLY_PROCESS: 'p' } },

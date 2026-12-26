@@ -23,14 +23,9 @@ import { initialShortcutConfig } from '@kinetick-labs/kh-client-shortcuts/protoc
 import { brandString } from '@kinetick-labs/kh-brand'
 import { type ToolCallId, createAssistantMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm'
 import type { Session } from '@kinetick-labs/kh-session'
-import {
-  INTERACTIVE_SELECTOR, RECALL_MARK, isDraggableAt, type RegionRect,
-} from '@kinetick-labs/kh-client-web/src/window-drag/regions.ts'
+import { INTERACTIVE_SELECTOR, RECALL_MARK, isDraggableAt, type RegionRect } from '@kinetick-labs/kh-client-web/src/window-drag/regions.ts'
 import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
-import {
-  collectWindowSurface, connectFreshWorkspace, expandOwningTurnProcess, newEnglishPage, saveFailureShot,
-  type CollectedWindowSurface,
-} from './support.ts'
+import { collectWindowSurface, connectFreshWorkspace, expandOwningTurnProcess, newEnglishPage, saveFailureShot, type CollectedWindowSurface } from './support.ts'
 
 /** A point the coverage table claims something about. */
 interface CoverageProbe {

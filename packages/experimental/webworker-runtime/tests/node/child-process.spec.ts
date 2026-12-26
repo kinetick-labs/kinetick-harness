@@ -16,14 +16,10 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { MemoryVfs } from '@kinetick-labs/kh-experimental-webworker-runtime/src/storage/memory.ts'
 import { setActiveVfs } from '@kinetick-labs/kh-experimental-webworker-runtime/src/storage/active.ts'
 import { spawn, spawnSync } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/builtin_modules/implemented/child_process.ts'
-import {
-  LAUNCHER_FAILURE_EXIT, grantArgs, launcherPath, probe,
-} from '@deepseek-ai/node-addon-system/landlock-run'
+import { LAUNCHER_FAILURE_EXIT, grantArgs, launcherPath, probe } from '@deepseek-ai/node-addon-system/landlock-run'
 import { processAlive, signalProcess } from '@kinetick-labs/kh-experimental-webworker-runtime/src/node/process-table.ts'
 import { hostFileSystem } from '@kinetick-labs/kh-experimental-webworker-runtime/src/shell/fs-access.ts'
-import {
-  LANDLOCK_EXECUTABLE, landlockFileSystem, parseLandlockArguments,
-} from '@kinetick-labs/kh-experimental-webworker-runtime/src/shell/process/landlock.ts'
+import { LANDLOCK_EXECUTABLE, landlockFileSystem, parseLandlockArguments } from '@kinetick-labs/kh-experimental-webworker-runtime/src/shell/process/landlock.ts'
 import { spawnSubprocess } from '@kinetick-labs/kh-subprocess-local/src/spawn.ts'
 
 vi.mock('node:child_process', async () =>

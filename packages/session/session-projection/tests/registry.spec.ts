@@ -7,21 +7,12 @@
  * and effect-tied removal of registrations and change listeners (HMR safety).
  */
 
-import {
-  checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, restoreCheckpoint,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService, prepareStoredSession, restoreCheckpoint } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { DecodedSessionLog } from '@kinetick-labs/kh-agent-loop-testkit'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { z } from 'zod'
-import {
-  buildSessionHeader,
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  type SessionSeqCursor,
-} from '@kinetick-labs/kh-session'
+import { buildSessionHeader, SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq, type SessionSeqCursor } from '@kinetick-labs/kh-session'
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore, { type Session } from '@kinetick-labs/kh-session-store'
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'

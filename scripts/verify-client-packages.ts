@@ -10,12 +10,7 @@ import { dirname, posix, relative, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { transform } from 'lightningcss'
 import ts from 'typescript'
-import {
-  PACKAGE_ASSET_EXPORT,
-  PACKAGE_ASSET_EXPORT_TARGET,
-  PACKAGE_ASSET_FILES_ENTRY,
-  packageAssetMediaType,
-} from '../packages/client/modules/src/assets.ts'
+import { PACKAGE_ASSET_EXPORT, PACKAGE_ASSET_EXPORT_TARGET, PACKAGE_ASSET_FILES_ENTRY, packageAssetMediaType } from '../packages/client/modules/src/assets.ts'
 import { stripClientSuffix } from '../packages/client/modules/src/client/manifest.ts'
 import { TypeScriptProject } from './ts-project.ts'
 

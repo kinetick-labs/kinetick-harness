@@ -4,46 +4,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
-import {
-  assertPersistedSessionVersion,
-  assertSessionFixtureVersion,
-  defineAcpSnapshotSuite,
-  latestPersistedSessionPaths,
-  parsePersistedSessionFilename,
-  parseSessionFixtureName,
-  persistedSessionFilename,
-  sessionFixtureName,
-  sessionFixtureNames,
-  sessionHeaderVersion,
-  writerSnapshotName,
-  stabilizeFixtureMessageIds,
-  tokenizeSessionFixtureCwd,
-  type HarvestedLog,
-  type Scenario,
-} from '../src/index.ts'
-import {
-  assertChildSystemPromptSnapshot,
-  assertUniqueSnapshotContents,
-  claimSharedSnapshot,
-  fixtureContext,
-  formatSystemPromptSnapshot,
-  headerChangeCount,
-  formatToolSchemasSnapshot,
-  normalizedHeaders,
-  normalizedSystemPrompts,
-  normalizedToolSchemas,
-  parseSystemPromptSnapshot,
-  parseToolSchemasSnapshot,
-  refreshFixtureReplacements,
-  reconcileCatalogCreationTimes,
-  scenarioSkipped,
-  restorePinnedToolSchemas,
-  type SharedSnapshotClaim,
-  stabilizeRefreshLog,
-  stdoutExpectedVariants,
-  systemPromptPrecedesRequests,
-  unknownToolCallIds,
-} from '../src/suite.ts'
+import { assertPersistedSessionVersion, assertSessionFixtureVersion, defineAcpSnapshotSuite, latestPersistedSessionPaths, parsePersistedSessionFilename, parseSessionFixtureName, persistedSessionFilename, sessionFixtureName, sessionFixtureNames, sessionHeaderVersion, writerSnapshotName, stabilizeFixtureMessageIds, tokenizeSessionFixtureCwd, type HarvestedLog, type Scenario } from '../src/index.ts'
+import { assertChildSystemPromptSnapshot, assertUniqueSnapshotContents, claimSharedSnapshot, fixtureContext, formatSystemPromptSnapshot, headerChangeCount, formatToolSchemasSnapshot, normalizedHeaders, normalizedSystemPrompts, normalizedToolSchemas, parseSystemPromptSnapshot, parseToolSchemasSnapshot, refreshFixtureReplacements, reconcileCatalogCreationTimes, scenarioSkipped, restorePinnedToolSchemas, type SharedSnapshotClaim, stabilizeRefreshLog, stdoutExpectedVariants, systemPromptPrecedesRequests, unknownToolCallIds } from '../src/suite.ts'
 
 /**
  * Unit tests for the suite factory, by running it: two synthetic suites over the scripted fake

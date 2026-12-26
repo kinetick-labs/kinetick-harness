@@ -2,12 +2,7 @@
 import { RemoteError, remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import type { ConnectionGeneration, ConnectionWebSocket } from '@kinetick-labs/kh-client-connection/client'
 
-import {
-  parseRemoteStreamServerMessage,
-  REMOTE_STREAM_MUX_PATH,
-  type RemoteStreamClientMessage,
-  type RemoteStreamServerMessage,
-} from '../stream-protocol.ts'
+import { parseRemoteStreamServerMessage, REMOTE_STREAM_MUX_PATH, type RemoteStreamClientMessage, type RemoteStreamServerMessage } from '../stream-protocol.ts'
 import { Deque } from '@kinetick-labs/kh-deque'
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 

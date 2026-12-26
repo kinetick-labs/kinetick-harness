@@ -1,12 +1,12 @@
 /** Workspace registry startup over a 5,300-Session corpus: filesystem work-count gates and reported timings. */
 
-import { mkdtemp, rm } from 'node:fs/promises'
-import { availableParallelism, cpus, tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterAll, beforeAll, expect, it } from 'vitest'
-import { runBuiltBenchmarkWorker } from '../support/built-worker.ts'
-import { recordPeakMemory, recordTimings } from '../support/scaling-report.ts'
-import { PROJECTS, SESSIONS } from './workspace-corpus.ts'
+import {mkdtemp, rm} from 'node:fs/promises'
+import {availableParallelism, cpus, tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {afterAll, beforeAll, expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker} from '../support/built-worker.ts'
+import {recordPeakMemory, recordTimings} from '../support/scaling-report.ts'
+import {PROJECTS, SESSIONS} from './workspace-corpus.ts'
 import type { BootReport, ListReport, SeedReport, WorkspaceStartupReport } from './workspace-startup.worker.ts'
 
 const WORKER = join(import.meta.dirname, '..', '.kh-build', 'session-corpus', 'workspace-startup.worker.js')

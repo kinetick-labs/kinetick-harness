@@ -100,7 +100,7 @@ export async function vacuumStorage(path: string, sql: SqlFiles): Promise<Sessio
   /* v8 ignore stop */
   else {
     const tsEntry = new URL('./worker.ts', import.meta.url).href
-    const loader = `import { register } from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}; register(); await import(${JSON.stringify(tsEntry)})`
+    const loader = `import {register} from ${JSON.stringify(import.meta.resolve('tsx/esm/api'))}; register(); await import(${JSON.stringify(tsEntry)})`
     entry = new URL(`data:text/javascript,${encodeURIComponent(loader)}`)
   }
   const worker = new Worker(entry, { workerData: request, execArgv: [] })

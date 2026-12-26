@@ -49,7 +49,7 @@ function fixture(schema = sharedSchema) {
   write('packages/test/runtime/src/config.ts', schema)
   write('packages/test/provider/package.json', JSON.stringify({ name: '@test/provider' }))
   write('packages/test/provider/src/index.ts', `
-import { Shared as SharedConfig, type BrowserConfig } from '@test/runtime/config'
+import {Shared as SharedConfig, type BrowserConfig} from '@test/runtime/config'
 export type Config = BrowserConfig
 export const Config = SharedConfig
 export function apply(ctx: unknown, config: Config): void {}
@@ -64,7 +64,6 @@ afterEach(() => {
 describe('shared config schema catalog', () => {
   it.each([false, true])('checks imported object fields and spread overrides (invalid=%s)', (invalid) => {
     const { root, write } = fixture(`
-import Schema from '@deepseek-ai/schemastery'
 export interface BrowserConfig {
   /** Shared switch. */
   enabled: boolean
@@ -75,8 +74,7 @@ export const Fields = { enabled: Schema.boolean(), nested: Schema.object({ retir
 export const Shared = Schema.object(Fields)
 `)
     write('packages/test/provider/src/index.ts', `
-import Schema from '@deepseek-ai/schemastery'
-import { Fields, type BrowserConfig } from '@test/runtime/config'
+import {Fields, type BrowserConfig} from '@test/runtime/config'
 export type Config = BrowserConfig
 export const Config = Schema.object({ ...Fields, nested: Schema.object({ current: Schema.string() }) })
 export function apply(ctx: unknown, config: Config): void {}
@@ -108,7 +106,6 @@ export function apply(ctx: unknown, config: Config): void {}
   it('rejects recursive field spreads and dynamic object factories', () => {
     const { root, write } = fixture()
     const source = (fields: string) => `
-import Schema from '@deepseek-ai/schemastery'
 export interface Config { /** Visible field. */ enabled: boolean }
 ${fields}
 export function apply(ctx: unknown, config: Config): void {}
@@ -133,7 +130,7 @@ export function apply(ctx: unknown, config: Config): void {}
       ? sharedSchema.replace('headless: Schema.boolean()', 'headless: Schema.boolean(), hidden: Schema.string()')
       : sharedSchema)
     write('packages/test/provider/src/index.ts', `
-import { Shared, type BrowserConfig } from './config.ts'
+import {Shared, type BrowserConfig} from './config.ts'
 export type Config = BrowserConfig
 export const Config = Shared
 export function apply(ctx: unknown, config: Config): void {}
@@ -145,7 +142,6 @@ export function apply(ctx: unknown, config: Config): void {}
 
   it.each([false, true])('checks fields spread from an imported object schema (undeclared field: %s)', (invalid) => {
     const { root, write } = fixture(`
-import Schema from '@deepseek-ai/schemastery'
 export interface SharedOptions {
   /** Maximum result count. */
   limit: number
@@ -153,8 +149,7 @@ export interface SharedOptions {
 export const Shared = Schema.object({ limit: Schema.number(), ${invalid ? 'hidden: Schema.string(),' : ''} })
 `)
     write('packages/test/provider/src/index.ts', `
-import Schema from '@deepseek-ai/schemastery'
-import { Shared as SharedConfig, type SharedOptions } from '@test/runtime/config'
+import {Shared as SharedConfig, type SharedOptions} from '@test/runtime/config'
 export interface Config extends SharedOptions {
   /** Signature selected for a source build. */
   sourceSigning: string
@@ -181,7 +176,6 @@ export function apply(ctx: unknown, config: Config): void {}
 
   it('rejects a recursive object-schema dict spread', () => {
     const { root } = fixture(`
-import Schema from '@deepseek-ai/schemastery'
 export interface BrowserConfig { mode: string }
 export const Shared = Schema.object({ ...Shared.dict, mode: Schema.string() })
 `)
@@ -202,7 +196,6 @@ export const Shared = Schema.object({ ...Shared.dict, mode: Schema.string() })
   it.each([false, true])('checks a class Config imported from a sibling module (invalid field: %s)', (invalid) => {
     const { root, write } = fixture()
     write('packages/test/provider/src/config.ts', `
-import Schema from '@deepseek-ai/schemastery'
 export interface Config {
   /** Maximum result count. */
   limit: number
@@ -210,7 +203,7 @@ export interface Config {
 export const Config = Schema.object({ ${invalid ? 'hidden' : 'limit'}: Schema.number() })
 `)
     write('packages/test/provider/src/index.ts', `
-import { Config } from './config.ts'
+import {Config} from './config.ts'
 export default class Provider {
   static Config = Config
   constructor(ctx: unknown, config: Config) {}

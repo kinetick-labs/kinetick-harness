@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest'
-import { entitiesToElements } from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
-import { h } from '@deepseek-ai/satori-element'
-import { Long } from '@mtcute/core'
-import { message, mountTelegram, until } from './fixtures/fake.ts'
+import {describe, expect, it} from 'vitest'
+import {entitiesToElements} from '@deepseek-ai/cordis-plugin-im-adapter-telegram'
+import {h} from '@deepseek-ai/satori-element'
+import {Long} from '@mtcute/core'
+import {message, mountTelegram, until} from './fixtures/fake.ts'
 
 const str = (nodes: ReturnType<typeof entitiesToElements>) => nodes.map(node => typeof node === 'string' ? node : node.toString()).join('')
 

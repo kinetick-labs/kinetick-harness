@@ -1,16 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  fixtureContext,
-  normalizeSessionSnapshot,
-  normalizeSessionSnapshots,
-  normalizeStdout,
-  runScenario,
-  type AgentUnderTest,
-  type InputScript,
-  type NormalizeContext,
-} from '@kinetick-labs/kh-session-snapshot'
+import { fixtureContext, normalizeSessionSnapshot, normalizeSessionSnapshots, normalizeStdout, runScenario, type AgentUnderTest, type InputScript, type NormalizeContext } from '@kinetick-labs/kh-session-snapshot'
 import { foldGoal } from '@kinetick-labs/kh-goal'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { describe, expect, it } from 'vitest'

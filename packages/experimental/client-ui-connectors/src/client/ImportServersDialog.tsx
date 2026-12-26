@@ -4,9 +4,7 @@
  * server when one of them was not imported.
  */
 import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import {
-  Button, Checkbox, Modal, RiskConfirmation, SegmentedControl, StateDot, Tag, Tooltip, focusWithoutRing, type StateDotState,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, Checkbox, Modal, RiskConfirmation, SegmentedControl, StateDot, Tag, Tooltip, focusWithoutRing, type StateDotState } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { Translate } from '@kinetick-labs/kh-client-ui-slots/client'
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import type { ImportPreview, OpenImportState } from './import-store.ts'

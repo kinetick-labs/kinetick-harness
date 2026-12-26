@@ -14,10 +14,7 @@ import { StaticUiResponsive, stubConfigForm } from '@kinetick-labs/kh-client-tes
 import { apply as applyLocale, inject as localeInject } from '@kinetick-labs/kh-client-locale/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { apply, inject } from '../src/client/index.ts'
-import {
-  SessionPanelActivityHub,
-  type SessionPanelActivity, type SessionPanelActivityItem, type SessionPanelActivityItemStatus,
-} from '../src/client/activities.ts'
+import { SessionPanelActivityHub, type SessionPanelActivity, type SessionPanelActivityItem, type SessionPanelActivityItemStatus } from '../src/client/activities.ts'
 import { islandSource } from '../src/client/island.ts'
 import type { ProjectRowInjected, SessionPanelInjected, SessionPanelToggleInjected } from '../src/client/slots.ts'
 import { apply as applyNode } from '../src/index.ts'
@@ -89,7 +86,7 @@ async function bench() {
   ctx.provide('configForms', { developerTools: { enabled: createSnapshotStore(true) }, get: () => stubConfigForm().scope } as never)
   await ctx.plugin({ inject: localeInject, apply: applyLocale }).await()
   await ctx.plugin(StaticUiResponsive).await()
-  if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); ctx.locale.setLocale('zh')
+  if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); ctx.locale.setLocale('zh')
   const fiber = ctx.plugin({ inject: [...inject], apply })
   await fiber.await()
   return { ctx, fiber, host }
@@ -150,7 +147,7 @@ describe('ui-session-panel browser half', () => {
     const panel = faceOf(ctx, 'conversation.chat.aside', undefined) as SessionPanelInjected
     const roster = panel.hooks.sections
     const first = roster.getSnapshot()
-    expect(first).toEqual([{ id: 'environment', label: '环境', kind: 'slot' }])
+    expect(first).toEqual([{ id: 'environment', label: 'Environment', kind: 'slot' }])
     expect(roster.getSnapshot()).toBe(first)
     const listener = vi.fn()
     const off = roster.subscribe(listener)
@@ -158,7 +155,7 @@ describe('ui-session-panel browser half', () => {
     expect(listener).toHaveBeenCalled()
     expect(roster.getSnapshot()).toEqual([{ id: 'environment', label: 'Environment', kind: 'slot' }])
 
-    const jobs = activityFixture('jobs', { order: 300, title: () => ctx.locale.getSnapshot().active === 'en' ? 'Jobs' : '后台任务' })
+    const jobs = activityFixture('jobs', { order: 300, title: () => ctx.locale.getSnapshot().active === 'en' ? 'Jobs' : 'Background job' })
     const disposeJobs = ctx.sessionPanelActivities.register(jobs.activity)
     expect(roster.getSnapshot()).toEqual([
       { id: 'environment', label: 'Environment', kind: 'slot' },
@@ -173,10 +170,10 @@ describe('ui-session-panel browser half', () => {
     ])
     roster.getSnapshot()
     expect(error).toHaveBeenCalledTimes(1)
-    if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: '中文', fallback: 'en' }); ctx.locale.setLocale('zh')
+    if (!ctx.locale.getLocale().locales.some(l => l.id === 'zh')) ctx.locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' }); ctx.locale.setLocale('zh')
     expect(roster.getSnapshot()).toEqual([
-      { id: 'environment', label: '环境', kind: 'slot' },
-      { id: 'jobs', label: '后台任务', kind: 'activity' },
+      { id: 'environment', label: 'Environment', kind: 'slot' },
+      { id: 'jobs', label: 'Background job', kind: 'activity' },
     ])
     expect(error).toHaveBeenCalledTimes(1)
     dispose()
@@ -494,12 +491,12 @@ describe('ui-session-panel browser half', () => {
   it('shows no count for an activity that reports no number, and reads each title in the active locale', async () => {
     const { ctx } = await bench()
     const toggle = faceOf(ctx, 'conversation.session.header.utilities', 'session-panel') as SessionPanelToggleInjected
-    const shell = activityFixture('shell', { uncounted: true, title: () => ctx.locale.getSnapshot().active === 'en' ? 'Terminal' : '终端' })
+    const shell = activityFixture('shell', { uncounted: true, title: () => 'Terminal' })
     const dispose = ctx.sessionPanelActivities.register(shell.activity)
     const release = toggle.watchIsland(SID)
-    expect(toggle.hooks.island.getSnapshot().get(SID)).toEqual([{ id: 'shell', title: '终端', count: 0 }])
+    expect(toggle.hooks.island.getSnapshot().get(SID)).toEqual([{ id: 'shell', title: 'Terminal', count: 0 }])
     shell.publish(SID, 'running')
-    expect(toggle.hooks.island.getSnapshot().get(SID)).toEqual([{ id: 'shell', title: '终端', count: undefined }])
+    expect(toggle.hooks.island.getSnapshot().get(SID)).toEqual([{ id: 'shell', title: 'Terminal', count: undefined }])
     ctx.locale.setLocale('en')
     await flush()
     expect(toggle.hooks.island.getSnapshot().get(SID)?.map(part => part.title)).toEqual(['Terminal'])

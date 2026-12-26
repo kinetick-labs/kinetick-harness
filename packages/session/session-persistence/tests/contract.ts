@@ -16,14 +16,7 @@ import { SessionSeq, SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-la
 import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import { type MessageId, freezeMessage } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  SessionAlreadyExistsError,
-  SessionAlreadyOwnedError,
-  SessionFormatUnsupportedError,
-  SessionHandleClosedError,
-  SessionPersistenceNotFoundError,
-  SessionReadOnlyError,
-} from '../src/index.ts'
+import { SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistenceNotFoundError, SessionReadOnlyError } from '../src/index.ts'
 import type { SessionHandle, SessionPersistence } from '../src/index.ts'
 
 /** One backend service instance under test plus its teardown. */

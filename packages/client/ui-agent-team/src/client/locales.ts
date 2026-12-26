@@ -3,37 +3,8 @@
 /** Locale namespace owned by the Agent teamwork Web UI. */
 export const NS = 'agent-team'
 
-/** Simplified Chinese dictionary and key source. */
-export const zh = {
-  'command.title': '智能体团队协作',
-  'command.running': '执行中',
-  'command.done': '已完成',
-  'command.failed': '执行失败',
-  'command.failedReason': '执行失败：{reason}',
-  'mode.label': '开启智能体团队协作',
-  'mode.on': '开启',
-  'mode.off': '关闭',
-  'mode.description': '通过共享任务板协调多个智能体的分工与进度，复杂任务表现更佳，token 开销也相应更高。',
-  'mode.failed': '无法确认智能体团队协作设置已保存，请重试：{message}',
-  'disable.title': '确认关闭智能体团队协作？',
-  'disable.description': '对话过程中关闭智能体团队协作，将停止共享任务工具和团队协调指令。',
-  'disable.warning': '关闭后可能影响缓存复用、增加后续 token 用量与开销，并影响当前任务的协作效果。',
-  'disable.cancel': '取消',
-  'disable.confirm': '确认关闭',
-  'disable.close': '关闭',
-  failure: '任务记录无效：{message}',
-  tasks: '共享任务',
-  owner: '负责人',
-  unowned: '未分配',
-  'hover.owner': '负责人：{name}',
-  blocked: '被依赖阻塞',
-  'status.pending': '待处理',
-  'status.in_progress': '进行中',
-  'status.completed': '已完成',
-} satisfies Record<string, string>
-
 /** Agent teamwork locale key union. */
-export type TeamKey = keyof typeof zh
+export type TeamKey = keyof typeof en
 
 /** English dictionary checked against the Chinese key set. */
 export const en = {
@@ -62,7 +33,8 @@ export const en = {
   'status.pending': 'Pending',
   'status.in_progress': 'In progress',
   'status.completed': 'Completed',
-} satisfies Record<TeamKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -93,6 +65,7 @@ export const ja = {
   'status.completed': '完了',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'command.title': 'Colaboración entre agentes',
@@ -121,6 +94,7 @@ export const es = {
   'status.in_progress': 'En progreso',
   'status.completed': 'Completado',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -151,6 +125,7 @@ export const fr = {
   'status.completed': 'Terminé',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'command.title': 'Agentenzusammenarbeit',
@@ -180,6 +155,7 @@ export const de = {
   'status.completed': 'Abgeschlossen',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'command.title': 'Совместная работа агентов',
@@ -208,6 +184,7 @@ export const ru = {
   'status.in_progress': 'В процессе',
   'status.completed': 'Завершено',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

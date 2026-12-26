@@ -15,36 +15,9 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, globSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve, sep } from 'node:path'
-import {
-  isTranslationPairingManifestExcluded,
-  isTranslationScopeFile,
-  pairAnchorOfArgument,
-  parseTranslationMarkdown,
-  parseTranslationPairingManifest,
-  TRANSLATION_SCOPE_GLOB_EXCLUDES,
-  translationPairSourcePredicate,
-  translationStructureDiff,
-  translationStructureSignature,
-} from './translation-pairing.ts'
-import {
-  computeTranslationPairingRecord,
-  renderTranslationPairingRecord,
-  translationPairPaths,
-} from './translation-pairing-record.ts'
-import {
-  changedSpanIndices,
-  computeMechanicalUpdate,
-  firstOccurrenceContext,
-  markdownUnits,
-  relevantTerminologyRows,
-  renderTranslationBrief,
-  sectionSpans,
-  spansAligned,
-  type BriefBundle,
-  type BriefDirection,
-  type BriefScope,
-  type MarkdownSpan,
-} from './translation-brief.ts'
+import { isTranslationPairingManifestExcluded, isTranslationScopeFile, pairAnchorOfArgument, parseTranslationMarkdown, parseTranslationPairingManifest, TRANSLATION_SCOPE_GLOB_EXCLUDES, translationPairSourcePredicate, translationStructureDiff, translationStructureSignature } from './translation-pairing.ts'
+import { computeTranslationPairingRecord, renderTranslationPairingRecord, translationPairPaths } from './translation-pairing-record.ts'
+import { changedSpanIndices, computeMechanicalUpdate, firstOccurrenceContext, markdownUnits, relevantTerminologyRows, renderTranslationBrief, sectionSpans, spansAligned, type BriefBundle, type BriefDirection, type BriefScope, type MarkdownSpan } from './translation-brief.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const manifest = parseTranslationPairingManifest(readFileSync(join(root, 'scripts/translation-pairing.manifest.json'), 'utf8'))

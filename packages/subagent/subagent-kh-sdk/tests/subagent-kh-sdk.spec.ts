@@ -18,26 +18,14 @@ import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import type { Agent, AgentOptions } from '@kinetick-labs/kh-agent'
-import {
-  KinetickHarness,
-  HarnessClient,
-  SdkProtocolError,
-} from '@kinetick-labs/kh-sdk-client'
+import { KinetickHarness, HarnessClient, SdkProtocolError } from '@kinetick-labs/kh-sdk-client'
 import { createProcessKinetickHarness } from '../../../sdk/client/src/api.ts'
 import type { RuntimeProcessOptions } from '../../../sdk/client/src/launch.ts'
 import type { KinetickHarnessOptions } from '@kinetick-labs/kh-sdk-client'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { ReasoningEffortId } from '@kinetick-labs/kh-llm/types'
 import * as sdk from '../src/index.ts'
-import {
-  DEFAULT_DISPOSE_EOF_GRACE_MS,
-  DEFAULT_DISPOSE_GRACE_MS,
-  DEFAULT_SHUTDOWN_TIMEOUT_MS,
-  sdkChildOutcome,
-  startSdkRun,
-  internals as runInternals,
-  type SdkRunSpec,
-} from '../src/run.ts'
+import { DEFAULT_DISPOSE_EOF_GRACE_MS, DEFAULT_DISPOSE_GRACE_MS, DEFAULT_SHUTDOWN_TIMEOUT_MS, sdkChildOutcome, startSdkRun, internals as runInternals, type SdkRunSpec } from '../src/run.ts'
 
 const fakeRuntime = fileURLToPath(new URL('../../../sdk/client/tests/fake-runtime.ts', import.meta.url))
 const existingPatch = fileURLToPath(new URL(

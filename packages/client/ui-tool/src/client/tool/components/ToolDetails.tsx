@@ -1,7 +1,5 @@
 /** Compact, read-only fields and lists for recorded Tool results. */
-import {
-  CodeBlock, MarkdownText, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconPlayOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { CodeBlock, MarkdownText, IconCheckOutlineRegular, IconChevronRightOutlineRegular, IconPlayOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { OpenFileOptions } from '@kinetick-labs/kh-client-ui-chat/client'
 import { codeToolbarLabels, markdownLabels } from '../models/primitive-labels.ts'

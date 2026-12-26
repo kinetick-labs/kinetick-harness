@@ -11,30 +11,14 @@ import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { StreamChunk } from '@kinetick-labs/kh-llm'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  type ToolCallId,
-  createAssistantMessage,
-  createSystemMessage,
-  createToolResultMessage,
-  createUserMessage,
-  expandAssistantStream,
-} from '@kinetick-labs/kh-llm'
+import { type ToolCallId, createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage, expandAssistantStream } from '@kinetick-labs/kh-llm'
 import type { ReplayEntry, ReplayOverrideDoc } from '@kinetick-labs/kh-llm-replay'
 import type { SessionEvent, SessionSeq } from '@kinetick-labs/kh-session'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import { openSyntheticSession, type SyntheticHistorySession } from './synthetic-session.ts'
 // Carries the session/title event declaration into the fixture builder.
 import type {} from '@kinetick-labs/kh-session-title'
-import {
-  launchWebScaffold,
-  seedSession,
-  watchConsole,
-  webSnapshotMode,
-  type WebScaffold,
-} from './scaffold.ts'
+import { launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage } from './support.ts'
 
 const SIDEBAR_SESSION_COUNT = 1_000
@@ -72,7 +56,7 @@ const LIVE_PROMPT = [
   ...Array.from(
     { length: 48 },
     (_, index) =>
-      `Context ${String(index + 1).padStart(2, '0')}: 用户正在检查长会话中的增量渲染性能。`
+      `Context ${String(index + 1).padStart(2, '0')}: UsercurrentlyChecksLongSessionsMediumincremental rendering performance.`
       + ` Preserve item ${String(index)} and compare ${'payload'.repeat(8)}.`,
   ),
   '```ts',
@@ -428,7 +412,7 @@ function textStream(deltas: readonly string[], inputTokens: number): StreamChunk
 function comparisonPrompt(index: number): string {
   if (index === COMPARISON_TURNS) return LIVE_PROMPT
   return (`${LONG_CONTINUATION_USER_PREFIX}_${String(index)} `
-    + `继续分析这个长会话的第 ${String(index)} 个增量问题， and 保留当前滚动和输入响应。 `
+    + `Analyze the ${String(index)}th incremental issue of this long conversation and preserve current scrolling and input response.`
     + 'context '.repeat(80)).trimEnd()
 }
 
@@ -470,7 +454,7 @@ function soakTurn(index: number): ConversationTurnSpec {
     : undefined
   return {
     prompt: (`${SOAK_USER_PREFIX}_${suffix} `
-      + `持续对话第 ${String(index)} 轮，检查增量渲染与保留状态。 `
+      + `Continue conversation round ${String(index)}, check incremental rendering and state retention.`
       + 'context '.repeat(20)).trimEnd(),
     deltas: Array.from({ length: SOAK_DELTA_COUNT }, (_, chunkIndex) => {
       if (chunkIndex === 0) return `${SOAK_FIRST_PREFIX}_${suffix} `

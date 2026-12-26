@@ -23,8 +23,8 @@
  * falls back to one active send, which cannot duplicate anything because the refusal published nothing.
  *
  * Outside the passive window (`target.referrer` absent, window closed, or budget spent) the body simply carries no
- * passive field: that is a 主动 message, which the platform accepts under its own frequency quota and refuses with
- * `22009` / `40034100` / `40054002`, classified by `errors.ts`. A chat without the 主动消息 permission refuses it
+ * passive field: that is an active message, which the platform accepts under its own frequency quota and refuses with
+ * `22009` / `40034100` / `40054002`, classified by `errors.ts`. A chat without the active Message permission refuses it
  * with `40034105`, and that failure names which case the reply was in (`PassiveManager.explain`): nothing answered, a
  * spent window or a spent budget — the platform's own answer says only "no permission".
  *
@@ -43,14 +43,12 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/send
  */
 
-import {
-  PlatformError, type MessageHandle, type SendContext, type SentPart, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { type QqAddress, type QqMessageRequest, parseChatId } from './api.ts'
+import {PlatformError, type MessageHandle, type SendContext, type SentPart, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {type QqAddress, type QqMessageRequest, parseChatId} from './api.ts'
 import type { QQBot } from './bot.ts'
-import { type QQReferrer } from './decode.ts'
-import { QqApiError } from './errors.ts'
-import { referrerOf, type PassiveTicket } from './passive.ts'
+import {type QQReferrer} from './decode.ts'
+import {QqApiError} from './errors.ts'
+import {referrerOf, type PassiveTicket} from './passive.ts'
 
 /** Window in which the platform recalls a message : two minutes after the send, for every chat type. */
 export const DELETE_WINDOW_MS = 2 * 60 * 1000
@@ -64,7 +62,7 @@ export const ACTIVE_MESSAGE_REFUSED_CODE = 40034105
 /**
  * Prefix the message body's `event_id` carries. The gateway reports the interaction as `d.id` (a bare uuid) and
  * `PUT /interactions/{id}` takes it verbatim, but a message that answers the click carries
- * `event_id: INTERACTION_CREATE:<d.id>`: the bare id is refused with `400 40034025 请求参数event_id无效`.
+ * `event_id: INTERACTION_CREATE:<d.id>`: the bare id is refused with `400 40034025 request Argumentsevent_id invalid`.
  */
 export const EVENT_ID_PREFIX = 'INTERACTION_CREATE:'
 

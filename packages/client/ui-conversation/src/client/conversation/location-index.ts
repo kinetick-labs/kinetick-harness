@@ -1,6 +1,4 @@
-import {
-  type AssistantLiveChunkEvent, type SessionEventLike, type SessionEventLikeEntry,
-} from '@kinetick-labs/kh-api-session-controller/client'
+import { type AssistantLiveChunkEvent, type SessionEventLike, type SessionEventLikeEntry } from '@kinetick-labs/kh-api-session-controller/client'
 import { notifySubscribers } from '@kinetick-labs/kh-client-store'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import type {

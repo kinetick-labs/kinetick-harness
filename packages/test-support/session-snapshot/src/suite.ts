@@ -25,31 +25,11 @@ import { isSurfaceEligibleType } from '@kinetick-labs/kh-session/types'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session'
 import { describe, expect, it } from 'vitest'
 import { type AgentUnderTest, type HarvestedLog, type InputScript, runScenario } from './harness.ts'
-import {
-  parseSnapshotManifest,
-  writesCurrentSessionFixtures,
-  type SnapshotSessionFormatManifest,
-} from './manifest.ts'
+import { parseSnapshotManifest, writesCurrentSessionFixtures, type SnapshotSessionFormatManifest } from './manifest.ts'
 import { redactSessionSnapshotIds } from './identity.ts'
 import { captureExpectedWorkspaceSnapshot } from './workspace.ts'
-import {
-  assertSessionFixtureVersion,
-  sessionFixtureName,
-  sessionFixtureNames,
-  sessionHeaderVersion,
-} from './session-files.ts'
-import {
-  type CwdPathMode,
-  type NormalizeContext,
-  extractSnapshotSpillPaths,
-  normalizeSessionLog,
-  normalizeSessionSnapshots,
-  normalizeStdout,
-  scrubSessionSnapshot,
-  scrubSystemPrompts,
-  scrubToolSchemas,
-  tokenizeSessionFixtureCwd,
-} from './normalize.ts'
+import { assertSessionFixtureVersion, sessionFixtureName, sessionFixtureNames, sessionHeaderVersion } from './session-files.ts'
+import { type CwdPathMode, type NormalizeContext, extractSnapshotSpillPaths, normalizeSessionLog, normalizeSessionSnapshots, normalizeStdout, scrubSessionSnapshot, scrubSystemPrompts, scrubToolSchemas, tokenizeSessionFixtureCwd } from './normalize.ts'
 
 /** The readable system-prompt snapshot beside its owning header pin. */
 const SYSTEM_PROMPT_SNAPSHOT = 'system-prompt.expected.md'

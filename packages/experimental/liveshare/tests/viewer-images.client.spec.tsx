@@ -7,17 +7,7 @@
 import { act, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { MarkdownText, type MarkdownLabels } from '@kinetick-labs/kh-client-ui-primitives/client'
-import {
-  apply,
-  installViewerImages,
-  isImageBody,
-  VIEWER_IMAGE_PENDING_SOURCE,
-  VIEWER_IMAGE_RETRY_DELAYS_MS,
-  viewerImagePath,
-  type ViewerImageHost,
-  type ViewerImageRead,
-  type ViewerImageReadResult,
-} from '../src/client/viewer-images.ts'
+import { apply, installViewerImages, isImageBody, VIEWER_IMAGE_PENDING_SOURCE, VIEWER_IMAGE_RETRY_DELAYS_MS, viewerImagePath, type ViewerImageHost, type ViewerImageRead, type ViewerImageReadResult } from '../src/client/viewer-images.ts'
 
 const FILE = `${location.origin}/share/x/api/file?path=${encodeURIComponent('/tmp/chart.png')}&load=1`
 const PNG_BODY = { contentType: 'image/png', base64: btoa('png-bytes') }

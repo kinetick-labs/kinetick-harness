@@ -19,11 +19,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { SESSION_FORMAT_VERSION, type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import type { SessionHeader } from '@kinetick-labs/kh-session'
-import {
-  SessionAlreadyExistsError,
-  SessionAlreadyOwnedError,
-  SessionPersistenceNotFoundError,
-} from '@kinetick-labs/kh-session-persistence'
+import { SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionPersistenceNotFoundError } from '@kinetick-labs/kh-session-persistence'
 import type { SessionPersistence } from '@kinetick-labs/kh-session-persistence'
 import * as JsonlSessionPersistence from '../src/index.ts'
 import { LEASE_FILENAME, SessionWriteLease } from '../src/lease.ts'

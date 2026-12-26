@@ -11,9 +11,7 @@ import { expect, it, onTestFailed } from 'vitest'
 import { LlmAdapter, type GenerateOptions, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-agent-default-model'
 import { launchWebScaffold, watchConsole, type WebScaffold } from '../tests/scaffold.ts'
-import {
-  connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft,
-} from '../tests/support.ts'
+import { connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft } from '../tests/support.ts'
 
 const CHUNK_COUNT = 100_000
 const CHUNKS_PER_INTERVAL = 128
@@ -94,7 +92,7 @@ class ReasoningStressAdapter extends LlmAdapter {
       while (this.emitted < end) {
         const text = this.emitted === CHUNK_COUNT - 1
           ? `\n${MARKER}`
-          : this.emitted % 64 === 63 ? '推理\n' : '推理'
+          : this.emitted % 64 === 63 ? 'Reasoning\n' : 'Reasoning'
         parts.push(text)
         yield { type: 'reasoning-delta', index: 0, text }
         this.emitted += 1

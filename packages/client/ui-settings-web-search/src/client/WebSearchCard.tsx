@@ -9,16 +9,11 @@
 
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'
-import {
-  Button, IconChevronDownOutlineRegular, Menu, SettingsForm, SettingsSecretField, SettingsValueField, Tag,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronDownOutlineRegular, Menu, SettingsForm, SettingsSecretField, SettingsValueField, Tag } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import { formLabels, type WebSearchSettingsLocaleKey } from './locales.ts'
 import styles from './WebSearchCard.module.css'
-import {
-  PROVIDER_IDS, type WebBilling, type WebBillingState, type WebProviderOption, type WebProviderSelection,
-  type WebSearchCardFace, type WebSearchCardState,
-} from './web-search-card-controller.ts'
+import { PROVIDER_IDS, type WebBilling, type WebBillingState, type WebProviderOption, type WebProviderSelection, type WebSearchCardFace, type WebSearchCardState } from './web-search-card-controller.ts'
 
 /** Props the renderer binds for the web search and fetch page. */
 export type WebSearchCardProps =
@@ -208,7 +203,7 @@ const BILLING_COPY = {
 const BILLINGS: readonly WebBilling[] = ['auto', 'account', 'api-key']
 
 /** Separator between the field names of the advanced-override tag, by language. */
-const FIELD_SEPARATOR = { en: ', ', zh: '、', ja: '、', es: ', ', fr: ', ', de: ', ', ru: ', ', pt: ', ' }
+const FIELD_SEPARATOR = { en: ', ', ja: '、', es: ', ', fr: ', ', de: ', ', ru: ', ', pt: ', ' }
 
 /**
  * One capability's billing menu with the selected billing's explanation. While the capability's own endpoint fields

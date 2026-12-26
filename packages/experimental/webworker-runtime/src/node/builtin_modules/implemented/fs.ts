@@ -12,9 +12,7 @@ import { Buffer } from 'buffer'
 import { Readable, Writable } from './stream.ts'
 import { dirname } from './path.ts'
 import { abortError } from './abort-error.ts'
-import {
-  FSWatcher, StatWatcher, unwatchFile, watch, watchAsync, watchFile,
-} from './fs-watch.ts'
+import { FSWatcher, StatWatcher, unwatchFile, watch, watchAsync, watchFile } from './fs-watch.ts'
 
 const vfs = (): Vfs => requireActiveVfs()
 

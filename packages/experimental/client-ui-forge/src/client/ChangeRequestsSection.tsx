@@ -1,9 +1,7 @@
 /** Session panel section listing the Session's change requests, and its title control. */
 
 import { useCallback, useRef, type ReactNode } from 'react'
-import {
-  HoverCardGroup, IconWarningTriangleOutlineRegular, MarqueeText, useHoverMarquee,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { HoverCardGroup, IconWarningTriangleOutlineRegular, MarqueeText, useHoverMarquee } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   HostObservable, InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime, PropsStore,
 } from '@kinetick-labs/kh-client-ui-slots/client'

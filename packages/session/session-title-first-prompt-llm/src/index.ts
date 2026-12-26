@@ -8,18 +8,8 @@ import { type LlmResolvedModelInfo, type ReasoningEffortId } from '@kinetick-lab
 import { assertNever } from '@kinetick-labs/kh-util-values'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionTitleProviderId } from '@kinetick-labs/kh-session-title/types'
-import {
-  normalizeSessionTitle,
-  type SessionTitleUserMessage,
-} from '@kinetick-labs/kh-session-title'
-import {
-  executeSessionTitleLlm,
-  resolveSessionTitleLlmConfig,
-  SessionTitleLlmConfigFields,
-  type ResolvedSessionTitleLlmConfig,
-  type SessionTitleLlmConfig,
-  type SessionTitleLlmResponse,
-} from '@kinetick-labs/kh-session-title-llm'
+import { normalizeSessionTitle, type SessionTitleUserMessage } from '@kinetick-labs/kh-session-title'
+import { executeSessionTitleLlm, resolveSessionTitleLlmConfig, SessionTitleLlmConfigFields, type ResolvedSessionTitleLlmConfig, type SessionTitleLlmConfig, type SessionTitleLlmResponse } from '@kinetick-labs/kh-session-title-llm'
 /* jscpd:ignore-end */
 
 export const name = 'session-title-first-prompt-llm'

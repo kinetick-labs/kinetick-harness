@@ -65,7 +65,7 @@ it('defines and mounts independently of authenticated Client modules, with insta
 })
 
 it.each([
-  ['zh-CN', '配对此设备', '申请配对'],
+  ['zh-CN', 'Pair this device', 'Request to pair'],
   ['de-DE', 'Pair this device', 'Kopplung anfordern'],
   ['unknown', 'Pair this device', 'Request to pair'],
 ])('selects public copy for browser language %s without the application locale service', (language, title, label) => {

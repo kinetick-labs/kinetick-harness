@@ -4,11 +4,7 @@ import { describe, expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { CompactionId } from '@kinetick-labs/kh-compaction/types'
-import {
-  CompactionEngine,
-  compactCheckpointSource,
-  isCompactCheckpointSource,
-} from '@kinetick-labs/kh-compaction'
+import { CompactionEngine, compactCheckpointSource, isCompactCheckpointSource } from '@kinetick-labs/kh-compaction'
 import type { CompactionResult, CompactionTrigger } from '@kinetick-labs/kh-compaction'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import type { Session } from '@kinetick-labs/kh-session-store'

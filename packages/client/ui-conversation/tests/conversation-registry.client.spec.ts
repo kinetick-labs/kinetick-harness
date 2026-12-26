@@ -5,15 +5,11 @@ import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createAssistantMessage, type LlmAttemptId } from '@kinetick-labs/kh-llm'
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
-import {
-  createScope, MutableSessionEventSource,
-} from '@kinetick-labs/kh-api-session-controller/client'
+import { createScope, MutableSessionEventSource } from '@kinetick-labs/kh-api-session-controller/client'
 import type {
   ISessions, SessionBinding, SessionEventLike, SessionFace, SessionListState, SessionSnapshot,
 } from '@kinetick-labs/kh-api-session-controller/client'
-import {
-  ConversationEventRegistry, ConversationNodeAssembler, ConversationViewRegistry, UiConversation,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { ConversationEventRegistry, ConversationNodeAssembler, ConversationViewRegistry, UiConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {
   ConversationNodeDefinition, ConversationViewDefinition, ConversationViewNode,
 } from '@kinetick-labs/kh-client-ui-conversation/client'

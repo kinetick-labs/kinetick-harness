@@ -12,10 +12,7 @@
  * keyed slots.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import {
-  HoverCard, HoverCardGroup, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular,
-  IconRightUpOutlineRegular, IconStopFillRegular, relativeTime, Tooltip,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { HoverCard, HoverCardGroup, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconRightUpOutlineRegular, IconStopFillRegular, relativeTime, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ContextMenuBindings } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import type { TranslateNS } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionPanelActivityItem, SessionPanelActivityItemStatus } from './activities.ts'

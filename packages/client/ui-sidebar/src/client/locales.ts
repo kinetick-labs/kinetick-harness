@@ -1,21 +1,7 @@
-/** `sidebar` namespace dictionaries for shell controls and global panels. */
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'panels.unpinTooltip': '从左侧栏取消固定',
-  'panels.unpin': '从侧边栏取消固定{name}',
-  'session.new': '新会话',
-  'session.new.label': '新建会话',
-  'toggle.open': '打开侧边栏',
-  'toggle.collapse': '收起侧边栏',
-  'panels.label': '全局面板',
-  'navigation.label': '导航',
-  'panels.more': '更多',
-  'version.copied': '版本号复制成功',
-} satisfies Record<string, string>
 
 /** The sidebar namespace key union. */
-export type SidebarKey = keyof typeof zh
+export type SidebarKey = keyof typeof en
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -29,7 +15,8 @@ export const en = {
   'navigation.label': 'Navigation',
   'panels.more': 'More',
   'version.copied': 'Version copied',
-} satisfies Record<SidebarKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -45,6 +32,7 @@ export const ja = {
   'version.copied': 'バージョンをコピーしました',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'panels.unpinTooltip': 'Desanclar de la barra lateral izquierda',
@@ -58,6 +46,7 @@ export const es = {
   'panels.more': 'Más',
   'version.copied': 'Versión copiada',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -73,6 +62,7 @@ export const fr = {
   'version.copied': 'Version copiée',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'panels.unpinTooltip': 'Von der linken Seitenleiste lösen',
@@ -87,6 +77,7 @@ export const de = {
   'version.copied': 'Version kopiert',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'panels.unpinTooltip': 'Открепить от левой боковой панели',
@@ -100,6 +91,7 @@ export const ru = {
   'panels.more': 'Ещё',
   'version.copied': 'Версия скопирована',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

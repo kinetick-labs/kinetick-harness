@@ -11,11 +11,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown'
 import { gfmFromMarkdown } from 'mdast-util-gfm'
 import { gfm } from 'micromark-extension-gfm'
 import type { Nodes } from 'mdast'
-import {
-  languageSwitcherLinkOffset,
-  semanticTranslationLinkNodeTarget,
-  type TranslationLinkContext,
-} from './translation-links.ts'
+import { languageSwitcherLinkOffset, semanticTranslationLinkNodeTarget, type TranslationLinkContext } from './translation-links.ts'
 
 /** Complete opening marker line: `<!-- BEGIN GENERATED <slug> … -->` (slug captured). */
 const GENERATED_REGION_BEGIN_LINE = /^<!-- BEGIN GENERATED (\S+)(?: [^>]*)? -->$/

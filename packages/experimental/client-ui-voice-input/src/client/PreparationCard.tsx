@@ -160,7 +160,7 @@ export function VoicePreparation({ useSpeechReadiness, useAccountSignIn, signIn,
   const cloudBilled = cloud !== undefined && (catalog?.selection.mode === 'auto' || selected?.location === 'cloud')
   // Key order is the menu order: automatic detection, the UI languages, then the remaining recognition languages.
   const languageNames: Readonly<Record<string, string>> = {
-    auto: props.t('auto'), zh: props.t('zh'), en: props.t('en'), ja: props.t('ja'), es: props.t('es'), fr: props.t('fr'), de: props.t('de'), ru: props.t('ru'), pt: props.t('pt'), yue: props.t('yue'), ko: props.t('ko'),
+    auto: props.t('auto'), en: props.t('en'), ja: props.t('ja'), es: props.t('es'), fr: props.t('fr'), de: props.t('de'), ru: props.t('ru'), pt: props.t('pt'), yue: props.t('yue'), ko: props.t('ko'),
   }
   const language = catalog?.selection.language
   const languages = offeredLanguages(catalog, Object.keys(languageNames))

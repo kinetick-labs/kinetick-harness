@@ -31,8 +31,8 @@ describe('the official-plugins catalog entry', () => {
     expect(await entry(f)).toBe(ALL_APPS)
     // tool-skill's default `catalogDescriptionMaxLength` is 500; a longer entry would lose the exclusions at its end.
     expect(ALL_APPS.length).toBeLessThanOrEqual(500)
-    expect(ALL_APPS).toHaveLength(498)
-    expect(NO_APP).toHaveLength(408)
+    expect(ALL_APPS).toHaveLength(496)
+    expect(NO_APP).toHaveLength(406)
     // Only the connectors' records compose the entry, so the lookup reads no other bundle.
     expect(f.manager.listBundles).toHaveBeenCalledExactlyOnceWith({ names: CONNECTORS })
   })

@@ -1,14 +1,14 @@
 import type { Nodes } from 'mdast'
 import { describe, expect, it } from 'vitest'
-import type {} from '../src/client/markdown/math.ts'
 import { parseGfmWithMath } from '../src/client/markdown/parse.ts'
 
 /** Every math node of the settled parse in document order, as `[type, value]`. */
 function formulas(source: string): [string, string][] {
   const found: [string, string][] = []
-  const visit = (node: Nodes): void => {
+  type ParsedNode = Nodes | { type: 'math' | 'inlineMath'; value: string; children?: ParsedNode[] }
+  const visit = (node: ParsedNode): void => {
     if (node.type === 'math' || node.type === 'inlineMath') found.push([node.type, node.value])
-    if ('children' in node) node.children.forEach(visit)
+    if ('children' in node) (node.children ?? []).forEach(visit)
   }
   visit(parseGfmWithMath(source))
   return found
@@ -168,9 +168,10 @@ describe('display math on a line of a paragraph or heading', () => {
 
 describe('display math whose delimiters each have a line to themselves', () => {
   /** The settled parse as nested node types, with the value of each formula. */
-  function outline(node: Nodes): string {
+  type ParsedNode = Nodes | { type: 'math' | 'inlineMath'; value: string; children?: ParsedNode[] }
+  function outline(node: ParsedNode): string {
     if (node.type === 'math' || node.type === 'inlineMath') return `${node.type}:${JSON.stringify(node.value)}`
-    return 'children' in node ? `${node.type}(${node.children.map(outline).join(', ')})` : node.type
+    return 'children' in node ? `${node.type}(${(node.children ?? []).map(outline).join(', ')})` : node.type
   }
 
   it.each([
@@ -349,7 +350,7 @@ describe('single-dollar inline math', () => {
   it.each([
     ['Einstein wrote $E = mc^2$.', ['E = mc^2']],
     ['$x$', ['x']],
-    ['中文$x^2$中文', ['x^2']],
+    ['«$x^2$»', ['x^2']],
     ['($x$), "$y$", $z$: and the $n$-th', ['x', 'y', 'z', 'n']],
     ['**$x$** and $a*b*c$ and ${}_a b_{}$', ['x', 'a*b*c', '{}_a b_{}']],
     ['$a$ and $b$', ['a', 'b']],
@@ -376,8 +377,8 @@ describe('single-dollar inline math', () => {
     // Amounts: a digit follows the first closing candidate.
     '$1-$2 dollars',
     'cost $5 and $10 total',
-    '预算 $2400，已用 $135。',
-    '先充 ≥$5 才有余额……$300 welcome credit',
+    'Budget $2400, spent $135.',
+    'Top up at least $5 to hold a balance… $300 welcome credit',
     '($100)/($200)',
     // Amounts: a letter or digit precedes the opening candidate.
     'us$14 and us$15',

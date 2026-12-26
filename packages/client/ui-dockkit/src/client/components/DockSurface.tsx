@@ -15,9 +15,7 @@ import type { LayoutState, PaneId, SplitId, TabId, TabRecord } from '../contract
 import { clampSizes, FLOAT_DEFAULT_SIZE, MIN_PANE_FRACTION } from '../engine/constraints.ts'
 import { getSplit, topRightPaneId } from '../engine/tree.ts'
 import type { DropTarget, HalvesFit } from '../engine/geometry.ts'
-import {
-  containsPoint, dividerSizes, floatRectAt, insertionIndex, passedThreshold, zoneInRect,
-} from '../engine/geometry.ts'
+import { containsPoint, dividerSizes, floatRectAt, insertionIndex, passedThreshold, zoneInRect } from '../engine/geometry.ts'
 import { fitOf, measurePaneFits, paneElements, sameFits } from './measure.ts'
 import { useGesture } from './pointer.ts'
 import { PaneTree, type SizePreview } from './PaneTree.tsx'

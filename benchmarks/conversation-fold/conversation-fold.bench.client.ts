@@ -1,16 +1,10 @@
 /** Required performance budgets for compiled Client history folding and live Assistant updates. */
 
-import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import {
-  runBuiltBenchmarkWorker,
-  type BuiltBenchmarkWorkerRun,
-} from '../support/built-worker.ts'
-import {
-  ciTimeBudget,
-  PERFORMANCE_BUDGET_HEADROOM,
-} from '../support/calibration.ts'
-import { recordPeakMemory, recordTimings, type BenchmarkCase } from '../support/scaling-report.ts'
+import {join} from 'node:path'
+import {describe, expect, it} from 'vitest'
+import {runBuiltBenchmarkWorker, type BuiltBenchmarkWorkerRun} from '../support/built-worker.ts'
+import {ciTimeBudget, PERFORMANCE_BUDGET_HEADROOM} from '../support/calibration.ts'
+import {recordPeakMemory, recordTimings, type BenchmarkCase} from '../support/scaling-report.ts'
 import type {
   ConversationFoldWorkerReport, PreparingToolWorkerReport, PtcDispatchWorkerReport, StreamingAssistantWorkerReport,
 } from './conversation-fold.worker.client.ts'

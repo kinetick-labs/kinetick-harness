@@ -7,11 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react'
 import clsx from 'clsx'
-import {
-  Button, IconChevronRightOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular,
-  IconUserOutlineRegular, Input, Menu, MenuItemButton, StateDot, Tooltip,
-  type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconChevronRightOutlineRegular, IconPlusOutlineRegular, IconRefreshOutlineRegular, IconSearchOutlineRegular, IconUserOutlineRegular, Input, Menu, MenuItemButton, StateDot, Tooltip, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {
   BranchUpdateRequest, ChangeRequestCheck, ChangeRequestIssue, ChangeRequestReviewer, ChangeRequestSnapshot,

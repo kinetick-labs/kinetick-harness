@@ -1,11 +1,6 @@
 /** Floating Session panel in the Chat View's aside: unified roster of custom environment/context sections and live activity sections. */
-import {
-  useCallback, useEffect, useId, useMemo, useRef, useState, type AnimationEvent, type DragEvent, type FocusEvent, type ReactNode,
-} from 'react'
-import {
-  IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconDragHandleOutlineRegular,
-  isBehindModal, observeComposition, useRowDragPreview,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type AnimationEvent, type DragEvent, type FocusEvent, type ReactNode } from 'react'
+import { IconChevronDownOutlineRegular, IconChevronRightOutlineRegular, IconDragHandleOutlineRegular, isBehindModal, observeComposition, useRowDragPreview } from '@kinetick-labs/kh-client-ui-primitives/client'
 // Type-only: the `useMediaQuery` standard prop merge.
 import type {} from '@kinetick-labs/kh-client-ui-responsive/client'
 import type { SessionPanelActivityItem } from './activities.ts'

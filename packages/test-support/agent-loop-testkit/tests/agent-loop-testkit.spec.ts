@@ -8,14 +8,7 @@ import { PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } fr
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import { type SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import { renderContextSnapshot, renderPrompt } from '@kinetick-labs/kh-system-prompt'
-import {
-  checkpointRowsOf,
-  createInboxStub,
-  mountAgentLoopTestDependencies,
-  mountAgentLoopTestHarness,
-  unsupportedInbox,
-  unsupportedModel,
-} from '../src/index.ts'
+import { checkpointRowsOf, createInboxStub, mountAgentLoopTestDependencies, mountAgentLoopTestHarness, unsupportedInbox, unsupportedModel } from '../src/index.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 function message(text: string) {

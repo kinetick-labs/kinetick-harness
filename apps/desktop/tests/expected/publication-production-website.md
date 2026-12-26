@@ -1,44 +1,44 @@
 
-## 发布前确认
+## Pre-release checklist
 
-核对以下信息后，点击 **Review deployments**，选择 <code>desktop-production</code> 并点击 **Approve and deploy**；信息有误请点击 **Reject**。
+After verifying the following information, Click **Review deployments**, select <code>desktop-production</code> and Click **Approve and deploy**; if the information is incorrect, Click **Reject**.
 
-| 项目 | 发布信息 |
+| Project | Release info |
 | --- | --- |
-| 发布环境 | <code>production</code> |
-| 版本号 | <code>1.0.0</code> |
-| 包内渠道标记 | <code>stable</code> |
-| 发布目标渠道 | <code>stable</code> |
-| 更新灰度比例 | 全量（未设置） |
-| 平台 | <code>win-x64</code> |
-| 下载地址预览 | <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe</a><br>发布后的目标地址，审批前不保证可下载。 |
-| 升级 YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>本次发布将更新此文件；审批前可能不存在或仍指向旧版本。 |
-| 打包来源 | <a href="https&#58;//github.com/owner/repo/actions/runs/20/attempts/3">查看打包运行 #20 · 第 3 次尝试</a><br>源码：<code>kh-v1.0.0 @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>打包机器：<code>windows-publisher</code> |
-| 签名与公证 | EXE 签名校验通过 |
-| 官网固定安装包 | <a href="https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe">https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe</a><br>替换为版本 <code>1.0.0</code>；已有安装包会被替换，无防降级保护；官网上传与刷新在后续 job 中执行，可能需另行审批。 |
+| publishEnvironment | <code>production</code> |
+| Versionnumber | <code>1.0.0</code> |
+| Channel markers within package | <code>stable</code> |
+| publishGoalchannel | <code>stable</code> |
+| Rollout percentage | Full (Not set） |
+| Platform | <code>win-x64</code> |
+| DownloadaddressPreview | <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。 |
+| upgrade YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。 |
+| packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/20/attempts/3">InspectpackageRun #20 · the 3 time attempt</a><br>source code:<code>kh-v1.0.0 @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Packaging machine:<code>windows-publisher</code> |
+| signature and notarization | EXE signature verificationPassed |
+| Official website fixed Install package | <a href="https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe">https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe</a><br>replaceForVersion <code>1.0.0</code>; haveInstallPackage will bereplace，Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。 |
 | Git tag | <code>desktop-v1.0.0</code> |
 
-### 批准后将执行
+### Approvewill execute afterlines
 
-1. 重新校验产物与发布目标；若与审批摘要不一致则停止。
-2. 逐个所选渠道独立加锁，上传缺少的文件并跳过内容一致的已有文件；发现内容冲突则停止。
-3. 更新上述升级 YAML，并按单渠道保存独立发布记录。
-4. 为实际打包提交创建上述 Git tag；若 tag 创建失败，记录“已发布，待补 tag”。
+1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.
+2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.
+3. Update the above upgrade YAML and save independent release records per single channel.
+4. Create the above Git tag for actual packaging commit; if tag creation fails, log "Released, pending tag supplement".
 
 <details>
-<summary>技术详情与文件清单</summary>
+<summary>Technical Details and File List</summary>
 
-COS 存储桶：<code>production-1234567890</code>
+COS Bucket:<code>production-1234567890</code>
 
-审批摘要 SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
+ApprovalSummary SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
 
-共 2 个文件；大小及 SHA-256 对应实际上传字节，包括更新后的 YAML 内容。
+Shared 2 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。
 
-| 文件 | 大小 | SHA-256 |
+| file | Size | SHA-256 |
 | --- | --- | --- |
-| <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">kinetick-harness-1.0.0-win-x64.exe</a> | 15 字节 | <code>e34210a6de4f653edf588301431c3d69a633638cbf587345cc50a7fed9f38f4c</code> |
-| <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">stable.yml</a> | 15 字节 | <code>8850e6075dda0080c526269a4de29848c32c2a65e3d81f4a64ed8ce53d4b47c1</code> |
+| <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">kinetick-harness-1.0.0-win-x64.exe</a> | 15 Byte | <code>e34210a6de4f653edf588301431c3d69a633638cbf587345cc50a7fed9f38f4c</code> |
+| <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">stable.yml</a> | 15 Byte | <code>8850e6075dda0080c526269a4de29848c32c2a65e3d81f4a64ed8ce53d4b47c1</code> |
 
 </details>
 
-若仓库为公开仓库，此摘要中的下载路径及 test 发布的 release ID 也会公开。随机前缀不能替代访问鉴权。
+If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.

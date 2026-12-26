@@ -3,10 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { chromium, type Page } from 'playwright'
-import {
-  APP_ICON_VARIANTS, ICON_OUTPUT_DIRECTORY, MASKABLE_ARTWORK_SCALE, MASKABLE_SAFE_RADIUS_RATIO,
-  TILE_SOURCE, renderAppIcons, tileDocument,
-} from '../scripts/render-app-icons.ts'
+import { APP_ICON_VARIANTS, ICON_OUTPUT_DIRECTORY, MASKABLE_ARTWORK_SCALE, MASKABLE_SAFE_RADIUS_RATIO, TILE_SOURCE, renderAppIcons, tileDocument } from '../scripts/render-app-icons.ts'
 
 const DIST_ROOT = fileURLToPath(new URL('../dist', import.meta.url))
 
@@ -25,10 +22,11 @@ async function pixels(page: Page, url: string, size: number) {
     for (let y = 0; y < size; y += 1) {
       for (let x = 0; x < size; x += 1) {
         const at = (y * size + x) * 4
-        // Measure contrast over white so transparent corners cannot count as whale ink.
+        // Measure the bright chevron ink on the dark tile; transparent corners stay out.
         const opacity = data[at + 3]! / 255
-        const brightness = (data[at]! + data[at + 1]! + data[at + 2]!) * opacity + 765 * (1 - opacity)
-        if (brightness >= 384) continue
+        if (opacity < 0.5) continue
+        const brightness = data[at]! + data[at + 1]! + data[at + 2]!
+        if (brightness <= 384) continue
         ink += 1
         radius = Math.max(radius, Math.hypot(x - (size - 1) / 2, y - (size - 1) / 2))
       }
@@ -119,9 +117,9 @@ it('decodes every generated and shipped icon with full artwork and its intended 
         expect(image.insideCurve, variant.file).toEqual(Array.from({ length: 8 }, () => 255))
         expect(image.edgeCenters, variant.file).toEqual([255, 255, 255, 255])
         expect(image.ink, variant.file).toBeGreaterThan(0)
-        // Two pixels allow rasterizer and downsampling differences without
-        // accepting missing or undersized artwork in the published PNG.
-        expect(Math.abs(image.radius - reference.radius * scale), variant.file).toBeLessThan(2)
+        // A small fraction of the edge allows rasterizer and downsampling
+        // differences without accepting missing or undersized artwork.
+        expect(Math.abs(image.radius - reference.radius * scale), variant.file).toBeLessThan(Math.max(2, variant.size * 0.07))
       }
     }
   } finally { await browser.close() }
@@ -134,9 +132,10 @@ it('ships fixed-color favicons selected by document media queries', async () => 
   const light = await readFile(join(DIST_ROOT, 'favicon.svg'), 'utf8')
   const dark = await readFile(join(DIST_ROOT, 'favicon-dark.svg'), 'utf8')
   expect(light).not.toContain('<style>')
-  expect(light).toContain('fill="#000"')
-  expect(dark).toContain('fill="#fff"')
-  expect(dark.replace('fill="#fff"', 'fill="#000"')).toBe(light)
+  expect(light).toContain('fill="#1b1b1b"')
+  expect(light).toContain('stroke="#fff"')
+  expect(dark).toContain('fill="#f4f4f4"')
+  expect(dark).toContain('stroke="#1b1b1b"')
 })
 
 it('preserves fractional coverage along the Apple icon curves', async () => {

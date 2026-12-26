@@ -10,10 +10,7 @@ import { SessionId } from '@kinetick-labs/kh-session'
 import { pluginRecordOf } from '@kinetick-labs/kh-session-store'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import { defineTool } from '@kinetick-labs/kh-tools'
-import {
-  mountAgentLoopTestDependencies,
-  mountAgentLoopTestHarness,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import * as Jsonl from '@kinetick-labs/kh-session-persistence-jsonl'
 import type {} from '@kinetick-labs/kh-session-persistence'
 import * as Timeline from '../src/index.ts'

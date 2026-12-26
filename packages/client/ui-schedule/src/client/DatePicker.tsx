@@ -9,9 +9,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode, RefObject } from 'react'
 import clsx from 'clsx'
-import {
-  IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import { PickerPopover } from './PickerPopover.tsx'
 import type { TaskManagerKey } from './task-manager-locales.ts'

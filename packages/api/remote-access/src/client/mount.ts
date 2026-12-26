@@ -7,11 +7,7 @@
  */
 
 import { Service, type Context } from '@deepseek-ai/cordis'
-import {
-  RemoteSnapshotStream,
-  RemoteStreamCarrierError,
-  type ClientRemote,
-} from '@kinetick-labs/kh-api-gateway/client'
+import { RemoteSnapshotStream, RemoteStreamCarrierError, type ClientRemote } from '@kinetick-labs/kh-api-gateway/client'
 import type {} from '@kinetick-labs/kh-api-remote-access/remote'
 import type { HostObservable, RootStandardSourceContribution } from '@kinetick-labs/kh-client-ui-slots/client'
 // Type-only: the SlotRegistry (`ctx.slots`) merge.

@@ -1,9 +1,7 @@
 /** What one share grants this viewer page. */
 
 import { afterEach, describe, expect, it } from 'vitest'
-import {
-  publishViewerCapabilities, readViewerCapabilities, viewerCapabilities,
-} from '../src/client/viewer-capabilities.ts'
+import { publishViewerCapabilities, readViewerCapabilities, viewerCapabilities } from '../src/client/viewer-capabilities.ts'
 
 afterEach(() => {
   publishViewerCapabilities(undefined)

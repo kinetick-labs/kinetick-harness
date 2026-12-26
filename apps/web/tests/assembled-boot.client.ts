@@ -17,12 +17,8 @@ import { bootInjections, orderByModuleGraph } from '@kinetick-labs/kh-client-mod
 import type { ClientModuleLoaderTarget, WebBootEntry, WebBootGraph } from '@kinetick-labs/kh-client-modules/client'
 import type { RemoteMock } from '@kinetick-labs/kh-remote-mock'
 import { AppWebEntry } from '@kinetick-labs/kh-client-web'
-import {
-  mountReactTestProvider, REACT_TEST_PROVIDER_ID,
-} from '@kinetick-labs/kh-client-test-runtime/src/assembly/index.ts'
-import {
-  createAssembledRemote, type AssembledRemote, type AssembledRemoteOptions,
-} from './assembled-remote.client.ts'
+import { mountReactTestProvider, REACT_TEST_PROVIDER_ID } from '@kinetick-labs/kh-client-test-runtime/src/assembly/index.ts'
+import { createAssembledRemote, type AssembledRemote, type AssembledRemoteOptions } from './assembled-remote.client.ts'
 
 // Dynamic plugins use built bundles; this in-process shell seeds the modules the product shell seeds, and the page
 // mounts the test React provider row in place of the product `ui-react` row (see mountAssembledApp).

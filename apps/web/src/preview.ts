@@ -5,9 +5,7 @@
  * Everything after those calls is the served startup chain verbatim.
  */
 import KhWorker from '@kinetick-labs/kh-experimental-webworker-runtime/worker?worker'
-import {
-  chooseWorkerHostSource, connectWorkerHost, IMAGE_FILE_NAME,
-} from '@kinetick-labs/kh-experimental-webworker-runtime/client'
+import { chooseWorkerHostSource, connectWorkerHost, IMAGE_FILE_NAME } from '@kinetick-labs/kh-experimental-webworker-runtime/client'
 
 const image = `preview/${IMAGE_FILE_NAME}`
 const source = await chooseWorkerHostSource({ image })

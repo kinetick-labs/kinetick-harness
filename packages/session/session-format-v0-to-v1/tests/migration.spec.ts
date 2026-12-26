@@ -4,12 +4,7 @@ import type {
   SessionFormatEvent,
   SessionFormatEventRun,
 } from '@kinetick-labs/kh-session-format'
-import {
-  RELEASED_V0_EVENT_TYPES,
-  releasedV1SessionFormatCodec,
-  restoreReleasedV1Artifact,
-  sessionFormatV0ToV1,
-} from '../src/index.ts'
+import { RELEASED_V0_EVENT_TYPES, releasedV1SessionFormatCodec, restoreReleasedV1Artifact, sessionFormatV0ToV1 } from '../src/index.ts'
 import { restoreV0ToV1, restoreV1 } from '../src/testing/restore.ts'
 
 function createMigrationStage(id: string) {

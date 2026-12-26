@@ -1,19 +1,8 @@
 /** Deterministic source for the filesystem tree bundled into the WebWorker preview. */
 
 import { fileURLToPath } from 'node:url'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionLogOffset,
-  SessionSeq,
-  type SessionEvent,
-  type SessionHeader,
-  type SessionLogOffset as SessionLogOffsetType,
-  type SessionSeq as SessionSeqType,
-} from '@kinetick-labs/kh-session'
-import {
-  eventLines, generationLogFilename, projectKey, toHeaderLine,
-} from '@kinetick-labs/kh-session-persistence-jsonl/src/format.ts'
+import { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, type SessionLogOffset as SessionLogOffsetType, SessionSeq, type SessionSeq as SessionSeqType, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
+import { eventLines, generationLogFilename, projectKey, toHeaderLine } from '@kinetick-labs/kh-session-persistence-jsonl/src/format.ts'
 import { projectionCacheDomainSpec } from '@kinetick-labs/kh-session-projection-cache'
 import { scheduleDomain } from '@kinetick-labs/kh-schedule'
 import { snapshotSubagentDescriptor, SUBAGENT_DESCRIPTOR_VERSION } from '@kinetick-labs/kh-subagent'

@@ -1,9 +1,4 @@
-import {
-  SessionFormatError,
-  SessionFormatUnsupportedMigrationError,
-  defineSessionFormatMigration,
-  sessionFormatCount,
-} from '@kinetick-labs/kh-session-format'
+import { SessionFormatError, SessionFormatUnsupportedMigrationError, defineSessionFormatMigration, sessionFormatCount } from '@kinetick-labs/kh-session-format'
 import type {
   SessionFormatEvent,
   SessionFormatEventRun,
@@ -15,10 +10,7 @@ import type {
   SessionFormatMigrationStageInput,
 } from '@kinetick-labs/kh-session-format'
 import { isReleasedAssistantChunkRun } from './codec.ts'
-import {
-  assertReleasedEventPayload,
-  assertReleasedV1Header,
-} from './validation.ts'
+import { assertReleasedEventPayload, assertReleasedV1Header } from './validation.ts'
 import { assertReleasedV0Keys, releasedV0Record } from './validation-helpers.ts'
 
 const LEGACY_ASSISTANT_SOURCE_KEY = ['pro', 'venance'].join('')

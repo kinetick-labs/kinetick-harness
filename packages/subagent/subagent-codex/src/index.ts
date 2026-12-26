@@ -9,23 +9,8 @@
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
-import {
-  assertPositiveFinite,
-  NO_START_CAPABILITIES,
-  assertUsableCwd,
-  type ResolvedSubagentStartRequest,
-  type SubagentCapabilities,
-  type SubagentProvider,
-} from '@kinetick-labs/kh-subagent'
-import {
-  CODEX_PERMISSION_MODES,
-  DEFAULT_CODEX_PERMISSION_MODE,
-  DEFAULT_DISPOSE_GRACE_MS,
-  codexStartupFailure,
-  startCodexRun,
-  type CodexPermissionMode,
-  type CodexRunSpec,
-} from './run.ts'
+import { assertPositiveFinite, NO_START_CAPABILITIES, assertUsableCwd, type ResolvedSubagentStartRequest, type SubagentCapabilities, type SubagentProvider } from '@kinetick-labs/kh-subagent'
+import { CODEX_PERMISSION_MODES, DEFAULT_CODEX_PERMISSION_MODE, DEFAULT_DISPOSE_GRACE_MS, codexStartupFailure, startCodexRun, type CodexPermissionMode, type CodexRunSpec } from './run.ts'
 
 export const name = 'subagent-codex'
 export const inject = ['subagents', 'subprocess']

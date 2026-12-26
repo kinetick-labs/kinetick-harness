@@ -1,6 +1,5 @@
 /** Staged translation preferences using the shared Plugins form model. */
-import { SettingsFormModel, settingsTextField, type SettingsFieldState, type SettingsFormActions,
-  type SettingsFormScope, type SettingsFormShell } from '@kinetick-labs/kh-client-ui-primitives/client'
+import { SettingsFormModel, settingsTextField, type SettingsFieldState, type SettingsFormActions, type SettingsFormScope, type SettingsFormShell } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { SnapshotStore } from '@kinetick-labs/kh-client-store'
 import { LANGUAGE_PREFERENCE_PATTERN, PROVIDER_PREFERENCES, type CotTranslationPreferences } from '../preferences.ts'
 

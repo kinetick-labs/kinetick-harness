@@ -20,16 +20,6 @@ export const en = {
 /** Keys shared by the pairing dictionaries. */
 export type PairingLocaleKey = keyof typeof en
 
-/** Chinese pairing copy. */
-export const zh: Record<PairingLocaleKey, string> = {
-  'pairing.sourceIp': '来源 IP', 'pairing.sourceIpUnknown': '未知',
-  'pairing.title': '配对申请',
-  'pairing.description': '在另一台设备上打开此应用并申请配对，核对两端配对码后再批准',
-  'pairing.permission': '批准后，该浏览器将获得此应用的完整访问权限，也可以批准其他设备',
-  'pairing.code': '配对码', 'pairing.approve': '批准', 'pairing.deny': '拒绝', 'pairing.retry': '重试', 'pairing.loading': '正在加载配对申请',
-  'pairing.readFailed': '无法加载申请，请重试以刷新列表', 'pairing.approved': '已批准申请', 'pairing.denied': '已拒绝申请',
-  'pairing.unavailable': '此申请已不在待审批状态', 'pairing.failed': '无法确认审批结果，请刷新列表后再试',
-}
 
 /** Japanese pairing copy. */
 export const ja: Record<PairingLocaleKey, string> = {
@@ -41,6 +31,7 @@ export const ja: Record<PairingLocaleKey, string> = {
   'pairing.unavailable': 'この申請は承認待ちではありません', 'pairing.failed': '審査結果を確認できませんでした。一覧を更新してから再試行してください。',
 }
 
+
 /** Spanish pairing copy. */
 export const es: Record<PairingLocaleKey, string> = {
   'pairing.sourceIp': 'IP de origen', 'pairing.sourceIpUnknown': 'Desconocida',
@@ -50,6 +41,7 @@ export const es: Record<PairingLocaleKey, string> = {
   'pairing.readFailed': 'No se pudieron cargar las solicitudes. Reintente para actualizar la lista.', 'pairing.approved': 'Solicitud aprobada', 'pairing.denied': 'Solicitud rechazada',
   'pairing.unavailable': 'Esta solicitud ya no está pendiente de aprobación', 'pairing.failed': 'No se pudo confirmar su decisión. Actualice la lista antes de reintentar.',
 }
+
 
 /** French pairing copy. */
 export const fr: Record<PairingLocaleKey, string> = {
@@ -61,6 +53,7 @@ export const fr: Record<PairingLocaleKey, string> = {
   'pairing.unavailable': 'Cette demande n’est plus en attente d’approbation', 'pairing.failed': 'Impossible de confirmer votre décision. Actualisez la liste avant de réessayer.',
 }
 
+
 /** German pairing copy. */
 export const de: Record<PairingLocaleKey, string> = {
   'pairing.sourceIp': 'Quell-IP', 'pairing.sourceIpUnknown': 'Unbekannt',
@@ -71,6 +64,7 @@ export const de: Record<PairingLocaleKey, string> = {
   'pairing.unavailable': 'Diese Anfrage wartet nicht mehr auf Genehmigung', 'pairing.failed': 'Ihre Entscheidung konnte nicht bestätigt werden. Aktualisieren Sie die Liste, bevor Sie es erneut versuchen.',
 }
 
+
 /** Russian pairing copy. */
 export const ru: Record<PairingLocaleKey, string> = {
   'pairing.sourceIp': 'IP-адрес источника', 'pairing.sourceIpUnknown': 'Неизвестен',
@@ -80,6 +74,7 @@ export const ru: Record<PairingLocaleKey, string> = {
   'pairing.readFailed': 'Не удалось загрузить запросы. Повторите попытку, чтобы обновить список.', 'pairing.approved': 'Запрос одобрен', 'pairing.denied': 'Запрос отклонён',
   'pairing.unavailable': 'Этот запрос больше не ожидает одобрения', 'pairing.failed': 'Не удалось подтвердить решение. Обновите список перед повторной попыткой.',
 }
+
 
 /** Portuguese pairing copy. */
 export const pt: Record<PairingLocaleKey, string> = {

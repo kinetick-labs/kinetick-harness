@@ -1,8 +1,6 @@
 /** The authenticated device directory and its device-specific sign-out confirmations. */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
-import {
-  Button, IconGlobeOutlineRegular, IconRemoteConnectionOutlineRegular, isBehindModal, Modal,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconGlobeOutlineRegular, IconRemoteConnectionOutlineRegular, isBehindModal, Modal } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { LocaleSnapshot } from '@kinetick-labs/kh-client-locale/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'

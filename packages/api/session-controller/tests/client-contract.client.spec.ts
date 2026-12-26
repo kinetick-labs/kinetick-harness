@@ -1,10 +1,7 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import type { PromptContentPart as AttachmentPromptContentPart } from '@kinetick-labs/kh-attachment/types'
 import { SessionSeq, type SessionId, type SessionSeqCursor } from '@kinetick-labs/kh-session/types'
-import {
-  MutableSessionEventSource, type SessionAssistantSettlementEntry,
-  type SessionLiveEventEntry, type SessionTransientEventEntry,
-} from '../src/client/contract/events.ts'
+import { MutableSessionEventSource, type SessionAssistantSettlementEntry, type SessionLiveEventEntry, type SessionTransientEventEntry } from '../src/client/contract/events.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
 import type { ISession } from '../src/client/contract/session.ts'

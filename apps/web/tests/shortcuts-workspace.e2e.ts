@@ -7,10 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-import {
-  captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents,
-  seedSession, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace } from './support.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 

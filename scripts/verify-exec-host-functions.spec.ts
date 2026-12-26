@@ -16,7 +16,7 @@ function check(body: string, helpers = ''): ReturnType<typeof checkExecHostFunct
     [owner, `export class ExecHostRegistry { define(fn: unknown, options?: unknown): void {} }
       declare global { interface Context { execHosts: ExecHostRegistry } }`],
     [worker, 'vm.createContext({ Buffer, TextEncoder, setTimeout: wrappedTimeout })'],
-    [consumer, `import { ExecHostRegistry } from 'registry'
+    [consumer, `import {ExecHostRegistry} from 'registry'
       declare const ctx: Context
       const registry = new ExecHostRegistry()
       ${body}`],
@@ -42,7 +42,7 @@ function check(body: string, helpers = ''): ReturnType<typeof checkExecHostFunct
 describe('verify-exec-host-functions', () => {
   it('checks inline and imported implementations, not host result validators or handlers', () => {
     const result = check(`
-      import { encode as send, type Input } from 'helpers'
+import {encode as send, type Input} from 'helpers'
       const host = 'handler state'
       registry.define(send, { handlers: { speak: () => host } })
       ctx.execHosts['define'](({ input }: Input, env) => {
@@ -62,7 +62,7 @@ describe('verify-exec-host-functions', () => {
 
   it('reports captures in defaults, nested functions, shorthand properties and computed keys', () => {
     const result = check(`
-      import { imported } from 'helpers'
+import {imported} from 'helpers'
       const outer = 'origin', key = 'key'
       const remote = (value = outer) => {
         function nested() { return { imported, [key]: value } }
@@ -95,7 +95,7 @@ describe('verify-exec-host-functions', () => {
 
   it('accepts statically resolved methods and valid computed worker global reads', () => {
     const result = check(`
-      import { runnerMethod } from 'helpers'
+import {runnerMethod} from 'helpers'
       const read = registry[runnerMethod](() => {
         const keys: ('Math' | 'Date')[] = ['Math', 'Date']
         return keys.map(key => typeof globalThis[key]).join(',')
@@ -146,7 +146,7 @@ describe('verify-exec-host-functions', () => {
 
   it('distinguishes worker globals from same-named host bindings and lexical this', () => {
     const result = check(`
-      import { Buffer } from 'helpers'
+import {Buffer} from 'helpers'
       const Math = { value: 1 }
       registry.define(() => ({ Math, buf: Buffer.from('host') }))
       class Host {

@@ -5,24 +5,18 @@ import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, fireEvent, render } from '@testing-library/react'
 import { useRef } from 'react'
-import {
-  SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages,
-} from '@kinetick-labs/kh-client-test-runtime'
+import { SlotTestRuntime, stubConfigForm, usePinnedBrowserLanguages } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { resolveSlotLabel } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { SessionBinding } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
-import {
-  apply as applyConversation, inject as injectConversation,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { apply as applyConversation, inject as injectConversation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {
   ConversationLocationDataSource, ConversationLocationDataStore, ConversationTurnDataMap,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
-import {
-  apply as applyChat, EMPTY_CHAT_SNAPSHOT, inject as injectChat,
-} from '@kinetick-labs/kh-client-ui-chat/client'
+import { apply as applyChat, EMPTY_CHAT_SNAPSHOT, inject as injectChat } from '@kinetick-labs/kh-client-ui-chat/client'
 import type {
   ChatFlowInjected, ChatNodeHookContext, ChatNodeInjected, ChatSnapshot, TranscriptViewRowInjected, UseChatNodeTurnData,
   UseDisclosure, UsePresentation,

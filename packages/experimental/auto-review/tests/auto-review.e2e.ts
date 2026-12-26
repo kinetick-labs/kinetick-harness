@@ -12,10 +12,7 @@ import { NodePtcRuntime } from '@kinetick-labs/kh-ptc-runtime-node'
 import * as FsObservationPolicy from '@kinetick-labs/kh-fs-observation-policy'
 import { SandboxedFileSystem } from '@kinetick-labs/kh-fs-sandbox'
 import { brandString } from '@kinetick-labs/kh-brand'
-import {
-  createUserMessage, isAgentLoopRequest, type ToolCallId,
-  type StreamChunk,
-} from '@kinetick-labs/kh-llm'
+import { createUserMessage, isAgentLoopRequest, type ToolCallId, type StreamChunk } from '@kinetick-labs/kh-llm'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import PermissionPresetService, { AUTO_PRESET } from '@kinetick-labs/kh-permission-presets'

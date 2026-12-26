@@ -16,9 +16,7 @@ import type {
 } from '../contract/groups.ts'
 import { ConversationGroupStore } from './group-store.ts'
 import type { ConversationEventRegistry } from './event-registry.ts'
-import {
-  ConversationLocationIndex, type ConversationLocationDataChange,
-} from './location-index.ts'
+import { ConversationLocationIndex, type ConversationLocationDataChange } from './location-index.ts'
 
 interface Dependency {
   readonly kind: string

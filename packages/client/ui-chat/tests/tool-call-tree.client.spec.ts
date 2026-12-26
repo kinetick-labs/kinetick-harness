@@ -2,9 +2,7 @@ import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import { describe, expect, it } from 'vitest'
 import type { StartedToolCall, ToolCallBlock } from '../src/client/contract/snapshot.ts'
-import {
-  MAX_TOOL_CALL_TREE_DEPTH, ToolCallTree,
-} from '../src/client/model/tool-call-tree.ts'
+import { MAX_TOOL_CALL_TREE_DEPTH, ToolCallTree } from '../src/client/model/tool-call-tree.ts'
 
 const at = (seq: number, type: string, data: Record<string, unknown>): SessionEvent =>
   ({ seq, time: 1_700_000_000_000 + seq, type, data }) as unknown as SessionEvent

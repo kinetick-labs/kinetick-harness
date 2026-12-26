@@ -9,7 +9,7 @@
       "id": "D4E5F6A1B2C3D4E5F6A1B2C3D4E5F6A1",
       "member_openid": "D4E5F6A1B2C3D4E5F6A1B2C3D4E5F6A1",
       "member_role": "owner",
-      "username": "小华",
+      "username": "Xiao Hua",
       "bot": false
     },
     "content": " ",
@@ -18,7 +18,7 @@
     "timestamp": "2026-07-21T10:10:00+08:00",
     "msg_elements": [
       {
-        "content": "=== 消息 1 ===\n[消息内容] 今天的学习计划已完成\n\n=== 消息 2 ===\n[消息内容] 很棒！继续保持，明天继续加油\n\n=== 消息 3 ===\n[消息内容] 好的，一起进步！"
+        "content": "=== Message 1 ===\n[Message Content] Today's study plan is complete\n\n=== Message 2 ===\n[Message Content] Great! Keep it up and keep going tomorrow\n\n=== Message 3 ===\n[Message Content] Great, let's make progress together!"
       }
     ],
     "message_scene": {

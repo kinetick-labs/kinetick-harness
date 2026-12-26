@@ -13,10 +13,7 @@ import { z } from 'zod'
 import { HarnessError } from '@kinetick-labs/kh-llm'
 import { SESSION_FORMAT_VERSION, KNOWN_SESSION_EVENT_TYPES, SessionLogOffset, SessionId as sessionIdentity } from '@kinetick-labs/kh-session'
 import type { SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
-import { assertContiguous, materializeAppendBatch, validateStoredEvents, SessionAlreadyExistsError,
-  SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistenceCorruptionError,
-  SessionPersistenceNotFoundError, SessionPersistenceRevision, SessionReadOnlyError,
-  sessionFormatVersionRefusal } from '@kinetick-labs/kh-session-persistence'
+import { assertContiguous, materializeAppendBatch, validateStoredEvents, SessionAlreadyExistsError, SessionAlreadyOwnedError, SessionFormatUnsupportedError, SessionHandleClosedError, SessionPersistenceCorruptionError, SessionPersistenceNotFoundError, SessionPersistenceRevision, SessionReadOnlyError, sessionFormatVersionRefusal } from '@kinetick-labs/kh-session-persistence'
 import type { SessionAccess, SessionHandle, SessionHandleAppendOptions, SessionHandleFlushOptions,
   SessionHandleReadOptions, SessionPersistenceCreateOptions, SessionPersistenceSnapshot } from '@kinetick-labs/kh-session-persistence'
 import { decodeHeader, decodeEvent, materializeHeader } from './codec.ts'

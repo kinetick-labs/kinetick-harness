@@ -2,43 +2,52 @@ import { readFileSync } from 'node:fs'
 import yaml from 'js-yaml'
 import { expect, it } from 'vitest'
 
-it('packages only test/nightly and archives the verified attempt on its original Linux runner', () => {
-  const workflow = yaml.load(readFileSync(new URL('../.github/workflows/linux-package.yml', import.meta.url), 'utf8')) as {
-    on: { workflow_dispatch: { inputs: Record<string, unknown> } }
-    permissions: Record<string, string>
-    jobs: Record<string, { if?: string; permissions?: Record<string, string>; concurrency?: Record<string, unknown>; env: Record<string, string>; 'runs-on': string[]; steps: Array<{ uses?: string; with?: Record<string, unknown> }> }>
+interface Step {
+  name?: string
+  uses?: string
+  if?: string
+  run?: string
+  with?: Record<string, unknown>
+}
+
+const workflow = yaml.load(readFileSync(new URL('../.github/workflows/linux-package.yml', import.meta.url), 'utf8')) as {
+  on: {
+    pull_request: { paths: string[] }
+    workflow_dispatch: unknown
+    push: { tags: string[] }
   }
-  expect(Object.keys(workflow.on)).toEqual(['workflow_dispatch'])
-  expect(Object.keys(workflow.on.workflow_dispatch.inputs)).toEqual(['test_release_id'])
-  expect(workflow.permissions).toEqual({})
-  expect(workflow.jobs['runner-check']!.if).toBe("inputs.test_release_id == ''")
-  expect(workflow.jobs.package!.if).toBe("inputs.test_release_id != ''")
-  expect(workflow.jobs.package!.permissions).toEqual({ contents: 'read' })
-  expect(workflow.jobs['upload-artifact']!.permissions).toEqual({ contents: 'read' })
-  expect(workflow.jobs.package!['runs-on']).toEqual(['self-hosted', 'Linux', 'X64', 'kh-linux-package'])
-  expect(workflow.jobs.package!.concurrency).toEqual({ group: 'ci4web-package', queue: 'max', 'cancel-in-progress': false })
-  expect(workflow.jobs.package!.env).toMatchObject({ KH_PACKAGING_PRESET: 'test', KH_DESKTOP_UPDATE_CHANNEL: 'nightly' })
-  const archive = workflow.jobs['upload-artifact']!
-  expect(archive['runs-on']).toEqual(['self-hosted', '${{ needs.package.outputs.runner }}'])
-  expect(archive.env.DESKTOP_PACKAGE_ATTEMPT).toBe('${{ needs.package.outputs.attempt }}')
-  expect(archive.steps.find(step => step.uses?.startsWith('actions/upload-artifact@'))?.with?.path).toBe('${{ steps.archive.outputs.path }}')
+  permissions: Record<string, string>
+  jobs: Record<string, { 'runs-on': string; permissions?: Record<string, string>; steps: Step[] }>
+}
+
+it('builds the unsigned Linux AppImage on a GitHub-hosted runner for packaging pull requests, manual runs, and release tags', () => {
+  expect(Object.keys(workflow.on)).toEqual(['pull_request', 'workflow_dispatch', 'push'])
+  expect(workflow.on.pull_request.paths).toContain('apps/desktop/**')
+  expect(workflow.on.push.tags).toEqual(['kh-v*'])
+  expect(workflow.permissions).toEqual({ contents: 'read' })
+  expect(Object.keys(workflow.jobs)).toEqual(['appimage'])
+  const job = workflow.jobs.appimage!
+  expect(job['runs-on']).toBe('ubuntu-24.04')
+  // Only a tagged run attaches the AppImage to its release, so only the job needs write access.
+  expect(job.permissions).toEqual({ contents: 'write' })
+  expect(job.steps.find(step => step.name === 'Build AppImage')?.run)
+    .toBe('pnpm --dir apps/desktop run package:linux:x64:local')
 })
 
-it('shares the workspace store across jobs and reserves packaging caches for the build', () => {
-  const { jobs } = yaml.load(readFileSync(new URL('../.github/workflows/linux-package.yml', import.meta.url), 'utf8')) as {
-    jobs: Record<string, { steps: Array<{ env?: Record<string, string>; uses?: string; run?: string }> }>
-  }
-  for (const name of ['package', 'upload-artifact']) {
-    const steps = jobs[name]!.steps
-    const setup = steps.findIndex(step => step.uses?.startsWith('pnpm/action-setup@'))
-    const cache = steps.slice(0, setup).find(step => step.env?.CACHE_ROOT)
-    expect(cache?.env?.CACHE_ROOT).toBe('${{ runner.tool_cache }}/kh-desktop-package-cache')
-    expect(cache?.run).toContain('PNPM_CONFIG_STORE_DIR=$CACHE_ROOT/workspace-pnpm-store')
-    if (name === 'package') {
-      expect(cache?.run).toContain('KH_DESKTOP_PACKAGE_CACHE_DIR=$CACHE_ROOT')
-      expect(cache?.run).toContain('ELECTRON_BUILDER_CACHE=$CACHE_ROOT/electron-builder')
-    } else {
-      expect(cache?.run).not.toMatch(/KH_DESKTOP_PACKAGE_CACHE_DIR|ELECTRON_BUILDER_CACHE/)
-    }
-  }
+it('verifies exactly one AppImage and uploads it before attaching it to a tagged release', () => {
+  const steps = workflow.jobs.appimage!.steps
+  const verify = steps.findIndex(step => step.name === 'Verify the packaged artifact')
+  const upload = steps.findIndex(step => step.uses?.startsWith('actions/upload-artifact@'))
+  const attach = steps.findIndex(step => step.name === 'Attach the AppImage to the tagged release')
+  expect(verify).toBeGreaterThan(-1)
+  expect(upload).toBeGreaterThan(verify)
+  expect(attach).toBeGreaterThan(upload)
+  expect(steps[verify]!.run).toContain('unsigned-artifacts/*.AppImage')
+  expect(steps[verify]!.run).toContain('${#artifacts[@]} != 1')
+  expect(steps[upload]!.with).toMatchObject({
+    name: '${{ steps.artifact.outputs.name }}',
+    path: '${{ steps.artifact.outputs.path }}',
+    'if-no-files-found': 'error',
+  })
+  expect(steps[attach]!.if).toBe("startsWith(github.ref, 'refs/tags/kh-v')")
 })

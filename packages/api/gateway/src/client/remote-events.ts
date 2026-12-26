@@ -14,20 +14,7 @@ import type {
 import { isRemoteJsonValue, isTypertOwnedValue } from '@kinetick-labs/kh-typert-protocol'
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 import { hasPlainPrototype } from '@kinetick-labs/kh-util-values'
-import {
-  REMOTE_EVENT_RESULT_ENDPOINT,
-  REMOTE_EVENT_STREAM_ENDPOINT,
-  REMOTE_EVENT_STREAM_PAYLOAD,
-  isRemoteEventAgentId,
-  isRemoteEventClientId,
-  isRemoteEventId,
-  projectRemoteEventRejection,
-  type RemoteEventClientId,
-  type RemoteEventDownlinkFrame,
-  type RemoteEventEmitFrame,
-  type RemoteEventInvocationFrame,
-  type RemoteEventResult,
-} from '../stream-protocol.ts'
+import { REMOTE_EVENT_RESULT_ENDPOINT, REMOTE_EVENT_STREAM_ENDPOINT, REMOTE_EVENT_STREAM_PAYLOAD, isRemoteEventAgentId, isRemoteEventClientId, isRemoteEventId, projectRemoteEventRejection, type RemoteEventClientId, type RemoteEventDownlinkFrame, type RemoteEventEmitFrame, type RemoteEventInvocationFrame, type RemoteEventResult } from '../stream-protocol.ts'
 
 /** Open the Gateway-internal forwarded-event stream on the selected carrier. */
 export type RemoteEventStreamOpener = (

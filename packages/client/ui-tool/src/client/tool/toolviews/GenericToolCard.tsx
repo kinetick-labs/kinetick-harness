@@ -1,9 +1,6 @@
 import type { ContextMenuTriggerProps } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import type { ReactNode } from 'react'
-import {
-  IconApiOutlineRegular, IconBrowseOutlineRegular, IconCodeOutlineRegular, IconEditOutlineRegular, IconSearchOutlineRegular,
-  IconSparkleRegular,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { IconApiOutlineRegular, IconBrowseOutlineRegular, IconCodeOutlineRegular, IconEditOutlineRegular, IconSearchOutlineRegular, IconSparkleRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ToolCallOwnerProps, ToolTreeProps } from '../../contract/slots.ts'
 import { readCardModel } from '../models/read-card-model.ts'
 import { diffCardModel } from '../models/diff-card-model.ts'

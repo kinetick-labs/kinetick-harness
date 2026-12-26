@@ -15,18 +15,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import {
-  parseTunnelWorkerEvent,
-  type TunnelShareSpec,
-  type TunnelRegistrationToken,
-  type TunnelWorkerCommand,
-  type TunnelWorkerEvent,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import {
-  RELAY_TRANSIENT_ATTEMPT_LIMIT,
-  RELAY_TRANSIENT_WINDOW_MS,
-  relayRefusal,
-} from '../src/owner-gateway/relay-refusal.ts'
+import { parseTunnelWorkerEvent, type TunnelShareSpec, type TunnelRegistrationToken, type TunnelWorkerCommand, type TunnelWorkerEvent } from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { RELAY_TRANSIENT_ATTEMPT_LIMIT, RELAY_TRANSIENT_WINDOW_MS, relayRefusal } from '../src/owner-gateway/relay-refusal.ts'
 import { RETRY_BACKOFF_MAX_MS } from '../src/owner-gateway/retry-backoff.ts'
 
 const workerEntry = fileURLToPath(new URL('../src/owner-gateway/cli.ts', import.meta.url))
@@ -45,7 +35,7 @@ async function fakeClockEntry(): Promise<{ readonly entry: string; readonly root
   // The entry outside the package is ESM only through this manifest.
   await writeFile(join(root, 'package.json'), JSON.stringify({ type: 'module' }))
   await writeFile(entry, [
-    'import { mock } from \'node:test\'',
+    'import {mock} from \'node:test\'',
     'mock.timers.enable({ apis: [\'setTimeout\', \'setInterval\', \'Date\'] })',
     // A command names a number here; the worker rejects the rest of it as owner input.
     'process.prependListener(\'message\', (value: unknown) => {',

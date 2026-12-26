@@ -4,21 +4,7 @@ import { existsSync } from 'node:fs'
 import { lstat, readFile, readdir, realpath } from 'node:fs/promises'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { expect, it } from 'vitest'
-import {
-  assertSessionFixtureVersion,
-  assertUniqueSnapshotContents,
-  captureExpectedWorkspaceSnapshot,
-  EMPTY_WORKSPACE_MARKER,
-  parseSnapshotManifest,
-  parseSessionFixtureName,
-  redactSessionSnapshotIds,
-  scrubSystemPrompts,
-  scrubToolSchemas,
-  sessionFixtureFiles,
-  sessionFixtureNames,
-  type NamedSnapshotContent,
-  type SnapshotManifest,
-} from '@kinetick-labs/kh-session-snapshot'
+import { assertSessionFixtureVersion, assertUniqueSnapshotContents, captureExpectedWorkspaceSnapshot, EMPTY_WORKSPACE_MARKER, parseSnapshotManifest, parseSessionFixtureName, redactSessionSnapshotIds, scrubSystemPrompts, scrubToolSchemas, sessionFixtureFiles, sessionFixtureNames, type NamedSnapshotContent, type SnapshotManifest } from '@kinetick-labs/kh-session-snapshot'
 import { assertSnapshotCorpusPolicy } from './session-snapshot-corpus-policy.ts'
 
 const repoRoot = resolve(import.meta.dirname, '..')

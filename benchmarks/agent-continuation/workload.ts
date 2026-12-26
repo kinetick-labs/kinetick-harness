@@ -1,12 +1,12 @@
 /** Reviewed synthetic tool history shared by continuation and child-catalog measurements. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { createUnpublishedSession } from '@kinetick-labs/kh-agent-loop-testkit'
-import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
-import { brandString } from '@kinetick-labs/kh-brand'
+import {createUnpublishedSession} from '@kinetick-labs/kh-agent-loop-testkit'
+import {AssistantStreamAccumulator} from '@kinetick-labs/kh-llm/assistant-stream'
+import {brandString} from '@kinetick-labs/kh-brand'
 import type { MessageId, ToolCallId } from '@kinetick-labs/kh-llm'
 import type { ContentBlock, StreamChunk } from '@kinetick-labs/kh-llm'
-import { type SessionId } from '@kinetick-labs/kh-session'
+import {type SessionId} from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 
 /** Workload dimensions, independent of environment and recorded user material. */

@@ -7,11 +7,7 @@
  * is what lets a check pin it: every parameter here is read by a peer this repository does not build.
  */
 
-import {
-  LIVESHARE_CAPABILITIES,
-  LIVESHARE_PROTOCOL_VERSION,
-  type TunnelShareSpec,
-} from '@kinetick-labs/kh-experimental-liveshare-protocol'
+import { LIVESHARE_CAPABILITIES, LIVESHARE_PROTOCOL_VERSION, type TunnelShareSpec } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { relayEndpoint } from '../host/relay-url.ts'
 
 /**

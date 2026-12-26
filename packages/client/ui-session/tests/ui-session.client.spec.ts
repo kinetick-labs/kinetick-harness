@@ -14,11 +14,7 @@ import { StaticRemoteAccess } from '@kinetick-labs/kh-client-test-runtime'
 import type { HostObservable, RootStandardSourceContribution } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  apply,
-  type SessionPendingInteractionBase,
-  UiSession,
-} from '../src/client/index.ts'
+import { apply, type SessionPendingInteractionBase, UiSession } from '../src/client/index.ts'
 import { apply as nodeApply } from '../src/index.ts'
 
 interface SessionsBench {

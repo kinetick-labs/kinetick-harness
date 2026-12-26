@@ -5,19 +5,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context, type Fiber } from '@deepseek-ai/cordis'
 import { brandString } from '@kinetick-labs/kh-brand'
 import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
-import { createUserMessage, type ToolCallId, HarnessError , createMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage, type ToolCallId, HarnessError, createMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
 import { MAX_TIMER_DELAY_MS, TimeoutReason } from '@kinetick-labs/kh-timeout'
 import * as TimeoutPolicy from '@kinetick-labs/kh-tool-call-timeout-policy'
-import {
-  SESSION_FORMAT_VERSION,
-  type SessionId,
-  SessionSeq,
-  type Session,
-  type SessionEvent,
-  type SessionHeader,
-  type SessionId as SessionIdValue,
-} from '@kinetick-labs/kh-session'
+import { SESSION_FORMAT_VERSION, type SessionId, type SessionId as SessionIdValue, SessionSeq, type Session, type SessionEvent, type SessionHeader } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'

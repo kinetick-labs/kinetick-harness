@@ -7,9 +7,7 @@ import type { StreamChunk } from '@kinetick-labs/kh-llm'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/client'
 import { hasAssistantReplyContent } from '../contract/assistant-content.ts'
 import type { AssistantChatData, ChatNode, FinalAssistantChatData } from '../contract/chat-nodes.ts'
-import {
-  isSubagentDelegationTool, sameTurnProcessSpec, type TurnProcessSpec,
-} from '../contract/turn-process.ts'
+import { isSubagentDelegationTool, sameTurnProcessSpec, type TurnProcessSpec } from '../contract/turn-process.ts'
 import { CHAT_SYNTHETIC_SEQ_OFFSETS, chatNode } from './common.ts'
 import { toAssistantBlocks } from './event-projection.ts'
 

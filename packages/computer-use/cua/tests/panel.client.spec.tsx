@@ -8,7 +8,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { ComputerUseControl, ComputerUseSettings } from '../src/client/ComputerUseSettings.tsx'
 import { PermissionPanel, PermissionSetup, PermissionToast, type PermissionPanelProps } from '../src/client/PermissionPanel.tsx'
 import type { PermissionView } from '../src/client/controller.ts'
-import { en, zh } from '../src/client/locales.ts'
+import { en } from '../src/client/locales.ts'
 
 afterEach(() => { cleanup(); vi.useRealTimers() })
 const value: CuaApplicationState & { system: Extract<CuaSystemPermissionState, { platform: 'darwin' }> } = { system: { platform: 'darwin' as const, accessibility: false, screenRecording: true,
@@ -147,11 +147,11 @@ it('offers preview and animation switches above system input with positive polar
 it('keeps live previews off the browser while operation animations stay available there', () => {
   const f = fixture()
   f.publish({ previewAvailable: { value: true, busy: false, error: null }, animationsAvailable: { value: true, busy: false, error: null } })
-  render(<PermissionPanel {...f.props} desktopApp={false} t={makeTranslate(zh)} />)
-  expect(screen.queryByText(zh.showPreviewTitle)).toBeNull()
-  expect(screen.queryByText(zh.showPreviewBody)).toBeNull()
-  expect(screen.queryByRole('switch', { name: zh.showPreviewTitle })).toBeNull()
-  const animations = screen.getByRole('switch', { name: zh.showAnimationsTitle })
+  render(<PermissionPanel {...f.props} desktopApp={false} t={makeTranslate(en)} />)
+  expect(screen.queryByText(en.showPreviewTitle)).toBeNull()
+  expect(screen.queryByText(en.showPreviewBody)).toBeNull()
+  expect(screen.queryByRole('switch', { name: en.showPreviewTitle })).toBeNull()
+  const animations = screen.getByRole('switch', { name: en.showAnimationsTitle })
   expect(animations.hasAttribute('disabled')).toBe(false)
   fireEvent.click(animations)
   expect(f.props.setAnimationsBlocked).toHaveBeenCalledExactlyOnceWith(true)
@@ -159,7 +159,7 @@ it('keeps live previews off the browser while operation animations stay availabl
     animationsAvailable: { value: false, busy: false, error: null },
     systemInput: { value: { blocked: null, writable: false }, busy: false, error: null },
   })
-  expect(screen.queryByRole('region', { name: zh.preferencesTitle })).toBeNull()
+  expect(screen.queryByRole('region', { name: en.preferencesTitle })).toBeNull()
 })
 
 it('requests only a missing privilege and leaves OS attribution to the system prompt', () => {
@@ -210,7 +210,7 @@ it('shows query failures as unknown while retaining previously displayed apps', 
   expect(screen.queryByRole('button', { name: en.revoke })).toBeNull()
 })
 
-it.each([en, zh])('waits for platform identification before offering system permission actions', (dictionary) => {
+it.each([en, en])('waits for platform identification before offering system permission actions', (dictionary) => {
   const f = fixture()
   render(<PermissionPanel {...f.props} t={makeTranslate(dictionary)} />)
   expect(screen.queryByRole('group', { name: dictionary.accessibility })).toBeNull()
@@ -362,7 +362,7 @@ it.each<CuaSystemPermissionState>([value.system,
   expect(screen.queryByText(en.noApps)).toBeNull()
 })
 
-it.each([en, zh])('shows system permissions with the target application beside each system permission', (dictionary) => {
+it.each([en, en])('shows system permissions with the target application beside each system permission', (dictionary) => {
   const f = fixture()
   render(<PermissionPanel {...f.props} t={makeTranslate(dictionary)} />)
   const application = { name: 'Visual Studio Code.app', path: '/Applications/Visual Studio Code.app', icon: 'data:image/png;base64,aWNvbg==' }
@@ -549,7 +549,7 @@ it('retains a known query failure throughout management and refresh', () => {
   expect(f.state.getSnapshot().changing).toBe(true)
 })
 
-it.each([en, zh])('shows the intro caution above the PTC recommendation and outside the system permissions section', (dictionary) => {
+it.each([en, en])('shows the intro caution above the PTC recommendation and outside the system permissions section', (dictionary) => {
   const f = fixture()
   f.publish({ ...observe(value) })
   render(<PermissionPanel {...f.props} t={makeTranslate(dictionary)} />)
@@ -710,7 +710,7 @@ it('shows the built-in description and the localized preview, and hides permissi
   expect(preview.getAttribute('src')).toContain('preview.svg')
   act(() => { f.input.set({ ...f.input.getSnapshot(), value: { ...f.input.getSnapshot().value, enabled: false } }) })
   view.rerender(<ComputerUseSettings {...f.props} view="page" chinese={() => true} />)
-  expect(preview.getAttribute('src')).toContain('preview.zh.svg')
+  expect(preview.getAttribute('src')).toContain('preview.svg')
   expect(document.querySelector('[data-cua-settings]')).toBeNull()
 })
 

@@ -2,7 +2,7 @@
 /** Inspector bottom-panel tabs, lifetime, and shortcuts through the production slot renderer. */
 import { afterEach, expect, it, vi } from 'vitest'
 import { act } from '@testing-library/react'
-import { addZhTestLocale, SlotTestRuntime, syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
+import { SlotTestRuntime, syncedConfig } from '@kinetick-labs/kh-client-test-runtime'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import type { InjectFace } from '@kinetick-labs/kh-client-ui-slots/client'
 import ShortcutsService from '@kinetick-labs/kh-client-shortcuts/client'
@@ -47,7 +47,7 @@ async function setup() {
   const runtime = await SlotTestRuntime.create()
   runtimes.push(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
-  addZhTestLocale(locale)
+  locale.addLanguage({ id: 'ja', label: '日本語', fallback: 'en' })
   runtime.ctx.provide('locale', locale)
   runtime.slots.installLocale(locale)
   locale.setLocale('en')
@@ -206,16 +206,16 @@ it('resolves contributed labels reactively across locale changes', async () => {
   const { runtime, locale, body } = await setup()
   act(() => {
     locale.register('mockTabLabels', 'en', { title: 'Extra tab' })
-    locale.register('mockTabLabels', 'zh', { title: '额外标签' })
+    locale.register('mockTabLabels', 'ja', { title: '追加タブ' })
   })
   const t = locale.bind('mockTabLabels')
   await addTab(runtime, { id: 'extra', label: () => t('title') })
   press()
   expect(body.view.getByRole('tab', { name: 'Extra tab' })).toBeTruthy()
-  act(() => { locale.setLocale('zh') })
-  expect(body.view.getByRole('tab', { name: '额外标签' })).toBeTruthy()
-  expect(body.view.getByRole('tab', { name: 'NodeJS 诊断' })).toBeTruthy()
-  expect(body.view.getByRole('button', { name: '收起' })).toBeTruthy()
+  act(() => { locale.setLocale('ja') })
+  expect(body.view.getByRole('tab', { name: '追加タブ' })).toBeTruthy()
+  expect(body.view.getByRole('tab', { name: 'NodeJS インスペクター' })).toBeTruthy()
+  expect(body.view.getByRole('button', { name: '折りたたむ' })).toBeTruthy()
 })
 
 it('resizes with the owned pointer, bounds the height, and retains it across collapse', async () => {
@@ -330,9 +330,9 @@ it('keeps modal arbitration and updates locale without replacing the iframe', as
   } finally { modal.remove() }
   press()
   const frame = body.view.getByTitle('NodeJS inspector')
-  act(() => { locale.setLocale('zh') })
-  expect(body.view.getByTitle('NodeJS 诊断')).toBe(frame)
-  act(() => { body.view.getByRole('button', { name: '收起' }).click() })
+  act(() => { locale.setLocale('ja') })
+  expect(body.view.getByTitle('NodeJS インスペクター')).toBe(frame)
+  act(() => { body.view.getByRole('button', { name: '折りたたむ' }).click() })
   expect(body.container.querySelector('section')?.hidden).toBe(true)
 })
 
@@ -346,10 +346,10 @@ it('contains a contributed tab failure with a localized retry fallback', async (
   expect(body.view.getByText('This tab failed to render.')).toBeTruthy()
   expect(body.view.getByRole('tab', { name: 'Flaky tab' }).getAttribute('aria-selected')).toBe('true')
   expect(consoleError).toHaveBeenCalled()
-  act(() => { locale.setLocale('zh') })
-  expect(body.view.getByText('此标签页渲染失败')).toBeTruthy()
+  act(() => { locale.setLocale('ja') })
+  expect(body.view.getByText('このタブを表示できませんでした')).toBeTruthy()
   fail = false
-  await act(async () => { body.view.getByRole('button', { name: '重试' }).click() })
+  await act(async () => { body.view.getByRole('button', { name: '再試行' }).click() })
   expect(body.view.getByText('Recovered body')).toBeTruthy()
   expect(body.view.getByRole('tab', { name: 'Flaky tab' }).getAttribute('aria-selected')).toBe('true')
 })

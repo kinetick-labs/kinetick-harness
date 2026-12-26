@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ContentBlock } from '@kinetick-labs/kh-llm/types'
-import {
-  contextForm, contextProducer, displayFailure, emptyAssistantBlock, isTokenDelta,
-  toAssistantBlock, toAssistantBlocks,
-} from '../src/client/trajectory-event-projection.ts'
+import { contextForm, contextProducer, displayFailure, emptyAssistantBlock, isTokenDelta, toAssistantBlock, toAssistantBlocks } from '../src/client/trajectory-event-projection.ts'
 
 describe('Trajectory event projection', () => {
   it('projects known, unknown, and unreadable context sources', () => {

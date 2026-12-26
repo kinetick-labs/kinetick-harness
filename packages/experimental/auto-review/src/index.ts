@@ -19,26 +19,13 @@ import type {} from '@kinetick-labs/kh-working-directory'
 import { Context, FiberState } from '@deepseek-ai/cordis'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type {} from '@kinetick-labs/kh-agent-instructions'
-import {
-  BlockAssembler,
-  type ContentBlock,
-  type GenerateOptions,
-  type MessageSource,
-  type RequestMessage,
-  type StreamChunk,
-  type ToolCallId,
-  type ToolSchema,
-} from '@kinetick-labs/kh-llm'
+import { BlockAssembler, type ContentBlock, type GenerateOptions, type MessageSource, type RequestMessage, type StreamChunk, type ToolCallId, type ToolSchema } from '@kinetick-labs/kh-llm'
 import { deepFreeze } from '@kinetick-labs/kh-util-values'
 import { AUTO_PRESET } from '@kinetick-labs/kh-permission-presets'
 import type { Session, SessionEvent } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-subagent'
 import type {} from '@kinetick-labs/kh-user-approval'
-import {
-  RUN_CODE_NAME,
-  type PreToolDecision,
-  type ToolExecution,
-} from '@kinetick-labs/kh-tools'
+import { RUN_CODE_NAME, type PreToolDecision, type ToolExecution } from '@kinetick-labs/kh-tools'
 import { deniedDisplayReason } from './locales.ts'
 
 /** Structured error name persisted for every final reviewer denial. */

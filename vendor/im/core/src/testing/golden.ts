@@ -10,8 +10,8 @@
  * not with a mystery diff.
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {dirname, resolve} from 'node:path'
 
 export interface GoldenOptions {
   /** Directory holding `<name>.json`; default `<cwd>/tests/goldens`. */

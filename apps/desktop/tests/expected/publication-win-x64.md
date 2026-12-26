@@ -1,48 +1,48 @@
 
-## 发布前确认
+## Pre-release checklist
 
-核对以下信息后，点击 **Review deployments**，选择 <code>desktop-test</code> 并点击 **Approve and deploy**；信息有误请点击 **Reject**。
+After verifying the following information, Click **Review deployments**, select <code>desktop-test</code> and Click **Approve and deploy**; if the information is incorrect, Click **Reject**.
 
-| 项目 | 发布信息 |
+| Project | Release info |
 | --- | --- |
-| 发布环境 | <code>test</code> |
-| 版本号 | <code>1.0.0</code> |
-| 包内渠道标记 | <code>nightly</code> |
-| 发布目标渠道 | <code>nightly</code> |
-| 更新灰度比例 | 全量（未设置） |
-| 平台 | <code>win-x64</code> |
-| 测试 release ID | <code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>测试下载路径的随机前缀，用于降低地址被猜到的可能性；连续升级测试需使用相同值。 |
-| 下载地址预览 | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe</a><br>发布后的目标地址，审批前不保证可下载。 |
-| 升级 YAML | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml</a><br>本次发布将更新此文件；审批前可能不存在或仍指向旧版本。 |
-| 打包来源 | <a href="https&#58;//github.com/owner/repo/actions/runs/10/attempts/2">查看打包运行 #10 · 第 2 次尝试</a><br>源码：<code>master @ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code><br>打包机器：<code>fixture-runner</code> |
-| 签名与公证 | EXE 签名校验通过 |
-| Git tag | 不创建（test 环境） |
+| publishEnvironment | <code>test</code> |
+| Versionnumber | <code>1.0.0</code> |
+| Channel markers within package | <code>nightly</code> |
+| publishGoalchannel | <code>nightly</code> |
+| Rollout percentage | Full (Not set） |
+| Platform | <code>win-x64</code> |
+| Tests release ID | <code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Random prefix for TestsDownload path to reduce the likelihood of Low address being guessed; use the same Value for continuous Tests upgrades. |
+| DownloadaddressPreview | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。 |
+| upgrade YAML | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。 |
+| packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/10/attempts/2">InspectpackageRun #10 · the 2 time attempt</a><br>source code:<code>master @ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code><br>Packaging machine:<code>fixture-runner</code> |
+| signature and notarization | EXE signature verificationPassed |
+| Git tag | Do not Create (test Environment) |
 
-### 批准后将执行
+### Approvewill execute afterlines
 
-1. 重新校验产物与发布目标；若与审批摘要不一致则停止。
-2. 逐个所选渠道独立加锁，上传缺少的文件并跳过内容一致的已有文件；发现内容冲突则停止。
-3. 更新上述升级 YAML，并按单渠道保存独立发布记录。
+1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.
+2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.
+3. Update the above upgrade YAML and save independent release records per single channel.
 
-**本次只发布 test，不修改 production。**
+**This release is for test only, production won’t be modified.**
 
 <details>
-<summary>技术详情与文件清单</summary>
+<summary>Technical Details and File List</summary>
 
-COS 存储桶：<code>fixture-1250000000</code>
+COS Bucket:<code>fixture-1250000000</code>
 
-release ID 取自原打包产物清单。打包时优先使用表单 `test_release_id`；留空则使用机器 `presets/test.env` 中的 `DOWNLOAD_TEST_RELEASE_ID`。发布时不重新选择。
+release ID is taken from the original packaged artifact list. The packaging hour prioritizes using the form `test_release_id`; if left empty, it uses the machine `presets/test.env` Medium’s `DOWNLOAD_TEST_RELEASE_ID`. The release hour does not choose again.
 
-审批摘要 SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
+ApprovalSummary SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
 
-共 3 个文件；大小及 SHA-256 对应实际上传字节，包括更新后的 YAML 内容。
+Shared 3 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。
 
-| 文件 | 大小 | SHA-256 |
+| file | Size | SHA-256 |
 | --- | --- | --- |
-| <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe">kinetick-harness-1.0.0-win-x64.exe</a> | 23 字节 | <code>7039e7b3e00d39fbfb2948ba31b6216ac9ffff01b4117a1cec08025255d9ad10</code> |
-| <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe.blockmap">kinetick-harness-1.0.0-win-x64.exe.blockmap</a> | 16 字节 | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
-| <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">nightly.yml</a> | 272 字节 | <code>faccf50f8398d6781568114dda9a678751e4c01044dd9424d00237c69e58cb59</code> |
+| <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe">kinetick-harness-1.0.0-win-x64.exe</a> | 23 Byte | <code>7039e7b3e00d39fbfb2948ba31b6216ac9ffff01b4117a1cec08025255d9ad10</code> |
+| <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe.blockmap">kinetick-harness-1.0.0-win-x64.exe.blockmap</a> | 16 Byte | <code>4fd6c7d73e713d7f54f173dfc845d046d267f9e62c80a92670b0696131bfb74a</code> |
+| <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">nightly.yml</a> | 271 Byte | <code>45f83a2236a5ee5451684f45a64c9ef0d71dc6a50cbf7439746d6c0c90951c05</code> |
 
 </details>
 
-若仓库为公开仓库，此摘要中的下载路径及 test 发布的 release ID 也会公开。随机前缀不能替代访问鉴权。
+If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.

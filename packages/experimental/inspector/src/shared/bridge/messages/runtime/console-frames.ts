@@ -5,11 +5,7 @@ import { isPlainObject } from '../../../json.ts'
 import type { RuntimeConsoleBackendEvent, RuntimeConsoleType } from '../../../cdp/index.ts'
 import { exactKeys, exactObject, wireId } from '../../../validation.ts'
 import { INSPECTOR_PROTOCOL_VERSION } from '../../version.ts'
-import {
-  parseClientRuntimeExceptionDetails,
-  parseClientRuntimeRemoteObject,
-  parseClientRuntimeStackTrace,
-} from './value-codec.ts'
+import { parseClientRuntimeExceptionDetails, parseClientRuntimeRemoteObject, parseClientRuntimeStackTrace } from './value-codec.ts'
 
 /** Source capability that permits Client Console event forwarding. */
 export interface ClientConsoleCapability {

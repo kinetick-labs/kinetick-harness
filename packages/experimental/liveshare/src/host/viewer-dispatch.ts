@@ -9,14 +9,7 @@
 
 import type { ShareRpcActor } from '@kinetick-labs/kh-experimental-liveshare-protocol'
 import { identityKeyOf } from '@kinetick-labs/kh-experimental-liveshare-protocol'
-import {
-  VIEWER_IMAGE_ENDPOINT,
-  viewerReadOnlyAnswer,
-  viewerRequestTarget,
-  type ViewerAnswer,
-  type ViewerAssetBody,
-  type ViewerRequest,
-} from '../viewer-channel.ts'
+import { VIEWER_IMAGE_ENDPOINT, viewerReadOnlyAnswer, viewerRequestTarget, type ViewerAnswer, type ViewerAssetBody, type ViewerRequest } from '../viewer-channel.ts'
 import { STREAM_BATCH_MAX, STREAM_BATCH_WINDOW_MS, STREAM_POLL_HOLD_MS, STREAM_POLL_SLACK_MS } from '../read-budgets.ts'
 import type { ViewerReadDeps } from './viewer-read.ts'
 import type { OpenStream, ViewerLifecycle } from './viewer-lifecycle.ts'

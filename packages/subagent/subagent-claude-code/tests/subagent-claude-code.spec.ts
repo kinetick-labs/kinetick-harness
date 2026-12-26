@@ -16,15 +16,7 @@ import type {
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { parseEntryYaml } from '@deepseek-ai/cordis-plugin-include'
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  type Mock,
-  vi,
-} from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type { ContentBlock } from '@kinetick-labs/kh-llm'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
@@ -38,22 +30,8 @@ import type {
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 import * as claudeCode from '../src/index.ts'
-import {
-  claudeSpawnSpec,
-  ManagedClaudeCodeProcess,
-  sdkEnvironmentOverlay,
-} from '../src/process.ts'
-import {
-  CLAUDE_CODE_PERMISSION_MODES,
-  DEFAULT_CLAUDE_CODE_PERMISSION_MODE,
-  claudeQueryOptions,
-  consumeClaudeQuery,
-  disposeClaudeCodeChild,
-  startClaudeCodeRun,
-  successfulResult,
-  textTask,
-  type ClaudeCodeRunSpec,
-} from '../src/run.ts'
+import { claudeSpawnSpec, ManagedClaudeCodeProcess, sdkEnvironmentOverlay } from '../src/process.ts'
+import { CLAUDE_CODE_PERMISSION_MODES, DEFAULT_CLAUDE_CODE_PERMISSION_MODE, claudeQueryOptions, consumeClaudeQuery, disposeClaudeCodeChild, startClaudeCodeRun, successfulResult, textTask, type ClaudeCodeRunSpec } from '../src/run.ts'
 
 type QueryFactory = (params: {
   prompt: string

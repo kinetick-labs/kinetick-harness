@@ -19,9 +19,7 @@ import type {
   OwnerIdentityStatus, OwnerRelayState, RelayConnectivityView,
 } from '../src/share-api-types.ts'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'
-import {
-  accepted, DOUBLE_RELAY, ownerSharesDouble, requestOf, type OwnerSharesDouble,
-} from './owner-shares-double.client.ts'
+import { accepted, DOUBLE_RELAY, ownerSharesDouble, requestOf, type OwnerSharesDouble } from './owner-shares-double.client.ts'
 
 afterEach(() => {
   cleanup()

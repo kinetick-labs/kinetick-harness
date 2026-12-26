@@ -1,13 +1,6 @@
 import { join, resolve, sep } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  desktopTargetBuildPaths,
-  desktopTargetPlatform,
-  developmentRuntimeDirectory,
-  resolveDesktopBuildTarget,
-  resolveDesktopPackagingTarget,
-  resolveDesktopTargetBuildPaths,
-} from '../scripts/desktop-build-paths.mjs'
+import { desktopTargetBuildPaths, desktopTargetPlatform, developmentRuntimeDirectory, resolveDesktopBuildTarget, resolveDesktopPackagingTarget, resolveDesktopTargetBuildPaths } from '../scripts/desktop-build-paths.mjs'
 
 describe('desktop build paths', () => {
   it('isolates every mutable build directory by complete target', () => {

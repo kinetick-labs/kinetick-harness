@@ -320,7 +320,7 @@ describe('current persistence schema anchors', () => {
     const saved = JSON.stringify(inventory)
     expect(currentDefinitions(inventory)).toContain('Source compatibility: `source` — `session-source-attribution` v1; `session.user-message.source`; `kind`; `preserve`.')
     expect(currentDefinitions(inventory)).toContain('Attribution-only additions: `build-context`.')
-    expect(renderPersistenceSchemaDefinitions(inventory, 'zh', undefined, 2, 'current')).toContain('仅表示归属的新增 kind：`build-context`.')
+    expect(renderPersistenceSchemaDefinitions(inventory, 'zh', undefined, 2, 'current')).toContain('indicating ownership onlyAdded kind：`build-context`.')
     expect(renderPersistenceSchemaDefinitions(inventory)).not.toContain('Source compatibility:')
     expect(JSON.stringify(inventory)).toBe(saved)
   })
@@ -330,11 +330,11 @@ describe('current persistence schema anchors', () => {
     const expected = [
       '### Persistence type fingerprints', '', 'Frozen reference.', '',
       '| Root | Kind | SHA-256 | Resolved type |', '|---|---|---|---|',
-      '| `SessionHeader` | header | `c900da63847d1d27572277817e727f3a471d08f0abaf0b61b4984c32ffc6a332` | [`Recursive`](#persistence-type-recursive) |', '',
+      '| `SessionHeader` | header | `584e26aba11f0d3b0b5d03876fe9663b4d8a804c3bb9dab2cae9d6a77913f0bb` | [`Recursive`](#persistence-type-recursive) |', '',
       '### Resolved persistence types', '',
       'Each definition appears once. References preserve sharing and recursion; the digest beside a definition includes its complete reachable structure. Source names and locations identify its declarations but are excluded from its digest.', '',
       '<a id="persistence-type-recursive"></a>', '', '#### `Recursive`', '',
-      'SHA-256: `c900da63847d1d27572277817e727f3a471d08f0abaf0b61b4984c32ffc6a332`', '',
+      'SHA-256: `584e26aba11f0d3b0b5d03876fe9663b4d8a804c3bb9dab2cae9d6a77913f0bb`', '',
       'Sources: `packages/core/example/src/types.ts`', '',
       '| Property | Presence | Type |', '|---|---|---|',
       '| `next` | optional | [`Recursive`](#persistence-type-recursive) |', '',

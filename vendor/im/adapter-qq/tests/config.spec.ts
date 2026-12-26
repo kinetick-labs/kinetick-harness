@@ -1,16 +1,8 @@
 /**
  * Adapter configuration defaults and the two explicit decisions: `transport` and `seqBase`.
  */
-import { describe, expect, it } from 'vitest'
-import {
-  Config,
-  DEFAULT_BASE_URL,
-  DEFAULT_INTENTS,
-  DEFAULT_TOKEN_URL,
-  Intents,
-  resolveBaseUrl,
-  type QQConfig,
-} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
+import {describe, expect, it} from 'vitest'
+import {Config, DEFAULT_BASE_URL, DEFAULT_INTENTS, DEFAULT_TOKEN_URL, Intents, resolveBaseUrl, type QQConfig} from '@deepseek-ai/cordis-plugin-im-adapter-qq'
 
 /** Parse like the loader does: the schema accepts raw user input. */
 function parse(input: Record<string, unknown>): QQConfig {

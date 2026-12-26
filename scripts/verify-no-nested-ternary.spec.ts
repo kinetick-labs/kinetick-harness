@@ -2,12 +2,7 @@ import { readFileSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createInventoryRepo, gitFixture as git, removeInventoryRepos, writeFixture as write } from './baseline-inventory.fixture.ts'
-import {
-  countNestedConditionals,
-  findNestedConditionals,
-  scanNestedConditionals,
-  verifyNoNestedConditionals,
-} from './verify-no-nested-ternary.ts'
+import { countNestedConditionals, findNestedConditionals, scanNestedConditionals, verifyNoNestedConditionals } from './verify-no-nested-ternary.ts'
 
 const baselinePath = 'scripts/no-nested-ternary.baseline.json'
 const sourcePath = 'packages/example/src/index.ts'

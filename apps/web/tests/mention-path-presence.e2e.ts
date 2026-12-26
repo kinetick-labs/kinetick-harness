@@ -4,16 +4,13 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed } from 'vitest'
-import {
-  captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, readPersistedEvents,
-  watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/mention-path-presence', import.meta.url))
 const FIXTURE = join(DIR, 'session.v4.jsonl')
 const MODE = webSnapshotMode()
-const PROMPT = '@ceshi @随便写点文字 @LICENSE @docs/ mail@host'
+const PROMPT = '@ceshi @write something casually @LICENSE @docs/ mail@host'
 
 describe.skipIf(MODE === 'record')('web e2e: mention path presence', () => {
   let scaffold: WebScaffold
@@ -69,7 +66,7 @@ describe.skipIf(MODE === 'record')('web e2e: mention path presence', () => {
       // the Host's `workspaceFiles/stat` answer for its path.
       await bubble.waitFor()
       await expect.poll(() => bubble.locator('[data-ref-chip]').allTextContents(), { timeout: 10_000 }).toEqual(['LICENSE', 'docs'])
-      expect(await bubble.textContent()).toContain('@ceshi @随便写点文字 ')
+      expect(await bubble.textContent()).toContain('@ceshi @write something casually ')
       expect(await bubble.textContent()).toContain(' mail@host')
       await bubble.getByRole('button', { name: 'LICENSE', exact: true }).click()
       await page.getByText('Reference fixture license.', { exact: true }).waitFor()

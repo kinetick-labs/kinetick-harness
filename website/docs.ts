@@ -112,7 +112,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/index.md',
     route: 'guide/quickstart.md',
-    label: { root: '使用 Web UI', en: 'Use the Web UI' },
+    label: { root: 'Use Web UI', en: 'Use the Web UI' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 1,
@@ -121,7 +121,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/providers.md',
     route: 'guide/providers.md',
-    label: { root: '配置模型', en: 'Configure models' },
+    label: { root: 'ConfigurationModel', en: 'Configure models' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 2,
@@ -129,7 +129,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/network-proxy.md',
     route: 'guide/network-proxy.md',
-    label: { root: '网络代理', en: 'Network proxy' },
+    label: { root: 'Networkproxy', en: 'Network proxy' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 3,
@@ -137,7 +137,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/public-deployments.md',
     route: 'guide/public-deployments.md',
-    label: { root: '公开部署', en: 'Public deployments' },
+    label: { root: 'Public deployment', en: 'Public deployments' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 4,
@@ -145,7 +145,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/privacy.md',
     route: 'guide/privacy.md',
-    label: { root: '数据与网络', en: 'Data and network' },
+    label: { root: 'DataandNetwork', en: 'Data and network' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 5,
@@ -161,7 +161,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/github-review.md',
     route: 'guide/github-review.md',
-    label: { root: 'GitHub 评审会话', en: 'GitHub review sessions' },
+    label: { root: 'GitHub ReviewSessions', en: 'GitHub review sessions' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Automation', en: 'Automation' },
     order: 1,
@@ -169,7 +169,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/schedule.md',
     route: 'guide/schedule.md',
-    label: { root: '会话内提醒', en: 'Session reminders' },
+    label: { root: 'SessionsInternal reminder', en: 'Session reminders' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Automation', en: 'Automation' },
     order: 2,
@@ -177,7 +177,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/mcp-memory.md',
     route: 'guide/mcp-memory.md',
-    label: { root: '记忆 MCP', en: 'Memory MCP' },
+    label: { root: 'Memory MCP', en: 'Memory MCP' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Integrations', en: 'Integrations' },
     order: 1,
@@ -188,7 +188,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/index.md',
     route: 'develop/basic/index.md',
-    label: { root: '第一个 Harness 插件', en: 'Your first Harness plugin' },
+    label: { root: 'theMonone Harness Plugin', en: 'Your first Harness plugin' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 1,
@@ -197,7 +197,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/tool.md',
     route: 'develop/basic/tool.md',
-    label: { root: '开发一个 Tool', en: 'Build a tool' },
+    label: { root: 'developmentMonone Tool', en: 'Build a tool' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 2,
@@ -205,7 +205,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/config.md',
     route: 'develop/basic/config.md',
-    label: { root: '插件配置', en: 'Plugin configuration' },
+    label: { root: 'PluginConfiguration', en: 'Plugin configuration' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 3,
@@ -213,7 +213,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/basic/publish.md',
     route: 'develop/basic/publish.md',
-    label: { root: '打包与安装插件', en: 'Package and install' },
+    label: { root: 'packaging andInstall plugin', en: 'Package and install' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Basics', en: 'Basics' },
     order: 4,
@@ -221,7 +221,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/framework/index.md',
     route: 'develop/framework/index.md',
-    label: { root: '插件与生命周期', en: 'Plugin lifecycle' },
+    label: { root: 'Pluginand lifecycle', en: 'Plugin lifecycle' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Framework', en: 'Framework' },
     order: 1,
@@ -230,7 +230,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/framework/service.md',
     route: 'develop/framework/service.md',
-    label: { root: '服务与依赖', en: 'Services and dependencies' },
+    label: { root: 'Serviceand dependencies', en: 'Services and dependencies' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Framework', en: 'Framework' },
     order: 2,
@@ -238,7 +238,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/framework/events.md',
     route: 'develop/framework/events.md',
-    label: { root: '事件系统', en: 'Event system' },
+    label: { root: 'eventSYSTEM', en: 'Event system' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Framework', en: 'Framework' },
     order: 3,
@@ -246,7 +246,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/practice/index.md',
     route: 'develop/practice/index.md',
-    label: { root: '能力的三层拆分', en: 'Capability layering' },
+    label: { root: 'of abilityWedLayer splitMinute', en: 'Capability layering' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Practice', en: 'Practice' },
     order: 1,
@@ -255,7 +255,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/practice/llm-adapter.md',
     route: 'develop/practice/llm-adapter.md',
-    label: { root: 'LLM 适配器', en: 'LLM adapter' },
+    label: { root: 'LLM adapter', en: 'LLM adapter' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Practice', en: 'Practice' },
     order: 2,
@@ -263,7 +263,7 @@ const develop = pairedPages([
   {
     source: 'docs/user/develop/practice/dynamic-cordis.md',
     route: 'develop/practice/dynamic-cordis.md',
-    label: { root: '持久化 Harness 插件', en: 'Persistent Harness plugins' },
+    label: { root: 'Persist Harness Plugin', en: 'Persistent Harness plugins' },
     sidebar: { root: 'en-develop', en: 'en-develop' },
     section: { root: 'Practice', en: 'Practice' },
     order: 3,
@@ -271,14 +271,14 @@ const develop = pairedPages([
 ])
 
 const cordisTutorial = pairedPages(([
-  ['index.md', '总览', 'Overview'],
-  ['01-first-plugin.md', '1. 第一个插件', '1. Your first plugin'],
-  ['02-lifecycle-and-effects.md', '2. 生命周期与副作用', '2. Lifecycle and effects'],
-  ['03-services.md', '3. 服务', '3. Services'],
-  ['04-events.md', '4. 事件', '4. Events'],
-  ['05-config.md', '5. 配置', '5. Configuration'],
-  ['06-composition-and-hmr.md', '6. 组合与热重载', '6. Composition and HMR'],
-  ['07-into-the-harness.md', '7. 进入 Harness', '7. Into the harness'],
+  ['index.md', 'overview', 'Overview'],
+  ['01-first-plugin.md', '1. theMononePlugin', '1. Your first plugin'],
+  ['02-lifecycle-and-effects.md', '2. Lifecycle and side effects', '2. Lifecycle and effects'],
+  ['03-services.md', '3. Service', '3. Services'],
+  ['04-events.md', '4. event', '4. Events'],
+  ['05-config.md', '5. Configuration', '5. Configuration'],
+  ['06-composition-and-hmr.md', '6. Composition and hot reload', '6. Composition and HMR'],
+  ['07-into-the-harness.md', '7. enter Harness', '7. Into the harness'],
 ] as const).map(([file, rootLabel, enLabel], order): PairedPage => ({
   source: `docs/cordis-tutorial/${file}`,
   route: `develop/cordis-tutorial/${file}`,
@@ -293,7 +293,7 @@ const cordisPrimerReference = pairedPages([
   {
     source: 'docs/cordis-primer.md',
     route: 'reference/cordis-primer.md',
-    label: { root: 'Cordis 入门', en: 'Cordis primer' },
+    label: { root: 'Cordis Introductory', en: 'Cordis primer' },
     sidebar: { root: 'en-reference', en: 'en-reference' },
     section: { root: 'Concepts', en: 'Concepts' },
     order: 1,
@@ -306,65 +306,65 @@ const cordisPrimerReference = pairedPages([
  * the reference sidebar below the fold.
  */
 const subsystemGroups = [
-  ['总览', 'Overview', [
-    ['README.md', '子系统', 'Subsystems'],
+  ['overview', 'Overview', [
+    ['README.md', 'ChildSYSTEM', 'Subsystems'],
   ]],
-  ['内核与作用域', 'Core and scopes', [
-    ['core.md', '核心', 'Core'],
-    ['scope.md', '作用域', 'Scopes'],
+  ['Core andScope', 'Core and scopes', [
+    ['core.md', 'core', 'Core'],
+    ['scope.md', 'Scope', 'Scopes'],
   ]],
-  ['会话与持久化', 'Sessions and persistence', [
-    ['session.md', '会话', 'Sessions'],
-    ['session-query.md', '会话查询', 'Session query'],
-    ['session-reference.md', '会话引用', 'Session references'],
-    ['session-title.md', '会话标题', 'Session titles'],
-    ['session-projection.md', '会话投影', 'Session projections'],
-    ['persistence.md', '会话持久化', 'Session persistence'],
-    ['spill.md', 'Spill 存储', 'Spill storage'],
+  ['Sessionsand persistence', 'Sessions and persistence', [
+    ['session.md', 'Sessions', 'Sessions'],
+    ['session-query.md', 'SessionsQuery', 'Session query'],
+    ['session-reference.md', 'Sessionsquote', 'Session references'],
+    ['session-title.md', 'SessionsTitle', 'Session titles'],
+    ['session-projection.md', 'SessionsProject', 'Session projections'],
+    ['persistence.md', 'SessionsPersist', 'Session persistence'],
+    ['spill.md', 'Spill Storage', 'Spill storage'],
   ]],
-  ['模型与上下文', 'Model and context', [
-    ['llm-streaming.md', 'LLM 流式响应', 'LLM streaming'],
-    ['token-meter.md', 'Token 计量', 'Token metering'],
-    ['system-prompt.md', '系统提示词', 'System prompts'],
-    ['compaction.md', '上下文压缩', 'Compaction'],
+  ['ModelandContext', 'Model and context', [
+    ['llm-streaming.md', 'LLM streaming response', 'LLM streaming'],
+    ['token-meter.md', 'Token Measure', 'Token metering'],
+    ['system-prompt.md', 'System prompt', 'System prompts'],
+    ['compaction.md', 'ContextCompaction', 'Compaction'],
   ]],
-  ['执行与工具', 'Execution and tools', [
-    ['tools.md', '工具', 'Tools'],
-    ['shell.md', 'Bash 执行', 'Bash execution'],
-    ['subprocess.md', '子进程', 'Subprocesses'],
-    ['terminal.md', 'PTY 会话', 'PTY sessions'],
-    ['jobs.md', '后台任务', 'Background jobs'],
-    ['filesystem.md', '文件系统', 'Filesystem'],
-    ['lsp.md', 'LSP 导航', 'LSP navigation'],
-    ['ptc-runtime.md', 'PTC 运行时', 'PTC runtime'],
-    ['web.md', 'Web 访问', 'Web access'],
-    ['skills.md', '技能', 'Skills'],
-    ['workflow.md', '工作流', 'Workflows'],
-    ['subagent.md', '子智能体', 'Subagents'],
+  ['ExecutelinesandTool', 'Execution and tools', [
+    ['tools.md', 'Tool', 'Tools'],
+    ['shell.md', 'Bash Executelines', 'Bash execution'],
+    ['subprocess.md', 'Subprocess', 'Subprocesses'],
+    ['terminal.md', 'PTY Sessions', 'PTY sessions'],
+    ['jobs.md', 'Background job', 'Background jobs'],
+    ['filesystem.md', 'fileSYSTEM', 'Filesystem'],
+    ['lsp.md', 'LSP Navigation', 'LSP navigation'],
+    ['ptc-runtime.md', 'PTC RunHour', 'PTC runtime'],
+    ['web.md', 'Web Access', 'Web access'],
+    ['skills.md', 'Skills', 'Skills'],
+    ['workflow.md', 'Workflow', 'Workflows'],
+    ['subagent.md', 'Subagents', 'Subagents'],
   ]],
-  ['策略与交互', 'Policy and interaction', [
-    ['approval.md', '审批', 'Approvals'],
-    ['permission-presets.md', '权限预设', 'Permission presets'],
-    ['sandbox.md', '沙箱', 'Sandboxing'],
-    ['plan.md', '计划模式', 'Plan mode'],
-    ['user-questions.md', '用户交互', 'User interaction'],
-    ['commands.md', '命令', 'Human commands'],
-    ['goal.md', '目标', 'Goals'],
-    ['schedule.md', '定时提醒', 'Scheduled reminders'],
+  ['strategy and interaction', 'Policy and interaction', [
+    ['approval.md', 'Approval', 'Approvals'],
+    ['permission-presets.md', 'Permissionpreset', 'Permission presets'],
+    ['sandbox.md', 'Sandbox', 'Sandboxing'],
+    ['plan.md', 'Planmode', 'Plan mode'],
+    ['user-questions.md', 'Userinteraction', 'User interaction'],
+    ['commands.md', 'command', 'Human commands'],
+    ['goal.md', 'Goal', 'Goals'],
+    ['schedule.md', 'FixedHourRemind', 'Scheduled reminders'],
   ]],
-  ['平台与接入', 'Platform and access', [
-    ['web-server.md', 'HTTP 服务器', 'HTTP server'],
-    ['web-client.md', 'Web Client 架构', 'Web Client architecture'],
-    ['client-modules.md', '客户端模块', 'Client modules'],
-    ['slots.md', '客户端 Slots', 'Client slots'],
-    ['client-resources.md', '客户端资源', 'Client resources'],
-    ['sidebar-right.md', '右侧 Sidebar', 'Right Sidebar'],
-    ['conversation.md', 'Conversation 组装', 'Conversation assembly'],
+  ['Platformand access', 'Platform and access', [
+    ['web-server.md', 'HTTP Servicedevice', 'HTTP server'],
+    ['web-client.md', 'Web Client Architecture', 'Web Client architecture'],
+    ['client-modules.md', 'clientModule', 'Client modules'],
+    ['slots.md', 'client Slots', 'Client slots'],
+    ['client-resources.md', 'client resources', 'Client resources'],
+    ['sidebar-right.md', 'right side Sidebar', 'Right Sidebar'],
+    ['conversation.md', 'Conversation Assembly', 'Conversation assembly'],
     ['typert.md', 'Typert', 'Typert'],
-    ['storage.md', '存储', 'Storage'],
-    ['workspace.md', '工作区', 'Workspaces'],
-    ['settings.md', '用户设置', 'User settings'],
-    ['credentials.md', '用户凭据', 'User credentials'],
+    ['storage.md', 'Storage', 'Storage'],
+    ['workspace.md', 'Workspaces', 'Workspaces'],
+    ['settings.md', 'UserSettings', 'User settings'],
+    ['credentials.md', 'UserCredentials', 'User credentials'],
   ]],
 ] as const
 
@@ -386,7 +386,7 @@ const reference = [
   // `docs/deepseek-llm-api-wire-extensions.md` is a repository-only provider protocol reference.
   // Projected links intentionally resolve to its GitHub source instead of a public site route.
   ...pairedPages(([
-    ['docs/architecture.md', 'reference/index.md', '架构', 'Architecture', 0],
+    ['docs/architecture.md', 'reference/index.md', 'Architecture', 'Architecture', 0],
   ] as const).map(([source, route, rootLabel, enLabel, order]): PairedPage => ({
     source,
     route,
@@ -396,9 +396,9 @@ const reference = [
     order,
   }))),
   ...pairedPages(([
-    ['docs/capability-seams.md', 'reference/capability-seams.md', '能力服务', 'Capability services', 2],
-    ['docs/agent-lifecycle.md', 'reference/agent-lifecycle.md', 'Agent 生命周期', 'Agent lifecycle', 3],
-    ['docs/tool-execution-pipeline.md', 'reference/tool-execution-pipeline.md', 'Tool 执行', 'Tool execution', 4],
+    ['docs/capability-seams.md', 'reference/capability-seams.md', 'abilityService', 'Capability services', 2],
+    ['docs/agent-lifecycle.md', 'reference/agent-lifecycle.md', 'Agent Lifecycle', 'Agent lifecycle', 3],
+    ['docs/tool-execution-pipeline.md', 'reference/tool-execution-pipeline.md', 'Tool Executelines', 'Tool execution', 4],
     ['docs/api-gateway.md', 'reference/api-gateway.md', 'API Gateway', 'API Gateway', 5],
   ] as const).map(([source, route, rootLabel, enLabel, order]): PairedPage => ({
     source,
@@ -409,9 +409,9 @@ const reference = [
     order,
   }))),
   ...pairedPages(([
-    ['docs/config-catalog.md', 'reference/config-catalog.md', '插件配置', 'Plugin configuration'],
+    ['docs/config-catalog.md', 'reference/config-catalog.md', 'PluginConfiguration', 'Plugin configuration'],
     ['docs/tool-catalog.md', 'reference/tool-catalog.md', 'Tool Schema', 'Tool schemas'],
-    ['docs/persistence-catalog.md', 'reference/persistence-catalog.md', '持久化事件', 'Persistence events', 'deep'],
+    ['docs/persistence-catalog.md', 'reference/persistence-catalog.md', 'Persistence event', 'Persistence events', 'deep'],
   ] as const).map(([source, route, rootLabel, enLabel, outline], order): PairedPage => ({
     source,
     route,
@@ -436,7 +436,7 @@ const reference = [
     order,
   }))),
   ...mirroredPages(([
-    ['inherited.md', '继承接口面', 'Inherited surface'],
+    ['inherited.md', 'InheritedInterfaceFace', 'Inherited surface'],
   ] as const).map(([file, rootLabel, enLabel], order): MirroredPage => ({
     source: `docs/cordis-api/${file}`,
     route: `reference/cordis-api/${file}`,
@@ -447,11 +447,11 @@ const reference = [
     order: order + 5,
   }))),
   ...pairedPages(([
-    ['adding-a-package.md', '新增 Package', 'Adding a package'],
-    ['adding-a-tool.md', '新增 Tool', 'Adding a tool'],
-    ['adding-an-llm-adapter.md', '新增 LLM Adapter', 'Adding an LLM adapter'],
-    ['adding-a-settings-card.md', '新增设置页', 'Adding a settings page'],
-    ['extension-cookbook.md', '扩展模式', 'Extension patterns'],
+    ['adding-a-package.md', 'Added Package', 'Adding a package'],
+    ['adding-a-tool.md', 'Added Tool', 'Adding a tool'],
+    ['adding-an-llm-adapter.md', 'Added LLM Adapter', 'Adding an LLM adapter'],
+    ['adding-a-settings-card.md', 'AddedSettingsPage', 'Adding a settings page'],
+    ['extension-cookbook.md', 'Extension mode', 'Extension patterns'],
   ] as const).map(([file, rootLabel, enLabel], order): PairedPage => ({
     source: `docs/cookbook/${file}`,
     route: `reference/cookbook/${file}`,

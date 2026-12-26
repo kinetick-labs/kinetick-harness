@@ -3,16 +3,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { InspectorSourceConnection, type InspectorStatePublisher } from '../src/shared/bridge/publisher.ts'
 import type { InspectorQuery, InspectorQueryRequester, InspectorQueryResultFor } from '../src/shared/bridge/messages/query/commands.ts'
-import {
-  isStallProfilesAckEnvelope,
-  isStallProfilesSnapshotEnvelope,
-  isStallProfilesWatchEnvelope,
-  parseStallProfileSummaries,
-  parseStallProfilesAckFrame,
-  parseStallProfilesSnapshotFrame,
-  parseStallProfilesWatchFrame,
-  stallFrameByteLength,
-} from '../src/shared/bridge/messages/query/stalls.ts'
+import { isStallProfilesAckEnvelope, isStallProfilesSnapshotEnvelope, isStallProfilesWatchEnvelope, parseStallProfileSummaries, parseStallProfilesAckFrame, parseStallProfilesSnapshotFrame, parseStallProfilesWatchFrame, stallFrameByteLength } from '../src/shared/bridge/messages/query/stalls.ts'
 import { INSPECTOR_PROTOCOL_VERSION } from '../src/shared/bridge/version.ts'
 import { inspectorId } from '../src/shared/identity.ts'
 import { createInspectorService } from '../src/shared/service.ts'

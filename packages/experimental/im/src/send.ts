@@ -38,16 +38,10 @@
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import type { Context } from '@deepseek-ai/cordis'
-import {
-  h, isElement, PartialSendError, PlatformError, StreamAbortError, StreamLimitError, StrictRenderError, type Bot,
-  type Fragment, type MessageHandle, type MessageStream, type SendResult, type StreamOptions, type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
+import { h, isElement, PartialSendError, PlatformError, StreamAbortError, StreamLimitError, StrictRenderError, type Bot, type Fragment, type MessageHandle, type MessageStream, type SendResult, type StreamOptions, type Target } from '@deepseek-ai/cordis-plugin-im-core'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { defineDomain, domainTable, type Domain } from '@kinetick-labs/kh-storage-domain'
-import {
-  ImChatKey, ImMessageKey, splitKey, type ImConfig, type ImMessage, type ImOutgoing, type ImSendOptions,
-  type ImSendResult, type ImSessionRecord, type ImSessions, type ImSourceConfig,
-} from './api.ts'
+import { ImChatKey, ImMessageKey, splitKey, type ImConfig, type ImMessage, type ImOutgoing, type ImSendOptions, type ImSendResult, type ImSessionRecord, type ImSessions, type ImSourceConfig } from './api.ts'
 import { ImError } from './error.ts'
 import { admitsChat } from './intake.ts'
 import { runKeyed, WriteQueue } from './serial.ts'

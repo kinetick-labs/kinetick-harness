@@ -1,8 +1,5 @@
 /** Route composer clicks through the live reference owner without editing the draft. */
-import {
-  $getNearestNodeFromDOMNode, $getSelection, $isRangeSelection,
-  CLICK_COMMAND, COMMAND_PRIORITY_LOW,
-} from 'lexical'
+import { $getNearestNodeFromDOMNode, $getSelection, $isRangeSelection, CLICK_COMMAND, COMMAND_PRIORITY_LOW } from 'lexical'
 import type { LexicalEditor } from 'lexical'
 import type { ReferenceInsert } from '../../contract/draft-editor.ts'
 import { $isReferenceChipNode } from './chip-node.tsx'

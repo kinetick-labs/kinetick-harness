@@ -11,10 +11,7 @@ import type { RemoteErrorCode } from '@kinetick-labs/kh-api-remotes/client'
 import { RemoteError } from '@kinetick-labs/kh-client-test-runtime'
 import type { SessionSummary } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import {
-  AGENT_PRESET_SETTINGS_NS, AgentPresetSettingsController,
-  writeDefaultPreset,
-} from '../src/client/settings-store.ts'
+import { AGENT_PRESET_SETTINGS_NS, AgentPresetSettingsController, writeDefaultPreset } from '../src/client/settings-store.ts'
 
 /** The roster store over a scripted context. */
 function derivedController(ctx: ClientContext) {
@@ -116,7 +113,7 @@ describe('the agent-preset roster store', () => {
 
   it('carries the display metadata a preset published', async () => {
     const controller = derivedController(fakeApi([
-      { id: 'standard', isDefault: true, name: 'Standard mode', description: '完整的编码 agent。' },
+      { id: 'standard', isDefault: true, name: 'Standard mode', description: 'Complete encoding agent。' },
     ] as never))
 
     await controller.load()
@@ -124,7 +121,7 @@ describe('the agent-preset roster store', () => {
     // Surfaces beyond this row read the same options; the id alone never said
     // what a preset does.
     expect(controller.store.getSnapshot().options).toEqual([
-      { id: 'standard', name: 'Standard mode', description: '完整的编码 agent。' },
+      { id: 'standard', name: 'Standard mode', description: 'Complete encoding agent。' },
     ])
   })
 
@@ -292,13 +289,13 @@ describe('the new-session chip controller', () => {
 
   it('carries the display metadata into the menu rows', async () => {
     const controller = chip([
-      { id: 'standard', isDefault: true, name: 'Standard mode', description: '完整的编码 agent。' },
+      { id: 'standard', isDefault: true, name: 'Standard mode', description: 'Complete encoding agent。' },
     ] as never, undefined)
 
     await controller.load()
 
     expect(controller.store.getSnapshot().options).toEqual([
-      { id: 'standard', name: 'Standard mode', description: '完整的编码 agent。' },
+      { id: 'standard', name: 'Standard mode', description: 'Complete encoding agent。' },
     ])
   })
 

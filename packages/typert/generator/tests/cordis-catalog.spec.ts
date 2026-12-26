@@ -1,20 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import {
-  projectCordisCatalog,
-  renderInheritedPage,
-  renderPageRegion,
-  type CordisCatalogPolicy,
-} from '../src/cordis-catalog.ts'
-import {
-  CORDIS_CATALOG_POLICY,
-  EVENT_SCOPE_PAGE,
-  localizePageRegion,
-  REGION_BEGIN,
-  REGION_END,
-  SERVICE_PAGE,
-} from '../../../../scripts/gen-cordis-catalog.ts'
+import { projectCordisCatalog, renderInheritedPage, renderPageRegion, type CordisCatalogPolicy } from '../src/cordis-catalog.ts'
+import { CORDIS_CATALOG_POLICY, EVENT_SCOPE_PAGE, localizePageRegion, REGION_BEGIN, REGION_END, SERVICE_PAGE } from '../../../../scripts/gen-cordis-catalog.ts'
 
 const workspaceRoot = resolve(import.meta.dirname, '../../../..')
 

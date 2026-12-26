@@ -6,9 +6,7 @@ import { workspaceTitleOf } from '@kinetick-labs/kh-util-workspace-path'
 import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
 import { SESSION_SEARCH_RESULT_LIMIT } from '../../types.ts'
 import type { SessionProjectionSummaryValues } from '@kinetick-labs/kh-session-projection/types'
-import {
-  createSnapshotStore, notifySubscribers, type ObservableSnapshot, type SnapshotStore,
-} from '@kinetick-labs/kh-client-store'
+import { createSnapshotStore, notifySubscribers, type ObservableSnapshot, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { RemoteFailure, RemoteResult } from '@kinetick-labs/kh-typert-protocol'
 import type { SessionEventSource } from '../contract/events.ts'
 import type { SessionFace } from '../contract/session.ts'

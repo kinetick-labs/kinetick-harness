@@ -6,11 +6,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import {
-  formatElapsedSeconds as formatElapsedSecondsWithLocale,
-  TrajectoryCell as LocalizedTrajectoryCell,
-  type TrajectoryCellKind,
-} from '../src/client/TrajectoryCell.tsx'
+import { formatElapsedSeconds as formatElapsedSecondsWithLocale, TrajectoryCell as LocalizedTrajectoryCell, type TrajectoryCellKind } from '../src/client/TrajectoryCell.tsx'
 import { formatDurationMillis as formatDurationMillisWithLocale } from '../src/client/trajectory-record.ts'
 import { t } from './locale.client.ts'
 

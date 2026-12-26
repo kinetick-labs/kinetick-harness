@@ -1,1 +1,1 @@
-- text: 动态插件 r1 已启用
+- text: ActivityPlugin r1 Enabled

@@ -17,10 +17,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { ToolCallId, StreamChunk } from '@kinetick-labs/kh-llm'
 import type { ReplayEntry } from '@kinetick-labs/kh-llm-replay'
 import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents,
-  watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, readPersistedEvents, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, newEnglishPage, saveFailureShot, writeComposerDraft } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/session-archive-active', import.meta.url))

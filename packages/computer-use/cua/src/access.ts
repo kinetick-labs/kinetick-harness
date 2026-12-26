@@ -11,15 +11,7 @@ import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import { z } from 'zod'
 import { ApplicationIcon } from './protocol.ts'
 import { NativeClient, type NativeClientConfig, type NativeChannelFactory } from './native-client.ts'
-import {
-  EMPTY_SESSION_APPS,
-  EMPTY_TRACKED_APPS,
-  projectSessionApps,
-  pruneSessionAppOperations,
-  recordAppAccess,
-  sameSessionApps,
-  type TrackedSessionApp,
-} from './session-apps.ts'
+import { EMPTY_SESSION_APPS, EMPTY_TRACKED_APPS, projectSessionApps, pruneSessionAppOperations, recordAppAccess, sameSessionApps, type TrackedSessionApp } from './session-apps.ts'
 import type {} from './types.ts'
 import type {
   CuaApplicationId, CuaApplicationState, CuaSessionApp, CuaSystemPermission, CuaSystemPermissionState,

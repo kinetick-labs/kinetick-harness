@@ -1,6 +1,6 @@
 /** Stable identity and released storage location for the Session-opening workload. */
 
-import { join } from 'node:path'
+import {join} from 'node:path'
 
 /** Session id encoded in the fixture and used for every measured open. */
 export const SYNTHETIC_SESSION_ID = 'bench-session'

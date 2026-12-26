@@ -10,18 +10,9 @@
  * an expanded file draws its lines once its section comes near the scrollport.
  */
 
-import {
-  useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent,
-  type ReactNode, type RefObject,
-} from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import clsx from 'clsx'
-import {
-  Button, IconBranchOutlineRegular, IconChevronDownOutlineRegular, IconChevronsUpDownOutlineRegular, IconCompareSplitOutlineRegular,
-  IconInfoOutlineRegular, IconNowrapFillRegular, IconWorkspaceTreeOutlineRegular,
-  IconWrapFillRegular,
-  Menu, Modal, Tooltip,
-  type MenuEntry,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, IconBranchOutlineRegular, IconChevronDownOutlineRegular, IconChevronsUpDownOutlineRegular, IconCompareSplitOutlineRegular, IconInfoOutlineRegular, IconNowrapFillRegular, IconWorkspaceTreeOutlineRegular, IconWrapFillRegular, Menu, Modal, Tooltip, type MenuEntry } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type {
   GlobalStandardProps, HostObservable, InjectFace, PropsLocale, PropsRenderSlots, PropsRuntime, PropsStore,
 } from '@kinetick-labs/kh-client-ui-slots/client'

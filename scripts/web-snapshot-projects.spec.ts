@@ -2,15 +2,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import {
-  WEB_SNAPSHOT_SERIAL_FILES,
-  WEB_SNAPSHOT_SLICE_COUNTS,
-  ownsWebSnapshotSerialFiles,
-  parseWebSnapshotShard,
-  sliceOfTest,
-  sliceProjectName,
-  webSnapshotProjects,
-} from './web-snapshot-projects.ts'
+import { WEB_SNAPSHOT_SERIAL_FILES, WEB_SNAPSHOT_SLICE_COUNTS, ownsWebSnapshotSerialFiles, parseWebSnapshotShard, sliceOfTest, sliceProjectName, webSnapshotProjects } from './web-snapshot-projects.ts'
 
 describe('web snapshot test slices', () => {
   it('assigns tests to slices round-robin by depth-first index', () => {

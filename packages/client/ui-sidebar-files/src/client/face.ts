@@ -20,9 +20,7 @@ import type { SidebarRightTabDefinition, SidebarRightTabNavigation } from '@kine
 import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { relativeDirectoryUnder, sessionFileAddress } from '@kinetick-labs/kh-util-workspace-path'
-import {
-  childPath, locateFile, relativeFileOf, type DirLevel, type FilesSearchResult, type FilesStoreInstance,
-} from './store.ts'
+import { childPath, locateFile, relativeFileOf, type DirLevel, type FilesSearchResult, type FilesStoreInstance } from './store.ts'
 import type { WorkspaceFileWatchFrame } from '@kinetick-labs/kh-api-workspace-files/types'
 import { RemoteError, remoteErrorOf } from '@kinetick-labs/kh-typert-protocol'
 import { DirectoryNode } from './directory-node.ts'

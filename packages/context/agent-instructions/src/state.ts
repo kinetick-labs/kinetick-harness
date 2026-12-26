@@ -11,34 +11,8 @@ import type { Session, UserMessage } from '@kinetick-labs/kh-session'
 import type { FsVersion } from '@kinetick-labs/kh-fs'
 import type { ResolvedConfig } from './config.ts'
 import { instructionContentSha1, trimmedInstructionDigest } from './digest.ts'
-import {
-  ancestorChain,
-  descendantDirsBetween,
-  findProjectRoot,
-  instructionFileKey,
-  probeScopeInstruction,
-  readScopeInstruction,
-  relativeDisplay,
-  scopeInstructionFile,
-  type ExecutionHostFiles,
-  type InstructionFileSystem,
-  type LoadedInstructionFile,
-} from './files.ts'
-import {
-  candidateScopeKey,
-  decodeScopeKey,
-  instructionCandidateGroup,
-  instructionScopeKey,
-  inUserGlobalChain,
-  isExecutionHostHomeDirectory,
-  isUserGlobalDirectory,
-  renderInstructionChanges,
-  USER_GLOBAL_DIRECTORIES,
-  USER_GLOBAL_FILE,
-  type ChangeRenderItem,
-  type AgentInstructionChange,
-  type InstructionHosts,
-} from './render.ts'
+import { ancestorChain, descendantDirsBetween, findProjectRoot, instructionFileKey, probeScopeInstruction, readScopeInstruction, relativeDisplay, scopeInstructionFile, type ExecutionHostFiles, type InstructionFileSystem, type LoadedInstructionFile } from './files.ts'
+import { candidateScopeKey, decodeScopeKey, instructionCandidateGroup, instructionScopeKey, inUserGlobalChain, isExecutionHostHomeDirectory, isUserGlobalDirectory, renderInstructionChanges, USER_GLOBAL_DIRECTORIES, USER_GLOBAL_FILE, type ChangeRenderItem, type AgentInstructionChange, type InstructionHosts } from './render.ts'
 
 export const name = 'agent-instructions'
 

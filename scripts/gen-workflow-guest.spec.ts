@@ -16,7 +16,7 @@ async function fixture(source: string): Promise<{ root: string; entry: string; o
 }
 
 it('bundles source imports into a module that loads without their files', async () => {
-  const { root, entry } = await fixture('import { answer } from "./answer.ts"; import { isBuiltin } from "node:module"; export const result = [answer, isBuiltin("node:vm")];')
+  const { root, entry } = await fixture('import {answer} from "./answer.ts"; import {isBuiltin} from "node:module"; export const result = [answer, isBuiltin("node:vm")];')
   await writeFile(join(entry, '..', 'answer.ts'), 'export const answer: number = 42;')
   const source = await bundleWorkflowGuest(root)
   await rm(join(root, 'packages'), { recursive: true })

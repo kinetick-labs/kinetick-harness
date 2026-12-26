@@ -13,12 +13,7 @@ import ts from 'typescript'
 import { projectCordisCatalog } from '@kinetick-labs/kh-typert-generator'
 import { CORDIS_CATALOG_POLICY } from './gen-cordis-catalog.ts'
 import type { EventEntry, ServiceEntry } from '@kinetick-labs/kh-typert-generator'
-import {
-  collectPackageGraph,
-  escapeMermaidLabel as escLabel,
-  graphNodeId as nodeId,
-  type PackageGraphNode,
-} from './package-graph.ts'
+import { collectPackageGraph, escapeMermaidLabel as escLabel, graphNodeId as nodeId, type PackageGraphNode } from './package-graph.ts'
 import { TypeScriptProject } from './ts-project.ts'
 
 const root = resolve(import.meta.dirname, '..')

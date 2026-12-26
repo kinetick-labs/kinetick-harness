@@ -7,12 +7,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
-import {
-  ConversationNodeAssembler, type ConversationLocationDataSource, type ConversationLocationDataStore,
-  type ConversationMatch, type ConversationNodeDefinition, type ConversationStartMatch,
-  type ConversationTimelineSnapshot, type ConversationTurnDataMap,
-  type ConversationViewDefinition, type ConversationViewNode, type ToolResultNode, type TurnLocation,
-} from '@kinetick-labs/kh-client-ui-conversation/client'
+import { ConversationNodeAssembler, type ConversationLocationDataSource, type ConversationLocationDataStore, type ConversationMatch, type ConversationNodeDefinition, type ConversationStartMatch, type ConversationTimelineSnapshot, type ConversationTurnDataMap, type ConversationViewDefinition, type ConversationViewNode, type ToolResultNode, type TurnLocation } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type { SessionLiveEventEntry } from '@kinetick-labs/kh-api-session-controller/client'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createToolResultMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
@@ -22,11 +17,8 @@ import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import type { CatalogSnapshot } from '../src/client/catalog-source.ts'
 import { ScheduleTurnCard, type ScheduleTurnCardProps } from '../src/client/ScheduleTurnCard.tsx'
 import { zoneLabel } from '../src/client/schedule-format.ts'
-import {
-  scheduleTasksForClosing, scheduleTurnDefinition, selectScheduleTasks,
-  type ScheduleTurnData, type ScheduleTurnOwner,
-} from '../src/client/schedule-turn.ts'
-import { en, zh } from '../src/client/task-manager-locales.ts'
+import { scheduleTasksForClosing, scheduleTurnDefinition, selectScheduleTasks, type ScheduleTurnData, type ScheduleTurnOwner } from '../src/client/schedule-turn.ts'
+import { en } from '../src/client/task-manager-locales.ts'
 
 type Entry = ScheduleCatalogEntry
 
@@ -576,10 +568,10 @@ describe('ScheduleTurnCard', () => {
   it('opens the task and shows the weekly frequency in the active locale', () => {
     const openTaskDetail = vi.fn()
     render(<ScheduleTurnCard {...cardProps(
-      [settledBlock(weeklyTask)], openTaskDetail, makeTranslate(zh),
+      [settledBlock(weeklyTask)], openTaskDetail, makeTranslate(en),
     )} />)
-    expect(screen.getByText(`每周一、三 09:00（${zoneLabel('Asia/Shanghai', makeTranslate(zh))}）`)).toBeDefined()
-    fireEvent.click(screen.getByRole('button', { name: '打开任务详情：Check the deployment' }))
+    expect(screen.getByText(`Weekly on Mon, Wed at 09:00 (${zoneLabel('Asia/Shanghai', makeTranslate(en))})`)).toBeDefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Open task details: Check the deployment' }))
     expect(openTaskDetail).toHaveBeenCalledExactlyOnceWith('task-weekly' as ScheduleId)
   })
 

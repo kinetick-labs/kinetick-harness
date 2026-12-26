@@ -1,8 +1,5 @@
 /** Same-origin iframe implementation of the direct-reference ScriptRealm interface. */
-import {
-  ScriptRealmError,
-  type ScriptRealm, type ScriptRealmCreateOptions, type ScriptRealmFactory, type ScriptRealmId, type ScriptRealmScript,
-} from '@kinetick-labs/kh-client-script-realm/client'
+import { ScriptRealmError, type ScriptRealm, type ScriptRealmCreateOptions, type ScriptRealmFactory, type ScriptRealmId, type ScriptRealmScript } from '@kinetick-labs/kh-client-script-realm/client'
 
 /** Page carrier supplying the iframe mount and script URL base. */
 export interface IFrameScriptRealmOptions {

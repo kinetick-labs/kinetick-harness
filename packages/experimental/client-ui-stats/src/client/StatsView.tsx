@@ -1,9 +1,6 @@
 /** Statistics view entry: scrolling table, paging state, and footer controls. */
 
-import {
-  useCallback, useEffect, useLayoutEffect, useRef, useState,
-  type ReactElement, type UIEvent,
-} from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactElement, type UIEvent } from 'react'
 import { IconChevronDownOutlineRegular, SegmentedControl, Switch } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { LoadOlderResult } from './stats-contract.ts'
 import { aggregateTotals, turnContext, type ContextMode } from './stats-aggregate.ts'
@@ -11,11 +8,7 @@ import { isNumber } from './stats-usage.ts'
 import { totalsFromProjections } from './stats-totals.ts'
 import type { StatsPreferences } from './stats-preferences-contract.ts'
 import css from './stats.module.css'
-import {
-  COLUMNS, EMPTY_STEP_VIEW, LOAD_OLDER_THRESHOLD, TableButton, TotalsRow, createViewState, cx, defaultTurnOpen,
-  isTimeRunning, totalSpan, turnRows,
-  type StatsViewProps, type StatsViewInjected, type StepViewState, type ViewState,
-} from './StatsTable.tsx'
+import { COLUMNS, EMPTY_STEP_VIEW, LOAD_OLDER_THRESHOLD, TableButton, TotalsRow, createViewState, cx, defaultTurnOpen, isTimeRunning, totalSpan, turnRows, type StatsViewProps, type StatsViewInjected, type StepViewState, type ViewState } from './StatsTable.tsx'
 
 export type { StatsViewInjected, StatsViewProps }
 

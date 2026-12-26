@@ -8,7 +8,7 @@ import type { LocaleSnapshot } from '@kinetick-labs/kh-client-locale/client'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { RecoveryCard } from '../src/client/RecoveryCard.tsx'
-import { de, en, es, fr, ja, pt, ru, zh } from '../src/client/locales.ts'
+import { de, en, es, fr, ja, pt, ru } from '../src/client/locales.ts'
 import type { SessionAutoResumeItem, SessionAutoResumeRunId, SessionAutoResumeView } from '../src/types.ts'
 
 afterEach(cleanup)
@@ -188,26 +188,26 @@ describe('earlier restarts', () => {
     expect(run.openSession).toHaveBeenCalledWith('a')
   })
 
-  it('formats a Chinese restart time with the zh-CN calendar', () => {
+  it('formats a Japanese restart time with the ja calendar', () => {
     const startedAt = Date.UTC(2026, 9, 1, 10)
-    show(view([], { earlierRuns: [{ runId: brandString<SessionAutoResumeRunId>('r1'), startedAt, items: [{ sessionId: sid('a'), status: 'resumed' }] }] }), zh, 'zh')
-    const time = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(startedAt)
-    expect(screen.getByRole('heading').textContent).toBe(`${time} 重启后的恢复`)
+    show(view([], { earlierRuns: [{ runId: brandString<SessionAutoResumeRunId>('r1'), startedAt, items: [{ sessionId: sid('a'), status: 'resumed' }] }] }), ja, 'ja')
+    const time = new Intl.DateTimeFormat('ja', { dateStyle: 'medium', timeStyle: 'short' }).format(startedAt)
+    expect(screen.getByRole('heading').textContent).toBe(`${time} の再起動`)
   })
 })
 
 describe('locales', () => {
-  it('renders both sections together in Chinese', () => {
-    show(view([item('a', 'awaiting-decision'), item('b', 'resuming')]), zh, 'zh')
-    expect(screen.getAllByRole('heading').map(node => node.textContent)).toEqual(['1 个会话因重启中断', '正在继续会话 0/1'])
+  it('renders both sections together in Japanese', () => {
+    show(view([item('a', 'awaiting-decision'), item('b', 'resuming')]), ja, 'ja')
+    expect(screen.getAllByRole('heading').map(node => node.textContent)).toEqual(['再起動により 1 件のセッションが中断されました', 'セッションを続行しています 0/1'])
   })
 
   it('keeps every dictionary complete and every placeholder intact', () => {
     const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/gu)].map(match => match[1]).sort()
     for (const dictionary of [en, ja, es, fr, de, ru, pt]) {
-      expect(Object.keys(dictionary).sort()).toEqual(Object.keys(zh).sort())
+      expect(Object.keys(dictionary).sort()).toEqual(Object.keys(en).sort())
       for (const [key, text] of Object.entries(dictionary)) {
-        expect(placeholders(text), key).toEqual(placeholders(zh[key as keyof typeof zh]))
+        expect(placeholders(text), key).toEqual(placeholders(en[key as keyof typeof en]))
       }
     }
   })

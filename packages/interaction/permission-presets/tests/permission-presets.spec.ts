@@ -1,13 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
-import {
-  checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService,
-  mountAgentLoopTestDependencies, mountAgentLoopTestHarness,
-} from '@kinetick-labs/kh-agent-loop-testkit'
+import { checkpointRowsOf, createDetachedSession, createUnpublishedSession, MemorySessionDataService, mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
 import { Context } from '@deepseek-ai/cordis'
-import {
-  SessionId,
-  SessionSeq,
-} from '@kinetick-labs/kh-session'
+import { SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import SessionStore, { type Session } from '@kinetick-labs/kh-session-store'
 import type { SandboxMode } from '@kinetick-labs/kh-sandbox'
 import type { ApprovalPolicy } from '@kinetick-labs/kh-user-approval'

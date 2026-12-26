@@ -8,9 +8,7 @@
  * All $-functions must run inside `editor.read()` / `editor.update()`.
  */
 import type { ElementNode, LexicalNode, NodeKey, Point } from 'lexical'
-import {
-  $getRoot, $getSelection, $isElementNode, $isLineBreakNode, $isRangeSelection, $isTextNode,
-} from 'lexical'
+import { $getRoot, $getSelection, $isElementNode, $isLineBreakNode, $isRangeSelection, $isTextNode } from 'lexical'
 import type { DraftQuote, Occurrence } from '../../contract/draft-editor.ts'
 import type { CommandClaim } from '../../contract/input.ts'
 import { $isQuoteNode } from './QuoteNode.tsx'

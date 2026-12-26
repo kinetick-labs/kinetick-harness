@@ -8,10 +8,7 @@ import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import type {} from '@kinetick-labs/kh-tools'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'
-import {
-  assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts,
-  launchWebScaffold, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold,
-} from './scaffold.ts'
+import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixtureUserPrompts, launchWebScaffold, selectedSessionFixture, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspace, expandProgramCalls, newEnglishPage, saveFailureShot } from './support.ts'
 
 const fixture = fileURLToPath(new URL('../../../snapshots/session/cua-run-code/session.v4.jsonl', import.meta.url))

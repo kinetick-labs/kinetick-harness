@@ -1,6 +1,6 @@
-# ⚠ 官网资源已上传，缓存刷新结果未确认
+# ⚠ Official site resource upload, cacheReloadResultUnknown
 
-刷新提交未确认，可能尚未提交
+ReloadCommitUnknown. You can can stillUncommitted
 
 https://download.deepseek.com/desktop/kh-latest-macos-arm64.dmg
 Task: unknown

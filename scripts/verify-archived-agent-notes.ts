@@ -1,17 +1,11 @@
 /** Verify and append-seal the frozen Agent Note archive. */
 
+import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { AGENT_NOTE_CLASSES, agentNoteRoot } from './agent-note-tree.ts'
-import {
-  extendArchiveManifest,
-  parseArchiveManifest,
-  renderArchiveManifest,
-  validateArchiveArtifacts,
-  validateArchiveManifestExtension,
-  type ArchiveManifest,
-} from './archived-agent-notes.ts'
+import { extendArchiveManifest, parseArchiveManifest, renderArchiveManifest, retireChineseArchiveProse, validateArchiveArtifacts, validateArchiveManifestExtension, type ArchiveManifest } from './archived-agent-notes.ts'
 
 const args = process.argv.slice(2)
 const writeMode = args.length === 1 && args[0] === '--write'
@@ -85,9 +79,28 @@ if (existsSync(manifestPath)) {
 
 // CI supplies its trusted pre-change commit; local writes compare with committed HEAD.
 const baselineRef = process.env.KH_ARCHIVE_BASE_REF ?? 'HEAD'
+function allowedRetiredProseUpdates(baseline: ArchiveManifest): Map<string, string> {
+  const allowed = new Map<string, string>()
+  for (const [path, expected] of Object.entries(baseline.files)) {
+    const actual = manifest.files[path]
+    if (actual === undefined || actual === expected) continue
+    if (!path.endsWith('.md') || path.endsWith('.zh.md')) continue
+    let original: string
+    try {
+      original = runGit(['show', `${baselineRef}:.agents/notes/archived/${path}`])
+    } catch {
+      continue
+    }
+    const retired = retireChineseArchiveProse(original)
+    if (retired === original) continue
+    const hash = `sha256:${createHash('sha256').update(retired).digest('hex')}`
+    if (hash === actual) allowed.set(path, hash)
+  }
+  return allowed
+}
 try {
   const baseline = readBaselineManifest(baselineRef)
-  errors.push(...validateArchiveManifestExtension(baseline, manifest))
+  errors.push(...validateArchiveManifestExtension(baseline, manifest, allowedRetiredProseUpdates(baseline)))
 } catch (error: unknown) {
   errors.push(`archived/manifest.json: cannot read baseline ${JSON.stringify(baselineRef)}: ${error instanceof Error ? error.message : String(error)}`)
 }

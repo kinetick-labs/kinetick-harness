@@ -1,10 +1,10 @@
-import { Context, Fiber, FiberState, Inject, ValidationError } from '@deepseek-ai/cordis'
-import { deepEqual, isNullable, updateVolatile, volatileEntries, type Volatile } from '@deepseek-ai/cosmokit'
-import { Loader } from '../index.ts'
-import { EntryGroup } from './group.ts'
-import { EntryTree, ModuleNotFoundError } from './tree.ts'
-import { evaluate, formatIssues, formatLocation, isJsExpr, relocate } from './utils.ts'
-import { equalExceptVolatile } from './diff.ts'
+import {Context, Fiber, FiberState, Inject, ValidationError} from '@deepseek-ai/cordis'
+import {deepEqual, isNullable, updateVolatile, volatileEntries, type Volatile} from '@deepseek-ai/cosmokit'
+import {Loader} from '../index.ts'
+import {EntryGroup} from './group.ts'
+import {EntryTree, ModuleNotFoundError} from './tree.ts'
+import {evaluate, formatIssues, formatLocation, isJsExpr, relocate} from './utils.ts'
+import {equalExceptVolatile} from './diff.ts'
 
 /** Serialized plugin entry options stored in loader config files. */
 export interface EntryOptions {

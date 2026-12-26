@@ -22,8 +22,7 @@ const profileName = 'schema-acceptance'
 const processTimeoutMs = 90_000
 const schemaImport = "import Schema from '@deepseek-ai/schemastery'"
 const forbiddenApply = `
-import { writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import {writeFileSync} from 'node:fs'
 export function apply() {
   writeFileSync(join(process.env.KH_HOME, 'apply-ran'), 'unexpected')
   throw new Error('PLUGIN_APPLY_EXECUTED')

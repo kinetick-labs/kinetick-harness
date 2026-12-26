@@ -13,10 +13,7 @@ import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFailed } from 'vitest'
 import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
 import { autoResumeDomain, CONTINUATION_TEXT } from '../../../packages/experimental/session-auto-resume/src/domain.ts'
-import {
-  assertFixtureInventory, launchWebScaffold, recordFixture, renderSeedFixture, parseSeedFixture, seedSession,
-  selectedSessionFixture, watchConsole, webSnapshotMode,
-} from './scaffold.ts'
+import { assertFixtureInventory, launchWebScaffold, recordFixture, renderSeedFixture, parseSeedFixture, seedSession, selectedSessionFixture, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/session-auto-resume', import.meta.url))

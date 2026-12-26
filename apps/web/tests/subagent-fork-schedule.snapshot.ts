@@ -8,18 +8,11 @@ import type { SubagentPromptRequestId } from '@kinetick-labs/kh-subagent'
 import { createUserMessage, type ContentBlock } from '@kinetick-labs/kh-llm'
 import { parseSessionLog, prepareSessionSnapshotFixtureForComparison } from '@kinetick-labs/kh-llm-replay'
 import type { Session } from '@kinetick-labs/kh-session'
-import {
-  fixtureContext, normalizeSessionSnapshots, normalizedSystemPrompts, normalizedToolSchemas,
-  formatSystemPromptSnapshot, parseToolSchemasSnapshot, redactSessionSnapshotIds, refreshFixtureReplacements,
-  scrubSessionSnapshot, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd,
-} from '@kinetick-labs/kh-session-snapshot'
+import { fixtureContext, normalizeSessionSnapshots, normalizedSystemPrompts, normalizedToolSchemas, formatSystemPromptSnapshot, parseToolSchemasSnapshot, redactSessionSnapshotIds, refreshFixtureReplacements, scrubSessionSnapshot, stabilizeFixtureMessageIds, stabilizeRefreshLog, tokenizeSessionFixtureCwd } from '@kinetick-labs/kh-session-snapshot'
 import type {} from '@kinetick-labs/kh-api-session-controller'
 import type {} from '@kinetick-labs/kh-schedule'
 import type {} from '@kinetick-labs/kh-subagent'
-import {
-  fixtureUserPrompts, launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents,
-  recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode,
-} from './scaffold.ts'
+import { fixtureUserPrompts, launchWebScaffold, normalizeWebSessionVolatiles, rawSessionLog, readPersistedEvents, recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode } from './scaffold.ts'
 import { REPO_ROOT } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/subagent-fork-schedule', import.meta.url))

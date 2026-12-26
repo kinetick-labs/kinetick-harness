@@ -1,27 +1,7 @@
-/** `plan` namespace dictionaries (the composer plan chip's copy). */
 
-/** Simplified Chinese dictionary (the key-set source of truth). */
-export const zh = {
-  'chip.label': '计划',
-  'preview.title': '计划',
-  'preview.document': '计划 · Markdown',
-  'preview.action': '打开',
-  'preview.open': '在侧边栏打开计划',
-  'preview.full': '查看全文',
-  'preview.openNamed': '打开计划：{title}',
-  'preview.loading': '正在读取计划…',
-  'preview.failed': '无法读取计划',
-  'preview.invalidAddress': '计划地址无效',
-  'preview.notFound': '未找到这份计划',
-  'preview.unavailable': '计划预览不可用',
-  'preview.expired': '临时计划预览已失效，请从仍在等待审批的卡片重新打开。',
-  'chip.on.aria': '计划模式已开启，按下关闭',
-  'chip.on.title': '计划模式已开启 — 点击关闭（/plan off）',
-  'chip.exitFailed': '退出计划模式失败',
-} satisfies Record<string, string>
 
 /** The plan namespace key union. */
-export type PlanKey = keyof typeof zh
+export type PlanKey = keyof typeof en
 
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
@@ -41,7 +21,8 @@ export const en = {
   'chip.on.aria': 'Plan mode on, press to turn off',
   'chip.on.title': 'Plan mode on — click to turn off (/plan off)',
   'chip.exitFailed': 'Failed to exit plan mode',
-} satisfies Record<PlanKey, string>
+}
+
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
@@ -63,6 +44,7 @@ export const ja = {
   'chip.exitFailed': '計画モードを終了できませんでした',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
   'chip.label': 'Planificar',
@@ -82,6 +64,7 @@ export const es = {
   'chip.on.title': 'Modo de planificación activado: haga clic para desactivar (/plan off)',
   'chip.exitFailed': 'No se pudo salir del modo de plan',
 } satisfies Record<keyof typeof en, string>
+
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
@@ -103,6 +86,7 @@ export const fr = {
   'chip.exitFailed': 'Échec de la sortie du mode Plan',
 } satisfies Record<keyof typeof en, string>
 
+
 /** German dictionary, checked against the English keys. */
 export const de = {
   'chip.label': 'Planen',
@@ -123,6 +107,7 @@ export const de = {
   'chip.exitFailed': 'Der Planmodus konnte nicht beendet werden',
 } satisfies Record<keyof typeof en, string>
 
+
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
   'chip.label': 'План',
@@ -142,6 +127,7 @@ export const ru = {
   'chip.on.title': 'Режим планирования включен — нажмите, чтобы выключить (/plan off)',
   'chip.exitFailed': 'Не удалось выйти из режима планирования.',
 } satisfies Record<keyof typeof en, string>
+
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {

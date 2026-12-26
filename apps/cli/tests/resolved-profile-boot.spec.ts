@@ -5,10 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
-import {
-  boot, composeEntries, createRuntimeResolution,
-  PluginPackages, type Profile,
-} from '@kinetick-labs/kh-app-boot'
+import { boot, composeEntries, createRuntimeResolution, PluginPackages, type Profile } from '@kinetick-labs/kh-app-boot'
 import { installProxyFromEnvironment } from '@kinetick-labs/kh-http-proxy'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { runProfile, userAgentProfile } from '../src/profile-boot.ts'
@@ -180,7 +177,7 @@ describe('profile User-Agent suffix', () => {
     ['web', 'web'],
     ['sdk-minimal', 'sdk-minimal'],
     ['my web/v2', 'my%20web%2Fv2'],
-    ['工作', '%E5%B7%A5%E4%BD%9C'],
+    ['Work', 'Work'],
     ['a(b)%', 'a%28b%29%25'],
   ])('encodes %j as %j', (name, encoded) => {
     expect(userAgentProfile(name)).toBe(encoded)

@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsdown'
+import {defineConfig} from 'tsdown'
 
 /** Embed the patched OAR implementation in the published provider. */
 export default defineConfig(({ env }) => env?.KH_BUILD_FACE === 'client' ? [] : [{

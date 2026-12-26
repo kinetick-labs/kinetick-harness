@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
 import { CodeFileIcon } from './CodeFileIcon.tsx'
-import {
-  classifyCodeFileType, isCodeFileType, type CodeFileType, type FileTypeProjectContext,
-} from './code-file-types.ts'
+import { classifyCodeFileType, isCodeFileType, type CodeFileType, type FileTypeProjectContext } from './code-file-types.ts'
 import type { IconProps } from './icons/props.ts'
 import css from './FileTypeIcon.module.css'
 

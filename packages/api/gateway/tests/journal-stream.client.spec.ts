@@ -1,14 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import {
-  RemoteJournalStream,
-  RemoteStream,
-  RemoteStreamCarrierError,
-  type RemoteJournalChange,
-  type RemoteJournalFrame,
-  type RemoteStreamFactory,
-  type RemoteStreamItem,
-  type RemoteStreamOptions,
-} from '../src/client/index.ts'
+import { RemoteJournalStream, RemoteStream, RemoteStreamCarrierError, type RemoteJournalChange, type RemoteJournalFrame, type RemoteStreamFactory, type RemoteStreamItem, type RemoteStreamOptions } from '../src/client/index.ts'
 
 interface Entry {
   readonly seq: number

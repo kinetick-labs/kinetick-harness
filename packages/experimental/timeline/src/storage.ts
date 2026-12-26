@@ -16,13 +16,7 @@ import { foldRecord } from './projection.ts'
 import type { TimelineReader, TimelineState } from './projection.ts'
 import { newId, requestRecordSchema, treeId } from './records.ts'
 import type { Annotation, TimelineRecordMap } from './records.ts'
-import {
-  browserLanguageSchema,
-  editRequestSchema,
-  TIMELINE_CHANNEL,
-  TIMELINE_EDIT,
-  TIMELINE_LOCALE,
-} from './protocol.ts'
+import { browserLanguageSchema, editRequestSchema, TIMELINE_CHANNEL, TIMELINE_EDIT, TIMELINE_LOCALE } from './protocol.ts'
 import type { UserEdit, UserEditResult } from './protocol.ts'
 import { measureAll, prioritiesOf } from './tasks.ts'
 import { pendingControl } from './controls.ts'

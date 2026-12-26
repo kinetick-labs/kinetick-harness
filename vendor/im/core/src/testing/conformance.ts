@@ -18,15 +18,15 @@
  * `problems.length === 0`.
  */
 
-import { type Element, type Fragment, normalize, type Tag, variantKey, variantsOf, variantTable } from '@deepseek-ai/satori-element'
+import {type Element, type Fragment, normalize, type Tag, variantKey, variantsOf, variantTable} from '@deepseek-ai/satori-element'
 import type { Adapter } from '../bot.ts'
 import type { RenderReport } from '../fallback.ts'
 import type { Mode } from '../mode.ts'
 import type { Target } from '../protocol.ts'
-import { chosenCandidate } from '../registry.ts'
-import { MemoryResourceCache } from '../resource.ts'
-import { corpusCases, minimalContent, minimalParents } from './corpus.ts'
-import { defaultTarget, renderContent } from './pipeline.ts'
+import {chosenCandidate} from '../registry.ts'
+import {MemoryResourceCache} from '../resource.ts'
+import {corpusCases, minimalContent, minimalParents} from './corpus.ts'
+import {defaultTarget, renderContent} from './pipeline.ts'
 
 export interface ConformanceOptions {
   target?: Target

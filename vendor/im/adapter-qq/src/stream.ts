@@ -10,7 +10,7 @@
  * - `stream_msg_id` — the identity of the streamed message: the **`id` of the first answer**, since the endpoint
  * has no field of its own for it;
  * - `input_state` — {@link INPUT_STATE_OPEN} keeps the stream open, {@link INPUT_STATE_CLOSE} ends it;
- * - `remain_msg_len` — reported as `0` on every answer of a live 单聊 stream, including one that had just taken five
+ * - `remain_msg_len` — reported as `0` on every answer of a live private chat stream, including one that had just taken five
  * characters, so it is not a measurement of the room left and never refuses a request on its own. A non-zero value is
  * honoured as the room the message still has; the platform's own refusal is what actually ends a stream it cannot
  * extend, and the driver reports that as {@link StreamLimitError} `shape` — a *fresh* message has the whole length
@@ -18,7 +18,7 @@
  * not `size`: the scheduler treats a `size` violation of the final state as fatal, which would fail a stream that a
  * fresh message could still publish.
  *
- * The endpoint exists for 单聊 only ("群消息不支持流式参数"), so {@link QQBot.streamDriver} installs this driver for a
+ * The endpoint exists for private chat only ("group MessageUnsupported stream Arguments"), so {@link QQBot.streamDriver} installs this driver for a
  * `direct` chat with `config.stream` and answers `undefined` everywhere else: a group keeps the core `final`
  * strategy (buffer the states, publish once at close), which is the only correct strategy there. Both modes stream —
  * which of them a turn opens in is the core's `prefer-streamable-mode` + `prefer-expressive-mode` resolution, not an
@@ -66,22 +66,13 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-qq/stream
  */
 
-import {
-  PlatformError,
-  StreamLimitError,
-  type MessageHandle,
-  type Prepared,
-  type SentPart,
-  type StreamDriver,
-  type StreamTickContext,
-  type Target,
-} from '@deepseek-ai/cordis-plugin-im-core'
-import { parseChatId, type QqAddress, type QqMessageRequest, type QqStreamRequest, type QqStreamResponse } from './api.ts'
+import {PlatformError, StreamLimitError, type MessageHandle, type Prepared, type SentPart, type StreamDriver, type StreamTickContext, type Target} from '@deepseek-ai/cordis-plugin-im-core'
+import {parseChatId, type QqAddress, type QqMessageRequest, type QqStreamRequest, type QqStreamResponse} from './api.ts'
 import type { QQBot } from './bot.ts'
-import { QqApiError } from './errors.ts'
+import {QqApiError} from './errors.ts'
 import type { QqDraft, QqPatch, QqTypes } from './modes/shared.ts'
-import { referrerOf, type PassiveTicket } from './passive.ts'
-import { DEDUPE_CODE } from './send.ts'
+import {referrerOf, type PassiveTicket} from './passive.ts'
+import {DEDUPE_CODE} from './send.ts'
 
 /** `input_state` of a chunk that keeps the stream open . */
 export const INPUT_STATE_OPEN = 1
@@ -127,7 +118,7 @@ interface Chunk {
  * @param target - target chat.
  * @returns the parsed C2C address.
  * @throws PlatformError `invalid` when the chat id is not a QQ id at all (a broken target is not worth retrying).
- * @throws StreamLimitError `shape` for a group: the platform refuses streaming outside 单聊.
+ * @throws StreamLimitError `shape` for a group: the platform refuses streaming outside single chat.
  */
 function addressOf(bot: QQBot, target: Target): QqAddress {
   let address: QqAddress
@@ -227,7 +218,7 @@ function suffixOf(state: QqStreamState, content: string, patches?: readonly QqPa
  * @throws StreamLimitError `shape` when the platform's remaining length of the message is smaller than `suffix`.
  */
 function assertRoom(state: QqStreamState, suffix: string, content: string): void {
-  // A live 单聊 stream answered `remain_msg_len: 0` for a message that had just taken five characters, so a zero is
+  // A live private chat stream answered `remain_msg_len: 0` for a message that had just taken five characters, so a zero is
   // not a measurement of the room left. The request goes out and the platform's own refusal decides.
   if (state.remain === undefined || state.remain === 0 || suffix.length <= state.remain) return
   throw new StreamLimitError({

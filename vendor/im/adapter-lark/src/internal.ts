@@ -13,7 +13,7 @@
  * @module @deepseek-ai/cordis-plugin-im-adapter-lark/internal
  */
 
-import { type Dict, makeArray } from '@deepseek-ai/cordis-plugin-im-core'
+import {type Dict, makeArray} from '@deepseek-ai/cordis-plugin-im-core'
 import type { LarkBot } from './bot.ts'
 import type { LarkQuery, LarkRequestOptions } from './api/client.ts'
 

@@ -5,9 +5,9 @@
  * through `Satori.handleInternalRoute`, which the `http/fetch` hook routes to directly.
  */
 
-import { type Context, Service } from '@deepseek-ai/cordis'
-import { type Dict, remove, valueMap } from '@deepseek-ai/cosmokit'
-import { type ExtractParams, type Key, pathToRegexp } from 'path-to-regexp-typed'
+import {type Context, Service} from '@deepseek-ai/cordis'
+import {type Dict, remove, valueMap} from '@deepseek-ai/cosmokit'
+import {type ExtractParams, type Key, pathToRegexp} from 'path-to-regexp-typed'
 import type { Bot } from './bot.ts'
 
 export type InternalRouteCallback<T = any> = (

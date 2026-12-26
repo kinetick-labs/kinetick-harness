@@ -18,12 +18,7 @@ import type {
   ButtonEvent, CheckEvent, Fragment, MessageStream, SelectEvent, Session, StreamOptions,
 } from '@deepseek-ai/cordis-plugin-im-core'
 import type { SessionId } from '@kinetick-labs/kh-session'
-import {
-  ImChatKey, ImMessageKey,
-  type ImActivity, type ImActivityChange, type ImBinding, type ImButtonEvent, type ImChat, type ImCheckEvent,
-  type ImHistory, type ImMessage, type ImOutputIO, type ImOutputRenderer, type ImOutputs, type ImReactionEvent,
-  type ImSelectEvent, type ImSendOptions, type ImSendResult, type ImSourceConfig, type ImTurnOutput,
-} from './api.ts'
+import { ImChatKey, ImMessageKey, type ImActivity, type ImActivityChange, type ImBinding, type ImButtonEvent, type ImChat, type ImCheckEvent, type ImHistory, type ImMessage, type ImOutputIO, type ImOutputRenderer, type ImOutputs, type ImReactionEvent, type ImSelectEvent, type ImSendOptions, type ImSendResult, type ImSourceConfig, type ImTurnOutput } from './api.ts'
 import { ImError } from './error.ts'
 import { allows, admitsChat } from './intake.ts'
 import type { ImSender } from './send.ts'

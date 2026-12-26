@@ -3,10 +3,7 @@
  * QR code or with existing credentials, then see the created bot and its setup check.
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import {
-  Button, Checkbox, IconCopyOutlineRegular, IconLoadingOutlineRegular, IconRightUpOutlineRegular,
-  IconWarningOutlineRegular, SegmentedControl, StateDot, Tag, useClipboardCopy,
-} from '@kinetick-labs/kh-client-ui-primitives/client'
+import { Button, Checkbox, IconCopyOutlineRegular, IconLoadingOutlineRegular, IconRightUpOutlineRegular, IconWarningOutlineRegular, SegmentedControl, StateDot, Tag, useClipboardCopy } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ImBotOptions, ImBotView } from '../types.ts'
 import type { BotsActions, ProvisionNotice } from './actions.ts'
 import { botPlatformName, platformName, provisionReason, scanInstruction, type Translate } from './copy.ts'
