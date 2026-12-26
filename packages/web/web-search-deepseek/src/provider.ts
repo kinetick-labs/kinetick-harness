@@ -14,7 +14,7 @@ import type {
   WebSearchSource,
 } from '@kinetick-labs/kh-web'
 import type { CredentialRef } from '@kinetick-labs/kh-credentials'
-import type { DeepSeekAuthorization } from '@kinetick-labs/kh-deepseek-auth'
+import type { KinetickAuthorization } from '@kinetick-labs/kh-deepseek-auth'
 import type {} from '@kinetick-labs/kh-session'
 import type {
   AnthropicError,
@@ -191,7 +191,7 @@ export function mapAnthropicResponse(response: AnthropicResponse): WebSearchResu
  * The credential one search sends, tagged by its kind: the fields the search reads of an authorization
  * `ctx.deepseekAuth` releases. `reject` invalidates a sent account sign-in, and `revoked` ends the request at sign-out.
  */
-type SearchAuth = Pick<DeepSeekAuthorization, 'kind' | 'headers' | 'reject' | 'revoked'>
+type SearchAuth = Pick<KinetickAuthorization, 'kind' | 'headers' | 'reject' | 'revoked'>
 
 /**
  * The DeepSeek-backed search provider. HTTP redirects fail as `WEB_PROVIDER_ERROR`;

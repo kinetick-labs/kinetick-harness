@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import LlmRuntime from '@kinetick-labs/kh-llm'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import SessionTitleService from '@kinetick-labs/kh-session-title'
@@ -28,7 +28,7 @@ describe.skipIf(!process.env.DEEPSEEK_API_KEY)('first-prompt title provider with
     const ctx = new Context()
     contexts.push(ctx)
     await ctx.plugin(LlmRuntime)
-    await ctx.plugin(DeepSeekAuth)
+    await ctx.plugin(KinetickAuth)
     await ctx.plugin(LlmDeepSeek, { thinking: 'disabled' })
     await ctx.plugin(SessionStore)
     await ctx.plugin(PersistedSessionDataService)

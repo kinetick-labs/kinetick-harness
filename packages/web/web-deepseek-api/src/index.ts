@@ -8,7 +8,7 @@ import type { Context, Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type {} from '@kinetick-labs/kh-agent'
 import { credentialRef } from '@kinetick-labs/kh-credentials'
-import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthUnresolved } from '@kinetick-labs/kh-deepseek-auth'
+import type { KinetickAuthCandidate, KinetickAuthKind, KinetickAuthUnresolved } from '@kinetick-labs/kh-deepseek-auth'
 import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 import type { Session } from '@kinetick-labs/kh-session'
 import { errorMessage } from '@kinetick-labs/kh-error'
@@ -111,7 +111,7 @@ const CONVERSATION_RULE = {
   'account': 'account-conversation',
   'api-key': 'official-conversation',
   'other': 'other-conversation',
-} as const satisfies Record<DeepSeekAuthKind | 'other', Rule>
+} as const satisfies Record<KinetickAuthKind | 'other', Rule>
 
 /**
  * Launch-environment variable naming the DeepSeek deployment the model routes default to. Without the account route,
@@ -227,7 +227,7 @@ function resolveTarget(
 }
 
 /** Whether `ctx.deepseekAuth` bound a credential kind to its endpoint, as opposed to a kind whose settings do not resolve. */
-function isCandidate(candidate: DeepSeekAuthCandidate | DeepSeekAuthUnresolved): candidate is DeepSeekAuthCandidate {
+function isCandidate(candidate: KinetickAuthCandidate | KinetickAuthUnresolved): candidate is KinetickAuthCandidate {
   return !('unresolved' in candidate)
 }
 
@@ -238,7 +238,7 @@ function isCandidate(candidate: DeepSeekAuthCandidate | DeepSeekAuthUnresolved):
  * @param candidate - the kind and its failure.
  * @returns the source whose diagnostic names what failed and both recoveries.
  */
-function unresolved(capability: Capability, candidate: DeepSeekAuthUnresolved): DeepSeekWebAuthSource {
+function unresolved(capability: Capability, candidate: KinetickAuthUnresolved): DeepSeekWebAuthSource {
   return candidate.unresolved === 'deployment'
     ? misconfiguredDeployment(capability, candidate.error)
     : misconfigured(capability, candidate.kind, candidate.error)
@@ -251,7 +251,7 @@ function unresolved(capability: Capability, candidate: DeepSeekAuthUnresolved): 
  * @param error - the route's failure.
  * @returns the source whose diagnostic names the route and both recoveries.
  */
-function misconfigured(capability: Capability, kind: DeepSeekAuthKind, error: unknown): DeepSeekWebAuthSource {
+function misconfigured(capability: Capability, kind: KinetickAuthKind, error: unknown): DeepSeekWebAuthSource {
   const provider = kind === 'account' ? 'DeepSeek account model provider' : 'DeepSeek API-key model provider'
   const credential = kind === 'account' ? 'the DeepSeek account sign-in' : 'that provider\'s API key'
   return unresolvedSource(capability, `${credential} to the origin of the ${provider}, and that provider's settings do not resolve`,

@@ -4,7 +4,7 @@
  * ([rationale](../../../../.agents/notes/archived/feature/2026-10-15-deepseek-search-fetch-api.md)).
  * @module @kinetick-labs/kh-web-deepseek-api/transport
  */
-import type { DeepSeekAuthCandidate, DeepSeekAuthKind, DeepSeekAuthorization } from '@kinetick-labs/kh-deepseek-auth'
+import type { KinetickAuthCandidate, KinetickAuthKind, KinetickAuthorization } from '@kinetick-labs/kh-deepseek-auth'
 import { WebError } from '@kinetick-labs/kh-web'
 
 const USER_AGENT = 'kinetick-harness/0.0.1'
@@ -15,7 +15,7 @@ export type DeepSeekWebAuthSource =
    * A credential kind `ctx.deepseekAuth` bound to the operation's endpoint. It answers presence and releases the
    * request headers per use; read failures reject.
    */
-  | DeepSeekAuthCandidate
+  | KinetickAuthCandidate
   /** A credential whose settings do not resolve; reaching it fails the operation with `WEB_PROVIDER_MISCONFIGURED`. */
   | {
     kind: 'misconfigured'
@@ -225,7 +225,7 @@ function requestSignal(signal: AbortSignal | undefined, revoked: AbortSignal | u
  * @param cause - what the interrupted fetch or body read threw.
  * @returns the provider failure, with sign-in guidance for an account credential.
  */
-function credentialWithdrawnError(kind: DeepSeekAuthKind, cause: unknown): WebError {
+function credentialWithdrawnError(kind: KinetickAuthKind, cause: unknown): WebError {
   return new WebError(
     kind === 'account'
       ? 'The DeepSeek account signed out before this web request finished. Guide the user to sign in to DeepSeek again;'
@@ -282,7 +282,7 @@ function searchEndpointError(
  * @throws {@link WebError} `WEB_PROVIDER_MISCONFIGURED` at a misconfigured source, `WEB_PROVIDER_ERROR` when a read
  *   fails, `WEB_ABORTED` on cancellation, and `WEB_PROVIDER_CREDENTIAL_MISSING` when no source is present.
  */
-async function authorize(auth: DeepSeekWebAuth, signal?: AbortSignal): Promise<DeepSeekAuthorization> {
+async function authorize(auth: DeepSeekWebAuth, signal?: AbortSignal): Promise<KinetickAuthorization> {
   throwIfSearchAborted(signal)
   for (const source of auth.sources) {
     throwIfSearchAborted(signal)

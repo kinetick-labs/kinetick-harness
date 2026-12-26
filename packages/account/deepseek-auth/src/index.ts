@@ -11,14 +11,14 @@ import type {} from '@kinetick-labs/kh-deepseek-account'
 import { HarnessError } from '@kinetick-labs/kh-error'
 import { launchEnvironmentOf } from '@kinetick-labs/kh-launch-environment'
 import type {
-  DeepSeekAuthCandidate, DeepSeekAuthConnection, DeepSeekAuthKind, DeepSeekAuthRequest, DeepSeekAuthUnresolved,
-  DeepSeekAuthorization,
+  KinetickAuthCandidate, KinetickAuthConnection, KinetickAuthKind, KinetickAuthRequest, KinetickAuthUnresolved,
+  KinetickAuthorization,
 } from './types.ts'
 
 export type * from './types.ts'
 
 declare module '@deepseek-ai/cordis' {
-  interface Context { deepseekAuth: DeepSeekAuth }
+  interface Context { deepseekAuth: KinetickAuth }
 }
 
 /** Base URL of the official DeepSeek API, where `DEEPSEEK_API_KEY` is sent without a connected API-key route. */
@@ -33,8 +33,8 @@ const DEEPSEEK_API_KEY = credentialRef('DEEPSEEK_API_KEY')
  */
 const DEEPSEEK_BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
 
-/** Failure codes of {@link DeepSeekAuthError}. */
-export type DeepSeekAuthErrorCode =
+/** Failure codes of {@link KinetickAuthError}. */
+export type KinetickAuthErrorCode =
   /** A second connection of one kind; one model route plugin owns each kind's deployment. */
   | 'DUPLICATE_CONNECTION'
   /** The configured API key is blank or cannot travel in an HTTP header. */
@@ -43,18 +43,18 @@ export type DeepSeekAuthErrorCode =
   | 'UNRESOLVED_CONNECTION'
 
 /** A DeepSeek authentication failure; `message` never contains a credential. */
-export class DeepSeekAuthError extends HarnessError {
-  declare readonly code: DeepSeekAuthErrorCode
+export class KinetickAuthError extends HarnessError {
+  declare readonly code: KinetickAuthErrorCode
 
   /**
    * @param message - what failed and what to change.
    * @param code - the failure class.
    * @param options - the underlying failure.
    */
-  constructor(message: string, code: DeepSeekAuthErrorCode, options?: ErrorOptions) {
+  constructor(message: string, code: KinetickAuthErrorCode, options?: ErrorOptions) {
     super(message, code, options)
     // Consumers quote this name in their own diagnostics, so it does not follow a bundler's class renaming.
-    this.name = 'DeepSeekAuthError'
+    this.name = 'KinetickAuthError'
   }
 }
 
@@ -84,8 +84,8 @@ class DeploymentError extends Error {
 }
 
 /** `ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation. */
-export class DeepSeekAuth extends Service {
-  private readonly connections = new Map<DeepSeekAuthKind, { route: string; connection: () => DeepSeekAuthConnection }>()
+export class KinetickAuth extends Service {
+  private readonly connections = new Map<KinetickAuthKind, { route: string; connection: () => KinetickAuthConnection }>()
 
   /** @param ctx - Host context; the credentials service and the account service are read when mounted. */
   constructor(ctx: Context) {
@@ -98,11 +98,11 @@ export class DeepSeekAuth extends Service {
    * @param route - provider route the plugin registers; {@link routeKind} answers `kind` for it while connected.
    * @param connection - reads the plugin's current settings; a throw marks the kind unresolved for that operation.
    * @returns the disposer removing the connection.
-   * @throws {DeepSeekAuthError} code `DUPLICATE_CONNECTION` when the kind is already connected.
+   * @throws {KinetickAuthError} code `DUPLICATE_CONNECTION` when the kind is already connected.
    */
-  connect(kind: DeepSeekAuthKind, route: string, connection: () => DeepSeekAuthConnection): () => void {
+  connect(kind: KinetickAuthKind, route: string, connection: () => KinetickAuthConnection): () => void {
     if (this.connections.has(kind)) {
-      throw new DeepSeekAuthError(`deepseek-auth: the ${kind} deployment is already connected`, 'DUPLICATE_CONNECTION')
+      throw new KinetickAuthError(`deepseek-auth: the ${kind} deployment is already connected`, 'DUPLICATE_CONNECTION')
     }
     this.connections.set(kind, { route, connection })
     return () => { this.connections.delete(kind) }
@@ -113,7 +113,7 @@ export class DeepSeekAuth extends Service {
    * @param route - provider route of a model request; undefined names none.
    * @returns the kind connected under that route, or undefined for a route no plugin connected.
    */
-  routeKind(route: string | undefined): DeepSeekAuthKind | undefined {
+  routeKind(route: string | undefined): KinetickAuthKind | undefined {
     for (const [kind, connected] of this.connections) {
       if (connected.route === route) return kind
     }
@@ -127,7 +127,7 @@ export class DeepSeekAuth extends Service {
    * @returns candidates and unresolved kinds, first preferred; empty when the destination accepts no kind the
    *   billing allows or no allowed kind serves an absolute destination.
    */
-  candidates(request: DeepSeekAuthRequest): (DeepSeekAuthCandidate | DeepSeekAuthUnresolved)[] {
+  candidates(request: KinetickAuthRequest): (KinetickAuthCandidate | KinetickAuthUnresolved)[] {
     return this.order(request).filter(kind => request.accepts.includes(kind)).flatMap(kind => this.candidate(kind, request))
   }
 
@@ -137,13 +137,13 @@ export class DeepSeekAuth extends Service {
    * @param request - the request.
    * @param signal - cancellation for the lookups.
    * @returns the authorization, or undefined when no candidate has a credential.
-   * @throws {DeepSeekAuthError} code `UNRESOLVED_CONNECTION` at an unresolved kind, `INVALID_CREDENTIAL` for an
+   * @throws {KinetickAuthError} code `UNRESOLVED_CONNECTION` at an unresolved kind, `INVALID_CREDENTIAL` for an
    *   unusable API key; store failures propagate.
    */
-  async authorize(request: DeepSeekAuthRequest, signal?: AbortSignal): Promise<DeepSeekAuthorization | undefined> {
+  async authorize(request: KinetickAuthRequest, signal?: AbortSignal): Promise<KinetickAuthorization | undefined> {
     for (const candidate of this.candidates(request)) {
       if ('unresolved' in candidate) {
-        throw new DeepSeekAuthError(
+        throw new KinetickAuthError(
           `deepseek-auth: the ${candidate.kind} ${candidate.unresolved} does not resolve: ${String(candidate.error)}`,
           'UNRESOLVED_CONNECTION', { cause: candidate.error },
         )
@@ -155,7 +155,7 @@ export class DeepSeekAuth extends Service {
   }
 
   /** The kinds the billing tries, in order, before the destination's accepted kinds narrow them. */
-  private order(request: DeepSeekAuthRequest): DeepSeekAuthKind[] {
+  private order(request: KinetickAuthRequest): KinetickAuthKind[] {
     const billing = request.billing ?? 'auto'
     if (billing !== 'auto') return [billing]
     switch (this.routeKind(request.route)) {
@@ -168,8 +168,8 @@ export class DeepSeekAuth extends Service {
   }
 
   /** Bind one kind to the request's destination; empty when the kind does not serve an absolute destination. */
-  private candidate(kind: DeepSeekAuthKind, request: DeepSeekAuthRequest): (DeepSeekAuthCandidate | DeepSeekAuthUnresolved)[] {
-    let connection: DeepSeekAuthConnection
+  private candidate(kind: KinetickAuthKind, request: KinetickAuthRequest): (KinetickAuthCandidate | KinetickAuthUnresolved)[] {
+    let connection: KinetickAuthConnection
     try { connection = request.connections?.[kind] ?? this.connections.get(kind)?.connection() ?? this.unconnected(kind) }
     catch (error: unknown) {
       const unresolved = error instanceof DeploymentError ? 'deployment' : 'connection'
@@ -189,7 +189,7 @@ export class DeepSeekAuth extends Service {
   }
 
   /** The connection of a kind no model route plugin connected. */
-  private unconnected(kind: DeepSeekAuthKind): DeepSeekAuthConnection {
+  private unconnected(kind: KinetickAuthKind): KinetickAuthConnection {
     if (kind === 'api-key') return { baseURL: OFFICIAL_BASE_URL }
     const configured = launchEnvironmentOf(this.ctx).get(DEEPSEEK_BASE_URL_ENV)?.value
     if (configured === undefined || configured.length === 0) return { baseURL: OFFICIAL_BASE_URL }
@@ -203,7 +203,7 @@ export class DeepSeekAuth extends Service {
   }
 
   /** The API key read under the connection's reference, sent in the headers the request names. */
-  private apiKey(connection: DeepSeekAuthConnection, endpoint: string, request: DeepSeekAuthRequest): DeepSeekAuthCandidate {
+  private apiKey(connection: KinetickAuthConnection, endpoint: string, request: KinetickAuthRequest): KinetickAuthCandidate {
     const { ctx } = this
     const reference = connection.reference ?? DEEPSEEK_API_KEY
     const owner = connection.owner ?? request.consumer
@@ -215,7 +215,7 @@ export class DeepSeekAuth extends Service {
         const raw = await resolveCredentialRef(ctx, reference)
         if (raw === undefined) return undefined
         const checked = normalizeApiKey(raw)
-        if (!checked.ok) throw new DeepSeekAuthError(unusableKey(checked.reason, owner, reference), 'INVALID_CREDENTIAL')
+        if (!checked.ok) throw new KinetickAuthError(unusableKey(checked.reason, owner, reference), 'INVALID_CREDENTIAL')
         const headers: Record<string, string> = {}
         for (const header of request.apiKeyHeaders ?? ['authorization']) {
           headers[header] = header === 'authorization' ? `Bearer ${checked.value}` : checked.value
@@ -226,7 +226,7 @@ export class DeepSeekAuth extends Service {
   }
 
   /** The account sign-in the account service releases for the endpoint; absent without that service. */
-  private account(endpoint: string): DeepSeekAuthCandidate {
+  private account(endpoint: string): KinetickAuthCandidate {
     const { ctx } = this
     return {
       kind: 'account', endpoint,
@@ -242,4 +242,4 @@ export class DeepSeekAuth extends Service {
   }
 }
 
-export default DeepSeekAuth
+export default KinetickAuth

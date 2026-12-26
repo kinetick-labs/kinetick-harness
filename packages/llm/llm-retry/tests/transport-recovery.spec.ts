@@ -12,7 +12,7 @@ import { startMockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import type { SessionEvent } from '@kinetick-labs/kh-session'
 import * as Retry from '../src/index.ts'
-import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 let context: Context | undefined
@@ -55,7 +55,7 @@ async function harness(
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()
   await mountAgentLoopTestDependencies(ctx)
-  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(LlmDeepSeek, {
     baseURL,
     streamIdleTimeoutMs: options.streamIdleTimeoutMs ?? 1_000,

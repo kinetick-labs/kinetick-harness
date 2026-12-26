@@ -17,7 +17,7 @@ import ToolRuntime from '@kinetick-labs/kh-tools'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
-import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { assemble } from './assemble.ts'
 
 const contexts: Context[] = []
@@ -44,7 +44,7 @@ async function harness() {
     await ctx.plugin(plugin)
   }
   await ctx.plugin(AgentLoop, {})
-  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(DeepSeek, {})
   await ctx.plugin(AccountProvider, {})
   return ctx
@@ -64,7 +64,7 @@ it('never falls back to an API key while signed out', async () => {
   const ctx = new Context()
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(DeepSeek, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
@@ -195,7 +195,7 @@ it('never borrows an account token for a missing API key', async () => {
   const resolveToken = vi.fn(async (_url: string) => 'fixture-account-token')
   ctx.provide('deepseekAccount', accountStub({ token: url => resolveToken(url) }))
   await ctx.plugin(LlmRuntime)
-  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(DeepSeek, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')

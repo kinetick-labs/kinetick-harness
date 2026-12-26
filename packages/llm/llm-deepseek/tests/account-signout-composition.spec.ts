@@ -23,7 +23,7 @@ import LocalCredentials from '@kinetick-labs/kh-credentials-local'
 import DeepSeekAccount, { type AccountClientMetadata } from '@kinetick-labs/kh-deepseek-account'
 import LlmRuntime, { APP_IDENTITY, type StreamChunk } from '@kinetick-labs/kh-llm'
 import * as AccountRoute from '@kinetick-labs/kh-llm-deepseek-account'
-import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { type SessionId } from '@kinetick-labs/kh-session'
 import SessionStore from '@kinetick-labs/kh-session-store'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
@@ -122,7 +122,7 @@ async function boot(origin: string) {
     ['@kinetick-labs/kh-deepseek-account', { module: DeepSeekAccount, config: {
       platformOrigin: origin, inferenceOrigin: origin, allowLoopbackHttp: true, logoutRetryDelayMs: 1,
     } }],
-    ['@kinetick-labs/kh-deepseek-auth', { module: DeepSeekAuth }],
+    ['@kinetick-labs/kh-deepseek-auth', { module: KinetickAuth }],
     ['@kinetick-labs/kh-llm-deepseek-account', { module: AccountRoute, config: { baseURL: `${origin}/anthropic` } }],
   ])
   await writeFile(join(home, 'cordis.yml'), JSON.stringify(

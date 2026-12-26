@@ -21,7 +21,7 @@ import * as BashEnvPlugin from '@kinetick-labs/kh-shell-env'
 import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as ToolBash from '@kinetick-labs/kh-tool-bash'
 import * as LlmDeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import NodeRuntime, { type Config as NodeRuntimeConfig } from '@kinetick-labs/kh-ptc-runtime-node'
 import Sandbox from '@kinetick-labs/kh-sandbox-local'
 import SandboxPolicy from '@kinetick-labs/kh-sandbox-policy'
@@ -68,7 +68,7 @@ async function ptcModeHarness(cwd: string): Promise<Context> {
     tools: { mode: 'ptc' },
   })
   await harness.plugin(AgentLoop, {})
-  await harness.plugin(DeepSeekAuth)
+  await harness.plugin(KinetickAuth)
   await harness.plugin(LlmDeepSeek)
   if (harness.get('subprocess') === undefined) await harness.plugin(LocalSubprocessRuntime)
   await harness.plugin(BashEnvPlugin)
@@ -89,7 +89,7 @@ async function workspacePtcModeHarness(): Promise<Context> {
   await harness.plugin(ToolFs)
   await harness.plugin(AgentInstructions, { maxBytes: 65536 })
   await harness.plugin(AgentLoop, {})
-  await harness.plugin(DeepSeekAuth)
+  await harness.plugin(KinetickAuth)
   await harness.plugin(LlmDeepSeek, { models: [{ id: 'deepseek-v4-flash' }] })
   await mountRuntime(harness, SCOPED_REPL)
   return harness

@@ -13,7 +13,7 @@ import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import * as NativeToolRegistry from '@kinetick-labs/kh-tool-registry-native'
 import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
-import DeepSeekAuth from '@kinetick-labs/kh-deepseek-auth'
+import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { brandString } from '@kinetick-labs/kh-brand'
 
 const contexts: Context[] = []
@@ -35,7 +35,7 @@ it('records the prompt and fails the request when the official endpoint has a ma
   }
   await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(AgentLoop, {})
-  await ctx.plugin(DeepSeekAuth)
+  await ctx.plugin(KinetickAuth)
   await ctx.plugin(DeepSeek, {})
   const agent = await createTestAgent(ctx, brandString<SessionId>('malformed-official-key'), { provider: 'deepseek-official', model: 'deepseek-flash' })
   agent.followup(createUserMessage({ content: [{ type: 'text', text: 'hello' }], source: { kind: 'user' } }))
