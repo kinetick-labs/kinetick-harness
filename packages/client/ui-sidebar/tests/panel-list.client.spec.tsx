@@ -33,7 +33,7 @@ afterEach(async () => {
   }
 })
 
-async function bench(collapsed = false, track?: never) {
+async function bench(collapsed = false) {
   const runtime = await SlotTestRuntime.create()
   runtimes.add(runtime)
   const locale = new LocaleRuntime(runtime.ctx)
@@ -53,7 +53,6 @@ async function bench(collapsed = false, track?: never) {
       ctx.provide('layout', layout)
       ctx.provide('uiWorkspace', { startSession: vi.fn() } as never)
       ctx.provide('locale', locale)
-      if (track !== undefined) ctx.provide('productAnalytics', { track } as never)
       ctx.effect(() => locale.register('common', { en: commonEn }), 'panel test: common locale')
       ctx.effect(() => locale.register('sidebar-panel-test', {
         en: { alpha: 'Alpha panel' }, ja: { alpha: 'Alternate panel' },

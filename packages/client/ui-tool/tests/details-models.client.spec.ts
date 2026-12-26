@@ -110,9 +110,34 @@ describe('control detail adapters', () => {
     expect(detailsCardModel(output('wait_agent', JSON.stringify(value)), translate, 'zh-CN')?.summary).toBe(summary)
   })
 
+  it('counts recorded subagents while keeping the root in the agent list', () => {
+    const agents = [
+      { name: 'lead', status: 'inactive', description: 'root agent' },
+      { name: 'review', status: 'running' },
+      { name: 'review/ui', status: 'inactive' },
+      { name: 'docs', status: 'inactive' },
+      { name: 'old-id', status: 'unavailable' },
+    ]
+    const text = 'Subagent capacity: running=1, limit=8\nlead [inactive] — root agent\nreview [running]\nreview/ui [inactive]\ndocs [inactive]\nold-id [unavailable]'
+    for (const result of [text, JSON.stringify({ running: 1, limit: 8, agents })]) {
+      const model = details('list_agents', result)
+      expect(model?.summary).toBe('4 subagents')
+      expect(model?.items).toHaveLength(5)
+      expect(model?.items[0]).toMatchObject({ title: 'root agent', subtitle: 'lead' })
+    }
+  })
+
+  it('distinguishes a root-only result, an empty list, and historical rows without a root marker', () => {
+    for (const text of ['lead [running] — root agent', '(no subagents)', '[]']) {
+      expect(details('list_agents', text)?.summary).toBe('0 subagents')
+    }
+    expect(details('list_agents', '[{"name":"lead"},{"name":"check"}]')?.summary).toBe('1 subagent')
+    expect(details('list_agents', '[{"name":"check","description":"lead"},{"name":"review"}]')?.summary).toBe('2 agents')
+  })
+
   it('uses producer wording for agent, job, terminal, and LSP lists', () => {
     const agents = details('list_agents', 'lead [running] — root agent\nreviewer/checker [inactive] — Check tests\nold-id [unavailable]')
-    expect(agents?.summary).toBe('3 agents')
+    expect(agents?.summary).toBe('2 subagents')
     expect(agents?.items).toEqual([
       { title: 'root agent', subtitle: 'lead', badge: { label: 'Running', tone: 'info' }, fields: [] },
       { title: 'Check tests', subtitle: 'reviewer/checker', badge: { label: 'Inactive', tone: 'warning' }, fields: [] },

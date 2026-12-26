@@ -111,7 +111,7 @@ export async function mountCuaPermissions(ctx: Context, contribution: TypertRemo
     }, ComputerUseSettings))
     ctx.slots.inject('plugins.item.preview', () => ctx.slots.register({
       name: 'plugins.item.preview', key: 'ui-cua', locale: NS,
-      inject: () => ({ chinese: () => ctx.locale.getSnapshot().active === 'zh' }),
+      inject: () => ({}),
     }, ComputerUsePreview))
     ctx.slots.inject('plugins.item.control', () => ctx.slots.register({
       name: 'plugins.item.control', key: 'ui-cua', locale: NS, inject: () => control,

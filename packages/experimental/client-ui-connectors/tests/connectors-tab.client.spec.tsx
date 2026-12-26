@@ -113,12 +113,12 @@ it('renders an uninstalled official connector through the plugins.detail.shell f
   expect(actions.install).toHaveBeenCalledExactlyOnceWith({ spec: '@kinetick-labs/kh-linear@1.2.3', title: 'Linear', version: '1.2.3' })
 })
 
-it('shows a connector\'s Chinese preview in Chinese and its English preview in every other language', () => {
+it('uses the English preview in every interface language', () => {
   const { setLanguage } = renderDetail('official:feishu', { status: 'ready', connectors: { '@kinetick-labs/kh-feishu': 'missing' } }, '1.2.3', 'ja')
   const preview = screen.getByRole('img', { name: 'Preview of Feishu' })
   expect(preview.getAttribute('src')).toMatch(/previews\/feishu\.svg/)
   setLanguage('zh')
-  expect(preview.getAttribute('src')).toMatch(/previews\/feishu\.zh\.svg/)
+  expect(preview.getAttribute('src')).toMatch(/previews\/feishu\.svg/)
 })
 
 it('omits Install when no client release version is embedded', () => {

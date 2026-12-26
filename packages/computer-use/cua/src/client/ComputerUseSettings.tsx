@@ -5,14 +5,13 @@ import { IconWarningOutlineRegular, Switch, Toast } from '@kinetick-labs/kh-clie
 import type { PluginConfigViewProps } from '@kinetick-labs/kh-client-ui-plugin-manager/client'
 import { PermissionPanel, PermissionSetup, type PermissionPanelProps } from './PermissionPanel.tsx'
 import preview from './assets/preview.svg'
-import previewZh from './assets/preview.zh.svg'
 
-/** @param props Active language and plugin preview renderer. @returns The localized feature image in the detail header. */
-export function ComputerUsePreview(props: PropsLocale<'cuaPermissions'> & PropsRenderFactories & { chinese: () => boolean }) {
+/** @param props Plugin preview renderer. @returns The English feature image in the detail header. */
+export function ComputerUsePreview(props: PropsLocale<'cuaPermissions'> & PropsRenderFactories) {
   return <div data-detail-document>
     {props.renderFactorySlot('plugins.detail.preview', {
       title: props.t('computerUse'),
-      image: { src: props.chinese() ? previewZh : preview, alt: props.t('computerUseDescription') },
+      image: { src: preview, alt: props.t('computerUseDescription') },
     })}
   </div>
 }

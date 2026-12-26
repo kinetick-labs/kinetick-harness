@@ -700,16 +700,16 @@ it.each([[true, true], [false, true], [false, false], [null, true]] as const)('o
   } else expect(onDismiss).toHaveBeenCalledOnce()
 })
 
-it('supplies the localized feature image to the shared preview independently of activation', () => {
+it('supplies the English feature image to the shared preview independently of activation', () => {
   const renderFactorySlot = vi.fn((_name: string, _input: unknown) => null)
-  const view = render(<ComputerUsePreview t={makeTranslate(en)} chinese={() => false} renderFactorySlot={renderFactorySlot} />)
+  const view = render(<ComputerUsePreview t={makeTranslate(en)} renderFactorySlot={renderFactorySlot} />)
   expect(renderFactorySlot.mock.lastCall?.[0]).toBe('plugins.detail.preview')
   expect(renderFactorySlot.mock.lastCall?.[1]).toMatchObject({ title: en.computerUse, image: { alt: en.computerUseDescription } })
   expect(renderFactorySlot.mock.lastCall?.[1]).toHaveProperty('image.src', expect.stringContaining('preview.svg'))
-  view.rerender(<ComputerUsePreview t={makeTranslate(en)} chinese={() => true} renderFactorySlot={renderFactorySlot} />)
+  view.rerender(<ComputerUsePreview t={makeTranslate(en)} renderFactorySlot={renderFactorySlot} />)
   expect(renderFactorySlot.mock.lastCall?.[0]).toBe('plugins.detail.preview')
   expect(renderFactorySlot.mock.lastCall?.[1]).toMatchObject({ title: en.computerUse, image: { alt: en.computerUseDescription } })
-  expect(renderFactorySlot.mock.lastCall?.[1]).toHaveProperty('image.src', expect.stringContaining('preview.en.svg'))
+  expect(renderFactorySlot.mock.lastCall?.[1]).toHaveProperty('image.src', expect.stringContaining('preview.svg'))
 })
 
 it('shows the built-in description and hides permissions when the switch is off', () => {
