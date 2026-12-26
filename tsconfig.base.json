@@ -525,6 +525,7 @@
       "@kinetick-labs/kh-experimental-liveshare-protocol": ["./packages/experimental/liveshare-protocol/src"],
       "@kinetick-labs/kh-util-crypto": ["./packages/util/crypto/src"],
       "@kinetick-labs/kh-util-text-search": ["./packages/util/text-search/src"],
+      "@kinetick-labs/kh-util-text-detection": ["./packages/util/text-detection/src"],
       "@kinetick-labs/kh-util-values": ["./packages/util/values/src"],
       "@kinetick-labs/kh-util-code-language": ["./packages/util/code-language/src"],
       // util/ folders are role-named without the util- prefix their npm names carry,

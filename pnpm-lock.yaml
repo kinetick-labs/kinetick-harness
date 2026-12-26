@@ -11260,6 +11260,9 @@ importers:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
+      '@kinetick-labs/kh-util-text-detection':
+        specifier: workspace:*
+        version: link:../../util/text-detection
       diff:
         specifier: ^9.0.0
         version: 9.0.0
@@ -12342,6 +12345,9 @@ importers:
       '@kinetick-labs/kh-typert-protocol':
         specifier: workspace:*
         version: link:../../typert/protocol
+      '@kinetick-labs/kh-util-text-detection':
+        specifier: workspace:*
+        version: link:../../util/text-detection
       '@kinetick-labs/kh-util-values':
         specifier: workspace:*
         version: link:../../util/values
