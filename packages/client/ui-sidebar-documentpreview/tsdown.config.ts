@@ -109,7 +109,7 @@ export default (options: Parameters<ReturnType<typeof clientBundle>>[0]): UserCo
         resolve: { ...config.inputOptions?.resolve, mainFields: ['browser', 'module', 'main'], aliasFields: [['browser']] },
       },
       plugins: [config.plugins, pdfWorker, excelWorker],
-      define: { ...config.define, __DSH_PDFJS_ASSETS__: pdfAssets() },
+      define: { ...config.define, __KH_PDFJS_ASSETS__: pdfAssets() },
     } : config,
   )
 }

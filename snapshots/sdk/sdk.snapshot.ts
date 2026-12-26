@@ -284,7 +284,7 @@ const SDK_ASSERTIONS: Readonly<Record<string, SdkAssertions>> = {
     environment: { KH_SNAPSHOT_HUMAN_STEER: '1' },
   },
   'subagent-kh-sdk-diagnostic': {
-    expectedFinalResponse: 'PARENT_OBSERVED_DSH_SDK_DIAGNOSTIC',
+    expectedFinalResponse: 'PARENT_OBSERVED_KH_SDK_DIAGNOSTIC',
     environment: { KH_TEST_CHILD_PATCH: khSdkDiagnosticChildPatch },
   },
   'persistent-tools': {
@@ -904,7 +904,7 @@ async function runScenario(scenario: CorpusScenario): Promise<{
     KH_SNAPSHOT: mode,
     KH_SNAPSHOT_PROVIDER: route.provider,
     KH_SNAPSHOT_MODEL: route.model,
-    DSH_TELEMETRY_DISABLED: '1',
+    KH_TELEMETRY_DISABLED: '1',
     KH_AGENTS_HOME: join(cwd, '.agents'),
     NODE_OPTIONS: [process.env.NODE_OPTIONS, '--disable-warning=ExperimentalWarning'].filter(Boolean).join(' '),
     ...parentFixture === undefined ? {} : {
@@ -1148,8 +1148,8 @@ async function runScenario(scenario: CorpusScenario): Promise<{
 }
 
 /** Order logs parent-first, children by creation time (fixture layout order). */
-function orderLogs(logs: PersistedLog[], expectedCount: number, separateDshSdkChild: boolean): PersistedLog[] {
-  if (separateDshSdkChild) {
+function orderLogs(logs: PersistedLog[], expectedCount: number, separateKhSdkChild: boolean): PersistedLog[] {
+  if (separateKhSdkChild) {
     expect(logs).toHaveLength(expectedCount)
     return logs
   }

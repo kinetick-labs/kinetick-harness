@@ -1,6 +1,6 @@
 /**
  * Web boot protocol of the client module system, shared by its Host and Client
- * halves: the `__DSH_BOOT__` wire types the Host half composes, the parsed
+ * halves: the `__KH_BOOT__` wire types the Host half composes, the parsed
  * views and parser the Client half reads them through, and the `kh.client`
  * declaration, isolation-mode, and module-specifier validators both halves and
  * the Client build preset apply.
@@ -108,7 +108,7 @@ export interface WebBootRelease {
   commit?: string
 }
 
-/** The composed client entry graph the host injects as `window.__DSH_BOOT__`. */
+/** The composed client entry graph the host injects as `window.__KH_BOOT__`. */
 export interface WebBootGraph {
   /** Consistency anchor over the current entry and batch descriptors. */
   rev: string
@@ -195,7 +195,7 @@ export function optionalStringArray(subject: string, field: string, value: unkno
  * @returns the validated declaration, or undefined when the field is absent.
  * @throws {Error} when the field is present but any member is malformed.
  */
-export function parseDshClient(pkgName: string, value: unknown): KhClientManifest | undefined {
+export function parseKhClient(pkgName: string, value: unknown): KhClientManifest | undefined {
   if (value === undefined) return undefined
   if (typeof value !== 'object' || value === null) {
     throw new Error(`client-modules: ${pkgName} has a non-object kh.client declaration`)
@@ -245,15 +245,15 @@ export function stripClientSuffix(spec: string): string {
 }
 
 /**
- * Parse `window.__DSH_BOOT__` into the two consumer views. Wire boundary:
+ * Parse `window.__KH_BOOT__` into the two consumer views. Wire boundary:
  * a missing or malformed graph throws (the shell shows the loud failure —
  * a page without a valid manifest cannot boot anything).
- * @param wire - the raw `window.__DSH_BOOT__` value.
+ * @param wire - the raw `window.__KH_BOOT__` value.
  * @returns the manifest with optional plugin-view fields normalized.
  */
 export function parseBootManifest(wire: unknown): BootManifest {
   if (typeof wire !== 'object' || wire === null) {
-    throw new Error('client-modules: window.__DSH_BOOT__ is missing or not an object')
+    throw new Error('client-modules: window.__KH_BOOT__ is missing or not an object')
   }
   const graph = wire as Record<string, unknown>
   if (typeof graph.rev !== 'string') {

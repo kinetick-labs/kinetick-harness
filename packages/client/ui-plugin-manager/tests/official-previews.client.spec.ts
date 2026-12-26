@@ -9,7 +9,7 @@ describe('official preview convention lookup', () => {
   it('returns an empty map when the build-time define is absent and reads it when present', () => {
     expect(bundledOfficialPreviews()).toEqual({})
     const map: OfficialPreviewMap = { '@kinetick-labs/kh-experimental-forge-bundle': { default: true, zh: true } }
-    vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', map)
+    vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', map)
     expect(bundledOfficialPreviews()).toEqual(map)
   })
 

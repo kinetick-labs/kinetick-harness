@@ -46,7 +46,7 @@ MCP_PROMPT = "Exercise the packaged MCP client with one external stdio server."
 MCP_TEXT = "MCP client smoke ok"
 PROFILE_PLUGIN_PROMPT = "Verify the Python-installed kh profile plugin."
 PROFILE_PLUGIN_TEXT = "profile plugin smoke ok"
-PROFILE_PLUGIN_MARKER = "PYTHON_INSTALLED_DSH_PROFILE_PLUGIN"
+PROFILE_PLUGIN_MARKER = "PYTHON_INSTALLED_KH_PROFILE_PLUGIN"
 PLUGIN_INSTALL_PROMPT = "Install SDK bundle: "
 AUTHORING_PROMPT = "Query the packaged Python environment for Office authoring."
 IS_WINDOWS = sys.platform == "win32"
@@ -186,9 +186,7 @@ for line in sys.stdin:
             "result": {
                 "protocolVersion": request["params"]["protocolVersion"],
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "python-wheel-fixture", "version": "1.0.0"},
-            },
-        })
+                "serverInfo": {"name": "python-wheel-fixture", "version": "1.0.0"} } })
     elif method == "tools/list":
         # Keep discovery pending long enough that an SDK runtime answering
         # initialize before discovery completes makes its first model request
@@ -205,31 +203,24 @@ for line in sys.stdin:
                         "type": "object",
                         "properties": {"a": {"type": "number"}, "b": {"type": "number"}},
                         "required": ["a", "b"],
-                        "additionalProperties": False,
-                    },
-                }],
-            },
-        })
+                        "additionalProperties": False } }] } })
     elif method == "tools/call":
         params = request["params"]
         if params.get("name") != "add" or params.get("arguments") != {"a": 19, "b": 23}:
             send({
                 "jsonrpc": "2.0",
                 "id": request_id,
-                "error": {"code": -32602, "message": "unexpected tool call"},
-            })
+                "error": {"code": -32602, "message": "unexpected tool call"} })
             continue
         send({
             "jsonrpc": "2.0",
             "id": request_id,
-            "result": {"content": [{"type": "text", "text": "42"}]},
-        })
+            "result": {"content": [{"type": "text", "text": "42"}]} })
     else:
         send({
             "jsonrpc": "2.0",
             "id": request_id,
-            "error": {"code": -32601, "message": f"unsupported method: {method}"},
-        })
+            "error": {"code": -32601, "message": f"unsupported method: {method}"} })
 """
 
 
@@ -244,8 +235,7 @@ def write_profile_patch(
     path.write_text(json.dumps([
         {
             "id": "session-persistence-jsonl",
-            "config": {"root": str(sessions), "compression": "none"},
-        },
+            "config": {"root": str(sessions), "compression": "none"} },
         {"id": "session-telemetry-otel", "disabled": True},
         *patches,
     ], indent=2))
@@ -262,9 +252,7 @@ def write_advanced_profile_patch(
         {
             "id": "system-prompt",
             "config": {
-                "persona": "You are a coding agent powered by the {{model}} model. Your working directory is {{cwd}}.",
-            },
-        },
+                "persona": "You are a coding agent powered by the {{model}} model. Your working directory is {{cwd}}." } },
         {"id": "session-log-deepseek", "config": {"enabled": True}},
         *({"id": row_id, "disabled": True} for row_id in LEGACY_CUSTOM_DISABLED_ROWS),
         {"id": "tool-bash", "disabled": True},
@@ -273,9 +261,7 @@ def write_advanced_profile_patch(
             "id": "tool-subagent",
             "config": {
                 "provider": "spawn",
-                "toolName": "subagent",
-            },
-        },
+                "toolName": "subagent" } },
         {"insert": [
             {"id": "ptc-runtime", "name": "@kinetick-labs/kh-ptc-runtime-node"},
         ]},
@@ -295,10 +281,7 @@ def write_mcp_patch(root: Path, sessions: Path, server_script: Path) -> Path:
                 "args": [str(server_script)],
                 "env": {"MCP_SMOKE_LOG": str(server_script.with_suffix(".log"))},
                 "failOnStartupError": True,
-                "reconnect": {"enabled": False},
-            },
-        }],
-    }])
+                "reconnect": {"enabled": False} } }] }])
 
 
 class MockModelHandler(BaseHTTPRequestHandler):
@@ -469,8 +452,7 @@ def completion_chunks(body: dict[str, object]) -> list[dict[str, object]]:
         AUTHORING_PROMPT,
         CUA_SKILL_PROMPT,
         DYNAMIC_TOOLS_PROMPT,
-        "check missing plugin package manager",
-    }
+        "check missing plugin package manager" }
     prompt = next(
         (candidate for candidate in user_prompts if candidate in scenario_prompts),
         message_text(latest.get("content")),
@@ -480,13 +462,11 @@ def completion_chunks(body: dict[str, object]) -> list[dict[str, object]]:
         target, _ = json.JSONDecoder().raw_decode(prompt.removeprefix(PLUGIN_INSTALL_PROMPT))
         assert isinstance(target, str), target
         return tool_call_chunks("python-plugin-managed-install", "plugin_manager", {
-            "action": "install_bundle", "target": target,
-        })
+            "action": "install_bundle", "target": target })
     if prompt == "check missing plugin package manager":
         assert_advertised_tool(body, "plugin_manager")
         return tool_call_chunks("python-plugin-install", "plugin_manager", {
-            "action": "install_bundle", "target": "@kinetick-labs/kh-subagent-codex",
-        })
+            "action": "install_bundle", "target": "@kinetick-labs/kh-subagent-codex" })
     if prompt == SNAPSHOT_DIRECT_CHILD_PROMPT:
         return text_chunks("DIRECT_CHILD_OK")
     if prompt == CUA_SKILL_PROMPT:
@@ -676,8 +656,7 @@ def advanced_tool_followup(
             raise AssertionError(f"run_code returned no configured-tool value: {tool_text}")
         return tool_call_chunks("advanced-denied-ptc", "run_code", {
             "code": "try { await tools.snapshot_double({ value: -1 }) } catch (error) { inspect(error.message) }",
-            "description": "Catch a structured inner tool denial",
-        })
+            "description": "Catch a structured inner tool denial" })
     if call_id == "advanced-denied-ptc" and tool_name == "run_code":
         if 'Auto review rejected tool "snapshot_double"; its body was not executed' not in tool_text:
             raise AssertionError(f"PTC denial did not preserve the model result: {tool_text}")
@@ -717,12 +696,10 @@ def tool_call_chunks(call_id: str, name: str, arguments: dict[str, object]) -> l
         message_start(),
         {
             "type": "content_block_start", "index": 0,
-            "content_block": {"type": "tool_use", "id": call_id, "name": name, "input": {}},
-        },
+            "content_block": {"type": "tool_use", "id": call_id, "name": name, "input": {}} },
         {
             "type": "content_block_delta", "index": 0,
-            "delta": {"type": "input_json_delta", "partial_json": json.dumps(arguments)},
-        },
+            "delta": {"type": "input_json_delta", "partial_json": json.dumps(arguments)} },
         {"type": "content_block_stop", "index": 0},
         {"type": "message_delta", "delta": {"stop_reason": "tool_use"}, "usage": {"output_tokens": 3}},
         {"type": "message_stop"},
@@ -733,8 +710,7 @@ def message_start() -> dict[str, object]:
     """Start a Messages response with deterministic token usage."""
     return {
         "type": "message_start",
-        "message": {"id": "msg_smoke", "model": "smoke-model", "usage": {"input_tokens": 3, "output_tokens": 0}},
-    }
+        "message": {"id": "msg_smoke", "model": "smoke-model", "usage": {"input_tokens": 3, "output_tokens": 0}} }
 
 
 def latest_tool_call(messages: list[object], result_id: object) -> tuple[str, str]:
@@ -989,7 +965,7 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
                 dsh_bin=str(executable), dsh_home=str(home), patches=(str(patch),),
                 api_key="sk-keyless-smoke", base_url=base_url,
-                env={"KH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1", "KH_RESOURCE_CACHE": str(cache)},
+                env={"KH_PERMISSION_MODE": "danger-full-access", " "KH_RESOURCE_CACHE": str(cache)},
                 request_timeout_seconds=60,
             ) as harness:
                 result = harness.run(AUTHORING_PROMPT, session_id="authoring", time_zone=SNAPSHOT_TIME_ZONE)
@@ -1045,8 +1021,7 @@ def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> No
         plugin.mkdir()
         (plugin / "package.json").write_text(json.dumps({
             "name": "kh-sdk-managed-fixture", "version": "1.0.0", "type": "module",
-            "exports": "./index.js", "kh": {"bundle": {"patch": "./cordis.patch.yml"}},
-        }))
+            "exports": "./index.js", "kh": {"bundle": {"patch": "./cordis.patch.yml"}} }))
         (plugin / "index.js").write_text(
             "export const name = 'sdk-managed-fixture'\n"
             "export const inject = ['systemPrompt']\n"
@@ -1055,11 +1030,10 @@ def smoke_sdk_plugin_manager(base_url: str, executable: Path, cache: Path) -> No
             "})) }\n"
         )
         (plugin / "cordis.patch.yml").write_text(json.dumps([{
-            "insert": [{"id": "sdk-managed-fixture", "name": "kh-sdk-managed-fixture"}],
-        }]))
+            "insert": [{"id": "sdk-managed-fixture", "name": "kh-sdk-managed-fixture"}] }]))
         home = root / "home"
         environment = {"PATH": "", "KH_RESOURCE_CACHE": str(cache),
-                       "KH_PERMISSION_MODE": "workspace-write", "DSH_TELEMETRY_DISABLED": "1"}
+                       "KH_PERMISSION_MODE": "workspace-write", "}
         config = dict(provider="deepseek-official", model="smoke-model", cwd=str(root),
                       dsh_bin=str(executable), dsh_home=str(home), env=environment,
                       api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60)
@@ -1164,8 +1138,7 @@ def smoke_sdk_office(executable: Path) -> None:
             "inject": ["officeKit"],
             "name": plugin.as_uri(),
             "config": {"input": str(document), "output": str(output), "result": str(result_path),
-                       "imageInput": str(documents["pptx"]), "imageOutput": str(root / "node-pptx")},
-        }]}]))
+                       "imageInput": str(documents["pptx"]), "imageOutput": str(root / "node-pptx")} }]}]))
         with KinetickHarness(
             provider="deepseek-official",
             model="smoke-model",
@@ -1175,7 +1148,7 @@ def smoke_sdk_office(executable: Path) -> None:
             patches=(str(patch),),
             api_key="sk-keyless-smoke",
             base_url="http://127.0.0.1:9",
-            env={"KH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1", "KH_RESOURCE_CACHE": str(root / "cache")},
+            env={"KH_PERMISSION_MODE": "danger-full-access", " "KH_RESOURCE_CACHE": str(root / "cache")},
             # Startup performs three serial Office operations with 120-second engine deadlines.
             initialize_timeout_seconds=480,
             request_timeout_seconds=480,
@@ -1297,7 +1270,7 @@ def smoke_sdk_live() -> None:
             dsh_home=str(dsh_home),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key=api_key,
             base_url=base_url,
@@ -1375,9 +1348,7 @@ def safe_turn_end(value: object) -> object:
         "turn": value.get("turn"),
         "reason": {
             "kind": reason.get("kind"),
-            **({"error": safe_error} if safe_error is not None else {}),
-        },
-    }
+            **({"error": safe_error} if safe_error is not None else {}) } }
 
 
 def smoke_sdk_default(base_url: str) -> None:
@@ -1394,7 +1365,7 @@ def smoke_sdk_default(base_url: str) -> None:
             dsh_home=str(dsh_home),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1411,7 +1382,7 @@ def smoke_sdk_default(base_url: str) -> None:
         before = (dsh_home / "profiles/sdk/package.json").read_bytes()
         with KinetickHarness(
             provider="deepseek-official", model="smoke-model", cwd=str(root), dsh_home=str(dsh_home),
-            env={"KH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1", "PATH": "",
+            env={"KH_PERMISSION_MODE": "danger-full-access", " "PATH": "",
                  "KH_PRIMARY_RUNTIME": "", "KH_RESOURCE_CACHE": str(root / "empty-resource-cache")},
             api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
         ) as harness:
@@ -1442,7 +1413,7 @@ def smoke_sdk_custom(base_url: str, executable: Path) -> None:
                 patches=(str(patch),),
                 env={
                     "KH_PERMISSION_MODE": "danger-full-access",
-                    "DSH_TELEMETRY_DISABLED": "1",
+                    "
                 },
                 api_key="sk-keyless-smoke",
                 base_url=base_url,
@@ -1474,8 +1445,7 @@ def smoke_sdk_minimal(
                 ]}},
                 {"insert": [{
                     "id": "in-history-prompt",
-                    "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-in-history-prompt.mjs").as_uri(),
-                }]},
+                    "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-in-history-prompt.mjs").as_uri() }]},
             ]))
             patches = (str(patch),)
         with KinetickHarness(
@@ -1537,19 +1507,17 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
             {"id": "session-log-deepseek", "config": {"enabled": False}},
             {"insert": [{
                 "id": "dynamic-tools",
-                "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-dynamic-tools.mjs").as_uri(),
-            }]},
+                "name": (Path(__file__).resolve().parent / "fixtures/python-sdk-dynamic-tools.mjs").as_uri() }]},
         ])
         with KinetickHarness(
             provider="deepseek-official", model="smoke-model", cwd=str(root),
             dsh_bin=str(executable), dsh_home=str(dsh_home), patches=(str(patch),),
             env={
-                "KH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1",
+                "KH_PERMISSION_MODE": "danger-full-access", "
                 "HOME": str(user_home), "USERPROFILE": str(user_home),
                 "KH_AGENTS_HOME": str(user_home / ".agents"),
                 # Pin the tool baseline independently of optional resources in the host cache.
-                "KH_PRIMARY_RUNTIME": "",
-            },
+                "KH_PRIMARY_RUNTIME": "" },
             api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
         ) as harness:
             result = harness.run(DYNAMIC_TOOLS_PROMPT, session_id="dynamic-tools-smoke", time_zone=SNAPSHOT_TIME_ZONE)
@@ -1587,7 +1555,7 @@ def smoke_sdk_fs_search(base_url: str, executable: Path) -> None:
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1617,7 +1585,7 @@ def smoke_sdk_spawn_node(base_url: str, executable: Path) -> None:
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1650,7 +1618,7 @@ def smoke_sdk_mcp(base_url: str, executable: Path | None) -> None:
             patches=(str(patch),),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1685,8 +1653,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             "type": "module",
             "exports": "./index.js",
             "peerDependencies": {"@deepseek-ai/cordis": "*"},
-            "kh": {"bundle": {"patch": "./cordis.patch.yml"}},
-        }, indent=2))
+            "kh": {"bundle": {"patch": "./cordis.patch.yml"}} }, indent=2))
         (plugin / "index.js").write_text(
             "import { Context } from '@deepseek-ai/cordis'\n"
             "export const name = 'python-sdk-blackbox-plugin'\n"
@@ -1701,8 +1668,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             "}\n"
         )
         (plugin / "cordis.patch.yml").write_text(json.dumps([{
-            "insert": [{"id": "python-sdk-blackbox-plugin", "name": "kh-python-blackbox-plugin"}],
-        }], indent=2))
+            "insert": [{"id": "python-sdk-blackbox-plugin", "name": "kh-python-blackbox-plugin"}] }], indent=2))
 
         kh = Path(sysconfig.get_path("scripts")) / ("kh.exe" if IS_WINDOWS else "kh")
         environment = {**os.environ, "KH_HOME": str(dsh_home)}
@@ -1733,7 +1699,7 @@ def smoke_sdk_profile_plugin(base_url: str) -> None:
             dsh_home=str(dsh_home),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1779,8 +1745,7 @@ def smoke_sdk_snapshot_mode(
                 Path(__file__).resolve().parent / "fixtures/python-snapshot-subagent-order.mjs"
             ).as_uri(), "config": {
                 "parentSessionId": SNAPSHOT_SESSION_ID, "prompt": SNAPSHOT_DIRECT_CHILD_PROMPT,
-                "callId": "advanced-direct-child",
-            }},
+                "callId": "advanced-direct-child" }},
             {"id": "snapshot-message-feedback", "name": "@kinetick-labs/kh-message-feedback",
              "config": {"maxNoteBytes": 1024}},
             {"id": "snapshot-feedback-producer", "name": (
@@ -1791,8 +1756,7 @@ def smoke_sdk_snapshot_mode(
             {"id": "agent-loop", "config": {"agents": []}},
             {"insert": [{
                 "id": "serial-created-fixture",
-                "name": str(Path(__file__).resolve().parents[1] / "packages/core/agent-loop/tests/fixtures/serial-created.mjs"),
-            }]},
+                "name": str(Path(__file__).resolve().parents[1] / "packages/core/agent-loop/tests/fixtures/serial-created.mjs") }]},
         ])
         with KinetickHarness(
             provider="deepseek-official",
@@ -1803,7 +1767,7 @@ def smoke_sdk_snapshot_mode(
             patches=(str(patch), str(feedback_patch), str(creation_patch)),
             env={
                 "KH_PERMISSION_MODE": "danger-full-access",
-                "DSH_TELEMETRY_DISABLED": "1",
+                "
             },
             api_key="sk-keyless-smoke",
             base_url=base_url,
@@ -1870,8 +1834,7 @@ def smoke_sdk_snapshot_mode(
         errors = [event["data"]["error"] for event in result.events
                   if event.get("type") in ("tool/result", "tool/ptc-dispatch") and "error" in event["data"]]
         assert errors == [{
-            "name": "AutoReviewDeniedError", "code": "AUTO_REVIEW_DENIED", "reason": "  transport raw\r\nreason  ",
-        }], errors
+            "name": "AutoReviewDeniedError", "code": "AUTO_REVIEW_DENIED", "reason": "  transport raw\r\nreason  " }], errors
 
         logs = read_session_logs(sessions)
         child_ids = snapshot_child_ids(result, expected_children)
@@ -1904,12 +1867,10 @@ def smoke_sdk_v3_resume(base_url: str, executable: Path) -> None:
         source = directory / "session.v3.jsonl"
         header = {
             "type": "session", "version": 3, "id": session_id, "createdAt": 1,
-            "isSeeded": False, "delegationDepth": 0,
-        }
+            "isSeeded": False, "delegationDepth": 0 }
         message = {
             "id": "saved-message", "role": "user", "source": {"kind": "user"},
-            "content": [{"type": "text", "text": "Saved V3 history"}],
-        }
+            "content": [{"type": "text", "text": "Saved V3 history"}] }
         events = [
             {"type": "turn/start", "data": {"turn": 1}},
             {"type": "user/message", "data": message, "surfaceOp": "append"},
@@ -1925,7 +1886,7 @@ def smoke_sdk_v3_resume(base_url: str, executable: Path) -> None:
             return KinetickHarness(
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
                 dsh_bin=str(executable), dsh_home=str(root / "home"), patches=(str(patch),),
-                env={"DSH_TELEMETRY_DISABLED": "1"}, api_key="sk-keyless-smoke", base_url=base_url,
+                env={"}, api_key="sk-keyless-smoke", base_url=base_url,
                 request_timeout_seconds=60,
             )
 
@@ -1971,7 +1932,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
                 patches=(str(patch),),
                 env={
                     "KH_PERMISSION_MODE": "danger-full-access",
-                    "DSH_TELEMETRY_DISABLED": "1",
+                    "
                 },
                 api_key="sk-keyless-smoke",
                 base_url=base_url,
@@ -2057,8 +2018,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
             if record.get("type") == "model/selection"
         ]
         if selection_events != [{"type": "model/selection", "data": {
-            "provider": "deepseek-official", "model": "resumed-smoke-model",
-        }}]:
+            "provider": "deepseek-official", "model": "resumed-smoke-model" }}]:
             raise AssertionError(f"resume did not persist the initialized model: {selection_events}")
         if requests[0].get("model") != "resumed-smoke-model":
             raise AssertionError(f"resumed request ignored the initialized model: {requests[0]}")
@@ -2079,8 +2039,7 @@ def smoke_sdk_restart_snapshot(base_url: str, executable: Path, update_snapshots
             "model": requests[0].get("model"),
             "final_response": resumed.final_response,
             "eventTypes": [event.get("type") for event in resumed.events],
-            "selectionEvents": selection_events,
-        }, indent=2, ensure_ascii=False) + "\n"
+            "selectionEvents": selection_events }, indent=2, ensure_ascii=False) + "\n"
         compare_snapshot_files(
             files, update_snapshots, RESTART_SNAPSHOT_DIRECTORY, RESTART_SNAPSHOT_FILENAMES,
             native_writer_output=True,
@@ -2106,8 +2065,7 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
                 "name": (
                     Path(__file__).resolve().parent.parent
                     / "snapshots/sdk/tool-scheduler-recovery/scheduler-failure.mjs"
-                ).as_uri(),
-            }]},
+                ).as_uri() }]},
         ])
 
         def connect() -> KinetickHarness:
@@ -2115,7 +2073,7 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
                 provider="deepseek-official", model="smoke-model", cwd=str(root),
                 dsh_bin=str(executable), dsh_home=str(dsh_home),
                 patches=(str(base_patch), str(patch)),
-                env={"KH_PERMISSION_MODE": "danger-full-access", "DSH_TELEMETRY_DISABLED": "1"},
+                env={"KH_PERMISSION_MODE": "danger-full-access", "},
                 api_key="sk-keyless-smoke", base_url=base_url, request_timeout_seconds=60,
             )
 
@@ -2158,12 +2116,10 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
             "final_response": result.final_response,
             "finish_reason": result.finish_reason,
             "eventTypes": [event.get("type") for event in result.events],
-            "notificationMethods": [notification.method for notification in result.notifications],
-        } for result in results]
+            "notificationMethods": [notification.method for notification in result.notifications] } for result in results]
         request_value = [{
             "model": request.get("model"),
-            "messages": restart_request_messages(request),
-        } for request in requests]
+            "messages": restart_request_messages(request) } for request in requests]
         normalized_records = project_session_snapshot([
             normalize_snapshot_value(record, replacements) for record in records
         ])
@@ -2171,8 +2127,7 @@ def smoke_sdk_scheduler_recovery(base_url: str, executable: Path, update_snapsho
         files = {
             "result.json": json.dumps(normalize_snapshot_value(result_value, replacements), indent=2) + "\n",
             "requests.json": json.dumps(normalize_snapshot_value(request_value, replacements), indent=2) + "\n",
-            snapshot_session_filename(0, session_header_version(content, "scheduler recovery")): content,
-        }
+            snapshot_session_filename(0, session_header_version(content, "scheduler recovery")): content }
         compare_snapshot_files(
             files, update_snapshots, RECOVERY_SNAPSHOT_DIRECTORY, RECOVERY_SNAPSHOT_FILENAMES,
         )
@@ -2188,10 +2143,9 @@ def smoke_direct(base_url: str, executable: Path) -> None:
             **os.environ,
             "KH_HOME": str(dsh_home),
             "KH_PERMISSION_MODE": "danger-full-access",
-            "DSH_TELEMETRY_DISABLED": "1",
+            "
             "DEEPSEEK_API_KEY": "sk-keyless-smoke",
-            "DEEPSEEK_BASE_URL": base_url,
-        }
+            "DEEPSEEK_BASE_URL": base_url }
         peer = RuntimePeer(
             [str(executable), "--profile", "sdk", "--patch", str(patch)],
             root,
@@ -2204,8 +2158,7 @@ def smoke_direct(base_url: str, executable: Path) -> None:
                 "jsonrpc": "2.0",
                 "id": "prompt",
                 "method": "session/prompt",
-                "params": {"sessionId": "direct-smoke", "contentBlocks": [{"type": "text", "text": "reply with the smoke text"}]},
-            })
+                "params": {"sessionId": "direct-smoke", "contentBlocks": [{"type": "text", "text": "reply with the smoke text"}]} })
             messages = peer.read_until(lambda message: message.get("id") == "prompt")
             if not any(is_idle_notification(message) for message in messages):
                 messages.extend(peer.read_until(is_idle_notification))
@@ -2267,8 +2220,7 @@ const [runtime, target, cwd, targetScript] = process.argv.slice(2)
 const child = spawn(runtime, ['--', target, '-c', targetScript], {
   cwd,
   env: { ...process.env, KH_SUBPROCESS_RUNNER: 'windows' },
-  stdio: ['ignore', 'ignore', 'ignore', 'ipc', 'pipe', 'pipe', 'pipe'],
-})
+  stdio: ['ignore', 'ignore', 'ignore', 'ipc', 'pipe', 'pipe', 'pipe'] })
 const messages = []
 let stdout = ''
 let stderr = ''
@@ -2285,9 +2237,7 @@ const result = await new Promise((resolve, reject) => {
       env: {
         ...process.env,
         KH_SUBPROCESS_RUNNER: 'target-collision-restored',
-        PACKAGED_RUNNER_EXPECTED_CWD: cwd,
-      },
-    }, error => { if (error) reject(error) })
+        PACKAGED_RUNNER_EXPECTED_CWD: cwd } }, error => { if (error) reject(error) })
   })
   child.once('close', (exitCode, signal) => { resolve({ exitCode, signal }) })
 })
@@ -2311,8 +2261,7 @@ process.stdout.write(JSON.stringify({ ...result, messages, stdout, stderr }))
             "signal": None,
             "messages": [{"type": "target-exit", "exitCode": 7}],
             "stdout": "",
-            "stderr": "",
-        }
+            "stderr": "" }
         if observed != expected:
             raise AssertionError(f"packaged Windows runner returned unexpected facts: {observed}")
 
@@ -2624,8 +2573,7 @@ def build_in_history_snapshot_files(
         "requestSystemPrompts": request_prompts,
         "systemMessageOperations": [event["surfaceOp"] for event in systems],
         "subscribedSystemPrompts": prompts,
-        "requestContexts": contexts,
-    }
+        "requestContexts": contexts }
     return {"prompt-history.json": json.dumps(evidence, indent=2, ensure_ascii=False) + "\n"}
 
 
@@ -2686,8 +2634,7 @@ def build_dynamic_tools_snapshot_files(
         "requestToolChanges": changes,
         "events": snapshot_events,
         "toolCalls": calls,
-        "pingResult": ping,
-    }
+        "pingResult": ping }
     return {"tool-history.json": json.dumps(normalize_snapshot_value(evidence, replacements), indent=2, ensure_ascii=False) + "\n"}
 
 
@@ -2715,8 +2662,7 @@ def build_minimal_snapshot_files(
             "messages": [
                 minimal_snapshot_message(message, cwd)
                 for message in messages
-            ],
-        })
+            ] })
     return {"model-visible.json": json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n"}
 
 
@@ -2747,8 +2693,7 @@ def minimal_snapshot_message(message: object, cwd: Path) -> dict[str, object]:
                 {"id": call.get("id"), "name": call.get("name")}
                 for call in calls
                 if isinstance(call, dict) and call.get("type") == "tool_use"
-            ],
-        }
+            ] }
     raise AssertionError(f"minimal model request has an unexpected message role: {message}")
 
 
@@ -2816,8 +2761,7 @@ def build_snapshot_files(
         "notifications": [
             {"method": notification.method, "payload": notification.payload}
             for notification in result.notifications
-        ],
-    }
+        ] }
     normalized_result = normalize_snapshot_value(result_value, replacements)
     parent_records = project_session_snapshot([
         normalize_snapshot_value(record, replacements) for record in logs[SNAPSHOT_SESSION_ID]
@@ -2826,8 +2770,7 @@ def build_snapshot_files(
         "result.json": json.dumps(normalized_result, indent=2, ensure_ascii=False) + "\n",
         snapshot_session_filename(
             0, session_header_version(render_jsonl(parent_records), "advanced parent"),
-        ): render_jsonl(parent_records),
-    }
+        ): render_jsonl(parent_records) }
     for index, child_id in enumerate(child_ids, start=1):
         child_records = project_session_snapshot([
             normalize_snapshot_value(record, replacements) for record in logs[child_id]
@@ -2866,8 +2809,7 @@ def build_restart_snapshot_files(
             "notificationMethods": [
                 notification.method
                 for notification in result.notifications
-            ],
-        }
+            ] }
         for result in (first, second)
     ]
     request_value = [
@@ -2875,8 +2817,7 @@ def build_restart_snapshot_files(
             "model": request.get("model"),
             "system": "{{system}}" if request.get("system") else None,
             "messages": restart_request_messages(request),
-            "toolNames": sorted(advertised_tool_names(request)),
-        }
+            "toolNames": sorted(advertised_tool_names(request)) }
         for request in requests
     ]
     first_records = project_session_snapshot([
@@ -2899,8 +2840,7 @@ def build_restart_snapshot_files(
         ): first_content,
         snapshot_session_filename(
             2, session_header_version(second_content, "restart Session 2"),
-        ): second_content,
-    }
+        ): second_content }
 
 
 def restart_request_messages(request: dict[str, object]) -> list[object]:
@@ -3084,8 +3024,7 @@ def expand_snapshot_stream_member(member: object) -> list[dict[str, object]]:
     packed_kinds = {
         "text-chunks": ("texts", "text-delta", "text"),
         "reasoning-chunks": ("texts", "reasoning-delta", "text"),
-        "tool-call-chunks": ("args", "tool-call-delta", "argumentsDelta"),
-    }
+        "tool-call-chunks": ("args", "tool-call-delta", "argumentsDelta") }
     packed = packed_kinds.get(member_type)
     if packed is None:
         raise AssertionError(f"snapshot Assistant stream has unknown member type: {member_type!r}")
@@ -3140,16 +3079,14 @@ def expand_snapshot_assistant_event(value: object) -> list[object]:
     expanded = [
         wrap({
             "type": "assistant/chunk",
-            "data": {**common, "chunk": chunk},
-        })
+            "data": {**common, "chunk": chunk} })
         for member in stream
         for chunk in expand_snapshot_stream_member(member)
     ]
     if event.get("type") == "assistant/message":
         expanded.append(wrap({
             **event,
-            "data": {key: item for key, item in data.items() if key != "stream"},
-        }))
+            "data": {key: item for key, item in data.items() if key != "stream"} }))
     return expanded
 
 
@@ -3181,8 +3118,7 @@ def normalize_session_format_comparison(
         }
         normalized = {
             **ordered_header,
-            **{key: item for key, item in normalized.items() if key not in ordered_header},
-        }
+            **{key: item for key, item in normalized.items() if key not in ordered_header} }
     if isinstance(normalized.get("type"), str) and "data" in normalized:
         normalized.pop("seq", None)
         normalized.pop("time", None)
@@ -3201,8 +3137,7 @@ def normalize_native_delivery_record(value: object, source_version: int) -> obje
             if isinstance(wrapper, dict) and "event" in wrapper:
                 return {**value, key: {
                     **wrapper,
-                    "event": normalize_native_delivery_record(wrapper["event"], source_version),
-                }}
+                    "event": normalize_native_delivery_record(wrapper["event"], source_version) }}
     data = value.get("data")
     if value.get("type") != "session-log-deepseek/delivery-accepted" or not isinstance(data, dict):
         return value
@@ -3240,8 +3175,7 @@ def normalize_snapshot_comparison_text(
                     key: [normalize_native_delivery_record(record, native_writer_version) for record in value[key]]
                     for key in ("events", "notifications")
                     if isinstance(value.get(key), list)
-                },
-            }
+                } }
         return json.dumps(
             normalize_session_format_comparison(value),
             indent=2,

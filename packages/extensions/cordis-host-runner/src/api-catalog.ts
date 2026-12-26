@@ -658,7 +658,7 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         signature: 'graph(): WebBootGraph',
         description: 'Current composed entry graph (stable object between changes), carrying the configured synced values.',
         parameters: [],
-        returns: 'the graph served as the owner\'s `window.__DSH_BOOT__`.',
+        returns: 'the graph served as the owner\'s `window.__KH_BOOT__`.',
       },
       {
         signature: 'graphFor(principal: Principal | undefined): WebBootGraph',

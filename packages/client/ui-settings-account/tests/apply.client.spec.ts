@@ -384,7 +384,7 @@ it('navigates the preopened browser tab to the themed authorization page', async
 it('uses the Desktop stream origin and exposes the native platform bridge', async ({ start, mock }) => {
   vi.stubGlobal('khDesktop', {})
   const c = await start()
-  vi.stubGlobal('__DSH_TRANSPORT__', { streamBaseUrl: 'http://localhost:9876/stream' })
+  vi.stubGlobal('__KH_TRANSPORT__', { streamBaseUrl: 'http://localhost:9876/stream' })
   const platform = { open: vi.fn(), setBounds: vi.fn(), close: vi.fn() }
   vi.stubGlobal('khPlatform', platform)
   await c.reload(SELF)

@@ -115,7 +115,7 @@ A test page that needs the test process's React mounts the test provider row, `@
 ```text
 import { mountReactTestProvider } from '@kinetick-labs/kh-client-test-runtime/src/assembly/react-test-provider.ts'
 
-window.__DSH_BOOT__ = mountReactTestProvider(graph, window.__ModuleLoader__)
+window.__KH_BOOT__ = mountReactTestProvider(graph, window.__ModuleLoader__)
 ```
 
 ### When to use it

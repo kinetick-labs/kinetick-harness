@@ -7,7 +7,7 @@
  */
 
 /** Page global naming the share one viewer page presents; the Liveshare client plugin reads it. */
-export const LIVESHARE_VIEWER_GLOBAL = '__DSH_LIVESHARE_VIEWER__'
+export const LIVESHARE_VIEWER_GLOBAL = '__KH_LIVESHARE_VIEWER__'
 
 /** Share one served viewer page presents. */
 export interface ViewerPageTarget {
@@ -28,7 +28,7 @@ export interface ViewerCarrierOptions extends ViewerPageTarget {
 
 /**
  * Install the viewer globals in the current page. Runs before the shell entry so the Connection
- * plugin finds `__DSH_TRANSPORT__` when it installs.
+ * plugin finds `__KH_TRANSPORT__` when it installs.
  * @param options - Page target and read budget.
  */
 export function installViewerCarrier(options: ViewerCarrierOptions): void {
@@ -178,7 +178,7 @@ export function installViewerCarrier(options: ViewerCarrierOptions): void {
     })
   }
 
-  // Installed over the page's own fetch so app code that does not go through `__DSH_TRANSPORT__` still
+  // Installed over the page's own fetch so app code that does not go through `__KH_TRANSPORT__` still
   // reaches the owner. Every request outside the forwarded set is handed to the fetch this replaced.
   const pageFetch = globalThis.fetch
   const carrierFetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
@@ -229,7 +229,7 @@ export function installViewerCarrier(options: ViewerCarrierOptions): void {
 
 
   // A viewer page cannot reach the owner's raw upload route: that route is an exact Connection Fetch route
-  // and therefore owner-only. The page's upload runtime gets a `__DSH_FILE_UPLOAD__` carrier instead,
+  // and therefore owner-only. The page's upload runtime gets a `__KH_FILE_UPLOAD__` carrier instead,
   // which sends one upload as ordered base64 chunks through the same Relay read channel. The Relay caps
   // one forwarded body, so one chunk of `uploadChunkBytes` raw bytes stays a small JSON request.
   const uploadChunkBytes = typeof options.uploadChunkBytes === 'number' && Number.isSafeInteger(options.uploadChunkBytes)
@@ -448,9 +448,9 @@ export function installViewerCarrier(options: ViewerCarrierOptions): void {
   })
 
   const page = globalThis as Record<string, unknown>
-  page.__DSH_LIVESHARE_VIEWER__ = { basePath: options.basePath, shareId: options.shareId, sessionId: options.sessionId }
-  page.__DSH_TRANSPORT__ = { fetch: fetchCall, openStream }
-  page.__DSH_FILE_UPLOAD__ = { fetch: uploadFetch }
+  page.__KH_LIVESHARE_VIEWER__ = { basePath: options.basePath, shareId: options.shareId, sessionId: options.sessionId }
+  page.__KH_TRANSPORT__ = { fetch: fetchCall, openStream }
+  page.__KH_FILE_UPLOAD__ = { fetch: uploadFetch }
 }
 
 /**

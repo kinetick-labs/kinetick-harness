@@ -15,7 +15,7 @@ import type { BootManifest, ClientIsolationFlags } from '../protocol.ts'
 
 export {
   NO_ISOLATION, exactPackageSpecifier, isClientIsolation, optionalStringArray, parseBootManifest, parseClientIsolation,
-  parseDshClient, readRelease, stripClientSuffix,
+  parseKhClient, readRelease, stripClientSuffix,
 } from '../protocol.ts'
 export type {
   BootManifest, BootModuleRow, BootPluginRow, ClientIsolation, ClientIsolationFlags, WebBootBatch, WebBootBatchPhase,
@@ -67,7 +67,7 @@ export interface ClientModuleLoaderTarget {
 /** Window API of the web boot protocol: the host-injected graph and registration facade. */
 export interface KhWindow {
   /** Host-composed entry graph, injected before the shell bundle runs; wire-boundary raw until {@link parseBootManifest}. */
-  __DSH_BOOT__?: unknown
+  __KH_BOOT__?: unknown
   /** HTML-installed facade: a pending registration queue, then the live module-system target. */
   __ModuleLoader__?: ClientModuleLoaderTarget
 }

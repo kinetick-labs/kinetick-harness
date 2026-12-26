@@ -20,7 +20,7 @@ import type Schema from '@deepseek-ai/schemastery'
 import { parse as parseYaml } from 'yaml'
 import type { FileSystem, FsTarget } from '@kinetick-labs/kh-fs'
 import { errorMessage } from '@kinetick-labs/kh-error'
-import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, KH_HOME_DIR_NAME, resolveAgentsHome, resolveDshHome } from '@kinetick-labs/kh-home-paths'
+import { AGENTS_HOME_DIR_NAME, canonicalizeWatchPath, KH_HOME_DIR_NAME, resolveAgentsHome, resolveKhHome } from '@kinetick-labs/kh-home-paths'
 import {
   BUNDLED_SKILL_RANK,
   isSkillName,
@@ -46,16 +46,16 @@ import {
   type SkillDiscoveryRootSpec,
 } from './discover.ts'
 
-const PROJECT_DSH_RANK = 100
+const PROJECT_KH_RANK = 100
 const PROJECT_AGENTS_RANK = 200
 const CUSTOM_RANK = 300
-const USER_DSH_RANK = 400
+const USER_KH_RANK = 400
 const USER_AGENTS_RANK = 500
 const SOURCE_RANKS: Record<FileSystemSkillSource, number> = {
-  'project-kh': PROJECT_DSH_RANK,
+  'project-kh': PROJECT_KH_RANK,
   'project-agents': PROJECT_AGENTS_RANK,
   'custom': CUSTOM_RANK,
-  'user-kh': USER_DSH_RANK,
+  'user-kh': USER_KH_RANK,
   'user-agents': USER_AGENTS_RANK,
   'bundled': BUNDLED_SKILL_RANK,
 }
@@ -187,7 +187,7 @@ export class FileSystemSkillProvider implements SkillProvider {
   ) {
     this.name = config.providerName ?? 'filesystem'
     this.includeDefaultRoots = config.includeDefaultRoots ?? true
-    this.khHome = resolveDshHome(config.khHome)
+    this.khHome = resolveKhHome(config.khHome)
     this.agentsHome = resolveAgentsHome(config.agentsHome)
     this.customSkillDirs = (config.customSkillDirs ?? []).map(root => resolve(root))
     this.watchManager = new SkillWatchManager(ctx, control.invalidate, resolveWatchConfig(config))
@@ -369,7 +369,7 @@ export class FileSystemSkillProvider implements SkillProvider {
     roots.push(...this.customSkillDirs.map(path => ({ path, source: 'custom' as const, rank: CUSTOM_RANK })))
     if (this.includeDefaultRoots) {
       roots.push(
-        { path: join(this.khHome, 'skills'), source: 'user-kh', rank: USER_DSH_RANK, skipSystem: true },
+        { path: join(this.khHome, 'skills'), source: 'user-kh', rank: USER_KH_RANK, skipSystem: true },
         { path: join(this.agentsHome, 'skills'), source: 'user-agents', rank: USER_AGENTS_RANK },
       )
     }

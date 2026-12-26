@@ -42,6 +42,6 @@ export default (options: Parameters<typeof base>[0]) =>
     ...config,
     define: {
       ...config.define,
-      __DSH_OFFICIAL_PREVIEWS__: OFFICIAL_PREVIEWS_DEFINE,
+      __KH_OFFICIAL_PREVIEWS__: OFFICIAL_PREVIEWS_DEFINE,
     },
   }))

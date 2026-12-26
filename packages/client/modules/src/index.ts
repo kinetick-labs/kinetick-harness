@@ -21,7 +21,7 @@ import type { IndexInjection } from '@kinetick-labs/kh-host-webserver'
 import type { Principal } from '@kinetick-labs/kh-typert-protocol'
 import { PACKAGE_ASSET_SEGMENT, packageAssetMediaType } from './assets.ts'
 import { CLIENT_CHUNK_FILE } from './chunks.ts'
-import { exactPackageSpecifier, parseClientIsolation, parseDshClient, stripClientSuffix } from './protocol.ts'
+import { exactPackageSpecifier, parseClientIsolation, parseKhClient, stripClientSuffix } from './protocol.ts'
 import { SyncedConfigPublisher } from './config-sync.ts'
 import type {
   ClientIsolation, ClientIsolationFlags, WebBootBatch, WebBootBatchPhase, WebBootEntry, WebBootGraph, WebBootRelease,
@@ -629,7 +629,7 @@ window.__ModuleLoader__={
   for (const batch of bootstrap) {
     rows.push({ kind: 'script-src', placement: 'head', src: batch.url })
   }
-  rows.push({ kind: 'global', name: '__DSH_BOOT__', value: graph })
+  rows.push({ kind: 'global', name: '__KH_BOOT__', value: graph })
   return rows
 }
 
@@ -719,7 +719,7 @@ export class ClientModuleRegistry extends Service {
 
   /**
    * Current composed entry graph (stable object between changes), carrying the configured synced values.
-   * @returns the graph served as the owner's `window.__DSH_BOOT__`.
+   * @returns the graph served as the owner's `window.__KH_BOOT__`.
    */
   graph(): WebBootGraph {
     return this.composed
@@ -916,7 +916,7 @@ export class ClientModuleRegistry extends Service {
     const { packageName, path: pkgPath } = located
     const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as Record<string, unknown>
     const kh = pkg.kh
-    const decl = parseDshClient(
+    const decl = parseKhClient(
       packageName,
       kh !== null && typeof kh === 'object' ? (kh as Record<string, unknown>).client : undefined,
     )

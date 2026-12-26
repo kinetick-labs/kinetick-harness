@@ -14,7 +14,7 @@ export interface OfficialPreviewEntry {
 /** Map of official package names to their available convention preview files. */
 export type OfficialPreviewMap = Readonly<Record<string, OfficialPreviewEntry>>
 
-declare const __DSH_OFFICIAL_PREVIEWS__: OfficialPreviewMap | undefined
+declare const __KH_OFFICIAL_PREVIEWS__: OfficialPreviewMap | undefined
 
 /** Virtual document base passed to the Host detail-file route so `preview*.svg` resolves under `docs/`. */
 export const OFFICIAL_PREVIEW_DOCUMENT = ['docs', 'DETAIL.md'].join('/')
@@ -24,7 +24,7 @@ export const OFFICIAL_PREVIEW_DOCUMENT = ['docs', 'DETAIL.md'].join('/')
  * @returns the available official preview map.
  */
 export function bundledOfficialPreviews(): OfficialPreviewMap {
-  return typeof __DSH_OFFICIAL_PREVIEWS__ !== 'undefined' ? __DSH_OFFICIAL_PREVIEWS__ : {}
+  return typeof __KH_OFFICIAL_PREVIEWS__ !== 'undefined' ? __KH_OFFICIAL_PREVIEWS__ : {}
 }
 
 /**

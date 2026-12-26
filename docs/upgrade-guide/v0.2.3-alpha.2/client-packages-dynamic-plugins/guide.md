@@ -34,4 +34,4 @@ This affects tests and tools that run these packages' code in Node or read the m
      name: '@kinetick-labs/kh-client-ui-dockkit'
    ```
 
-4. Confirm by opening the Web client: the application mounts without a boot failure, and `window.__DSH_BOOT__.entries` in the page lists the three package names with `immediately: true`.
+4. Confirm by opening the Web client: the application mounts without a boot failure, and `window.__KH_BOOT__.entries` in the page lists the three package names with `immediately: true`.
