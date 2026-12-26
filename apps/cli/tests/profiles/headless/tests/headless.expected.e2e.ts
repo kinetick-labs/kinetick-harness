@@ -299,7 +299,6 @@ describe('headless stream-json snapshots', () => {
       binScript: khBinScript,
       configPath: autoShutdownOverlayPath,
       tsconfigPath,
-      env: {},
     }
     const args = ['headless', '--patch', autoShutdownOverlayPath]
     let sessionId = ''
@@ -577,7 +576,7 @@ describe('headless stream-json snapshots', () => {
       label: 'headless absent Auto integration', tempDirPrefix: 'headless-auto-absent-',
       binScript: khBinScript, configPath: headlessOverlayPath,
       binArgs: ['--profile', 'headless', '--patch', headlessOverlayPath, '--permission-mode', 'auto', '--json', 'Do it.'],
-      tsconfigPath, expectedExitCode: 1, env: {},
+      tsconfigPath, expectedExitCode: 1,
     })
     const events = parseJsonl(result.stdout)
     expect(events).toHaveLength(1)

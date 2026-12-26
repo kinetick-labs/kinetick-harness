@@ -904,7 +904,6 @@ def main() -> None:
     # Child processes that sample their own time zone inherit the snapshot zone.
     os.environ["TZ"] = SNAPSHOT_TIME_ZONE
     # Loopback snapshot fixtures exercise the default model endpoint restriction.
-    os.environ.pop("KH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS", None)
     with MockModel() as model:
         if args.scenario == "sdk-cua-skill" or (args.scenario == "all" and sys.platform in {"darwin", "win32"}):
             smoke_cua_skill(model.url, args.exe)

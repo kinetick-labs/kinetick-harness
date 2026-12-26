@@ -79,7 +79,6 @@ export function registerVisualIntentCases(selected: readonly DocumentFormat[]): 
           `In input.${format}, ${task}; save result.${format}. ${suffix} Respond briefly in English.`],
         env: { KH_PRIMARY_RUNTIME: runtime, KH_PERMISSION_MODE: 'danger-full-access',
           KH_HOME: join(controlRoot, 'home'), KH_AGENTS_HOME: join(controlRoot, 'agents'),
-
           TMPDIR: previewRoot, TMP: previewRoot, TEMP: previewRoot,
           HTTP_PROXY: process.env.KH_OFFICE_TEST_PROXY, HTTPS_PROXY: process.env.KH_OFFICE_TEST_PROXY },
         async prepare(cwd) {

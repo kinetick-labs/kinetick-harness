@@ -110,7 +110,6 @@ describe('Python SDK kh profile keyless smoke', () => {
         ...launch.env,
         KH_HOME: join(root, '.kh'),
         KH_PERMISSION_MODE: 'danger-full-access',
-
         KH_TOOLS_MODE: ptc ? 'native' : 'ptc',
         DEEPSEEK_API_KEY: 'keyless-smoke-no-call',
         DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}`,
@@ -506,7 +505,6 @@ describe('Python SDK kh profile keyless smoke', () => {
       env: {
         ...launch.env,
         KH_HOME: join(root, '.kh'),
-
         DEEPSEEK_API_KEY: 'keyless-smoke-no-call',
         DEEPSEEK_BASE_URL: `http://127.0.0.1:${address.port}`,
         TZ: tz,

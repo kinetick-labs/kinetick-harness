@@ -79,7 +79,6 @@ export async function launchRemoteConnectionFixture(secure: boolean, ticketLifet
       ...process.env,
       KH_HOME: join(root, 'home'),
       KH_AGENTS_HOME: join(root, 'agents'),
-
     }
     delete env.NODE_OPTIONS
     delete env.DEEPSEEK_API_KEY

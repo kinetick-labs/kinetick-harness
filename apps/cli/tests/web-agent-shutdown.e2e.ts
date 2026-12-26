@@ -36,7 +36,6 @@ it.each([
       env: {
         KH_HOME: join(root, '.kh'),
         KH_AGENTS_HOME: join(root, '.agents'),
-
       },
     })
     const child = execa(launch.command, launch.args, {

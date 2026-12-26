@@ -73,8 +73,8 @@ jobs:
           VERSION: ${{ steps.compatibility-version.outputs.version }}
         run: |
           python -m pip install \
-            "dist/deepseek_harness_sdk-$VERSION-py3-none-any.whl" \
-            "dist/deepseek_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl"
+            "dist/kinetick_harness_sdk-$VERSION-py3-none-any.whl" \
+            "dist/kinetick_harness_runtime_bin-$VERSION-py3-none-manylinux_2_28_x86_64.whl"
           python scripts/smoke-python-runtime.py --scenario sdk-default
           python scripts/smoke-python-runtime.py --scenario sdk-mcp
 
@@ -196,7 +196,7 @@ jobs:
       - name: Select runtime wheels
         run: |
           mkdir -p dist/runtime
-          mv dist/deepseek_harness_runtime_bin-*.whl dist/runtime/
+          mv dist/kinetick_harness_runtime_bin-*.whl dist/runtime/
 
       - name: Publish runtime wheels
         uses: pypa/gh-action-pypi-publish@release/v1
@@ -231,7 +231,7 @@ jobs:
       - name: Select SDK wheel
         run: |
           mkdir -p dist/sdk
-          mv dist/deepseek_harness_sdk-*.whl dist/sdk/
+          mv dist/kinetick_harness_sdk-*.whl dist/sdk/
 
       - name: Publish SDK wheel
         uses: pypa/gh-action-pypi-publish@release/v1

@@ -115,7 +115,7 @@ Connection options are captured from volatile Config references once per operati
 
 ### Provider-specific request fields
 
-When `ctx.deepseekLlmApiExtensions` is present, the adapter prepares registered top-level fields before `fetch` and accepts them only after a 2xx response. Telemetry session-log and plugin-inventory contributions are not shipped.
+When `ctx.deepseekLlmApiExtensions` is present, the adapter prepares its registered top-level fields with the destination hostname and exact serialized base request before `fetch`. The registry omits a field whose preparation fails, and field collisions fail before HTTP; after a 2xx response, the adapter accepts every captured contribution before consuming SSE. Transport and non-2xx failures do not accept them. When the base request with its extension fields fails to serialize, the adapter sends the base request alone, skips acceptance so contributors resend their state later, and logs a warning naming the omitted fields. Serialization, acceptance, and replay-degradation warnings are logged once per route. Shipped compositions register no extension contributor, so an official request carries no session log, package inventory, or anonymous installation identity. Each model request also carries the `x-kinetick-harness-` headers that the registry's `headers()` returns for its Session id and purpose. The route's credential header takes precedence over a registered header of the same name.
 
 ### Failures and recovery
 
