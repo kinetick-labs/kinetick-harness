@@ -7400,8 +7400,7 @@
       "indices": []
     },
     "47e5d84f1a93450a": {
-      "kind": "literal",
-      "value": "session-log-deepseek/delivery-accepted"
+      "kind": "literal"
     },
     "48e5c9861f16ac07": {
       "kind": "object",
