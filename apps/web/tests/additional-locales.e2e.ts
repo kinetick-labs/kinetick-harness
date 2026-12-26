@@ -80,7 +80,7 @@ const forgePreviews = [
   ['ru', 'ru-RU', 'Плагины'],
 ] as const
 
-const _forgePreviewAlt = 'A conversation linked to a GitHub pull request, with checks, reviews, code diffs, and an isolated worktree'
+const forgePreviewAlt = 'A conversation linked to a GitHub pull request, with checks, reviews, code diffs, and an isolated worktree'
 
 it.each(forgePreviews)('reads the Forge preview in %s before activation', async (id, tag, plugins) => {
   const resources: { scaffold?: WebScaffold; browser?: Browser } = {}
@@ -101,7 +101,7 @@ it.each(forgePreviews)('reads the Forge preview in %s before activation', async 
   expect(await card.getByRole('switch').count()).toBe(0)
   await card.getByRole('button').click()
   const detail = page.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-forge-bundle"]')
-  const image = detail.locator('[data-plugin-preview]').getByRole('img', { name: alt, exact: true })
+  const image = detail.locator('[data-plugin-preview]').getByRole('img', { name: forgePreviewAlt, exact: true })
   await image.waitFor()
   await image.evaluate(async (node: HTMLImageElement) => { await node.decode() })
   expect(await image.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight])).toEqual([640, 360])

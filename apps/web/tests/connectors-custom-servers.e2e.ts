@@ -10,7 +10,7 @@ import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { startHttpMcpFixture, type HttpMcpFixture } from '../../../packages/mcp/mcp-client/tests/http-fixture.ts'
 import { launchWebScaffold, type WebScaffold } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE } from './support.ts'
+import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
 const BUNDLE = '@kinetick-labs/kh-client-ui-connectors'
 const ROW = 'mcp-server-fixture'
 /** One item of a profile patch: an override that names a row, or the rows the patch adds. */

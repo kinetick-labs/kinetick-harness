@@ -154,6 +154,7 @@ export function apply(ctx) {
     await traced(['stop:v1', 'start:v2'])
     // The page reads the upgrade from the Host's change announcement.
     await panel.getByRole('button', { name: NAME, exact: true }).click()
+    const detail = panel.locator(`[data-plugin-detail="${NAME}"]`)
     await detail.getByText('v2.0.0', { exact: true }).waitFor({ timeout: 10_000 })
   }, 90_000)
 

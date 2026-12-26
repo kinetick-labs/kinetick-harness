@@ -152,10 +152,10 @@ it('lists the servers of each tool\'s file by name, one tool at a time, imports 
 
   // The import writes the picks of every list, and the dialog closes once every pick is imported.
   await dialog.getByText('6 selected', { exact: true }).waitFor()
-  await confirm.click()
+  await confirm(6).click()
   await dialog.waitFor({ state: 'detached', timeout: 60_000 })
   await panel.locator('[data-custom-server-page="docs"]').getByRole('heading', { name: 'Edit docs', exact: true }).waitFor()
-  expect(await connectors.getByRole('button', { name: 'docs', exact: true }).getAttribute('aria-current')).toBe('page')
+  expect(await section.getByRole('button', { name: 'docs', exact: true }).getAttribute('aria-current')).toBe('page')
 
   const item = (name: string, url: string) => ({
     id: `mcp-server-${name}`, name: SERVER_ROW, config: { serverName: name, transport: 'streamable-http', url, headers: {} },
@@ -167,7 +167,7 @@ it('lists the servers of each tool\'s file by name, one tool at a time, imports 
   ])
   expect(await patch()).not.toContain('fixture-token')
 
-  const expand = connectors.getByRole('button', { name: /^Expand remaining/ })
+  const expand = section.getByRole('button', { name: /^Expand remaining/ })
   if (await expand.count() > 0) await expand.click()
   for (const [name, url] of [
     ['docs', docs.url],
@@ -177,7 +177,7 @@ it('lists the servers of each tool\'s file by name, one tool at a time, imports 
     ['maps', maps.url],
     ['sheets', sheets.url],
   ] as const) {
-    await connectors.getByRole('button', { name, exact: true }).click()
+    await section.getByRole('button', { name, exact: true }).click()
     await expect.poll(() => panel.locator('[data-custom-server-page]').getByRole('textbox', { name: 'URL', exact: true }).inputValue()).toBe(url)
   }
   // The imported row connects without the token of its source entry.

@@ -851,6 +851,15 @@ describe('web e2e: plugin manager', () => {
             hint: rect(empty?.querySelector('p')),
           }
         })
+        const artwork = panel.locator('[data-plugin-empty-artwork]')
+        const welcome = panel.getByRole('heading', { name: 'Manage and configure your plugins', exact: true })
+        const hint = panel.getByText('Configure official plugins; install and manage other plugins here.', { exact: true })
+        await artwork.waitFor({ state: 'visible' })
+        expect(await welcome.isVisible()).toBe(true)
+        expect(await hint.isVisible()).toBe(true)
+        const welcomeNode = await welcome.elementHandle()
+        const artworkNode = await artwork.elementHandle()
+        if (welcomeNode === null || artworkNode === null) throw new Error('Default plugin landing is missing')
         const loading = await measureLanding()
         expect([loading.artwork.width, loading.artwork.height]).toEqual([120, 120])
         const motion = await skeleton.evaluate(element => element.getAnimations({ subtree: true }).map(animation => ({
@@ -1127,7 +1136,6 @@ describe('web e2e: plugin manager', () => {
       await probe.getByRole('button', { name: 'Plugins', exact: true }).click()
       const panel = probe.locator('[data-plugin-panel]')
       const refresh = panel.getByRole('button', { name: 'Refresh', exact: true })
-      const _info = panel.getByRole('button', { name: 'About plugins', exact: true })
       await expect.poll(() => refresh.isEnabled()).toBe(true)
       await probe.setViewportSize({ width: 390, height: 844 })
       await probe.evaluate(() => document.fonts.ready)
@@ -1282,6 +1290,7 @@ describe('web e2e: plugin manager', () => {
     expect(await panel.locator('[data-plugin-group="extensions"] [data-plugin-package="@kinetick-labs/kh-experimental-liveshare"]').count()).toBe(0)
     await panel.getByRole('button', { name: 'More', exact: true }).click()
     await panel.getByRole('heading', { name: 'Experimental plugins', exact: true, level: 1 }).waitFor()
+    const experimental = panel.locator('[data-mine-group="experimental"]')
     expect(await panel.getByText(experimentalBundleDescription('inspector-profile', 'en'), { exact: true }).count()).toBe(1)
     const bundles = await scaffold.ctx.pluginManager.listBundles()
     expect(bundles.some(bundle => bundle.name === '@kinetick-labs/kh-experimental-terminal-bundle')).toBe(true)
@@ -2120,6 +2129,7 @@ describe('web e2e: plugin manager', () => {
       const shareHostRow = (): boolean => [...visibilityScaffold.ctx.loader.entries()]
         .some(entry => entry.options.id === 'liveshare-share-host')
       const refresh = panel.getByRole('button', { name: 'Refresh', exact: true })
+      const expand = panel.locator('[data-mine-group="experimental"] button[aria-expanded]')
 
       // Default install: the package ships, but no row it declares runs, so neither collapsed nor expanded lists offer it.
       await expect.poll(() => card.count(), {

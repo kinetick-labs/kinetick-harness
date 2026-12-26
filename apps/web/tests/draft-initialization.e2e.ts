@@ -7,7 +7,7 @@ import { expect, it, onTestFinished } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import type { ClientModuleLoaderTarget } from '@kinetick-labs/kh-client-modules/client'
 import { formatSessionReferenceMention } from '@kinetick-labs/kh-session-reference'
-import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts'
+import { launchWebScaffold, watchConsole, workspaceMainDirectory, type WebScaffold } from './scaffold.ts'
 import { newEnglishPage, writeComposerDraft } from './support.ts'
 const SCREENSHOTS = fileURLToPath(new URL('../../../.artifacts/screenshots', import.meta.url))
 const FILE_NAME = 'notes Snow.md'
@@ -340,8 +340,8 @@ it('rebuilds a claimed command chip from the stored draft after reload without s
 it('restores repeated file, folder and Session capsules across edits, Workspace switches and reload without submitting', async () => {
   const { scaffold, page, console, first, firstId, second } = await launchDraftFixture()
   for (const workspace of [first, second]) {
-    await mkdir(join(workspace.path, 'Directory'))
-    await writeFile(join(workspace.path, FILE_NAME), FILE_BODY)
+    await mkdir(join(workspaceMainDirectory(scaffold, workspace), 'Directory'))
+    await writeFile(join(workspaceMainDirectory(scaffold, workspace), FILE_NAME), FILE_BODY)
   }
   await initialize(page, '', second.id)
   await expect.poll(() => second.sessionIds.length, SETTLE).toBe(1)
@@ -570,8 +570,8 @@ it('rematches the current draft after a delayed real skills catalog without repl
 it('carries all reference capsules through the real Workspace picker and leaves the source draft empty', async () => {
   const { scaffold, page, console, first, firstId, second } = await launchDraftFixture()
   for (const workspace of [first, second]) {
-    await mkdir(join(workspace.path, 'Directory'))
-    await writeFile(join(workspace.path, FILE_NAME), FILE_BODY)
+    await mkdir(join(workspaceMainDirectory(scaffold, workspace), 'Directory'))
+    await writeFile(join(workspaceMainDirectory(scaffold, workspace), FILE_NAME), FILE_BODY)
   }
   const draft = structuredDraft(firstId, 'SwitchWorkspacesCarry')
   await restoreStoredDrafts(page, [{ sessionId: firstId, draft }])

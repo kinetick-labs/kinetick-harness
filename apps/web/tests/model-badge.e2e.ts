@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
-import { writeComposerDraft, ZH_BROWSER_LOCALE } from './support.ts'
+import { connectFreshWorkspaceEn, writeComposerDraft, ZH_BROWSER_LOCALE } from './support.ts'
 const NAME = 'DeepSeek-V4.1-Flash'
 const LONG_NAME = 'DeepSeek model with a very long release and capability description that exceeds the selector width'
 const LONG_EFFORT = 'Extended deliberation with additional verification of the proposed solution'

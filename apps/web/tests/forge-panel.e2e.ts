@@ -1962,7 +1962,7 @@ it.skipIf(MODE === 'record')('marks a draft change request ready for review and 
   await menu.getByText('will #9 Mergearrive main', { exact: true }).waitFor()
   await compareOrRefreshGolden(join(EXPECTED, 'merge-menu.expected.md'), await captureStableAria(page, '[role="menu"]', scaffold.workspaceCwd), MODE)
   await writeFile(join(root, 'state.json'), JSON.stringify({ ready: true, mergedAt: null, head: 'c'.repeat(40) }))
-  scaffold.ctx.forge.refresh({ repository: { forge: 'github', host: 'github.com', owner: 'octo', name: 'demo' }, number: 9 })
+  scaffold.ctx.forge.status.refresh({ repository: { forge: 'github', host: 'github.com', owner: 'octo', name: 'demo' }, number: 9 })
   const stale = menu.getByRole('menuitem', { name: 'New commits arrived. Review them before reopening the merge menu.', exact: true })
   await stale.waitFor()
   expect(await stale.isDisabled()).toBe(true)

@@ -7,7 +7,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium, type Browser } from 'playwright'
+import { chromium, type Browser, type Locator } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
@@ -15,7 +15,6 @@ import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
 const BUNDLE = '@kinetick-labs/kh-client-ui-connectors'
 const FEISHU = '@kinetick-labs/kh-feishu'
 const WECOM = '@kinetick-labs/kh-wecom'
-const _EXPECTED = fileURLToPath(new URL('./expected/connectors-tab/connectors-tab.expected.md', import.meta.url))
 const EXPECTED_PAGE = fileURLToPath(new URL('./expected/connectors-tab/connector-page.expected.md', import.meta.url))
 
 it('keeps connector labels usable during a cold icon request and omits skeletons on cached panel return', async () => {
@@ -49,7 +48,7 @@ it('keeps connector labels usable during a cold icon request and omits skeletons
           }
         }, { times: 1 })
         await page.goto(scaffold.authenticatedUrl)
-        await connectFreshWorkspaceZh(page, scaffold.workspaceCwd)
+        await connectFreshWorkspaceEn(page, scaffold.workspaceCwd)
         const navigation = page.getByRole('navigation', { name: 'Global panels' })
         const plugins = navigation.getByRole('button', { name: 'Plugins', exact: true })
         await plugins.click()
@@ -208,6 +207,7 @@ it('lists official connectors in the Installed workspace section, switches an in
   await connectFreshWorkspaceEn(page, scaffold.workspaceCwd)
   await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugin', exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
+  const connectorsSection = panel.locator('[data-mine-group="connectors"]')
   const tab = panel.getByRole('tab', { name: 'Connectors', exact: true })
   await tab.waitFor()
   // An installed connector keeps its card on Installed.

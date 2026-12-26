@@ -105,6 +105,7 @@ describe('web e2e: plugin configuration pages', () => {
 
     const extensions = panel.locator('[data-plugin-group="extensions"]')
     const more = panel.getByRole('button', { name: 'More', exact: true })
+    const expand = panel.locator('[data-mine-group="experimental"] button[aria-expanded]')
     expect(await extensions.getByRole('heading', { name: 'Experimental plugins', exact: true }).count()).toBe(1)
     expect(await extensions.getByRole('button', { name: 'More', exact: true }).textContent()).toBe('More')
     expect(await extensions.getByRole('list').isVisible()).toBe(true)
