@@ -14,6 +14,7 @@ export interface DesktopTargetBuildPaths {
   readonly kh: string
   readonly khPnpm: string
   readonly electron: string
+  readonly packedKh: string
   readonly packedDsh: string
   readonly packedVendor: string
   readonly packedLandlock: string
@@ -29,6 +30,13 @@ export interface DesktopTargetBuildPaths {
  * @returns Supported Desktop target name.
  */
 export function resolveDesktopBuildTarget(
+  env?: NodeJS.ProcessEnv,
+  hostPlatform?: NodeJS.Platform,
+  hostArch?: string,
+): DesktopBuildTarget
+
+/** Resolve the packaging target, including targets that publish no update feed. */
+export function resolveDesktopPackagingTarget(
   env?: NodeJS.ProcessEnv,
   hostPlatform?: NodeJS.Platform,
   hostArch?: string,

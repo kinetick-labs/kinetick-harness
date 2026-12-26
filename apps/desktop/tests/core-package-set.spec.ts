@@ -10,7 +10,7 @@ import {
   DESKTOP_PACKAGES_DIR,
   DESKTOP_PACKAGE_SET_FILE,
   desktopCorePackageOverrides,
-  desktopDshPackageSpec,
+  desktopKhPackageSpec,
   parseDesktopCorePackageSet,
   verifyDesktopCoreLockfile,
   verifyDesktopCorePackageSet,
@@ -63,7 +63,7 @@ describe('desktop core package set', () => {
   it('pins the direct kh dependency and every internal package to local tarballs', () => {
     const { root } = packageSetProject()
     const packageSet = verifyDesktopCorePackageSet(root, '1.2.3')
-    expect(desktopDshPackageSpec(packageSet)).toBe('file:./desktop-packages/kh.tgz')
+    expect(desktopKhPackageSpec(packageSet)).toBe('file:./desktop-packages/kh.tgz')
     expect(desktopCorePackageOverrides(packageSet)).toEqual({
       '@kinetick-labs/kh': 'file:./desktop-packages/kh.tgz',
       '@kinetick-labs/kh-base': 'file:./desktop-packages/kh-base.tgz',

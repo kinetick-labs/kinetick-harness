@@ -32,6 +32,15 @@ export function resolveDesktopBuildTarget(
   return /** @type {'mac-arm64' | 'mac-x64' | 'win-x64' | 'win-arm64' | 'linux-x64'} */ (target)
 }
 
+/** Resolve the packaging target, including targets that publish no update feed. */
+export function resolveDesktopPackagingTarget(
+  env = process.env,
+  hostPlatform = process.platform,
+  hostArch = process.arch,
+) {
+  return resolveDesktopBuildTarget(env, hostPlatform, hostArch)
+}
+
 function assertSupportedTarget(target) {
   if (!Object.hasOwn(TARGETS, target)) {
     throw new Error(`desktop build paths: unsupported target ${String(target)}`)
@@ -42,7 +51,7 @@ function assertSupportedTarget(target) {
  * Return the mutable preparation and artifact directories owned by one release target.
  * @param {'mac-arm64' | 'mac-x64' | 'win-x64' | 'win-arm64' | 'linux-x64'} target - Supported Desktop target name.
  * @param {NodeJS.ProcessEnv} environment - Packaging environment with an optional absolute cache directory.
- * @returns {{ root: string, artifacts: string, unsignedArtifacts: string, unnotarizedArtifacts: string, runtime: string, packageSet: string, kh: string, khPnpm: string, electron: string, packedDsh: string, packedVendor: string, packedLandlock: string, downloads: string, pnpmStore: string }} Target paths plus shared download and package caches.
+   * @returns {{ root: string, artifacts: string, unsignedArtifacts: string, unnotarizedArtifacts: string, runtime: string, packageSet: string, kh: string, khPnpm: string, electron: string, packedKh: string, packedDsh: string, packedVendor: string, packedLandlock: string, downloads: string, pnpmStore: string }} Target paths plus shared download and package caches.
  */
 export function desktopTargetBuildPaths(target, environment = process.env) {
   assertSupportedTarget(target)
@@ -62,6 +71,7 @@ export function desktopTargetBuildPaths(target, environment = process.env) {
     kh: join(root, 'kh'),
     khPnpm: join(root, 'kh-pnpm'),
     electron: join(root, 'electron'),
+    packedKh: join(packed, 'kh'),
     packedDsh: join(packed, 'kh'),
     packedVendor: join(packed, 'vendor'),
     packedLandlock: join(packed, 'landlock'),

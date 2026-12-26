@@ -10,7 +10,7 @@ import {
 } from '@kinetick-labs/kh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { desktopArtifactOutput, desktopTargetBuildPaths, type DesktopBuildTarget } from './desktop-build-paths.mjs'
 import { packageMacOSArtifacts, type DesktopPrepackagedArtifact } from './package-macos.ts'
-import { loadDesktopPackageEnvironment, localUnsignedPackageEnvironment, validateDesktopPackageEnvironment } from './desktop-package-environment.mjs'
+import { loadDesktopPackageEnvironment, localLinuxPackageEnvironment, localMacOSPackageEnvironment, validateDesktopPackageEnvironment } from './desktop-package-environment.mjs'
 import { createPackagingRun, recordPackagingEvent } from './packaging-run.mjs'
 import { withWindowsSigningStage } from './windows-signing-stage.mjs'
 import { prepareWindowsSignatureCacheDirectory, resolveWindowsSignatureCacheDirectory } from './windows-signature-cache-directory.mjs'
@@ -351,16 +351,22 @@ async function resolveRequestedBuildVersion(
   })
 }
 
+function unsignedPackageEnvironment(target: DesktopPackageTarget, prepareOnly: boolean): NodeJS.ProcessEnv {
+  if (target.platform === 'darwin') return localMacOSPackageEnvironment()
+  if (target.platform === 'linux') return localLinuxPackageEnvironment()
+  return loadDesktopPackageEnvironment(target.platform, process.env, APP_ROOT, { unsigned: true, prepareOnly })
+}
+
 async function main(): Promise<void> {
   const invocation = parseDesktopPackageInvocation(process.argv.slice(2))
   const { target } = invocation
   if (invocation.skipNotarization) {
     process.stdout.write('desktop package: skipping notarization and stapling; internal debugging only, not qualified for distribution or update publishing\n')
   }
-  const environment = (target.platform !== 'win32' && invocation.unsigned)
-    ? localUnsignedPackageEnvironment()
+  const environment = invocation.unsigned
+    ? unsignedPackageEnvironment(target, invocation.prepareOnly)
     : loadDesktopPackageEnvironment(target.platform, process.env, APP_ROOT, {
-      unsigned: invocation.unsigned, prepareOnly: invocation.prepareOnly,
+      unsigned: false, prepareOnly: invocation.prepareOnly,
     })
   const productVersion = packageVersion(join(APP_ROOT, 'package.json'), 'desktop package')
   // Release settings come from the selected configuration files, so the version this run publishes is an

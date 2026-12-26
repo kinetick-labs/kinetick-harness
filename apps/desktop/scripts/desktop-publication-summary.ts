@@ -66,6 +66,22 @@ export async function desktopPublicationSummary(
   }
   const runUrl = `https://github.com/${source.repository}/actions/runs/${source.runId}/attempts/${source.attempt}`
   const automatic = environment === 'desktop-production-nightly'
+  const tag = plans.length > 0 && environmentName === 'production'
+    ? code(`desktop-v${version}`)
+    : environmentName === 'test' ? 'Do not Create (test Environment)' : 'Do not Create (only official website Install package is released)'
+  const productionStep = environmentName === 'production'
+    ? ['4. Create the above Git tag for actual packaging commit; if tag creation fails, log "Released, pending tag supplement".']
+    : []
+  const stepLines = plans.length > 0
+    ? [
+      '1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.',
+      '2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.',
+      '3. Update the above upgrade YAML and save independent release records per single channel.',
+      ...productionStep,
+    ]
+    : [
+      '1. SkipAutomaticUpdate channel release, verified by subsequent official website job checking production install package SHA-512, then replace official fixed download package and reload cache.',
+    ]
   return [
     '', '## Pre-release checklist', '',
     automatic ? `PassedValidated by ${code(environment)} Automaticpublish.`
