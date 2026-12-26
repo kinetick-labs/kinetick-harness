@@ -24,7 +24,7 @@ Shared `initProfile` creates missing profile files and preserves existing conten
 
 The earlier private transport used framed byte pipes to avoid a listening port, Base64 expansion and cross-version V8 serialization. Sharing the Web implementation requires a listener and gives the Web Host responsibility for serving and authentication. The [packaging reference](../../../../apps/desktop/packaging/README.md) defines release identity and signing. Electron retains native shell and process ownership.
 
-Native directory selection in the local application uses a narrow preload IPC call to Electron’s window-owned dialog. Main admits only the current application window’s main frame at `dsh-app://app`; shell, remote, and child frames cannot request it. Concurrent requests share the pending dialog and destroyed windows discard selections. Web backend selection and Host browse are shared.
+Native directory selection in the local application uses a narrow preload IPC call to Electron’s window-owned dialog. Main admits only the current application window’s main frame at `kh-app://app`; shell, remote, and child frames cannot request it. Concurrent requests share the pending dialog and destroyed windows discard selections. Web backend selection and Host browse are shared.
 
 ## Alternatives considered
 

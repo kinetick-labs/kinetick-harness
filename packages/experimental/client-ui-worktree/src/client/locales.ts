@@ -101,7 +101,7 @@ export const zh = {
 /** Key of the worktree surface dictionaries. */
 export type WorktreeUiKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots/client' {
+declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** Worktree option, naming dialog, creation and restoration card, worktree row settings, and action notices. */
     worktreeUi: WorktreeUiKey

@@ -1189,7 +1189,7 @@ test.each([['win32', 'kh-app-cast-helper.exe'], ['darwin', 'kh-app-cast-helper']
   })
 
 test('falls back to the bundled Windows provider helper path when no local app-cast build exists', async () => {
-  const bundled = fileURLToPath(new URL('../../cua-windows/native/bin/win-x64/dsh-app-cast-helper.exe', import.meta.url))
+  const bundled = fileURLToPath(new URL('../../cua-windows/native/bin/win-x64/kh-app-cast-helper.exe', import.meta.url))
   const f = fixture()
   f.ctx.provide('cuaAppCastHelperPath', bundled)
   vi.mocked(existsSync).mockImplementation(candidate => candidate === bundled)

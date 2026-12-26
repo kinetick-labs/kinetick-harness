@@ -1,4 +1,4 @@
-import { AuxiliaryModel } from '@deepseek-ai/dsh-auxiliary-model'
+import { AuxiliaryModel } from '@kinetick-labs/kh-auxiliary-model'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Llm, { createSystemMessage, LlmAdapter, ToolCallId } from '@kinetick-labs/kh-llm'

@@ -4,15 +4,15 @@
  * connection, and the folder there.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { RemoteError, type RemoteFailure } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError, type RemoteFailure } from '@kinetick-labs/kh-typert-protocol'
 import { afterEach, expect, it, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-test-runtime'
-import { ICON_REGULAR_STROKE } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { RenderFactorySlot } from '@deepseek-ai/dsh-client-ui-slots/client'
-import type { DirectoryBrowserDialogProps } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/src/client/flow.ts'
-import { DirectoryBrowserDialog } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/src/client/flow.ts'
-import { en as browserEn } from '@deepseek-ai/dsh-client-ui-directory-picker-browse/src/client/locales.ts'
+import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
+import { bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
+import { ICON_REGULAR_STROKE } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { RenderFactorySlot } from '@kinetick-labs/kh-client-ui-slots/client'
+import type { DirectoryBrowserDialogProps } from '@kinetick-labs/kh-client-ui-directory-picker-browse/src/client/flow.ts'
+import { DirectoryBrowserDialog } from '@kinetick-labs/kh-client-ui-directory-picker-browse/src/client/flow.ts'
+import { en as browserEn } from '@kinetick-labs/kh-client-ui-directory-picker-browse/src/client/locales.ts'
 import {
   AddRemoteWorkspace, type AddRemoteWorkspaceFace, type AddRemoteWorkspaceProps,
 } from '../src/client/AddRemoteWorkspace.tsx'

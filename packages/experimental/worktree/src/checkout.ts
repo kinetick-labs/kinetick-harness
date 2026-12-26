@@ -5,9 +5,9 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session } from '@deepseek-ai/dsh-session'
+import type {} from '@kinetick-labs/kh-fs'
+import type {} from '@kinetick-labs/kh-sandbox-policy'
+import type { Session } from '@kinetick-labs/kh-session'
 import { within } from './session-worktree.ts'
 import type { SessionWorktreeProjectionState } from './session-worktree.ts'
 import type { MissingSessionWorktree, SessionWorktreeBlocker, WorktreeBaseBranch, WorktreeBases, WorktreeRemoteDefault } from './types.ts'

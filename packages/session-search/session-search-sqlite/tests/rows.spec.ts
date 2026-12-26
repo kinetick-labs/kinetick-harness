@@ -1,6 +1,6 @@
 /** Checked reads of SQLite rows. @module */
 import { describe, expect, it } from 'vitest'
-import { SESSION_SEARCH_FIELDS } from '@deepseek-ai/dsh-session-search'
+import { SESSION_SEARCH_FIELDS } from '@kinetick-labs/kh-session-search'
 import { readOne, readRow, readRows } from '../src/rows.ts'
 import { fieldCode, fieldOfCode } from '../src/writer.ts'
 

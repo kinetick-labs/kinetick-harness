@@ -52,7 +52,7 @@ export interface CuaApplicationState {
   persistentAvailable: boolean
 }
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@kinetick-labs/kh-typert-protocol' {
   interface RemoteErrorDetailsMap {
     /** No shared PTC runtime is mounted for this profile. */
     'cua/ptc-runtime-unavailable': {}

@@ -1,6 +1,6 @@
 /**
  * Request validation and SQL WHERE compilation for the SQLite FTS5 session search provider.
- * @module @deepseek-ai/dsh-session-search-sqlite/query-plan
+ * @module @kinetick-labs/kh-session-search-sqlite/query-plan
  */
 
 import {
@@ -9,8 +9,8 @@ import {
   type SessionSearchNumberRange,
   type SessionSearchQuery,
   type SessionSearchWithinQuery,
-} from '@deepseek-ai/dsh-session-search'
-import type { SessionId, SessionOrigin } from '@deepseek-ai/dsh-session'
+} from '@kinetick-labs/kh-session-search'
+import type { SessionId, SessionOrigin } from '@kinetick-labs/kh-session'
 
 /** Resolved configuration limits and field sets consumed during query planning. */
 export interface SearchQueryPlanConfig {

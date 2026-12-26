@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createToolResultMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createToolResultMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
+import type { Session } from '@kinetick-labs/kh-session'
 import { repository } from '../../worktree/tests/harness.ts'
 import { open, scratch } from '../../worktree/tests/session-harness.ts'
 import type { Opened, SandboxRecord } from '../../worktree/tests/session-harness.ts'
@@ -115,8 +115,8 @@ export function fixtures(): Fixtures {
     async cleanup() {
       for (const cleanup of cleanups.splice(0).reverse()) await cleanup()
     },
-    project: async () => await repository(await directory('dsh-worktree-ui-')),
-    plain: () => directory('dsh-worktree-ui-plain-'),
+    project: async () => await repository(await directory('kh-worktree-ui-')),
+    plain: () => directory('kh-worktree-ui-plain-'),
     async open(cwd) {
       const opened = await open(cwd, { holds: false })
       cleanups.push(() => opened.ctx.fiber.dispose())

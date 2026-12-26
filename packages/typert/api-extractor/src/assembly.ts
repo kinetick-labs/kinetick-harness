@@ -3,15 +3,15 @@
  * inserted rows, entry lists, literal `disabled`) and marks every other value, `!!js` included, {@link AssemblyOpaque}.
  * A replay composes a profile, ordered optional bundles, and overrides in one `applyEntryPatches` call; it reads no
  * home or environment and imports no plugin.
- * @module @deepseek-ai/dsh-typert-api-extractor/assembly
+ * @module @kinetick-labs/kh-typert-api-extractor/assembly
  */
 
 import { createHash } from 'node:crypto'
 import { readFileSync, realpathSync } from 'node:fs'
 import { isAbsolute, join, relative, resolve } from 'node:path'
 import { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { bundlePatchFiles } from '@deepseek-ai/dsh-app-boot'
-import { TypertAnalysisError } from '@deepseek-ai/dsh-typert-generator'
+import { bundlePatchFiles } from '@kinetick-labs/kh-app-boot'
+import { TypertAnalysisError } from '@kinetick-labs/kh-typert-generator'
 import { replayRecipe } from './replay.ts'
 import type { AssemblyBundle, AssemblyInput, AssemblyLayer, AssemblyLoader, AssemblyOpaque, AssemblyRecipe, AssemblyResult, AssemblySelection } from './replay.ts'
 
@@ -76,13 +76,13 @@ export function readAssemblyLoader(includeDir: string): AssemblyLoader {
  * Read a bundle package's patch files, labelled by package name and package-relative path.
  * @param packageDir - the bundle package directory.
  * @returns the bundle definition with parsed patch lists.
- * @throws when the manifest names no package or declares no `dsh.bundle`, or a patch file does not parse.
+ * @throws when the manifest names no package or declares no `kh.bundle`, or a patch file does not parse.
  */
 export function readBundleDefinition(packageDir: string): AssemblyBundle<AssemblyLayer<unknown>> {
-  type Manifest = { name?: unknown; dsh?: { bundle?: Parameters<typeof bundlePatchFiles>[0] } }
-  const { name, dsh } = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8')) as Manifest
-  const bundle = dsh?.bundle
-  if (typeof name !== 'string' || bundle === undefined) throw new TypertAnalysisError(`${packageDir}: package.json declares no named dsh.bundle`)
+  type Manifest = { name?: unknown; kh?: { bundle?: Parameters<typeof bundlePatchFiles>[0] } }
+  const { name, kh } = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8')) as Manifest
+  const bundle = kh?.bundle
+  if (typeof name !== 'string' || bundle === undefined) throw new TypertAnalysisError(`${packageDir}: package.json declares no named kh.bundle`)
   const root = realpathSync(packageDir)
   return { name, layers: bundlePatchFiles(bundle).map((file) => {
     const path = realpathSync(resolve(root, file))

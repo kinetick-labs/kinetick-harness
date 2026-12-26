@@ -14,15 +14,15 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION, SessionLogOffset, SessionSeq } from '@kinetick-labs/kh-session'
+import type { SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
 import {
   SessionAlreadyExistsError,
   SessionAlreadyOwnedError,
   SessionPersistenceNotFoundError,
-} from '@deepseek-ai/dsh-session-persistence'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@kinetick-labs/kh-session-persistence'
+import type { SessionPersistence } from '@kinetick-labs/kh-session-persistence'
+import { brandString } from '@kinetick-labs/kh-brand'
 import * as JsonlSessionPersistence from '../src/index.ts'
 import { DELETION_RESIDUE_INFIX, isDeletionResidue } from '../src/deletion.ts'
 import { generationLogPath, sessionDir } from '../src/format.ts'
@@ -130,7 +130,7 @@ const EVENTS: SessionEvent[] = [
 ]
 
 async function freshRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-jsonl-delete-'))
+  const root = await mkdtemp(join(tmpdir(), 'kh-jsonl-delete-'))
   dirs.push(root)
   return root
 }

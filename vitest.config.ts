@@ -266,7 +266,7 @@ const generatedRemoteAliases = {
     '@kinetick-labs/kh-frame-forwarding/remote': fileURLToPath(new URL('./packages/shared-texture/frame-forwarding/tests/generated-remote-stub.ts', import.meta.url)),
   },
   ...existsSync(worktreeUiRemoteBuild) ? {} : {
-    '@deepseek-ai/dsh-client-ui-worktree/remote': fileURLToPath(new URL('./packages/experimental/client-ui-worktree/tests/generated-remote-stub.ts', import.meta.url)),
+    '@kinetick-labs/kh-client-ui-worktree/remote': fileURLToPath(new URL('./packages/experimental/client-ui-worktree/tests/generated-remote-stub.ts', import.meta.url)),
   },
 }
 const testingAliases = { ...claudeCodeTestingAliases, ...generatedRemoteAliases }

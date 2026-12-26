@@ -1,9 +1,9 @@
-/** Unit tests for fitted output caps in {@link @deepseek-ai/dsh-llm}. */
+/** Unit tests for fitted output caps in {@link @kinetick-labs/kh-llm}. */
 
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
+import { brandString } from '@kinetick-labs/kh-brand'
 import LlmRuntime, { createMessage, createSystemMessage, createUserMessage, LlmAdapter } from '../src/index.ts'
 import type { FinishReason, GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '../src/index.ts'
 import { estimateRequestInputTokens, fitOutputCap, fittedRequestCap } from '../src/output-cap.ts'

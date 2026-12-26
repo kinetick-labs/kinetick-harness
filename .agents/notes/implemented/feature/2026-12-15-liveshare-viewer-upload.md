@@ -19,7 +19,7 @@ The owner's viewer reader answers these calls itself as it does `liveshareViewer
 
 **Add a Typert Remote for encoded image upload.** One JSON request still carries base64 over the Relay read channel, whose 4 MiB body cap rejects most screenshots and all large images; the Remote also duplicates the existing upload service path and needs a new endpoint classification entry.
 
-**Raise the Relay body cap.** The Relay lives in a separate deployment and stays ignorant of DSH payloads; a large JSON body would also be buffered whole on every hop.
+**Raise the Relay body cap.** The Relay lives in a separate deployment and stays ignorant of KH payloads; a large JSON body would also be buffered whole on every hop.
 
 ## Consequences
 

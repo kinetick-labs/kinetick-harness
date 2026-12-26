@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import WorktreeService, { WorktreeError } from '@deepseek-ai/dsh-experimental-worktree'
-import type { SessionWorktreeState, WorktreeErrorCode } from '@deepseek-ai/dsh-experimental-worktree'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
+import WorktreeService, { WorktreeError } from '@kinetick-labs/kh-experimental-worktree'
+import type { SessionWorktreeState, WorktreeErrorCode } from '@kinetick-labs/kh-experimental-worktree'
+import type { SessionId } from '@kinetick-labs/kh-session'
 import WorktreeUiController from '../src/index.ts'
 import type { WorktreeUiState } from '../src/index.ts'
 import { commitAt, fixtures, git, queued, rejectionOf, sendPrompt, settle, startTurn } from './harness.ts'
@@ -23,7 +23,7 @@ const COMMIT: unknown = expect.stringMatching(/^[0-9a-f]{7,}$/)
 
 /** Worktree facts of a Session that has not started, without a request, whose checkout can host a worktree. */
 const EDITABLE = {
-  editable: true, namePrefix: 'dsh-', request: null, created: null, creation: null, failure: null, missing: null, restoration: null,
+  editable: true, namePrefix: 'kh-', request: null, created: null, creation: null, failure: null, missing: null, restoration: null,
   waiting: null, blocker: null,
 }
 

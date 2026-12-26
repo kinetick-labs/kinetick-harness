@@ -2,12 +2,12 @@
  * Index writes: Session headers, history paths, docs with
  * their trigram postings, and each Session's latest title. Every method runs
  * synchronously inside the caller's transaction.
- * @module @deepseek-ai/dsh-session-search-sqlite/writer
+ * @module @kinetick-labs/kh-session-search-sqlite/writer
  */
 
 import type { DatabaseSync } from 'node:sqlite'
-import { SessionSearchError, type SessionSearchField } from '@deepseek-ai/dsh-session-search'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { SessionSearchError, type SessionSearchField } from '@kinetick-labs/kh-session-search'
+import { assertNever } from '@kinetick-labs/kh-util-values'
 import { runStatement } from './database.ts'
 import type { ExtractedEventFields } from './extract.ts'
 import { readRow, readRows } from './rows.ts'

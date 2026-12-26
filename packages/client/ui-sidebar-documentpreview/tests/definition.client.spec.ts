@@ -19,7 +19,7 @@ describe('basenameOf', () => {
   })
 
   it('decodes remote names once without including query parameters or fragments', () => {
-    expect(basenameOf('dsh-resource://file/session/s1/srv/a%20b%3F%23%2520.md?host=build#part')).toBe('a b?#%20.md')
+    expect(basenameOf('kh-resource://file/session/s1/srv/a%20b%3F%23%2520.md?host=build#part')).toBe('a b?#%20.md')
   })
 
   it('decodes the final segment of a non-file address', () => {

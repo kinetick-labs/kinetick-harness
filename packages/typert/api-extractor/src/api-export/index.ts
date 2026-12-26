@@ -1,5 +1,5 @@
 /** Repository-relative entry paths owned by the Host and Client business declarations. */
-import type { TypertFace } from '@deepseek-ai/dsh-typert-generator'
+import type { TypertFace } from '@kinetick-labs/kh-typert-generator'
 
 const directory = 'packages/typert/api-extractor/src/api-export'
 

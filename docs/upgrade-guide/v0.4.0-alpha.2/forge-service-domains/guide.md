@@ -8,7 +8,7 @@ description: "Calls on a change request move from ctx.forge to six sub-services,
 
 ## Change
 
-In `@deepseek-ai/dsh-experimental-forge`, the calls on one change request move from `ctx.forge` to six sub-services. `register`, `describe`, the URL mappings, `findByHead`, and `readiness` stay on `ctx.forge`.
+In `@kinetick-labs/kh-experimental-forge`, the calls on one change request move from `ctx.forge` to six sub-services. `register`, `describe`, the URL mappings, `findByHead`, and `readiness` stay on `ctx.forge`.
 
 | Sub-service | Methods |
 |---|---|
@@ -53,7 +53,7 @@ A third-party plugin is affected when it calls a moved method or `findByHead`, o
 
    ```ts
    import type { Context } from '@deepseek-ai/cordis'
-   import type { ForgeRepository } from '@deepseek-ai/dsh-experimental-forge'
+   import type { ForgeRepository } from '@kinetick-labs/kh-experimental-forge'
 
    async function count(ctx: Context, repository: ForgeRepository, signal: AbortSignal): Promise<number> {
      const found = await ctx.forge.findByHead(repository, 'topic', signal)

@@ -3,7 +3,7 @@
  * Host plugin that acts for a person does. The hosts are recorded without contacting them.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
+import type {} from '@kinetick-labs/kh-agent'
 import z from '@deepseek-ai/schemastery'
 import type { AllowedHost } from '../../src/index.ts'
 

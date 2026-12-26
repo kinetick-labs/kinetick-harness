@@ -1,9 +1,9 @@
 /** Code reads of the GitLab provider. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestRef, ForgeCodeProvider, ForgeCommitList, ForgeFailure, ForgeHistoryProvider,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitLabClient } from './client.ts'
 import { readCommits } from './commits.ts'
 import { comparePatch, fileTextOf, isCommit, mergeBaseOf, newestVersion, versionPatch } from './diff.ts'

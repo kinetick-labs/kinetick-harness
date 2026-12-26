@@ -4,7 +4,7 @@ import { CRASH_REPORT_WAIT_MS, CREDENTIALS_RESET_ARGUMENT, DesktopFatalRecovery,
 import type { CrashReportSource } from '../src/crash-report.ts'
 import { DesktopHostFatalError } from '../src/host-process.ts'
 import { resolveDesktopLocale, type DesktopMessages } from '../src/locale.ts'
-import { invalidCredentialsDocument, type CredentialsDocumentIssue } from '@deepseek-ai/dsh-credentials-local/document-recovery'
+import { invalidCredentialsDocument, type CredentialsDocumentIssue } from '@kinetick-labs/kh-credentials-local/document-recovery'
 
 function fixture(
   locale = 'en',
@@ -354,11 +354,11 @@ it.each([false, true])('keeps the original attachment when revealing after a rec
   expect(operations.revealReport).toHaveBeenCalledExactlyOnceWith(REPORT_PATH)
 })
 
-const CREDENTIALS_PATH = 'C:\\Users\\someone\\.dsh\\.credentials.yaml'
+const CREDENTIALS_PATH = 'C:\\Users\\someone\\.kh\\.credentials.yaml'
 
 /** The Host failure the shell receives when the credentials provider rejects its document at startup. */
 function credentialsFailure(issue: CredentialsDocumentIssue = { kind: 'syntax', line: 5, column: 1 }): DesktopHostFatalError {
-  const error = new DesktopHostFatalError('dsh: startup failed: 1 required plugin did not activate', undefined)
+  const error = new DesktopHostFatalError('kh: startup failed: 1 required plugin did not activate', undefined)
   error.cause = invalidCredentialsDocument(CREDENTIALS_PATH, issue, 'credentials-local: the Host rejected the document')
   return error
 }
@@ -582,7 +582,7 @@ it('falls back to the format reason for an entry with neither a name nor a posit
 })
 
 it('carries the reset notice into the restart that follows a reset and into no other restart', () => {
-  const launched = ['/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness', '--updated']
+  const launched = ['/Applications/Kinetick Harness.app/Contents/MacOS/Kinetick Harness', '--updated']
   expect(relaunchArguments(launched, 'credentials-reset')).toEqual(['--updated', CREDENTIALS_RESET_ARGUMENT])
   // The process a reset relaunched restarts again for another reason: the notice must not follow it.
   const afterReset = [...launched, CREDENTIALS_RESET_ARGUMENT]

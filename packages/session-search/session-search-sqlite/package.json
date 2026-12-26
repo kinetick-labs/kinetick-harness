@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-session-search-sqlite",
+  "name": "@kinetick-labs/kh-session-search-sqlite",
   "description": "SQLite FTS5 trigram session search over Sessions read through ctx.sessionPersistence, with folded substring matching and highlighted excerpts",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
     "directory": "packages/session-search/session-search-sqlite"
   },
   "type": "module",

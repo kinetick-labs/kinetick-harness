@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-util-text-detection",
+  "name": "@kinetick-labs/kh-util-text-detection",
   "description": "Text-or-binary decision for file content by Git's rule, with strict UTF-8 decoding",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
     "directory": "packages/util/text-detection"
   },
   "type": "module",

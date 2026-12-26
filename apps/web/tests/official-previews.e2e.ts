@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { JSDOM } from 'jsdom'
 import { chromium, type Page } from 'playwright'
 import { describe, expect, it } from 'vitest'
-import { CONNECTOR_BUNDLES, HIDDEN_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import { readProfileManifest } from '@deepseek-ai/dsh-app-boot'
+import { CONNECTOR_BUNDLES, HIDDEN_BUNDLES } from '@kinetick-labs/kh-official-bundles'
+import { readProfileManifest } from '@kinetick-labs/kh-app-boot'
 import { compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { openSettings, REPO_ROOT } from './support.ts'
 
@@ -91,7 +91,7 @@ describe('web e2e: official feature previews', () => {
   it('checks every bilingual asset and explicitly separates bundles with no Plugin Manager page', async () => {
     expect(packages.length).toBeGreaterThan(0)
     expect(new Set(packages.map(pkg => pkg.name)).size).toBe(packages.length)
-    expect(excludedPackages.map(pkg => pkg.name)).toEqual(['@deepseek-ai/dsh-experimental-tool-worktree'])
+    expect(excludedPackages.map(pkg => pkg.name)).toEqual(['@kinetick-labs/kh-experimental-tool-worktree'])
     const xml = new JSDOM('')
     try {
       const parser = new xml.window.DOMParser()
@@ -123,7 +123,7 @@ describe('web e2e: official feature previews', () => {
   })
 
   it('keeps hero content usable during a cold preview request and preserves the loaded stage when reopening zoom', async () => {
-    const name = '@deepseek-ai/dsh-read-aloud-bundle'
+    const name = '@kinetick-labs/kh-read-aloud-bundle'
     const pkg = packages.find(candidate => candidate.name === name)
     if (pkg === undefined) throw new Error('Read-aloud preview is missing from the repository corpus')
     const scaffold = await launchWebScaffold({
@@ -262,9 +262,9 @@ describe('web e2e: official feature previews', () => {
             }
             expect(consoleWatch.warnings).toEqual([])
             expect(consoleWatch.pageErrors).toEqual([])
-            const manifest = readProfileManifest('dsh', join(scaffold.harnessHome, 'profiles', 'scaffold'))
-            expect(manifest.dsh?.profile?.bundles).toEqual(expect.any(Array))
-            for (const pkg of packages) expect(manifest.dsh?.profile?.bundles, pkg.name).not.toContain(pkg.name)
+            const manifest = readProfileManifest('kh', join(scaffold.harnessHome, 'profiles', 'scaffold'))
+            expect(manifest.kh?.profile?.bundles).toEqual(expect.any(Array))
+            for (const pkg of packages) expect(manifest.kh?.profile?.bundles, pkg.name).not.toContain(pkg.name)
           } finally {
             await context.close()
           }

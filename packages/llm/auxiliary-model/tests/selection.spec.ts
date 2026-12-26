@@ -1,8 +1,8 @@
 /** Shared route selection through live Loader configuration. */
 import z from '@deepseek-ai/schemastery'
 import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { LlmAdapter, LlmError, ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
+import LlmRuntime, { LlmAdapter, LlmError, ReasoningEffortId } from '@kinetick-labs/kh-llm'
+import type { GenerateOptions, LlmModelInfo, StreamChunk } from '@kinetick-labs/kh-llm'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import AuxiliaryModel, { type AuxiliarySlot } from '../src/index.ts'
 import * as Slot from '../src/slot.ts'

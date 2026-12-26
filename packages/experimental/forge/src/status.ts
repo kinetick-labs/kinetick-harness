@@ -2,7 +2,7 @@
 
 import { Service } from '@deepseek-ai/cordis'
 import type { Context } from '@deepseek-ai/cordis'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+import { deadline } from '@kinetick-labs/kh-timeout'
 import { waitOf } from './core.ts'
 import type { ForgeCore, WatchTiming } from './core.ts'
 import { changeRequestKey } from './keys.ts'

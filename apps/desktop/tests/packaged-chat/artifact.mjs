@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { createReadStream, openSync, closeSync } from 'node:fs'
 import { join } from 'node:path'
 
-const repository = 'deepseek-harness/deepseek-harness'
+const repository = 'kinetick-harness/kinetick-harness'
 const workflows = {
   'win32-x64': ['windows-package', 'windows-x64-', '.zip'],
   'linux-x64': ['linux-package', 'linux-x64-', '.zip'],

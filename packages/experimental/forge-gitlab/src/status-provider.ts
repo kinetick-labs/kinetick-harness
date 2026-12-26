@@ -1,9 +1,9 @@
 /** Status reads of the GitLab provider. */
 
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestIssue, ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ForgeFailure, ForgeStatusProvider,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { z } from 'zod'
 import { GitLabClient } from './client.ts'
 import type { GitLabLimits } from './limits.ts'

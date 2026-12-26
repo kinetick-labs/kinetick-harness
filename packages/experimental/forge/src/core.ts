@@ -1,7 +1,7 @@
 /** Providers, watches, and the polling loop shared by the forge registry and its domain services. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import { deadline } from '@deepseek-ai/dsh-timeout'
+import { deadline } from '@kinetick-labs/kh-timeout'
 import { ForgeError } from './errors.ts'
 import { changeRequestKey } from './keys.ts'
 import { backoffDelay, nextPollDelay } from './schedule.ts'

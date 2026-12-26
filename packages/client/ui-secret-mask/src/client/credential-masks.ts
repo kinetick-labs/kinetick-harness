@@ -2,7 +2,7 @@
  * Display forms of credential ranges. Every mark comes from a slice of a shared
  * string, so a one-line mask is one slice and a multi-line mask one slice per line.
  */
-import type { CredentialKind } from '@deepseek-ai/dsh-util-text-secrets'
+import type { CredentialKind } from '@kinetick-labs/kh-util-text-secrets'
 
 /** Character that replaces each hidden credential character in `masked`. */
 export const MASK = '*'

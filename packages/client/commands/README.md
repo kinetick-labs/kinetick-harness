@@ -3,7 +3,7 @@ description: "How Web plugins register slash commands, decorate Host commands, a
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-commands
+# @kinetick-labs/kh-client-commands
 
 
 ## Summary
@@ -28,14 +28,14 @@ The standard Web bundle includes both command rows. In a custom composition, inc
 
 ```yaml
 - id: client-commands
-  name: '@deepseek-ai/dsh-client-commands'
+  name: '@kinetick-labs/kh-client-commands'
 - id: ui-commands
-  name: '@deepseek-ai/dsh-client-ui-commands'
+  name: '@kinetick-labs/kh-client-ui-commands'
 ```
 
 Inject `commandUi` in your plugin. Use `ctx.commandUi.register` for a new client command or `ctx.commandUi.decorate` for an existing Host command. A decoration adds no menu entry if the Host command is absent. Both methods return a function that removes the registration and frees its name.
 
-Import contribution, decoration, and option types from `@deepseek-ai/dsh-client-commands/client`. `@deepseek-ai/dsh-client-ui-commands/client` also re-exports these types.
+Import contribution, decoration, and option types from `@kinetick-labs/kh-client-commands/client`. `@kinetick-labs/kh-client-ui-commands/client` also re-exports these types.
 
 -----
 

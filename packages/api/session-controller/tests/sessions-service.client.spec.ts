@@ -1,5 +1,5 @@
 /** Client catalog projection, explicitly retained scopes, streams, and Host operations. */
-import { listedWorkingDirectory } from '@deepseek-ai/dsh-util-workspace-path'
+import { listedWorkingDirectory } from '@kinetick-labs/kh-util-workspace-path'
 import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, vi } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-api-remotes/client'

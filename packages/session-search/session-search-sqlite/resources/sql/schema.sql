@@ -1,4 +1,4 @@
--- Disposable search index owned by @deepseek-ai/dsh-session-search-sqlite.
+-- Disposable search index owned by @kinetick-labs/kh-session-search-sqlite.
 -- Text lives in `docs`, as UTF-8 text or, when long, a Zstandard frame. `docs_fts` holds
 -- trigram postings of its folded form; `cjk_fts` holds the CJK bigrams that trigrams cannot cover.
 

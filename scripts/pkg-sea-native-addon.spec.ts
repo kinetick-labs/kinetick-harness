@@ -41,7 +41,7 @@ function loadAddon(filename: string) {
   const runtime = {
     platform: 'win32',
     env: { PKG_NATIVE_CACHE_PATH: cacheRoot },
-    argv: ['dsh.exe'],
+    argv: ['kh.exe'],
     emit() {},
     dlopen: (_module: object, path: string) => path,
   }

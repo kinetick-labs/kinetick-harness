@@ -3,14 +3,14 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from 'vitest'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-action-cards'
-import type {} from '@deepseek-ai/dsh-api-session-controller'
+import { createUserMessage } from '@kinetick-labs/kh-llm'
+import type { Session } from '@kinetick-labs/kh-session'
+import type {} from '@kinetick-labs/kh-working-directory'
+import type {} from '@kinetick-labs/kh-action-cards'
+import type {} from '@kinetick-labs/kh-api-session-controller'
 import {
   normalizeSessionSnapshot, normalizedToolSchemas, reconcileCatalogCreationTimes, redactSessionSnapshotIds,
-} from '@deepseek-ai/dsh-session-snapshot'
+} from '@kinetick-labs/kh-session-snapshot'
 import {
   assertFinalWorkspaceSnapshot, fixtureUserPrompts, launchWebScaffold, normalizeWebSessionVolatiles,
   rawSessionLog, readPersistedEvents, recordedSessionFixturePath, selectedSessionFixture, webSnapshotMode,
@@ -45,10 +45,10 @@ it.skipIf(webSnapshotMode() === 'record')('declines installation when Creator fi
   if (creator === undefined) throw new Error('Missing Creator session')
   const name = ctx.actionCards.view(parent.session).decisions[card.cardId]?.data?.bundleName
   if (typeof name !== 'string') throw new Error('Missing reserved plugin name')
-  const runId = name.slice('@dsh-local/view-'.length)
+  const runId = name.slice('@kh-local/view-'.length)
   const taskDirectory = ctx.workingDirectory.get(creator)
   expect(creator.header.agentPreset).toBe('cordis')
-  expect(taskDirectory).toBe(join(workspaceCwd, '.dsh-created-plugins', runId))
+  expect(taskDirectory).toBe(join(workspaceCwd, '.kh-created-plugins', runId))
   expect(creator.snapshotEvents().find(event => event.type === 'turn/end')).toMatchObject({ data: { reason: { kind: 'completed' } } })
   await assertFinalWorkspaceSnapshot(directory, taskDirectory)
   expect(await ctx.pluginManager.listBundles({ names: [name] })).toEqual([])

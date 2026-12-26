@@ -1,6 +1,6 @@
 /** Cache locations for derived Session search indexes. @module */
 import { createHash } from 'node:crypto'
-import { dshCachePath } from '@deepseek-ai/dsh-home-paths'
+import { khCachePath } from '@kinetick-labs/kh-home-paths'
 
 /**
  * Select the disposable index of a store and its indexed text format.
@@ -11,5 +11,5 @@ import { dshCachePath } from '@deepseek-ai/dsh-home-paths'
 export function defaultIndexPath(persistenceId: string | undefined, optionsKey: string): string {
   if (persistenceId === undefined) return ':memory:'
   const key = createHash('sha256').update(JSON.stringify([persistenceId, optionsKey])).digest('hex')
-  return dshCachePath('session-search', `${key}.sqlite`)
+  return khCachePath('session-search', `${key}.sqlite`)
 }

@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, open, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { isBinary } from '@deepseek-ai/dsh-util-text-detection'
+import { isBinary } from '@kinetick-labs/kh-util-text-detection'
 
 /** One captured side of a path. */
 export type Capture =

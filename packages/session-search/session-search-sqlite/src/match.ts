@@ -1,10 +1,10 @@
 /**
  * Substring matching: query terms, trigram candidate expressions, exact
  * verification with occurrence counts, relevance scores, and highlighted excerpts.
- * @module @deepseek-ai/dsh-session-search-sqlite/match
+ * @module @kinetick-labs/kh-session-search-sqlite/match
  */
 
-import type { SessionSearchHighlightSpan } from '@deepseek-ai/dsh-session-search'
+import type { SessionSearchHighlightSpan } from '@kinetick-labs/kh-session-search'
 import { cleanText, codePointLength, isCjk, type TextFolder } from './text.ts'
 
 /** Folded terms shorter than this many code points have no trigram and are verified by scanning. */

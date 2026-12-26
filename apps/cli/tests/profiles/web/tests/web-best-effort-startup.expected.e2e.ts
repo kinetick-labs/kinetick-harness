@@ -327,18 +327,18 @@ describe.skipIf(!builtArtifactsExist)('kh Web profile best-effort startup', () =
   })
 
   it('stops with the two ways to recover when the saved credentials document is rejected', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-web-credentials-'))
+    const root = mkdtempSync(join(tmpdir(), 'kh-web-credentials-'))
     const home = join(root, 'home')
     mkdirSync(home)
     writeFileSync(join(home, '.credentials.yaml'), 'version: 1\nrefs:\n  1key: sk-fixture-value\n', { mode: 0o600 })
     try {
-      const result = await execa(process.execPath, [dshBin, '--profile', 'web', '--no-open', '--port', '0'], {
+      const result = await execa(process.execPath, [khBin, '--profile', 'web', '--no-open', '--port', '0'], {
         cwd: root,
         env: {
           ...process.env,
           DEEPSEEK_API_KEY: 'keyless-web-credentials-no-call',
-          DSH_AGENTS_HOME: join(root, '.agents'),
-          DSH_HOME: home,
+          KH_AGENTS_HOME: join(root, '.agents'),
+          KH_HOME: home,
           DSH_TELEMETRY_DISABLED: '1',
           NODE_NO_WARNINGS: '1',
         },
@@ -350,7 +350,7 @@ describe.skipIf(!builtArtifactsExist)('kh Web profile best-effort startup', () =
       expect(result.timedOut).toBe(false)
       expect(result.signal).toBeUndefined()
       expect(result.exitCode).toBe(1)
-      expect(result.stdout).not.toContain('dsh web: http://')
+      expect(result.stdout).not.toContain('kh web: http://')
       expect(result.stderr).toContain('credentials (required)')
       expect(result.stderr).toContain('at line 3, column 3 has a name that is not a credential reference')
       expect(result.stderr).toContain('Fix the file, or rename it to start with no saved credentials')

@@ -329,7 +329,7 @@ class SingleExeBuild {
     const args = this.cli.buildArtifacts ? ['run', 'build:artifacts'] : ['run', 'build']
     if (this.cli.serialBuild) args.push('--serial')
     // The wheel deploys the SDK runtime, not the source checkout's Computer Use application.
-    await this.runPnpm('build', args, { DSH_SKIP_CUA_HELPER_BUILD: '1' })
+    await this.runPnpm('build', args, { KH_SKIP_CUA_HELPER_BUILD: '1' })
   }
 
   /** Clear and deploy the runtime closure into the node carrier. */

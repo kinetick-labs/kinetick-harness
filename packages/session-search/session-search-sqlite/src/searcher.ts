@@ -4,16 +4,16 @@
  * text, and queries made only of shorter terms scan stored text newest first.
  * Candidates are taken newest first, so a query that runs while the index is
  * still being built answers from the recent history the build already holds.
- * @module @deepseek-ai/dsh-session-search-sqlite/searcher
+ * @module @kinetick-labs/kh-session-search-sqlite/searcher
  */
 
 import type { DatabaseSync } from 'node:sqlite'
-import { SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
+import { SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import type {
   SessionSearchNumberRange,
   SessionSearchMatch,
   SessionSearchSessionHit,
-} from '@deepseek-ai/dsh-session-search'
+} from '@kinetick-labs/kh-session-search'
 import { buildExcerpt, matchScore, matchText, type CompiledQuery } from './match.ts'
 import type { CompiledSessionPredicate, ResolvedSessionSearchQuery, ResolvedWithinSearchQuery } from './query-plan.ts'
 import { SESSION_ROW, readOne, readRow, readRows, type RowOf } from './rows.ts'

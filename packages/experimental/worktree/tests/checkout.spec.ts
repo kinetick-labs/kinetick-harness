@@ -1,10 +1,10 @@
 import { access, mkdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { setSandboxMode } from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session, SessionId } from '@deepseek-ai/dsh-session'
+import { createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { setSandboxMode } from '@kinetick-labs/kh-sandbox-policy'
+import type { Session, SessionId } from '@kinetick-labs/kh-session'
 import { inspectSource, listWorktreeBases, parseWorktreeBases, remoteRepository } from '../src/checkout.ts'
 import type { GitQuery, SourceCheckout } from '../src/checkout.ts'
 import { git, repository } from './harness.ts'
@@ -20,7 +20,7 @@ afterEach(async () => {
 const signal = new AbortController().signal
 
 async function directory(): Promise<string> {
-  const { path, remove } = await scratch('dsh-worktree-checkout-')
+  const { path, remove } = await scratch('kh-worktree-checkout-')
   cleanups.push(remove)
   return path
 }

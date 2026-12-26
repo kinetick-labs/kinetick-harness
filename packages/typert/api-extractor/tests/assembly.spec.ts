@@ -5,15 +5,15 @@ import { dirname, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
 import { parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { composeEntries } from '@deepseek-ai/dsh-app-boot'
-import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@deepseek-ai/dsh-official-bundles'
+import { composeEntries } from '@kinetick-labs/kh-app-boot'
+import { OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '@kinetick-labs/kh-official-bundles'
 import {
   buildAssemblyRecipe, readAssemblyLoader, readBundleDefinition, replayAssembly,
   type AssemblyLayer, type AssemblyRecipe, type AssemblyResult,
 } from '../src/assembly.ts'
 
 const root = resolve(import.meta.dirname, '../../../..')
-const INSPECTOR = '@deepseek-ai/dsh-experimental-inspector-profile'
+const INSPECTOR = '@kinetick-labs/kh-experimental-inspector-profile'
 const INSPECTOR_FILE = `${INSPECTOR}/cordis.patch.yml`
 const MISSING = 'patch: entry "experimental-inspector" not found'
 const dirs = new Map(globSync('packages/*/*/package.json', { cwd: root }).map((path) => {
@@ -102,11 +102,11 @@ describe('api-map assembly', () => {
   })
 
   it('reports a patch whose name contradicts its target and rejects layers that are not logical patch lists', () => {
-    const bad = { label: 'bad.patch.yml', patches: [{ id: 'experimental-inspector', name: '@deepseek-ai/dsh-wrong', config: { traceSkill: true } }] }
+    const bad = { label: 'bad.patch.yml', patches: [{ id: 'experimental-inspector', name: '@kinetick-labs/kh-wrong', config: { traceSkill: true } }] }
     const result = replayAssembly(recipe, reader, { profile: 'web', optional: [INSPECTOR], overrides: [bad] })
     expect(result.warnings).toEqual([{
       layer: 'bad.patch.yml',
-      message: 'patch: name mismatch for "experimental-inspector" (expected "@deepseek-ai/dsh-experimental-inspector", got "@deepseek-ai/dsh-wrong"), skipping',
+      message: 'patch: name mismatch for "experimental-inspector" (expected "@kinetick-labs/kh-experimental-inspector", got "@kinetick-labs/kh-wrong"), skipping',
     }])
     expect(inspectorRow(result)?.fields.config).toBe(INSPECTOR_FILE)
     expect(() => replayAssembly(recipe, reader, { profile: 'web', overrides: [{ label: 'bad.patch.yml', patches: ['disabled'] }] }))
@@ -140,8 +140,8 @@ describe('api-map assembly', () => {
   })
 
   it('composes any optional bundles in selection order and only bundles the recipe lists as optional', () => {
-    const badge = '@deepseek-ai/dsh-experimental-badge-skill-bundle'
-    const terminal = '@deepseek-ai/dsh-experimental-terminal-bundle'
+    const badge = '@kinetick-labs/kh-experimental-badge-skill-bundle'
+    const terminal = '@kinetick-labs/kh-experimental-terminal-bundle'
     const forward = replayAssembly(recipe, reader, { profile: 'web', optional: [badge, terminal, badge] })
     const backward = replayAssembly(recipe, reader, { profile: 'web', optional: [terminal, badge] })
     expect(forward.bundles).toEqual([...web, badge, terminal])
@@ -152,7 +152,7 @@ describe('api-map assembly', () => {
     const all = replayAssembly(recipe, reader, { profile: 'web', optional: OPTIONAL_BUNDLES })
     expect(summary(all)).toEqual(statuses(every))
     expect(all.warnings.map(warning => warning.message)).toEqual(warnings)
-    expect(() => replayAssembly(recipe, reader, { profile: 'web', optional: ['@deepseek-ai/dsh-cua-mcp'] })).toThrow('not a selectable optional bundle')
+    expect(() => replayAssembly(recipe, reader, { profile: 'web', optional: ['@kinetick-labs/kh-cua-mcp'] })).toThrow('not a selectable optional bundle')
   })
 
   it('rejects a recipe read for other Loader rules', () => {

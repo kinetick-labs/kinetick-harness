@@ -4,20 +4,20 @@ Status: implemented
 
 ## Problem
 
-The [Session Store split](../../../../packages/core/session/README.md) left `@deepseek-ai/dsh-session` as definitions only and moved `Session` and `SessionStore` into `@deepseek-ai/dsh-session-store`, which provides `ctx.sessions`. The class still held three responsibilities at once: it owned one Session's durable log and write handle, it folded the message surface, and it kept hand-written incremental caches for request state (`headerFold` and `contextFold`).
+The [Session Store split](../../../../packages/core/session/README.md) left `@kinetick-labs/kh-session` as definitions only and moved `Session` and `SessionStore` into `@kinetick-labs/kh-session-store`, which provides `ctx.sessions`. The class still held three responsibilities at once: it owned one Session's durable log and write handle, it folded the message surface, and it kept hand-written incremental caches for request state (`headerFold` and `contextFold`).
 
 - **Data had no independent existence.** Creating a Session validated the seed, opened storage, and constructed the object in one step. Resume read the stored log, repaired an interrupted final turn, and wrote the closers inside that same path. A fork built the child seed from the parent's private log. Nothing could hand writable data to the agent factory, and no test could exercise data behaviour without the store.
 - **Storage was not swappable.** The only implementation was embedded in the class.
 - **Request state was not a definition.** The canonical header after the last `request/header` event and the route metadata after the last `request/context` event were computed by two private loops over private fields. They were correct and incremental, but no value described them, so other code could not name, reuse, register, or persist them.
-- **The dependency direction was blocked.** Generic machinery that computes registered session state belongs below the projection layer. The old single package could not depend on `dsh-session-projection` without a cycle, so earlier designs had the data layer ask the projection registry for state.
+- **The dependency direction was blocked.** Generic machinery that computes registered session state belongs below the projection layer. The old single package could not depend on `kh-session-projection` without a cycle, so earlier designs had the data layer ask the projection registry for state.
 
 ## Decision
 
 A Session's data is a first-class service seam, and the Session Store is its first consumer.
 
-- **`@deepseek-ai/dsh-session-data`** owns `SessionDataService` (`ctx.sessionData`), the in-memory implementation, fork construction, state registration and state reads. It accepts state schemas without depending on a particular projection or storage backend.
-- **`@deepseek-ai/dsh-session-data-persisted`** uses `ctx.sessionPersistence` for storage and `ctx.sessionProjectionCache` for checkpoints when those services are mounted.
-- **`@deepseek-ai/dsh-session-store`** implements `Session` and `SessionStore` over the data service. It owns the surface fold and registers the kernel state definitions.
+- **`@kinetick-labs/kh-session-data`** owns `SessionDataService` (`ctx.sessionData`), the in-memory implementation, fork construction, state registration and state reads. It accepts state schemas without depending on a particular projection or storage backend.
+- **`@kinetick-labs/kh-session-data-persisted`** uses `ctx.sessionPersistence` for storage and `ctx.sessionProjectionCache` for checkpoints when those services are mounted.
+- **`@kinetick-labs/kh-session-store`** implements `Session` and `SessionStore` over the data service. It owns the surface fold and registers the kernel state definitions.
 - **Dependency direction.** The Session Store consumes the data service, which uses the Session definitions. The registry contributes states to the service and publishes views of those states.
 
 ### Session data objects
@@ -44,7 +44,7 @@ Surface replay moved out of log validation: `checkSessionLog` in the definition 
 
 ### Members contributed by module augmentation
 
-The data package augments `@deepseek-ai/dsh-session` with `Session.readonlyView(): ReadonlySessionData` and `SessionStore.prepare(data, options): Session`. Classes in the Session Store implement both interfaces, and `Session.fromData(data, options)` is the class-level constructor over the same data and mode; `SessionConstructionOptions` carries the shared `{ mode: 'create' | 'restore' }`. The [Session Store](../../../../packages/core/session-store/README.md) defines who owns the data after construction, which failures release it and how forks select a mode.
+The data package augments `@kinetick-labs/kh-session` with `Session.readonlyView(): ReadonlySessionData` and `SessionStore.prepare(data, options): Session`. Classes in the Session Store implement both interfaces, and `Session.fromData(data, options)` is the class-level constructor over the same data and mode; `SessionConstructionOptions` carries the shared `{ mode: 'create' | 'restore' }`. The [Session Store](../../../../packages/core/session-store/README.md) defines who owns the data after construction, which failures release it and how forks select a mode.
 
 ### Request state as definitions
 
@@ -58,20 +58,20 @@ The data package augments `@deepseek-ai/dsh-session` with `Session.readonlyView(
 
 **Keep the two private folds.** This is master's shape and preserves request-state behaviour exactly, but no value would describe a state, and the follow-up would have to rewrite the folds from scratch. Rejected in favour of definitions evaluated on the data object.
 
-**Put the request-state definitions in `dsh-session-data`.** The data package would then be the registrant as well as the consumer, and it would have to depend on `dsh-llm` for `callConfigEquals`. Who uses a state registers it; the Session interface is what promises `requestHeader()` and `requestContext()`, and the Session Store is where master already keeps their pure functions. Rejected.
+**Put the request-state definitions in `kh-session-data`.** The data package would then be the registrant as well as the consumer, and it would have to depend on `kh-llm` for `callConfigEquals`. Who uses a state registers it; the Session interface is what promises `requestHeader()` and `requestContext()`, and the Session Store is where master already keeps their pure functions. Rejected.
 
 **Expose fold primitives such as `foldThrough` on the data interface.** These describe an implementation technique rather than a capability, and their only future caller is the projection registry. Rejected; a definition-driven read (`evaluateState` then, `getState` over a registered definition now) is the single entry.
 
 **Port the earlier draft's registry-backed reads.** `stateOf(definition)` delegating to the projection registry, a typed key overload, and a registry-owned `stateSnapshot` gave the data layer reads, but they were overturned because two layers computed state and the provider had to depend on the projection layer. Rebuilding them as they were would mean writing code this series knows will be removed. Deferred to the follow-up, in the form where states register into the data service.
 
-**A separate `dsh-session-request` package for the kernel projections.** It existed only because the store could not depend on the projection layer. After the split it can, so the definitions live in the Session Store and no new package is created.
+**A separate `kh-session-request` package for the kernel projections.** It existed only because the store could not depend on the projection layer. After the split it can, so the definitions live in the Session Store and no new package is created.
 
 **Register kernel definitions in the persisted provider.** This would couple storage to the states its consumers need and exclude memory-only compositions. The Session Store owns the registrations.
 
 ## Consequences
 
 - A Session's data is an object and a service. Agent sessions are created, resumed, read, and forked from `ctx.sessionData`, and a memory implementation can replace the persisted one without touching the Session Store or the loop.
-- Most consumers keep importing `dsh-session` unchanged; packages that name data types or drive data import `dsh-session-data`, and the production compositions mount `dsh-session-data-persisted`.
+- Most consumers keep importing `kh-session` unchanged; packages that name data types or drive data import `kh-session-data`, and the production compositions mount `kh-session-data-persisted`.
 - `evaluateState` was a public, definition-taking read. The follow-up deleted it: its only production callers, the kernel reads, moved to `getState`, and a second computation path keyed by object would have made "state belongs to SessionData" an exception.
 - The Session Store reads both request states by their stable keys.
 - The four private fold fields and the two hand-written loops are replaced by two kernel state definitions; the class keeps `frozenHeader` and `frozenContext` so it can freeze each new kernel state once and then hand the same object to readers.
@@ -83,5 +83,5 @@ The data package augments `@deepseek-ai/dsh-session` with `Session.readonlyView(
 - [Session definitions](../../../../packages/core/session/README.md) are independent of the Session Store implementation.
 - [Session surface](../../../../docs/subsystems/session.md#surface-types) owns the ordered view that `SurfaceManager` maintains and that `Session.fromData` replays.
 - [Deprecate synchronous session event reads](2026-09-09-deprecate-synchronous-session-event-reads.md) owns the transitional reads `ReadonlySessionData` carries.
-- The `dsh-session-data-package` upgrade guide under `docs/upgrade-guide/v0.2.3-alpha.3/` lists the new packages and specifiers.
+- The `kh-session-data-package` upgrade guide under `docs/upgrade-guide/v0.2.3-alpha.3/` lists the new packages and specifiers.
 - [Session construction](../../../../packages/core/session-store/README.md) owns the construction, ownership, and fork boundaries.

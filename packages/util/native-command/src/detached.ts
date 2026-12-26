@@ -1,6 +1,6 @@
 /**
  * Detached Host application launches with early failure reporting.
- * @module @deepseek-ai/dsh-native-command/detached
+ * @module @kinetick-labs/kh-native-command/detached
  */
 import { spawn } from 'node:child_process'
 

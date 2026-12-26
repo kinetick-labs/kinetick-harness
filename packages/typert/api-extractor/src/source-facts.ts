@@ -1,6 +1,6 @@
 /** Select API roles and interpret framework operations on a completed source face. */
 import ts from 'typescript'
-import type { SourceProjection, SourceRoot } from '@deepseek-ai/dsh-typert-generator'
+import type { SourceProjection, SourceRoot } from '@kinetick-labs/kh-typert-generator'
 import { API_EXPORT_ENTRIES } from './api-export/index.ts'
 import type { SourceDomain, SourceUse } from './source-evidence.ts'
 import type { ScannedFace } from './api-graph.ts'

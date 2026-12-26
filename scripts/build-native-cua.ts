@@ -25,16 +25,16 @@ const tools = {
 }
 
 function macSigning(variant: Variant, env: NodeJS.ProcessEnv) {
-  const identity = env.DSH_CUA_SIGNING_IDENTITY
-  const keychain = env.DSH_CUA_SIGNING_KEYCHAIN
+  const identity = env.KH_CUA_SIGNING_IDENTITY
+  const keychain = env.KH_CUA_SIGNING_KEYCHAIN
   if (variant === 'dev' && identity === undefined && keychain === undefined) return { args: ['--identity', '-'] }
   if (!identity || /^[-\s]/u.test(identity) || !keychain || !posix.isAbsolute(keychain)) {
-    throw new Error('CUA: supply DSH_CUA_SIGNING_IDENTITY and an absolute DSH_CUA_SIGNING_KEYCHAIN path together; both are required for official macOS builds')
+    throw new Error('CUA: supply KH_CUA_SIGNING_IDENTITY and an absolute KH_CUA_SIGNING_KEYCHAIN path together; both are required for official macOS builds')
   }
   const args = ['--identity', identity, '--keychain', keychain]
   if (variant === 'dev') return { args }
   const match = /^Developer ID Application: (.+ \(([A-Z0-9]{10})\))$/u.exec(identity)
-  if (!match?.[1] || !match[2]) throw new Error('CUA: official DSH_CUA_SIGNING_IDENTITY must be the full Developer ID Application: Name (TEAMID) certificate name')
+  if (!match?.[1] || !match[2]) throw new Error('CUA: official KH_CUA_SIGNING_IDENTITY must be the full Developer ID Application: Name (TEAMID) certificate name')
   return { args, expected: { signingIdentity: match[1], teamId: match[2] } }
 }
 
@@ -53,8 +53,8 @@ async function buildMac({ native, prepared, arch, variant }: Target, env: NodeJS
   const { bundle } = z.object({ bundle: z.string().regex(/^[a-f0-9]{64}$/u) }).strict().parse(
     JSON.parse(await readFile(join(prepared, 'current.json'), 'utf8')),
   )
-  const application = join(prepared, bundle, variant === 'dev' ? 'DSH Computer Use Dev.app' : CUA_APPLICATION)
-  await access(join(application, 'Contents/MacOS/dsh-cua-native'), constants.X_OK)
+  const application = join(prepared, bundle, variant === 'dev' ? 'KH Computer Use Dev.app' : CUA_APPLICATION)
+  await access(join(application, 'Contents/MacOS/kh-cua-native'), constants.X_OK)
   if (signing.expected) runner.verifyMacOSRuntimeCode(application, signing.expected)
   return bundle
 }
@@ -65,7 +65,7 @@ async function buildWindows({ native, prepared, arch }: Target, runner: typeof t
     await runner.run('dotnet', ['publish', join(native, 'entry/CuaWindows.csproj'),
       '--configuration', 'Release', '--runtime', `win-${arch}`, '--self-contained', 'true',
       '--output', stage, '-p:EnableWindowsTargeting=true'])
-    if (!(await stat(join(stage, 'dsh-cua-windows.exe'))).isFile()) throw new Error('CUA: dotnet publish did not produce a Windows helper')
+    if (!(await stat(join(stage, 'kh-cua-windows.exe'))).isFile()) throw new Error('CUA: dotnet publish did not produce a Windows helper')
     // Keep the whole publish directory, including sidecar DLLs, immutable while a running Host uses it.
     const generation = cuaApplicationDigest(stage)
     const destination = join(prepared, generation)
@@ -86,9 +86,9 @@ async function buildWindows({ native, prepared, arch }: Target, runner: typeof t
  */
 export async function buildNativeCua(root: string, host: BuildHost, runner = tools): Promise<void> {
   const { platform, arch, env } = host
-  const skip = env.DSH_SKIP_CUA_HELPER_BUILD
-  if (skip !== undefined && skip !== '1') throw new Error('CUA: DSH_SKIP_CUA_HELPER_BUILD must be 1 or unset')
-  const profile = parseClientBuildProfile(env[CLIENT_BUILD_PROFILE_SELECTOR]) ?? env.DSH_CLIENT_BUILD_PROFILE
+  const skip = env.KH_SKIP_CUA_HELPER_BUILD
+  if (skip !== undefined && skip !== '1') throw new Error('CUA: KH_SKIP_CUA_HELPER_BUILD must be 1 or unset')
+  const profile = parseClientBuildProfile(env[CLIENT_BUILD_PROFILE_SELECTOR]) ?? env.KH_CLIENT_BUILD_PROFILE
   if ((platform !== 'darwin' && platform !== 'win32') || (arch !== 'arm64' && arch !== 'x64')) return
   const provider = platform === 'darwin' ? 'cua-macos' : 'cua-windows'
   const native = join(root, 'packages/computer-use', provider, 'native')

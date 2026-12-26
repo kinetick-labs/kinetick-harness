@@ -1,6 +1,6 @@
 /** GitHub writes and reads of the change request overview: review requests, reviewer candidates, branch updates, and auto-merge. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateRequest, ChangeRequestRef, ForgeActionFailure, ForgeFailure, ForgeReviewerCandidate, ForgeReviewersRequest,
 } from '@kinetick-labs/kh-experimental-forge'

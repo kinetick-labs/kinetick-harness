@@ -10,21 +10,21 @@ import { join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import TypertGateway from '@deepseek-ai/dsh-api-gateway'
-import RemoteAccessService from '@deepseek-ai/dsh-api-remote-access'
-import { ConnectionAuthentication, HostConnectionService, Peer } from '@deepseek-ai/dsh-client-connection'
-import { createWebConnectionRpc } from '@deepseek-ai/dsh-client-connection/src/client/rpc.ts'
-import ExecHostRegistry, { type ExecHostTransport } from '@deepseek-ai/dsh-exec-host'
-import { serveConnection } from '@deepseek-ai/dsh-exec-host/src/daemon.ts'
-import { LocalFileSystem } from '@deepseek-ai/dsh-fs-local'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import TypertRegistry from '@deepseek-ai/dsh-typert-registry'
-import { remoteErrorOf, type Principal, type RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
-import { resolveRgPath } from '@deepseek-ai/dsh-util-ripgrep'
-import { sessionFileAddress } from '@deepseek-ai/dsh-util-workspace-path'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createLiveSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import TypertGateway from '@kinetick-labs/kh-api-gateway'
+import RemoteAccessService from '@kinetick-labs/kh-api-remote-access'
+import { ConnectionAuthentication, HostConnectionService, Peer } from '@kinetick-labs/kh-client-connection'
+import { createWebConnectionRpc } from '@kinetick-labs/kh-client-connection/src/client/rpc.ts'
+import ExecHostRegistry, { type ExecHostTransport } from '@kinetick-labs/kh-exec-host'
+import { serveConnection } from '@kinetick-labs/kh-exec-host/src/daemon.ts'
+import { LocalFileSystem } from '@kinetick-labs/kh-fs-local'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import TypertRegistry from '@kinetick-labs/kh-typert-registry'
+import { remoteErrorOf, type Principal, type RemoteResult } from '@kinetick-labs/kh-typert-protocol'
+import { resolveRgPath } from '@kinetick-labs/kh-util-ripgrep'
+import { sessionFileAddress } from '@kinetick-labs/kh-util-workspace-path'
 import { ChangeFeed } from '../src/client/change-feed.ts'
 import { createFileResourceProvider } from '../src/client/provider.ts'
 import type { SupervisedStream, SupervisedStreamOptions, WorkspaceFilesRemote } from '../src/client/remote.ts'
@@ -36,7 +36,7 @@ import WorkspaceFiles, {
   type WorkspaceLocation,
 } from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@kinetick-labs/kh-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller for Gateway resource-access verification. */
     'dual-host-guest': { readonly kind: 'dual-host-guest'; readonly id: string }
@@ -88,7 +88,7 @@ describe('single Session with dual host (local + dev-01) and multi-dir roots thr
 
   beforeEach(async () => {
     lookupCalls = 0
-    root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-dual-host-proof-')))
+    root = await realpath(await mkdtemp(join(tmpdir(), 'kh-dual-host-proof-')))
     localRoot = join(root, 'local')
     localSecondRoot = join(root, 'local-second')
     localHandleRoot = join(root, 'exec-local')

@@ -3,12 +3,12 @@ description: "Recognizes credentials in text by their published formats, in a br
 kind: "package-library"
 ---
 
-# dsh-util-text-secrets
+# kh-util-text-secrets
 
 
 ## Summary
 
-Use `dsh-util-text-secrets` when a Host or Client package must find credentials in text. `CredentialScanner` finds provider keys and tokens, JSON Web Tokens, private key blocks, and address passwords by their published formats, and reports each as a range with the format that names it. The package uses only JavaScript built-ins, registers nothing, and keeps scanning state only in the `CredentialScanner` a caller creates.
+Use `kh-util-text-secrets` when a Host or Client package must find credentials in text. `CredentialScanner` finds provider keys and tokens, JSON Web Tokens, private key blocks, and address passwords by their published formats, and reports each as a range with the format that names it. The package uses only JavaScript built-ins, registers nothing, and keeps scanning state only in the `CredentialScanner` a caller creates.
 
 ## Table of Contents
 
@@ -23,10 +23,10 @@ Use `dsh-util-text-secrets` when a Host or Client package must find credentials 
 <a id="use-this-package"></a>
 ## Use this package
 
-[`dsh-client-ui-secret-mask`](../../client/ui-secret-mask/README.md) owns one `CredentialScanner` per matcher and draws each range it reports masked.
+[`kh-client-ui-secret-mask`](../../client/ui-secret-mask/README.md) owns one `CredentialScanner` per matcher and draws each range it reports masked.
 
 ```ts
-import { CredentialScanner } from '@deepseek-ai/dsh-util-text-secrets'
+import { CredentialScanner } from '@kinetick-labs/kh-util-text-secrets'
 
 declare const text: string
 

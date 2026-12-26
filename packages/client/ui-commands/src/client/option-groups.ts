@@ -1,5 +1,5 @@
 /** Stable grouping shared by popup filtering and rendering. */
-import type { SelectOption, SelectOptionGroup } from '@deepseek-ai/dsh-client-commands/client'
+import type { SelectOption, SelectOptionGroup } from '@kinetick-labs/kh-client-commands/client'
 
 interface OptionGroup {
   readonly group: SelectOptionGroup | undefined

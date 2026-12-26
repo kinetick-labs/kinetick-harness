@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { ManagementError } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ManagementError } from '@kinetick-labs/kh-api-remotes/client'
 import { PackageErrorNotice } from '../src/client/PackageErrorNotice.tsx'
 import { en, zh, type PluginManagerLocaleKey } from '../src/client/locales.ts'
 import { managementText, type Translate } from '../src/client/presentation.ts'
@@ -16,7 +16,7 @@ function translate(dictionary: Record<PluginManagerLocaleKey, string>): Translat
 
 const incompatible: ManagementError = {
   code: 'incompatible-version',
-  incompatible: [{ name: 'example', version: '1.0.0', runtimeVersion: '0.3.0', requirements: { 'engines.dsh': '^0.2.0' } }],
+  incompatible: [{ name: 'example', version: '1.0.0', runtimeVersion: '0.3.0', requirements: { 'engines.kh': '^0.2.0' } }],
 }
 
 const cases: readonly [ManagementError, PluginManagerLocaleKey][] = [
@@ -52,7 +52,7 @@ describe('package error notices', () => {
       const diagnostic = container.querySelector('p')?.textContent
       expect(diagnostic).toBe(managementText(error, t, false))
       expect(diagnostic).not.toContain(dictionary.reasonIncompatibleInstalled)
-      expect(diagnostic).toContain(error === incompatible ? 'engines.dsh ^0.2.0' : dictionary.reasonIncompatibleVersionUnnamed)
+      expect(diagnostic).toContain(error === incompatible ? 'engines.kh ^0.2.0' : dictionary.reasonIncompatibleVersionUnnamed)
       expect(managementText({ ...error, installing: true }, t, false)).toContain(dictionary.reasonIncompatibleInstall)
     })
 

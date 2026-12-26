@@ -1,6 +1,6 @@
 /** The signed-in user's viewed marks on pull request files through GraphQL, pinned to one head commit. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestRef, ForgeActionFailure, ForgeFailure, ForgeViewedFiles, ForgeViewedRequest, ForgeViewedState,
 } from '@kinetick-labs/kh-experimental-forge'

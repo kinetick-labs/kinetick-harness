@@ -1,11 +1,11 @@
 /**
  * Checked reads of SQLite result rows. The index is a file another process
  * may have written, so every column is checked before use.
- * @module @deepseek-ai/dsh-session-search-sqlite/rows
+ * @module @kinetick-labs/kh-session-search-sqlite/rows
  */
 
 import type { SQLOutputValue } from 'node:sqlite'
-import { SessionSearchError } from '@deepseek-ai/dsh-session-search'
+import { SessionSearchError } from '@kinetick-labs/kh-session-search'
 
 /** Column kinds: integers, nullable integers, reals, text, nullable text, and stored doc text. */
 export type ColumnKind = 'int' | 'int?' | 'real' | 'text' | 'text?' | 'payload'

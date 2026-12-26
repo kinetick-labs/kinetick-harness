@@ -69,10 +69,10 @@ describe('GitRunner', () => {
 
 describe('snapshots and diffs', () => {
   it('keeps working bytes when an included filter changes between snapshots', async () => {
-    const cwd = await scratchDir('dsh-git-filter-', cleanups)
+    const cwd = await scratchDir('kh-git-filter-', cleanups)
     git(cwd, 'init', '-q')
     const { git: command } = await runner()
-    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal)
+    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('kh-git-store-', cleanups)), signal)
     assert.isNotNull(workspace)
     const first = await snapshotTree(command, workspace, signal)
     assert.isNotNull(first)
@@ -98,7 +98,7 @@ describe('snapshots and diffs', () => {
   })
 
   it.each(['local', 'worktree'])('refreshes tracked %s filter content even when only its timestamp changes', async (scope) => {
-    const cwd = await scratchDir('dsh-git-filter-cache-', cleanups)
+    const cwd = await scratchDir('kh-git-filter-cache-', cleanups)
     git(cwd, 'init', '-q')
     if (scope === 'worktree') git(cwd, 'config', 'extensions.worktreeConfig', 'true')
     git(cwd, 'config', '--' + scope, 'filter.Text.Trim.clean', 'git stripspace')
@@ -111,7 +111,7 @@ describe('snapshots and diffs', () => {
     expect(git(cwd, 'show', ':' + file)).toBe('text\n')
     const original = await readFile(join(cwd, '.git', 'index'))
     const { git: command } = await runner()
-    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal)
+    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('kh-git-store-', cleanups)), signal)
     assert.isNotNull(workspace)
     const before = await snapshotTree(command, workspace, signal)
     assert.isNotNull(before)
@@ -128,10 +128,10 @@ describe('snapshots and diffs', () => {
   })
 
   it('keeps system and global drivers and refreshes only the name overridden locally', async () => {
-    const cwd = await scratchDir('dsh-git-filter-scope-', cleanups)
+    const cwd = await scratchDir('kh-git-filter-scope-', cleanups)
     git(cwd, 'init', '-q')
     const { git: command } = await runner()
-    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal)
+    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('kh-git-store-', cleanups)), signal)
     assert.isNotNull(workspace)
     const global = join(cwd, '.git', 'global')
     const system = join(cwd, '.git', 'system')
@@ -159,10 +159,10 @@ describe('snapshots and diffs', () => {
   })
 
   it('discards the snapshot if path selection or renormalization fails', async () => {
-    const cwd = await scratchDir('dsh-git-filter-failure-', cleanups)
+    const cwd = await scratchDir('kh-git-filter-failure-', cleanups)
     git(cwd, 'init', '-q')
     const { git: command } = await runner()
-    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal)
+    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('kh-git-store-', cleanups)), signal)
     assert.isNotNull(workspace)
     const run = vi.spyOn(command, 'run')
     const result = { stdout: '', stderr: '', exitCode: 0, truncated: false }
@@ -181,10 +181,10 @@ describe('snapshots and diffs', () => {
   })
 
   it('keeps snapshots on Git without --show-scope only for repositories without local filters or worktree configuration', async () => {
-    const cwd = await scratchDir('dsh-git-filter-legacy-', cleanups)
+    const cwd = await scratchDir('kh-git-filter-legacy-', cleanups)
     git(cwd, 'init', '-q')
     const { git: command } = await runner()
-    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal)
+    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('kh-git-store-', cleanups)), signal)
     assert.isNotNull(workspace)
     const run = vi.spyOn(command, 'run')
     const unsupported = { stdout: '', stderr: '', exitCode: 129, truncated: false }
@@ -197,10 +197,10 @@ describe('snapshots and diffs', () => {
   })
 
   it('skips staging if the filter list is incomplete or cannot be represented', async () => {
-    const cwd = await scratchDir('dsh-git-config-', cleanups)
+    const cwd = await scratchDir('kh-git-config-', cleanups)
     git(cwd, 'init', '-q')
     const { git: command } = await runner()
-    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('dsh-git-store-', cleanups)), signal)
+    const workspace = await locateGitWorkspace(command, cwd, objectsIn(await scratchDir('kh-git-store-', cleanups)), signal)
     assert.isNotNull(workspace)
     const run = vi.spyOn(command, 'run')
     const result = { stdout: 'local\0filter.name.clean\0', stderr: '', exitCode: 0, truncated: false }

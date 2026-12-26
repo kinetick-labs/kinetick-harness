@@ -4,7 +4,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-client-ui-worktree/remote'
+import remote from '@kinetick-labs/kh-client-ui-worktree/remote'
 import { mountWorktreeUi } from './mount.ts'
 
 export { inject } from './mount.ts'

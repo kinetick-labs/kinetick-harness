@@ -4,7 +4,7 @@ import { statSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@kinetick-labs/kh-session'
 import { readOne } from '../src/rows.ts'
 import { ids, jsonlStore, turns } from './fixtures.ts'
 

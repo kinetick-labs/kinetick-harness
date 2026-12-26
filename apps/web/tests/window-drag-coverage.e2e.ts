@@ -509,7 +509,7 @@ describe('web e2e: macOS window drag coverage', () => {
       await page.getByRole('button', { name: 'Plugins', exact: true }).click()
       await page.locator('[data-plugin-package]').first().waitFor()
       await page.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
-      const forge = page.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+      const forge = page.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-forge-bundle"]')
       await forge.waitFor()
       await forge.locator('[data-plugin-preview] img').waitFor()
       const bar = page.locator('[data-plugin-bar]')
@@ -556,7 +556,7 @@ describe('web e2e: macOS window drag coverage', () => {
         await page.getByRole('button', { name: 'Plugins', exact: true }).click()
         await page.locator('[data-plugin-package]').first().waitFor()
         await page.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
-        const forge = page.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-forge-bundle"]')
+        const forge = page.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-forge-bundle"]')
         await forge.waitFor()
         await forge.locator('[data-plugin-preview] img').waitFor()
         const bar = page.locator('[data-plugin-bar]')
@@ -884,7 +884,7 @@ describe('web e2e: macOS window drag coverage', () => {
     const host = await launchWebScaffold({
       profile: {
         packages: [{ dir: join(FIXTURE_PLUGINS, 'fixture-live-client') }],
-        bundles: ['@deepseek-ai/dsh-client-ui-connectors'],
+        bundles: ['@kinetick-labs/kh-client-ui-connectors'],
       },
     })
     try {

@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
+import { startMockLlmServer } from '@kinetick-labs/kh-llm-mock-server'
 import { downloadPackage } from './artifact.mjs'
 import { launchApplication, prepareApplication } from './desktop.mjs'
 
@@ -15,7 +15,7 @@ function watchWorkspaceInitialization(context) {
   const failures = new WeakMap()
   context.on('response', async response => {
     const request = response.request()
-    if (request.method() !== 'POST' || response.url() !== 'dsh-app://app/api/workspace/initializeDefault') return
+    if (request.method() !== 'POST' || response.url() !== 'kh-app://app/api/workspace/initializeDefault') return
     try {
       const frame = request.frame()
       if (frame !== frame.page().mainFrame()) return
@@ -97,14 +97,14 @@ async function main() {
   const usage = 'pnpm --dir apps/desktop test:packaged-chat --run <package-run-id> --attempt <build-attempt> [--output-dir <directory>]'
   if (values.help) { console.log(usage); return }
   if (![values.run, values.attempt].every(value => /^[1-9]\d*$/.test(value))) throw new Error(usage)
-  const directory = await mkdtemp(join(tmpdir(), 'dsh-packaged-chat-'))
+  const directory = await mkdtemp(join(tmpdir(), 'kh-packaged-chat-'))
   const cleanup = []
   const onCleanup = (name, dispose) => cleanup.push({ name, dispose })
   onCleanup('remove temporary profile and package', () => rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }))
   const failures = []
   const outputRoot = resolve(values['output-dir'] ?? tmpdir())
   await mkdir(outputRoot, { recursive: true })
-  const output = await mkdtemp(join(outputRoot, `dsh-chat-${values.run}-${values.attempt}-`))
+  const output = await mkdtemp(join(outputRoot, `kh-chat-${values.run}-${values.attempt}-`))
   const report = { run: values.run, attempt: values.attempt, platform: process.platform, arch: process.arch,
     startedAt: new Date().toISOString(), phases: [] }
   const progress = { stage: '', page: undefined }
@@ -137,7 +137,7 @@ async function main() {
     const home = join(directory, 'home')
     await mkdir(home)
     await writeFile(join(home, '.env'), `DEEPSEEK_BASE_URL=${mock.baseURL}\nDEEPSEEK_API_KEY=${key}\n`)
-    const env = { ...process.env, DSH_HOME: home, DEEPSEEK_BASE_URL: mock.baseURL, DEEPSEEK_API_KEY: key, DSH_TELEMETRY_DISABLED: '1' }
+    const env = { ...process.env, KH_HOME: home, DEEPSEEK_BASE_URL: mock.baseURL, DEEPSEEK_API_KEY: key, DSH_TELEMETRY_DISABLED: '1' }
     if (process.platform === 'linux') env.TMPDIR = directory
     stage('launch application')
     let browser

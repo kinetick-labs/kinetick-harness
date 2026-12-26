@@ -1,7 +1,7 @@
 /** Framework evidence shared with the API map reader, without compiler or runtime imports. */
-import type { SourceLocation, TypertFace } from '@deepseek-ai/dsh-typert-generator'
-import type { SourceCallBinding, SourceItem, SourceRange, SourceTypeUse } from '@deepseek-ai/dsh-typert-generator'
-export type { SourceCallBinding, SourceItem, SourceRange, SourceTypeUse } from '@deepseek-ai/dsh-typert-generator'
+import type { SourceLocation, TypertFace } from '@kinetick-labs/kh-typert-generator'
+import type { SourceCallBinding, SourceItem, SourceRange, SourceTypeUse } from '@kinetick-labs/kh-typert-generator'
+export type { SourceCallBinding, SourceItem, SourceRange, SourceTypeUse } from '@kinetick-labs/kh-typert-generator'
 
 /** One scanned source call or construction; candidates and signature origins do not add sites. */
 export interface SourceUse extends SourceCallBinding {

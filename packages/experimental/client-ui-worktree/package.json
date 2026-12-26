@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-worktree",
+  "name": "@kinetick-labs/kh-client-ui-worktree",
   "description": "New Session option that starts a Session in a Git worktree, with its creation card and the worktree row settings",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
     "directory": "packages/experimental/client-ui-worktree"
   },
   "type": "module",
@@ -37,15 +37,15 @@
       "types": "./lib/types/types.d.ts"
     }
   },
-  "dsh": {
+  "kh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@kinetick-labs/kh-api-remotes",
+        "@kinetick-labs/kh-client-locale",
+        "@kinetick-labs/kh-client-ui-conversation",
+        "@kinetick-labs/kh-client-ui-plugin-manager",
+        "@kinetick-labs/kh-client-ui-settings",
+        "@kinetick-labs/kh-client-ui-workspace"
       ],
       "platform": "web"
     }

@@ -664,7 +664,7 @@ describe('rangeToMarkdown', () => {
 
   it('expands partial KaTeX formulas and preserves authored image destinations', () => {
     const fileImages = {
-      resolve: () => 'dsh-app://app/api/file?path=%2Fworkspace%2Fplot.png',
+      resolve: () => 'kh-app://app/api/file?path=%2Fworkspace%2Fplot.png',
       labels: { open: 'Open', dialog: 'Preview', close: 'Close', loading: 'Loading', failed: 'Failed' },
       fileDrag: { prepare: async () => ({ start: () => false, release: () => {} }), reportFailure: () => {} },
     }

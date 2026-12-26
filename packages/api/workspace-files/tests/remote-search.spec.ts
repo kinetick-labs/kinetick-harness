@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ExecHostContext, ExecHostExecResult } from '@deepseek-ai/dsh-exec-host'
+import type { ExecHostContext, ExecHostExecResult } from '@kinetick-labs/kh-exec-host'
 import { execHostWorkspaceSearch, searchWorkspaceRemote } from '../src/search.ts'
 import { signal } from './harness.ts'
 

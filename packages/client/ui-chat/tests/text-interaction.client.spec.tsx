@@ -2,7 +2,7 @@
 import { createRef, useCallback, useMemo, useRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react'
-import { MarkdownDelegateProvider } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { MarkdownDelegateProvider } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { useTextInteraction } from '../src/client/chat/text-interaction.ts'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { TextInteractionBinding } from '../src/client/chat/text-interaction.ts'

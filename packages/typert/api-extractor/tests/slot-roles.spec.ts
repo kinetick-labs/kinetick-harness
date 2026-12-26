@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { expect, it, vi } from 'vitest'
-import { WorkspaceAnalyzer } from '@deepseek-ai/dsh-typert-generator'
+import { WorkspaceAnalyzer } from '@kinetick-labs/kh-typert-generator'
 import { emptyWorkspace, useMemoryWorkspaces } from '../../generator/tests/type-model-workspace.ts'
 import { API_EXPORT_ENTRIES } from '../src/api-export/index.ts'
 import { apiProjection } from '../src/source-facts.ts'

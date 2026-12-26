@@ -1,11 +1,11 @@
 /** Changes the GitHub provider makes to a pull request itself. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   AutoMergeRequest, BranchUpdateRequest, ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeActionFailure,
   ForgeActionProvider, ForgeFailure, ForgeRerunRequest, ForgeReviewerCandidate, ForgeReviewersProvider, ForgeReviewersRequest,
   MergeRequest,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { AUTHENTICATION, GitHubClient, refusal } from './client.ts'
 import { GhUnavailableError } from './gh.ts'
 import { actionsRunOf } from './graphql.ts'

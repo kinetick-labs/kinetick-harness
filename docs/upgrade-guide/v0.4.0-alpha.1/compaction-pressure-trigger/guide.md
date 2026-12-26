@@ -1,9 +1,9 @@
 ---
 kind: upgrade-guide
-description: "@deepseek-ai/dsh-compaction-basic no longer deducts the request output cap from its pressure trigger and defaults to thresholdRatio 0.9 and headroomTokens 32768; a trigger that leaves a summary request less than minSummaryTokens of output is a configuration error."
+description: "@kinetick-labs/kh-compaction-basic no longer deducts the request output cap from its pressure trigger and defaults to thresholdRatio 0.9 and headroomTokens 32768; a trigger that leaves a summary request less than minSummaryTokens of output is a configuration error."
 ---
 
-# `@deepseek-ai/dsh-compaction-basic` computes its pressure trigger without the output cap
+# `@kinetick-labs/kh-compaction-basic` computes its pressure trigger without the output cap
 
 
 ## Change
@@ -23,7 +23,7 @@ Three rules changed with the formula:
 1. To keep a route's previous trigger, add its output cap to `headroomTokens`, set `thresholdRatio: 0.8` where it was unset, and set `maxTokens` where it was unset, because the summary cap follows a configured headroom. For the default DeepSeek route:
 
    ```yaml
-   - name: '@deepseek-ai/dsh-compaction-basic'
+   - name: '@kinetick-labs/kh-compaction-basic'
      config:
        thresholdRatio: 0.8
        headroomTokens: 321536
@@ -35,7 +35,7 @@ Three rules changed with the formula:
 2. For each `modelPolicies` entry with a small `headroomTokens`, compare `ceil(minSummaryTokens × 4 ÷ 3)` with `W − trigger`; `minSummaryTokens` defaults to `min(16384, maxTokens)`. When the first is larger, raise `headroomTokens`, lower `thresholdRatio`, or lower `maxTokens` or `minSummaryTokens`:
 
    ```yaml
-   - name: '@deepseek-ai/dsh-compaction-basic'
+   - name: '@kinetick-labs/kh-compaction-basic'
      config:
        modelPolicies:
          - provider: local

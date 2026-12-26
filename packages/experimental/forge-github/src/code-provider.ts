@@ -1,9 +1,9 @@
 /** Code reads of the GitHub provider. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestRef, ForgeCodeProvider, ForgeCommitList, ForgeFailure, ForgeHistoryProvider,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitHubClient, parseJson } from './client.ts'
 import { listCommits } from './commits.ts'
 import { graphqlCall } from './gh.ts'

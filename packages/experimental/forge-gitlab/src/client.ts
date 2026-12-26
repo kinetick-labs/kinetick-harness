@@ -1,7 +1,7 @@
 /** Host check and GitLab access shared by the GitLab provider and its domain classes. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
-import type { ChangeRequestRef, ForgeActionFailure, ForgeFailure } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
+import type { ChangeRequestRef, ForgeActionFailure, ForgeFailure } from '@kinetick-labs/kh-experimental-forge'
 import { GitLabApi } from './api.ts'
 import { isCommit } from './diff.ts'
 import type { GlabRunner } from './glab.ts'

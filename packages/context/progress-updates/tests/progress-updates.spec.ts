@@ -1,8 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
-import * as ProgressUpdates from '@deepseek-ai/dsh-progress-updates'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import * as ProgressUpdates from '@kinetick-labs/kh-progress-updates'
+import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import { expect, it } from 'vitest'
 
 it('adds progress guidance while the plugin is mounted', async () => {

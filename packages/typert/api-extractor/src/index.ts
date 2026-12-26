@@ -1,5 +1,5 @@
 /** Build-time source evidence extraction over the TypeRT Generator's compiler faces. */
-import { WorkspaceTypertGenerator } from '@deepseek-ai/dsh-typert-generator'
+import { WorkspaceTypertGenerator } from '@kinetick-labs/kh-typert-generator'
 import { apiProjection } from './source-facts.ts'
 import { apiGraph } from './api-graph.ts'
 import type { SourceApiMap, SourceRemoteBinding } from './source-evidence.ts'

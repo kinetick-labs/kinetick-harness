@@ -1,10 +1,10 @@
 /**
  * Browser- and Host-safe types for the standalone session full-text search service.
  *
- * @module @deepseek-ai/dsh-session-search/types
+ * @module @kinetick-labs/kh-session-search/types
  */
 
-import type { OptionalSessionSeq, SessionId, SessionOrigin, SessionSeq } from '@deepseek-ai/dsh-session/types'
+import type { OptionalSessionSeq, SessionId, SessionOrigin, SessionSeq } from '@kinetick-labs/kh-session/types'
 
 /** Searchable semantic field kinds across session titles and events; `prompt` is text the user sent. */
 export type SessionSearchField =

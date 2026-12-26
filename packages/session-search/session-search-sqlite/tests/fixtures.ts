@@ -7,10 +7,10 @@ import { onTestFinished, vi } from 'vitest'
 import {
   SESSION_FORMAT_VERSION, SessionId, SessionLogOffset, SessionSeq,
   type Session, type SessionEvent, type SessionHeader,
-} from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as SqlitePersistence from '@deepseek-ai/dsh-session-persistence-sqlite'
-import type { SessionSearchService, SessionSearchSessionHit, SessionSearchQuery } from '@deepseek-ai/dsh-session-search'
+} from '@kinetick-labs/kh-session'
+import * as JsonlPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
+import * as SqlitePersistence from '@kinetick-labs/kh-session-persistence-sqlite'
+import type { SessionSearchService, SessionSearchSessionHit, SessionSearchQuery } from '@kinetick-labs/kh-session-search'
 import SqliteSessionSearch, { type Config } from '../src/index.ts'
 import { PersistenceSource, type IndexProgress } from '../src/source-persistence.ts'
 
@@ -134,7 +134,7 @@ export const jsonlStore = () => sessionStore('jsonl')
 export const sqliteStore = () => sessionStore('sqlite')
 
 async function sessionStore(backend: 'jsonl' | 'sqlite') {
-  const root = await mkdtemp(join(tmpdir(), `dsh-session-search-${backend}-`))
+  const root = await mkdtemp(join(tmpdir(), `kh-session-search-${backend}-`))
   const persist = (context: Context) => {
     const options = { root: join(root, 'sessions'), compression: 'none' } as const
     // Fixture events date from 1970; SQLite would archive them at once.

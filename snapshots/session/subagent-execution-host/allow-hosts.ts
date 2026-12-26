@@ -3,8 +3,8 @@
  * model picks one. The record is written without contacting a host.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-exec-host-policy'
+import type {} from '@kinetick-labs/kh-agent'
+import type {} from '@kinetick-labs/kh-exec-host-policy'
 
 /** Cordis plugin name. */
 export const name = 'snapshot-allow-hosts'

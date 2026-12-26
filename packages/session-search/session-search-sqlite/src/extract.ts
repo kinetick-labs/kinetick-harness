@@ -1,9 +1,9 @@
 /**
  * Semantic field extraction from Session event payloads.
- * @module @deepseek-ai/dsh-session-search-sqlite/extract
+ * @module @kinetick-labs/kh-session-search-sqlite/extract
  */
 
-import type { SessionSearchField } from '@deepseek-ai/dsh-session-search'
+import type { SessionSearchField } from '@kinetick-labs/kh-session-search'
 import { cleanText } from './text.ts'
 
 /** Field switches and byte caps that decide what text enters the index. */

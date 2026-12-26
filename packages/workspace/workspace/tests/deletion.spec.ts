@@ -1,20 +1,20 @@
 /** Permanent Session deletion through the workspace registry. @module */
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@kinetick-labs/kh-brand'
 import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import Storage from '@deepseek-ai/dsh-storage'
-import type { StorageBackend } from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import { SESSION_FORMAT_VERSION, type SessionHeader, type SessionId, type SessionOrigin } from '@deepseek-ai/dsh-session'
-import { SessionAlreadyOwnedError } from '@deepseek-ai/dsh-session-persistence'
+import Storage from '@kinetick-labs/kh-storage'
+import type { StorageBackend } from '@kinetick-labs/kh-storage'
+import { DomainFacility } from '@kinetick-labs/kh-storage-domain'
+import { SESSION_FORMAT_VERSION, type SessionHeader, type SessionId, type SessionOrigin } from '@kinetick-labs/kh-session'
+import { SessionAlreadyOwnedError } from '@kinetick-labs/kh-session-persistence'
 import type {
   SessionDeletionReservation,
   SessionPersistenceRevision,
   SessionPersistenceSnapshot,
-} from '@deepseek-ai/dsh-session-persistence'
+} from '@kinetick-labs/kh-session-persistence'
 import { MemoryMediaPool, MemoryStorageBackend } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
 import WorkspaceRegistry, {
   WorkspaceSessionDeleteFailedError,
@@ -177,7 +177,7 @@ function storedRecords(pool: MemoryMediaPool): WorkspaceRecord[] {
 let base: string | undefined
 
 async function makeDir(name: string): Promise<string> {
-  base ??= await realpath(await mkdtemp(join(tmpdir(), 'dsh-workspace-delete-')))
+  base ??= await realpath(await mkdtemp(join(tmpdir(), 'kh-workspace-delete-')))
   const dir = join(base, name)
   await mkdir(dir, { recursive: true })
   return dir

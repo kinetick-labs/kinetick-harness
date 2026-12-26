@@ -4,18 +4,18 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { Context } from '@deepseek-ai/cordis'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ComputerUseRegistry from '@deepseek-ai/dsh-computer-use'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as Domains from '@deepseek-ai/dsh-storage-domain'
-import * as JsonStorage from '@deepseek-ai/dsh-storage-json'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import Subprocess from '@deepseek-ai/dsh-subprocess'
-import UserQuestions, { UserQuestionError, type AskUserQuestionAnswer, type AskUserQuestionRequest } from '@deepseek-ai/dsh-user-questions'
-import type { AskUserQuestionRequestEvent } from '@deepseek-ai/dsh-user-questions/types'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
+import ComputerUseRegistry from '@kinetick-labs/kh-computer-use'
+import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { SessionId } from '@kinetick-labs/kh-session'
+import Storage from '@kinetick-labs/kh-storage'
+import * as Domains from '@kinetick-labs/kh-storage-domain'
+import * as JsonStorage from '@kinetick-labs/kh-storage-json'
+import SubagentRuntime from '@kinetick-labs/kh-subagent'
+import Subprocess from '@kinetick-labs/kh-subprocess'
+import UserQuestions, { UserQuestionError, type AskUserQuestionAnswer, type AskUserQuestionRequest } from '@kinetick-labs/kh-user-questions'
+import type { AskUserQuestionRequestEvent } from '@kinetick-labs/kh-user-questions/types'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { bindSubagentActivation } from '../../../subagent/subagent/tests/manager-internals.ts'
 import { ApplicationAccess, ApplicationAuthorizationResult } from '../src/application-access.ts'
@@ -97,7 +97,7 @@ function createFakeChannel(onRequest: (method: string) => unknown): NativeChanne
 }
 
 it('asks once and persists dismissal across reloads in the same profile', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-cua-first-use-'))
+  const root = await mkdtemp(join(tmpdir(), 'kh-cua-first-use-'))
   const storageRoot = join(root, 'storages')
   const profileDir = join(root, 'profile')
   await mkdir(profileDir)

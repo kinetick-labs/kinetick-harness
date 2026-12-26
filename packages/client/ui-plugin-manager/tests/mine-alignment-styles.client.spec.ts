@@ -87,9 +87,9 @@ describe('My Plugins workspace styles', () => {
     const group = mine.match(/^\.group\s*\{([^}]+)\}/m)?.[1]
     expect(shell).toContain('padding-inline: var(--mine-start-inset);')
     expect(list).toContain('margin-inline-end: calc(2px - var(--mine-start-inset));')
-    expect(list).toContain('calc(var(--mine-start-inset) - var(--dsh-scrollbar-width) - 2px)')
+    expect(list).toContain('calc(var(--mine-start-inset) - var(--kh-scrollbar-width) - 2px)')
     expect(list).toContain('scrollbar-gutter: stable;')
-    expect(sessionSearch).toContain('calc(var(--dsh-sidebar-inline-padding) - var(--dsh-scrollbar-width) - 2px)')
+    expect(sessionSearch).toContain('calc(var(--kh-sidebar-inline-padding) - var(--kh-scrollbar-width) - 2px)')
     expect(search).toContain('width: calc(100% - 2 * var(--mine-search-edge-inset));')
     expect(group).toContain('width: 100%;')
     expect(mine).not.toContain('--mine-end-inset')
@@ -118,7 +118,7 @@ describe('My Plugins workspace styles', () => {
 
   it('keeps sidebar padding at 6px without transparent row borders and preserves installation highlight strokes', () => {
     const entry = mine.match(/^\.entry\s*\{([^}]+)\}/m)?.[1]
-    expect(page).toContain('--plugin-mine-row-inset: var(--dsh-sidebar-row-padding, 6px);')
+    expect(page).toContain('--plugin-mine-row-inset: var(--kh-sidebar-row-padding, 6px);')
     expect(entry).not.toContain('border-inline:')
     expect(entry).toContain('padding: 5px 6px;')
     expect(mine).toContain('box-shadow: inset 0 0 0 2px')
@@ -231,7 +231,7 @@ describe('My Plugins workspace styles', () => {
   it('shares the macOS chrome row instead of reserving the titlebar clearance, and clears collapsed controls inline', () => {
     expect(page).toContain(":global([data-platform='darwin']) .pageBody > .pageBar.pageBarWorkspace > .pageHead {")
     expect(page).toContain('--plugin-header-compact-height: 52px;')
-    expect(page).toContain('padding-inline-start: calc(var(--dsh-frame-leading-clearance, 0px) + 8px);')
+    expect(page).toContain('padding-inline-start: calc(var(--kh-frame-leading-clearance, 0px) + 8px);')
     // The workspace header keeps no titlebar clearance on macOS; the base entry-page rule still owns it.
     const macHead = page.match(
       /:global\(\[data-platform='darwin'\]\) \.pageBody > \.pageBar\.pageBarWorkspace > \.pageHead \{([^}]+)\}/,

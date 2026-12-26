@@ -2,20 +2,20 @@
  * Session scope resolution and host/directory authorization for workspace file and directory RPCs.
  * This module is the sole backend location that reads `workingDirectory.host(session)`,
  * `workingDirectoryHost`, and `sandboxPolicy` for workspace scope authorization.
- * @module @deepseek-ai/dsh-api-workspace-files/scope-auth
+ * @module @kinetick-labs/kh-api-workspace-files/scope-auth
  */
 
 import { posix, win32 } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
-import type { FileSystem, FsTarget } from '@deepseek-ai/dsh-fs'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-session-persistence'
-import type { ProjectionSnapshot } from '@deepseek-ai/dsh-session-projection'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import type { WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory'
+import type { FileSystem, FsTarget } from '@kinetick-labs/kh-fs'
+import type {} from '@kinetick-labs/kh-sandbox-policy'
+import type {} from '@kinetick-labs/kh-session'
+import type {} from '@kinetick-labs/kh-session-query'
+import type {} from '@kinetick-labs/kh-session-persistence'
+import type { ProjectionSnapshot } from '@kinetick-labs/kh-session-projection'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
+import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
+import type { WorkingDirectoryHost } from '@kinetick-labs/kh-working-directory'
 import { workspaceDescent } from './descent.ts'
 import type { WorkspaceLocation } from './types.ts'
 

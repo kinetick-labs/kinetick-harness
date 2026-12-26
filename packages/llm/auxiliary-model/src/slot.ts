@@ -1,11 +1,11 @@
 /**
  * Live preferences for one task. The Loader row id is auxiliary-model-<task>.
- * @module @deepseek-ai/dsh-auxiliary-model/slot
+ * @module @kinetick-labs/kh-auxiliary-model/slot
  */
 import type { Context, Volatile } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-settings'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
+import type {} from '@kinetick-labs/kh-settings'
+import { HarnessError } from '@kinetick-labs/kh-llm'
 import z from '@deepseek-ai/schemastery'
 import type {} from './index.ts'
 import type { AuxiliaryTaskPreference } from './types.ts'

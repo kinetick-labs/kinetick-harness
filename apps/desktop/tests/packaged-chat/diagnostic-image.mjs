@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 const root = join(process.env.RUNNER_TEMP, 'smoke-evidence')
 await mkdir(root, { recursive: true })
 const entries = await readdir(root, { withFileTypes: true })
-const directory = entries.find(entry => entry.isDirectory() && entry.name.startsWith('dsh-chat-'))
+const directory = entries.find(entry => entry.isDirectory() && entry.name.startsWith('kh-chat-'))
 const output = directory ? join(root, directory.name) : root
 if (existsSync(join(output, 'window.png'))) process.exit(0)
 
@@ -23,7 +23,7 @@ const chrome = {
   win32: join(process.env.PROGRAMFILES ?? '', 'Google/Chrome/Application/chrome.exe'),
   linux: 'google-chrome',
 }[process.platform]
-const temp = await mkdtemp(join(tmpdir(), 'dsh-diagnostic-'))
+const temp = await mkdtemp(join(tmpdir(), 'kh-diagnostic-'))
 try {
   const page = join(temp, 'failure.html')
   const details = JSON.stringify(report, null, 2).replaceAll('&', '&amp;').replaceAll('<', '&lt;')

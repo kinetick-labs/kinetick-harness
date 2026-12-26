@@ -32,7 +32,7 @@ function launch(executable, onMessage, args = [], onDiagnostic) {
 test('a live ancestor in either hierarchy hides a window even if that ancestor is itself hidden', {
   skip: process.platform !== 'darwin',
 }, async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'dsh-cast-parents-'))
+  const dir = await mkdtemp(join(tmpdir(), 'kh-cast-parents-'))
   try {
     const fixture = join(dir, 'parents')
     execFileSync('swiftc', ['-O', path('../macos/PresentationWindow.swift'), path('../macos/Protocol.swift'),

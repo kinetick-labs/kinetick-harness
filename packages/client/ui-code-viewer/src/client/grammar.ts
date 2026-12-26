@@ -1,12 +1,12 @@
 /**
  * Explicit lazy grammar and diff-decoration loaders of the code viewer, keyed by the canonical language ids from
- * `dsh-util-code-language` (plus `tsx` and `jsx` for JSX-flavored TypeScript and JavaScript suffixes). Each dynamic
+ * `kh-util-code-language` (plus `tsx` and `jsx` for JSX-flavored TypeScript and JavaScript suffixes). Each dynamic
  * `import()` compiles to a `require.async` chunk so parsers stay out of the editor chunk until a matching file opens,
  * and {@link lazyGrammar} reuses the resolved `Extension` across mounts while clearing failed loads so retries recover.
  */
 import type { Extension } from '@codemirror/state'
 import { StreamLanguage } from '@codemirror/language'
-import { languageForPath } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import { languageForPath } from '@kinetick-labs/kh-client-ui-primitives/client'
 
 /**
  * Memoize an async extension factory so repeated opens reuse one `Language` / `StreamLanguage` instance (preventing

@@ -19,7 +19,7 @@ permissions:
   contents: read
   actions: read
 env:
-  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}
+  KH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.KH_LEGACY_TYPESCRIPT_COMPILER }}
 jobs:
   smoke:
     runs-on: ${{ inputs.platform == 'windows' && 'blacksmith-2vcpu-windows-2025' || inputs.platform == 'macos' && 'macos-15' || 'blacksmith-4vcpu-ubuntu-2404' }}
@@ -40,7 +40,7 @@ jobs:
         run: >
           node -e "require('./.smoke-runner/node_modules/esbuild').buildSync({
           entryPoints:['apps/desktop/tests/packaged-chat/smoke.mjs'],bundle:true,format:'esm',platform:'node',
-          alias:{'@deepseek-ai/dsh-llm-mock-server':'./packages/test-support/llm-mock-server/src/index.ts'},
+          alias:{'@kinetick-labs/kh-llm-mock-server':'./packages/test-support/llm-mock-server/src/index.ts'},
           external:['extract-zip','playwright'],outfile:'.smoke-runner/test.mjs'})"
       - name: Configure Linux Documents directory
         if: runner.os == 'Linux'

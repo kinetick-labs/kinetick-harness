@@ -1,11 +1,11 @@
 /** Editor-facing ranges, reference projections, and the composer keyboard interface. */
-import type { ArbitrateKey, ArbitrateOutcome, ReferenceInsert } from '@deepseek-ai/dsh-client-input-trigger/client'
+import type { ArbitrateKey, ArbitrateOutcome, ReferenceInsert } from '@kinetick-labs/kh-client-input-trigger/client'
 import type { LexicalEditor } from 'lexical'
 import type { QuoteSummary } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { InputState } from './input.ts'
 import type { InputSubmitMode } from './composer-submission.ts'
 
-export type { ArbitrateKey, ArbitrateOutcome, ReferenceInsert, TokenSpan } from '@deepseek-ai/dsh-client-input-trigger/client'
+export type { ArbitrateKey, ArbitrateOutcome, ReferenceInsert, TokenSpan } from '@kinetick-labs/kh-client-input-trigger/client'
 
 /** Persisted reference data without the current editor's occurrence identity. */
 export type DraftReference = Omit<Occurrence, 'occurrenceId'>

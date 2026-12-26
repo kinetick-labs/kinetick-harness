@@ -14,7 +14,7 @@
 
 - insert:
     - id: progress-updates
-      name: '@deepseek-ai/dsh-progress-updates'
+      name: '@kinetick-labs/kh-progress-updates'
     - id: sdk-app-startup
       name: '@kinetick-labs/kh-sdk-app'
       config:

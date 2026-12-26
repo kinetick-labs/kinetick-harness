@@ -1,7 +1,7 @@
 /** Cross-Session and single-Session search over Sessions the SQLite persistence backend stores. @module */
 import { describe, expect, it } from 'vitest'
-import { SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionSearchStreamFrame } from '@deepseek-ai/dsh-session-search'
+import { SessionId, SessionSeq } from '@kinetick-labs/kh-session'
+import type { SessionSearchStreamFrame } from '@kinetick-labs/kh-session-search'
 import { event, ids, opening, prompt, reply, sqliteStore, title, toolUse, turn } from './fixtures.ts'
 
 describe('cross-session search', () => {

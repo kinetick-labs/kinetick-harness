@@ -1,9 +1,9 @@
 /** Viewer lists of the GitLab provider. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ForgeFailure, ForgeViewerFilter, ForgeViewerList, ForgeViewerProvider, ForgeViewerQuery,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitLabClient } from './client.ts'
 import { countViewerLists, readInvolvedList, readViewerList, readViewerName, VIEWER_FILTERS, VIEWER_PAGE } from './viewer.ts'
 

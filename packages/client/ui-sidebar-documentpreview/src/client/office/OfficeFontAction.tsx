@@ -25,7 +25,7 @@ export function OfficeFontAction({ content, useTabInfo, useStore, useDocumentPor
     {content.kind === 'renderer' && held?.revision === content.revision && held.file !== undefined && 'missingFonts' in held.file
       && <FontNotice key={content.revision} fonts={held.file.missingFonts} t={t} Portal={Portal} />}
     {renderSlot('sidebar.right.tab.document.office.pdf.action', { content }, {
-      entryKey: '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office', hookContext: useTabInfo,
+      entryKey: '@kinetick-labs/kh-client-ui-sidebar-documentpreview/office', hookContext: useTabInfo,
     })}
   </>
 }

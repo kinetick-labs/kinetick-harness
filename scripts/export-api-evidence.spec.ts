@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readCheckoutSource } from './export-api-evidence.ts'
 
 vi.mock('node:child_process', () => ({ execFileSync: vi.fn() }))
-vi.mock('@deepseek-ai/dsh-typert-api-extractor', () => ({
+vi.mock('@kinetick-labs/kh-typert-api-extractor', () => ({
   extractApiEvidence: vi.fn(), PreviewSnapshot: vi.fn(), readOfficialAssembly: vi.fn(),
 }))
 vi.mock('./local-bundle-registry.ts', () => ({ readWorkspacePackages: vi.fn() }))

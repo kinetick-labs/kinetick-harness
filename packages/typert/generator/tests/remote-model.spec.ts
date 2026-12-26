@@ -105,7 +105,7 @@ describe('Remote model generation', { timeout: 60_000 }, () => {
     const file = 'packages/remote/lib/generated.d.ts'
     let alias = 'node_modules/@fixture/remote/lib/generated.d.ts'
     if (link === 'workspace') {
-      const parent = mkdtempSync(join(tmpdir(), 'dsh-typert-link-'))
+      const parent = mkdtempSync(join(tmpdir(), 'kh-typert-link-'))
       temporaryRoots.push(parent)
       symlinkSync(root, join(parent, 'workspace'), 'junction')
       alias = join(parent, 'workspace', file)

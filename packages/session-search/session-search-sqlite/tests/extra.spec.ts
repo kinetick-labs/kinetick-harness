@@ -1,6 +1,6 @@
 /** Paths the other specs do not reach: on-demand indexing, truncated slices and build restarts. @module */
 import { describe, expect, it, vi } from 'vitest'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@kinetick-labs/kh-session'
 import { jsonlStore, turns } from './fixtures.ts'
 
 describe('source edge paths', () => {

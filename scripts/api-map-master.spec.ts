@@ -17,12 +17,12 @@ it('delegates only master push tips and manual refreshes with exactly the two Pa
   expect(workflow.permissions).toEqual({ contents: 'read' })
   expect(workflow.jobs).toEqual({
     publish: {
-      if: "github.repository == 'deepseek-harness/deepseek-harness' && github.ref == 'refs/heads/master' && !github.event.deleted",
-      uses: 'deepseek-harness/dsh-api-map-pages/.github/workflows/api-map-master.yml@dev/api-map-viewer',
+      if: "github.repository == 'kinetick-harness/kinetick-harness' && github.ref == 'refs/heads/master' && !github.event.deleted",
+      uses: 'kinetick-harness/kh-api-map-pages/.github/workflows/api-map-master.yml@dev/api-map-viewer',
       with: { commit: "${{ inputs.commit || '' }}" },
       secrets: {
-        DSH_DIFF_PAGES_APP_ID: '${{ secrets.DSH_DIFF_PAGES_APP_ID }}',
-        DSH_DIFF_PAGES_APP_PRIVATE_KEY: '${{ secrets.DSH_DIFF_PAGES_APP_PRIVATE_KEY }}',
+        KH_DIFF_PAGES_APP_ID: '${{ secrets.KH_DIFF_PAGES_APP_ID }}',
+        KH_DIFF_PAGES_APP_PRIVATE_KEY: '${{ secrets.KH_DIFF_PAGES_APP_PRIVATE_KEY }}',
       },
     },
   })

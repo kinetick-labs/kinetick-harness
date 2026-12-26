@@ -9,7 +9,7 @@ export type DeepseekChatImportKey = keyof typeof en
 /** English dictionary, checked complete against the zh key set. */
 export const en = {
   'settings.title': 'Import DeepSeek chats',
-  'settings.description': 'Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in DeepSeek Harness.',
+  'settings.description': 'Import your chats from your DeepSeek account or from a ZIP export of the DeepSeek website, and continue them in Kinetick Harness.',
   'settings.action': 'Import',
   'dialog.title': 'Import DeepSeek chats',
   'dialog.drop': 'Drop a ZIP file here, or click to choose',
@@ -70,7 +70,7 @@ export const en = {
 /** Japanese dictionary, checked complete against the zh key set. */
 export const ja = {
   'settings.title': 'DeepSeek のチャットをインポート',
-  'settings.description': 'DeepSeek アカウント、または DeepSeek の Web サイトからエクスポートした ZIP ファイルからチャット履歴をインポートし、DeepSeek Harness で続けられます。',
+  'settings.description': 'DeepSeek アカウント、または DeepSeek の Web サイトからエクスポートした ZIP ファイルからチャット履歴をインポートし、Kinetick Harness で続けられます。',
   'settings.action': 'インポート',
   'dialog.title': 'DeepSeek のチャットをインポート',
   'dialog.drop': 'ZIP ファイルをここにドロップするか、クリックして選択',
@@ -131,7 +131,7 @@ export const ja = {
 /** Spanish dictionary, checked complete against the zh key set. */
 export const es = {
   'settings.title': 'Importar chats de DeepSeek',
-  'settings.description': 'Importa tus chats desde tu cuenta de DeepSeek o desde un ZIP exportado del sitio web de DeepSeek y continúalos en DeepSeek Harness.',
+  'settings.description': 'Importa tus chats desde tu cuenta de DeepSeek o desde un ZIP exportado del sitio web de DeepSeek y continúalos en Kinetick Harness.',
   'settings.action': 'Importar',
   'dialog.title': 'Importar chats de DeepSeek',
   'dialog.drop': 'Suelta aquí un archivo ZIP o haz clic para elegirlo',
@@ -192,7 +192,7 @@ export const es = {
 /** French dictionary, checked complete against the zh key set. */
 export const fr = {
   'settings.title': 'Importer des discussions DeepSeek',
-  'settings.description': 'Importez vos discussions depuis votre compte DeepSeek ou depuis un ZIP exporté du site DeepSeek, puis poursuivez-les dans DeepSeek Harness.',
+  'settings.description': 'Importez vos discussions depuis votre compte DeepSeek ou depuis un ZIP exporté du site DeepSeek, puis poursuivez-les dans Kinetick Harness.',
   'settings.action': 'Importer',
   'dialog.title': 'Importer des discussions DeepSeek',
   'dialog.drop': 'Déposez un fichier ZIP ici ou cliquez pour le choisir',
@@ -253,7 +253,7 @@ export const fr = {
 /** German dictionary, checked complete against the zh key set. */
 export const de = {
   'settings.title': 'DeepSeek-Chats importieren',
-  'settings.description': 'Importiere deine Chats aus deinem DeepSeek-Konto oder aus einem ZIP-Export der DeepSeek-Website und setze sie in DeepSeek Harness fort.',
+  'settings.description': 'Importiere deine Chats aus deinem DeepSeek-Konto oder aus einem ZIP-Export der DeepSeek-Website und setze sie in Kinetick Harness fort.',
   'settings.action': 'Importieren',
   'dialog.title': 'DeepSeek-Chats importieren',
   'dialog.drop': 'ZIP-Datei hier ablegen oder klicken, um sie auszuwählen',
@@ -314,7 +314,7 @@ export const de = {
 /** Russian dictionary, checked complete against the zh key set. */
 export const ru = {
   'settings.title': 'Импорт чатов DeepSeek',
-  'settings.description': 'Импортируйте чаты из аккаунта DeepSeek или из ZIP-экспорта с сайта DeepSeek и продолжайте их в DeepSeek Harness.',
+  'settings.description': 'Импортируйте чаты из аккаунта DeepSeek или из ZIP-экспорта с сайта DeepSeek и продолжайте их в Kinetick Harness.',
   'settings.action': 'Импортировать',
   'dialog.title': 'Импорт чатов DeepSeek',
   'dialog.drop': 'Перетащите ZIP-файл сюда или нажмите, чтобы выбрать',
@@ -375,7 +375,7 @@ export const ru = {
 /** Portuguese dictionary, checked complete against the zh key set. */
 export const pt = {
   'settings.title': 'Importar conversas do DeepSeek',
-  'settings.description': 'Importe suas conversas da sua conta DeepSeek ou de um ZIP exportado do site do DeepSeek e continue-as no DeepSeek Harness.',
+  'settings.description': 'Importe suas conversas da sua conta DeepSeek ou de um ZIP exportado do site do DeepSeek e continue-as no Kinetick Harness.',
   'settings.action': 'Importar',
   'dialog.title': 'Importar conversas do DeepSeek',
   'dialog.drop': 'Solte um arquivo ZIP aqui ou clique para escolher',

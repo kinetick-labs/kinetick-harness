@@ -1,10 +1,10 @@
 /** Review reads and writes of the GitHub provider. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestRef, ForgeActionFailure, ForgeFailure, ForgeReviewData, ForgeReviewProvider, ForgeReviewRequest, ForgeReviewResult,
   ForgeReviewWrite, ForgeReviewWriteResult, ForgeViewedFiles, ForgeViewedProvider, ForgeViewedRequest,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitHubClient } from './client.ts'
 import type { GitHubLimits } from './limits.ts'
 import { writeGitHubReview } from './review-writes.ts'

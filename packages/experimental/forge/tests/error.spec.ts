@@ -1,4 +1,4 @@
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@kinetick-labs/kh-error'
 import { describe, expect, it } from 'vitest'
 import { FORGE_ERROR_CODES, ForgeError } from '../src/errors.ts'
 

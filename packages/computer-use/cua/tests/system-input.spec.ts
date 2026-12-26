@@ -1,9 +1,9 @@
 /** System-input approval timeout and CUA approvalTimeoutMs config schema tests. */
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import UserQuestions, { type AskUserQuestionAnswer } from '@deepseek-ai/dsh-user-questions'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@kinetick-labs/kh-agent-loop-testkit'
+import type { SessionId } from '@kinetick-labs/kh-session'
+import UserQuestions, { type AskUserQuestionAnswer } from '@kinetick-labs/kh-user-questions'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { CuaConfig } from '../src/index.ts'
 import { SystemInputControl } from '../src/system-input.ts'

@@ -2,15 +2,15 @@
  * Routes tools only to execution hosts allowed for the Session. Apply the same check to calls from PTC
  * programs even though the programs themselves run locally.
  * @see [Understand the implementation](../README.md#understand-the-implementation)
- * @module @deepseek-ai/dsh-exec-host-policy
+ * @module @kinetick-labs/kh-exec-host-policy
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-exec-host'
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type {} from '@deepseek-ai/dsh-session-projection'
-import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
+import type {} from '@kinetick-labs/kh-agent'
+import type {} from '@kinetick-labs/kh-exec-host'
+import type { ScopeKey } from '@kinetick-labs/kh-scope'
+import type {} from '@kinetick-labs/kh-session-projection'
+import { pluginRecordOf } from '@kinetick-labs/kh-session-store'
 import z from '@deepseek-ai/schemastery'
 import { ExecHostAliases } from './aliases.ts'
 import { ExecHostToolRegistry, hostNotAllowed, type AllowedOf, type ExecHostStyle, type TargetIn } from './style.ts'

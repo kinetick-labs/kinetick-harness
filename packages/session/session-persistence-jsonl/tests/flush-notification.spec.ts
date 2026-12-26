@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
+import { createLiveSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import * as JsonlSessionPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { meta, oneTurnLog } from '../../session-persistence/tests/contract.ts'
 import { generationLogPath } from '../src/format.ts'
 
@@ -21,7 +21,7 @@ afterEach(async () => {
 
 /** Mount the JSONL plugin with a recording `session-persistence/flush` listener. */
 async function mount() {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-jsonl-flush-'))
+  const root = await mkdtemp(join(tmpdir(), 'kh-jsonl-flush-'))
   roots.push(root)
   const ctx = new Context()
   contexts.push(ctx)

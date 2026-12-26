@@ -1,8 +1,8 @@
 /**
  * Localized copy for the Computer Use window border hint pill across the eight
- * baseline DeepSeek Harness locales.
+ * baseline Kinetick Harness locales.
  *
- * @module @deepseek-ai/dsh-cua-animations/locales
+ * @module @kinetick-labs/kh-cua-animations/locales
  */
 
 /** Localized status strings displayed in the bottom-rim window hint pill. */
@@ -26,51 +26,51 @@ export const DEFAULT_HINT_LOCALE: HintLocale = 'en'
 /** Complete hint copy catalog keyed by primary BCP 47 language subtag. */
 export const HINT_COPY: Readonly<Record<HintLocale, HintCopy>> = {
   en: {
-    automating: 'DeepSeek Harness is operating',
+    automating: 'Kinetick Harness is operating',
     automatingShort: 'Operating',
-    paused: 'DeepSeek Harness is paused',
+    paused: 'Kinetick Harness is paused',
     pausedShort: 'Paused',
   },
   zh: {
-    automating: 'DeepSeek Harness 正在操作',
+    automating: 'Kinetick Harness 正在操作',
     automatingShort: '操作中',
-    paused: 'DeepSeek Harness 已暂停',
+    paused: 'Kinetick Harness 已暂停',
     pausedShort: '已暂停',
   },
   ja: {
-    automating: 'DeepSeek Harness が操作中です',
+    automating: 'Kinetick Harness が操作中です',
     automatingShort: '操作中',
-    paused: 'DeepSeek Harness は一時停止中です',
+    paused: 'Kinetick Harness は一時停止中です',
     pausedShort: '一時停止中',
   },
   es: {
-    automating: 'DeepSeek Harness está operando',
+    automating: 'Kinetick Harness está operando',
     automatingShort: 'Operando',
-    paused: 'DeepSeek Harness está en pausa',
+    paused: 'Kinetick Harness está en pausa',
     pausedShort: 'En pausa',
   },
   fr: {
-    automating: 'DeepSeek Harness opère',
+    automating: 'Kinetick Harness opère',
     automatingShort: 'Opère',
-    paused: 'DeepSeek Harness est en pause',
+    paused: 'Kinetick Harness est en pause',
     pausedShort: 'En pause',
   },
   de: {
-    automating: 'DeepSeek Harness steuert',
+    automating: 'Kinetick Harness steuert',
     automatingShort: 'Steuert',
-    paused: 'DeepSeek Harness ist pausiert',
+    paused: 'Kinetick Harness ist pausiert',
     pausedShort: 'Pausiert',
   },
   ru: {
-    automating: 'DeepSeek Harness управляет',
+    automating: 'Kinetick Harness управляет',
     automatingShort: 'Управляет',
-    paused: 'DeepSeek Harness приостановлен',
+    paused: 'Kinetick Harness приостановлен',
     pausedShort: 'На паузе',
   },
   pt: {
-    automating: 'DeepSeek Harness está operando',
+    automating: 'Kinetick Harness está operando',
     automatingShort: 'Operando',
-    paused: 'DeepSeek Harness está pausado',
+    paused: 'Kinetick Harness está pausado',
     pausedShort: 'Pausado',
   },
 }

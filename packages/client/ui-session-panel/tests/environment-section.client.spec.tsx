@@ -7,16 +7,16 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent } from '@testing-library/react'
 import type { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
+import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
 import {
   allowAllAccessPlugin, SlotTestRuntime, staticAccessPlugin, syncedConfig, usePinnedBrowserLanguages,
-} from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyMenus, inject as injectMenus } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@kinetick-labs/kh-client-test-runtime'
+import { apply as applyMenus, inject as injectMenus } from '@kinetick-labs/kh-client-ui-context-menu/client'
+import type { EnvironmentId, WorkspaceId, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { apply, inject } from '../src/client/index.ts'
 
 usePinnedBrowserLanguages('zh-CN')

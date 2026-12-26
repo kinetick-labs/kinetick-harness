@@ -77,9 +77,9 @@ async function probeWindowsInstallerToolchain(environment: NodeJS.ProcessEnv): P
     }
   }
   // NSIS needs the x86 helper even when the application is built with the ARM64 toolchain.
-  if (process.platform === 'win32' && environment.DSH_DESKTOP_TARGET_ARCH !== undefined) {
+  if (process.platform === 'win32' && environment.KH_DESKTOP_TARGET_ARCH !== undefined) {
     try {
-      nativeBuildEnvironment(environment.DSH_DESKTOP_TARGET_ARCH, scrubWindowsSigningEnvironment(environment))
+      nativeBuildEnvironment(environment.KH_DESKTOP_TARGET_ARCH, scrubWindowsSigningEnvironment(environment))
     } catch (error) {
       failures.push({ tool: 'MSVC', detail: error instanceof Error ? error.message : String(error) })
     }

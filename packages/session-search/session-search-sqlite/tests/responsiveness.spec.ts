@@ -1,7 +1,7 @@
 /** A query answers from the part of the index built so far instead of waiting for the whole build. @module */
 import { describe, expect, it, vi } from 'vitest'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionSearchStreamFrame } from '@deepseek-ai/dsh-session-search'
+import { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionSearchStreamFrame } from '@kinetick-labs/kh-session-search'
 import { jsonlStore, turns } from './fixtures.ts'
 
 describe('index responsiveness', () => {

@@ -2,16 +2,16 @@
  * Host half of the worktree surfaces: the `worktreeUi` Remote that streams a Session's worktree state, records and
  * withdraws its worktree request, drives the creation and restoration the worktree service runs, lists base
  * branches, and reads the archive cleanup of a Session's checkout.
- * @module @deepseek-ai/dsh-client-ui-worktree
+ * @module @kinetick-labs/kh-client-ui-worktree
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { WorktreeError } from '@deepseek-ai/dsh-experimental-worktree'
-import type { WorktreeBases, WorktreeCleanup, WorktreeErrorCode } from '@deepseek-ai/dsh-experimental-worktree'
-import type { Session, SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
-import type { RemoteErrorCode } from '@deepseek-ai/dsh-typert-protocol'
+import type { Agent } from '@kinetick-labs/kh-agent'
+import { WorktreeError } from '@kinetick-labs/kh-experimental-worktree'
+import type { WorktreeBases, WorktreeCleanup, WorktreeErrorCode } from '@kinetick-labs/kh-experimental-worktree'
+import type { Session, SessionEvent, SessionId } from '@kinetick-labs/kh-session'
+import { Remote, RemoteError, TypertRemoteService } from '@kinetick-labs/kh-typert-protocol'
+import type { RemoteErrorCode } from '@kinetick-labs/kh-typert-protocol'
 import type { WorktreeUiState } from './types.ts'
 import { SessionWatch } from './watch.ts'
 

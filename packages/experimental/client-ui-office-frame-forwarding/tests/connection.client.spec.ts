@@ -539,7 +539,7 @@ test('disposal joins a closing view and waits for remaining releases after anoth
 
 test('rejects a remote document address before calling the local native Office remote', async () => {
   const f = fixture()
-  await expect(f.connection.open({ ...fields, address: 'dsh-resource://file/session/session//remote/file.docx?host=build' }))
+  await expect(f.connection.open({ ...fields, address: 'kh-resource://file/session/session//remote/file.docx?host=build' }))
     .rejects.toMatchObject({ code: 'workspace-file/host-not-authorized', details: { host: 'build' } })
   expect(f.remote.open).not.toHaveBeenCalled()
 })

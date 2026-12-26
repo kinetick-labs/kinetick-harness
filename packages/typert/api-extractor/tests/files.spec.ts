@@ -17,7 +17,7 @@ const snapshot = (commit = 'abc', dirty = false): PreviewSnapshot =>
   new PreviewSnapshot({ commit, dirty, evidence: { faces: [face('host'), face('client')], remote: [] }, assembly: unavailable })
 
 function output(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-evidence-preview-'))
+  const dir = mkdtempSync(join(tmpdir(), 'kh-evidence-preview-'))
   onTestFinished(() => { rmSync(dir, { recursive: true, force: true }) })
   return dir
 }

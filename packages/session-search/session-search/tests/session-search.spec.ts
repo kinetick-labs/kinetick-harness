@@ -1,7 +1,7 @@
 /** Unit tests for the standalone SessionSearchService contract and errors. */
 
 import { Context } from '@deepseek-ai/cordis'
-import { SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
+import { SessionId, SessionSeq } from '@kinetick-labs/kh-session'
 import { describe, expect, it } from 'vitest'
 import SessionSearchService, {
   SESSION_SEARCH_FIELDS,
@@ -13,7 +13,7 @@ import SessionSearchService, {
   type SessionSearchStreamFrame,
   type SessionSearchWithinQuery,
   type SessionSearchWithinResult,
-} from '@deepseek-ai/dsh-session-search'
+} from '@kinetick-labs/kh-session-search'
 
 class StubSessionSearchService extends SessionSearchService {
   constructor(

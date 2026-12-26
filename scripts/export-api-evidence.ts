@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { extractApiEvidence, PreviewSnapshot, readOfficialAssembly } from '@deepseek-ai/dsh-typert-api-extractor'
+import { extractApiEvidence, PreviewSnapshot, readOfficialAssembly } from '@kinetick-labs/kh-typert-api-extractor'
 import { readWorkspacePackages } from './local-bundle-registry.ts'
 
 /**

@@ -18,7 +18,7 @@ const computerUseTool: readonly ParityException[] = nativeDesktop
   ? [{ kind: 'tool', key: 'cua_run_code', side: 'desktop', reason: computerUse }]
   : []
 const computerUseGuidance: readonly ParityException[] = nativeDesktop ? [
-  { kind: 'section', key: 'computer-use:dsh-cua', side: 'desktop', reason: computerUse },
+  { kind: 'section', key: 'computer-use:kh-cua', side: 'desktop', reason: computerUse },
   { kind: 'skill', key: 'computer-use', side: 'desktop', reason: computerUse },
 ] : []
 const computerUseBinding: readonly ParityException[] = nativeDesktop

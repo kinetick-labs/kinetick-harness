@@ -1,6 +1,6 @@
 /** Select API evidence after resolving the whole Program. Each invocation belongs to exactly one compiler face. */
 import type { SourceFacts, SourceRemoteBinding, SourceUse } from './source-evidence.ts'
-import type { SourceFace } from '@deepseek-ai/dsh-typert-generator'
+import type { SourceFace } from '@kinetick-labs/kh-typert-generator'
 
 /** Temporary checker evidence used for selection only. One named signature can serve several callable properties. */
 export interface ScannedFace extends SourceFacts {

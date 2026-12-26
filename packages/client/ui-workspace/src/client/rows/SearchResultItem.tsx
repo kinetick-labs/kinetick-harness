@@ -4,9 +4,9 @@
  */
 import type { ReactNode } from 'react'
 import clsx from 'clsx'
-import type { PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { HoverCard, IconUnarchiveOutlineRegular, Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { abbreviateHomePath } from '@deepseek-ai/dsh-util-workspace-path'
+import type { PropsRenderSlots } from '@kinetick-labs/kh-client-ui-slots/client'
+import { HoverCard, IconUnarchiveOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'
+import { abbreviateHomePath } from '@kinetick-labs/kh-util-workspace-path'
 import type { WorkspaceBrowserProps } from '../contract/slots.ts'
 import { PHRASE_GAP, type SearchResultNode } from '../tree.ts'
 import { SessionHoverContent, SessionStatusDots, sessionStatuses, type RowTranslate } from './Rows.tsx'

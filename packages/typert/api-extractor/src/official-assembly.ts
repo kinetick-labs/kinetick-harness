@@ -1,5 +1,5 @@
 import { resolve } from 'node:path'
-import { readSourceLiterals, TypertAnalysisError } from '@deepseek-ai/dsh-typert-generator'
+import { readSourceLiterals, TypertAnalysisError } from '@kinetick-labs/kh-typert-generator'
 import { buildAssemblyRecipe, readAssemblyLoader, readBundleDefinition, type AssemblyRecipe } from './assembly.ts'
 
 function literalNames(value: unknown, where: string): string[] {

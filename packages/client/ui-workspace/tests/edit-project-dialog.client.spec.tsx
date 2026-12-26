@@ -9,18 +9,18 @@
  */
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { EnvironmentId, EnvironmentView, WorkspaceId, WorkspaceView } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { HostObservable, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { allowAllAccessPlugin, SlotTestRuntime, staticAccessPlugin } from '@deepseek-ai/dsh-client-test-runtime'
+import type { RemoteHostFacts } from '@kinetick-labs/kh-api-remotes/client'
+import type { EnvironmentId, EnvironmentView, WorkspaceId, WorkspaceView } from '@kinetick-labs/kh-api-workspace-controller/client'
+import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
+import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@kinetick-labs/kh-client-locale/src/locales/zh.ts'
+import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
+import type { HostObservable, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
+import { allowAllAccessPlugin, SlotTestRuntime, staticAccessPlugin } from '@kinetick-labs/kh-client-test-runtime'
 import type { EditProjectDialogInjected } from '../src/client/contract/slots.ts'
 import { EditProjectDialog } from '../src/client/EditProjectDialog.tsx'
 import { en, zh } from '../src/client/locales.ts'
-import type { DirectoryResource } from '@deepseek-ai/dsh-workspace/types'
+import type { DirectoryResource } from '@kinetick-labs/kh-workspace/types'
 
 /** Directory resources of the given paths, in order. */
 const dirs = (...paths: string[]): DirectoryResource[] => paths.map(path => ({ kind: 'dir', path }))

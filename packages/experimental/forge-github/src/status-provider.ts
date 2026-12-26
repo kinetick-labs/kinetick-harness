@@ -1,9 +1,9 @@
 /** Status reads of the GitHub provider. */
 
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestBrief, ChangeRequestKey, ChangeRequestRef, ChangeRequestSnapshot, ForgeBriefsProvider, ForgeFailure, ForgeStatusProvider,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitHubClient, parseJson, responseFailure, startFailure } from './client.ts'
 import { GhOutputLimitError, GhTimeoutError, GhUnavailableError, graphqlCall } from './gh.ts'
 import type { GhOutput } from './gh.ts'

@@ -1875,7 +1875,7 @@ describe('Task detail metrics', () => {
     const inset = /padding-top:\s*([^;]+);/
     expect(inset.exec(bar)?.[1]).toBe('28px')
     expect(inset.exec(heading)?.[1]).toBe('28px')
-    expect(darwin('createBar')).toMatch(/padding-top:\s*calc\(28px \+ var\(--dsh-frame-top-clearance, 0px\)\);/)
+    expect(darwin('createBar')).toMatch(/padding-top:\s*calc\(28px \+ var\(--kh-frame-top-clearance, 0px\)\);/)
     expect(darwin('createBar')).toBe(darwin('pageHeading'))
     // The bar ends at the title, so the scrolling region's lead-in starts the
     // form on the page heading's own 24px step below that row.

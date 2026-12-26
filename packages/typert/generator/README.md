@@ -23,7 +23,7 @@ kind: "package-library"
 <a id="use-this-package"></a>
 ## Use this package
 
-This package is for package and repository maintainers who wire Typert generation into a build or consume generated artifacts. Import analyzers, source-query types, models and emitters from `@deepseek-ai/dsh-typert-generator`; build plugins use `@deepseek-ai/dsh-typert-generator/tsdown`. Publication is opt-in: declare the export entries, run the build, and the artifacts appear in `lib/`; static analysis needs no artifact.
+This package is for package and repository maintainers who wire Typert generation into a build or consume generated artifacts. Import analyzers, source-query types, models and emitters from `@kinetick-labs/kh-typert-generator`; build plugins use `@kinetick-labs/kh-typert-generator/tsdown`. Publication is opt-in: declare the export entries, run the build, and the artifacts appear in `lib/`; static analysis needs no artifact.
 
 ### Publishing Typert artifacts from a package
 

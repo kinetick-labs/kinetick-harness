@@ -3,7 +3,7 @@
  * index in its own database file and fills it from Sessions read through
  * `ctx.sessionPersistence`, so it works with any persistence provider. Queries match
  * folded substrings, so CJK text, word fragments, numbers, and punctuation all match.
- * @module @deepseek-ai/dsh-session-search-sqlite
+ * @module @kinetick-labs/kh-session-search-sqlite
  */
 
 import type { DatabaseSync } from 'node:sqlite'
@@ -11,8 +11,8 @@ import { resolve } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import type { Context } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import type { SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
+import { errorMessage } from '@kinetick-labs/kh-error'
+import type { SessionPersistence } from '@kinetick-labs/kh-session-persistence'
 import SessionSearchService, {
   SESSION_SEARCH_FIELDS,
   SessionSearchError,
@@ -23,7 +23,7 @@ import SessionSearchService, {
   type SessionSearchStreamFrame,
   type SessionSearchWithinQuery,
   type SessionSearchWithinResult,
-} from '@deepseek-ai/dsh-session-search'
+} from '@kinetick-labs/kh-session-search'
 import { openSearchDatabase, rebuildDerivedTables, reclaimFreePages, runStatement, transaction, type SearchJournalMode } from './database.ts'
 import type { ExtractionConfig } from './extract.ts'
 import { defaultIndexPath } from './index-path.ts'

@@ -1,6 +1,6 @@
 /**
  * Reader for packaged SQL resources under `resources/sql/`.
- * @module @deepseek-ai/dsh-session-search-sqlite/sql
+ * @module @kinetick-labs/kh-session-search-sqlite/sql
  */
 
 import type { DatabaseSync, StatementSync } from 'node:sqlite'

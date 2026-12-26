@@ -17,7 +17,7 @@ export function installLinuxCaption(welcomeLocale?: string): void {
     const sheet = new CSSStyleSheet()
     sheet.replaceSync(`
       :host { position: fixed; top: 0; right: 0; z-index: 1100; display: flex;
-        height: var(--dsh-windows-titlebar-height, 40px); }
+        height: var(--kh-windows-titlebar-height, 40px); }
       :host-context(html[data-fullscreen]) { display: none; }
       :host-context(body[data-ds-dark-theme])::after {
         content: ''; position: fixed; inset: 0; pointer-events: none;

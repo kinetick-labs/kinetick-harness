@@ -2,10 +2,10 @@
 
 import { isDeepStrictEqual } from 'node:util'
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-experimental-worktree'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@kinetick-labs/kh-experimental-worktree'
+import type {} from '@kinetick-labs/kh-sandbox-policy'
+import type { Session, SessionEvent } from '@kinetick-labs/kh-session'
+import type {} from '@kinetick-labs/kh-working-directory'
 import type { WorktreeUiBlocker, WorktreeUiCheckout, WorktreeUiState, WorktreeUiWorktree } from './types.ts'
 
 /** What one inspection found about the checkout a new worktree would start from. */

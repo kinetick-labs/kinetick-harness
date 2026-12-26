@@ -11,7 +11,7 @@ afterEach(async () => {
   await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true })))
 })
 async function tempRoot(): Promise<string> {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-detached-spec-'))
+  const root = await mkdtemp(join(tmpdir(), 'kh-detached-spec-'))
   roots.push(root)
   return root
 }
@@ -37,7 +37,7 @@ describe('launchDetached', () => {
   })
 
   it('rejects a spawn failure, carrying the ENOENT code', async () => {
-    await expect(launchDetached('dsh-definitely-missing-launcher', [], { baseEnv: {}, watchMs: TIMEOUT_MS }))
+    await expect(launchDetached('kh-definitely-missing-launcher', [], { baseEnv: {}, watchMs: TIMEOUT_MS }))
       .rejects.toMatchObject({ code: 'ENOENT' })
   })
 

@@ -651,7 +651,7 @@
 
 /* The same macOS frame clearance `.pageHeading` adds above that inset. */
 :global([data-platform='darwin']) .createBar {
-  padding-top: calc(28px + var(--dsh-frame-top-clearance, 0px));
+  padding-top: calc(28px + var(--kh-frame-top-clearance, 0px));
 }
 
 /* The title's one-line box (its 28px line and 2px padding on each side), so

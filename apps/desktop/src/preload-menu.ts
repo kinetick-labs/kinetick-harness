@@ -52,7 +52,7 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
   }
   document.addEventListener('focusout', rememberEditor, true)
   const focusedTerminal = () => document.activeElement?.closest('[data-terminal-input]')
-  const selectAll = (): void => { focusedTerminal()?.dispatchEvent(new Event('dsh-terminal-select-all')) }
+  const selectAll = (): void => { focusedTerminal()?.dispatchEvent(new Event('kh-terminal-select-all')) }
   if (process.platform === 'linux') ipcRenderer.on(DESKTOP_IPC.terminalSelectAll, selectAll)
   const createButton = (name: 'application' | 'edit', index: 0 | 1): HTMLButtonElement => {
     const button = document.createElement('button')

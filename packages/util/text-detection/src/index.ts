@@ -2,7 +2,7 @@
  * Decides whether file content is text or binary by Git's rule and decodes text as strict UTF-8.
  * Uses only `Uint8Array` and `TextDecoder`, so it runs in a browser and in Node.
  * @see [Text and binary content](../README.md#text-and-binary-content)
- * @module @deepseek-ai/dsh-util-text-detection
+ * @module @kinetick-labs/kh-util-text-detection
  */
 
 /** Leading bytes Git inspects for a NUL byte before treating content as binary. */

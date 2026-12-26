@@ -9,7 +9,7 @@ import { inspectorId } from '../src/shared/identity.ts'
 import type { StallProfileReader, StallProfileSummary } from '../src/shared/stalls.ts'
 
 const ENTRY_ID = 'experimental-inspector.launcher'
-const POSITION_STORAGE_KEY = 'dsh.experimental-inspector.launcher-position.v0'
+const POSITION_STORAGE_KEY = 'kh.experimental-inspector.launcher-position.v0'
 const runtimes: SlotTestRuntime[] = []
 
 afterEach(async () => {

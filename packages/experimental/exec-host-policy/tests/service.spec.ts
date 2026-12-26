@@ -7,20 +7,20 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, MemorySessionDataService, registerScopedAgent } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore, { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineTool, type ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { HarnessError, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
+import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
+import { createLiveSession, MemorySessionDataService, registerScopedAgent } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
+import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
+import type { SessionId } from '@kinetick-labs/kh-session'
+import SessionStore, { appendPluginRecord, pluginRecordOf } from '@kinetick-labs/kh-session-store'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import SystemPrompt from '@kinetick-labs/kh-system-prompt'
+import ToolRuntime, { defineTool, type ToolHostTarget } from '@kinetick-labs/kh-tools'
+import { HarnessError, ToolCallId } from '@kinetick-labs/kh-llm'
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
+import LocalFileSystem from '@kinetick-labs/kh-fs-local'
+import * as NativeRoot from '@kinetick-labs/kh-tool-registry-native'
+import WorkingDirectory from '@kinetick-labs/kh-working-directory'
 import * as ExecHostPolicy from '../src/index.ts'
 import type { AllowedHost, AllowedHostsRecord } from '../src/index.ts'
 import { registerInProcessExecHost } from './fixtures/in-process-exec-host.ts'
@@ -39,7 +39,7 @@ afterEach(async () => {
 })
 
 async function boot(config: Partial<ExecHostPolicy.Config> = {}): Promise<Context> {
-  directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-policy-')))
+  directory = await realpath(await mkdtemp(join(tmpdir(), 'kh-exec-host-policy-')))
   const ctx = new Context()
   context = ctx
   // Sessions are entered in a store, so their appended events are published as an Agent loop's are.

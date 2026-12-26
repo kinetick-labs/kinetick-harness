@@ -25,8 +25,8 @@ Affected: profiles that register execution hosts and rely on the model reaching 
 
    ```ts
    import type { Context } from '@deepseek-ai/cordis'
-   import type {} from '@deepseek-ai/dsh-agent'
-   import type {} from '@deepseek-ai/dsh-exec-host-policy'
+   import type {} from '@kinetick-labs/kh-agent'
+   import type {} from '@kinetick-labs/kh-exec-host-policy'
 
    export const inject = ['execHostPolicy']
 

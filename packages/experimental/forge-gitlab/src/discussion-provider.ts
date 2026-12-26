@@ -2,7 +2,7 @@
 
 import type {
   ChangeRequestActivity, ChangeRequestDescription, ChangeRequestRef, ForgeActionFailure, ForgeDiscussionProvider, ForgeFailure,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { z } from 'zod'
 import { readActivity, withListedCommitNames } from './activity.ts'
 import { GitLabClient } from './client.ts'

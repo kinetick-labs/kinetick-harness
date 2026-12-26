@@ -1,6 +1,6 @@
 /** Host check and `gh` access shared by the GitHub provider and its domain classes. */
 
-import type { ForgeFailure } from '@deepseek-ai/dsh-experimental-forge'
+import type { ForgeFailure } from '@kinetick-labs/kh-experimental-forge'
 import type { GraphqlReader } from './commits.ts'
 import { GhMissingError, GhOutputLimitError, GhTimeoutError, GhUnavailableError, graphqlCall } from './gh.ts'
 import type { GhOutput, GhRunner } from './gh.ts'

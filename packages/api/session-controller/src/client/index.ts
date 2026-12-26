@@ -32,7 +32,7 @@ export type {
   SessionListSnapshot,
   SessionProjectionSnapshot,
 } from './sessions/manager.ts'
-export type {} from '@deepseek-ai/dsh-working-directory/types'
+export type {} from '@kinetick-labs/kh-working-directory/types'
 export type {
   SessionSearchArchived, SessionSearchFrame, SessionSearchItem, SessionSearchStreamRequest,
 } from '../types.ts'

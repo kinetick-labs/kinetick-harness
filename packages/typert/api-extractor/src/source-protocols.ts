@@ -1,6 +1,6 @@
 /** Framework meanings of direct source uses. This layer reads the existing checker; it never opens a Program. */
 import ts from 'typescript'
-import type { SourceAccess, SourceCallSite, SourceFace } from '@deepseek-ai/dsh-typert-generator'
+import type { SourceAccess, SourceCallSite, SourceFace } from '@kinetick-labs/kh-typert-generator'
 import type { SourceFacts, SourceMark, SourceRange, SourceUse } from './source-evidence.ts'
 import { RemoteFacts } from './remote-facts.ts'
 

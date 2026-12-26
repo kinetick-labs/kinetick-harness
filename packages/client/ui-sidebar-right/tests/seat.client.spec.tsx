@@ -386,7 +386,7 @@ describe('RightbarSeat presentation', () => {
     const h = await mountSeat()
     const selected = h.open()
     const { tabActions } = h.controller.tabDomain.occurrence(SESSION, selected)
-    const address = 'dsh-resource://file/session/s-test/b.txt'
+    const address = 'kh-resource://file/session/s-test/b.txt'
     act(() => { h.actions.setExpanded(SESSION, false) })
     act(() => { tabActions.openResource(address, { openMode: 'background-lazy' }) })
     const target = Object.values(h.layout().tabs).find(tab => tab.contentId === address)!
@@ -618,8 +618,8 @@ describe('RightbarSeat presentation', () => {
     const h = await mountSeat()
     h.open()
     // A Session that was never on screen renders its saved layout, here a copy of the open one.
-    const saved = JSON.parse(localStorage.getItem(`dsh.sidebar-right.v1.${SESSION}`) ?? '') as { bySession: Record<string, unknown> }
-    localStorage.setItem(`dsh.sidebar-right.v1.${OTHER}`, JSON.stringify({ bySession: { [OTHER]: saved.bySession[SESSION] } }))
+    const saved = JSON.parse(localStorage.getItem(`kh.sidebar-right.v1.${SESSION}`) ?? '') as { bySession: Record<string, unknown> }
+    localStorage.setItem(`kh.sidebar-right.v1.${OTHER}`, JSON.stringify({ bySession: { [OTHER]: saved.bySession[SESSION] } }))
     await act(async () => { await h.runtime.sessions.add({ id: OTHER }) })
     h.frame.openRightbar.mockClear()
     h.frame.closeRightbar.mockClear()
@@ -763,8 +763,8 @@ describe('RightbarSeat presentation', () => {
     const h = await mountSeat()
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
     h.open()
-    const saved = JSON.parse(localStorage.getItem(`dsh.sidebar-right.v1.${SESSION}`) ?? '') as { bySession: Record<string, unknown> }
-    localStorage.setItem(`dsh.sidebar-right.v1.${OTHER}`, JSON.stringify({ bySession: { [OTHER]: saved.bySession[SESSION] } }))
+    const saved = JSON.parse(localStorage.getItem(`kh.sidebar-right.v1.${SESSION}`) ?? '') as { bySession: Record<string, unknown> }
+    localStorage.setItem(`kh.sidebar-right.v1.${OTHER}`, JSON.stringify({ bySession: { [OTHER]: saved.bySession[SESSION] } }))
     await act(async () => { await h.runtime.sessions.add({ id: OTHER }) })
     act(() => { h.controller.toggleExpanded() })
     h.frame.openRightbar.mockClear()

@@ -119,7 +119,7 @@ it('applies a bundle that orders the tools from the next step of the turn that i
   bundle = join(root, 'order-bundle')
   await mkdir(bundle)
   await writeFile(join(bundle, 'package.json'), JSON.stringify({
-    name: 'order-bundle', version: '1.0.0', type: 'module', dsh: { bundle: { patch: './cordis.patch.yml' } },
+    name: 'order-bundle', version: '1.0.0', type: 'module', kh: { bundle: { patch: './cordis.patch.yml' } },
   }))
   await writeFile(join(bundle, 'cordis.patch.yml'), stringifyEntryYaml([{ id: 'system-prompt', config: {
     personaPrefix: 'You are a coding agent powered by the {{model}} model.', toolOrder: ['read', '<unlisted-tools>'],

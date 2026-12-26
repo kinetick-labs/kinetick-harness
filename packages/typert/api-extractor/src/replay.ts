@@ -11,7 +11,7 @@ export interface AssemblyLayer<Patches> { readonly label: string; readonly patch
 /** Identity of the Loader patch rules: the Include package and a digest of its patch and journal sources. */
 export interface AssemblyLoader { readonly package: string; readonly version: string; readonly fingerprint: string }
 
-/** A bundle with its patch files in `dsh.bundle.patch` order. */
+/** A bundle with its patch files in `kh.bundle.patch` order. */
 export interface AssemblyBundle<Layer> { readonly name: string; readonly layers: readonly Layer[] }
 
 /** A profile: its ordered bundle list and its own layers applied after every bundle. */

@@ -1,8 +1,8 @@
 /** The execution hosts the Host lists, followed through the generated `execHostOption` Remote's stream. */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type { RemoteStream } from '@deepseek-ai/dsh-api-gateway/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import type { RemoteStream } from '@kinetick-labs/kh-api-gateway/client'
+import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
+import { HarnessError } from '@kinetick-labs/kh-error'
 import type { ExecHostOptionHost } from '../types.ts'
 
 /** Whether the Host's list of execution hosts is known. */

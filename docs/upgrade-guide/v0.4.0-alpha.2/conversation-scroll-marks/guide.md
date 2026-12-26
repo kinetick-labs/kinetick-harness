@@ -25,10 +25,10 @@ Views that set none of these attributes need no change.
      z-index: 1;
      flex: 1 1 0;
      min-height: 0;
-     margin-block: 1px calc(-1 * var(--dsh-composer-height, 152px));
+     margin-block: 1px calc(-1 * var(--kh-composer-height, 152px));
      overflow: hidden;
    }
    ```
 
-   Keep the end of your own scrollers clear of the composer with `--dsh-composer-height`, as before.
+   Keep the end of your own scrollers clear of the composer with `--kh-composer-height`, as before.
 3. Open a Session and show the View. In the browser's developer tools, the scrollport carries the marks that you set, and loses them when you switch to another View. A View with an overlay reaches the lower edge of the window under the composer, and the composer stays where it is in Chat.

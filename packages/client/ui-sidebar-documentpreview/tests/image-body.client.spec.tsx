@@ -170,7 +170,7 @@ it('opens the original image menu from the preview', async () => {
 
 it('keeps the originating Session and execution host on a remote image menu', async () => {
   const openMenu = vi.fn()
-  render(<ImageBody {...props()} resourceAddress="dsh-resource://file/session/source//remote/photo.png?host=build"
+  render(<ImageBody {...props()} resourceAddress="kh-resource://file/session/source//remote/photo.png?host=build"
     useContextMenu={contextMenuHook(openMenu)} />)
   fireEvent.contextMenu(await screen.findByRole('img', { hidden: true }))
   expect(openMenu.mock.calls[0]?.[0]).toMatchObject({

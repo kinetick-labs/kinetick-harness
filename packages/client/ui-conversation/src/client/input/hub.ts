@@ -22,7 +22,7 @@ import type {
 import type { ComposerKeyboard } from '../contract/draft-editor.ts'
 import type { ComposerBlocks } from '../contract/composer-blocks.ts'
 import type { InputSubmitMode } from '../contract/composer-submission.ts'
-import type { CommandPopup } from '@deepseek-ai/dsh-client-commands/client'
+import type { CommandPopup } from '@kinetick-labs/kh-client-commands/client'
 import { SessionInputShell } from './facade.ts'
 import { readConversationDraft } from '../stores.ts'
 

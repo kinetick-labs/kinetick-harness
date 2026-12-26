@@ -1,14 +1,14 @@
 /**
  * Search index lifecycle: owner-only file creation, an application-id guard
  * against clobbering other databases, and schema initialization.
- * @module @deepseek-ai/dsh-session-search-sqlite/database
+ * @module @kinetick-labs/kh-session-search-sqlite/database
  */
 
 import type { DatabaseSync, SQLInputValue, StatementSync } from 'node:sqlite'
 import { mkdir, open } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import { SessionSearchError } from '@deepseek-ai/dsh-session-search'
+import { errorMessage } from '@kinetick-labs/kh-error'
+import { SessionSearchError } from '@kinetick-labs/kh-session-search'
 import { readOne, readRows } from './rows.ts'
 import type { SearchSqlFiles } from './sql.ts'
 

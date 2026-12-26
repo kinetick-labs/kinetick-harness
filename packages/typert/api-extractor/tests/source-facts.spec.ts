@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { WorkspaceAnalyzer } from '@deepseek-ai/dsh-typert-generator'
+import { WorkspaceAnalyzer } from '@kinetick-labs/kh-typert-generator'
 import { API_EXPORT_ENTRIES } from '../src/api-export/index.ts'
 import { apiProjection } from '../src/source-facts.ts'
 import { apiGraph } from '../src/api-graph.ts'
@@ -950,7 +950,7 @@ export function use(port: First | Second): string { return port.listen() }
     const aggregate = {
       compilerOptions: { module: 'ESNext', moduleResolution: 'Bundler', types: [], paths: {
         '@deepseek-ai/cordis': ['./vendor/fixture-cordis/src/index.ts'],
-        '@deepseek-ai/dsh-client-ui-slots/client': [`./${slots}/src/index.ts`],
+        '@kinetick-labs/kh-client-ui-slots/client': [`./${slots}/src/index.ts`],
       } },
       files: [],
       references: [{ path: `./${pkg}` }, { path: `./${slots}` }, { path: './vendor/fixture-cordis' }],
@@ -975,7 +975,7 @@ export function use(port: First | Second): string { return port.listen() }
     write(`${slots}/src/index.ts`, 'export interface SlotMap { main: unknown }\nexport interface SlotFactoryMap {}\n')
     const cordisExports = "export type { SelectedContext as SERVICE, Events as EVENT } from '@deepseek-ai/cordis'"
     write(API_EXPORT_ENTRIES.host, cordisExports)
-    write(API_EXPORT_ENTRIES.client, `${cordisExports}\nexport type { SlotMap as SLOT } from '@deepseek-ai/dsh-client-ui-slots/client'`)
+    write(API_EXPORT_ENTRIES.client, `${cordisExports}\nexport type { SlotMap as SLOT } from '@kinetick-labs/kh-client-ui-slots/client'`)
     write(`${pkg}/src/index.ts`, [
       "import type { SERVICE as Actual } from '../../typert/api-extractor/src/api-export/host.ts'",
       'export interface Context { emit(name: string): void }',

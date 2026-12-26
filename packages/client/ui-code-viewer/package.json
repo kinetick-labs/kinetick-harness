@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-code-viewer",
+  "name": "@kinetick-labs/kh-client-ui-code-viewer",
   "description": "Read-only CodeMirror code viewer: provider of the `code.viewer` Component Factory with syntax highlighting, search, and copy",
   "version": "0.4.0-alpha.2",
   "publishConfig": {
@@ -7,7 +7,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
     "directory": "packages/client/ui-code-viewer"
   },
   "type": "module",
@@ -26,14 +26,14 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "dsh": {
+  "kh": {
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-shortcuts",
-        "@deepseek-ai/dsh-client-ui-theme"
+        "@kinetick-labs/kh-client-ui-renderer",
+        "@kinetick-labs/kh-client-locale",
+        "@kinetick-labs/kh-client-shortcuts",
+        "@kinetick-labs/kh-client-ui-theme"
       ]
     }
   },

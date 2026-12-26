@@ -2,12 +2,12 @@
 /** Session list lines of a Session that works in the worktree it started in: the hover card section. */
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { SessionWorktree } from '@deepseek-ai/dsh-experimental-worktree/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionListState } from '@kinetick-labs/kh-api-session-controller/client'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
+import { bindSnapshotSelector, makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
+import type { SessionWorktree } from '@kinetick-labs/kh-experimental-worktree/types'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { en } from '../src/client/locales.ts'
 import { SessionHoverWorktree, type SessionHoverWorktreeProps } from '../src/client/SessionListWorktree.tsx'
 import { created } from './fixtures.client.ts'
@@ -51,7 +51,7 @@ describe('SessionHoverWorktree', () => {
     expect(section).not.toBeNull()
     // A worktree is one branch's own checkout, so its mark is the Git branch glyph.
     expect(section?.querySelector('[data-icon]')?.getAttribute('data-icon')).toBe('dsw-icon-git-branch-outline-regular')
-    screen.getByText('dsh/0a1b2c3d')
+    screen.getByText('kh/0a1b2c3d')
     screen.getByText(`Worktree · from ${shown}`)
   })
 
@@ -80,6 +80,6 @@ describe('SessionHoverWorktree', () => {
     expect(container.innerHTML).toBe('')
 
     act(() => { sessions.set(listed(created())) })
-    screen.getByText('dsh/0a1b2c3d')
+    screen.getByText('kh/0a1b2c3d')
   })
 })

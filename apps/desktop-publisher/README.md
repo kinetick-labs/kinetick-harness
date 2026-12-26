@@ -19,7 +19,7 @@ Publish retained Desktop packages, change an existing release's rollout percenta
 
 Desktop publication is out for now: the `Publish Desktop · COS` and `Publish Desktop · Rollout & Website` workflows, their routing specs, and the `DESKTOP_PUBLISH_RUNNERS` routing matrix are gone from this tree, so this package is a library the `apps/desktop/scripts` publication helpers still import. The entrypoints below stay dependency-free and keep their own argument validation; restore the workflows with the platforms.
 
-Linux x64 supports publication, rollout and rollback on stable, develop and nightly in test and production. Initial publication uploads the retained AppImage before `<channel>-linux.yml`. Only a production stable build can update the website installer at `desktop/dsh-latest-linux-x64.AppImage`.
+Linux x64 supports publication, rollout and rollback on stable, develop and nightly in test and production. Initial publication uploads the retained AppImage before `<channel>-linux.yml`. Only a production stable build can update the website installer at `desktop/kh-latest-linux-x64.AppImage`.
 
 The dependency-free preflights run before installation. Their executable regression check is:
 

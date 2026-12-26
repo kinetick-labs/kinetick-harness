@@ -4,8 +4,8 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type { Domain } from '@deepseek-ai/dsh-storage-domain'
-import type { Workspace } from '@deepseek-ai/dsh-workspace'
+import type { Domain } from '@kinetick-labs/kh-storage-domain'
+import type { Workspace } from '@kinetick-labs/kh-workspace'
 import { legacyDirectoryOf, scheduleTaskSchema } from './storage.ts'
 import type { ScheduleStoredCreate, scheduleDomain } from './storage.ts'
 

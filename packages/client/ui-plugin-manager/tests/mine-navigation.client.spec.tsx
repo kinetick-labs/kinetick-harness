@@ -14,8 +14,8 @@ const groups = [{
   id: 'installed',
   label: 'Installed plugins',
   entries: [
-    { id: 'a', label: 'Alpha', packageName: 'dsh-alpha', enabled: true, hasUpdate: true },
-    { id: 'b', label: 'Beta', packageName: 'dsh-beta', enabled: false },
+    { id: 'a', label: 'Alpha', packageName: 'kh-alpha', enabled: true, hasUpdate: true },
+    { id: 'b', label: 'Beta', packageName: 'kh-beta', enabled: false },
   ],
 }]
 
@@ -54,7 +54,7 @@ describe('Mine navigation', () => {
     expect(list.getAttribute('aria-busy')).toBe('false')
     expect(screen.queryByRole('status', { name: en.loading })).toBeNull()
     expect(screen.getByRole('img', { name: en.statusUpdateAvailable })).toBeTruthy()
-    expect(document.querySelector('[data-plugin-package="dsh-beta"]')?.getAttribute('data-enabled')).toBe('false')
+    expect(document.querySelector('[data-plugin-package="kh-beta"]')?.getAttribute('data-enabled')).toBe('false')
     view.rerender(<MyPluginsWorkspace {...props} groups={[]} loading={false} />)
     expect(screen.getByRole('navigation')).toBe(list)
   })
@@ -356,8 +356,8 @@ describe('Mine name search', () => {
     id: 'installed',
     label: 'Installed',
     entries: [
-      { id: 'qq', label: 'QQ 机器人', packageName: '@tencent-connect/dsh-qqbot', enabled: false },
-      { id: 'board', label: '会话看板', packageName: 'dsh-session-board', enabled: true },
+      { id: 'qq', label: 'QQ 机器人', packageName: '@tencent-connect/kh-qqbot', enabled: false },
+      { id: 'board', label: '会话看板', packageName: 'kh-session-board', enabled: true },
     ],
   }, {
     id: 'builtin',
@@ -373,7 +373,7 @@ describe('Mine name search', () => {
     enter('qq')
     expect(screen.getByRole('button', { name: 'QQ 机器人' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: '会话看板' })).toBeNull()
-    enter(' @TENCENT-CONNECT/DSH-QQBOT ')
+    enter(' @TENCENT-CONNECT/KH-QQBOT ')
     expect(screen.getByRole('button', { name: 'QQ 机器人' })).toBeTruthy()
     enter('qq 机器人')
     expect(screen.getByRole('button', { name: 'QQ 机器人' })).toBeTruthy()
@@ -432,7 +432,7 @@ describe('Mine name search', () => {
       label: 'Built-in',
       entries: [
         { id: 'web', label: 'Recherche et récupération web', itemId: 'web-search' },
-        { id: 'compact', label: 'Compact summary', packageName: '@deepseek-ai/dsh-compact', searchTitles: ['上下文压缩'] },
+        { id: 'compact', label: 'Compact summary', packageName: '@kinetick-labs/kh-compact', searchTitles: ['上下文压缩'] },
       ],
     }]
     render(

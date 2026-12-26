@@ -1,6 +1,6 @@
 /** Typed failures the forge registry and its providers throw. */
 
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@kinetick-labs/kh-error'
 
 /** Every {@link ForgeError} code. */
 export const FORGE_ERROR_CODES = ['FORGE_INVALID_ARGUMENT', 'FORGE_PROVIDER_UNAVAILABLE'] as const

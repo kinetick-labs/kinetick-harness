@@ -1,4 +1,4 @@
-import type { ForgeProvider } from '@deepseek-ai/dsh-experimental-forge'
+import type { ForgeProvider } from '@kinetick-labs/kh-experimental-forge'
 import { expect, it } from 'vitest'
 import { GitLabProvider } from '../src/provider.ts'
 import { fakeGlab, HOST, json } from './fixtures.ts'

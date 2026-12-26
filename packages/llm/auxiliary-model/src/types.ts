@@ -1,5 +1,5 @@
 /** Metadata for tasks that choose a model independently of the conversation. */
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { LocalizedText } from '@kinetick-labs/kh-package-manifest'
 
 declare module '@deepseek-ai/cordis' {
   interface Events {

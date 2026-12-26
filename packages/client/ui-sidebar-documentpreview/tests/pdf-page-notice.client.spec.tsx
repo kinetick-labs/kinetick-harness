@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from 'react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import { createDocumentPortal } from '@deepseek-ai/dsh-client-ui-renderer/src/client/document-portal.tsx'
-import type { TabId } from '@deepseek-ai/dsh-client-ui-dockkit/client'
+import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
+import { createDocumentPortal } from '@kinetick-labs/kh-client-ui-renderer/src/client/document-portal.tsx'
+import type { TabId } from '@kinetick-labs/kh-client-ui-dockkit/client'
 import { PdfPageNoticeAction, type PdfPageNoticeActionProps } from '../src/client/pdf/PageNotice.tsx'
 import { createPdfStore, type PdfState } from '../src/client/pdf/store.ts'
 import { en as pdfEn, zh as pdfZh } from '../src/client/pdf/locales.ts'
@@ -103,7 +103,7 @@ it('forwards PDF page warnings through OfficeFontAction alongside missing-font n
     useDocumentPortal: () => Portal, t: makeTranslate(officeEn),
     renderSlot: (name: string, input: { content: typeof content }, options?: { entryKey?: string; hookContext?: typeof useTabInfo }) => {
       if (name !== 'sidebar.right.tab.document.office.pdf.action') return null
-      expect(options?.entryKey).toBe('@deepseek-ai/dsh-client-ui-sidebar-documentpreview/office')
+      expect(options?.entryKey).toBe('@kinetick-labs/kh-client-ui-sidebar-documentpreview/office')
       return <PdfPageNoticeAction {...{
         ...input, useTabInfo: options?.hookContext ?? useTabInfo, useStore: usePdf, actions: pdf.actions,
         useDocumentPortal: () => Portal, t: makeTranslate(pdfEn),

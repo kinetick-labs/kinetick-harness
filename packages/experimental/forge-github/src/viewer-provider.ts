@@ -1,9 +1,9 @@
 /** Viewer lists of the GitHub provider. */
 
-import { ForgeError } from '@deepseek-ai/dsh-experimental-forge'
+import { ForgeError } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ForgeFailure, ForgeViewerFilter, ForgeViewerList, ForgeViewerProvider, ForgeViewerQuery,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitHubClient } from './client.ts'
 import type { GitHubLimits } from './limits.ts'
 import { countViewerLists, readViewerList, VIEWER_FILTERS } from './viewer.ts'

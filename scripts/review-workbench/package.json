@@ -1,7 +1,7 @@
 {
-  "name": "@deepseek-ai/dsh-review-workbench",
+  "name": "@kinetick-labs/kh-review-workbench",
   "version": "0.1.0",
-  "description": "Turn a DeepSeek Harness PR or stack into a self-contained review page.",
+  "description": "Turn a Kinetick Harness PR or stack into a self-contained review page.",
   "private": true,
   "license": "MIT",
   "type": "module",

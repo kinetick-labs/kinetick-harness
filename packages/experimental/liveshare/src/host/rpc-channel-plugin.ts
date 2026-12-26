@@ -4,7 +4,7 @@
  * Connection labels each custom channel registration as a Cordis effect on the registering
  * plugin's fiber. Reading that diagnostic effect tree finds the owner without widening the
  * Connection API or granting any sharing authority.
- * @module @deepseek-ai/dsh-experimental-liveshare/src/host/rpc-channel-plugin
+ * @module @kinetick-labs/kh-experimental-liveshare/src/host/rpc-channel-plugin
  */
 
 import type { Context, EffectMeta } from '@deepseek-ai/cordis'

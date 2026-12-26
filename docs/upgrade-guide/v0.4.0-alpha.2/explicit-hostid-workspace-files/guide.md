@@ -12,7 +12,7 @@ The `workspaceFiles` Remote namespace, `WorkspaceFileScope`, and `FileAddress` c
 
 1. All six `workspaceFiles` RPCs (`read`, `readBytes`, `stat`, `changes`, `list`, `search`) now accept `(sessionId, location: WorkspaceLocation, ...)` where `location` is `{ path, hostId? }`, and require an absolute `location.path` (except `readBytes` with an absolute `options.baseFile`).
 2. `WorkspaceFileScope` drops `workspaceRoot` and exposes `roots`, a list of `{ host, rootDir }` bindings, authorizing both host selection and directory confinement through the single `workspaceFileScope` lookup.
-3. `sessionFileAddress` and `fileAddressFor` accept an optional `hostId` encoded as `?host=<hostId>` on `dsh-resource://file/session/<sessionId>/<path>`.
+3. `sessionFileAddress` and `fileAddressFor` accept an optional `hostId` encoded as `?host=<hostId>` on `kh-resource://file/session/<sessionId>/<path>`.
 4. `officeKit.render` and `officePreview.open` now require absolute paths (rejecting relative paths with `gateway/bad-request`) and a `WorkspaceFileScope` containing a local root (rejecting remote-only Sessions with `document-render/failed` (`reason: 'unavailable'`) or `workspace-file/host-not-authorized`).
 
 ## Migration

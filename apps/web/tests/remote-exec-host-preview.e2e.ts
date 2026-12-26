@@ -7,16 +7,16 @@ import type { Browser, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, vi } from 'vitest'
 import { stringifyEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
-import { createLaunchEnvironmentSnapshot } from '@deepseek-ai/dsh-launch-environment'
-import { createAssistantMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import { SESSION_FORMAT_VERSION, type SessionId } from '@deepseek-ai/dsh-session'
-import { type Principal } from '@deepseek-ai/dsh-typert-protocol'
+import { Peer } from '@kinetick-labs/kh-client-connection'
+import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
+import { createAssistantMessage, createUserMessage } from '@kinetick-labs/kh-llm'
+import { SESSION_FORMAT_VERSION, type SessionId } from '@kinetick-labs/kh-session'
+import { type Principal } from '@kinetick-labs/kh-typert-protocol'
 import { launchWebScaffold, seedSession, watchConsole, type WebScaffold } from './scaffold.ts'
 import { openSyntheticSession } from './synthetic-session.ts'
 import { newEnglishPage, saveFailureShot } from './support.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@kinetick-labs/kh-typert-protocol' {
   interface PrincipalMap {
     /** Test-only non-owner caller for Gateway resource-access verification. */
     'e2e-dual-host-guest': { readonly kind: 'e2e-dual-host-guest'; readonly id: string }
@@ -81,15 +81,15 @@ describe('web e2e: single-Session dual-host (local + remote exec-host) preview a
   let tripwire: ReturnType<typeof watchConsole>
 
   beforeAll(async () => {
-    const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-web-e2e-remote-preview-')))
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'kh-web-e2e-remote-preview-')))
     world = root
     remoteCwd = join(root, 'remote-build')
     await writeFile(join(root, 'exec-host.overlay.yml'), stringifyEntryYaml([{
       insert: [
-        { id: 'exec-host', name: '@deepseek-ai/dsh-exec-host' },
-        { id: 'exec-host-local', name: '@deepseek-ai/dsh-exec-host-local', config: { handle: 'build', displayName: 'Build machine', cwd: remoteCwd } },
-        { id: 'exec-host-policy', name: '@deepseek-ai/dsh-exec-host-policy' },
-        { id: 'client-ui-exec-host', name: '@deepseek-ai/dsh-client-ui-exec-host', config: { workspaces: join(root, 'workspaces') } },
+        { id: 'exec-host', name: '@kinetick-labs/kh-exec-host' },
+        { id: 'exec-host-local', name: '@kinetick-labs/kh-exec-host-local', config: { handle: 'build', displayName: 'Build machine', cwd: remoteCwd } },
+        { id: 'exec-host-policy', name: '@kinetick-labs/kh-exec-host-policy' },
+        { id: 'client-ui-exec-host', name: '@kinetick-labs/kh-client-ui-exec-host', config: { workspaces: join(root, 'workspaces') } },
       ],
     }] satisfies PatchOptions[]))
     await mkdir(remoteCwd, { recursive: true })

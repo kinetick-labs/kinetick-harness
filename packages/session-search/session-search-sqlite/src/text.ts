@@ -3,7 +3,7 @@
  * Stored text is NFC with whitespace runs collapsed; matching compares the
  * folded form, which maps each code point independently so a substring of a
  * text always folds to a substring of the folded text.
- * @module @deepseek-ai/dsh-session-search-sqlite/text
+ * @module @kinetick-labs/kh-session-search-sqlite/text
  */
 
 import { zstdCompressSync, zstdDecompressSync } from 'node:zlib'

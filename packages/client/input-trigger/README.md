@@ -3,7 +3,7 @@ description: "How client plugins supply slash commands and references to the com
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-client-input-trigger
+# @kinetick-labs/kh-client-input-trigger
 
 
 ## Summary

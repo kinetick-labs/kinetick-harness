@@ -290,7 +290,7 @@ function pnpmScript(id: string, script: string, options: Partial<Gate> = {}): Ga
 }
 
 // CI artifact consumers use fixture helpers. The Windows native job builds and tests its own solution.
-const CI_ARTIFACT_ENVIRONMENT = { [CLIENT_BUILD_PROFILE_SELECTOR]: 'official', DSH_SKIP_CUA_HELPER_BUILD: '1' }
+const CI_ARTIFACT_ENVIRONMENT = { [CLIENT_BUILD_PROFILE_SELECTOR]: 'official', KH_SKIP_CUA_HELPER_BUILD: '1' }
 
 /** Build official client artifacts inside a CI aggregate without changing sibling gate environments. */
 function ciBuildGate(id = 'build', options: Partial<Gate> = {}): Gate {

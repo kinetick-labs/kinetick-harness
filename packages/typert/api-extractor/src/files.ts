@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { TypertAnalysisError } from '@deepseek-ai/dsh-typert-generator'
+import { TypertAnalysisError } from '@kinetick-labs/kh-typert-generator'
 import type { SourceApiMap, SourceFacts } from './source-evidence.ts'
 import type { AssemblyRecipe } from './replay.ts'
 
@@ -65,7 +65,7 @@ export class PreviewSnapshot {
     const compositions = save('compositions.json', this.assembly)
     save('manifest.json', {
       schemaVersion: API_EVIDENCE_VERSION,
-      generator: { name: 'dsh-interface-metadata', version },
+      generator: { name: 'kh-interface-metadata', version },
       source: { commit: this.commit, dirty: this.dirty },
       faces,
       compositions,
@@ -76,7 +76,7 @@ export class PreviewSnapshot {
 /** Digest of the current Generator and extractor sources, including the nested fixed API exports. */
 function generatorVersion(): string {
   const version = createHash('sha256')
-  const generatorSource = fileURLToPath(new URL('src', import.meta.resolve('@deepseek-ai/dsh-typert-generator/package.json')))
+  const generatorSource = fileURLToPath(new URL('src', import.meta.resolve('@kinetick-labs/kh-typert-generator/package.json')))
   for (const dir of [generatorSource, import.meta.dirname]) {
     const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).map(name => name.replaceAll('\\', '/'))
     for (const file of files.filter(name => name.endsWith('.ts')).sort()) {

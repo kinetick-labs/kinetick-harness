@@ -1,10 +1,10 @@
 /** Review reads and writes of the GitLab provider. */
 
-import { changeRequestKey } from '@deepseek-ai/dsh-experimental-forge'
+import { changeRequestKey } from '@kinetick-labs/kh-experimental-forge'
 import type {
   ChangeRequestRef, ForgeFailure, ForgeReviewData, ForgeReviewProvider, ForgeReviewRequest, ForgeReviewResult, ForgeReviewWrite,
   ForgeReviewWriteResult,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitLabClient } from './client.ts'
 import { fileTextOf, textPatch, versionFileDiffs } from './diff.ts'
 import type { GitLabLimits } from './limits.ts'

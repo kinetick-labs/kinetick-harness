@@ -4,7 +4,7 @@ import type {
   AutoMergeRequest, BranchUpdateRequest, ChangeRequestRef, ChangeRequestSnapshot, ChangeRequestStateChange, ForgeActionFailure,
   ForgeActionProvider, ForgeFailure, ForgeRerunRequest, ForgeReviewerCandidate, ForgeReviewersProvider, ForgeReviewersRequest,
   MergeRequest,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { GitLabClient } from './client.ts'
 import { gitLabReviewerCandidates, requestGitLabReviews, rerunGitLabChecks, setGitLabAutoMerge, updateGitLabBranch } from './overview.ts'
 import { checkedProject, mergeRequestPath } from './urls.ts'

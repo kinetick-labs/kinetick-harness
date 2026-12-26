@@ -4,9 +4,9 @@
  * application startup.
  */
 import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
-import { StateDot } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
+import { StateDot } from '@kinetick-labs/kh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { CodeKeyAction } from './keys.ts'
 import type {} from './index.ts'
 import css from './LazyCodeViewer.module.css'

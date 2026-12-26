@@ -3,7 +3,7 @@
 - group:
   - status: 无法读取或解析此插件
   - text: 收起详情
-  - paragraph: "dsh: cannot resolve profile bundle \"@fixture/missing-bundle\" from the dsh installation or {{home}}/profiles/scaffold; run 'dsh plugin --profile scaffold install' if its dependency is not installed"
+  - paragraph: "kh: cannot resolve profile bundle \"@fixture/missing-bundle\" from the kh installation or {{home}}/profiles/scaffold; run 'kh plugin --profile scaffold install' if its dependency is not installed"
 - button "安装 @fixture/missing-bundle" [disabled]: 安装插件
 - status
 - switch "启用 @fixture/missing-bundle" [checked]: 停用插件

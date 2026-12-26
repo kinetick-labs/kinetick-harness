@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import * as appBoot from '@deepseek-ai/dsh-app-boot'
+import * as appBoot from '@kinetick-labs/kh-app-boot'
 import { join as virtualJoin } from '../src/module-system/posix-path.ts'
 import { prepareProfile } from '../src/worker-host.ts'
 import type { ImageManifest } from '../src/image-manifest.ts'
@@ -19,7 +19,7 @@ afterEach(() => {
 
 describe('prepareProfile', () => {
   it('composes the Worker overlay that disables the session search index over the bundle layers', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-worker-profile-'))
+    const root = mkdtempSync(join(tmpdir(), 'kh-worker-profile-'))
     roots.push(root)
     const dir = join(root, 'home', 'profiles', 'web')
     mkdirSync(dir, { recursive: true })
@@ -30,14 +30,14 @@ describe('prepareProfile', () => {
       patches: [],
       skippedBundles: [],
       layers: [{
-        packageName: '@deepseek-ai/dsh-bundle-base',
+        packageName: '@kinetick-labs/kh-bundle-base',
         packageDir: root,
         patchPaths: [],
-        patches: [{ insert: [{ id: 'session-search-sqlite', name: '@deepseek-ai/dsh-session-search-sqlite' }] }],
+        patches: [{ insert: [{ id: 'session-search-sqlite', name: '@kinetick-labs/kh-session-search-sqlite' }] }],
       }],
     }
     const manifest: ImageManifest = {
-      root, profile: 'web', installation: '@deepseek-ai/dsh', lowered: 'test',
+      root, profile: 'web', installation: '@kinetick-labs/kh', lowered: 'test',
       javascriptEntries: 0, visitedEntries: 0, rewrittenEntries: 0, lazy: [],
     }
     const { patches, profile } = prepareProfile({
@@ -52,8 +52,8 @@ describe('prepareProfile', () => {
     // The Worker joins virtual paths with POSIX separators on every host.
     const overlay = virtualJoin(dir, 'webworker.overlay.patch.yml')
     expect(profile.overlayPaths).toEqual([overlay])
-    expect(profile.startedBundles).toEqual(['@deepseek-ai/dsh-bundle-base'])
+    expect(profile.startedBundles).toEqual(['@kinetick-labs/kh-bundle-base'])
     expect(appBoot.composeEntries([patches as Parameters<typeof appBoot.composeEntries>[0][number]]).find(row => row.id === 'session-search-sqlite'))
-      .toMatchObject({ name: '@deepseek-ai/dsh-session-search-sqlite', disabled: true })
+      .toMatchObject({ name: '@kinetick-labs/kh-session-search-sqlite', disabled: true })
   })
 })

@@ -3,12 +3,12 @@ description: "Decides whether file content is text or binary by Git's rule and d
 kind: "package-library"
 ---
 
-# dsh-util-text-detection
+# kh-util-text-detection
 
 
 ## Summary
 
-Use `dsh-util-text-detection` when a Host or Client package must decide whether file content is text before it diffs or shows that content. `isBinary` applies Git's rule: content is binary when one of its first 8,000 bytes is a NUL byte. `decodeText` returns the text of content that is not binary and is valid UTF-8 throughout, and `undefined` otherwise. The package uses only `Uint8Array` and `TextDecoder`, keeps no state, and registers nothing.
+Use `kh-util-text-detection` when a Host or Client package must decide whether file content is text before it diffs or shows that content. `isBinary` applies Git's rule: content is binary when one of its first 8,000 bytes is a NUL byte. `decodeText` returns the text of content that is not binary and is valid UTF-8 throughout, and `undefined` otherwise. The package uses only `Uint8Array` and `TextDecoder`, keeps no state, and registers nothing.
 
 ## Table of Contents
 
@@ -21,10 +21,10 @@ Use `dsh-util-text-detection` when a Host or Client package must decide whether 
 <a id="text-and-binary-content"></a>
 ## Text and binary content
 
-[`dsh-workspace-changes`](../../deliverables/workspace-changes/README.md) calls `isBinary` on each captured file, and the [forge panel](../../experimental/client-ui-forge/README.md) calls `decodeText` on untracked and working-tree files.
+[`kh-workspace-changes`](../../deliverables/workspace-changes/README.md) calls `isBinary` on each captured file, and the [forge panel](../../experimental/client-ui-forge/README.md) calls `decodeText` on untracked and working-tree files.
 
 ```ts
-import { BINARY_PROBE_BYTES, decodeText, isBinary } from '@deepseek-ai/dsh-util-text-detection'
+import { BINARY_PROBE_BYTES, decodeText, isBinary } from '@kinetick-labs/kh-util-text-detection'
 
 declare const head: Uint8Array // the first BINARY_PROBE_BYTES bytes of a file
 declare const content: Uint8Array // a complete file
@@ -45,7 +45,7 @@ const probe: number = BINARY_PROBE_BYTES
 <a id="known-limitations-and-deferred-work"></a>
 
 - **UTF-8 only** — `decodeText` reads no other encoding; UTF-16 and legacy code pages such as GBK return `undefined`, and a caller treats them as binary.
-- **Two older checks stay separate** — `fileOperation` in [`dsh-util-file-operations`](../file-operations/README.md) samples 8,192 bytes inside a function that an execution host runs from its source text and that therefore imports nothing, and [`dsh-api-workspace-files`](../../api/workspace-files/README.md) rejects a NUL character in a decoded page. Content whose first NUL byte sits at offset 8,000 through 8,191 is text here and binary to a `FileSystem` read.
+- **Two older checks stay separate** — `fileOperation` in [`kh-util-file-operations`](../file-operations/README.md) samples 8,192 bytes inside a function that an execution host runs from its source text and that therefore imports nothing, and [`kh-api-workspace-files`](../../api/workspace-files/README.md) rejects a NUL character in a decoded page. Content whose first NUL byte sits at offset 8,000 through 8,191 is text here and binary to a `FileSystem` read.
 
 <a id="dev-note"></a>
 ### Dev Note

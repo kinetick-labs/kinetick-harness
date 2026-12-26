@@ -4,11 +4,11 @@
  * Providers maintain their own disposable full-text index and expose ranked,
  * highlighted matches across all sessions, selected workspaces, or one session
  * without depending on `SessionQueryEngine` or `SessionObservation`.
- * @module @deepseek-ai/dsh-session-search
+ * @module @kinetick-labs/kh-session-search
  */
 
 import { Context, Service } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-error'
+import { HarnessError } from '@kinetick-labs/kh-error'
 import type {
   SessionSearchCapabilities,
   SessionSearchErrorCode,

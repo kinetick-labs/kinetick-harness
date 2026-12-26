@@ -80,8 +80,8 @@ it('fetches the platform-declared CUA provider tarballs with an empty cache for 
       for (const file of ['.gitignore', '.npmignore']) {
         await writeFile(join(directory, 'native', file), await readFile(join(repository, 'packages/computer-use/cua-windows/native', file)))
       }
-      await writeFile(join(directory, 'native/bin/win-x64/dsh-cua-windows.exe'), 'inert windows helper')
-      await writeFile(join(directory, 'native/bin/win-x64/dsh-app-cast-helper.exe'), 'inert windows capture helper')
+      await writeFile(join(directory, 'native/bin/win-x64/kh-cua-windows.exe'), 'inert windows helper')
+      await writeFile(join(directory, 'native/bin/win-x64/kh-app-cast-helper.exe'), 'inert windows capture helper')
     }
     await command(['pack', '--out', 'package.tgz'], directory)
     const bytes = await readFile(join(directory, 'package.tgz'))
@@ -92,8 +92,8 @@ it('fetches the platform-declared CUA provider tarballs with an empty cache for 
       expect(result.stdout).toContain(`package/${nativePayload}`)
     } else if (name === windowsProvider) {
       const result = await execa('tar', ['-tzf', join(directory, 'package.tgz')])
-      expect(result.stdout).toContain('package/native/bin/win-x64/dsh-cua-windows.exe')
-      expect(result.stdout).toContain('package/native/bin/win-x64/dsh-app-cast-helper.exe')
+      expect(result.stdout).toContain('package/native/bin/win-x64/kh-cua-windows.exe')
+      expect(result.stdout).toContain('package/native/bin/win-x64/kh-app-cast-helper.exe')
     }
   }
   const requests: string[] = []

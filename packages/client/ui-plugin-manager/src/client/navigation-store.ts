@@ -23,7 +23,7 @@ export const MINE_SIDEBAR_MIN = 228
 export const MINE_SIDEBAR_MAX = 320
 
 /** localStorage key of the saved My Plugins sidebar width. */
-export const MINE_SIDEBAR_WIDTH_STORAGE_KEY = 'dsh.plugin-manager.sidebar-width'
+export const MINE_SIDEBAR_WIDTH_STORAGE_KEY = 'kh.plugin-manager.sidebar-width'
 
 /**
  * Clamp a sidebar width into the desktop drag range `[MINE_SIDEBAR_MIN, MINE_SIDEBAR_MAX]`.

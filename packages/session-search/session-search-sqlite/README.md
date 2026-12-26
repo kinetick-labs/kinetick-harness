@@ -3,7 +3,7 @@ description: "Search Session history by folded substrings over titles, user prom
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-session-search-sqlite
+# @kinetick-labs/kh-session-search-sqlite
 
 
 ## Summary
@@ -31,7 +31,7 @@ Without a persistence service, `capabilities().enabled` is `false` and queries f
 ### Minimal configuration
 
 ```yaml
-- name: '@deepseek-ai/dsh-session-search-sqlite'
+- name: '@kinetick-labs/kh-session-search-sqlite'
 ```
 
 | Field | Default | Meaning |
@@ -54,7 +54,7 @@ Without a persistence service, `capabilities().enabled` is `false` and queries f
 | `warmupDelayMs` | `5000` | Milliseconds after startup before warmup indexing begins |
 | `warmup` | `true` | Index in the background after startup instead of waiting for the first query |
 
-The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-session-search-sqlite) lists every field, including the excerpt length and candidate bounds. By default, the file is under `<DSH home>/cache/session-search/`. Its name depends on the persistence store, text extraction settings, and folding version. A persistence provider without a stable store key uses a private in-memory index. An explicit file can be shared only by compatible providers; close them before changing its settings.
+The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-session-search-sqlite) lists every field, including the excerpt length and candidate bounds. By default, the file is under `<KH home>/cache/session-search/`. Its name depends on the persistence store, text extraction settings, and folding version. A persistence provider without a stable store key uses a private in-memory index. An explicit file can be shared only by compatible providers; close them before changing its settings.
 
 ### Write queries
 

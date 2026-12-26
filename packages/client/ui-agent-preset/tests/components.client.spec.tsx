@@ -17,7 +17,7 @@ import { AgentPresetComposerSeat } from '../src/client/AgentPresetComposerSeat.t
 import type { AgentPresetComposerSeatProps } from '../src/client/AgentPresetComposerSeat.tsx'
 import { AgentPresetLabel } from '../src/client/AgentPresetLabel.tsx'
 import type { AgentPresetLabelProps } from '../src/client/AgentPresetLabel.tsx'
-import type { PresetDisplaySource } from '@deepseek-ai/dsh-agent-preset-registry/types'
+import type { PresetDisplaySource } from '@kinetick-labs/kh-agent-preset-registry/types'
 import { AgentPresetSeat } from '../src/client/AgentPresetSeat.tsx'
 import type { AgentPresetSeatProps } from '../src/client/AgentPresetSeat.tsx'
 import type { AgentPresetSettingsState } from '../src/client/settings-store.ts'

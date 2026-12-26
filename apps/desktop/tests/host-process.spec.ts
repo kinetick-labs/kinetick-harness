@@ -7,7 +7,7 @@ import { DesktopHostFatalError, DesktopHostProcess, DesktopHostUncleanExitError,
 import { OperationJournal } from '../src/operation-journal.ts'
 import { readOperationHistory } from '../src/operation-history.ts'
 import { renderCrashReport } from '../src/crash-report.ts'
-import { credentialsDocumentFailureOf } from '@deepseek-ai/dsh-credentials-local/document-recovery'
+import { credentialsDocumentFailureOf } from '@kinetick-labs/kh-credentials-local/document-recovery'
 
 vi.mock('node:child_process', async (importOriginal) => {
   const original = await importOriginal<typeof import('node:child_process')>()
@@ -491,8 +491,8 @@ process.send({ type: 'starting', runId: randomUUID() })
   })
 
   it.each([
-    ['a valid description', { path: '/home/.dsh/.credentials.yaml', issue: { kind: 'syntax', line: 5, column: 1 }, extra: 'dropped' },
-      { path: '/home/.dsh/.credentials.yaml', issue: { kind: 'syntax', line: 5, column: 1 } }],
+    ['a valid description', { path: '/home/.kh/.credentials.yaml', issue: { kind: 'syntax', line: 5, column: 1 }, extra: 'dropped' },
+      { path: '/home/.kh/.credentials.yaml', issue: { kind: 'syntax', line: 5, column: 1 } }],
     ['a malformed description', { path: 7, issue: { kind: 'syntax' } }, undefined],
   ])('reads the rejected credentials document from a fatal event with %s', async (_case, sent, expected) => {
     const failures: Error[] = []

@@ -3,9 +3,9 @@
 import { expect, it, onTestFinished, vi } from 'vitest'
 import { Context, type Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
-import SystemPrompt, { TOOL_ORDER_REST } from '@deepseek-ai/dsh-system-prompt'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import SystemPrompt, { TOOL_ORDER_REST } from '@kinetick-labs/kh-system-prompt'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 
 async function boot(config: { toolOrder?: string[] }) {

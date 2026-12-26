@@ -1,5 +1,5 @@
-import { AuxiliaryModel } from '@deepseek-ai/dsh-auxiliary-model'
-import * as ModelSlot from '@deepseek-ai/dsh-auxiliary-model/slot'
+import { AuxiliaryModel } from '@kinetick-labs/kh-auxiliary-model'
+import * as ModelSlot from '@kinetick-labs/kh-auxiliary-model/slot'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
@@ -144,14 +144,14 @@ describe('session-title Loader composition', () => {
       'maxOutputTokens: 32',
       'timeoutMs: 1000',
     ], [
-      "- name: '@deepseek-ai/dsh-auxiliary-model'",
+      "- name: '@kinetick-labs/kh-auxiliary-model'",
       '- id: auxiliary-model-session-title',
-      "  name: '@deepseek-ai/dsh-auxiliary-model/slot'",
+      "  name: '@kinetick-labs/kh-auxiliary-model/slot'",
       '  config:',
       '    model: { provider: title-route, model: title-model }',
     ], new Map<string, unknown>([
-      ['@deepseek-ai/dsh-auxiliary-model', AuxiliaryModel],
-      ['@deepseek-ai/dsh-auxiliary-model/slot', ModelSlot],
+      ['@kinetick-labs/kh-auxiliary-model', AuxiliaryModel],
+      ['@kinetick-labs/kh-auxiliary-model/slot', ModelSlot],
     ]))
     const unloaded = [...ctx.loader.entries()]
       .filter(entry => entry.fiber === undefined && !entry.disabled)

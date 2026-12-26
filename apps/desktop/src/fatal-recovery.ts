@@ -2,8 +2,8 @@
 
 import { win32 } from 'node:path'
 import type { MessageBoxOptions, MessageBoxReturnValue } from 'electron'
-import { credentialsDocumentFailureOf, type CredentialsDocumentFailure, type CredentialsDocumentIssue } from '@deepseek-ai/dsh-credentials-local/document-recovery'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { credentialsDocumentFailureOf, type CredentialsDocumentFailure, type CredentialsDocumentIssue } from '@kinetick-labs/kh-credentials-local/document-recovery'
+import { assertNever } from '@kinetick-labs/kh-util-values'
 import type { CrashReportSource } from './crash-report.ts'
 import { formatDesktopMessage, type DesktopMessages } from './locale.ts'
 import { desktopErrorState } from './startup-error.ts'
@@ -241,7 +241,7 @@ export class DesktopFatalRecovery {
         try {
           await this.operations.revealCredentialsDocument(credentials.path)
         } catch (failure) {
-          console.error('dsh desktop: could not reveal the credentials document', failure)
+          console.error('kh desktop: could not reveal the credentials document', failure)
           message = messages.credentialsRevealFailed
         }
         continue

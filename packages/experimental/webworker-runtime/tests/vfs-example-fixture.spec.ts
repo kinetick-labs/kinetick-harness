@@ -190,7 +190,7 @@ describe('WebWorker preview VFS example', () => {
     ])
     const shellResults = events.flatMap(event => event.type === 'tool/result'
       && shellCalls.some(call => call.id === event.data.message.toolCallId) ? [event.data] : [])
-    expect(shellResults.map(result => result.meta)).toEqual(shellResults.map(() => ({ cwd: '/dsh/workspace' })))
+    expect(shellResults.map(result => result.meta)).toEqual(shellResults.map(() => ({ cwd: '/kh/workspace' })))
     expect(shellResults.map(result => result.message.content.flatMap(block => block.type === 'text' ? [block.text] : []).join(''))).toEqual([
       'preview ready\n',
       'preview failed\n[exit code: 3]',

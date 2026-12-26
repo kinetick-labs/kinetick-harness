@@ -1,6 +1,6 @@
 /** Static Client mounts and the Context key remapping that names namespace candidates. */
 import ts from 'typescript'
-import type { SourceFace } from '@deepseek-ai/dsh-typert-generator'
+import type { SourceFace } from '@kinetick-labs/kh-typert-generator'
 import type { MountContribution, SourceFacts, SourceUse } from './source-evidence.ts'
 
 /** A second mapping over the namespace map makes the service key ambiguous, even if only one uses a prefix. */

@@ -89,9 +89,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-padding-block: 8px;
-  --dsh-scrollbar-track-margin: 4px;
+  --kh-scrollbar-track-margin: 4px;
   margin-inline-end: calc(2px - var(--mine-start-inset));
-  padding-inline-end: calc(var(--mine-start-inset) - var(--dsh-scrollbar-width) - 2px);
+  padding-inline-end: calc(var(--mine-start-inset) - var(--kh-scrollbar-width) - 2px);
   padding-block: calc(var(--mine-group-gap) - var(--mine-search-padding)) 24px;
   scrollbar-gutter: stable;
 }
@@ -192,7 +192,7 @@
   justify-content: space-between;
   gap: 8px;
   margin: 0 var(--plugin-mine-row-inset) 8px;
-  margin-inline-end: var(--dsh-sidebar-paint-inset, 3px);
+  margin-inline-end: var(--kh-sidebar-paint-inset, 3px);
 }
 
 .heading {
@@ -321,7 +321,7 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: var(--dsh-sidebar-label-gap, 6px);
+  gap: var(--kh-sidebar-label-gap, 6px);
   appearance: none;
   box-sizing: border-box;
   border: 0;
@@ -556,8 +556,8 @@
 }
 
 .scrollList[data-quiet-bars]:not(:focus-visible) {
-  --dsh-scrollbar-thumb: transparent;
-  --dsh-scrollbar-thumb-hover: transparent;
+  --kh-scrollbar-thumb: transparent;
+  --kh-scrollbar-thumb-hover: transparent;
 }
 
 .skeleton {
@@ -598,10 +598,10 @@
 
 .entryRow[data-plugin-highlight] {
   border-radius: var(--dsw-radius-md);
-  animation: dsh-plugin-highlight 2400ms ease-out;
+  animation: kh-plugin-highlight 2400ms ease-out;
 }
 
-@keyframes dsh-plugin-highlight {
+@keyframes kh-plugin-highlight {
   0%,
   55% {
     box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 40%, transparent);

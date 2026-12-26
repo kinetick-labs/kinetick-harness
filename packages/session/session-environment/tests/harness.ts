@@ -6,22 +6,22 @@ import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, MemorySessionDataService, registerTestAgent, unsupportedInbox, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type { SessionHeaderMeta, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import Storage from '@deepseek-ai/dsh-storage'
-import { DomainFacility } from '@deepseek-ai/dsh-storage-domain'
-import SystemPrompt, { renderContextSnapshot } from '@deepseek-ai/dsh-system-prompt'
-import WorkspaceRegistry from '@deepseek-ai/dsh-workspace'
-import type { DirectoryResource, Environment, EnvironmentId, Workspace } from '@deepseek-ai/dsh-workspace'
+import AgentRegistry, { agentEvents } from '@kinetick-labs/kh-agent'
+import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
+import { createLiveSession, MemorySessionDataService, registerTestAgent, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
+import LocalFileSystem from '@kinetick-labs/kh-fs-local'
+import SandboxPolicyService from '@kinetick-labs/kh-sandbox-policy'
+import type { SandboxMode } from '@kinetick-labs/kh-sandbox'
+import type { SessionHeaderMeta, SessionId } from '@kinetick-labs/kh-session'
+import type { SessionPersistenceSnapshot } from '@kinetick-labs/kh-session-persistence'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import Storage from '@kinetick-labs/kh-storage'
+import { DomainFacility } from '@kinetick-labs/kh-storage-domain'
+import SystemPrompt, { renderContextSnapshot } from '@kinetick-labs/kh-system-prompt'
+import WorkspaceRegistry from '@kinetick-labs/kh-workspace'
+import type { DirectoryResource, Environment, EnvironmentId, Workspace } from '@kinetick-labs/kh-workspace'
 import type { EnvironmentSource } from '../src/follow.ts'
 // Type-only: declares the `environment/change` Session event.
 import type {} from '../src/index.ts'
@@ -39,7 +39,7 @@ export async function cleanup(): Promise<void> {
  * @param names - relative directories to create below it.
  */
 export async function scratch(...names: string[]): Promise<string> {
-  const base = await realpath(await mkdtemp(join(tmpdir(), 'dsh-session-environment-')))
+  const base = await realpath(await mkdtemp(join(tmpdir(), 'kh-session-environment-')))
   cleanups.push(() => rm(base, { recursive: true, force: true }))
   for (const name of names) await mkdir(join(base, name), { recursive: true })
   return base

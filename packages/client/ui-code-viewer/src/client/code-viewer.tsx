@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   IconCheckOutlineRegular, IconCopyOutlineRegular, IconSearchOutlineRegular, Tooltip, languageForPath, writeClipboard,
-} from '@deepseek-ai/dsh-client-ui-primitives/client'
+} from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { CodeViewerProps } from './LazyCodeViewer.tsx'
 import { PreviewEditor } from './editor.ts'
 import css from './code-viewer.module.css'

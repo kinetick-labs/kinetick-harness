@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** The body registers into the shared card registry while the Plugins navigation is present, and leaves with its copy on unload. */
 import type { ComponentType } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { PropsLocale } from '@kinetick-labs/kh-client-ui-slots/client'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { Context } from '@deepseek-ai/cordis'
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
@@ -139,7 +139,7 @@ it('links an uninstalled connector to its preview only while the section is regi
   await vi.waitFor(() => { expect(register).toHaveBeenCalledOnce() })
   const descriptor = register.mock.calls[0]![0]
   const proposal = { cardId: brandString<ActionCardId>('card'), turn: 1, action: 'enable_official_plugin', title: 'Meeting', brief: '',
-    details: { name: '@deepseek-ai/dsh-tencent-meeting' } }
+    details: { name: '@kinetick-labs/kh-tencent-meeting' } }
   const run = vi.fn()
   describe.mockResolvedValue({ ok: true, value: { status: 'installable', title: 'Tencent Meeting', description: 'Meetings' } })
   render(<descriptor.Body proposal={proposal} decision={undefined} sessionId={brandString<SessionId>('session-one')} summary={null}

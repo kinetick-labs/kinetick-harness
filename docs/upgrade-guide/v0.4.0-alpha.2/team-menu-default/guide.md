@@ -16,5 +16,5 @@ The configuration returned by `TeamService.Config(raw)` now holds a live `defaul
 
 1. To use Team mode in just one Session, enable it there, then open **Agent teamwork** in a new root Session and turn the switch off.
 2. Open another root Session and check that Team mode is off there and still on in the original Session.
-3. For raw input, replace `ConstructorParameters<typeof TeamService>[1]` with `Config` from `@deepseek-ai/dsh-agent-team`.
+3. For raw input, replace `ConstructorParameters<typeof TeamService>[1]` with `Config` from `@kinetick-labs/kh-agent-team`.
 4. For `const resolved = TeamService.Config(raw)`, let TypeScript infer the type or use `ReturnType<typeof TeamService.Config>`. Read the current boolean with `resolved.defaultEnabled.get()`.

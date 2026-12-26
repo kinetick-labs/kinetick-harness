@@ -16,7 +16,7 @@ afterEach(async () => {
 const signal = new AbortController().signal
 
 async function directory(): Promise<string> {
-  const { path, remove } = await scratch('dsh-worktree-holds-')
+  const { path, remove } = await scratch('kh-worktree-holds-')
   cleanups.push(remove)
   return path
 }
@@ -42,12 +42,12 @@ async function opening(cwd: string, options: OpenOptions = {}): Promise<Opened> 
 
 /** What a Session reports before any request, creation, or turn. */
 const UNREQUESTED: SessionWorktreeState = {
-  editable: true, namePrefix: 'dsh-', request: null, created: null, creation: null, failure: null, missing: null, restoration: null,
+  editable: true, namePrefix: 'kh-', request: null, created: null, creation: null, failure: null, missing: null, restoration: null,
   waiting: null,
 }
 
 /** Matches a generated branch name with the default prefix. */
-const GENERATED_BRANCH: unknown = expect.stringMatching(/^dsh-[0-9a-f]{8}$/)
+const GENERATED_BRANCH: unknown = expect.stringMatching(/^kh-[0-9a-f]{8}$/)
 
 /** Matches the failure of an attempt whose base branch does not exist. */
 const MISSING_BASE: unknown = expect.stringMatching(/^worktree command failed \(128\): fatal: /)

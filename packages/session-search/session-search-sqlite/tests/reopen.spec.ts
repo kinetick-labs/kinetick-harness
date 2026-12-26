@@ -1,7 +1,7 @@
 /** Reopening the index when the mounted persistence service is replaced. @module */
 import { DatabaseSync } from 'node:sqlite'
 import { describe, expect, it, vi } from 'vitest'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@kinetick-labs/kh-session'
 import { PersistenceSource } from '../src/source-persistence.ts'
 import { holdEnsure, holdSlice, ids, jsonlStore, turns } from './fixtures.ts'
 

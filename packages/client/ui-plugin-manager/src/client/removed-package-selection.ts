@@ -1,5 +1,5 @@
 /** Reconcile selection with confirmed Host inventory removals and completed upgrades. */
-import type { HostObservable } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import { failedChange, isInstallPending, type PluginManagerState } from './manager-store.ts'
 
 type InstallLifecycle = Pick<PluginManagerState['install'], 'phase' | 'installed' | 'subject'>

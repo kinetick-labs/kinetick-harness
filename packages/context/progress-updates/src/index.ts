@@ -1,6 +1,6 @@
 /** Progress guidance for agents that share their work with the user. */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import type {} from '@kinetick-labs/kh-system-prompt'
 
 /** Cordis plugin name. */
 export const name = 'progress-updates'

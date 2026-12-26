@@ -1,5 +1,5 @@
 /** Display names and selectable model metadata shared by chat and settings. */
-import type { ModelProviderGroup } from '@deepseek-ai/dsh-api-settings-controller/types'
+import type { ModelProviderGroup } from '@kinetick-labs/kh-api-settings-controller/types'
 
 function priority(id: string): number {
   if (id === 'deepseek-account') return 0

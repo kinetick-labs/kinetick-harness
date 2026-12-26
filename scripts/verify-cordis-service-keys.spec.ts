@@ -109,7 +109,7 @@ const plugin = { inject: ['remote.obj', 'bad-obj'], apply() {} }
     ])
   })
 
-  it('ignores valid colon-joined identifiers, template expressions, HTTP route intercepts, dsh.client manifests, UI slots, and non-Context maps', () => {
+  it('ignores valid colon-joined identifiers, template expressions, HTTP route intercepts, kh.client manifests, UI slots, and non-Context maps', () => {
     const source = `
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -125,7 +125,7 @@ function apply(ctx: Context, slots: any, agent: any, map: Map<string, string>) {
   const b = ctx.connection.authentication
   ctx.provide(\`remote:\${name}\`, {})
   ctx.connection.rpc.intercept('/api', endpoint => endpoint, async () => ({ ok: true }))
-  const clientManifest = { platform: 'web', inject: ['@deepseek-ai/dsh-client-ui-primitives'] }
+  const clientManifest = { platform: 'web', inject: ['@kinetick-labs/kh-client-ui-primitives'] }
   const roster = [{ name: '@x/a', inject: ['@x/b'] }]
   slots.inject('conversation.chat.node', () => slots.register({ name: 'conversation.chat.node' }))
   agent.inject({ content: 'hello', source: { kind: 'a.b' } })
@@ -168,7 +168,7 @@ describe('findInvalidYamlServiceKeys', () => {
       name: '@deepseek-ai/demo'
       inject: ['remote.goals']
 - id: preset
-  name: '@deepseek-ai/dsh-bundle-web-app'
+  name: '@kinetick-labs/kh-bundle-web-app'
   config:
     plugins:
       - id: preset-row
@@ -196,7 +196,7 @@ describe('findInvalidYamlServiceKeys', () => {
 
 describe('listConfigYamls', () => {
   it('discovers *.<name>.cordis.yml configs outside vendor and rejects their invalid keys', () => {
-    const root = mkdtempSync(join(tmpdir(), 'dsh-verify-cordis-service-keys-'))
+    const root = mkdtempSync(join(tmpdir(), 'kh-verify-cordis-service-keys-'))
     try {
       mkdirSync(join(root, 'apps', 'cli', 'config', 'examples', 'mcp-memory'), { recursive: true })
       mkdirSync(join(root, 'vendor', 'pkg'), { recursive: true })

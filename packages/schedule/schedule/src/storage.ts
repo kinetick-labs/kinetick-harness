@@ -7,7 +7,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import { defineDomain, domainTable } from '@kinetick-labs/kh-storage-domain'
 import { decodeScheduleRecord } from './domain.ts'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace/types'
+import type { WorkspaceId } from '@kinetick-labs/kh-workspace/types'
 import type { ScheduleDeliveryRecord, ScheduleId, ScheduleRecord, ScheduleSessionCreateSpec, ScheduleTarget } from './types.ts'
 
 const recordSchema = z.unknown().transform((value, context): ScheduleRecord => {

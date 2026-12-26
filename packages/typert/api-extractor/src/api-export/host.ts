@@ -7,4 +7,4 @@ export type {
   Service as SERVICE_PROVIDER,
 } from '@deepseek-ai/cordis'
 
-export type { TypertRemoteService as REMOTE_SERVICE } from '@deepseek-ai/dsh-typert-protocol'
+export type { TypertRemoteService as REMOTE_SERVICE } from '@kinetick-labs/kh-typert-protocol'

@@ -5,18 +5,18 @@
  * @module
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { Session } from '@deepseek-ai/dsh-session'
-import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { ToolHostId, ToolHostTarget } from '@deepseek-ai/dsh-tools'
+import type { Session } from '@kinetick-labs/kh-session'
+import { appendPluginRecord, pluginRecordOf } from '@kinetick-labs/kh-session-store'
+import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { HarnessError } from '@kinetick-labs/kh-llm'
+import type { ToolHostId, ToolHostTarget } from '@kinetick-labs/kh-tools'
 import { z } from 'zod'
-import type { WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import type { WorkingDirectoryService } from '@kinetick-labs/kh-working-directory'
 
 /** One machine a Session's tool calls may run on. */
 export type AllowedHost =
-  /** The machine dsh runs on, where calls use the Session's working directory. */
+  /** The machine kh runs on, where calls use the Session's working directory. */
   | { readonly kind: 'local' }
   /** An execution host, by its registry handle, and the directory there that relative paths resolve against. */
   | { readonly kind: 'exec-host'; readonly id: string; readonly cwd: string }
@@ -30,7 +30,7 @@ export interface AllowedHostsRecord {
 /** Plugin record type that carries a Session's allowed hosts. */
 export const ALLOWED_HOSTS_RECORD = 'plugin:exec-host-policy/allowed-hosts'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@kinetick-labs/kh-session/types' {
   interface PluginRecordMap {
     /** The machines a Session's tool calls may run on; the last record of a log decides. */
     'plugin:exec-host-policy/allowed-hosts': AllowedHostsRecord

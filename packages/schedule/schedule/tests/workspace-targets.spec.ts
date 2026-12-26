@@ -8,13 +8,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { JsonStorageBackend } from '@deepseek-ai/dsh-storage-json'
-import type { WorkspaceId } from '@deepseek-ai/dsh-workspace'
+import { brandString } from '@kinetick-labs/kh-brand'
+import { JsonStorageBackend } from '@kinetick-labs/kh-storage-json'
+import type { WorkspaceId } from '@kinetick-labs/kh-workspace'
 import { createRRuleScheduleRecord } from '../src/domain.ts'
 import type { ScheduleId } from '../src/types.ts'
 import { MemoryMediaPool } from '../../../storage/storage-domain/tests/helpers/memory-backend.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { agentFor, gatedScheduleBackend, harness, seededTask, seedTasks, storedUnit } from './harness.ts'
 
 const roots: string[] = []
@@ -58,7 +58,7 @@ async function store(
   rows: readonly (readonly [string, unknown])[], starting: Record<string, string[]> = { [SITE]: ['project'] },
   version: 2 | 3 = 2,
 ) {
-  const root = await mkdtemp(join(tmpdir(), 'dsh-schedule-workspace-targets-'))
+  const root = await mkdtemp(join(tmpdir(), 'kh-schedule-workspace-targets-'))
   roots.push(root)
   const file = join(root, 'schedule.json')
   const bytes = JSON.stringify({ unit: { name: 'schedule', version }, global: null, tables: { tasks: Object.fromEntries(rows) } }, null, 2)

@@ -1,7 +1,7 @@
 /** Service definition for client commands and decorations of Host commands. */
 import { Service, type Context } from '@deepseek-ai/cordis'
-import type { CommandResult } from '@deepseek-ai/dsh-commands/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { CommandResult } from '@kinetick-labs/kh-commands/types'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { CommandContribution, CommandDecoration, CommandPopup } from '../types.ts'
 
 export type * from '../types.ts'

@@ -1,17 +1,17 @@
 /** Remote contribution and slot registrations of the worktree surfaces. */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-api-session-controller/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
-import type {} from '@deepseek-ai/dsh-client-ui-worktree/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { RemoteResult, TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@kinetick-labs/kh-api-remotes/client'
+import type {} from '@kinetick-labs/kh-api-session-controller/client'
+import type {} from '@kinetick-labs/kh-client-locale/client'
+import type {} from '@kinetick-labs/kh-client-ui-conversation/client'
+import type {} from '@kinetick-labs/kh-client-ui-plugin-manager/client'
+import type {} from '@kinetick-labs/kh-client-ui-renderer/client'
+import type {} from '@kinetick-labs/kh-client-ui-settings/client'
+import type {} from '@kinetick-labs/kh-client-ui-workspace/client'
+import type {} from '@kinetick-labs/kh-client-ui-worktree/remote'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
+import type { RemoteResult, TypertRemoteContribution } from '@kinetick-labs/kh-typert-protocol'
 import type { WorktreeUiState } from '../types.ts'
 import { de, en, es, fr, ja, NS, pt, ru, zh, type WorktreeUiKey } from './locales.ts'
 import { createWorktreeNotices } from './notices.ts'
@@ -25,7 +25,7 @@ import { WorktreeSettingsForm, type WorktreeSettings as WorktreeSettingsFields }
 import { WorktreeToast } from './WorktreeToast.tsx'
 import { WorktreeToggle, type WorktreeToggleInjected } from './WorktreeToggle.tsx'
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@kinetick-labs/kh-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A worktree state stream, held from its opening until it ends. */
     worktreeUi: unknown
@@ -36,7 +36,7 @@ declare module '@deepseek-ai/dsh-api-session-controller/client' {
 export const inject = ['remote', 'slots', 'locale', 'sessions', 'configForms']
 
 /** The bundle whose page on the Plugins page lists the worktree service's row. */
-const HOST_BUNDLE = '@deepseek-ai/dsh-experimental-forge-bundle'
+const HOST_BUNDLE = '@kinetick-labs/kh-experimental-forge-bundle'
 
 /** The Loader entry id of the worktree service, which its row's key and its settings namespace follow. */
 const WORKTREE_ENTRY = 'worktree'

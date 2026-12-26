@@ -125,13 +125,13 @@ describe.skipIf(process.platform === 'win32')('glab runner', () => {
   })
 
   it('reports a bare name whose file on PATH lacks the execute permission as a failed start, not as missing', async () => {
-    await writeFile(join(root, 'dsh-forge-gitlab-spec-plain-glab'), '')
+    await writeFile(join(root, 'kh-forge-gitlab-spec-plain-glab'), '')
     vi.stubEnv('PATH', `${root}:/usr/bin:/bin`)
 
-    const refused = glabRunner({ glabCommand: 'dsh-forge-gitlab-spec-plain-glab', timeoutMs: 5_000, maxOutputBytes: 1_000 })(['auth', 'status'], new AbortController().signal)
+    const refused = glabRunner({ glabCommand: 'kh-forge-gitlab-spec-plain-glab', timeoutMs: 5_000, maxOutputBytes: 1_000 })(['auth', 'status'], new AbortController().signal)
 
     await expect(refused).rejects.not.toBeInstanceOf(GlabMissingError)
-    await expect(refused).rejects.toThrow('glab could not start: spawn dsh-forge-gitlab-spec-plain-glab EACCES')
+    await expect(refused).rejects.toThrow('glab could not start: spawn kh-forge-gitlab-spec-plain-glab EACCES')
   })
 })
 
@@ -139,7 +139,7 @@ describe('glab runner missing tool on Windows', () => {
   const signal = new AbortController().signal
 
   it.each([
-    ['a bare name', (): string => 'dsh-forge-gitlab-spec-absent-glab'],
+    ['a bare name', (): string => 'kh-forge-gitlab-spec-absent-glab'],
     ['a path', (): string => join(root, 'absent-glab')],
   ])('reports %s that names no file as missing before any process starts', async (_, command) => {
     await asOnWindows()

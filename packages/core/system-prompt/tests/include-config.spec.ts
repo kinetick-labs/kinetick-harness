@@ -2,13 +2,13 @@
 
 import { expect, it, onTestFinished } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt, { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import { createUnpublishedSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import SystemPrompt, { renderPrompt } from '@kinetick-labs/kh-system-prompt'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import { SessionId } from '@kinetick-labs/kh-session'
+import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
 
-const IDENTITY = 'You are an AI agent powered by DeepSeek Harness.'
+const IDENTITY = 'You are an AI agent powered by Kinetick Harness.'
 
 async function boot(config: { includeHarnessIdentity?: boolean; includeRuntimeContext?: boolean }) {
   const ctx = new Context()

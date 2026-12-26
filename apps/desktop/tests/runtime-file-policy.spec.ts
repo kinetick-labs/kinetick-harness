@@ -114,9 +114,9 @@ it.each(['arm64', 'x64'])('copies only the %s Computer Use helper from a dual-ar
   try {
     const source = join(root, 'source')
     const output = join(root, 'output')
-    const bin = '@deepseek-ai/dsh-cua-macos/native/bin'
-    const files = ['current.json', 'generation/DSH Computer Use.app/Contents/MacOS/dsh-cua-native',
-      'generation/DSH Computer Use.app/Contents/Helpers/dsh-app-cast-helper']
+    const bin = '@kinetick-labs/kh-cua-macos/native/bin'
+    const files = ['current.json', 'generation/KH Computer Use.app/Contents/MacOS/kh-cua-native',
+      'generation/KH Computer Use.app/Contents/Helpers/kh-app-cast-helper']
     for (const cpu of ['arm64', 'x64']) {
       for (const file of files) {
         const path = join(source, bin, `darwin-${cpu}`, file)

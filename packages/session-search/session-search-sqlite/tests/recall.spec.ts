@@ -34,7 +34,7 @@ const CASES: ReadonlyArray<readonly [string, string, boolean]> = [
   ['a pre-release build', 'prerelease', false],
   ['call session_search now', 'n_se', true],
   ['getSessionSearch()', 'sessionsearch', true],
-  ['open /Users/me/.dsh/sessions/a.jsonl', '.dsh/sess', true],
+  ['open /Users/me/.kh/sessions/a.jsonl', '.kh/sess', true],
   ['see https://github.com/o/r/pull/2451 please', 'pull/245', true],
   ['exit code 0x7f', '0X7F', true],
   // Compatibility forms and full case folding.

@@ -8,7 +8,7 @@ description: "The workspace/session-stop request carries a list of Session ids, 
 
 ## Change
 
-The `workspace/session-stop` event of `@deepseek-ai/dsh-workspace` now receives a `SessionStopRequest` `{ sessionIds }` instead of a `SessionActivityRequest` `{ sessionId }`. Archiving with `stopActivity: true` dispatches it with the one archived Session. Permanent Session deletion dispatches it once with every member of the deletion set, root first, before it takes the write locks, and waits up to `deleteReleaseTimeoutMs`.
+The `workspace/session-stop` event of `@kinetick-labs/kh-workspace` now receives a `SessionStopRequest` `{ sessionIds }` instead of a `SessionActivityRequest` `{ sessionId }`. Archiving with `stopActivity: true` dispatches it with the one archived Session. Permanent Session deletion dispatches it once with every member of the deletion set, root first, before it takes the write locks, and waits up to `deleteReleaseTimeoutMs`.
 
 A listener must stop the work it owns for each listed Session and release what it holds for that Session, such as Agent handles. It does not need to tell archive and deletion apart. The job registry seam now kills jobs with the reason `session stopped` instead of `session archived`.
 

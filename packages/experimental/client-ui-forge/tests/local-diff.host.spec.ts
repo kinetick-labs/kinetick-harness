@@ -9,7 +9,7 @@ import type { Inspection } from '../src/git.ts'
 import { aheadOf, BaseMissing, baseBranches, chosenForkPoint, CommitsMissing, CommitsNotLinear, DiffTooLarge, forkPoint, localChanges, localCommits, localDiff, localOldText, localText, NoForkPoint } from '../src/local-diff.ts'
 import type { DiffConfig, ForkPoint } from '../src/local-diff.ts'
 import { FileLayers } from '../src/layers.ts'
-import type { SessionWorktree } from '@deepseek-ai/dsh-experimental-worktree/types'
+import type { SessionWorktree } from '@kinetick-labs/kh-experimental-worktree/types'
 import type { ForgeLocalScope } from '../src/types.ts'
 import { commitAt, git, gitContext, plainSession, repository, sandboxRecord, scratch } from './harness.ts'
 

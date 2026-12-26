@@ -2,7 +2,7 @@
 
 import { createHash } from 'node:crypto'
 import { parsePatch } from 'diff'
-import { decodeText } from '@deepseek-ai/dsh-util-text-detection'
+import { decodeText } from '@kinetick-labs/kh-util-text-detection'
 import type { ForgeChangedFile, ForgeDiffFile, ForgeDiffHunk, ForgeDiffStatus } from './types.ts'
 
 /** A changed file before its path is classified into a review layer. */

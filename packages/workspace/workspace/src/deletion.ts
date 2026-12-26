@@ -1,10 +1,10 @@
 /**
  * Deletion set of a permanent Session deletion: the requested Session and
  * every subagent and side-conversation descendant reachable from it.
- * @module @deepseek-ai/dsh-workspace/src/deletion
+ * @module @kinetick-labs/kh-workspace/src/deletion
  */
 
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionHeader, SessionId } from '@kinetick-labs/kh-session'
 
 /**
  * Collect the Sessions one deletion removes. Starting at `rootId`, the walk

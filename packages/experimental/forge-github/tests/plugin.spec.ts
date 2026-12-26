@@ -158,9 +158,9 @@ describe('forge-github plugin', () => {
 
   it('reports tool-missing on every platform when no file has the name of a bare ghCommand', async () => {
     const context = await forge()
-    await context.plugin(ForgeGitHub, { ghCommand: 'dsh-forge-github-spec-absent-gh' })
+    await context.plugin(ForgeGitHub, { ghCommand: 'kh-forge-github-spec-absent-gh' })
     const signal = new AbortController().signal
-    const missing = 'gh was not found: dsh-forge-github-spec-absent-gh'
+    const missing = 'gh was not found: kh-forge-github-spec-absent-gh'
 
     await expect(context.forge.readiness({ forge: 'github', host: 'github.com' }, signal))
       .resolves.toEqual({ state: 'tool-missing', message: missing, signIn: null })

@@ -200,12 +200,12 @@
   flex-shrink: 1000000;
   min-width: 0;
   max-width: 100%;
-  --dsh-hero-workspace-label-max-width: 308px;
+  --kh-hero-workspace-label-max-width: 308px;
 }
 
 .workspaceLabel {
   min-width: 0;
-  max-width: var(--dsh-hero-workspace-label-max-width, none);
+  max-width: var(--kh-hero-workspace-label-max-width, none);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

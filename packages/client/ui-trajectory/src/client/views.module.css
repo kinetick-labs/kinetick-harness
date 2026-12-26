@@ -14,7 +14,7 @@
   flex-direction: column;
   overflow: hidden;
   min-height: 0;
-  margin-block: 1px calc(-1 * var(--dsh-composer-height, 152px));
+  margin-block: 1px calc(-1 * var(--kh-composer-height, 152px));
   width: 100%;
   box-sizing: border-box;
   color: var(--dsw-alias-label-primary);

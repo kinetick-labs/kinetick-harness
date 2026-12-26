@@ -10,34 +10,34 @@ import { join, sep } from 'node:path'
 import { promisify } from 'node:util'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import { createLiveSession, MemorySessionDataService, registerScopedAgent, unsupportedInbox, unsupportedModel } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import ExecHostRegistry from '@deepseek-ai/dsh-exec-host'
-import { HarnessError, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { PtcInspectableValue, PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@deepseek-ai/dsh-ptc-runtime'
-import type { SessionEvent, SessionId } from '@deepseek-ai/dsh-session'
-import SessionStore from '@deepseek-ai/dsh-session-store'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { defineTool, projectToolSchema, RUN_CODE_NAME, type ToolExecution, type ToolHostId, type ToolHostTarget } from '@deepseek-ai/dsh-tools'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import { ToolStep } from '@deepseek-ai/dsh-tools/pipeline'
-import * as NativeRoot from '@deepseek-ai/dsh-tool-registry-native'
-import * as PtcRoot from '@deepseek-ai/dsh-tool-registry-ptc'
-import { PtcToolRegistry } from '@deepseek-ai/dsh-tool-registry-ptc'
+import AgentRegistry, { type Agent } from '@kinetick-labs/kh-agent'
+import { createLiveSession, MemorySessionDataService, registerScopedAgent, unsupportedInbox, unsupportedModel } from '@kinetick-labs/kh-agent-loop-testkit'
+import { brandString } from '@kinetick-labs/kh-brand'
+import ExecHostRegistry from '@kinetick-labs/kh-exec-host'
+import { HarnessError, ToolCallId } from '@kinetick-labs/kh-llm'
+import { PtcInspectableValue, PtcRuntime, type PtcRunRequest, type PtcRunResult, type PtcRunSpec } from '@kinetick-labs/kh-ptc-runtime'
+import type { SessionEvent, SessionId } from '@kinetick-labs/kh-session'
+import SessionStore from '@kinetick-labs/kh-session-store'
+import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
+import SystemPrompt from '@kinetick-labs/kh-system-prompt'
+import ToolRuntime, { defineTool, projectToolSchema, RUN_CODE_NAME, type ToolExecution, type ToolHostId, type ToolHostTarget } from '@kinetick-labs/kh-tools'
+import { executeToolFixture } from '@kinetick-labs/kh-tool-testkit'
+import { ToolStep } from '@kinetick-labs/kh-tools/pipeline'
+import * as NativeRoot from '@kinetick-labs/kh-tool-registry-native'
+import * as PtcRoot from '@kinetick-labs/kh-tool-registry-ptc'
+import { PtcToolRegistry } from '@kinetick-labs/kh-tool-registry-ptc'
 import * as ExecHostPolicy from '../src/index.ts'
 import { resolveDirectory } from '../src/change-host.ts'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import type { AllowedHost } from '../src/index.ts'
 import { registerInProcessExecHost } from './fixtures/in-process-exec-host.ts'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import WorkingDirectory, { type WorkingDirectoryHost } from '@deepseek-ai/dsh-working-directory'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import LocalSubprocess from '@deepseek-ai/dsh-subprocess-local'
-import WorktreeService from '@deepseek-ai/dsh-experimental-worktree'
+import LocalFileSystem from '@kinetick-labs/kh-fs-local'
+import WorkingDirectory, { type WorkingDirectoryHost } from '@kinetick-labs/kh-working-directory'
+import LocalSandbox from '@kinetick-labs/kh-sandbox-local'
+import SandboxPolicy from '@kinetick-labs/kh-sandbox-policy'
+import LocalSubprocess from '@kinetick-labs/kh-subprocess-local'
+import WorktreeService from '@kinetick-labs/kh-experimental-worktree'
 
 let context: Context | undefined
 let directory: string | undefined
@@ -70,7 +70,7 @@ class FakeRuntime extends PtcRuntime {
 
 /** Boot the plugin over a native or PTC root plugin, or without a root. */
 async function boot(config: Partial<ExecHostPolicy.Config> = {}, root: 'native' | 'ptc' | 'none' = 'native'): Promise<Context> {
-  directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-policy-')))
+  directory = await realpath(await mkdtemp(join(tmpdir(), 'kh-exec-host-policy-')))
   const ctx = new Context()
   context = ctx
   // Sessions are entered in a store, so their appended events are published as an Agent loop's are.
@@ -1046,7 +1046,7 @@ describe('a Session\'s allowed hosts', () => {
   })
 
   it('restricts every Agent of a Host that has no Agent registry', async () => {
-    directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-policy-')))
+    directory = await realpath(await mkdtemp(join(tmpdir(), 'kh-exec-host-policy-')))
     const ctx = new Context()
     context = ctx
     await ctx.plugin(SessionStore)
@@ -1069,7 +1069,7 @@ describe('a Session\'s allowed hosts', () => {
   })
 
   it('offers the local machine alone to a prefix query for a scope that no Agent registry holds', async () => {
-    directory = await realpath(await mkdtemp(join(tmpdir(), 'dsh-exec-host-policy-')))
+    directory = await realpath(await mkdtemp(join(tmpdir(), 'kh-exec-host-policy-')))
     const ctx = new Context()
     context = ctx
     await ctx.plugin(SessionStore)

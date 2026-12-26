@@ -38,7 +38,7 @@ export type MarkdownNodeMeta =
   | { readonly kind: 'image'; readonly alt: string; readonly url: string }
   | ({ readonly kind: 'fence' } & FenceSourceMeta)
 
-const MARKDOWN_NODE_META = Symbol('dsh.markdownNodeMeta')
+const MARKDOWN_NODE_META = Symbol('kh.markdownNodeMeta')
 
 type AnnotatedElement = Element & { [MARKDOWN_NODE_META]?: MarkdownNodeMeta | undefined }
 

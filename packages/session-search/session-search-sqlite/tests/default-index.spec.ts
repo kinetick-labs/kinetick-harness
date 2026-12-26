@@ -3,8 +3,8 @@ import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
-import SessionPersistence from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
+import SessionPersistence from '@kinetick-labs/kh-session-persistence'
+import * as JsonlPersistence from '@kinetick-labs/kh-session-persistence-jsonl'
 import { afterEach, expect, it, vi } from 'vitest'
 import SqliteSessionSearch from '../src/index.ts'
 import { ids, jsonlStore, turns } from './fixtures.ts'
@@ -14,7 +14,7 @@ afterEach(() => { vi.unstubAllEnvs() })
 it('searches unidentified persistence stores without publishing a cache file', async () => {
   const a = await jsonlStore()
   const b = await jsonlStore()
-  vi.stubEnv('DSH_HOME', a.root)
+  vi.stubEnv('KH_HOME', a.root)
   const ctx = new Context()
   a.contexts.push(ctx)
   await ctx.plugin(SqliteSessionSearch, { warmup: false, queryWaitMs: 60_000 })
@@ -41,7 +41,7 @@ it('searches unidentified persistence stores without publishing a cache file', a
 it('shares a cache only across matching stores and extraction settings under one home', async () => {
   const a = await jsonlStore()
   const b = await jsonlStore()
-  vi.stubEnv('DSH_HOME', a.root)
+  vi.stubEnv('KH_HOME', a.root)
   const cache = join(a.root, 'cache', 'session-search')
   const files = async () => (await readdir(cache)).filter(file => file.endsWith('.sqlite')).sort()
   await a.store('a', turns(0, 'alpha body'))
@@ -78,7 +78,7 @@ it('follows the mounted store when the Loader changes the persistence root', asy
   const b = await jsonlStore()
   await a.store('shared', turns(0, 'lantern'))
   await b.store('shared', turns(0, 'beacon'))
-  vi.stubEnv('DSH_HOME', a.root)
+  vi.stubEnv('KH_HOME', a.root)
   const ctx = new Context()
   a.contexts.push(ctx)
   ctx.baseUrl = 'file:///'

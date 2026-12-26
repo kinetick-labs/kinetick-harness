@@ -8,7 +8,7 @@ description: "The subagent package no longer exports parentAgentOptionsForDelega
 
 ## Change
 
-`@deepseek-ai/dsh-subagent` no longer exports `parentAgentOptionsForDelegation`. Plugins that read the parent’s model or prepare local child options can use the existing Agent and subagent APIs.
+`@kinetick-labs/kh-subagent` no longer exports `parentAgentOptionsForDelegation`. Plugins that read the parent’s model or prepare local child options can use the existing Agent and subagent APIs.
 
 ## Migration
 

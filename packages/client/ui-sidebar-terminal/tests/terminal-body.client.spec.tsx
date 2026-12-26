@@ -165,7 +165,7 @@ it('keeps one emulator across rename and locale updates, applies snapshots and o
   const h = mount(snapshot)
   const terminal = fake.terminals[0]!
   expect(terminal.textarea!.hasAttribute('data-terminal-input')).toBe(true)
-  terminal.textarea!.dispatchEvent(new Event('dsh-terminal-select-all'))
+  terminal.textarea!.dispatchEvent(new Event('kh-terminal-select-all'))
   expect(terminal.selectAll).toHaveBeenCalledOnce()
   expect(h.model.write).not.toHaveBeenCalled()
   expect(terminal.reset).toHaveBeenCalledOnce()

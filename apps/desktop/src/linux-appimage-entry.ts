@@ -1,12 +1,12 @@
 /** Per-user freedesktop integration for a directly launched AppImage. */
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
+import { scrubbedParentEnv } from '@kinetick-labs/kh-subprocess'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
 import { access, lstat, mkdir, readFile, readlink, rename, symlink, unlink } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
-import { writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
+import { writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
 
 const owned = 'X-DeepSeek-Harness-Managed=true'
 
@@ -23,7 +23,7 @@ export async function installLinuxAppImageEntry(dataHome: string, image: string,
   },
 ): Promise<void> {
   const launch = await updateLaunch(dataHome, image)
-  const entry = join(dataHome, 'applications', 'deepseek-harness.desktop')
+  const entry = join(dataHome, 'applications', 'kinetick-harness.desktop')
   const info = await lstat(entry).catch((error: unknown) => {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return undefined
     throw error
@@ -33,11 +33,11 @@ export async function installLinuxAppImageEntry(dataHome: string, image: string,
   if (previous !== undefined && !previous.split('\n').includes(owned)) return
   const executable = launch.replace(/["$`\\]/gu, '\\$&').replaceAll('\\', '\\\\').replaceAll('%', '%%')
   const execLine = `Exec=/usr/bin/env -- "${executable}" %u`
-  const template = await readFile(join(resources, '..', 'deepseek-harness.desktop'), 'utf8')
+  const template = await readFile(join(resources, '..', 'kinetick-harness.desktop'), 'utf8')
   if (!/^Exec=.+$/mu.test(template)) {
     throw /* plain-error: The packaged desktop template must declare its Exec command. */ new Error('AppImage desktop entry is missing Exec')
   }
-  const iconPath = join(dataHome, 'pixmaps/deepseek-harness.png')
+  const iconPath = join(dataHome, 'pixmaps/kinetick-harness.png')
   const iconValue = iconPath.replaceAll('\\', '\\\\').replaceAll('\n', '\\n').replaceAll('\r', '\\r').replaceAll('\t', '\\t')
   // GIO resolves the first Exec token before expanding %% in launcher paths.
   const content = template.replace(/^Icon=.+$/mu, () => `Icon=${iconValue}`).replace(/^Exec=.+$/mu, () => `${execLine}\n${owned}`)
@@ -50,7 +50,7 @@ async function updateLaunch(dataHome: string, image: string): Promise<string> {
   if (!isAbsolute(image) || /[\r\n\0]/u.test(image)) {
     throw /* plain-error: The AppImage runtime supplies an absolute executable path representable in Exec. */ new TypeError('Invalid AppImage path for desktop registration')
   }
-  const launch = join(dataHome, 'deepseek-harness', 'launch')
+  const launch = join(dataHome, 'kinetick-harness', 'launch')
   if (!isAbsolute(dataHome) || /[\r\n\0]/u.test(dataHome)) {
     throw /* plain-error: The desktop entry requires an absolute, single-line executable path. */ new TypeError('Invalid XDG data path for desktop registration')
   }

@@ -101,17 +101,17 @@ describe('Python runtime executable builder CLI', () => {
     { flags: [], command: 'build' },
     { flags: ['--build-artifacts'], command: 'build:artifacts' },
   ])('omits the source CUA helper in the wheel’s $command step, not its closure check', ({ flags, command }) => {
-    const setup = mkdtempSync(join(tmpdir(), 'dsh-python-cua-'))
+    const setup = mkdtempSync(join(tmpdir(), 'kh-python-cua-'))
     temporaryDirectories.push(setup)
     const entrypoint = join(setup, 'pnpm.cjs')
     // Stop before deployment, which replaces the workspace staging directory.
     writeFileSync(entrypoint, [
       'const command = process.argv[3]',
-      'console.log(`${command}: skip=${process.env.DSH_SKIP_CUA_HELPER_BUILD}`)',
+      'console.log(`${command}: skip=${process.env.KH_SKIP_CUA_HELPER_BUILD}`)',
       "if (command !== 'verify-runtime-closure') process.exit(31)",
       '',
     ].join('\n'))
-    const result = run({ npm_execpath: entrypoint, DSH_SKIP_CUA_HELPER_BUILD: undefined }, '--targets=node24-macos-arm64', ...flags)
+    const result = run({ npm_execpath: entrypoint, KH_SKIP_CUA_HELPER_BUILD: undefined }, '--targets=node24-macos-arm64', ...flags)
     expect(result.error).toBeUndefined()
     expect(result.signal).toBeNull()
     expect(result.stderr).toContain('build failed (exit code 31)')

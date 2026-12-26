@@ -8,10 +8,10 @@
  */
 
 import { Service, type Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { WorkingDirectoryHost, WorkingDirectoryService } from '@deepseek-ai/dsh-working-directory'
+import type { Agent } from '@kinetick-labs/kh-agent'
+import { HarnessError } from '@kinetick-labs/kh-llm'
+import type { Session } from '@kinetick-labs/kh-session'
+import type { WorkingDirectoryHost, WorkingDirectoryService } from '@kinetick-labs/kh-working-directory'
 import type { ExecHostAliases } from './aliases.ts'
 import { sameMachine, type AllowedHost, type ExecHostSelection } from './selection.ts'
 

@@ -5,16 +5,16 @@
  * through read handles when their persistence revision changes. Processes on one
  * host may share the index: live progress names the instance that wrote it, and
  * another process keeps that progress while the instance runs.
- * @module @deepseek-ai/dsh-session-search-sqlite/source-persistence
+ * @module @kinetick-labs/kh-session-search-sqlite/source-persistence
  */
 
 import { createHash, randomUUID, type Hash } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
 import { setImmediate as yieldToLoop } from 'node:timers/promises'
-import { errorMessage } from '@deepseek-ai/dsh-error'
-import type { Session, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionPersistence, SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
-import { SessionSearchError, type SessionSearchStreamFrame } from '@deepseek-ai/dsh-session-search'
+import { errorMessage } from '@kinetick-labs/kh-error'
+import type { Session, SessionEvent, SessionHeader, SessionId } from '@kinetick-labs/kh-session'
+import type { SessionPersistence, SessionPersistenceSnapshot } from '@kinetick-labs/kh-session-persistence'
+import { SessionSearchError, type SessionSearchStreamFrame } from '@kinetick-labs/kh-session-search'
 import { processRuns, runStatement, transaction } from './database.ts'
 import { extractEventFields, indexedEventTypes, type ExtractionConfig } from './extract.ts'
 import { readRow, readRows, type RowOf } from './rows.ts'

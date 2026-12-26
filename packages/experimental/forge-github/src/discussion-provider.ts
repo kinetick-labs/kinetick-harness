@@ -2,7 +2,7 @@
 
 import type {
   ChangeRequestActivity, ChangeRequestDescription, ChangeRequestRef, ForgeActionFailure, ForgeDiscussionProvider, ForgeFailure,
-} from '@deepseek-ai/dsh-experimental-forge'
+} from '@kinetick-labs/kh-experimental-forge'
 import { readActivity } from './activity.ts'
 import { AUTHENTICATION, GitHubClient, parseJson, refusal } from './client.ts'
 import { readDescription } from './description.ts'

@@ -157,7 +157,7 @@ it('targets only the focused Linux terminal and drops selection requests after f
   input.dataset.terminalInput = ''
   document.body.append(input)
   const select = vi.fn()
-  input.addEventListener('dsh-terminal-select-all', select)
+  input.addEventListener('kh-terminal-select-all', select)
   input.focus()
   document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelectorAll('button')[1]!.click()
   expect(invoke).toHaveBeenCalledWith(DESKTOP_IPC.windowsMenu, 'terminal', 0, 0)

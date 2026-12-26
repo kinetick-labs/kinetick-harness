@@ -8,7 +8,7 @@ description: "SessionPersistence gains two abstract members, so a third-party pe
 
 ## Change
 
-The abstract `SessionPersistence` class in `@deepseek-ai/dsh-session-persistence` now declares two more abstract members that every backend implements:
+The abstract `SessionPersistence` class in `@kinetick-labs/kh-session-persistence` now declares two more abstract members that every backend implements:
 
 - `capabilities()` returns `{ delete: boolean }`, whether the backend can delete a stored session.
 - `reserveDeletion(id, options?)` takes and keeps the session's write lock and resolves a `SessionDeletionReservation` with `delete()` and `release()`.

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { readTextSelection, selectedText, selectionSources, sliceRangeToSource } from './text-selection.ts'
-import type { MarkdownDelegateProviderProps } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { MarkdownDelegateProviderProps } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { ReadMarkdown, TextSelection } from './text-selection.ts'
 
 import type {
