@@ -749,7 +749,7 @@ describe('PluginManagerPage', () => {
   })
 
   it('renders official convention hero previews synchronously without an enlargement modal and never lifts third-party images into the hero', () => {
-    vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', {
+    vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', {
       '@kinetick-labs/kh-experimental-forge-bundle': { default: true, zh: true },
     })
     try {
@@ -811,7 +811,7 @@ describe('PluginManagerPage', () => {
       ['@kinetick-labs/kh-tencent-docs', 'Tencent Docs'],
       ['@kinetick-labs/kh-linear', 'Linear'],
     ] as const)('shows %s above settings without reclassifying its installed identity', (name, title) => {
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
+      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
       try {
         const icon = 'data:image/svg+xml;base64,PHN2Zy8+'
         const connector = pkg({ name, official: false, installed: true, meta: { title, icon } })
@@ -872,7 +872,7 @@ describe('PluginManagerPage', () => {
       '![First preview](preview.svg)\n\n![Second preview](another.svg)',
     ])('keeps connector document content in Overview: %s', (markdown) => {
       const name = '@kinetick-labs/kh-feishu'
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true } })
+      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true } })
       try {
         const fixture = renderTab({ packages: [pkg({ name, official: false, installed: true })] })
         fireEvent.click(screen.getByRole('button', { name }))
@@ -892,7 +892,7 @@ describe('PluginManagerPage', () => {
 
     it.each(['missing artwork', 'unresolved hero URL'] as const)('keeps an image-only connector document in Overview with %s', (missing) => {
       const name = '@kinetick-labs/kh-feishu'
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', missing === 'missing artwork' ? {} : { [name]: { default: true } })
+      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', missing === 'missing artwork' ? {} : { [name]: { default: true } })
       try {
         const fixture = renderTab({ packages: [pkg({ name, official: false, installed: true })] })
         if (missing === 'unresolved hero URL') {
@@ -920,7 +920,7 @@ describe('PluginManagerPage', () => {
     const name = '@kinetick-labs/kh-experimental-forge-bundle'
     const key = bundleDetailKey(name, '0.16.0', 'en')
     const openPreview = () => {
-      vi.stubGlobal('__DSH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
+      vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', { [name]: { default: true, zh: true } })
       const fixture = renderTab({ packages: [pkg({ name, official: true, installed: false })] })
       fireEvent.click(screen.getByRole('button', { name }))
       return fixture

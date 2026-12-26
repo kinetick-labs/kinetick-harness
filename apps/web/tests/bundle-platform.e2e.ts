@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
 import type {} from '@kinetick-labs/kh-ptc-runtime'
-import { getDshRuntimeVersion } from '@kinetick-labs/kh-app-boot'
+import { getKhRuntimeVersion } from '@kinetick-labs/kh-app-boot'
 import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
@@ -103,7 +103,7 @@ it('disables unsupported bundles, shows the Host restriction, and refuses direct
   expect(diagnostic).not.toContain('Please uninstall')
   await compareOrRefreshGolden(fileURLToPath(new URL('./expected/bundle-platform/protected-incompatible.expected.md', import.meta.url)),
     await captureStableAria(page, `[data-plugin-detail="${protectedName}"] [data-has-preview]`, scaffold.workspaceCwd, {
-      replacements: [[getDshRuntimeVersion(), '{{runtime-version}}']],
+      replacements: [[getKhRuntimeVersion(), '{{runtime-version}}']],
     }), webSnapshotMode())
   if (webSnapshotMode() === 'refresh') await page.screenshot({ path: fileURLToPath(new URL(
     '../../../.artifacts/protected-case9-wide.png', import.meta.url,

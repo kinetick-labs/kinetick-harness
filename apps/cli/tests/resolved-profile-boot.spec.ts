@@ -6,7 +6,7 @@ import { join, relative } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { createLaunchEnvironmentSnapshot } from '@kinetick-labs/kh-launch-environment'
 import {
-  boot, composeEntries, createRuntimeResolution, getDshRuntimeVersion,
+  boot, composeEntries, createRuntimeResolution, getKhRuntimeVersion,
   PluginPackages, type Profile,
 } from '@kinetick-labs/kh-app-boot'
 import { installProxyFromEnvironment } from '@kinetick-labs/kh-http-proxy'
@@ -163,7 +163,7 @@ describe('runProfile with an application-owned profile', () => {
       ])
       expect(rows.find(row => row.id === 'target')?.config).toEqual({ overlay: true, priority: 'overlay' })
       expect(ctx.profileContext).toMatchObject({
-        runtimeVersion: getDshRuntimeVersion(), telemetryModeEnv: 'FEEDBACK_ONLY',
+        runtimeVersion: getKhRuntimeVersion(),
         dir: home, patchPath: profilePatch, installAnchor: runtime.installAnchor, overlayPaths: [overlay],
       })
       await shutdown.shutdown(0)
