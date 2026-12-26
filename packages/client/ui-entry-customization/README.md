@@ -6,7 +6,7 @@ kind: "package-reference"
 # @kinetick-labs/kh-client-ui-entry-customization
 
 
-Desktop and Web interactions follow the [product analytics policy](../product-analytics/README.md).
+No product analytics policy is mounted; Desktop and Web interactions stay local.
 
 ## Summary
 

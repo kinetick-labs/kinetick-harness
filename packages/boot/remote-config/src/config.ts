@@ -2,9 +2,6 @@
 import z from '@deepseek-ai/schemastery'
 import { MAX_TIMER_DELAY_MS } from '@kinetick-labs/kh-timeout'
 
-/** Public configuration endpoint; deployments may override it. */
-export const CONFIG_ENDPOINT = 'https://harness.deepseek.com/api/v0/config'
-
 /** Request limits and completion-based refresh scheduling. */
 export interface Config {
   /** HTTP(S) endpoint without embedded credentials. */
@@ -31,7 +28,7 @@ export const Config = z.object({
       throw new Error('Configuration endpoint must use HTTP(S) without credentials or a fragment.')
     }
     return url.href
-  }).default(CONFIG_ENDPOINT),
+  }),
   refreshIntervalMs: delay().default(1_200_000),
   retryIntervalsMs: z.array(delay()).min(1).default([120_000, 300_000, 600_000, 1_200_000, 1_800_000]),
   jitterRatio: z.number().min(0).max(0.5).default(0.1),

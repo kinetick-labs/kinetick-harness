@@ -97,8 +97,7 @@ export async function bootProductionProfile(options: ProductionProfileOptions): 
     name: options.profile, dir: profile.dir, patchPath: profile.patchPath, installAnchor,
     cwd: process.cwd(), home: process.env['KH_HOME'] ?? join(homedir(), '.kh'),
     startedBundles: profile.layers.map(layer => layer.packageName),
-    overlayPaths: options.overlayPaths, telemetryDisabledEnv: process.env['DSH_TELEMETRY_DISABLED'],
-    telemetryModeEnv: process.env['DSH_TELEMETRY_MODE'],
+    overlayPaths: options.overlayPaths,
   }
   return boot(
     options.binName,

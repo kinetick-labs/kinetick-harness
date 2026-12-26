@@ -9,7 +9,6 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import { CONFIG_ENDPOINT } from '../src/config.ts'
 import RemoteConfig from '../src/index.ts'
 import { load } from 'js-yaml'
 
@@ -38,7 +37,7 @@ async function boot(root: string, endpoint = 'https://example.test/config', with
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [
     '- name: cordis:storage', '- name: cordis:json', '  config:', `    root: ${JSON.stringify(join(root, 'storages'))}`,
-    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', `  disabled: ${row.disabled}`,
+    '- name: cordis:domain', '  config:', '    backend: json', '- name: cordis:config', '  disabled: false',
     '  config:', `    endpoint: ${endpoint}`, '',
   ].join('\n'))
   await ctx.loader.create({ name: 'cordis:include', config: { path: pathToFileURL(configPath).href } })
@@ -106,7 +105,7 @@ it.each([false, true])('fetches remote configuration without sending account ide
   const fetcher = vi.fn(async (_url: string, _init: RequestInit) => new Response('schema_version: 1\nrevision: identity\nfeatures: {}'))
   vi.stubGlobal('fetch', fetcher)
   try {
-    await boot(root, CONFIG_ENDPOINT, withAccount)
+    await boot(root, 'http://remote-config-probe.invalid/config', withAccount)
     await vi.waitFor(() => { expect(fetcher).toHaveBeenCalled() })
     const headers = new Headers(fetcher.mock.calls[0]![1].headers)
     expect(headers.has('X-Harness-User-Hash')).toBe(false)

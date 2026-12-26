@@ -230,7 +230,7 @@ describe('current persistence schema anchors', () => {
     const emptyDigest = schemaDigest(canonicalizeSchema(nodes, 3))
     const current = currentDefinitions(inventory)
     expect(current).toContain('### `{}`')
-    expect(current).not.toContain('{  }')
+    expect(current).not.toContain('{}')
     expect(current).toContain('[`{}`](#persistence-type-sha256-' + emptyDigest + ')')
     assertLinkedOnce(current)
     const historical = renderPersistenceSchemaDefinitions(inventory)

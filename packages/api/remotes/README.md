@@ -6,10 +6,7 @@ kind: "package-reference"
 # @kinetick-labs/kh-api-remotes
 
 
-Desktop analytics follows the [product collection policy](../../client/product-analytics/README.md), including its live application setting. Web usage is excluded.
-
-
-Desktop and Web interactions follow the [product analytics policy](../../client/product-analytics/README.md).
+Desktop and Web interactions stay local; no product analytics policy is mounted.
 
 ## Summary
 
