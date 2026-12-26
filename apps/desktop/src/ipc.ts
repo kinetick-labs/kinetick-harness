@@ -52,6 +52,8 @@ export const DESKTOP_IPC = {
   sharedTexture: 'kh-desktop:shared-texture',
   sharedTextureImported: 'kh-desktop:shared-texture-imported',
   sharedTextureReleased: 'kh-desktop:shared-texture-released',
+  hostForm: 'kh-desktop:host-form',
+  hostFormClose: 'kh-desktop:host-form-close',
 } as const
 
 /** Desktop release update state rendered by desktop-owned UI. */
