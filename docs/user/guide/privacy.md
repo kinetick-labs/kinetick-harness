@@ -4,7 +4,7 @@ KinetickHarness keeps sessions, credentials, and settings on this machine. The d
 
 ## What stays local
 
-Session transcripts, attachments, and settings live under the harness home (`~/.kh` unless `KH_HOME` is set; `DSH_HOME` is still read when `KH_HOME` is unset). Feedback you record is written to the session log and is not exported. When you use the optional DeepSeek model API, those requests do not include an anonymous installation id, a session id, the session log, or the active package inventory.
+Session transcripts, attachments, and settings live under the harness home (`~/.kh` unless `KH_HOME` is set). Feedback you record is written to the session log and is not exported. When you use the optional DeepSeek model API, those requests do not include an anonymous installation id, a session id, the session log, or the active package inventory.
 
 This fork does not process or store your sessions on your behalf. A model provider you configure receives the prompts and tool results that provider's API requires, at the endpoint you set.
 

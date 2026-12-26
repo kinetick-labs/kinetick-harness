@@ -9,7 +9,7 @@ The adapter sends eligible fields and headers to its resolved `baseURL`, includi
 | Location | Naming | Examples |
 |---|---|---|
 | HTTP field names | Lowercase kebab-case. Session and compaction headers share the `x-kinetick-harness-` prefix with plugin headers. HTTP matches names case-insensitively. | `user-agent`, `x-kinetick-harness-session-id`, `x-kinetick-harness-compact` |
-| Kinetick request-body extension fields | Snake case with the reserved `kh_` prefix | `kh_plugin_packages` |
+| Kinetick request-body extension fields | Snake case with the reserved `kh_` prefix | `kh_<field>` |
 | KH-owned nested JSON members | Camel case | `afterSeq`, `throughSeq`, `sessionId` |
 
 Each body extension owns its `version` independently. A version applies only to the object that contains it; no compatibility or ordering relationship exists between versions of different fields. JSON member order is not part of the protocol.
