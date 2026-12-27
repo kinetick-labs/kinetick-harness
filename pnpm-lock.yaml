@@ -510,6 +510,9 @@ importers:
       '@kinetick-labs/kh-plugin-manager':
         specifier: workspace:*
         version: link:../../packages/boot/plugin-manager
+      '@kinetick-labs/kh-progress-updates':
+        specifier: workspace:*
+        version: link:../../packages/context/progress-updates
       '@kinetick-labs/kh-pwsh-local':
         specifier: workspace:*
         version: link:../../packages/shell/pwsh-local
@@ -3015,6 +3018,9 @@ importers:
       '@kinetick-labs/kh-authorization':
         specifier: workspace:*
         version: link:../../credentials/authorization
+      '@kinetick-labs/kh-auxiliary-model':
+        specifier: workspace:*
+        version: link:../../llm/auxiliary-model
       '@kinetick-labs/kh-bash-sandbox':
         specifier: workspace:*
         version: link:../../shell/bash-sandbox
@@ -3126,6 +3132,9 @@ importers:
       '@kinetick-labs/kh-session-data-persisted':
         specifier: workspace:*
         version: link:../../session/session-data-persisted
+      '@kinetick-labs/kh-session-environment':
+        specifier: workspace:*
+        version: link:../../session/session-environment
       '@kinetick-labs/kh-session-persistence-jsonl':
         specifier: workspace:*
         version: link:../../session/session-persistence-jsonl
@@ -3138,6 +3147,9 @@ importers:
       '@kinetick-labs/kh-session-query-sqlite':
         specifier: workspace:*
         version: link:../../session-query/session-query-sqlite
+      '@kinetick-labs/kh-session-search-sqlite':
+        specifier: workspace:*
+        version: link:../../session-search/session-search-sqlite
       '@kinetick-labs/kh-session-store':
         specifier: workspace:*
         version: link:../../core/session-store
@@ -3395,6 +3407,9 @@ importers:
       '@kinetick-labs/kh-plugin-recommendations':
         specifier: workspace:*
         version: link:../../extensions/plugin-recommendations
+      '@kinetick-labs/kh-progress-updates':
+        specifier: workspace:*
+        version: link:../../context/progress-updates
       '@kinetick-labs/kh-schedule':
         specifier: workspace:*
         version: link:../../schedule/schedule
@@ -3589,6 +3604,9 @@ importers:
       '@kinetick-labs/kh-plugin-market':
         specifier: workspace:*
         version: link:../../boot/plugin-market
+      '@kinetick-labs/kh-progress-updates':
+        specifier: workspace:*
+        version: link:../../context/progress-updates
       '@kinetick-labs/kh-skill-filesystem':
         specifier: workspace:*
         version: link:../../skill/skill-filesystem
@@ -3716,6 +3734,9 @@ importers:
       '@kinetick-labs/kh-app-cast':
         specifier: workspace:*
         version: link:../../computer-use/app-cast
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../../client/commands
       '@kinetick-labs/kh-client-connection':
         specifier: workspace:*
         version: link:../../client/connection
@@ -3725,6 +3746,9 @@ importers:
       '@kinetick-labs/kh-client-hmr':
         specifier: workspace:*
         version: link:../../client/hmr
+      '@kinetick-labs/kh-client-input-trigger':
+        specifier: workspace:*
+        version: link:../../client/input-trigger
       '@kinetick-labs/kh-client-locale':
         specifier: workspace:*
         version: link:../../client/locale
@@ -3770,6 +3794,9 @@ importers:
       '@kinetick-labs/kh-client-ui-chat':
         specifier: workspace:*
         version: link:../../client/ui-chat
+      '@kinetick-labs/kh-client-ui-code-viewer':
+        specifier: workspace:*
+        version: link:../../client/ui-code-viewer
       '@kinetick-labs/kh-client-ui-commands':
         specifier: workspace:*
         version: link:../../client/ui-commands
@@ -4058,6 +4085,9 @@ importers:
       '@kinetick-labs/kh-plugin-recommendations':
         specifier: workspace:*
         version: link:../../extensions/plugin-recommendations
+      '@kinetick-labs/kh-progress-updates':
+        specifier: workspace:*
+        version: link:../../context/progress-updates
       '@kinetick-labs/kh-schedule':
         specifier: workspace:*
         version: link:../../schedule/schedule
@@ -4130,6 +4160,9 @@ importers:
       '@kinetick-labs/kh-tool-pwsh-persistent':
         specifier: workspace:*
         version: link:../../shell/tool-pwsh-persistent
+      '@kinetick-labs/kh-tool-registry-native':
+        specifier: workspace:*
+        version: link:../../core/tool-registry-native
       '@kinetick-labs/kh-tool-registry-ptc':
         specifier: workspace:*
         version: link:../../core/tool-registry-ptc
@@ -4160,6 +4193,9 @@ importers:
       '@kinetick-labs/kh-web-frontend':
         specifier: workspace:*
         version: link:../../../apps/web
+      '@kinetick-labs/kh-working-directory-context':
+        specifier: workspace:*
+        version: link:../../context/working-directory-context
       '@kinetick-labs/kh-workspace':
         specifier: workspace:*
         version: link:../../workspace/workspace
@@ -4227,9 +4263,6 @@ importers:
       '@kinetick-labs/kh-system-prompt':
         specifier: workspace:*
         version: link:../../core/system-prompt
-      '@kinetick-labs/kh-tool-registry-native':
-        specifier: workspace:*
-        version: link:../../core/tool-registry-native
       '@kinetick-labs/kh-tool-testkit':
         specifier: workspace:*
         version: link:../../test-support/tool-testkit
@@ -18343,6 +18376,15 @@ importers:
       '@deepseek-ai/cordis-plugin-loader':
         specifier: workspace:~
         version: link:../../../vendor/loader
+      '@kinetick-labs/kh-llm':
+        specifier: workspace:*
+        version: link:../llm
+      '@kinetick-labs/kh-package-manifest':
+        specifier: workspace:*
+        version: link:../../util/package-manifest
+      '@kinetick-labs/kh-settings':
+        specifier: workspace:*
+        version: link:../../settings/settings
 
   packages/llm/deepseek-llm-api-extensions:
     devDependencies:

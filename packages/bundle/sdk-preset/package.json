@@ -61,6 +61,7 @@
     "@kinetick-labs/kh-plan-mode": "workspace:*",
     "@kinetick-labs/kh-plugin-manager": "workspace:*",
     "@kinetick-labs/kh-plugin-market": "workspace:*",
+    "@kinetick-labs/kh-progress-updates": "workspace:*",
     "@kinetick-labs/kh-skill-filesystem": "workspace:*",
     "@kinetick-labs/kh-terminal": "workspace:*",
     "@kinetick-labs/kh-terminal-bash": "workspace:*",

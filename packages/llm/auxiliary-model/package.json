@@ -47,10 +47,14 @@
     "@deepseek-ai/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-llm": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~"
+    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-package-manifest": "workspace:*",
+    "@kinetick-labs/kh-settings": "workspace:*"
   }
 }

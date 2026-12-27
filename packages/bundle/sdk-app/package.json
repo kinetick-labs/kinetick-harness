@@ -45,6 +45,7 @@
     "@kinetick-labs/kh-creation-recommendations": "workspace:*",
     "@kinetick-labs/kh-office-kit": "workspace:*",
     "@kinetick-labs/kh-plugin-recommendations": "workspace:*",
+    "@kinetick-labs/kh-progress-updates": "workspace:*",
     "@kinetick-labs/kh-sdk-jsonrpc-server": "workspace:*",
     "@kinetick-labs/kh-tool-document": "workspace:*",
     "@deepseek-ai/schemastery": "workspace:~",

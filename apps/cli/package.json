@@ -98,6 +98,7 @@
     "@kinetick-labs/kh-http-proxy": "workspace:*",
     "@kinetick-labs/kh-mcp-resources": "workspace:*",
     "@kinetick-labs/kh-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-progress-updates": "workspace:*",
     "@kinetick-labs/kh-atomic-write": "workspace:*",
     "@kinetick-labs/kh-agent-preset": "workspace:*",
     "@kinetick-labs/kh-experimental-voice-input-bundle": "workspace:*",
