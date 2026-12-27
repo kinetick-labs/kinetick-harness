@@ -108,7 +108,7 @@ function AccessAddressCard({ t, useRemoteConnection, useLoginLink, copyLink, rel
     <header className={css.header}>
       <h3 className={css.methodTitle}>{t('addressTitle')}</h3>
     </header>
-    {deployment?.availability !== 'available' && error !== null && <>
+    {(error === 'loadFailed' || error === 'statusFailed') && <>
       <p className={css.error} role="alert">{t(error)}</p>
       <div className={css.actions}><Button variant="outline" size="sm" onClick={reload}>{t('retry')}</Button></div>
     </>}
