@@ -210,7 +210,7 @@ describe('EditProjectDialog', () => {
       expect(input.disabled).toBe(true)
       for (const name of ['Save', 'Cancel', 'Add folder', 'Set as main folder', 'Remove docs', 'Remove notes']) expect(button(name).disabled).toBe(true)
       fireEvent.keyDown(document, { key: 'Escape' })
-      fireEvent.click(button('Dismiss'))
+      fireEvent.click(button('Close'))
       expect(b.settleEditProject).not.toHaveBeenCalled()
       expect(screen.getByRole('dialog', { name: 'Edit workspace' })).toBeTruthy()
       await act(async () => { saving.resolve(undefined) })

@@ -1450,7 +1450,7 @@ describe('workspace browser rows', () => {
       expect(screen.getByText('~/Project')).toBeTruthy()
       expect(screen.getByText('Scheduled section')).toBeTruthy()
       expect(hover).toHaveBeenCalledWith('sidebar.session.row.hover', { sessionId: sid('hovered') })
-      expect(screen.getAllByText('In progress')).toHaveLength(2)
+      expect(screen.getAllByText(en['status.running'])).toHaveLength(2)
     } finally {
       vi.useRealTimers()
     }
