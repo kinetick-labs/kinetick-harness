@@ -186,7 +186,7 @@ it('gives title providers a built-in page unless they select their bundle', asyn
   await ctx.fiber.await()
   const [title] = ctx.auxiliaryModel.list()
   expect(title).toMatchObject({
-    id: 'session-title', settingsNs: 'auxiliary-model-session-title', defaultEffort: 'lowest', notice: 'sessionLog',
+    id: 'session-title', settingsNs: 'auxiliary-model-session-title', defaultEffort: 'lowest',
   })
   expect(title).not.toHaveProperty('rowId')
   await builtin.fiber.dispose()

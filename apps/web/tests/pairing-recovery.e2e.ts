@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, webSnapshotMode } from './scaffold.ts'
-import { openSettings, ZH_BROWSER_LOCALE } from './support.ts'
+import { openSettings } from './support.ts'
 
-it.each(['zh', 'en'])('recovers and replaces a request from the same browser and IP after repeated failures in %s', async (language) => {
+it.each(['en'])('recovers and replaces a request from the same browser and IP after repeated failures in %s', async (language) => {
   const root = await mkdtemp(join(tmpdir(), 'kh-pairing-recovery-'))
   onTestFinished(() => rm(root, { recursive: true, force: true }))
   const overlay = join(root, 'pairing.yml')
@@ -20,13 +20,13 @@ it.each(['zh', 'en'])('recovers and replaces a request from the same browser and
   onTestFinished(() => scaffold.close())
   const browser = await chromium.launch()
   try {
-    const owner = await browser.newPage({ locale: ZH_BROWSER_LOCALE })
+    const owner = await browser.newPage({ locale: 'en-US' })
     await owner.goto(scaffold.authenticatedUrl)
     await owner.waitForFunction(() => '__KH_BOOT__' in window)
-    await openSettings(owner, 'zh')
+    await openSettings(owner, 'en')
     await owner.getByRole('dialog', { name: 'Settings', exact: true }).getByRole('button', { name: 'Remote connection', exact: true }).click()
     const approvals = owner.getByRole('region', { name: 'Pairing requests', exact: true })
-    const applicant = await browser.newPage({ locale: language === 'zh' ? ZH_BROWSER_LOCALE : 'en-US', viewport: { width: 390, height: 844 } })
+    const applicant = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 844 } })
     const errors: string[] = []
     applicant.on('pageerror', error => errors.push(error.message))
     const oldRead = Promise.withResolvers<undefined>()

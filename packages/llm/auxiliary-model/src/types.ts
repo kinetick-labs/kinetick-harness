@@ -18,7 +18,7 @@ export interface AuxiliarySlotDescriptor {
   /** The independent auxiliary-model-<id> preference row. */
   readonly settingsNs: string
   /** Select existing locale-owned copy for requests with special data or permission requirements. */
-  readonly notice?: 'history' | 'fullAccess' | 'sessionLog'
+  readonly notice?: 'history' | 'fullAccess'
   readonly id: string
   readonly label: LocalizedText
   /** 'primary' follows the current conversation's provider and model. 'auxiliary' follows the shared default. */

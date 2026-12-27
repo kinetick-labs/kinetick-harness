@@ -166,7 +166,7 @@ export interface SessionTitleLlmResponse {
  */
 export function bindSessionTitleModel(ctx: Context, page: 'builtin' | 'bundle' = 'builtin'): AuxiliarySlot {
   return AuxiliaryModel.bindSlot(ctx, {
-    id: 'session-title', defaultModel: 'auxiliary', defaultEffort: 'lowest', notice: 'sessionLog',
+    id: 'session-title', defaultModel: 'auxiliary', defaultEffort: 'lowest',
     label: { en: 'Session titles' },
   }, page)
 }

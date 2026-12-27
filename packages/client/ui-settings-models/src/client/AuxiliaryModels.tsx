@@ -275,7 +275,6 @@ export function AuxiliaryModels({ tasks, data, readOnly, loading, t, reload, slo
       {writing && <p className={css.advancedHint} role="status">{t('applying')}</p>}
       {tasks?.some(task => task.notice === 'history') && <p className={css.advancedHint}>{t('timelinePrivacy')}</p>}
       {tasks?.some(task => task.notice === 'fullAccess') && <p className={css.advancedHint}>{t('reviewPermission')}</p>}
-      {tasks?.some(task => task.notice === 'sessionLog') && <p className={css.advancedHint}>{t('titlePrivacy')}</p>}
       {catalog.failures.length > 0 && <p className={css.notice}>{t('auxiliaryPartial')} · {catalog.failures.map(item => item.name).join(', ')} {retry}</p>}
       {refreshError !== null && <p className={css.error} role="alert">{refreshError} {retry}</p>}
       {rows.map(({ setting, failure, label }) => failure && (

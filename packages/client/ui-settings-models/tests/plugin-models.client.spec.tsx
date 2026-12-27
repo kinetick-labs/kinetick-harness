@@ -18,7 +18,7 @@ const catalog: ModelCatalog = {
   default: { provider: 'p', model: 'm' }, groups: [], failures: [], routableProviders: [],
   auxiliarySlots: [
     { id: 'timeline-report', settingsNs: 'auxiliary-model-timeline-report', rowId: 'timeline', label: 'Reports', defaultModel: 'auxiliary', defaultEffort: 'inherit', notice: 'history' },
-    { id: 'session-title', settingsNs: 'auxiliary-model-session-title', label: 'Titles', defaultModel: 'auxiliary', defaultEffort: 'lowest', notice: 'sessionLog' },
+    { id: 'session-title', settingsNs: 'auxiliary-model-session-title', label: 'Titles', defaultModel: 'auxiliary', defaultEffort: 'lowest' },
   ],
 }
 
@@ -152,6 +152,5 @@ it('shows the active task’s data or permission notice on its plugin page', () 
   expect(screen.getByText(en.reviewPermission)).toBeTruthy()
   expect(screen.queryByText(en.timelinePrivacy)).toBeNull()
   pageView.rerender(<PluginModels {...props} view="page" taskId="session-title" />)
-  expect(screen.getByText(en.titlePrivacy)).toBeTruthy()
   expect(screen.queryByText(en.reviewPermission)).toBeNull()
 })
