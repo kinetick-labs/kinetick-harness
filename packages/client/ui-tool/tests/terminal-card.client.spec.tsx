@@ -599,7 +599,7 @@ describe('chat row terminal body', () => {
       content: [{ type: 'text', text: 'boom\n[exit code: 2]' }],
     }))} toolName="pwsh" />)
     expect(view.container.querySelector('[data-state]')?.getAttribute('data-state')).toBe('error')
-    expect(view.getByText('Exit code 2').previousElementSibling?.textContent).toBe('Get-ChildItem')
+    expect(view.getByText('exit code 2').previousElementSibling?.textContent).toBe('Get-ChildItem')
     toggleRow(view)
     expect(view.container.querySelector('[data-terminal]')).not.toBeNull()
     expect(view.getByText('boom', RAW)).toBeTruthy()
@@ -672,7 +672,7 @@ describe('BashRow terminal card', () => {
   it.each([
     [ARGS, 'List files'],
     [JSON.stringify({ command: 'ls -la' }), 'ls -la'],
-  ])('shows a failing exit status next to the summary for %s', (argsRaw, _summary) => {
+  ])('shows a failing exit status next to the summary for %s', (argsRaw, summary) => {
     const view = render(<BashRow {...rowProps(settled({
       call: { name: 'bash', argsRaw }, meta: { cwd: '/work' },
       content: [{ type: 'text', text: 'boom\n[exit code: 2]' }],
@@ -680,7 +680,7 @@ describe('BashRow terminal card', () => {
     expect(view.container.querySelector('[data-variant="bash"]')?.getAttribute('data-state')).toBe('error')
     expect(view.container.querySelector('[class*="_errorSummary_"]')).toBeNull()
     expect(view.getByText('exit code 2')).toBeTruthy()
-    expect(view.getByText('List files')).toBeTruthy()
+    expect(view.getByText(summary)).toBeTruthy()
     fireEvent.keyDown(view.getByRole('button'), { key: 'Enter' })
     expect(view.getAllByText('exit code 2')).toHaveLength(2)
     expect(view.getByText('boom', RAW)).toBeTruthy()
