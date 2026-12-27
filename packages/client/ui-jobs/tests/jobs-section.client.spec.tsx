@@ -74,7 +74,7 @@ describe('jobActivities', () => {
       status: 'running',
       weight: undefined,
       action: { kind: 'expand' },
-      details: { title: 'workflow job', statusText: en['status.running'], usage: undefined },
+      details: { title: 'deploy job', statusText: en['status.running'], usage: undefined },
     })
     expect(rows[4]).toMatchObject({
       id: 'j2a',

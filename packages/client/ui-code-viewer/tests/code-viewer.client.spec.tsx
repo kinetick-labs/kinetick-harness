@@ -170,7 +170,7 @@ describe('LazyCodeViewer', () => {
     expect(view.getByRole('button', { name: 'Next' })).toBeTruthy()
     const zhRegex = view.getByRole('button', { name: 'Regular expression', pressed: true })
     expect(zhRegex).toBeTruthy()
-    expect(view.getByText('Item 1 of 1')).toBeTruthy()
+    expect(view.getByText('1 of 1')).toBeTruthy()
     expect(getSearchQuery(editor(view.container).state).search).toBe('alpha|beta')
 
     // Focus inside a find-panel control is restored to its localized counterpart across a locale switch.
