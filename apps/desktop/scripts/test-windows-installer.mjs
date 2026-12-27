@@ -138,7 +138,7 @@ SectionEnd
     const strings = join(languageOutput, 'strings.nsh')
     await writeFile(strings, renderInstallerStrings([locale]), 'utf8')
     const include = join(languageOutput, 'include.nsh')
-    await writeFile(include, `!define KH_COMMAND_MUTEX "Local\\DSHUninstallTests-${guid}"\n!define KH_COMMAND_ENVIRONMENT_KEY "Software\\DSHUninstallTests\\${guid}\\CommandEnvironment"\n!define KH_COMMAND_OWNER_KEY "Software\\DSHUninstallTests\\${guid}\\CommandOwner"\n!define KH_PROTOCOL_KEY "Software\\Classes\\kh-test-${guid}"\n!define INSTALLER_BUILD_DIR "${join(output, 'ui')}"\n!define INSTALLER_STRINGS_FILE "${strings}"\n!include "${join(appRoot, 'scripts', 'installer.nsh')}"\n`)
+    await writeFile(include, `!define KH_COMMAND_MUTEX "Local\\KHUninstallTests-${guid}"\n!define KH_COMMAND_ENVIRONMENT_KEY "Software\\KHUninstallTests\\${guid}\\CommandEnvironment"\n!define KH_COMMAND_OWNER_KEY "Software\\KHUninstallTests\\${guid}\\CommandOwner"\n!define KH_PROTOCOL_KEY "Software\\Classes\\kh-test-${guid}"\n!define INSTALLER_BUILD_DIR "${join(output, 'ui')}"\n!define INSTALLER_STRINGS_FILE "${strings}"\n!include "${join(appRoot, 'scripts', 'installer.nsh')}"\n`)
     await build({ projectDir: appRoot, prepackaged: payload, targets: Platform.WINDOWS.createTarget(['nsis'], Arch[arch]), publish: 'never',
       config: { ...config, productName, extraMetadata: { ...config.extraMetadata, name: packageName },
         artifactName: 'installer-test.exe', directories: { output: languageOutput },

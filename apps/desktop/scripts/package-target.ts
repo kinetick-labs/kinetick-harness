@@ -536,14 +536,14 @@ export async function packageTarget(
       ...(invocation.unsigned
         ? ['exec', 'tsx', 'apps/desktop/scripts/pack-local-packages.ts']
         : ['run', 'release:pack', '--family', 'kh']),
-      '--out', buildPaths.packedDsh, ...packArguments,
+      '--out', buildPaths.packedKh, ...packArguments,
     ], buildEnv, REPOSITORY_ROOT)
     await executePreparation([
       '--dir',
       'apps/desktop-host',
       'pack',
       '--pack-destination',
-      buildPaths.packedDsh,
+      buildPaths.packedKh,
     ], buildEnv, REPOSITORY_ROOT)
     await executePreparation(['run', 'release:pack', '--family', 'vendor', '--out', buildPaths.packedVendor, ...packArguments], buildEnv, REPOSITORY_ROOT)
     rmSync(buildPaths.packedLandlock, { recursive: true, force: true })

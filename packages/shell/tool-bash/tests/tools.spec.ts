@@ -1374,7 +1374,7 @@ describe('tool-owned UI presentation (presentCall / presentResult)', () => {
 })
 
 describe('the model-facing bash tool builds its request from named args only (no {...args} forward)', () => {
-  const recordingDshHome = join(spillDir, 'kh-home')
+  const recordingKhHome = join(spillDir, 'kh-home')
 
   /**
    * Records every {@link ShellExecRequest} the consumer hands to `resolve()`, so a
@@ -1433,7 +1433,7 @@ describe('the model-facing bash tool builds its request from named args only (no
     await ctx.plugin(AgentRegistry)
     await ctx.plugin(LocalJobRegistry)
     await ctx.plugin(ToolJobs)
-    await ctx.plugin(BashEnvPlugin, { khHome: recordingDshHome })
+    await ctx.plugin(BashEnvPlugin, { khHome: recordingKhHome })
     await ctx.plugin(RecordingBashExecutor)
     await ctx.plugin(ToolBash)
     return { ctx, bash: ctx.shell as RecordingBashExecutor }
@@ -1459,7 +1459,7 @@ describe('the model-facing bash tool builds its request from named args only (no
     })
 
     expect(bash.requests[0]?.khEnv).toEqual({
-      KH_HOME: recordingDshHome,
+      KH_HOME: recordingKhHome,
       KH_NODE_EXECUTABLE: process.execPath,
       KH_SESSION_ID: 'request-fg',
       KH_SHELL: '1',
@@ -1486,7 +1486,7 @@ describe('the model-facing bash tool builds its request from named args only (no
 
     expect(bash.requests[0]?.env).toBeUndefined()
     expect(bash.requests[0]?.khEnv).toEqual({
-      KH_HOME: recordingDshHome,
+      KH_HOME: recordingKhHome,
       KH_NODE_EXECUTABLE: process.execPath,
       KH_SESSION_ID: 'request-bg',
       KH_SHELL: '1',
@@ -1510,13 +1510,13 @@ describe('the model-facing bash tool builds its request from named args only (no
 
     expect(bash.requests.map(request => request.khEnv)).toEqual([
       {
-        KH_HOME: recordingDshHome,
+        KH_HOME: recordingKhHome,
         KH_NODE_EXECUTABLE: process.execPath,
         KH_SESSION_ID: 'request-parent',
         KH_SHELL: '1',
       },
       {
-        KH_HOME: recordingDshHome,
+        KH_HOME: recordingKhHome,
         KH_NODE_EXECUTABLE: process.execPath,
         KH_SESSION_ID: 'request-child',
         KH_SHELL: '1',

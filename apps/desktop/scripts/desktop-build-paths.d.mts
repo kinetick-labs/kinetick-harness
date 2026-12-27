@@ -15,7 +15,6 @@ export interface DesktopTargetBuildPaths {
   readonly khPnpm: string
   readonly electron: string
   readonly packedKh: string
-  readonly packedDsh: string
   readonly packedVendor: string
   readonly packedLandlock: string
   readonly downloads: string
