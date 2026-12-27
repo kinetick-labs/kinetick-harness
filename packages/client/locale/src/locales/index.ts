@@ -1,9 +1,3 @@
-/** Common-namespace dictionaries. English defines the keys; every shipped language is checked against them by TypeScript. */
+/** English common-namespace dictionary. */
 export { en } from './en.ts'
-export { ja } from './ja.ts'
-export { es } from './es.ts'
-export { fr } from './fr.ts'
-export { de } from './de.ts'
-export { ru } from './ru.ts'
-export { pt } from './pt.ts'
 export type { CommonKey } from './en.ts'

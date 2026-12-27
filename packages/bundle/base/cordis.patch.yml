@@ -63,6 +63,8 @@
 
     - id: auxiliary-model
       name: '@kinetick-labs/kh-auxiliary-model'
+      config:
+        candidates: []
 
     - id: auxiliary-model-session-title
       name: '@kinetick-labs/kh-auxiliary-model/slot'

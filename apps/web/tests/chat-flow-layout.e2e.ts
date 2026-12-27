@@ -16,7 +16,7 @@ it.each(['turn-tail-actions', 'goal-multi-turn-actions', 'present'] as const)(
       await writeFile(join(scaffold.workspaceCwd, 'Instructions.txt'), 'DELIVERED_NOTE\n')
     }
     const fixture = await selectedSessionFixture(fileURLToPath(
-      new URL(`../../../snapshots/web/${scenario}/session.v3.jsonl`, import.meta.url),
+      new URL(`../../../snapshots/web/${scenario}/session.v4.jsonl`, import.meta.url),
     ))
     await seedSession(scaffold, await readFile(fixture, 'utf8'), `flow-layout-${scenario}`)
     const browser = await chromium.launch()

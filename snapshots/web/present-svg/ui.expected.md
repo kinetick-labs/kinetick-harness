@@ -1,4 +1,4 @@
-- text: Simply draw an SVG representing the von Neumann architecture, save as von-neumann.svg {{clock}}
+- text: simple drawingMonone SVG Represent von Neumann architecture, SaveFor von-neumann.svg {{clock}}
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}" [expanded]
@@ -6,37 +6,37 @@
 - button "Context injection runtime-context"
 - button "Context injection skill-catalog"
 - button "Context injection time-context"
-- button "Thinking The user wants a simple SVG diagram of the von Neumann architecture, saved as von-neumann.svg. Let me create a clean SVG showing CPU (control unit, ALU), memory, input, and output with bidirectional data/control buses."
-- paragraph: I will Create a von Neumann architecture SVG diagram.
-- button "Wrote files and CallsTool" [expanded]
+- button "Think The user wants a simple SVG diagram of the von Neumann architecture, saved as von-neumann.svg. Let me create a clean SVG showing CPU (control unit, ALU), memory, input, and output with bidirectional data/control buses."
+- paragraph: I'll comeCreateMonvon Neumann architecture SVG Diagram.
+- button "Wrote files and called tools" [expanded]
 - button "Write von-neumann.svg 6KB +83 -0":
   - text: Write
   - button "von-neumann.svg"
   - text: 6KB +83 -0
-- button "Thinking The file is created. Let me present it as a deliverable."
+- button "Think The file is created. Let me present it as a deliverable."
 - button "Present files Delivered von-neumann.svg"
 - paragraph:
   - text: Create
   - code:
-    - button "Open in sidebar {{cwd}}/workspace/von-neumann.svg": von-neumann.svg
-  - text: , a compact von Neumann architecture diagram, including:
+    - button "Open {{cwd}}/workspace/von-neumann.svg in sidebar": von-neumann.svg
+  - text: ", MononeCompactvon Neumann architecture diagram, including:"
 - list:
   - listitem:
-    - strong: CPU (Central Processing Unit)
-    - text: : contains control unit CU, arithmetic logic unit ALU and register set
+    - strong: CPU（Mediumcentral processing unit)
+    - text: ": includes control unit CUand arithmetic logic unit ALU and register group"
   - listitem:
-    - strong: Internal Memory
-    - text: Annotate "Commands and Data stored in Mon" (stored program concept)
+    - strong: Internal storage Memory
+    - text: ": annotated\"CommandsandDataUnifiedMonStore\"(stored program concept)"
   - listitem:
-    - strong: Input device / Output device
-    - text: : use green and pink to distinguish data flow directions
+    - strong: Input device / OutputDevice
+    - text: ：Minutedon't use green and pink to indicateDataflow direction
   - listitem:
-    - strong: Bus connection
-    - text: : address bus between CPU and memory, and data/control lines between CPU and I/O devices, with arrows indicating data flow direction
-- paragraph: Below are Mon lines of core idea Instructions: Commands and Data are stored uniformly in Binary in storage Medium. Open the SVG file in Browser to Inspect.
-- button "Inspect changes to von-neumann.svg": Edit von-neumann.svg +83 -0
+    - strong: bus connection
+    - text: ：CPU address bus with memory, and CPU and I/O Between devicesData/Control line, arrows indicateDataflow direction
+- paragraph: attached belowMonlinescore ideaInstructions：CommandsandDataviaBinaryUnifiedMonStored in memoryMedium. UseBrowserOpenThat SVG fileCanInspect。
+- button "View changes to von-neumann.svg": Edited von-neumann.svg +83 -0
 - text: This Host has no desktop available to open files or folders in external apps. Files can still be previewed in the sidebar.
-- button "Preview in sidebar {{cwd}}/workspace/von-neumann.svg"
+- button "Preview {{cwd}}/workspace/von-neumann.svg in sidebar"
 - text: von-neumann.svg Von Neumann architecture diagram SVG
 - button "Copy"
 - button "Good response"

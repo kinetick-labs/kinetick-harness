@@ -42,11 +42,27 @@ function row(ctx: Context, taskId: string, config: object = {}) {
 
 const task = { id: 'summary', label: 'Summary', defaultModel: 'auxiliary', defaultEffort: 'inherit' } as const
 const chat = { provider: 'chat-provider', model: 'chat-model' }
+const automaticCandidates = [
+  { provider: 'deepseek-account', model: 'deepseek-flash' },
+  { provider: 'deepseek-official', model: 'deepseek-flash' },
+] as const
 const summaryTask = { ...task, settingsNs: 'auxiliary-model-summary' }
 
 describe('auxiliary model selection', () => {
+  it('defaults Automatic to the primary model without provider candidates', async () => {
+    const { ctx, slot } = await fixture()
+    const lookup = vi.spyOn(ctx.llm, 'isModelInCatalog')
+    const catalog = new Map<string, { id: string }[] | null>([
+      ['deepseek-account', [{ id: 'deepseek-flash' }]],
+      ['deepseek-official', [{ id: 'deepseek-flash' }]],
+    ])
+    expect(ctx.auxiliaryModel.previewAutomatic(catalog)).toBe('primary')
+    expect((await slot.resolve(chat)).route).toEqual(chat)
+    expect(lookup).not.toHaveBeenCalled()
+  })
+
   it('prefers advertised account Flash regardless of provider registration order', async () => {
-    const { slot, register } = await fixture()
+    const { slot, register } = await fixture({ candidates: automaticCandidates })
     const official = register('deepseek-official', ['deepseek-flash'])
     register('deepseek-account', ['deepseek-flash'])
     const listing = vi.spyOn(official, 'listModels')
@@ -55,14 +71,14 @@ describe('auxiliary model selection', () => {
   })
 
   it('uses API-key Flash when the account has no advertised Flash alias', async () => {
-    const { slot, register } = await fixture()
+    const { slot, register } = await fixture({ candidates: automaticCandidates })
     register('deepseek-account', ['deepseek-v4-flash', 'deepseek-v4-pro'])
     register('deepseek-official', ['deepseek-flash'])
     expect((await slot.resolve(chat)).route).toMatchObject({ provider: 'deepseek-official', model: 'deepseek-flash' })
   })
 
   it('uses the supplied chat route when official catalogs contain no Flash alias', async () => {
-    const { slot, register } = await fixture()
+    const { slot, register } = await fixture({ candidates: automaticCandidates })
     register('deepseek-account', [])
     register('deepseek-official', ['deepseek-v4-flash'])
     register(chat.provider, [chat.model])
@@ -70,7 +86,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('returns only the route and leaves capability preparation to the caller', async () => {
-    const { slot, register } = await fixture()
+    const { slot, register } = await fixture({ candidates: automaticCandidates })
     const adapter = register(chat.provider, [chat.model])
     const lookup = vi.spyOn(adapter, 'resolveModel')
     const fallback = { ...chat, maxTokens: 8 }
@@ -79,15 +95,15 @@ describe('auxiliary model selection', () => {
   })
 
   it('reports missing configuration when neither an official candidate nor a chat route exists', async () => {
-    const { slot } = await fixture()
+    const { slot } = await fixture({ candidates: automaticCandidates })
     await expect(slot.resolve()).rejects.toMatchObject({ name: 'AuxiliaryModelError', code: 'AUXILIARY_MODEL_UNAVAILABLE' })
   })
 
   it('reads conversation history only for a route that needs it', async () => {
-    const { slot, register, live } = await fixture({ model: chat })
+    const { slot, register, live } = await fixture({ model: chat, candidates: automaticCandidates })
     const read = vi.fn(async () => chat)
     expect((await slot.resolve(read)).route).toEqual(chat)
-    await live.replace({})
+    await live.replace({ candidates: automaticCandidates })
     expect(read).not.toHaveBeenCalled()
     expect((await slot.resolve(read)).route).toEqual(chat)
     register('deepseek-account', ['deepseek-flash'])
@@ -99,7 +115,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('shares a pending Flash lookup without reusing a settled listing', async () => {
-    const { ctx, slot } = await fixture()
+    const { ctx, slot } = await fixture({ candidates: automaticCandidates })
     const listing = vi.spyOn(ctx.llm, 'isModelInCatalog').mockResolvedValue(true)
     const caller = new AbortController()
     const first = slot.resolve(chat, caller.signal)
@@ -113,7 +129,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('starts a new discovery after an adapter change while earlier callers finish', async () => {
-    const { ctx, slot, register } = await fixture()
+    const { ctx, slot, register } = await fixture({ candidates: automaticCandidates })
     const first = Promise.withResolvers<boolean>()
     onTestFinished(() => { first.resolve(true) })
     const lookup = vi.spyOn(ctx.llm, 'isModelInCatalog').mockReturnValueOnce(first.promise).mockResolvedValue(true)
@@ -126,7 +142,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('propagates discovery errors without trying the API-key or chat route', async () => {
-    const { slot, register } = await fixture()
+    const { slot, register } = await fixture({ candidates: automaticCandidates })
     const account = register('deepseek-account', ['deepseek-flash'])
     const official = register('deepseek-official', ['deepseek-flash'])
     vi.spyOn(account, 'listModels').mockRejectedValue(new LlmError('catalog unavailable', 'SERVER'))
@@ -149,7 +165,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('keeps an in-flight selection stable and applies live changes to the next call', async () => {
-    const { slot, register, live } = await fixture()
+    const { slot, register, live } = await fixture({ candidates: automaticCandidates })
     const account = register('deepseek-account', [])
     register(chat.provider, [chat.model])
     const entered = Promise.withResolvers<undefined>()
@@ -166,7 +182,7 @@ describe('auxiliary model selection', () => {
     })
     await entered.promise
     fallback.model = 'changed'
-    await live.replace({ model: { provider: chat.provider, model: 'next-model' } })
+    await live.update({ model: { provider: chat.provider, model: 'next-model' } })
     release.resolve([])
     expect((await pending).route).toMatchObject({ provider: chat.provider, model: chat.model })
     expect((await slot.resolve()).route).toMatchObject({ provider: chat.provider, model: 'next-model' })
@@ -174,7 +190,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('honors cancellation before and during discovery', async () => {
-    const { slot, register } = await fixture()
+    const { slot, register } = await fixture({ candidates: automaticCandidates })
     const account = register('deepseek-account', ['deepseek-flash'])
     const controller = new AbortController()
     controller.abort(new Error('cancelled'))
@@ -190,7 +206,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('never starts a second catalog read after the caller cancels at account lookup completion', async () => {
-    const { ctx, slot } = await fixture()
+    const { ctx, slot } = await fixture({ candidates: automaticCandidates })
     const account = Promise.withResolvers<boolean>()
     const controller = new AbortController()
     const lookup = vi.spyOn(ctx.llm, 'isModelInCatalog').mockReturnValueOnce(account.promise).mockResolvedValue(false)
@@ -205,7 +221,7 @@ describe('auxiliary model selection', () => {
   })
 
   it('ends cancellation promptly while retaining ownership of a pending catalog read', async () => {
-    const { slot, register, live } = await fixture()
+    const { slot, register, live } = await fixture({ candidates: automaticCandidates })
     const account = register('deepseek-account', [])
     const entered = Promise.withResolvers<undefined>(), release = Promise.withResolvers<readonly LlmModelInfo[]>()
     onTestFinished(() => { release.resolve([]) })

@@ -411,7 +411,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
     await details.getByRole('button', { name: 'Close details' }).click()
   }, 60_000)
 
-  it.skipIf(MODE === 'record')('keeps trajectory folding and search usable at 390px in every locale', async () => {
+  it.skipIf(MODE === 'record')('keeps trajectory folding and search usable at 390px when unsupported locales are requested', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-trajectory-toolbar-narrow'))
     await ensureSeedOpen(page)
     await page.getByRole('tab', { name: 'Trajectory' }).click()
@@ -421,7 +421,7 @@ describe('web e2e: navigation & panes over a rich seeded session', () => {
       for (const locale of ['en', 'zh', 'ja', 'es', 'fr', 'de', 'ru', 'pt']) {
         await scaffold.ctx.settings.update('locale', { preference: locale })
         await expect.poll(() => page.evaluate(() => document.documentElement.lang))
-          .toBe(locale === 'zh' ? 'zh-CN' : locale)
+          .toBe('en')
         await search.fill('NAVIGATION_OK')
         await page.setViewportSize({ width: 390, height: 844 })
         await expect.poll(() => toolbar.evaluate((element) => {

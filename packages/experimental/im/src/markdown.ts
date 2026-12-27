@@ -142,7 +142,7 @@ function markTracked(
   if (!isElement(value)) return value
   const children = value.children.map(child => markTracked(child, tracked, savedKeys) as Element)
   if (tracked.has(value)) {
-    const marker = `__dsh_im_unclosed_${savedKeys.size}__`
+    const marker = `__kh_im_unclosed_${savedKeys.size}__`
     savedKeys.set(marker, value.key)
     return { type: value.type, attrs: value.attrs, children, key: marker }
   }

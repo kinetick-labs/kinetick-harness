@@ -97,10 +97,7 @@ export class AuxiliaryModel extends Service {
   static Config = z.object({
     model: z.union(['automatic', exact]).default('automatic').volatile(),
     reasoningEffort: reasoningEffort.volatile(),
-    candidates: z.array(exact).default([
-      { provider: 'deepseek-account', model: 'deepseek-flash' },
-      { provider: 'deepseek-official', model: 'deepseek-flash' },
-    ]),
+    candidates: z.array(exact).default([]),
   })
 
   private readonly preferences = new Map<string, () => AuxiliaryTaskPreference>()

@@ -8,7 +8,7 @@ import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, fixt
 import { connectFreshWorkspaceEn, saveFailureShot, startWithSessionPanelHidden, ZH_BROWSER_LOCALE } from './support.ts'
 
 const SNAPSHOT_DIR = fileURLToPath(new URL('../../../snapshots/web/deepseek-messages-chat', import.meta.url))
-const FIXTURE = join(SNAPSHOT_DIR, 'session.v3.jsonl')
+const FIXTURE = join(SNAPSHOT_DIR, 'session.v4.jsonl')
 const MODE = webSnapshotMode()
 
 describe.skipIf(MODE === 'record')('web e2e: Kinetick Messages conversation', () => {
@@ -50,10 +50,10 @@ describe.skipIf(MODE === 'record')('web e2e: Kinetick Messages conversation', ()
     const prompts = fixtureUserPrompts(await readFile(replayFixture, 'utf8'))
     expect(prompts).toHaveLength(1)
     expect(scaffold.ctx.agentDefaultModel.currentSelection()).toEqual({ provider: 'deepseek-messages', model: 'deepseek-v4-flash' })
-    await page.getByRole('button', { name: /^Choose models/ }).click()
+    await page.getByRole('button', { name: /^Select model/ }).click()
     await page.getByRole('menuitem', { name: /Model/ }).click()
     await page.getByRole('group', { name: 'Kinetick', exact: true }).waitFor()
-    await page.getByRole('button', { name: /^Choose models/ }).click()
+    await page.getByRole('button', { name: /^Select model/ }).click()
     const input = page.locator('[data-composer-input]').first()
     const settled = scaffold.whenTurnSettled()
     await input.fill(prompts[0]!)

@@ -16,8 +16,7 @@
 - button "Context injection runtime-context"
 - button "Context injection skill-catalog"
 - button "Context injection time-context"
-- text: Failed
-- 'button "Search Error: Kinetick API error (HTTP 400): unknown fixture query"'
+- button "Search KinetickHarness snapshot search, KinetickHarness multi-query search"
 - paragraph: SEARCH_DONE
 - button "Copy"
 - button "Good response"

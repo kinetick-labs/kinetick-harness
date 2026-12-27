@@ -11,11 +11,11 @@ import { KEYS } from 'eslint-visitor-keys'
 import type * as ESTree from 'estree'
 
 const HELPER_SOURCE: Record<string, string> = {
-  def: 'const __dsh$def=(t,k,get)=>Object.defineProperty(t,k,{enumerable:true,configurable:true,get});',
-  default: 'const __dsh$default=(m)=>(m&&m.__esModule&&Object.prototype.hasOwnProperty.call(m,"default")?m.default:m);',
-  ns: 'const __dsh$ns=(m)=>(m&&m.__esModule?m:Object.assign({},m,{default:m}));',
-  exportAll: 'const __dsh$exportAll=(t,m)=>{for(const k of Object.keys(m))if(k!=="default"&&!(k in t))__dsh$def(t,k,()=>m[k]);};',
-  dynImport: 'const __dsh$dynImport=(s)=>Promise.resolve().then(()=>__dsh$ns(require(s)));',
+  def: 'const __kh$def=(t,k,get)=>Object.defineProperty(t,k,{enumerable:true,configurable:true,get});',
+  default: 'const __kh$default=(m)=>(m&&m.__esModule&&Object.prototype.hasOwnProperty.call(m,"default")?m.default:m);',
+  ns: 'const __kh$ns=(m)=>(m&&m.__esModule?m:Object.assign({},m,{default:m}));',
+  exportAll: 'const __kh$exportAll=(t,m)=>{for(const k of Object.keys(m))if(k!=="default"&&!(k in t))__kh$def(t,k,()=>m[k]);};',
+  dynImport: 'const __kh$dynImport=(s)=>Promise.resolve().then(()=>__kh$ns(require(s)));',
 }
 
 const HELPER_DEPENDENCIES: Record<string, readonly string[]> = {
@@ -73,7 +73,7 @@ interface ImportCandidate {
 }
 
 /** Prefix of the identifiers this transform emits; a module declaring one would capture them. */
-const RESERVED_PREFIX = '__dsh$'
+const RESERVED_PREFIX = '__kh$'
 
 class Transformer {
   private readonly edits: Edit[] = []
@@ -113,12 +113,12 @@ class Transformer {
   private helper(name: string): string {
     for (const dependency of HELPER_DEPENDENCIES[name] ?? []) this.helper(dependency)
     this.helpers.add(name)
-    return `__dsh$${name}`
+    return `__kh$${name}`
   }
 
   private moduleTemp(): string {
     this.modules += 1
-    return `__dsh$m${this.modules}`
+    return `__kh$m${this.modules}`
   }
 
   private alsTemp(): string {
@@ -475,7 +475,7 @@ class Transformer {
         const meta = record.meta as Node
         if (meta.name === 'import') {
           this.moduleSyntax = true
-          this.replace(record.start, record.end, '__dsh$meta')
+          this.replace(record.start, record.end, '__kh$meta')
         }
         break
       }
@@ -661,7 +661,7 @@ class Transformer {
     // Reading an exported import can register the default helper, so the
     // getters are built before the helper sources are emitted.
     const getters = this.bindings.map(({ exported, local }) =>
-      `__dsh$def(exports,${JSON.stringify(exported)},()=>${this.bindingAccess(local)});`)
+      `__kh$def(exports,${JSON.stringify(exported)},()=>${this.bindingAccess(local)});`)
     if (this.bindings.length > 0) this.helper('def')
     for (const [name, source] of Object.entries(HELPER_SOURCE)) {
       if (this.helpers.has(name)) prologue.push(source)

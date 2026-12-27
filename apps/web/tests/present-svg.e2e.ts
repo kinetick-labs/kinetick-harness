@@ -13,7 +13,7 @@ import { assertFinalWorkspaceSnapshot, captureExpandedTurnProcessAria, compareOr
 import { connectFreshWorkspaceEn, ZH_BROWSER_LOCALE } from './support.ts'
 
 const DIR = fileURLToPath(new URL('../../../snapshots/web/present-svg', import.meta.url))
-const FIXTURE = join(DIR, 'session.v3.jsonl')
+const FIXTURE = join(DIR, 'session.v4.jsonl')
 const MODE = webSnapshotMode()
 const RECORD_PROMPT = 'simple drawingMonone SVG Represent von Neumann architecture,SaveFor von-neumann.svg, and provide independentfileCard, convenientOpen。'
 const FILE = 'von-neumann.svg'
@@ -169,7 +169,7 @@ describe('web e2e: requested SVG is explicitly delivered', () => {
     // Changed-file cards wait for a separate summary request after the presentation events arrive.
     await changes.waitFor({ state: 'visible' })
     expect(await changes.count()).toBe(1)
-    expect(await changes.getByText(`Edit ${FILE}`, { exact: true }).count()).toBe(1)
+    expect(await changes.getByText(`Edited ${FILE}`, { exact: true }).count()).toBe(1)
     expect(await changes.getByRole('list').count()).toBe(0)
     expect(await changes.locator('svg').evaluate(icon => icon.innerHTML))
       .toBe(await card.locator('svg').evaluate(icon => icon.innerHTML))
@@ -214,7 +214,7 @@ describe('web e2e: requested SVG is explicitly delivered', () => {
   })
 
   it('opens the single edited file from its compact card', async () => {
-    await page.locator('[data-changed-files]').getByRole('button', { name: `Inspect ${FILE} change` }).click()
+    await page.locator('[data-changed-files]').getByRole('button', { name: `View changes to ${FILE}` }).click()
     const review = page.locator('[data-changes-review]')
     await review.waitFor({ state: 'visible' })
     expect(await review.getByRole('button', { name: 'Choose the file to review' }).innerText()).toContain(FILE)

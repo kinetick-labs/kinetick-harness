@@ -65,7 +65,8 @@ const run = promisify(execFile)
  */
 const GH = `#!/usr/bin/env node
 import {appendFileSync, existsSync, readFileSync, writeFileSync} from 'node:fs'
-import {join} from 'node:path'
+import {dirname, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 const args = process.argv.slice(2)
 const here = dirname(fileURLToPath(import.meta.url))
 appendFileSync(join(here, 'calls.jsonl'), JSON.stringify(args) + '\\n')

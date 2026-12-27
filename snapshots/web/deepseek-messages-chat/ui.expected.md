@@ -1,5 +1,5 @@
 - banner:
-  - navigation "Session hierarchy": Only Reply MESSAGES_WEB_READY, no Calls
+  - navigation "Session hierarchy": onlyReply MESSAGES_WEB_READY, notCallsTo
   - text: Standard mode
   - button "Session panel"
   - button "More actions"
@@ -8,7 +8,7 @@
     - tab "Chat" [selected]
     - tab "Trajectory"
   - button "More conversation views"
-- text: Only Reply MESSAGES_WEB_READY, not CallsTool. {{clock}}
+- text: onlyReply MESSAGES_WEB_READY, notCallsTool。 {{clock}}
 - button "Copy"
 - status: Completed
 - button "Completed in {{duration}}"
@@ -21,9 +21,9 @@
 - text: {{clock}}
 - textbox "Message or run a task, / commands, @ files or sessions"
 - button "Add files or run commands"
-- button "Access mode, current: Workspace write": Workspace write
-- button "Choose model, current: Kinetick-V4-Flash, Reasoning level: high": Kinetick-V4-Flash high
+- 'button "Access mode, current: Workspace Write"': Workspace Write
+- button "Select model, current Kinetick-V4-Flash, reasoning effort high": Kinetick-V4-Flash high
 - button "Send message" [disabled]
-- button "1 round 1 iterations · {{throughput}} tok/s"
+- button "1 turns 1 steps · {{throughput}} tok/s": 1 turns 1 steps{{throughput}} tok/s
 - button "8.2K tok · Cache hit 16%": 8.2K tokCache hit 16%
-- button "of context used 1%": 1%
+- button "1% of context used": 1%
