@@ -1,5 +1,5 @@
 // Geometry checks for the standalone bottom-rim automation hint pill.
-using DeepSeek.Cua.Animations;
+using Kinetick.Cua.Animations;
 
 internal static class HintChecks
 {

@@ -14,7 +14,7 @@ using Rectangle = System.Windows.Shapes.Rectangle;
 using Size = System.Windows.Size;
 using VerticalAlignment = System.Windows.VerticalAlignment;
 
-namespace DeepSeek.Cua.Animations;
+namespace Kinetick.Cua.Animations;
 
 /// Standalone borderless diagonal-sheen pill floating above the bottom window rim (cobalt while automating,
 /// cool mist gray while paused). Driven by `HintPresence` (the running pill hides after 10 s while the border remains;

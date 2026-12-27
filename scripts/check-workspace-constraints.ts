@@ -208,7 +208,7 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-experimental-subagent-oar': ['LICENSE-OAR'],
   // CUA publishes its client API and attributed native source for local macOS builds, and the rules its skill loads.
   '@kinetick-labs/kh-cua': ['lib/remote-types.js', 'lib/api.js', 'lib/bridge.js', 'lib/native-client.js', 'lib/protocol.js', 'lib/config.js', 'lib/native-schema.js', 'lib/native-build.js', 'lib/guidance.js', 'lib/runtime-group.js', 'assets'],
-  '@kinetick-labs/kh-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/KHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/README.zh.md', 'native/protocol.schema.json'],
+  '@kinetick-labs/kh-cua-macos': ['native/bin', 'cua-helper.json', 'native/Package.swift', 'native/Info.plist', 'native/KHComputerUse.icns', 'native/build_app.py', 'native/Sources', 'native/tests/swift', 'native/tests/test_swift.py', 'native/LICENSE.cua-driver', 'native/LICENSE.computer-use-icon', 'native/upstream.json', 'native/README.md', 'native/protocol.schema.json'],
   '@kinetick-labs/kh-cua-windows': ['native/bin'],
   '@kinetick-labs/kh-app-cast': ['native/macos', 'native/windows', 'native/build.mjs'],
   // The animator builds from these sources; SwiftPM reads the test target that Package.swift names.
