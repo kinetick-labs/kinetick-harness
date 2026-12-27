@@ -46,6 +46,12 @@
   config:
     searchApiKeyEnv: KH_SNAPSHOT_UNSET_SEARCH_KEY
 
+- id: web
+  config:
+    searchProvider: deepseek-official
+    fetchProvider: http
+
 - id: web-search-deepseek
+  disabled: false
   config:
     apiKeyEnv: KH_SNAPSHOT_UNSET_SEARCH_KEY
