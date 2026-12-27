@@ -2080,9 +2080,7 @@ it.each(['before', 'after'] as const)('completes an Official toggle once when in
     await refresh
   }
   await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-  expect(track.mock.calls.filter(([event]) => event === 'plugin_toggle')).toEqual([['plugin_toggle', {
-    plugin_name: CATALOG.name, plugin_type: 'bundle', is_enabled: true, is_builtin: false,
-  }]])
+  expect(track).not.toHaveBeenCalled()
   await controller.load()
   expect(plugins.installBundle).toHaveBeenCalledOnce()
 })
@@ -2120,8 +2118,8 @@ it('refreshes inventory before publishing done on install settlement and drops s
   await Promise.resolve()
   await Promise.resolve()
   expect(second.state()).toBe(snapshotBeforeDispose)
-  expect(second.track.mock.calls.filter(([event]) => event === 'plugin_toggle')).toEqual([])
-  expect(track.mock.calls.filter(([event]) => event === 'plugin_toggle')).toHaveLength(1)
+  expect(second.track).not.toHaveBeenCalled()
+  expect(track).not.toHaveBeenCalled()
 })
 
 it.each([true, false])('updates an Official entry with enabled=%s by removing it, then using the same exact installer', async (enabled) => {

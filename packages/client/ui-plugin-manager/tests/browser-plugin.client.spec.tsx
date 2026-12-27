@@ -414,6 +414,7 @@ describe('ui-plugin-manager browser plugin', () => {
     expect(face.resolveText(text)).toBe('Local tools')
     b.locale.setLocale('en')
     expect(face.resolveText(text)).toBe('Local tools')
+    if (!b.locale.getLocale().locales.some(l => l.id === 'zh')) b.locale.addLanguage({ id: 'zh', label: 'Chinese', fallback: 'en' })
     b.locale.setLocale('zh')
     expect(face.hooks.configLedger.getSnapshot()).toEqual({
       items: [], itemControls: new Set(), bundles: new Set(), rows: new Set(), sections: [],

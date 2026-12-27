@@ -1286,7 +1286,7 @@ describe('PluginManagerPage', () => {
       expect(retry).toHaveProperty('disabled', false)
       expect(retry.querySelector('[data-state="ongoing"]')).toBeNull()
     }
-    expect(actions.refresh).toHaveBeenCalledTimes(2)
+    expect(actions.refresh).toHaveBeenCalledTimes(1)
   })
 
   it.each(['before', 'after'] as const)('keeps the refresh toast when navigation leaves %s the failure arrives', (navigation) => {
@@ -1753,23 +1753,18 @@ describe('PluginManagerPage', () => {
       meta: { title: { en: 'English title' }, description: { en: '' } },
       title: 'English title', description: undefined,
     },
-  ])('resolves bundle $field independently and hides empty descriptions on cards and details', ({ meta, title, description }) => {
+  ])('resolves bundle $field independently and hides empty descriptions on sidebar rows and details', ({ meta, title, description }) => {
     const { setLanguage } = renderTab({ packages: [pkg({ name: '@acme/kh-sidebar', meta })] })
     setLanguage(en)
-    const card = screen.getByRole('button', { name: en.openDetail.replace('{name}', title) })
-    expect(card.textContent).toBe(title)
-    if (description === undefined) {
-      expect(card.getAttribute('aria-describedby')).toBeNull()
-    } else {
-      expect(screen.getByText(description)).toBeTruthy()
-      expect(document.getElementById(card.getAttribute('aria-describedby')!)?.textContent).toBe(description)
-    }
-    fireEvent.click(card)
-    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe(title)
+    const row = within(document.querySelector('[data-mine-group="installed"]') as HTMLElement).getByRole('button', { name: title })
+    expect(row.textContent).toBe(title)
+    fireEvent.click(row)
+    const detail = document.querySelector('[data-plugin-detail="@acme/kh-sidebar"]') as HTMLElement
+    expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe(title)
     if (description === undefined) {
       expect(screen.queryByText('No description.')).toBeNull()
     } else {
-      expect(screen.getByText(description)).toBeTruthy()
+      expect(within(detail).getByText(description)).toBeTruthy()
     }
   })
 
@@ -1813,14 +1808,14 @@ describe('PluginManagerPage', () => {
   it('shows a row id only once when it is the localized title in lists and configuration pages', () => {
     const moduleName = '@acme/kh-sidebar/navigation'
     const { setLanguage } = renderTab(
-      { packages: [pkg({ rows: [row({ moduleName, meta: { title: { en: 'Sidebar component' } } })] })] },
+      { packages: [pkg({ rows: [row({ moduleName, meta: { title: { en: 'sidebar' } } })] })] },
       { rows: new Set(['kh-better-sidebar#sidebar']) },
       { 'plugins.row.config:kh-better-sidebar#sidebar': view => view === 'page' ? <form aria-label="sidebar settings" /> : null },
     )
     fireEvent.click(screen.getByRole('button', { name: 'kh-better-sidebar' }))
     const listed = document.querySelector('[data-plugin-row="include:sidebar"]') as HTMLElement
-    expect(within(listed).getByText('Sidebar component')).toBeTruthy()
-    expect(within(listed).getByText('sidebar', { selector: 'code' })).toBeTruthy()
+    expect(within(listed).getByText('sidebar')).toBeTruthy()
+    expect(within(listed).queryByText('sidebar', { selector: 'code' })).toBeNull()
     setLanguage(en)
     expect(within(listed).getAllByText('sidebar')).toHaveLength(1)
     expect(within(listed).queryByText('sidebar', { selector: 'code' })).toBeNull()
@@ -1834,8 +1829,8 @@ describe('PluginManagerPage', () => {
     expect(within(detail).getByText(moduleName, { selector: 'code' })).toBeTruthy()
     expect(within(detail).getByRole('form', { name: 'sidebar settings' })).toBeTruthy()
     setLanguage(en)
-    expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe('Sidebar component')
-    expect(within(detail).getByText('sidebar', { selector: 'code' })).toBeTruthy()
+    expect(within(detail).getByRole('heading', { level: 3 }).textContent).toBe('sidebar')
+    expect(within(detail).queryByText('sidebar', { selector: 'code' })).toBeNull()
   })
 
   it('translates row text, searches every declared language and technical identities, and keeps configuration keys unchanged', () => {
@@ -1857,7 +1852,7 @@ describe('PluginManagerPage', () => {
       { rows: new Set(['kh-better-sidebar#sidebar']) },
       { 'plugins.row.config:kh-better-sidebar#sidebar': view => view === 'summary' ? 'Config summary' : <form aria-label="row settings" /> },
     )
-    fireEvent.click(screen.getByRole('button', { name: en.openDetail.replace('{name}', 'Personal tools') }))
+    fireEvent.click(screen.getByRole('button', { name: 'Personal tools' }))
     setLanguage(en)
     const search = screen.getByRole('searchbox', { name: en.partsFilter })
     for (const query of ['Sidebar component', 'Sidebar navigation', 'sidebar', '@acme/kh-sidebar-widget']) {
@@ -3414,8 +3409,8 @@ describe('PluginManagerPage', () => {
       expect(screen.queryByRole('button', { name: dict.installCancel })).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: dict.installEditAria }))
     }
-    expect(actions.reconcileInstall).toHaveBeenCalledTimes(2)
-    expect(actions.cancelInstall).toHaveBeenCalledTimes(2)
+    expect(actions.reconcileInstall).toHaveBeenCalledTimes(1)
+    expect(actions.cancelInstall).toHaveBeenCalledTimes(1)
   })
 
   it('opens a saved diagnostic from the toast and omits details for empty diagnostics', async () => {
@@ -3797,7 +3792,7 @@ describe('My Plugins workspace layout, tabs, mobile navigation, and batch update
     expect(artwork?.getAttribute('data-color-scheme')).toBe('dark')
     b.setLanguage(en)
     expect(screen.getByText('Manage and configure your plugins')).toBeTruthy()
-    expect(screen.getByText('Configure official plugins here and install and manage other plugins')).toBeTruthy()
+    expect(screen.getByText(en.mineSelectHint)).toBeTruthy()
     b.setLanguage(en)
     b.hidePage()
     b.showPage()
