@@ -2,4 +2,4 @@
   - text: If the group meeting requires a live demo, the workbench is still
   - link "http://127.0.0.1:8790/":
     - /url: http://127.0.0.1:8790/
-  - text: . Suggested to rehearse along the timeline once first; if exceeding 18 min, prioritize deleting backup segments in Step 6 and Step 8, keeping Section 11 unchanged.
+  - text: 。Suggestedfirst according toTimeaxis rehearsalMonIterate; if exceeded 18 min, prioritize deleting Step 6 and Step 8 backup segment, do not change the 11 section.

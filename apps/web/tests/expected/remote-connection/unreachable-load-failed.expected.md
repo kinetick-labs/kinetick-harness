@@ -3,7 +3,7 @@
   - region "Access address":
     - heading "Access address" [level=3]
     - alert: Could not load remote connection settings. Try again.
-    - button "Retry"
+    - button "Try again"
     - code: {{current-origin}}
     - button "Copy link" [disabled]
   - region "Pairing requests":

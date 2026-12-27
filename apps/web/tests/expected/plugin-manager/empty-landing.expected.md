@@ -1,7 +1,7 @@
 # Plugin workspace landing
 
 Manage and configure your plugins
-Configure official plugins; install and manage other plugins here.
+Configure official plugins here and install and manage other plugins
 
 light 1280px: 120px artwork; 12px / 8px gaps; 16px / 14px copy; 8% above center and contained
 light 768px: 120px artwork; 12px / 8px gaps; 16px / 14px copy; 8% above center and contained

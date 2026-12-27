@@ -134,12 +134,8 @@ export function requireBuilt(name: string): unknown {
   return installationRequire(name)
 }
 
-/**
- * Browser language a page must advertise to boot into the product's Chinese
- * surface: with no stored preference the client derives its initial locale
- * from the browser, and Playwright's default browser asks for English.
- */
-export const ZH_BROWSER_LOCALE = 'zh-CN'
+/** Browser locale for scenarios; the shipped client registers English only. */
+export const ZH_BROWSER_LOCALE = 'en-US'
 
 /** Same-day anchor for seeded event times and the Asia/Shanghai browser clock. */
 export const WEB_FIXTURE_TIME = Date.parse('2026-01-15T12:00:00+08:00')
@@ -432,7 +428,7 @@ export async function connectFreshWorkspaceEn(page: Page, root: string, name = '
   mkdirSync(join(root, name), { recursive: true })
   await revealNavigationDrawer(page, 'en')
   await page.getByRole('button', { name: 'Add workspace', exact: true }).click()
-  const dialog = page.getByRole('dialog', { name: 'Select Workspace Directory' })
+  const dialog = page.getByRole('dialog', { name: 'Select folder' })
   await dialog.waitFor({ timeout: 10_000 })
   await dialog.getByRole('button', { name: 'Edit path' }).click()
   const pathInput = dialog.getByRole('textbox', { name: 'Edit path' })

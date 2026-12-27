@@ -7,10 +7,10 @@ Catalog metadata: KH target source and version omitted
   - code: "@kinetick-labs/kh-subagent-codex"
 @kinetick-labs/kh-subagent-codex
 - dialog "Installed":
-  - button "Dismiss"
+  - button "Close"
   - status: Installed
-  - paragraph: Codex Subagent
-  - paragraph: Versions 1.0.0
+  - paragraph: Codex subagent
+  - paragraph: Version 1.0.0
   - paragraph: "@kinetick-labs/kh-subagent-codex@1.0.0"
   - button "Show install details"
   - button "Enable now"
@@ -24,10 +24,10 @@ Catalog metadata: KH target source and version omitted
   - code: "@kinetick-labs/kh-subagent-claude-code"
 @kinetick-labs/kh-subagent-claude-code
 - dialog "Installed":
-  - button "Dismiss"
+  - button "Close"
   - status: Installed
-  - paragraph: Claude Code Subagent
-  - paragraph: Versions 1.0.0
+  - paragraph: Claude Code subagent
+  - paragraph: Version 1.0.0
   - paragraph: "@kinetick-labs/kh-subagent-claude-code@1.0.0"
   - button "Show install details"
   - button "Enable now"

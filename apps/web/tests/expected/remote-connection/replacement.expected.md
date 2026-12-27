@@ -1,9 +1,9 @@
-- region "CustomRemote connection":
-  - heading "CustomRemote connection" [level=2]
+- region "Custom remote connection":
+  - heading "Custom remote connection" [level=2]
   - code: {{access-address}}
-  - status: "Invitation Status: pending"
+  - status: "Invitation state: pending"
   - status "Invitation ID": {{invitation-id}}
-  - button "Generate new invitation"
+  - button "Create invitation"
   - button "Cancel invitation"
   - button "Reload"
-  - button "CloseSettings"
+  - button "Close settings"

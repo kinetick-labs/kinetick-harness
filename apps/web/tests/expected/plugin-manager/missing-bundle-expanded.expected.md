@@ -1,5 +1,5 @@
 - heading "@fixture/missing-bundle" [level=3]
-- text: Inactive Not installed
+- text: Not running Not installed
 - group:
   - status: Could not read or parse this plugin
   - text: Hide details

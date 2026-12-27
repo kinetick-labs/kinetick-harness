@@ -1,65 +1,39 @@
-- heading "Plugins" [level=1]
-- text: Install, enable, and configure plugins
-- button "About plugins"
-- button "Refresh"
-- group "Add plugin":
-  - button "Add plugin"
-  - button "Choose how to add a plugin"
-- heading "Built-in plugin settings" [level=3]
-  - button "@fixture/bundle"
-  - button "kh-web-scaffold-defaults"
-    - button "View Subagent": Subagent
-    - text: Set Subagent recursion depth, count, and models.
-  - listitem:
-    - button "View Web search and fetch": Web search and fetch
-    - text: Choose the providers web search and web fetch use.
-  - listitem:
-    - button "View Agent loop": Agent loop
-    - text: Control how the Agent dispatches tool calls.
-  - listitem:
-    - button "View Shell": Shell
-    - text: Limit how long each command may run and how much it may output.
-- heading "Experimental plugins" [level=3]
-- button "More"
-- list:
 - heading "@fixture/bundle" [level=3]
 - text: v0.0.1
 - paragraph: Registry description for the fixture bundle.
 - status
-    - switch "Enable Voice input"
-  - listitem:
+- switch "Enable @fixture/bundle" [checked]: Disable
+- button "More"
 - tablist "@fixture/bundle":
-    - text: Experimental Read assistant replies aloud with Kinetick cloud speech synthesis through a Kinetick account or API key. Synthesis is billed per character.
-    - status
-    - switch "Enable Read aloud"
-  - listitem:
-    - button "View Custom plugin indexes": Custom plugin indexes
+  - tab "Settings" [selected]
+  - tab "Overview"
+- tabpanel "Settings":
+  - heading "Components" [level=4]
+  - text: 3 total
   - list:
     - listitem:
       - text: "@fixture/bundle Registry description for the fixture bundle."
       - code: fixture-row
-    - button "View Auto authorization review": Auto authorization review
-    - text: "Experimental Adds an Auto review access mode: before each tool call, a model checks it against what you asked for, runs allowed calls at once, and holds denied calls for your approval."
+      - text: Running
+      - switch "Enable component @fixture/bundle" [checked]
     - listitem:
-    - switch "Enable Auto authorization review"
+      - text: File Search
       - code: fixture-search
       - code: "@fixture/bundle/search"
-    - text: "Experimental Keep linked change requests beside your conversation, both GitHub pull requests and GitLab merge requests: follow checks and reviews, inspect diffs, and send feedback to the agent. Review local changes and use a separate worktree to isolate each task. GitHub features require the gh CLI installed and signed in on the host. GitLab merge requests require the glab CLI signed in on the host."
-    - status
+      - text: Running
+      - switch "Enable component File Search" [checked]
     - listitem:
-  - listitem:
+      - text: "@fixture/bundle/review"
       - code: fixture-review
-      - code: "@fixture/bundle/review"
-    - status
-    - switch "Enable Connectors"
+      - text: Running
+      - switch "Enable component @fixture/bundle/review" [checked]
 - complementary:
-- list:
-  - listitem:
+  - heading "Version information" [level=4]
+  - term: Current version
   - definition: 0.0.1
-    - text: Registry description for the fixture bundle.
+  - term: Code source
   - definition:
-    - code: file:{{fixtures}}/fixture-bundle
-  - listitem:
+    - code: file:/home/jct-spark/KinetickHarness-sync/apps/web/tests/fixtures/plugins/fixture-bundle
+  - term: Package name
   - definition:
     - code: "@fixture/bundle"
-    - switch "Enable kh-web-scaffold-defaults" [checked]

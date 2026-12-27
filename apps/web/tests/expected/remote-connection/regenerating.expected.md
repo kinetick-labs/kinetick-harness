@@ -11,7 +11,7 @@
     - button "Cancel" [disabled]
     - status "Creating login code"
     - paragraph:
-      - timer: Expires after {{seconds}} seconds
+      - timer: Expires in {{duration}}
     - paragraph: Keep this code private
     - paragraph: Anyone with this code can sign in until it is used or expires. Keep it private.
   - region "Pairing requests":

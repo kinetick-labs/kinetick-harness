@@ -1,61 +1,61 @@
-- button "Back to plugins": Plugins
-- text: v{{version}} Experimental
-- paragraph: Track linked change requests in the session sidebar, Supports GitHub PRs and GitLab MRs: Review check status, feedback, and code differences, Send suggested changes to the agent for continued work.You can also review local changes, Use a separate worktree to isolate tasks.GitHub features require the gh CLI installed and signed in on the host.GitLab merge requests require the glab CLI signed in on the host.
-- status
-- switch "Enable Change requests & worktrees"
 - heading "Change requests & worktrees" [level=3]
 - text: v{{version}} Experimental
-- paragraph:
-  - code: "@kinetick-labs/kh-experimental-forge-bundle"
 - paragraph: "Keep linked change requests beside your conversation, both GitHub pull requests and GitLab merge requests: follow checks and reviews, inspect diffs, and send feedback to the agent. Review local changes and use a separate worktree to isolate each task. GitHub features require the gh CLI installed and signed in on the host. GitLab merge requests require the glab CLI signed in on the host."
-- region "Details":
+- status
+- switch "Enable Change requests & worktrees": Enable
+- img "A conversation linked to a GitHub pull request, with checks, reviews, code diffs, and an isolated worktree"
+- tablist "Change requests & worktrees":
+  - tab "Settings" [selected]
+- tabpanel "Settings":
+  - heading "Components" [level=4]
+  - text: 8 total
   - list:
     - listitem:
-- heading "Components" [level=4]
+      - text: Worktree service Create named Git worktrees and change the current session's working directory.
       - code: worktree
       - code: "@kinetick-labs/kh-experimental-worktree"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: worktree
+      - text: Git worktrees Ask for work on a new branch, and the agent creates a separate Git worktree and continues there, leaving your current checkout as it is.
       - code: tool-worktree
       - code: "@kinetick-labs/kh-experimental-tool-worktree"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: tool-worktree
+      - text: Worktree option Lets a new Session start in a Git worktree, shows the worktree's creation and restoration in the conversation, and adds the worktree settings.
       - code: worktree-ui
       - code: "@kinetick-labs/kh-client-ui-worktree"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: forge
+      - text: Change requests Register code host providers and poll change request status through one provider-neutral service.
       - code: forge
       - code: "@kinetick-labs/kh-experimental-forge"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: forge-github
+      - text: GitHub change requests Read GitHub change requests for the forge registry through the GitHub CLI on the host.
       - code: forge-github
       - code: "@kinetick-labs/kh-experimental-forge-github"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: forge-gitlab
+      - text: GitLab change requests Read and write GitLab merge requests for the forge registry through the GitLab CLI on the host.
       - code: forge-gitlab
       - code: "@kinetick-labs/kh-forge-gitlab"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: forge-session
+      - text: Session change requests Bind change requests to the Session that created, pushed, or tracked them, and watch their status.
       - code: forge-session
       - code: "@kinetick-labs/kh-experimental-forge-session"
-  - listitem:
+      - text: "Off"
     - listitem:
-    - code: forge-panel
+      - text: Change request panel Shows a Session's change requests in the Session panel.
       - code: forge-panel
       - code: "@kinetick-labs/kh-experimental-client-ui-forge"
-- heading "Source" [level=4]
+      - text: "Off"
 - complementary:
-- definition: Built in
-- term: Current version
+  - heading "Version information" [level=4]
+  - term: Current version
   - definition: {{version}}
   - term: Code source
-  - definition: Built-in
+  - definition: Built in
   - term: Package name
   - definition:
     - code: "@kinetick-labs/kh-experimental-forge-bundle"

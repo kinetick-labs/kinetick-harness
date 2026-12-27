@@ -1,26 +1,26 @@
-- button "Back to Experimental plugins": Experimental plugins
-- text: v{{version}} Experimental
-- paragraph: Let the Agent add a “powered by kh” badge to documents, PRs, and other output.
-- status
-- switch "Enable KH badge skill"
 - heading "KH badge skill" [level=3]
 - text: v{{version}} Experimental
-- paragraph:
-  - code: "@kinetick-labs/kh-experimental-badge-skill-bundle"
 - paragraph: Let agents add a “powered by kh” badge to documents, pull requests, and other outputs.
-- region "Details":
+- status
+- switch "Enable KH badge skill": Enable
+- img "KH badge skill feature preview"
+- tablist "KH badge skill":
+  - tab "Settings" [selected]
+- tabpanel "Settings":
+  - heading "Components" [level=4]
+  - text: 1 total
   - list:
     - listitem:
-- heading "Components" [level=4]
+      - text: KH Provide the official powered-by-KH badge skill.
       - code: skill-badge
       - code: "@kinetick-labs/kh-skill-badge"
-  - listitem:
+      - text: "Off"
 - complementary:
-    - code: skill-badge
-    - code: "@kinetick-labs/kh-skill-badge"
+  - heading "Version information" [level=4]
+  - term: Current version
   - definition: {{version}}
-- heading "Source" [level=4]
-- term: Code source
-- definition: Built in
+  - term: Code source
+  - definition: Built in
+  - term: Package name
   - definition:
     - code: "@kinetick-labs/kh-experimental-badge-skill-bundle"

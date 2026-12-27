@@ -1,3 +1,36 @@
+- heading "Plugins" [level=1]
+- button "Refresh"
+- group "Add plugin":
+  - button "Add plugin"
+  - button "Choose how to add a plugin"
+- navigation "Plugin navigation":
+  - searchbox "Search plugin names"
+  - heading "Installed" [level=2]
+  - button "@fixture/bundle"
+  - button "kh-web-scaffold-defaults"
+  - heading "Built-in" [level=2]
+  - button "Subagent"
+  - button "Web search and fetch"
+  - button "Agent loop"
+  - button "Shell"
+  - heading "Experimental" [level=2]
+  - button "Voice input"
+  - button "Read aloud"
+  - button "Custom plugin indexes"
+  - button "Auto authorization review"
+  - button "Change requests & worktrees"
+  - button "Connectors"
+  - button "Developer tools"
+  - button "Timeline"
+  - button "Persistent terminals"
+  - button "Machine translation of reasoning"
+  - button "Conversation-following titles"
+  - button "KH badge skill"
+  - button "Session auto-resume"
+  - button "Codex subagent"
+  - button "Claude Code subagent"
+  - button "Show less" [expanded]
+- separator "Resize plugin sidebar"
 - heading "@fixture/bundle" [level=3]
 - text: v0.0.1
 - paragraph: Registry description for the fixture bundle.
@@ -5,25 +38,15 @@
 - switch "Enable @fixture/bundle": Enable
 - button "More"
 - tablist "@fixture/bundle":
-  - tab "Settings" [selected]
-  - tab "Overview"
-- tabpanel "Settings":
-  - heading "Components" [level=4]
-  - text: 3 total
-  - list:
-    - listitem:
-      - text: "@fixture/bundle Registry description for the fixture bundle."
-      - code: fixture-row
-      - text: "Off"
-    - listitem:
-      - text: File Search
-      - code: fixture-search
-      - code: "@fixture/bundle/search"
-      - text: "Off"
-    - listitem:
-      - text: "@fixture/bundle/review"
-      - code: fixture-review
-      - text: "Off"
+  - tab "Settings"
+  - tab "Overview" [selected]
+- tabpanel "Overview":
+  - region "Details":
+    - heading "Fixture bundle" [level=1]
+    - paragraph:
+      - text: Registry fixture for the Web plugin-manager tests. It declares no
+      - code: meta.detail
+      - text: ", so its page shows this README."
 - complementary:
   - heading "Version information" [level=4]
   - term: Current version

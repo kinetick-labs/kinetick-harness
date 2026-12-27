@@ -1,15 +1,11 @@
-- button "Back to plugins": Plugins
-- button "Uninstall @fixture/missing-bundle": Uninstall
-- status
-- switch "Enable @fixture/missing-bundle" [checked]
 - heading "@fixture/missing-bundle" [level=3]
 - text: Not running Not installed
 - group:
-  - code: "@fixture/missing-bundle"
-- status: "Reason: kh: cannot resolve profile bundle \"@fixture/missing-bundle\" from the kh installation or {{home}}/profiles/scaffold; run 'kh plugin --profile scaffold install' if its dependency is not installed"
-- heading "Source" [level=4]
+  - status: Could not read or parse this plugin
+  - text: View details
+- button "Install @fixture/missing-bundle" [disabled]: Install
 - status
-- definition: Not installed
+- switch "Enable @fixture/missing-bundle" [checked]: Disable
 - button "More"
 - complementary:
   - heading "Version information" [level=4]

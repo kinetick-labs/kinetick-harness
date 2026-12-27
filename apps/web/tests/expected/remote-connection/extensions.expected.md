@@ -11,32 +11,32 @@
     - button "Cancel"
     - img "One-time login QR code"
     - paragraph:
-      - timer: Expires after {{seconds}} seconds
+      - timer: Expires in {{duration}}
     - paragraph: Keep this code private
     - paragraph: Anyone with this code can sign in until it is used or expires. Keep it private.
     - paragraph: HTTP sends login credentials without encryption. Use only on a trusted network.
   - region "Pairing requests":
     - heading "Pairing requests" [level=3]
     - paragraph: Open this app on the other device and request pairing. Compare the codes before approving.
-- region "Device Management":
-  - heading "Device Management" [level=3]
-  - paragraph: The confirmed current device is listed first, followed by others sorted by recent sign-in time. Devices without records are listed last.
-  - list "Device Column Table":
+- region "Device management":
+  - heading "Device management" [level=3]
+  - paragraph: Known current device first, then by most recent sign-in. Devices with no recorded sign-in appear last.
+  - list "Devices":
     - listitem "Chrome on Windows":
-      - text: Chrome Online on Windows current device
-      - term: Recent Sign in
+      - text: Chrome on Windows Online This device
+      - term: Last sign-in
       - definition:
         - time: {{last-login}}
-- region "Connection Options":
-  - heading "Connection Options" [level=3]
-  - button "Reload connection status"
-  - checkbox "Show Invitation Details" [checked]
+- region "Remote connection options":
+  - heading "Remote connection options" [level=3]
+  - button "Refresh connection status"
+  - checkbox "Show invitation details" [checked]
   - text: Show invitation details
-  - paragraph: Inspect the current invitation Status and number in this Browser
-  - term: Invitation Status
+  - paragraph: View the current invitation status and ID in this browser
+  - term: Invitation state
   - definition:
-    - status: and more waiting for scan
+    - status: Waiting for scan
   - term: Invitation ID
   - definition:
     - code:
-      - status "Additional invitation ID for OptionsMedium": {{invitation-id}}
+      - status "Invitation ID in additional options": {{invitation-id}}

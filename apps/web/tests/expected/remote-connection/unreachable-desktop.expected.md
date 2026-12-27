@@ -1,10 +1,7 @@
 - region "Remote connection":
   - heading "Remote connection" [level=2]
   - status:
-    - paragraph: The current address cannot be used for cross-device Sign in. Please restart the Service with an address accessible from another Mon device.
-    - list:
-      - listitem: Two devices are on the same Mon LAN Hour. You can use the LAN IP.
-      - listitem: Passed VPN or public network access Hour. You can use the VPN address or public IP with access enabled.
+    - paragraph: This address cannot be used to sign in from another device; configure a reachable address, such as a LAN address or an already configured public or VPN address.
   - region "Access address":
     - heading "Access address" [level=3]
     - code: {{access-address}}?token={{login-token}}

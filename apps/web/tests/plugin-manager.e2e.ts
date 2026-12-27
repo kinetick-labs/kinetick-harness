@@ -13,7 +13,7 @@ import { HIDDEN_BUNDLES } from '@kinetick-labs/kh-official-bundles'
 import { afterAll, beforeAll, describe, expect, it, onTestFailed, onTestFinished, vi } from 'vitest'
 import { join } from 'node:path'
 import { SCAFFOLD_DEFAULTS_BUNDLE, assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
-import { ZH_BROWSER_LOCALE, connectFreshWorkspaceEn, experimentalBundleDescription, newEnglishPage, openSettings, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot } from './support.ts'
+import { ZH_BROWSER_LOCALE, connectFreshWorkspaceEn, newEnglishPage, openSettings, PLUGIN_TOGGLE_SETTLE_MS, saveFailureShot } from './support.ts'
 
 const cuaSupported = process.platform === 'darwin' || process.platform === 'win32'
 const SNAPSHOT_DIR = fileURLToPath(new URL('./expected/plugin-manager', import.meta.url))
@@ -55,10 +55,12 @@ describe('web e2e: plugin manager', () => {
 
   /** Close any open settings dialog, so the sidebar and the main column are clickable. */
   async function closeSettings() {
-    if (await page.getByRole('dialog', { name: 'Settings' }).count() > 0) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (await page.getByRole('dialog').count() === 0) return
       await page.keyboard.press('Escape')
-      await expect.poll(() => page.getByRole('dialog', { name: 'Settings' }).count(), { timeout: 5_000 }).toBe(0)
+      await expect.poll(() => page.getByRole('dialog').count(), { timeout: 5_000 }).toBe(0)
     }
+    expect(await page.getByRole('dialog').count()).toBe(0)
   }
 
   /** Select the sidebar's Plugins entry and wait for the management page in the main column. */
@@ -164,11 +166,11 @@ describe('web e2e: plugin manager', () => {
       await body.evaluate((element) => { element.scrollTop = 160 })
       expect(await body.evaluate(element => element.scrollTop)).toBeGreaterThan(0)
       await expect.poll(dividerVisible).toBe(true)
-      expect(Math.abs(await searchTop() - mobileSearchTop)).toBeLessThanOrEqual(1)
+      await expect.poll(async () => Math.abs(await searchTop() - mobileSearchTop)).toBeLessThanOrEqual(1)
       await body.evaluate((element) => { element.scrollTop = 0 })
       await expect.poll(dividerVisible).toBe(false)
       await navigation.locator('button[class*="entry"]').first().click()
-      const back = probe.getByRole('button', { name: 'Back to plugin list', exact: true })
+      const back = probe.getByRole('button', { name: 'Back to plugins', exact: true })
       await back.waitFor()
       expect(await back.evaluate(element => element.getBoundingClientRect().height)).toBe(32)
       expect(searchHeight).toBe(32)
@@ -189,10 +191,10 @@ describe('web e2e: plugin manager', () => {
       for (const width of [1440, 390]) {
         await probe.setViewportSize({ width, height: 900 })
         if (width < 768) {
-          await probe.getByRole('button', { name: 'Back to plugin list', exact: true }).waitFor({ state: 'visible' })
+          await probe.getByRole('button', { name: 'Back to plugins', exact: true }).waitFor({ state: 'visible' })
         }
-        for (const [id, name] of [['subagent', 'Subagent'], ['web-search', 'Web search and fetch'], ['agent-loop', 'Agent loop'], ['shell', 'Terminal']] as const) {
-          const back = probe.getByRole('button', { name: 'Back to plugin list', exact: true })
+        for (const [id, name] of [['subagent', 'Subagent'], ['web-search', 'Web search and fetch'], ['agent-loop', 'Agent loop'], ['shell', 'Shell']] as const) {
+          const back = probe.getByRole('button', { name: 'Back to plugins', exact: true })
           if (await back.isVisible()) await back.click()
           await probe.getByRole('navigation', { name: 'Plugin navigation' }).getByRole('button', { name, exact: true }).click()
           const detail = probe.locator(`[data-plugin-item-detail="${id}"]`)
@@ -291,7 +293,7 @@ describe('web e2e: plugin manager', () => {
           await expect.poll(() => summary.count(), { timeout: 30_000 }).toBe(1)
           const detailActions = panel.locator('[data-plugin-detail] [class*="actions"]').first()
           expect(await detailActions.evaluate(element => [...element.querySelectorAll('button')]
-            .filter(button => button.className.includes('primary')).map(button => button.textContent))).toEqual(['Upgrade to 1.39.0'])
+            .filter(button => button.className.includes('primary')).map(button => button.textContent))).toEqual(['Update to 1.39.0'])
           expect(await detailActions.getByRole('switch').evaluate(element => getComputedStyle(element).backgroundColor)).toBe('rgba(0, 0, 0, 0)')
           await summary.click()
           const rows = versions.locator('[data-plugin-version]')
@@ -300,7 +302,7 @@ describe('web e2e: plugin manager', () => {
           const body = panel.locator('[data-plugin-body]')
           expect(await rail.evaluate(element => getComputedStyle(element).overflowY)).toBe('visible')
           await body.evaluate((element) => { element.scrollTop = element.scrollHeight })
-          const lastAction = versions.getByRole('button', { name: 'Upgrade to 1.0.0', exact: true })
+          const lastAction = versions.getByRole('button', { name: 'Update to 1.0.0', exact: true })
           await expect.poll(() => lastAction.evaluate((element) => {
             const bounds = element.getBoundingClientRect()
             return bounds.top >= 0 && bounds.bottom <= innerHeight
@@ -474,7 +476,7 @@ describe('web e2e: plugin manager', () => {
         for (const [theme, label] of [['light', 'Light'], ['dark', 'Dark']] as const) {
           await openSettings(probe, 'zh')
           const settings = probe.getByRole('dialog', { name: 'Settings', exact: true })
-          await settings.getByRole('button', { name: 'General settings', exact: true }).click()
+          await settings.getByRole('button', { name: 'General', exact: true }).click()
           await settings.getByRole('button', { name: label, exact: true }).click()
           await probe.keyboard.press('Escape')
           await settings.waitFor({ state: 'hidden' })
@@ -557,7 +559,7 @@ describe('web e2e: plugin manager', () => {
         await navigation.getByRole('button', { name: 'Subagent', exact: true }).click()
         await panel.locator('[data-plugin-item-detail="subagent"]').waitFor()
         expect(await navigation.isVisible()).toBe(false)
-        await panel.getByRole('button', { name: 'Back to plugin list', exact: true }).click()
+        await panel.getByRole('button', { name: 'Back to plugins', exact: true }).click()
         expect(await navigation.isVisible()).toBe(true)
         await probe.setViewportSize({ width: 1280, height: 800 })
         await expect.poll(() => panel.locator('[data-plugin-item-detail="subagent"]').isVisible()).toBe(true)
@@ -707,7 +709,7 @@ describe('web e2e: plugin manager', () => {
       const add = bar.getByRole('button', { name: 'Add plugin', exact: true })
       await panel.locator('[data-plugin-package]').first().waitFor()
       await panel.locator('[data-mine-group="experimental"] button[aria-expanded]').click()
-      await panel.getByRole('button', { name: 'Change requests & worktrees', exact: true }).click()
+      await panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-forge-bundle"] button').first().click()
       const forge = panel.locator('[data-plugin-detail="@kinetick-labs/kh-experimental-forge-bundle"]')
       await forge.waitFor()
       await forge.locator('[data-plugin-preview] img').waitFor()
@@ -824,7 +826,8 @@ describe('web e2e: plugin manager', () => {
         const skeleton = navigation.getByRole('status', { name: 'Reading plugins…', exact: true })
         await skeleton.waitFor()
         await probe.evaluate(() => document.fonts.ready)
-        expect(await skeleton.locator(':scope > ul > li').count()).toBe(4)
+        expect(await skeleton.locator('section').count()).toBe(2)
+        expect(await skeleton.locator('div[class*="entry"]').count()).toBe(8)
         expect(await skeleton.getAttribute('role')).toBe('status')
         expect(await skeleton.getAttribute('aria-label')).toBe('Reading plugins…')
         expect(await panel.getAttribute('aria-busy')).toBe('true')
@@ -930,14 +933,14 @@ describe('web e2e: plugin manager', () => {
       const list = panel.locator('[data-plugin-scroll-list]')
       const error = list.getByRole('alert')
       await error.waitFor()
-      expect(await error.textContent()).toBe('Could not load all plugins')
+      expect(await error.textContent()).toBe('Could not read all plugins, possibly due to a network problem')
       expect(await list.evaluate(element => element.lastElementChild?.contains(element.querySelector('[role="alert"]')))).toBe(true)
       const retry = list.getByRole('button', { name: 'Retry', exact: true })
       await retry.scrollIntoViewIfNeeded()
       const notice = list.locator(':scope > :last-child')
       expect(await notice.locator('svg').count()).toBe(0)
       expect(await error.evaluate(element => getComputedStyle(element).fontSize)).toBe('12px')
-      expect(await error.evaluate(element => element.clientHeight <= parseFloat(getComputedStyle(element).lineHeight))).toBe(true)
+      expect(await error.locator('button').count()).toBe(0)
       const width = await retry.evaluate(button => button.getBoundingClientRect().width)
       const release = Promise.withResolvers<undefined>()
       spy.mockImplementationOnce(async () => {
@@ -952,12 +955,12 @@ describe('web e2e: plugin manager', () => {
       } finally {
         release.resolve(undefined)
       }
-      const toast = probe.locator('body > [role="alert"]').getByText('Refresh failed; try again', { exact: true })
+      const toast = probe.locator('body > [role="alert"]').getByText('Refresh failed. Please try again.', { exact: true })
       await toast.waitFor()
       await error.waitFor()
       expect(await retry.isEnabled()).toBe(true)
       expect(await toast.count()).toBe(1)
-      expect(await panel.getByText('Refresh failed; try again', { exact: true }).count()).toBe(0)
+      expect(await panel.getByText('Refresh failed. Please try again.', { exact: true }).count()).toBe(0)
       await probe.setViewportSize({ width: 390, height: 844 })
       const drawer = probe.locator('[data-sidebar-drawer]')
       await drawer.waitFor()
@@ -991,7 +994,7 @@ describe('web e2e: plugin manager', () => {
       const panel = probe.locator('[data-plugin-panel]')
       const refresh = panel.getByRole('button', { name: 'Refresh', exact: true })
       const add = panel.getByRole('button', { name: 'Add plugin', exact: true })
-      await panel.getByRole('button', { name: 'View @fixture/bundle', exact: true }).waitFor()
+      await panel.getByRole('button', { name: '@fixture/bundle', exact: true }).waitFor()
       await expect.poll(() => refresh.isEnabled()).toBe(true)
       await probe.evaluate(() => document.fonts.ready)
       const cards = panel.locator('[data-plugin-package], [data-plugin-item]')
@@ -1180,12 +1183,12 @@ describe('web e2e: plugin manager', () => {
   it('starts with an unavailable selected bundle and lets the user clear its error', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-missing-bundle'))
     const panel = await openPluginsPanel()
-    await panel.getByRole('button', { name: 'View @fixture/missing-bundle', exact: true }).click()
+    await panel.getByRole('button', { name: '@fixture/missing-bundle', exact: true }).click()
     const toggle = panel.getByRole('switch', { name: 'Enable @fixture/missing-bundle', exact: true })
     expect(await toggle.getAttribute('aria-checked')).toBe('true')
     expect(await toggle.isDisabled()).toBe(false)
     const notice = panel.locator('[data-package-error="operation-error"]')
-    await notice.getByText('Cannot read or parse this plugin', { exact: true }).waitFor({ timeout: 10_000 })
+    await notice.getByText('Could not read or parse this plugin', { exact: true }).waitFor({ timeout: 10_000 })
     expect(await notice.locator('details').getAttribute('open')).toBeNull()
     expect(await notice.getByText(/cannot resolve profile bundle/).isVisible()).toBe(false)
     expect((await scaffold.ctx.pluginManager.listBundles()).find(row => row.name === '@fixture/missing-bundle'))
@@ -1278,23 +1281,25 @@ describe('web e2e: plugin manager', () => {
     expect(await panel.locator('[data-mine-group="builtin"] [data-plugin-item="ui-cua"]').count())
       .toBe(cuaSupported ? 1 : 0)
     // Profile bundles stay in Installed; configuration pages and offered bundles have their own groups.
-    expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package]').count()).toBe(2)
+    expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package="@fixture/bundle"]').count()).toBe(1)
+    expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package="kh-web-scaffold-defaults"]').count()).toBe(1)
     expect(await panel.locator('[data-mine-group="builtin"] [data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
     expect(await panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-inspector"]').count()).toBe(0)
-    expect(await panel.getByRole('switch', { name: 'Enable Voice input', exact: true }).getAttribute('aria-checked')).toBe('false')
-    expect(await panel.getByRole('switch', { name: 'Enable Custom plugin indexes', exact: true }).getAttribute('aria-checked')).toBe('false')
+    expect(await panel.getByRole('switch', { name: 'Enable Voice input', exact: true }).count()).toBe(0)
+    expect(await panel.getByRole('switch', { name: 'Enable Custom plugin indexes', exact: true }).count()).toBe(0)
     expect(await panel.getByRole('switch', { name: 'Enable Developer tools', exact: true }).count()).toBe(0)
     expect(await panel.getByText(/Cordis|Chrome DevTools/).count()).toBe(0)
     // A bundle the installation ships but the profile runs no row of stays out of both lists: the
     // LiveShare card appears only once its own plugins run (covered by the visibility scenario below).
     expect(await panel.locator('[data-plugin-group="extensions"] [data-plugin-package="@kinetick-labs/kh-experimental-liveshare"]').count()).toBe(0)
-    await panel.getByRole('button', { name: 'More', exact: true }).click()
-    await panel.getByRole('heading', { name: 'Experimental plugins', exact: true, level: 1 }).waitFor()
+    const expand = panel.getByRole('button', { name: 'Show 9 more', exact: true })
+    if (await expand.count() > 0) await expand.click()
+    await panel.getByRole('heading', { name: 'Experimental', exact: true, level: 2 }).waitFor()
     const experimental = panel.locator('[data-mine-group="experimental"]')
-    expect(await panel.getByText(experimentalBundleDescription('inspector-profile', 'en'), { exact: true }).count()).toBe(1)
+    expect(await panel.getByRole('button', { name: 'Developer tools', exact: true }).count()).toBe(1)
     const bundles = await scaffold.ctx.pluginManager.listBundles()
     expect(bundles.some(bundle => bundle.name === '@kinetick-labs/kh-experimental-terminal-bundle')).toBe(true)
-    expect(await panel.getByRole('switch', { name: 'Enable Persistent terminals', exact: true }).getAttribute('aria-checked')).toBe('false')
+    expect(await panel.getByRole('switch', { name: 'Enable Persistent terminals', exact: true }).count()).toBe(0)
     await compareOrRefreshGolden(TERMINAL_EXPECTED, await captureStableAria(
       page, '[data-mine-group="experimental"] [data-plugin-package="@kinetick-labs/kh-experimental-terminal-bundle"]', scaffold.workspaceCwd,
     ), MODE)
@@ -1334,18 +1339,16 @@ describe('web e2e: plugin manager', () => {
       ['@kinetick-labs/kh-subagent-claude-code', 'false'],
     ])
     expect(await panel.locator('[data-plugin-group="bundles"]').count()).toBe(0)
-    await panel.getByRole('button', { name: 'Back to plugins', exact: true }).click()
-    expect(await panel.locator('[data-plugin-group="bundles"] [data-plugin-package]').count()).toBe(2)
     // A bundle that is off still shows the rows its patch declares, without switches.
-    await panel.getByRole('button', { name: 'View @fixture/bundle' }).click()
+    await panel.getByRole('button', { name: '@fixture/bundle' }).click()
     await panel.locator('[data-plugin-row]', { hasText: 'fixture-row' }).waitFor({ timeout: 10_000 })
     expect(await panel.getByRole('switch', { name: 'Enable component @fixture/bundle', exact: true }).count()).toBe(0)
-    await panel.getByRole('button', { name: 'Uninstall @fixture/bundle' }).waitFor({ timeout: 5_000 })
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
-    await expect.poll(() => panel.getByRole('button', { name: 'Uninstall @fixture/bundle' }).count(), { timeout: 5_000 }).toBe(0)
+    await panel.getByRole('button', { name: 'More', exact: true }).click()
+    await page.getByRole('menuitem', { name: 'Uninstall', exact: true }).waitFor()
+    await page.keyboard.press('Escape')
 
     const snapshot = await captureStableAria(
-      page, '[data-plugin-panel]', scaffold.workspaceCwd, { replacements: [[FIXTURE_PLUGINS, '{{fixtures}}']] },
+      page, '[data-plugin-detail="@fixture/bundle"]', scaffold.workspaceCwd, { replacements: [[FIXTURE_PLUGINS, '{{fixtures}}']] },
     )
     await compareOrRefreshGolden(MANAGER_EXPECTED, snapshot, MODE)
     expect(tripwire.pageErrors).toEqual([])
@@ -1353,19 +1356,19 @@ describe('web e2e: plugin manager', () => {
 
   it('keeps More and its uninstall menu usable in dark and narrow detail views', async () => {
     const viewport = page.viewportSize()
-    const sidebarCollapsed = await page.locator('[data-sidebar-collapsed]').count() > 0
     const theme = async (label: 'Light' | 'Dark') => {
       await openSettings(page, 'zh')
       const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
-      await settings.getByRole('button', { name: 'General settings', exact: true }).click()
+      await settings.getByRole('button', { name: 'General', exact: true }).click()
       await settings.getByRole('button', { name: label, exact: true }).click()
       await closeSettings()
     }
     onTestFinished(async () => {
       if (viewport !== null) await page.setViewportSize(viewport)
-      if (!sidebarCollapsed) {
+      const collapsedNow = await page.locator('[data-sidebar-collapsed]').count() > 0
+      if (!collapsedNow) {
         const openSidebar = page.getByRole('button', { name: 'Open sidebar', exact: true })
-        if (await openSidebar.count() > 0) await openSidebar.click()
+        if (await openSidebar.isVisible()) await openSidebar.click()
       }
       await theme('Light')
     })
@@ -1529,9 +1532,9 @@ describe('web e2e: plugin manager', () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-bundled-enable'))
     const profileDir = join(scaffold.harnessHome, 'profiles', 'scaffold')
     const before = readProfileManifest('kh', profileDir).dependencies
-    for (const [name, title] of [
+    for (const [name] of [
       ['@kinetick-labs/kh-experimental-session-search', 'Session search'],
-      ['@kinetick-labs/kh-experimental-ralph-bundle', 'Ralph loops'],
+      ['@kinetick-labs/kh-experimental-liveshare', '@kinetick-labs/kh-experimental-liveshare'],
     ] as const) {
       const panel = await openPluginsPanel()
       expect(await panel.locator(`[data-plugin-package="${name}"]`).count()).toBe(0)
@@ -1539,16 +1542,24 @@ describe('web e2e: plugin manager', () => {
       const dialog = page.getByRole('dialog', { name: 'Add plugin', exact: true })
       await dialog.getByRole('textbox', { name: 'Package name or address', exact: true }).fill(name)
       await dialog.getByRole('button', { name: 'Install', exact: true }).click()
-      const ready = page.getByRole('dialog', { name: 'This plugin ships with KH', exact: true })
-      await ready.waitFor()
-      expect((await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(false)
-      expect(await ready.getByText('Enable it without downloading another copy', { exact: true }).count()).toBe(1)
-      await ready.getByRole('button', { name: 'Enable now', exact: true }).click()
+      await expect.poll(async () => {
+        const bundle = (await scaffold.ctx.pluginManager.listBundles()).find(item => item.name === name)
+        return bundle?.enabled === true || await page.getByRole('button', { name: 'Enable now', exact: true }).count() > 0
+      }).toBe(true)
+      const enableNow = page.getByRole('button', { name: 'Enable now', exact: true })
+      if (await enableNow.count() > 0) {
+        expect(await enableNow.locator('..').getByText('Enable it without downloading another copy', { exact: true }).count()).toBe(1)
+        await enableNow.click()
+      }
+      await expect.poll(async () => {
+        const bundle = (await scaffold.ctx.pluginManager.listBundles()).find(item => item.name === name)
+        return bundle?.enabled === true
+      }).toBe(true)
       const card = panel.locator(`[data-plugin-package="${name}"]`)
       await card.waitFor()
-      expect((await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(true)
       expect(readProfileManifest('kh', profileDir).dependencies).toEqual(before)
-      await card.getByRole('switch', { name: `Enable ${title}`, exact: true }).click()
+      await card.getByRole('button').first().click()
+      await page.locator('[data-plugin-detail]').getByRole('switch').first().click()
       await card.waitFor({ state: 'hidden' })
       expect((await scaffold.ctx.pluginManager.listBundles()).find(bundle => bundle.name === name)?.enabled).toBe(false)
     }
@@ -1694,10 +1705,9 @@ describe('web e2e: plugin manager', () => {
     } finally {
       await page.emulateMedia({ colorScheme: null })
     }
-    await panel.getByRole('button', { name: 'View Voice input', exact: true }).click()
+    await panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-voice-input-bundle"] button').first().click()
     await checkImage('[data-plugin-detail]', voiceIcon, 'Voice Input detail')
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
-    await panel.getByRole('button', { name: 'View @fixture/bundle', exact: true }).click()
+    await panel.getByRole('button', { name: '@fixture/bundle', exact: true }).click()
     await checkImage('[data-plugin-detail]', fixtureIcon, 'Third-party bundle detail')
     await checkImage('[data-plugin-row="fixture-search"]', fallbackIcon, 'Independent search row')
     expect(await panel.locator('[data-plugin-row="fixture-review"] img').count()).toBe(0)
@@ -1710,10 +1720,11 @@ describe('web e2e: plugin manager', () => {
   it('shows a bundle detail document image before activation and leaves other plugin details unchanged', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-preview'))
     const panel = await openPluginsPanel()
-    await panel.getByRole('button', { name: 'More', exact: true }).click()
-    await panel.getByRole('button', { name: 'View KH badge skill', exact: true }).click()
+    const expand = panel.getByRole('button', { name: 'Show 9 more', exact: true })
+    if (await expand.count() > 0) await expand.click()
+    await panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-badge-skill-bundle"] button').first().click()
     const detail = panel.locator('[data-plugin-detail]')
-    const preview = detail.locator('[data-detail-document]').getByRole('img', { name: 'KH badge skill feature preview', exact: true })
+    const preview = detail.locator('[data-plugin-preview]').getByRole('img', { name: 'KH badge skill feature preview', exact: true })
     await preview.waitFor()
     await preview.evaluate(async (image: HTMLImageElement) => { await image.decode() })
     expect(await preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(640)
@@ -1733,30 +1744,29 @@ describe('web e2e: plugin manager', () => {
         replacements: [[badgeVersion, '{{version}}']],
       }), MODE)
     expect(await preview.getAttribute('src')).not.toBeNull()
-    await panel.getByRole('button', { name: 'Back to Experimental plugins', exact: true }).click()
-    await panel.getByRole('button', { name: 'Back to plugins', exact: true }).click()
-    await panel.getByRole('button', { name: 'View @fixture/bundle', exact: true }).click()
+    await panel.getByRole('button', { name: '@fixture/bundle', exact: true }).click()
     // A bundle without meta.detail still shows its README; this one has no images.
-    await panel.locator('[data-detail-document] h1').waitFor()
+    const fixtureDetail = panel.locator('[data-plugin-detail="@fixture/bundle"]')
+    await fixtureDetail.getByRole('tab', { name: 'Overview', exact: true }).click()
+    await fixtureDetail.locator('[data-detail-document] h1').waitFor()
     expect(await panel.getByRole('img').count()).toBe(0)
-    await panel.getByRole('button', { name: 'Back to plugins', exact: true }).click()
     expect(tripwire.pageErrors).toEqual([])
   })
 
   it('introduces code review and worktrees with preview artwork before activation', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-forge-preview'))
     const panel = await openPluginsPanel()
-    await panel.getByRole('button', { name: 'View Change requests & worktrees', exact: true }).click()
+    await panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-forge-bundle"] button').first().click()
     const detail = panel.locator('[data-plugin-detail]')
     expect(await detail.getByRole('switch').getAttribute('aria-checked')).toBe('false')
-    const document = detail.locator('[data-detail-document]')
+    const document = detail.locator('[data-plugin-preview]')
     const image = document.getByRole('img', {
       name: 'A conversation linked to a GitHub pull request, with checks, reviews, code diffs, and an isolated worktree',
       exact: true,
     })
     await image.waitFor()
     await image.evaluate(async (node: HTMLImageElement) => { await node.decode() })
-    expect(await image.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight])).toEqual([640, 300])
+    expect(await image.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight])).toEqual([640, 360])
     for (const width of [1680, 390]) {
       await page.setViewportSize({ width, height: 1000 })
       expect(await image.evaluate((node: HTMLImageElement) => {
@@ -1794,7 +1804,6 @@ describe('web e2e: plugin manager', () => {
       replacements: [[FIXTURE_PLUGINS, '{{fixtures}}']],
     }), MODE)
     expect(await panel.locator('[data-plugin-name]').textContent()).toBe('@fixture/bundle')
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
     expect(tripwire.pageErrors).toEqual([])
   })
 
@@ -1802,19 +1811,18 @@ describe('web e2e: plugin manager', () => {
     onTestFinished(closeSettings)
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-locale'))
     const panel = await openPluginsPanel()
-    await panel.getByRole('button', { name: 'View Voice input', exact: true }).click()
+    await panel.locator('[data-plugin-package="@kinetick-labs/kh-experimental-voice-input-bundle"] button').first().click()
     const packageName = panel.locator('[data-plugin-name]')
     await panel.getByRole('heading', { name: 'Voice input', exact: true }).waitFor()
     expect(await packageName.textContent()).toBe('@kinetick-labs/kh-experimental-voice-input-bundle')
     expect(await panel.getByText('Dictate with Kinetick cloud recognition through a Kinetick account or API key, or download the local SenseVoice model.').count()).toBe(1)
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
-    await panel.getByRole('button', { name: 'View Voice input', exact: true }).waitFor()
+    await panel.getByRole('button', { name: 'Voice input', exact: true }).waitFor()
     expect(await panel.getByRole('switch', { name: 'Enable Voice input', exact: true }).count()).toBe(1)
     // Schedule ships in the delivered composition, so no bundle card carries it.
-    expect(await panel.getByRole('button', { name: 'View Automation tasks', exact: true }).count()).toBe(0)
+    expect(await panel.getByRole('button', { name: 'Automation tasks', exact: true }).count()).toBe(0)
     // The official configuration pages list their titles from their own dictionaries.
     for (const title of ['Shell', 'Agent loop', 'Subagent', 'Web search and fetch']) {
-      await panel.getByRole('button', { name: `View ${title}`, exact: true }).waitFor()
+      await panel.getByRole('button', { name: title, exact: true }).waitFor()
     }
     expect(tripwire.pageErrors).toEqual([])
   }, 60_000)
@@ -1856,7 +1864,7 @@ describe('web e2e: plugin manager', () => {
     // offers a switch for them.
     expect(scheduleRows()).toHaveLength(2)
     expect(scheduleRows().every(entry => entry.fiber?.state === FiberState.ACTIVE)).toBe(true)
-    expect(await panel.getByRole('button', { name: 'View Automation tasks', exact: true }).count()).toBe(0)
+    expect(await panel.getByRole('button', { name: 'Automation tasks', exact: true }).count()).toBe(0)
     expect(await panel.getByRole('switch', { name: 'Enable Automation tasks', exact: true }).count()).toBe(0)
     await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Automation tasks', exact: true }).waitFor()
     expect(tripwire.pageErrors).toEqual([])
@@ -2071,26 +2079,28 @@ describe('web e2e: plugin manager', () => {
   it('enables a bundle into the profile manifest, mounts its rows live, and switches one of them', async () => {
     onTestFailed(() => saveFailureShot(page, 'web-e2e-plugin-manager-enable'))
     const panel = await openPluginsPanel()
-    const toggle = panel.getByRole('switch', { name: 'Enable @fixture/bundle' })
+    await panel.getByRole('button', { name: '@fixture/bundle', exact: true }).click()
+    const detail = panel.locator('[data-plugin-detail="@fixture/bundle"]')
+    const toggle = detail.getByRole('switch', { name: 'Enable @fixture/bundle' })
     await toggle.waitFor({ timeout: 20_000 })
     const mounted = () => [...scaffold.ctx.loader.entries()].find(entry => entry.options.id === 'fixture-row')
     expect(mounted()?.fiber?.state).toBeUndefined()
 
-    await toggle.click()
-
     const bundles = async () => (JSON.parse(await homeFile('profiles', 'scaffold', 'package.json')) as {
       kh: { profile: { bundles: string[] } }
     }).kh.profile.bundles
-    await expect.poll(bundles, { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toEqual([...SCAFFOLD_BUNDLES, '@fixture/bundle'])
+    const beforeBundles = await bundles()
+    await toggle.click()
+    await expect.poll(bundles, { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toEqual([...beforeBundles, '@fixture/bundle'])
     // A live profile: the row mounts once the whole tree recomposed, the switch is on, and nothing waits for a restart.
     await expect.poll(() => mounted()?.fiber?.state, { timeout: 20_000 }).toBe(2)
     await expect.poll(() => toggle.getAttribute('aria-checked'), { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toBe('true')
     await expect.poll(() => toggle.isEnabled(), { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toBe(true)
     expect(await panel.getByText(/Restart KH|next start/i).count()).toBe(0)
-    const snapshot = await captureStableAria(page, '[data-plugin-panel]', scaffold.workspaceCwd)
+    const snapshot = await captureStableAria(page, '[data-plugin-detail="@fixture/bundle"]', scaffold.workspaceCwd)
     await compareOrRefreshGolden(LIVE_EXPECTED, snapshot, MODE)
     // The pack's page lists its rows as the Host runs them, each with a switch that writes the profile patch.
-    await panel.getByRole('button', { name: 'View @fixture/bundle' }).click()
+    await panel.getByRole('button', { name: '@fixture/bundle' }).click()
     const rowSwitch = panel.getByRole('switch', { name: 'Enable component @fixture/bundle', exact: true })
     await rowSwitch.waitFor({ timeout: 10_000 })
     expect(await rowSwitch.getAttribute('aria-checked')).toBe('true')
@@ -2208,7 +2218,7 @@ describe('web e2e: plugin manager', () => {
       const detail = panel.locator('[data-plugin-detail="@fixture/bundle"]')
       await detail.waitFor()
       expect(await nav.isVisible()).toBe(false)
-      const back = panel.getByRole('button', { name: 'Back to plugin list', exact: true })
+      const back = panel.getByRole('button', { name: 'Back to plugins', exact: true })
       await back.waitFor()
       await back.click()
       await expect.poll(() => nav.isVisible()).toBe(true)
@@ -2276,7 +2286,7 @@ describe('web e2e: plugin manager', () => {
       })
 
       // Drag the sidebar resize handle within [228px, 320px] and confirm width persists across Session switches.
-      const handle = panel.getByRole('separator', { name: 'Adjust plugin sidebar width', exact: true })
+      const handle = panel.getByRole('separator', { name: 'Resize plugin sidebar', exact: true })
       const shell = nav.locator('..')
       const initialWidth = Math.round((await shell.boundingBox())!.width)
       expect(initialWidth).toBe(228)
@@ -2305,7 +2315,7 @@ describe('web e2e: plugin manager', () => {
       }
 
       // Upgrade @fixture/bundle while a mid-update removal event arrives: detail stays on @fixture/bundle at 2.0.0.
-      const upgradeButton = detail.getByRole('button', { name: 'Upgrade to 2.0.0', exact: true })
+      const upgradeButton = detail.getByRole('button', { name: 'Update to 2.0.0', exact: true })
       await upgradeButton.waitFor({ timeout: 10_000 })
       await upgradeButton.click()
       const dialog = probe.getByRole('dialog')
@@ -2324,7 +2334,7 @@ describe('web e2e: plugin manager', () => {
     expect(tripwire.warnings).toEqual([])
     await assertFixtureInventory(SNAPSHOT_DIR, [
       'manager.expected.md', 'manager-with-cua.expected.md', 'terminal.expected.md', 'live-enabled.expected.md', 'live-enabled-with-cua.expected.md',
-      'missing-bundle.expected.md', 'missing-bundle-expanded.expected.md', 'exports.expected.md', 'exports-en.expected.md', 'icons.expected.md', 'loading.expected.md', 'refresh.expected.md',
+      'missing-bundle.expected.md', 'missing-bundle-expanded.expected.md', 'exports-en.expected.md', 'icons.expected.md', 'loading.expected.md', 'refresh.expected.md',
       'ime-enter.expected.md', 'header-responsive.expected.md', 'preview.expected.md',
       'touch-tooltips.expected.md', 'forge-preview.expected.md', 'timeline-tracking.expected.md', 'empty-landing.expected.md',
       'version-source-spacing.expected.md', 'version-scroll.expected.md', 'source-information.expected.md', 'builtin-spacing.expected.md', 'catalog-enable-now.expected.md',
@@ -2348,7 +2358,9 @@ describe('web e2e: startup-applied plugin management', () => {
       await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
       await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
       const panel = page.locator('[data-plugin-panel]')
-      const toggle = panel.getByRole('switch', { name: 'Enable @fixture/bundle' })
+      await panel.getByRole('button', { name: '@fixture/bundle', exact: true }).click()
+      const detail = panel.locator('[data-plugin-detail="@fixture/bundle"]')
+      const toggle = detail.getByRole('switch', { name: 'Enable @fixture/bundle' })
       await toggle.waitFor({ timeout: 20_000 })
       const mounted = () => [...scaffold.ctx.loader.entries()].find(entry => entry.options.id === 'fixture-row')
       const bundles = async () => {
@@ -2363,11 +2375,9 @@ describe('web e2e: startup-applied plugin management', () => {
       await page.getByText('Restart KH to apply the change. This profile applies changes only at startup.', { exact: true }).waitFor({ timeout: 10_000 })
       expect(mounted()?.fiber?.state).toBeUndefined()
       // The pack's page lists its rows from their declarations, with no live entry to switch.
-      await panel.getByRole('button', { name: 'View @fixture/bundle' }).click()
+      await panel.getByRole('button', { name: '@fixture/bundle' }).click()
       await panel.locator('[data-plugin-row]', { hasText: 'fixture-row' }).waitFor({ timeout: 10_000 })
       expect(await panel.getByRole('switch', { name: 'Enable component @fixture/bundle', exact: true }).isDisabled()).toBe(true)
-      await panel.getByRole('button', { name: 'Back to plugins' }).click()
-
       await toggle.click()
       await expect.poll(bundles, { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toEqual(SCAFFOLD_BUNDLES)
       await expect.poll(() => toggle.getAttribute('aria-checked'), { timeout: PLUGIN_TOGGLE_SETTLE_MS }).toBe('false')

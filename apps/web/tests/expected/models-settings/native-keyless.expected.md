@@ -68,9 +68,9 @@
       - button "Advanced settings"
     - button "Cancel"
     - button "Apply"
-  - region "Auxiliary model":
-    - heading "Auxiliary model" [level=3]
-    - paragraph: The auxiliary model generates session titles, automatic reviews, and other tasks. You can choose a model for each task in the corresponding plugin settings.
+  - region "Auxiliary models":
+    - heading "Auxiliary models" [level=3]
+    - paragraph: Auxiliary models handle tasks like naming conversations and running automatic reviews. To choose a model for one task, open its plugin settings.
     - text: Default auxiliary model
-    - button "Default auxiliary model": Auto
-    - button "Default auxiliary model · reasoning effort" [disabled]: Default
+    - button "Default auxiliary model": Automatic
+    - button "Default auxiliary model · Reasoning levels" [disabled]: Default

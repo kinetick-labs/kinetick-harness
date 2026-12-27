@@ -2,14 +2,14 @@
   - text: Settings
   - navigation:
     - button "General"
-    - button "Model"
-    - button "Agent preset"
+    - button "Models"
+    - button "Agent presets"
     - button "Remote connection"
   - button "Open configuration file"
   - button "Close"
-  - heading "Agent preset" [level=2]
+  - heading "Agent presets" [level=2]
   - paragraph: Choose the agent’s tools and how it works. Use Standard mode for everyday tasks, or Creator mode to add capabilities to KH.
-  - heading "Built in" [level=3]
+  - heading "Built-in" [level=3]
   - list:
     - listitem:
       - 'button "New task default: Standard mode" [disabled] [pressed]':
@@ -21,15 +21,15 @@
       - 'button "View configuration: Standard mode"': View configuration
     - listitem:
       - 'button "Set as new task default: Chat mode"':
-        - text: Chat mode Built in
+        - text: Chat mode Built-in
         - code: chat
-        - text: A conversation close to Kinetick Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.
+        - text: A conversation close to DeepSeek Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.
       - 'button "Mode details: Chat mode"': Mode details
       - 'button "How to use: Chat mode"': How to use
       - 'button "View configuration: Chat mode"': View configuration
     - listitem:
       - 'button "Set as new task default: PTC mode"':
-        - text: PTC mode Built in
+        - text: PTC mode Built-in
         - code: ptc
         - text: Includes all Standard mode capabilities. Better suited to tasks that call tools in batches and then filter, organize, deduplicate, count, or summarize the results.
       - 'button "Mode details: PTC mode"': Mode details
@@ -37,7 +37,7 @@
       - 'button "View configuration: PTC mode"': View configuration
     - listitem:
       - 'button "Set as new task default: Minimal mode"':
-        - text: Minimal mode Built in
+        - text: Minimal mode Built-in
         - code: minimal
         - text: The agent uses a terminal and image reading, with context compaction. Useful for testing and comparing its basic performance.
       - 'button "Mode details: Minimal mode"': Mode details
@@ -45,7 +45,7 @@
       - 'button "View configuration: Minimal mode"': View configuration
     - listitem:
       - 'button "Set as new task default: Creator mode"':
-        - text: Creator mode Built in
+        - text: Creator mode Built-in
         - code: cordis
         - text: Customize KH through conversation. Let the agent write plugins that add features or UI, or combine tools and prompts to create your own mode.
       - 'button "Mode details: Creator mode"': Mode details

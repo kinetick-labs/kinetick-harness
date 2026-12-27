@@ -9,8 +9,8 @@
         - /placeholder: {{application-url}}?token=xxx
         - text: {{invalid-token}}
       - alert: This login token is invalid or expired. Paste a current token and try again.
-      - button "Resume"
+      - button "Continue"
     - region "Pair this device":
-      - heading "Pair This Device" [level=2]
-      - paragraph: After applying, check the Pairing code in "Settings → Remote connection" on another signed-in device and approve it. This device will sign in automatically.
-      - button "Request Pairing"
+      - heading "Pair this device" [level=2]
+      - paragraph: After requesting, open Settings → Remote connection on another signed-in device. Match the pairing code and approve to sign in here automatically.
+      - button "Request to pair"
