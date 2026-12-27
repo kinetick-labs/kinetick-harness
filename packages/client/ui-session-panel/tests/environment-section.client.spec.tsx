@@ -185,7 +185,7 @@ describe('Environment section', () => {
     await runtime.workspaces.setEnvironments([environment('/Users/me/app', '/Users/me/api')])
     await runtime.flush()
     expect(rows()).toEqual(['environment: app', 'folder: app · +1'])
-    fireEvent.click(section.view.getByRole('button', { name: 'Main folder app, with 1 other folder' }))
+    fireEvent.click(section.view.getByRole('button', { name: 'Main folder app, and 1 more' }))
     expect(rows()).toEqual(['environment: app', 'folder: app · +1', 'folder: api · ~'])
     // A folder added elsewhere joins the open list; one folder left closes it into the plain row.
     await runtime.workspaces.setEnvironments([environment('/Users/me/app', '/Users/me/api', '/srv/shared')])
@@ -209,7 +209,7 @@ describe('Environment section', () => {
     await runtime.workspaces.setUnavailableDirectories(['/Users/me/api'])
     await runtime.flush()
     expect(rows()).toEqual(['environment: app', 'folder: app · +1', 'folder: api · Unavailable'])
-    expect(section.view.getByRole('button', { name: 'Main folder app, with 1 other folder, 1 unavailable' }).getAttribute('aria-expanded')).toBe('true')
+    expect(section.view.getByRole('button', { name: 'Main folder app, and 1 more, 1 unavailable' }).getAttribute('aria-expanded')).toBe('true')
     // With the main folder alone unavailable the list closes again: nobody pressed the row.
     await runtime.workspaces.setUnavailableDirectories(['/Users/me/app'])
     await runtime.flush()

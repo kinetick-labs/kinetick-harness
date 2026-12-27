@@ -1124,16 +1124,16 @@ describe('ProjectRow', () => {
     expect(folderOf(view.container)).toEqual({ name: 'app', parent: '~/projects' })
     fireEvent.keyDown(document.body, { key: 'Tab' })
     fireEvent.focus(view.container.querySelector('[data-session-panel-project] [tabindex="0"]') as HTMLElement)
-    expect(screen.getByRole('tooltip', { hidden: true }).textContent).toBe('Working folder\n~/projects/app/.worktrees/fix')
+    expect(screen.getByRole('tooltip', { hidden: true }).textContent).toBe('Main folder\n~/projects/app')
     fireEvent.blur(view.container.querySelector('[data-session-panel-project] [tabindex="0"]') as HTMLElement)
     expect(tooltipAfterHover(view.container.querySelector('[data-session-panel-project] [tabindex="0"]') as HTMLElement))
       .toEqual({ early: false, at500: true })
     expect(renderFactorySlot).toHaveBeenCalledWith('contextMenu.button', expect.objectContaining({
-      target: { kind: 'directory', value: { sessionId: SID, path: '/Users/me/projects/app/.worktrees/fix' } },
-      label: 'Working folder actions',
+      target: { kind: 'directory', value: { sessionId: SID, path: '/Users/me/projects/app' } },
+      label: 'Main folder actions',
     }))
     expect(renderFactorySlot.mock.calls[0]?.[1]).not.toHaveProperty('size')
-    expect(screen.getByRole('button', { name: 'Working folder actions' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Main folder actions' })).toBeTruthy()
   })
 
   it('marks its parts for the panel\'s row rules: icon and folder in the body, then the More button as the row menu', () => {
@@ -1146,7 +1146,7 @@ describe('ProjectRow', () => {
     expect([...body.children].map(part => part.getAttribute('data-row-part'))).toEqual(['icon', 'content'])
     expect(body.children[0]?.getAttribute('aria-hidden')).toBe('true')
     expect(body.children[1]?.textContent).toBe('app/srv')
-    expect(menu.querySelector('button')?.textContent).toBe('Working folder actions')
+    expect(menu.querySelector('button')?.textContent).toBe('Main folder actions')
   })
 
   it('falls back to the current working directory while the Session list holds no directory, and opens its menu on right-click', () => {
@@ -1191,12 +1191,12 @@ describe('ProjectRow', () => {
       expect([...row.children].map(part => `${part.tagName}:${part.getAttribute('data-row-part')}`)).toEqual(['BUTTON:body', 'SPAN:menu'])
       const button = mainButton(view.container)
       expect(button.getAttribute('aria-expanded')).toBe('false')
-      expect(button.getAttribute('aria-label')).toBe('Home directory app, with 2 other directories')
+      expect(button.getAttribute('aria-label')).toBe('Main folder app, and 2 more')
       expect([...button.querySelector('[data-row-part="content"]')!.firstElementChild!.children].map(part => part.textContent)).toEqual(['app', '+2'])
       // The tooltip is the button's: its hit area covers the row.
       fireEvent.keyDown(document.body, { key: 'Tab' })
       fireEvent.focus(button)
-      expect(screen.getByRole('tooltip', { hidden: true }).textContent).toBe('Home directory\n~/projects/app')
+      expect(screen.getByRole('tooltip', { hidden: true }).textContent).toBe('Main folder\n~/projects/app')
     })
 
     it('lists them as indented rows once clicked, each with its own tooltip and directory menu, and hides them on the next click', () => {
@@ -1216,13 +1216,13 @@ describe('ProjectRow', () => {
       expect(texts(api)).toEqual(['api', '~/projects'])
       expect(texts(shared)).toEqual(['shared', '/srv'])
       expect(renderFactorySlot.mock.calls.map(([, input]) => input)).toEqual(expect.arrayContaining([
-        expect.objectContaining({ target: { kind: 'directory', value: { sessionId: SID, path: '/Users/me/projects/app' } }, label: 'Home directory action' }),
-        expect.objectContaining({ target: { kind: 'directory', value: { sessionId: SID, path: '/Users/me/projects/api' } }, label: 'api action' }),
-        expect.objectContaining({ target: { kind: 'directory', value: { sessionId: SID, path: '/srv/shared' } }, label: 'shared action' }),
+        expect.objectContaining({ target: { kind: 'directory', value: { sessionId: SID, path: '/Users/me/projects/app' } }, label: 'Main folder actions' }),
+        expect.objectContaining({ target: { kind: 'directory', value: { sessionId: SID, path: '/Users/me/projects/api' } }, label: 'Actions for api' }),
+        expect.objectContaining({ target: { kind: 'directory', value: { sessionId: SID, path: '/srv/shared' } }, label: 'Actions for shared' }),
       ]))
       fireEvent.keyDown(document.body, { key: 'Tab' })
       fireEvent.focus(api.querySelector('[tabindex="0"]') as HTMLElement)
-      expect(screen.getByRole('tooltip', { hidden: true }).textContent).toBe('Directory\n~/projects/api')
+      expect(screen.getByRole('tooltip', { hidden: true }).textContent).toBe('Folder\n~/projects/api')
       fireEvent.contextMenu(shared)
       expect(open).toHaveBeenLastCalledWith({ kind: 'directory', value: { sessionId: SID, path: '/srv/shared' } }, expect.anything())
       fireEvent.contextMenu(rowsOf(view.container)[0] as HTMLElement)
@@ -1333,9 +1333,9 @@ describe('ProjectRow', () => {
       const view = render(<ProjectRow {...rowProps({ ...several, unavailable: [several.cwd] }).props} />)
       const [row] = rowsOf(view.container) as [HTMLElement]
       expect(shownOf(row)).toEqual({ marked: true, icon: WARNING, texts: ['app', TAG] })
-      expect(tooltipOf(row.querySelector('[tabindex="0"]') as HTMLElement)).toBe('Home directory unavailable\n~/projects/app')
+      expect(tooltipOf(row.querySelector('[tabindex="0"]') as HTMLElement)).toBe('Main folder unavailable\n~/projects/app')
       // The row keeps its directory menu.
-      expect(screen.getByRole('button', { name: 'Home directory action' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Main folder actions' })).toBeTruthy()
       view.unmount()
       const available = render(<ProjectRow {...rowProps(several).props} />)
       expect(shownOf(rowsOf(available.container)[0] as HTMLElement)).toEqual({ marked: false, icon: FOLDER, texts: ['app', '~/projects'] })
@@ -1346,9 +1346,9 @@ describe('ProjectRow', () => {
       const [row] = rowsOf(view.container) as [HTMLElement]
       expect(shownOf(row)).toEqual({ marked: true, icon: WARNING, texts: ['app', TAG, '+2'] })
       const button = mainButton(view.container)
-      expect(button.getAttribute('aria-label')).toBe('Home directory app, with 2 other directories')
+      expect(button.getAttribute('aria-label')).toBe('Main folder app, and 2 more')
       expect(document.getElementById(button.getAttribute('aria-describedby') ?? '')?.textContent).toBe(TAG)
-      expect(tooltipOf(button)).toBe('Home directory unavailable\n~/projects/app')
+      expect(tooltipOf(button)).toBe('Main folder unavailable\n~/projects/app')
       // The other folders are not marked for it.
       fireEvent.click(button)
       expect(rowsOf(view.container).slice(1).map(shownOf)).toEqual([
@@ -1380,15 +1380,15 @@ describe('ProjectRow', () => {
       // The main folder itself is available; its count says that another folder is not, also in the button's name.
       expect(shownOf(row)).toEqual({ marked: false, icon: FOLDER, texts: ['app', '+2'] })
       expect(countOf(view.container)).toEqual({ text: '+2', attention: true, tone: 'attention' })
-      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Home directory app, with 2 other directories, 1 unavailable')
+      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Main folder app, and 2 more, 1 unavailable')
       expect(mainButton(view.container).hasAttribute('aria-describedby')).toBe(false)
-      expect(tooltipOf(mainButton(view.container))).toBe('Home directory\n~/projects/app')
+      expect(tooltipOf(mainButton(view.container))).toBe('Main folder\n~/projects/app')
       expect(shownOf(api)).toEqual({ marked: false, icon: FOLDER, texts: ['api', '~/projects'] })
       expect(shownOf(shared)).toEqual({ marked: true, icon: WARNING, texts: ['shared', TAG] })
       expect(toneOf(shared.querySelector('[data-folder-badge="unavailable"]')!)).toBe('attention')
-      expect(tooltipOf(shared.querySelector('[tabindex="0"]') as HTMLElement)).toBe('Directory unavailable\n/srv/shared')
+      expect(tooltipOf(shared.querySelector('[tabindex="0"]') as HTMLElement)).toBe('Folder unavailable\n/srv/shared')
       // An unavailable folder keeps its directory menu.
-      expect(screen.getByRole('button', { name: 'shared action' })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Actions for shared' })).toBeTruthy()
       // The reader closes the list: the count still asks for attention.
       fireEvent.click(mainButton(view.container))
       expect(rowsOf(view.container)).toHaveLength(1)
@@ -1405,7 +1405,7 @@ describe('ProjectRow', () => {
       expect(rowsOf(view.container)).toHaveLength(3)
       view.rerender(shownWith([]))
       expect(rowsOf(view.container)).toHaveLength(1)
-      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Home directory app, with 2 other directories')
+      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Main folder app, and 2 more')
       // The reader opens it and then closes it: no later answer moves it.
       fireEvent.click(mainButton(view.container))
       expect(rowsOf(view.container)).toHaveLength(3)
@@ -1413,7 +1413,7 @@ describe('ProjectRow', () => {
       view.rerender(shownWith(['/srv/shared', '/Users/me/projects/api']))
       expect(rowsOf(view.container)).toHaveLength(1)
       expect(countOf(view.container).attention).toBe(true)
-      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Home directory app, with 2 other directories, 2 unavailable')
+      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Main folder app, and 2 more, 2 unavailable')
       // Rows that mount anew follow the answers again.
       view.unmount()
       const again = render(shownWith(['/srv/shared']))
@@ -1424,7 +1424,7 @@ describe('ProjectRow', () => {
       const view = render(<ProjectRow {...rowProps({ ...several, folders, unavailable: [several.cwd] }).props} />)
       expect(rowsOf(view.container)).toHaveLength(1)
       expect(countOf(view.container)).toEqual({ text: '+2', attention: false, tone: 'total' })
-      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Home directory app, with 2 other directories')
+      expect(mainButton(view.container).getAttribute('aria-label')).toBe('Main folder app, and 2 more')
     })
 
     it('draws the other folders on a tree line that ends at the last one', () => {
