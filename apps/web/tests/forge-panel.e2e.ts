@@ -1076,7 +1076,7 @@ it.skipIf(MODE === 'record')('shows the activity of a pull request on the Code r
 
   // Commits fold into one line; the review request, the approval, and the comment follow in the code host's order.
   const lines = async (): Promise<string[]> => await activity.locator('[data-forge-review-line]')
-    .evaluateAll(rows => rows.map(row => (row.textContent ?? '').replace(/\d+ ?(days|months|years) ago.*$/, '')))
+    .evaluateAll(rows => rows.map(row => (row.textContent ?? '').replace(/\d+ ?(days|months|years|min|h|d|mo|y) ago.*$/, '')))
   await expect.poll(lines).toEqual(['Commits: 2', 'octo requested a review from mona', 'mona approved these changes'])
   const comments = activity.locator('[data-forge-review-comment]')
   await expect.poll(async () => await comments.count()).toBe(1)
@@ -1159,7 +1159,7 @@ it.skipIf(MODE === 'record')('names the page where its list does not show and cl
   await show.click()
   expect((await box(heading)).y).toBeGreaterThanOrEqual(band.y + band.height)
   expect(await middle(hide)).toBe(await middle(seat))
-  const refresh = page.locator('[data-forge-review-list]').getByRole('button', { name: 'Reload', exact: true })
+  const refresh = page.locator('[data-forge-review-list]').getByRole('button', { name: 'Refresh', exact: true })
   expect(await middle(refresh)).toBe(await middle(seat) + 48)
 
   // Once the sidebar shows again nothing covers the corner, and the list column starts at the top.
@@ -1188,7 +1188,7 @@ it.skipIf(MODE === 'record')('keeps the link actions in the detail header, folds
   const links = detail.locator('[data-forge-review-actions]')
   const more = detail.getByRole('button', { name: 'More actions', exact: true })
   expect(await links.getByRole('button').evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label'))))
-    .toEqual(['Open on GitHub', 'Copy link', 'Reload'])
+    .toEqual(['Open on GitHub', 'Copy link', 'Refresh'])
   expect(await more.isVisible()).toBe(false)
 
   // The status column's two action lines span their blocks like a check's line, so each highlights across its block.
@@ -1222,7 +1222,7 @@ it.skipIf(MODE === 'record')('keeps the link actions in the detail header, folds
   // The sidebar leaves the page a frame after the window narrows; until then the detail is narrower and its bar has two rows.
   await expect.poll(async () => (await detail.locator('header > div').first().boundingBox())?.height).toBe(32)
   await more.click()
-  expect(await page.getByRole('menu').getByRole('menuitem').allTextContents()).toEqual(['Open on GitHub', 'Copy change request link', 'Reload'])
+  expect(await page.getByRole('menu').getByRole('menuitem').allTextContents()).toEqual(['Open on GitHub', 'Copy change request link', 'Refresh'])
   expect(tripwire.pageErrors).toEqual([])
   expect(tripwire.warnings).toEqual([])
 })
@@ -1435,7 +1435,7 @@ it.skipIf(MODE === 'record')('docks the status beside a wide summary, opens it o
   await floating.waitFor({ state: 'detached' })
   // Without the conflict, the review that is still awaited keeps the mark from the checks' success.
   await writeFile(join(root, 'overview.json'), JSON.stringify(waiting))
-  await detail.getByRole('button', { name: 'Reload', exact: true }).click()
+  await detail.getByRole('button', { name: 'Refresh', exact: true }).click()
   await expect.poll(mark).toBe('pending')
 
   // A pasted link opens its pull request and leaves the search box, so the lists show again.
@@ -1731,7 +1731,7 @@ it.skipIf(MODE === 'record')('starts a Session in a worktree before its first me
   const checks = page.getByRole('menu')
   // Failed checks are listed with the rerun; passed ones wait behind a toggle.
   await expect.poll(() => checks.getByRole('menuitem').allTextContents())
-    .toEqual(['Rerun failed', expect.stringMatching(/^test/), 'Show remaining 1 item (Passed, Skip)'])
+    .toEqual(['Rerun failed', expect.stringMatching(/^test/), 'Show 1 more (passed, skipped)'])
   const afterChecks = (await readFile(join(root, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line) as string[])
   expect(afterChecks.filter(args => args.includes('id=rollup-7'))).toHaveLength(1)
   await page.keyboard.press('Escape')
@@ -2219,7 +2219,7 @@ it.skipIf(MODE === 'record')('shows the local changes of the Session by scope an
     expect(copied.match(/n3 = 3/g)).toHaveLength(1)
   }
   await panelFile.getByRole('button', { name: 'Add comment', exact: true }).click()
-  await panelFile.getByRole('region', { name: 'Comment R2–4', exact: true }).waitFor()
+  await panelFile.getByRole('region', { name: 'Comment on R2–4', exact: true }).waitFor()
   await panelFile.getByRole('textbox', { name: 'Leave a comment…' }).fill('please check boundary conditions')
   await panelFile.getByRole('button', { name: 'GitHub CommentOptions', exact: true }).click()
   await page.getByRole('menuitem', { name: 'Publish single comment', exact: true }).waitFor()
@@ -2686,7 +2686,7 @@ it.skipIf(MODE === 'record')('opens a comment from the hover plus in one press w
   expect(await number('R8').getAttribute('aria-pressed')).toBe('true')
   expect(await file.getByRole('textbox').count()).toBe(0)
   await page.mouse.up()
-  await file.getByRole('region', { name: 'Comment R6–8', exact: true }).waitFor()
+  await file.getByRole('region', { name: 'Comment on R6–8', exact: true }).waitFor()
   // The open editor leaves the hover plus for the next comment.
   await code(3).hover()
   expect(await plus('R3').isVisible()).toBe(true)
@@ -2719,14 +2719,14 @@ it.skipIf(MODE === 'record')('opens a comment from the hover plus in one press w
   await page.mouse.down()
   await page.mouse.move(x, nextRow.y + nextRow.height / 2, { steps: 5 })
   await page.mouse.up()
-  await notes.getByRole('region', { name: 'Comment L3–4', exact: true }).waitFor()
+  await notes.getByRole('region', { name: 'Comment on L3–4', exact: true }).waitFor()
   await notes.getByRole('button', { name: 'Cancel', exact: true }).click()
   await notes.getByRole('textbox').waitFor({ state: 'detached' })
   // The labeled plus of a left context line stays reachable; Playwright refuses a covered target.
   await notes.getByRole('button', { name: 'Select line L2', exact: true }).click()
   expect((await notes.getByRole('button', { name: 'Add comment', exact: true }).boundingBox())?.x).toBe(contextPlus.x)
   await notes.getByRole('button', { name: 'Add comment', exact: true }).click()
-  await notes.getByRole('region', { name: 'Comment L2', exact: true }).waitFor()
+  await notes.getByRole('region', { name: 'Comment on L2', exact: true }).waitFor()
   expect(tripwire.pageErrors).toEqual([])
   expect(tripwire.warnings).toEqual([])
 })
@@ -2981,7 +2981,7 @@ it.skipIf(MODE === 'record')('archives a clean UI worktree and restores its reta
   await scaffold.ctx.sessionController.rename({ sessionId, title })
   const row = page.getByRole('treeitem').filter({ has: page.getByText(title, { exact: true }) })
   await row.hover()
-  await row.getByRole('button', { name: 'Archive', exact: true }).click()
+  await row.getByRole('button', { name: 'Archive session', exact: true }).click()
   await expect.poll(async () => {
     try { await access(directory); return true } catch { return false }
   }, { timeout: 20_000 }).toBe(false)
@@ -2990,7 +2990,7 @@ it.skipIf(MODE === 'record')('archives a clean UI worktree and restores its reta
   await page.getByRole('button', { name: 'View options', exact: true }).click()
   await page.getByRole('menuitem', { name: 'All conversations (show archived)', exact: true }).click()
   await row.hover()
-  await row.getByRole('button', { name: 'Unarchive', exact: true }).click()
+  await row.getByRole('button', { name: 'Unarchive session', exact: true }).click()
   // Unarchiving completes on the Host after the press. Until the Session list receives the change, the row describes
   // itself as not openable, and a click on it shows that notice instead of opening the Session.
   await expect.poll(() => row.getAttribute('aria-description'), { timeout: 20_000 }).toBeNull()
@@ -3168,16 +3168,16 @@ it.skipIf(MODE === 'record')('reviews a change request by layer, hides test file
   expect(await lens.getByRole('radio', { name: /^Tests/ }).isDisabled()).toBe(true)
 
   const progress = view.getByRole('progressbar', { name: 'Viewed files', exact: true })
-  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('Viewed 0 / 3')
+  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('0 / 3 viewed')
   const docs = view.locator('[data-forge-diff-file="docs/panel.md"]')
   await docs.getByRole('checkbox', { name: 'Mark panel.md as viewed', exact: true }).check()
   await expect.poll(() => docs.getAttribute('data-expanded')).toBe(null)
-  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('Viewed 1 / 3')
+  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('1 / 3 viewed')
   const panel = view.locator('[data-forge-diff-file="src/panel.ts"]')
   await panel.getByText('export const n2 = \'two\'', { exact: true }).first().click()
   await page.keyboard.press('v')
   await expect.poll(() => panel.getAttribute('data-viewed')).toBe('viewed')
-  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('Viewed 2 / 3')
+  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('2 / 3 viewed')
   // Each mark stays disabled until GitHub saved it.
   await expect.poll(() => view.getByRole('checkbox', { disabled: true }).count()).toBe(0)
   await compareOrRefreshGolden(join(EXPECTED, 'review-layers.expected.md'),
@@ -3593,7 +3593,7 @@ it.skipIf(MODE === 'record')('reads and saves the viewed files of a change reque
   expect(await docs.getAttribute('data-expanded')).toBe(null)
   await expect.poll(() => panel.getAttribute('data-viewed')).toBe('changed')
   await panel.getByText('Changed since viewed', { exact: true }).waitFor()
-  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('Viewed 1 / 6')
+  await expect.poll(() => progress.getAttribute('aria-valuetext')).toBe('1 / 6 viewed')
   /** How many times the viewed marks and the review threads were read from the code host so far. */
   const reviewReads = async (): Promise<{ readonly marks: number; readonly threads: number }> => {
     const queries = (await ghRequests(root)).map(request => request.query)
@@ -3832,7 +3832,7 @@ it.skipIf(MODE === 'record')('keeps the changes toolbar and header on one line, 
   await page.setViewportSize({ width: 340, height: 800 })
   await expect.poll(async () => (await layout()).overflow).toBeLessThanOrEqual(0)
   expect(seen[0]).toBe('1680:0')
-  expect(seen.at(-1)).toBe('340:3')
+  expect(seen.at(-1)).toBe('340:2')
   expect(await more.isVisible()).toBe(true)
 
   await page.setViewportSize({ width: 390, height: 800 })
@@ -3871,7 +3871,7 @@ it.skipIf(MODE === 'record')('writes a left and a right comment at once, each in
   const open = async (name: string) => {
     await readme.getByRole('button', { name: `Select line ${name}`, exact: true }).click()
     await readme.getByRole('button', { name: 'Add comment', exact: true }).click()
-    return readme.getByRole('region', { name: `Comment ${name}`, exact: true })
+    return readme.getByRole('region', { name: `Comment on ${name}`, exact: true })
   }
   const left = await open('L1')
   const right = await open('R1')
