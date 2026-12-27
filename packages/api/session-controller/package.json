@@ -164,6 +164,7 @@
     "@kinetick-labs/kh-workspace": "workspace:*",
     "@types/mime-types": "^3.0.1",
     "@kinetick-labs/kh-session-search": "workspace:*",
-    "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*"
+    "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*",
+    "@kinetick-labs/kh-session-search-sqlite": "workspace:*"
   }
 }

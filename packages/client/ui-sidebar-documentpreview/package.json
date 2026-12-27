@@ -93,7 +93,8 @@
     "@kinetick-labs/kh-client-ui-file-drag": "workspace:*",
     "@kinetick-labs/kh-client-ui-context-menu": "workspace:*",
     "@kinetick-labs/kh-client-config": "workspace:*",
-    "@kinetick-labs/kh-api-session-controller": "workspace:*"
+    "@kinetick-labs/kh-api-session-controller": "workspace:*",
+    "@kinetick-labs/kh-client-ui-code-viewer": "workspace:*"
   },
   "files": [
     "locale/*.json",

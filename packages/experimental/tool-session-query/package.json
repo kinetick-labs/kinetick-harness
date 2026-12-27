@@ -68,6 +68,7 @@
     "@kinetick-labs/kh-session-data-persisted": "workspace:*",
     "@kinetick-labs/kh-agent-loop-testkit": "workspace:*",
     "@kinetick-labs/kh-session-search": "workspace:*",
-    "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*"
+    "@kinetick-labs/kh-session-persistence-sqlite": "workspace:*",
+    "@kinetick-labs/kh-session-search-sqlite": "workspace:*"
   }
 }

@@ -51,6 +51,7 @@
     "@kinetick-labs/kh-session-projection": "workspace:*",
     "@kinetick-labs/kh-system-prompt": "workspace:*",
     "@kinetick-labs/kh-web-app": "workspace:*",
-    "@kinetick-labs/kh-working-directory": "workspace:*"
+    "@kinetick-labs/kh-working-directory": "workspace:*",
+    "@kinetick-labs/kh-exec-host-policy": "workspace:*"
   }
 }

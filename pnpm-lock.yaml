@@ -2175,6 +2175,9 @@ importers:
       '@kinetick-labs/kh-session-search':
         specifier: workspace:*
         version: link:../../session-search/session-search
+      '@kinetick-labs/kh-session-search-sqlite':
+        specifier: workspace:*
+        version: link:../../session-search/session-search-sqlite
       '@kinetick-labs/kh-session-store':
         specifier: workspace:*
         version: link:../../core/session-store
@@ -4288,6 +4291,18 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-client-input-trigger':
+        specifier: workspace:*
+        version: link:../input-trigger
+      '@kinetick-labs/kh-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@kinetick-labs/kh-commands':
+        specifier: workspace:*
+        version: link:../../interaction/commands
+      '@kinetick-labs/kh-session':
+        specifier: workspace:*
+        version: link:../../core/session
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -5292,6 +5307,30 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@kinetick-labs/kh-client-shortcuts':
+        specifier: workspace:*
+        version: link:../shortcuts
+      '@kinetick-labs/kh-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@kinetick-labs/kh-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@kinetick-labs/kh-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@kinetick-labs/kh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@kinetick-labs/kh-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
+      '@kinetick-labs/kh-client-ui-theme':
+        specifier: workspace:*
+        version: link:../ui-theme
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5
@@ -5319,6 +5358,9 @@ importers:
       '@kinetick-labs/kh-brand':
         specifier: workspace:*
         version: link:../../util/brand
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../commands
       '@kinetick-labs/kh-client-connection':
         specifier: workspace:*
         version: link:../connection
@@ -6232,6 +6274,9 @@ importers:
       '@kinetick-labs/kh-api-session-controller':
         specifier: workspace:*
         version: link:../../api/session-controller
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../commands
       '@kinetick-labs/kh-client-connection':
         specifier: workspace:*
         version: link:../connection
@@ -6469,6 +6514,9 @@ importers:
       '@kinetick-labs/kh-api-session-controller':
         specifier: workspace:*
         version: link:../../api/session-controller
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../commands
       '@kinetick-labs/kh-client-connection':
         specifier: workspace:*
         version: link:../connection
@@ -7892,6 +7940,9 @@ importers:
       '@kinetick-labs/kh-client-test-runtime':
         specifier: workspace:*
         version: link:../../test-support/client-runtime
+      '@kinetick-labs/kh-client-ui-code-viewer':
+        specifier: workspace:*
+        version: link:../ui-code-viewer
       '@kinetick-labs/kh-client-ui-context-menu':
         specifier: workspace:*
         version: link:../ui-context-menu
@@ -9860,6 +9911,9 @@ importers:
       '@kinetick-labs/kh-client-ui-connector-account':
         specifier: workspace:*
         version: link:../../client/ui-connector-account
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-package-manifest':
         specifier: workspace:*
         version: link:../../util/package-manifest
@@ -10387,6 +10441,9 @@ importers:
       '@kinetick-labs/kh-brand':
         specifier: workspace:*
         version: link:../../util/brand
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-llm':
         specifier: workspace:*
         version: link:../../llm/llm
@@ -12850,6 +12907,9 @@ importers:
       '@kinetick-labs/kh-api-workspace-controller':
         specifier: workspace:*
         version: link:../../api/workspace-controller
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../../client/commands
       '@kinetick-labs/kh-client-locale':
         specifier: workspace:*
         version: link:../../client/locale
@@ -15697,6 +15757,9 @@ importers:
       '@kinetick-labs/kh-auxiliary-model':
         specifier: workspace:*
         version: link:../../llm/auxiliary-model
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../../client/commands
       '@kinetick-labs/kh-client-connection':
         specifier: workspace:*
         version: link:../../client/connection
@@ -15981,6 +16044,9 @@ importers:
       '@kinetick-labs/kh-session-search':
         specifier: workspace:*
         version: link:../../session-search/session-search
+      '@kinetick-labs/kh-session-search-sqlite':
+        specifier: workspace:*
+        version: link:../../session-search/session-search-sqlite
       '@kinetick-labs/kh-session-store':
         specifier: workspace:*
         version: link:../../core/session-store
@@ -19651,6 +19717,9 @@ importers:
       '@kinetick-labs/kh-brand':
         specifier: workspace:*
         version: link:../../util/brand
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-fs-local':
         specifier: workspace:*
         version: link:../../fs/fs-local
@@ -20128,6 +20197,9 @@ importers:
       '@kinetick-labs/kh-attachment':
         specifier: workspace:*
         version: link:../../attachment/attachment
+      '@kinetick-labs/kh-client-commands':
+        specifier: workspace:*
+        version: link:../../client/commands
       '@kinetick-labs/kh-client-connection':
         specifier: workspace:*
         version: link:../../client/connection
@@ -22493,6 +22565,9 @@ importers:
       '@kinetick-labs/kh-exec-host':
         specifier: workspace:*
         version: link:../../experimental/exec-host
+      '@kinetick-labs/kh-exec-host-policy':
+        specifier: workspace:*
+        version: link:../../experimental/exec-host-policy
       '@kinetick-labs/kh-fs-sandbox':
         specifier: workspace:*
         version: link:../../fs/fs-sandbox

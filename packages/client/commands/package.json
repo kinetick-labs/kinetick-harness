@@ -41,7 +41,11 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "react": "^19.3.1"
+    "react": "^19.3.1",
+    "@kinetick-labs/kh-client-input-trigger": "workspace:*",
+    "@kinetick-labs/kh-client-ui-primitives": "workspace:*",
+    "@kinetick-labs/kh-commands": "workspace:*",
+    "@kinetick-labs/kh-session": "workspace:*"
   },
   "files": [
     "locale/*.json",

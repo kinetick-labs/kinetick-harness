@@ -68,7 +68,8 @@
     "@kinetick-labs/kh-client-ui-chat": "workspace:*",
     "@kinetick-labs/kh-client-ui-session": "workspace:*",
     "@kinetick-labs/kh-command-feedback": "workspace:*",
-    "@kinetick-labs/kh-client-store": "workspace:*"
+    "@kinetick-labs/kh-client-store": "workspace:*",
+    "@kinetick-labs/kh-client-commands": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -73,7 +73,8 @@
     "@kinetick-labs/kh-session-persistence": "workspace:*",
     "@kinetick-labs/kh-session-query": "workspace:*",
     "@kinetick-labs/kh-session-title": "workspace:*",
-    "react": "^19.3.1"
+    "react": "^19.3.1",
+    "@kinetick-labs/kh-client-commands": "workspace:*"
   },
   "kh": {
     "client": {

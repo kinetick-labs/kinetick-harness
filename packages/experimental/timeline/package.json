@@ -116,7 +116,8 @@
     "d3-time": "3.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@kinetick-labs/kh-session-data-persisted": "workspace:*"
+    "@kinetick-labs/kh-session-data-persisted": "workspace:*",
+    "@kinetick-labs/kh-client-commands": "workspace:*"
   },
   "scripts": {
     "bundle": "tsdown",
