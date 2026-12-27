@@ -1,11 +1,11 @@
-- button "Inspect Branch: main": main
-- button "Base Branch: origin/main": origin/main
-- button "Inspect Commit: All commits": All commits
+- 'button "Branch shown: main"': main
+- 'button "Base branch: origin/main"': origin/main
+- 'button "Commits shown: All commits"': All commits
 - button "Create change request"
 - button "Branch"
 - button "All 0 files" [disabled]
 - button "Refresh changes"
-- button "Expand all" [disabled]
+- button "Expand all files" [disabled]
 - button "Side by side" [pressed]
 - button "Wrap lines" [pressed]
 - status:

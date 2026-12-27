@@ -1,1 +1,1 @@
-- text: kh-{{worktree}} Worktree · From release
+- text: kh-{{worktree}} Worktree · from release

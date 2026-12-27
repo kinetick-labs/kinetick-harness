@@ -1,11 +1,11 @@
 - listitem:
-  - button "Change requestsStatus：Needs attention Add the pull request panel":
-    - img "Change requestsStatus：Needs attention"
+  - 'button "Change request state: Needs attention Add the pull request panel"':
+    - 'img "Change request state: Needs attention"'
     - text: Add the pull request panel
   - text: "#7"
-  - button "Action #7"
+  - 'button "Actions for #7"'
   - 'button "Collapse #7" [expanded]'
-  - button "Loading 1 check, More remaining"
+  - button "Checks 1 checks loaded; more available"
   - button "Review Review required"
   - text: Merge No conflicts
-  - 'button "Inspect #7 changes: Added 128 lines, Deleted 14 lines"': change +128 −14 1 unresolved thread
+  - 'button "View the changes of #7: 128 lines added, 14 lines deleted"': Changes +128 −14 1 unresolved threads

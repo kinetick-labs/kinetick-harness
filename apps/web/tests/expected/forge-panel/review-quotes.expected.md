@@ -3,4 +3,4 @@
     - button "Remove quote"
     - text: src/extra.ts R1 Please check this modification
     - button "Remove quote"
-    - text: src/app.ts R1 Please explain these lines of code
+    - text: src/app.ts R1 Please explain this line of code

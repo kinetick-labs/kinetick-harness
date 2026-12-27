@@ -1,1 +1,1 @@
-- text: "kh-{{worktree}} Worktree · From release #7 Add the pull request panel Needs attention · Checks failed"
+- text: "#7 Add the pull request panel Needs attention · Checks failed"

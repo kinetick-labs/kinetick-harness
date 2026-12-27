@@ -1,16 +1,16 @@
 - region "R2":
-  - text: R2 · on aaaaaaa lin 2 hours ago
-  - button "lin's Comment operation"
+  - text: R2 · on aaaaaaa lin 2 h ago
+  - button "Actions for the comment by lin"
   - paragraph:
     - text: Why
     - strong: two
     - text: "?"
-  - text: octo 2 hours ago Author
+  - text: octo 2 h ago Author
   - paragraph: It reads better.
-  - textbox "Reply…": Change to string
+  - textbox "Reply…": Changed to string
   - button "Cancel"
   - button "Reply"
   - button "Reply options"
   - button "Add to input"
-  - button "On GitHub MediumInspect"
+  - button "View on GitHub"
   - button "Resolve thread"

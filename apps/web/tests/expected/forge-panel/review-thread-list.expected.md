@@ -1,5 +1,5 @@
-- complementary "Discussion column table, total of 5":
-  - text: Discussion 5
+- complementary "Review threads, 5 in total":
+  - text: Threads 5
   - button "Close the thread list"
   - radiogroup "Filter threads":
     - radio "Unresolved 4"
@@ -8,8 +8,8 @@
   - heading "docs/panel.md" [level=3]
   - button "File thread Add a screenshot."
   - heading "src/panel.ts" [level=3]
-  - button "R2 · 1 Reply Why two?"
+  - button "R2 · 1 replies Why two?"
   - button "L15 The old fifteen was a number."
   - button "R15 Settled. Resolved"
-  - button "Original at R9 · At fffffff This line moved. Outdated"
-  - button "On GitHub MediumInspect"
+  - button "Originally R9 · on fffffff This line moved. Outdated"
+  - button "View on GitHub"

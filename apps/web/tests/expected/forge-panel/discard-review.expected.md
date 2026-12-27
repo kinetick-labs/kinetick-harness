@@ -1,9 +1,9 @@
 - dialog "Submit review":
   - heading "Submit review" [level=2]
   - button "Close"
-  - text: PendingComment（1）
+  - text: Pending comments (1)
   - group "Discard review":
-    - text: Discard the pending review and its 1 medium comment? This operation cannot be undone.
+    - text: Discard your pending review and its 1 comments? This cannot be undone.
     - button "Cancel"
     - button "Discard review"
   - textbox "Review summary…"

@@ -1,3 +1,3 @@
-- button "Local changes · 1 file, Added 1 line, Deleted 0 lines": Local changes · 1 file
+- button "Local changes · 1 files, 1 lines added, 0 lines deleted": Local changes · 1 files
 - text: +1 −0
 - button "Local changes actions"

@@ -1,82 +1,82 @@
-- img "Change requestsStatus：Needs attention"
+- 'img "Change request state: Needs attention"'
 - text: "Add the pull request panel #7"
 - button "Status"
-- button "Inspect Commit: All commits": All commits
+- 'button "Commits shown: All commits"': All commits
 - button "Submit review"
-- button "On GitHub MediumOpen"
+- button "Open on GitHub"
 - radiogroup "Review layer":
   - radio "All 1" [checked]
   - radio "Interface 0"
   - radio "Implementation 1"
   - radio "Tests 0"
-- button "All 1 file"
+- button "All 1 files"
 - switch "Hide test files"
-- button "Filter lenses: Export": Export 1
+- 'button "Filter lens: Exports"': Exports 1
 - button "Notes 0" [pressed]
-- progressbar "Viewed files": Viewed 0 / 1
+- progressbar "Viewed files": 0 / 1 viewed
 - text: +2 −2
 - button "Refresh changes"
-- button "Collapse all"
+- button "Collapse all files"
 - button "Side by side" [pressed]
 - button "Wrap lines" [pressed]
 - button "Move file tree to the right" [expanded]
-- region "All 1 file":
+- region "All 1 files":
   - button "Collapse panel.ts" [expanded]
   - text: src/panel.ts +2 −2
-  - checkbox "Mark panel.ts as Viewed"
-  - button "panel.ts's More actions"
-  - button "Select L1 lines": "1"
+  - checkbox "Mark panel.ts as viewed"
+  - button "More actions for panel.ts"
+  - button "Select line L1": "1"
   - text: export const n1 = 1
-  - button "Select R1 lines": "1"
+  - button "Select line R1": "1"
   - text: export const n1 = 1
-  - button "Select L2 lines": "2"
+  - button "Select line L2": "2"
   - text: export const n2 = 2
-  - button "Select R2 lines": "2"
+  - button "Select line R2": "2"
   - text: export const n2 = 'two'
-  - button "Select L3 lines": "3"
+  - button "Select line L3": "3"
   - text: export const n3 = 3
-  - button "Select R3 lines": "3"
+  - button "Select line R3": "3"
   - text: export const n3 = 3
-  - button "Select L4 lines": "4"
+  - button "Select line L4": "4"
   - text: export const n4 = 4
-  - button "Select R4 lines": "4"
+  - button "Select line R4": "4"
   - text: export const n4 = 4
-  - button "Select L5 lines": "5"
+  - button "Select line L5": "5"
   - text: export const n5 = 5
-  - button "Select R5 lines": "5"
+  - button "Select line R5": "5"
   - text: export const n5 = 5
-  - button "6 lines unchanged"
-  - button "Select L12 lines": "12"
+  - button "6 unchanged lines"
+  - button "Select line L12": "12"
   - text: export const n12 = 12
-  - button "Select R12 lines": "12"
+  - button "Select line R12": "12"
   - text: export const n12 = 12
-  - button "Select L13 lines": "13"
+  - button "Select line L13": "13"
   - text: export const n13 = 13
-  - button "Select R13 lines": "13"
+  - button "Select line R13": "13"
   - text: export const n13 = 13
-  - button "Select L14 lines": "14"
+  - button "Select line L14": "14"
   - text: export const n14 = 14
-  - button "Select R14 lines": "14"
+  - button "Select line R14": "14"
   - text: export const n14 = 14
-  - button "Select L15 lines": "15"
+  - button "Select line L15": "15"
   - text: export const n15 = 15
-  - button "Select R15 lines": "15"
+  - button "Select line R15": "15"
   - text: export const n15 = 'fifteen'
-  - button "Select L16 lines": "16"
+  - button "Select line L16": "16"
   - text: export const n16 = 16
-  - button "Select R16 lines": "16"
+  - button "Select line R16": "16"
   - text: export const n16 = 16
-  - button "Select L17 lines": "17"
+  - button "Select line L17": "17"
   - text: export const n17 = 17
-  - button "Select R17 lines": "17"
+  - button "Select line R17": "17"
   - text: export const n17 = 17
-  - button "Select L18 lines": "18"
+  - button "Select line L18": "18"
   - text: export const n18 = 18
-  - button "Select R18 lines": "18"
+  - button "Select line R18": "18"
   - text: export const n18 = 18
   - button "Remaining unchanged lines"
 - separator "Resize file tree"
-- navigation "All 1 file":
+- navigation "All 1 files":
   - textbox "Filter files…"
   - button "src" [expanded]
   - button "src/panel.ts": panel.ts +2 −2

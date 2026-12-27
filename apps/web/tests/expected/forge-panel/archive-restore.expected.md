@@ -1,5 +1,5 @@
 - region "The worktree is unavailable":
   - text: The worktree is unavailable kh-{{worktree}}
-  - paragraph: Can resumeBranch kh-{{worktree}} at the original location. Uncommitted changes before Delete cannot resume
+  - paragraph: The worktree of branch kh-{{worktree}} can be restored at its original location. Uncommitted changes from before the removal cannot be recovered
   - button "Restore worktree"
   - button "Continue in the project"

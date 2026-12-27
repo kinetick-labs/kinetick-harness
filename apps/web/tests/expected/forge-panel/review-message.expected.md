@@ -24,4 +24,4 @@
 > +export const app = 1
 > ```
 > Comment:
-> Please explain these lines of code
+> Please explain this line of code
