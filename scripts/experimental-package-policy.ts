@@ -11,6 +11,7 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/exec-host': '@kinetick-labs/kh-exec-host',
   'packages/experimental/exec-host-ssh': '@kinetick-labs/kh-exec-host-ssh',
   'packages/experimental/exec-host-policy': '@kinetick-labs/kh-exec-host-policy',
+  'packages/experimental/tool-exec-host': '@kinetick-labs/kh-tool-exec-host',
   'packages/experimental/timeline': '@kinetick-labs/kh-timeline',
   'packages/experimental/client-ui-office-frame-forwarding': '@kinetick-labs/kh-client-ui-office-frame-forwarding',
   'packages/experimental/office-frame-forwarding-bundle': '@kinetick-labs/kh-office-frame-forwarding-bundle',
@@ -112,7 +113,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@deepseek-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@kinetick-labs\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 
