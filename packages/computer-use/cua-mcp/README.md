@@ -42,7 +42,7 @@ command = [*resolve_bundled_launch_args(), "--profile", "cua-mcp"]  # the MCP st
 `kh --profile cua-mcp` is the stdio command, and `--help` prints its own help. A client entry names the installation's `kh` executable by absolute path, passes `--profile cua-mcp`, sets `KH_HOME` when the server should use a Harness home other than the default, `KH_CUA_CONSENT` for the consent mode, and `KH_CUA_WORKSPACE` when programs should work in a directory other than the default workspace; from a source checkout the command is `node` with `<checkout>/apps/cli/lib/bin.js` as its first argument, after `pnpm run build`. For Codex, add to `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.dsh_cua]
+[mcp_servers.kh_cua]
 command = "/absolute/path/to/kh"
 args = ["--profile", "cua-mcp"]
 env = { KH_HOME = "/absolute/path/to/kh-home", KH_CUA_CONSENT = "elicit" }
@@ -52,7 +52,7 @@ tool_timeout_sec = 600
 enabled_tools = ["cua_get_api_reference", "cua_run_code", "cua_reset"]
 omit_tools_from = ["code_mode", "deferred"]
 
-[mcp_servers.dsh_cua.tools.cua_run_code]
+[mcp_servers.kh_cua.tools.cua_run_code]
 output_token_limit = 25000
 ```
 
@@ -63,7 +63,7 @@ output_token_limit = 25000
 For Claude Code, register the same entry with a ten-minute tool timeout:
 
 ```sh
-claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/kh","args":["--profile","cua-mcp"],"env":{"KH_HOME":"/absolute/path/to/kh-home","KH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
+claude mcp add-json kh_cua '{"type":"stdio","command":"/absolute/path/to/kh","args":["--profile","cua-mcp"],"env":{"KH_HOME":"/absolute/path/to/kh-home","KH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
 Other clients take the same `command`, `args`, and `env` under `mcpServers`. The Claude Code, `kh-mcp-client`, and Codex entries were exercised against a real macOS desktop, Codex through `codex exec` on codex-cli 0.153.2 and 0.166.0-alpha.5.1 with `KH_CUA_CONSENT=allow`; no client has driven a Windows desktop through this profile. Codex's interactive approval prompts and its elicitation forwarding were not exercised here; per the Codex configuration reference as of 2026-11-11, Codex forwards elicitations only with `approval_policy.granular.mcp_elicitations = true`. KH's own `kh-mcp-client` declares no elicitation capability, and Claude Code 2.1 print mode declines elicitations, so unattended runs through those clients need `KH_CUA_CONSENT=allow`.

@@ -36,7 +36,7 @@ Before listing a third-party plugin on the plugin market, consider these recomme
 
 - **Package names and identifiers.** Avoid using or imitating `@deepseek`, `@deepseek-ai`, `@deepseek-harness`, or other identifiers that suggest an official release.
 - **Title and description.** Use plain text for the `name` and `description` fields in `package.json` and the `meta.title` and `meta.description` fields in locale JSON files. Avoid external links, images, audio, video, or embedded markup in these fields.
-- **Detail content.** Use `meta.detail` to provide a packaged Markdown guide that explains how to use the plugin in DSH. Leave installation steps in the README. Avoid contact or promotional details such as WeChat IDs, QQ groups, phone numbers, and Telegram handles. Limit external links and avoid remote images, audio, and video.
+- **Detail content.** Use `meta.detail` to provide a packaged Markdown guide that explains how to use the plugin in Kinetick Harness. Leave installation steps in the README. Avoid contact or promotional details such as WeChat IDs, QQ groups, phone numbers, and Telegram handles. Limit external links and avoid remote images, audio, and video.
 - **Dependency delivery.** Minimize extra downloads from `dependencies`, `optionalDependencies`, and automatically installed `peerDependencies`. You can bundle third-party code into one file or use `bundleDependencies` (also spelled `bundledDependencies`). In the latter case, keep the corresponding `dependencies` entries. Keep Host-provided peers external.
 
 Complete this checklist before installation:

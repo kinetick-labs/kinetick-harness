@@ -21,7 +21,7 @@ import { launchWebScaffold, watchConsole, type WebScaffold } from './scaffold.ts
 import { connectFreshWorkspace, newEnglishPage, openSettings, saveFailureShot } from './support.ts'
 
 const OVERLAY_TEMPLATE = fileURLToPath(new URL('./fixtures/deepseek-chat-import-account/cordis.patch.yml', import.meta.url))
-const TOKEN = 'dsh_account_import_test'
+const TOKEN = 'kh_account_import_test'
 /** Authorization code the double hands to the Host callback. */
 const CODE = 'account-import-code'
 const ROUTE_TITLE = 'Bus to the city museum'

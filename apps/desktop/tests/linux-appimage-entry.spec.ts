@@ -60,7 +60,7 @@ it.runIf(process.platform === 'linux')('registers the outer AppImage, refreshes 
   await expect(installLinuxAppImageEntry(data, updated, resources, refresh)).rejects.toMatchObject({ code: 'ENOENT' })
   expect(await readlink(launch)).toBe(updated)
   expect(await readFile(entry, 'utf8')).toBe(previous)
-  await writeFile(entry, '[Desktop Entry]\nExec=/old.AppImage %u\nX-DeepSeek-Harness-Managed=true\n')
+  await writeFile(entry, '[Desktop Entry]\nExec=/old.AppImage %u\nX-Kinetick-Harness-Managed=true\n')
   await installLinuxAppImageEntry(data, updated, resources, refresh)
   expect(await readFile(entry, 'utf8')).toBe(previous)
   expect(await readlink(launch)).toBe(updated)

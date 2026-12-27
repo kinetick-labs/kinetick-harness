@@ -43,27 +43,27 @@ By default, `KH_CUA_CONSENT` is `elicit`. The MCP client asks for permission to 
 **macOS** — Replace `/absolute/path/to/kh` with the path from `which kh`, then run:
 
 ```sh
-claude mcp add-json dsh_cua '{"type":"stdio","command":"/absolute/path/to/kh","args":["--profile","cua-mcp"],"env":{"KH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
+claude mcp add-json kh_cua '{"type":"stdio","command":"/absolute/path/to/kh","args":["--profile","cua-mcp"],"env":{"KH_CUA_CONSENT":"elicit"},"timeout":600000,"alwaysLoad":true}'
 ```
 
 **Windows** — Run this command in Command Prompt (`cmd.exe`):
 
 ```bat
-claude mcp add-json dsh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"kh\",\"--profile\",\"cua-mcp\"],\"env\":{\"KH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
+claude mcp add-json kh_cua "{\"type\":\"stdio\",\"command\":\"cmd\",\"args\":[\"/c\",\"kh\",\"--profile\",\"cua-mcp\"],\"env\":{\"KH_CUA_CONSENT\":\"elicit\"},\"timeout\":600000,\"alwaysLoad\":true}"
 ```
 
-By default, this applies only to the current project. Add `--scope user` after `add-json` to use it across all your projects. Run `claude mcp list` and check that `dsh_cua` is connected.
+By default, this applies only to the current project. Add `--scope user` after `add-json` to use it across all your projects. Run `claude mcp list` and check that `kh_cua` is connected.
 
 ### Other MCP clients
 
-For clients such as Cursor that use `mcpServers`, add the `dsh_cua` entry to your configuration. In [VS Code's `.vscode/mcp.json`](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), use `servers` as the top-level key.
+For clients such as Cursor that use `mcpServers`, add the `kh_cua` entry to your configuration. In [VS Code's `.vscode/mcp.json`](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), use `servers` as the top-level key.
 
 ::: code-group
 
 ```json [macOS]
 {
   "mcpServers": {
-    "dsh_cua": {
+    "kh_cua": {
       "type": "stdio",
       "command": "/absolute/path/to/kh",
       "args": ["--profile", "cua-mcp"],
@@ -76,7 +76,7 @@ For clients such as Cursor that use `mcpServers`, add the `dsh_cua` entry to you
 ```json [Windows]
 {
   "mcpServers": {
-    "dsh_cua": {
+    "kh_cua": {
       "type": "stdio",
       "command": "cmd",
       "args": ["/c", "kh", "--profile", "cua-mcp"],

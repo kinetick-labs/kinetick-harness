@@ -8,7 +8,7 @@ import { access, lstat, mkdir, readFile, readlink, rename, symlink, unlink } fro
 import { dirname, isAbsolute, join } from 'node:path'
 import { writeFileAtomic } from '@kinetick-labs/kh-atomic-write'
 
-const owned = 'X-DeepSeek-Harness-Managed=true'
+const owned = 'X-Kinetick-Harness-Managed=true'
 
 /**
  * Point the per-user launch symlink at the running AppImage and refresh GIO's list of URI handlers.
