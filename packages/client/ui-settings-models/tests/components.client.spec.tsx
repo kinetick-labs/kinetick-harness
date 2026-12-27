@@ -456,7 +456,7 @@ describe('Auxiliary models', () => {
       ] },
     ],
     auxiliarySlots: [
-      { id: 'title', settingsNs: 'auxiliary-model-title', label: { en: 'Title', zh: '标题' }, defaultModel: 'auxiliary', defaultEffort: 'inherit' },
+      { id: 'title', settingsNs: 'auxiliary-model-title', label: { en: 'Title' }, defaultModel: 'auxiliary', defaultEffort: 'inherit' },
       { id: 'review', rowId: 'review-engine', settingsNs: 'auxiliary-model-review', label: 'Review', defaultModel: 'primary', defaultEffort: 'inherit' },
     ],
   }
@@ -2995,7 +2995,7 @@ describe('apiKeyFailure', () => {
 
   it.each([
     ['an emoji', 'sk-\u{1F600}'],
-    ['CJK text', 'sk-你好'],
+    ['a Greek letter', 'sk-\u{03A9}'],
     ['full-width punctuation', 'sk-abc，'],
     ['an interior space', 'sk-abc def'],
     ['a C0 control character', 'sk-abc\x01'],

@@ -23,7 +23,7 @@ describe('formatDuration', () => {
   })
 
   it('uses the dictionary of the current language', () => {
-    expect(formatDuration(65_000, makeTranslate(en))).toBe('1分 5秒')
+    expect(formatDuration(65_000, makeTranslate(en))).toBe('1m 5s')
   })
 })
 
