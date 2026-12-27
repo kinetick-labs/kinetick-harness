@@ -2,7 +2,7 @@
 
 KinetickHarness (`kh`) is a local-first fork of [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), maintained by [kinetick-labs](https://github.com/kinetick-labs). The upstream project is MIT licensed. This repository keeps that license and the DeepSeek copyright in [LICENSE](LICENSE).
 
-Sessions, credentials, and settings stay on this computer under `~/.kh` (`KH_HOME` overrides that directory; `DSH_HOME` is still read when `KH_HOME` is unset). This fork does not process or store your sessions on your behalf and does not operate a hosted data service. Model traffic goes to the provider you configure. Optional tools and package installs use the network only when you enable them.
+Sessions, credentials, and settings stay on this computer under `~/.kh` (`KH_HOME` overrides that directory; `DSH_HOME` is ignored). This fork does not process or store your sessions on your behalf and does not operate a hosted data service. Model traffic goes to the provider you configure. Optional tools and package installs use the network only when you enable them.
 
 It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
