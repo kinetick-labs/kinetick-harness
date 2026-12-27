@@ -57,7 +57,7 @@ it.skipIf(webSnapshotMode() === 'record')('edits task models in Plugins and keep
   await builtin.getByRole('button', { name: 'Session titles' }).click()
   const initialDefault = shared()
   const initialReview = reviews()
-  await choose(title.locator('button[aria-haspopup="menu"]').first(), 'DeepSeek-V4-Flash-Vision-Exp · DeepSeek')
+  await choose(title.locator('button[aria-haspopup="menu"]').first(), 'Kinetick-V4-Flash-Vision-Exp · Kinetick')
   await choose(title.locator('button[aria-haspopup="menu"]').last(), 'low')
   await expect.poll(() => titles().value, settle).toMatchObject({
     model: { provider: 'deepseek-official', model: 'deepseek-v4-flash-vision-exp' }, reasoningEffort: 'low',
@@ -106,7 +106,7 @@ it.skipIf(webSnapshotMode() === 'record')('edits task models in Plugins and keep
   await page.keyboard.press('Escape')
   expect(await defaultModel.getAttribute('aria-expanded')).toBe('false')
   const savedReview = reviews()
-  await choose(defaultModel, 'DeepSeek-V4-Flash-Vision-Exp · DeepSeek')
+  await choose(defaultModel, 'Kinetick-V4-Flash-Vision-Exp · Kinetick')
   await expect.poll(() => shared().value, settle).toMatchObject({
     model: { provider: 'deepseek-official', model: 'deepseek-v4-flash-vision-exp' },
   })
