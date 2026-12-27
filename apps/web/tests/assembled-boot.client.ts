@@ -241,6 +241,13 @@ export function installAssembledBootEnv(): void {
     Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true })
     document.title = 'KinetickHarness'
     vi.stubGlobal('ResizeObserver', ResizeObserverStub)
+    if (typeof window.matchMedia !== 'function') {
+      vi.stubGlobal('matchMedia', (media: string): MediaQueryList => Object.assign(new EventTarget(), {
+        media, matches: false, onchange: null,
+        addListener() {},
+        removeListener() {},
+      }))
+    }
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
       window.setTimeout(() => { callback(0) }, 0))
     vi.stubGlobal('cancelAnimationFrame', (id: number) => { clearTimeout(id) })

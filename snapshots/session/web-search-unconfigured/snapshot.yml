@@ -6,4 +6,5 @@ recording: live
 header:
   class: web-search-unconfigured
   pin: true
-  toolSchemasSource: web-fetch
+  systemPromptSource: text-turn
+  toolSchemasSource: text-turn
