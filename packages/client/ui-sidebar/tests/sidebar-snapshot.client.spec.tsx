@@ -15,10 +15,10 @@ import { SlotTestRuntime, usePinnedBrowserLanguages } from '@kinetick-labs/kh-cl
 import { LocaleRuntime } from '@kinetick-labs/kh-client-locale/client'
 import { en as commonEn } from '@kinetick-labs/kh-client-locale/src/locales/en.ts'
 import { apply, inject } from '@kinetick-labs/kh-client-ui-sidebar/client'
-import { en } from '../src/client/locales.ts'
+import { en, es } from '../src/client/locales.ts'
 
 // The service reads its initial locale from the browser; these specs assert
-// the shipped Chinese copy, so they state the browser they assume.
+// the shipped copy, so they state the browser they assume.
 usePinnedBrowserLanguages('zh-CN')
 
 beforeEach(() => {
@@ -102,12 +102,14 @@ describe('sidebar shell snapshots', () => {
 
   it('a locale switch refreshes mounted copy without re-registration', async () => {
     const { runtime, locale } = await bench()
+    locale.addLanguage({ id: 'es', label: 'Español', fallback: 'en' })
+    locale.setLocale('es')
     const slot = runtime.renderSlot('sidebar', { collapsed: false, width: 300, drawer: false, animating: false })
-    expect(slot.view.getAllByRole('button', { name: 'New session' })).toHaveLength(2)
+    expect(slot.view.getAllByRole('button', { name: es['session.new.label'] })).toHaveLength(2)
     // Same fiber, same registration: setLocale alone re-renders the outlet.
     act(() => { locale.setLocale('en') })
     expect(slot.view.getAllByRole('button', { name: en['session.new.label'] })).toHaveLength(2)
-    expect(slot.view.queryByRole('button', { name: 'New session' })).toBeNull()
+    expect(slot.view.queryByRole('button', { name: es['session.new.label'] })).toBeNull()
     await runtime.dispose()
   })
 
