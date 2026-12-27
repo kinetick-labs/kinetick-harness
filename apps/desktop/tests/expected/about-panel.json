@@ -33,5 +33,22 @@
       "copyright": "",
       "iconPath": "<app icon>"
     }
+  },
+  "linux:en-US": {
+    "menu": [
+      {
+        "label": "About Kinetick Harness"
+      },
+      {
+        "type": "separator"
+      }
+    ],
+    "options": {
+      "applicationName": "Kinetick Harness",
+      "applicationVersion": "1.0.0",
+      "version": "",
+      "copyright": "",
+      "iconPath": "<app icon>"
+    }
   }
 }

@@ -1431,8 +1431,6 @@ async function main(): Promise<void> {
   const refreshApplicationMenu = (): void => {
     const items = (): MenuItemConstructorOptions[] => {
       if (process.platform === 'win32') return windowsDevToolsShortcuts
-      // The hidden Quit menu item registers Ctrl+Q for the custom Linux caption.
-      if (process.platform === 'linux') return [...windowsDevToolsShortcuts, { ...quitMenuItem(), visible: false }]
       return [{
         label: darwin ? app.name : currentDesktopLocale().messages.application,
         submenu: [...applicationItems(), devToolsF12Shortcut],

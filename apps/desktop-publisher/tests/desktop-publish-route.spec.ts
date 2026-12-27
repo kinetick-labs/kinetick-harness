@@ -38,7 +38,7 @@ it.each(['test', 'production'])('explains how to rebuild debugging packages for 
     f.source.preset = preset
     f.source.qualification = qualification!
     expect(() => resolveDesktopPublishRoute('owner/repo', f.run, { source: f.source }, f.jobs, f.routes)).toThrow(remedy)
-    expect(() => resolveDesktopPublishRoute('owner/repo', f.run, { source: f.source }, f.jobs, f.routes)).toThrow('rerun current publishTaskNoneEffect')
+    expect(() => resolveDesktopPublishRoute('owner/repo', f.run, { source: f.source }, f.jobs, f.routes)).toThrow('rerunning the current publish task has no effect')
   }
 })
 

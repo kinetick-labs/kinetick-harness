@@ -17,7 +17,7 @@ function row(label: string, value: string): string { return `| ${label} | ${valu
 function link(url: string, label = url): string { return `<a href="${text(url)}">${text(label)}</a>` }
 
 /**
- * Render Chinese approval details after package, destination and signature verification succeeds.
+ * Render approval details after package, destination and signature verification succeeds.
  * @param source Verified retained packaging identity; a test plan requires its validated release ID.
  * @param plans Validated per-channel upload plans; YAML contents are the bytes that will be uploaded.
  * @param approval Digest bound to the approved manifest and upload plans.
@@ -60,7 +60,7 @@ export async function desktopPublicationSummary(
         feeds.push(link(url(file.key)))
         const metadata = z.object({ stagingPercentage: z.number().optional() }).parse(load(file.contents!))
         const label = plans.length > 1 ? `Rollout percentage (${channel})` : 'Rollout percentage'
-        percentageRows.push(row(label, metadata.stagingPercentage === undefined ? 'Full (Not set）' : `${metadata.stagingPercentage}%`))
+        percentageRows.push(row(label, metadata.stagingPercentage === undefined ? 'Full (not set)' : `${metadata.stagingPercentage}%`))
       }
     }
   }
@@ -68,54 +68,54 @@ export async function desktopPublicationSummary(
   const automatic = environment === 'desktop-production-nightly'
   const tag = plans.length > 0 && environmentName === 'production'
     ? code(`desktop-v${version}`)
-    : environmentName === 'test' ? 'Do not Create (test Environment)' : 'Do not Create (only official website Install package is released)'
+    : environmentName === 'test' ? 'Do not create (test environment)' : 'Do not create (only the official website installer is released)'
   const productionStep = environmentName === 'production'
-    ? ['4. Create the above Git tag for actual packaging commit; if tag creation fails, log "Released, pending tag supplement".']
+    ? ['4. Create the above Git tag for the actual packaging commit; if tag creation fails, log "Released, pending tag supplement".']
     : []
   const stepLines = plans.length > 0
     ? [
-      '1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.',
+      '1. Re-verify artifacts and release goals; stop if they are inconsistent with the approval summary.',
       '2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.',
       '3. Update the above upgrade YAML and save independent release records per single channel.',
       ...productionStep,
     ]
     : [
-      '1. SkipAutomaticUpdate channel release, verified by subsequent official website job checking production install package SHA-512, then replace official fixed download package and reload cache.',
+      '1. Skip automatic update channel release; a subsequent official website job verifies the production installer SHA-512, then replaces the fixed download package and reloads the cache.',
     ]
   return [
     '', '## Pre-release checklist', '',
-    automatic ? `PassedValidated by ${code(environment)} Automaticpublish.`
-      : `After verifying the following information, Click **Review deployments**, select ${code(environment)} and Click **Approve and deploy**; if the information is incorrect, Click **Reject**.`, '',
+    automatic ? `Validated by ${code(environment)}; automatic publication.`
+      : `After verifying the following information, click **Review deployments**, select ${code(environment)}, and click **Approve and deploy**. If the information is incorrect, click **Reject**.`, '',
     '| Project | Release info |', '| --- | --- |',
-    row('publishEnvironment', code(environmentName)),
-    row('Versionnumber', code(version)),
-    row('Channel markers within package', code(source.channel)),
-    row('publishGoalchannel', targetChannels.length > 0 ? targetChannels.map(channel => code(channel)).join('、') : 'Not publishedAutomaticUpdate channel(only official websiteInstallWrap)'),
+    row('Environment', code(environmentName)),
+    row('Version', code(version)),
+    row('Channel', code(source.channel)),
+    row('Publication channels', targetChannels.length > 0 ? targetChannels.map(channel => code(channel)).join(', ') : 'Not published (automatic update channel; official website installer only)'),
     ...percentageRows,
     row('Platform', code(target)),
-    ...(environmentName === 'test' ? [row('Tests release ID', `${code(source.testReleaseId!)}<br>Random prefix for TestsDownload path to reduce the likelihood of Low address being guessed; use the same Value for continuous Tests upgrades.`)] : []),
+    ...(environmentName === 'test' ? [row('Test release ID', `${code(source.testReleaseId!)}<br>Random prefixes for test download paths reduce the likelihood of address guessing; use the same value for continuous test upgrades.`)] : []),
     ...(plans.length > 0 ? [
-      row('DownloadaddressPreview', `${installers.join('<br>')}<br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。`),
-      row('upgrade YAML', `${feeds.join('<br>')}<br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。`),
+      row('Download preview', `${installers.join('<br>')}<br>After publishing, the destination is not guaranteed to be downloadable before approval.`),
+      row('Upgrade YAML', `${feeds.join('<br>')}<br>This release will update this file; before approval it may not exist or may still point to the old version.`),
     ] : []),
-    row('packageSource', `${link(runUrl, `InspectpackageRun #${source.runId} · the ${source.attempt} time attempt`)}<br>source code:${code(`${source.sourceRef} @ ${source.commit}`)}<br>Packaging machine:${code(source.runnerName)}`),
-    row('signature and notarization', target === 'win-x64' ? 'EXE signature verificationPassed' : 'DMG ValidatePassed<br>ZIP Internal application validationPassed'),
-    ...(uploadWebsite && environmentName === 'production' ? [row('Official website fixed Install package',
-      `${link(desktopWebsiteInstallerUrl(target))}<br>replaceForVersion ${code(version)}; haveInstallPackage will bereplace, Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。`)] : []),
-    row('Git tag', tag), '', automatic ? '### AutomaticpublishStep' : '### Approvewill execute afterlines', '',
+    row('Package source', `${link(runUrl, `Inspect package run #${source.runId} · attempt ${source.attempt}`)}<br>Source code:${code(`${source.sourceRef} @ ${source.commit}`)}<br>Packaging machine:${code(source.runnerName)}`),
+    row('Signature and notarization', target === 'win-x64' ? 'EXE signature verified' : 'DMG validated<br>ZIP internal application validation passed'),
+    ...(uploadWebsite && environmentName === 'production' ? [row('Official website installer',
+      `${link(desktopWebsiteInstallerUrl(target))}<br>Replace with version ${code(version)}; existing installers will be replaced, with no anti-downgrade protection; the official website upload and reload run in a subsequent job and may require another approval.`)] : []),
+    row('Git tag', tag), '', automatic ? '### Automatic publication steps' : '### Steps after approval', '',
     ...stepLines, '',
-    ...(environmentName === 'test' ? ['**This release is for test only, production won’t be modified.**', ''] : []),
-    '<details>', '<summary>Technical Details and File List</summary>', '',
-    `COS Bucket:${code(bucket)}`, '',
+    ...(environmentName === 'test' ? ['**This release is for test only; production will not be modified.**', ''] : []),
+    '<details>', '<summary>Technical details and file list</summary>', '',
+    `COS bucket:${code(bucket)}`, '',
     ...(environmentName === 'test' ? [
-      'release ID is taken from the original packaged artifact list. The packaging hour prioritizes using the form `test_release_id`; if left empty, it uses the machine `presets/test.env` Medium’s `DOWNLOAD_TEST_RELEASE_ID`. The release hour does not choose again.', '',
+      'The release ID comes from the original packaged artifact list. Packaging prioritizes the `test_release_id` form; if it is empty, the machine `presets/test.env` value `DOWNLOAD_TEST_RELEASE_ID` is used. Publication does not choose it again.', '',
     ] : []),
-    `ApprovalSummary SHA-256：${code(approval)}`, '',
+    `Approval summary SHA-256: ${code(approval)}`, '',
     ...(files.length > 0 ? [
-      `Shared ${files.length} onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。`, '',
+      `Uploaded files: ${files.length}; sizes and SHA-256 hashes correspond to the actual uploaded bytes, including updated YAML content.`, '',
       '| file | Size | SHA-256 |', '| --- | --- | --- |', ...files, '',
-    ] : ['this time uncheckedAutomaticUpdate channel, NonechannelfileUpload list.', '']),
+    ] : ['Automatic update channel not selected; no channel file upload list.', '']),
     '</details>', '',
-    'If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.', '',
+    'If the repository is public, the download paths in this summary and the test release ID will also be public. Random prefixes do not replace access authentication.', '',
   ].join('\n')
 }

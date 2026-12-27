@@ -287,7 +287,7 @@ it.each(['en'])('keeps the expiry notice visible after returning to Welcome: %s'
   } finally { cleanup(); vi.useRealTimers() }
 })
 
-it.each(['zh-CN', 'en'])('says once that a startup recovery reset the credentials: %s', async (language) => {
+it.each(['en'])('says once that a startup recovery reset the credentials: %s', async (language) => {
   const takeNotice = vi.fn<() => Promise<WelcomeNotice | undefined>>().mockResolvedValue(undefined).mockResolvedValueOnce('credentials-reset')
   const view = mount(language, takeNotice)
   await act(async () => {})

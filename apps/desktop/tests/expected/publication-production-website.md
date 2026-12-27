@@ -1,38 +1,38 @@
 
 ## Pre-release checklist
 
-After verifying the following information, Click **Review deployments**, select <code>desktop-production</code> and Click **Approve and deploy**; if the information is incorrect, Click **Reject**.
+After verifying the following information, click **Review deployments**, select <code>desktop-production</code>, and click **Approve and deploy**. If the information is incorrect, click **Reject**.
 
 | Project | Release info |
 | --- | --- |
-| publishEnvironment | <code>production</code> |
-| Versionnumber | <code>1.0.0</code> |
-| Channel markers within package | <code>stable</code> |
-| publishGoalchannel | <code>stable</code> |
-| Rollout percentage | Full (Not set） |
+| Environment | <code>production</code> |
+| Version | <code>1.0.0</code> |
+| Channel | <code>stable</code> |
+| Publication channels | <code>stable</code> |
+| Rollout percentage | Full (not set) |
 | Platform | <code>win-x64</code> |
-| DownloadaddressPreview | <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload。 |
-| upgrade YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion。 |
-| packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/20/attempts/3">InspectpackageRun #20 · the 3 time attempt</a><br>source code:<code>kh-v1.0.0 @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Packaging machine:<code>windows-publisher</code> |
-| signature and notarization | EXE signature verificationPassed |
-| Official website fixed Install package | <a href="https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe">https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe</a><br>replaceForVersion <code>1.0.0</code>; haveInstallPackage will bereplace, Noneanti-downgrade protection; official website upload andReloadin subsequent job MediumExecutelines. You can can need otherlinesApproval。 |
+| Download preview | <a href="https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe">https&#58;//download.example.com/kh-desk/bin/win-x64/stable/kinetick-harness-1.0.0-win-x64.exe</a><br>After publishing, the destination is not guaranteed to be downloadable before approval. |
+| Upgrade YAML | <a href="https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml">https&#58;//download.example.com/kh-desk/feeds/win-x64/stable.yml</a><br>This release will update this file; before approval it may not exist or may still point to the old version. |
+| Package source | <a href="https&#58;//github.com/owner/repo/actions/runs/20/attempts/3">Inspect package run #20 · attempt 3</a><br>Source code:<code>kh-v1.0.0 @ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Packaging machine:<code>windows-publisher</code> |
+| Signature and notarization | EXE signature verified |
+| Official website installer | <a href="https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe">https&#58;//download.deepseek.com/desktop/kh-latest-windows-x64.exe</a><br>Replace with version <code>1.0.0</code>; existing installers will be replaced, with no anti-downgrade protection; the official website upload and reload run in a subsequent job and may require another approval. |
 | Git tag | <code>desktop-v1.0.0</code> |
 
-### Approvewill execute afterlines
+### Steps after approval
 
-1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.
+1. Re-verify artifacts and release goals; stop if they are inconsistent with the approval summary.
 2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.
 3. Update the above upgrade YAML and save independent release records per single channel.
-4. Create the above Git tag for actual packaging commit; if tag creation fails, log "Released, pending tag supplement".
+4. Create the above Git tag for the actual packaging commit; if tag creation fails, log "Released, pending tag supplement".
 
 <details>
-<summary>Technical Details and File List</summary>
+<summary>Technical details and file list</summary>
 
-COS Bucket:<code>production-1234567890</code>
+COS bucket:<code>production-1234567890</code>
 
-ApprovalSummary SHA-256：<code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
+Approval summary SHA-256: <code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
 
-Shared 2 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content。
+Uploaded files: 2; sizes and SHA-256 hashes correspond to the actual uploaded bytes, including updated YAML content.
 
 | file | Size | SHA-256 |
 | --- | --- | --- |
@@ -41,4 +41,4 @@ Shared 2 onefile; size and SHA-256 corresponding actual uploaded bytes, includin
 
 </details>
 
-If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.
+If the repository is public, the download paths in this summary and the test release ID will also be public. Random prefixes do not replace access authentication.

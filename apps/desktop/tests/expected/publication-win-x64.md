@@ -1,41 +1,41 @@
 
 ## Pre-release checklist
 
-After verifying the following information, Click **Review deployments**, select <code>desktop-test</code> and Click **Approve and deploy**; if the information is incorrect, Click **Reject**.
+After verifying the following information, click **Review deployments**, select <code>desktop-test</code>, and click **Approve and deploy**. If the information is incorrect, click **Reject**.
 
 | Project | Release info |
 | --- | --- |
-| publishEnvironment | <code>test</code> |
-| Versionnumber | <code>1.0.0</code> |
-| Channel markers within package | <code>nightly</code> |
-| publishGoalchannel | <code>nightly</code> |
-| Rollout percentage | Full (Not set） |
+| Environment | <code>test</code> |
+| Version | <code>1.0.0</code> |
+| Channel | <code>nightly</code> |
+| Publication channels | <code>nightly</code> |
+| Rollout percentage | Full (not set) |
 | Platform | <code>win-x64</code> |
-| Tests release ID | <code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Random prefix for TestsDownload path to reduce the likelihood of Low address being guessed; use the same Value for continuous Tests upgrades. |
-| DownloadaddressPreview | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe</a><br>after publishingGoaladdress,Approvalcan’t guarantee beforeDownload. |
-| upgrade YAML | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml</a><br>this release willUpdatedthisfile；Approvalmay not exist before or still pointing to oldVersion. |
-| packageSource | <a href="https&#58;//github.com/owner/repo/actions/runs/10/attempts/2">InspectpackageRun #10 · the 2 time attempt</a><br>source code:<code>master @ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code><br>Packaging machine:<code>fixture-runner</code> |
-| signature and notarization | EXE signature verificationPassed |
-| Git tag | Do not Create (test Environment) |
+| Test release ID | <code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code><br>Random prefixes for test download paths reduce the likelihood of address guessing; use the same value for continuous test upgrades. |
+| Download preview | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bin/win-x64/kinetick-harness-1.0.0-win-x64.exe</a><br>After publishing, the destination is not guaranteed to be downloadable before approval. |
+| Upgrade YAML | <a href="https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml">https&#58;//example.com/kh-desk/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/feeds/win-x64/nightly.yml</a><br>This release will update this file; before approval it may not exist or may still point to the old version. |
+| Package source | <a href="https&#58;//github.com/owner/repo/actions/runs/10/attempts/2">Inspect package run #10 · attempt 2</a><br>Source code:<code>master @ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</code><br>Packaging machine:<code>fixture-runner</code> |
+| Signature and notarization | EXE signature verified |
+| Git tag | Do not create (test environment) |
 
-### Approvewill execute afterlines
+### Steps after approval
 
-1. Re-verify artifacts and release goals; stop if inconsistent with approval summary.
+1. Re-verify artifacts and release goals; stop if they are inconsistent with the approval summary.
 2. Lock each selected channel independently, upload missing files and skip content-consistent files; stop on content conflicts.
 3. Update the above upgrade YAML and save independent release records per single channel.
 
-**This release is for test only, production won’t be modified.**
+**This release is for test only; production will not be modified.**
 
 <details>
-<summary>Technical Details and File List</summary>
+<summary>Technical details and file list</summary>
 
-COS Bucket:<code>fixture-1250000000</code>
+COS bucket:<code>fixture-1250000000</code>
 
-release ID is taken from the original packaged artifact list. The packaging hour prioritizes using the form `test_release_id`; if left empty, it uses the machine `presets/test.env` Medium’s `DOWNLOAD_TEST_RELEASE_ID`. The release hour does not choose again.
+The release ID comes from the original packaged artifact list. Packaging prioritizes the `test_release_id` form; if it is empty, the machine `presets/test.env` value `DOWNLOAD_TEST_RELEASE_ID` is used. Publication does not choose it again.
 
-ApprovalSummary SHA-256: <code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
+Approval summary SHA-256: <code>cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</code>
 
-Shared 3 onefile; size and SHA-256 corresponding actual uploaded bytes, includingUpdatedof after YAML Content.
+Uploaded files: 3; sizes and SHA-256 hashes correspond to the actual uploaded bytes, including updated YAML content.
 
 | file | Size | SHA-256 |
 | --- | --- | --- |
@@ -45,4 +45,4 @@ Shared 3 onefile; size and SHA-256 corresponding actual uploaded bytes, includin
 
 </details>
 
-If the Repository is a public Repository, the Download path of this Medium summary and the test release ID will also be public. Random prefixes cannot replace access authentication.
+If the repository is public, the download paths in this summary and the test release ID will also be public. Random prefixes do not replace access authentication.

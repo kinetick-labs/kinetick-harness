@@ -118,11 +118,11 @@ it.each([
   expect(manifest.source.publishRequested).toBeUndefined()
   const summary = await readFile(env.GITHUB_STEP_SUMMARY, 'utf8')
   if (debug) {
-    expect(summary).toContain('cannot be released to test  or  production')
+    expect(summary).toContain('cannot be released to test or production')
     expect(summary).not.toContain('Publish separately')
     await expect(prepareDesktopPublication({ ...env, DESKTOP_PUBLISH_STABLE: 'true', DESKTOP_PUBLISH_ROUTE: JSON.stringify({
       runId: '123', attempt: '2', commit: env.GITHUB_SHA, runnerName: env.RUNNER_NAME, target, preset: 'test', sourceRef: 'master', channel: 'stable',
-    }) })).rejects.toThrow('rerun current publishTaskNoneEffect')
+    }) })).rejects.toThrow('rerunning the current publish task has no effect')
     await expect(summary).toMatchFileSnapshot(`./expected/retained-${qualification}.md`)
   } else expect(summary).toContain('Publish separately with package_run_id=123 and package_run_attempt=2')
 })

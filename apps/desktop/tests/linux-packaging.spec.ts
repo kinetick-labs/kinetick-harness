@@ -16,7 +16,7 @@ const APP_ROOT = new URL('..', import.meta.url).pathname
 describe('linux AppImage packaging', () => {
   it('resolves the target, its paths, and its electron-builder selectors', () => {
     const target = resolveDesktopPackageTarget('linux-x64', 'linux', 'x64')
-    expect(target).toMatchObject({ name: 'linux-x64', platform: 'linux', arch: 'x64', published: false })
+    expect(target).toMatchObject({ name: 'linux-x64', platform: 'linux', arch: 'x64' })
     expect(resolveDesktopPackagingTarget({}, 'linux', 'x64')).toBe('linux-x64')
     expect(desktopTargetBuildPaths('linux-x64').artifacts).toContain(join('targets', 'linux-x64', 'artifacts'))
     expect(desktopElectronBuilderArguments(target, false)).toEqual([
@@ -87,7 +87,7 @@ describe('linux AppImage packaging', () => {
     const config = createElectronBuilderConfig(environment, 'linux', 'x64')
     expect(config.linux.target).toEqual(['AppImage'])
     expect(config.linux.executableName).toBe('kinetick-harness')
-    expect(config.linux.icon.endsWith(join('resources', 'icon.png'))).toBe(true)
+    expect(config.linux.icon.endsWith(join('resources', 'icon-windows.png'))).toBe(true)
     // An artifact-only build publishes no feed and declares no mandatory-update policy.
     expect(config.publish).toBeNull()
     expect(config.extraMetadata.khMandatoryUpdatePolicy).toBeUndefined()

@@ -398,7 +398,7 @@ const onScreen = (options: MessageBoxOptions): string[] =>
 
 const PLATFORMS = ['win32', 'linux', 'darwin'] as const
 
-it.each(['en', 'zh-CN'])('records the %s credentials recovery, reset confirmation, and failed reset dialogs', async (locale) => {
+it.each(['en'])('records the %s credentials recovery, reset confirmation, and failed reset dialogs', async (locale) => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   // The recorded button order is the order on screen, which is also what Windows receives.
   vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')

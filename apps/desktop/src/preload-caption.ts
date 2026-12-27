@@ -16,14 +16,14 @@ export function installWorkspaceCaption(): void {
   if ((document.documentElement as HTMLElement | null) !== null) mark()
   const install = (): void => {
     mark()
-    const menu = installCaptionMenu()
-    const language = new MutationObserver(() => { menu.update() })
-    language.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
-    window.addEventListener('pagehide', () => {
-      language.disconnect()
-      menu.dispose()
-    }, { once: true })
     if (process.platform === 'linux') {
+      const menu = installCaptionMenu()
+      const language = new MutationObserver(() => { menu.update() })
+      language.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
+      window.addEventListener('pagehide', () => {
+        language.disconnect()
+        menu.dispose()
+      }, { once: true })
       installLinuxCaption()
       return
     }
