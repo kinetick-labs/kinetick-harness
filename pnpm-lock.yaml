@@ -24551,6 +24551,9 @@ importers:
       '@kinetick-labs/kh-authorization':
         specifier: workspace:*
         version: link:../../packages/credentials/authorization
+      '@kinetick-labs/kh-auxiliary-model':
+        specifier: workspace:*
+        version: link:../../packages/llm/auxiliary-model
       '@kinetick-labs/kh-base':
         specifier: workspace:*
         version: link:../../packages/bundle/base
@@ -24707,6 +24710,9 @@ importers:
       '@kinetick-labs/kh-plugin-market':
         specifier: workspace:*
         version: link:../../packages/boot/plugin-market
+      '@kinetick-labs/kh-progress-updates':
+        specifier: workspace:*
+        version: link:../../packages/context/progress-updates
       '@kinetick-labs/kh-ptc-runtime':
         specifier: workspace:*
         version: link:../../packages/ptc-runtime/ptc-runtime
@@ -24773,6 +24779,12 @@ importers:
       '@kinetick-labs/kh-session-reference':
         specifier: workspace:*
         version: link:../../packages/context/session-reference
+      '@kinetick-labs/kh-session-search':
+        specifier: workspace:*
+        version: link:../../packages/session-search/session-search
+      '@kinetick-labs/kh-session-search-sqlite':
+        specifier: workspace:*
+        version: link:../../packages/session-search/session-search-sqlite
       '@kinetick-labs/kh-session-store':
         specifier: workspace:*
         version: link:../../packages/core/session-store
@@ -24887,6 +24899,9 @@ importers:
       '@kinetick-labs/kh-tool-pwsh-persistent':
         specifier: workspace:*
         version: link:../../packages/shell/tool-pwsh-persistent
+      '@kinetick-labs/kh-tool-registry-native':
+        specifier: workspace:*
+        version: link:../../packages/core/tool-registry-native
       '@kinetick-labs/kh-tool-registry-ptc':
         specifier: workspace:*
         version: link:../../packages/core/tool-registry-ptc
@@ -24950,6 +24965,9 @@ importers:
       '@kinetick-labs/kh-working-directory':
         specifier: workspace:*
         version: link:../../packages/session/working-directory
+      '@kinetick-labs/kh-working-directory-context':
+        specifier: workspace:*
+        version: link:../../packages/context/working-directory-context
       '@kinetick-labs/kh-workspace':
         specifier: workspace:*
         version: link:../../packages/workspace/workspace
