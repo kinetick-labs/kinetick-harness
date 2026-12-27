@@ -12,7 +12,7 @@ import { BrowseDirectoryFlow, DirectoryBrowserDialog } from '../src/client/flow.
 import { apply as nodeApply } from '../src/index.ts'
 
 // The service reads its initial locale from the browser; these specs assert
-// the shipped Chinese copy, so they state the browser they assume.
+// the shipped English copy, so they state the browser they assume.
 usePinnedBrowserLanguages('zh-CN')
 
 afterEach(cleanup)
@@ -132,8 +132,8 @@ describe('directory-picker-browse client half', () => {
     const { runtime } = await runtimeBench()
     const injected = (await readInjected(runtime)) as () => { t: (key: string) => string }
     const { t } = injected()
-    // zh is the shipped default locale.
-    expect(t('browser.title')).toBe('Select Workspace Directory')
+    // English is the shipped default locale.
+    expect(t('browser.title')).toBe('Select folder')
     expect(t('browser.newFolder')).toBe('New folder')
     expect(t('browser.showHidden')).toBe('Show hidden files')
   })
@@ -195,7 +195,7 @@ describe('directory-picker-browse client half', () => {
     await runtime.root.declare({}, () => null)
     runtime.renderRoot()
     const injected = runtime.factoryOf('directory.browser.dialog').inject as () => { t: (key: string) => string }
-    expect(injected().t('browser.title')).toBe('Select Workspace Directory')
+    expect(injected().t('browser.title')).toBe('Select folder')
   })
 
   it('serves an owner with its own listing source, without offering folder creation it did not supply', async () => {
