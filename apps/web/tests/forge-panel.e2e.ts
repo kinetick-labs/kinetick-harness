@@ -25,6 +25,7 @@ declare global {
 const BUNDLE = fileURLToPath(new URL('../../../packages/experimental/forge-bundle', import.meta.url))
 /** A plugin that uses the forge extension API: a Host lens, line annotations, and every forge slot. */
 const EXTENSION = fileURLToPath(new URL('./fixtures/plugins/fixture-forge-extension', import.meta.url))
+const LOCALE_PACKS = fileURLToPath(new URL('./fixtures/plugins/fixture-locale-packs', import.meta.url))
 const FIXTURE = fileURLToPath(new URL('../../../snapshots/web/lifecycle-chrome/session.v4.jsonl', import.meta.url))
 const EXPECTED = fileURLToPath(new URL('./expected/forge-panel', import.meta.url))
 const MODE = webSnapshotMode()
@@ -664,6 +665,8 @@ async function launchPanel(failureShot: string, scenario: 'normal' | 'follow-up'
     missingSandbox?: boolean
     maxDiffBytes?: number
     extension?: boolean
+    /** Register the test-only language packs used by locale scenarios. */
+    locales?: boolean
     /** The open pull requests of each review list, and the merged and closed ones of the lists that have any. */
     lists?: Readonly<Record<ReviewListName, readonly number[]>> & Readonly<Partial<Record<'merged' | 'closed', Readonly<Partial<Record<ReviewListName, readonly number[]>>>>>>
     /**
@@ -734,7 +737,11 @@ async function launchPanel(failureShot: string, scenario: 'normal' | 'follow-up'
     ] }))
   }
   const scaffold = await launchWebScaffold({
-    profile: { packages: [{ dir: BUNDLE, enabled: true }, ...options.extension === true ? [{ dir: EXTENSION, enabled: true }] : []] },
+    profile: { packages: [
+      { dir: BUNDLE, enabled: true },
+      ...options.extension === true ? [{ dir: EXTENSION, enabled: true }] : [],
+      ...options.locales === true ? [{ dir: LOCALE_PACKS, enabled: true }] : [],
+    ] },
     extraOverlayPath: overlay,
     replayFixture: FIXTURE,
     ...scenario !== 'normal' ? { replayOverride: override } : {},
@@ -1038,7 +1045,7 @@ it.skipIf(MODE === 'record')('lists merged and closed change requests, orders th
   const filter = list.getByRole('button', { name: 'Filter', exact: true })
   await filter.click()
   await page.getByRole('menuitem', { name: 'Merged', exact: true }).click()
-  await page.getByRole('menuitem', { name: 'Close', exact: true }).click()
+  await page.getByRole('menuitem', { name: 'Closed', exact: true }).click()
   expect(await filter.getAttribute('aria-expanded')).toBe('true')
   await expect.poll(async () => (await rows()).map(row => row.join(' ')).sort()).toEqual(['#3 merged', '#5 closed', '#61 merged', '#7 open'])
   expect(await requested.getByRole('button', { name: /Review requested/ }).textContent()).toBe('Review requested4')
@@ -1076,7 +1083,11 @@ it.skipIf(MODE === 'record')('shows the activity of a pull request on the Code r
 
   // Commits fold into one line; the review request, the approval, and the comment follow in the code host's order.
   const lines = async (): Promise<string[]> => await activity.locator('[data-forge-review-line]')
-    .evaluateAll(rows => rows.map(row => (row.textContent ?? '').replace(/\d+ ?(days|months|years|min|h|d|mo|y) ago.*$/, '')))
+    .evaluateAll(rows => rows.map((row) => {
+      const copy = row.cloneNode(true) as HTMLElement
+      copy.querySelector('[class*="activityTime"]')?.remove()
+      return copy.textContent ?? ''
+    }))
   await expect.poll(lines).toEqual(['Commits: 2', 'octo requested a review from mona', 'mona approved these changes'])
   const comments = activity.locator('[data-forge-review-comment]')
   await expect.poll(async () => await comments.count()).toBe(1)
@@ -1732,8 +1743,7 @@ it.skipIf(MODE === 'record')('starts a Session in a worktree before its first me
   // Failed checks are listed with the rerun; passed ones wait behind a toggle.
   await expect.poll(() => checks.getByRole('menuitem').allTextContents())
     .toEqual(['Rerun failed', expect.stringMatching(/^test/), 'Show 1 more (passed, skipped)'])
-  const afterChecks = (await readFile(join(root, 'calls.jsonl'), 'utf8')).trim().split('\n').map(line => JSON.parse(line) as string[])
-  expect(afterChecks.filter(args => args.includes('id=rollup-7'))).toHaveLength(1)
+  expect((await ghRequests(root)).filter(request => request.variables.id === 'rollup-7')).toHaveLength(1)
   await page.keyboard.press('Escape')
   await checks.waitFor({ state: 'detached' })
   expect(await checksRow.getAttribute('aria-expanded')).toBe('false')
@@ -2221,7 +2231,7 @@ it.skipIf(MODE === 'record')('shows the local changes of the Session by scope an
   await panelFile.getByRole('button', { name: 'Add comment', exact: true }).click()
   await panelFile.getByRole('region', { name: 'Comment on R2–4', exact: true }).waitFor()
   await panelFile.getByRole('textbox', { name: 'Leave a comment…' }).fill('please check boundary conditions')
-  await panelFile.getByRole('button', { name: 'GitHub CommentOptions', exact: true }).click()
+  await panelFile.getByRole('button', { name: 'GitHub comment options', exact: true }).click()
   await page.getByRole('menuitem', { name: 'Publish single comment', exact: true }).waitFor()
   await page.keyboard.press('Escape')
   await compareOrRefreshGolden(join(EXPECTED, 'review-composer.expected.md'),
@@ -2789,7 +2799,7 @@ it.skipIf(MODE === 'record')('keeps tall branch and changed-file menus aligned w
 })
 
 it.skipIf(MODE === 'record')('aligns localized status rows by their glyphs in the Session panel at every width', async () => {
-  const { scaffold, page, project, tripwire } = await launchPanel('web-e2e-forge-layout')
+  const { scaffold, page, project, tripwire } = await launchPanel('web-e2e-forge-layout', 'normal', { locales: true })
   await page.locator('[data-forge-current-branch]').waitFor()
   await compareOrRefreshGolden(join(EXPECTED, 'worktree-option.expected.md'),
     await captureStableAria(page, '[data-forge-worktree]', scaffold.workspaceCwd), MODE)
@@ -2863,7 +2873,7 @@ it.skipIf(MODE === 'record')('aligns localized status rows by their glyphs in th
 
 it.skipIf(MODE === 'record')('keeps long branch details accessible by touch and keyboard across the hero row breakpoints', async () => {
   const branch = 'feature/a-long-current-branch-name-for-mobile-review'
-  const { page, scaffold, tripwire } = await launchPanel('web-e2e-forge-branch-details', 'normal', { branch, hasTouch: true })
+  const { page, scaffold, tripwire } = await launchPanel('web-e2e-forge-branch-details', 'normal', { branch, hasTouch: true, locales: true })
   const option = page.locator('[data-forge-worktree]')
   const chip = option.locator('[data-forge-current-branch]')
   await chip.waitFor()
@@ -3851,7 +3861,7 @@ it.skipIf(MODE === 'record')('keeps the changes toolbar and header on one line, 
   await page.keyboard.press('Escape')
   await more.click()
   const menu = page.getByRole('menu')
-  expect(await menu.getByRole('menuitem').allTextContents()).toEqual(['Collapse all', 'Side by side', 'Wrap lines', 'Hide test files'])
+  expect(await menu.getByRole('menuitem').allTextContents()).toEqual(['Collapse all files', 'Side by side', 'Wrap lines', 'Hide test files'])
   const code = view.locator('[data-forge-diff-file="README.md"] [data-review]')
   expect(await code.getAttribute('data-split')).toBe('')
   await menu.getByRole('menuitem', { name: 'Side by side', exact: true }).click()
@@ -3898,7 +3908,7 @@ it.skipIf(MODE === 'record')('writes a left and a right comment at once, each in
 })
 
 it.skipIf(MODE === 'record')('opens the local changes of a clean checkout and shows other branches: a worktree\'s with every scope, another\'s from its commits', async () => {
-  const { scaffold, page, project, root, tripwire } = await launchPanel('web-e2e-forge-head-picker')
+  const { scaffold, page, project, tripwire } = await launchPanel('web-e2e-forge-head-picker')
   await git(project, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
   await git(project, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main')
   await git(project, 'checkout', '--quiet', '-b', 'topic')
@@ -3907,7 +3917,7 @@ it.skipIf(MODE === 'record')('opens the local changes of a clean checkout and sh
   await git(project, 'commit', '--quiet', '-m', 'topic')
   await git(project, 'checkout', '--quiet', 'main')
   // A worktree of the repository holds `cache` with one committed, one modified, and one untracked file.
-  const cache = join(root, 'cache-tree')
+  const cache = join(project, 'cache-tree')
   await git(project, 'worktree', 'add', '--quiet', '-b', 'cache', cache)
   await writeFile(join(cache, 'cache.md'), 'cache\n')
   await git(cache, 'add', 'cache.md')
