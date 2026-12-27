@@ -126,7 +126,7 @@ it('withdraws its Remote, localized slot and microphone captures on disposal', a
     const pending = actions.createRecording()
     assert(pending instanceof Recording)
     const dispose = vi.spyOn(pending, 'dispose')
-    await actions.configure({ language: 'zh' })
+    await actions.configure({ language: 'en' })
     await actions.prepare('local' as SpeechProviderId)
     await actions.prepare('local' as SpeechProviderId, { downloadSource: 'https://hf-mirror.com' })
     expect(b.prepare).toHaveBeenLastCalledWith('local', { downloadSource: 'https://hf-mirror.com' })

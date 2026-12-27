@@ -20,7 +20,7 @@ const steps: SpeechPreparationStep[] = [
 ]
 function fixture(preparation: SpeechPreparationState, connected = true) {
   const prepare = vi.fn(async (_id: SpeechProviderId) => {}), cancelPreparation = vi.fn(async (_id: SpeechProviderId) => {})
-  const props = { provider: { id, name: 'SenseVoiceSmall', location: 'host-local' as const, languages: ['auto', 'en', 'en', 'en'], preparation },
+  const props = { provider: { id, name: 'SenseVoiceSmall', location: 'host-local' as const, languages: ['auto', 'en'], preparation },
     connected, prepare, cancelPreparation, t }
   return { ...render(<PreparationCard {...props} />), prepare, cancelPreparation, props }
 }
@@ -113,8 +113,8 @@ it('explains download failures on the Host machine and retains an actionable ret
 it('persists settings and reports disconnection in the detail card', async () => {
   const store = createSnapshotStore<SpeechReadiness>({ connected: true, error: null, catalog: {
     selection: { mode: 'explicit', providerId: id, language: 'auto' }, maxAudioBytes: 100, maxDurationSeconds: 120,
-    providers: [{ id, name: 'SenseVoiceSmall', location: 'host-local', languages: ['auto', 'en', 'en', 'en'], preparation: { phase: 'ready' } },
-      { id: 'cloud' as SpeechProviderId, name: 'Cloud', location: 'cloud', languages: ['auto', 'en', 'en', 'en', 'fr', 'it'], preparation: { phase: 'ready' } }],
+    providers: [{ id, name: 'SenseVoiceSmall', location: 'host-local', languages: ['auto', 'en'], preparation: { phase: 'ready' } },
+      { id: 'cloud' as SpeechProviderId, name: 'Cloud', location: 'cloud', languages: ['auto', 'en', 'fr', 'it'], preparation: { phase: 'ready' } }],
   } })
   const configure = vi.fn<VoiceInputProps['configure']>(async () => {})
   const props = { useSpeechReadiness: bindSnapshotSelector(store), configure, t,
@@ -129,7 +129,7 @@ it('persists settings and reports disconnection in the detail card', async () =>
   act(() => { store.set({ ...current, catalog: { ...current.catalog!, selection: { mode: 'explicit', providerId: 'cloud' as SpeechProviderId, language: 'en' } } }) })
   expect(screen.getByText(en.cloud)).toBeTruthy()
   expect(within(screen.getByLabelText(en.language)).getAllByRole<HTMLOptionElement>('option').map(item => item.value))
-    .toEqual(['auto', 'en', 'en', 'fr', 'en', 'it'])
+    .toEqual(['auto', 'en', 'fr', 'it'])
   expect(within(screen.getByLabelText(en.language)).getByRole('option', { name: en.en })).toBeTruthy()
   expect(within(screen.getByLabelText(en.language)).getByRole('option', { name: 'it' })).toBeTruthy()
   act(() => { store.set({ ...current, catalog: { ...current.catalog!, selection: { mode: 'explicit', providerId: id, language: 'it' } } }) })
@@ -221,7 +221,7 @@ it('locks source changes while a preparation request is pending and hides them d
 it('gives each speech recognition language a distinct localized name', () => {
   for (const dictionary of [en]) {
     const names = [
-      dictionary.en, dictionary.en, dictionary.yue, dictionary.en, dictionary.es,
+      dictionary.en, dictionary.yue, dictionary.es,
       dictionary.fr, dictionary.de, dictionary.ru, dictionary.pt, dictionary.ko,
     ]
     expect(new Set(names).size).toBe(names.length)

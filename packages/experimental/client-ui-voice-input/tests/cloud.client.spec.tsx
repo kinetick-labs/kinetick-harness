@@ -26,7 +26,7 @@ const signedOut: SpeechPreparationState = { phase: 'unavailable', reason: 'sign-
 
 function catalog(options: { cloud?: SpeechPreparationState; local?: SpeechPreparationState; mode?: 'auto' | 'explicit'; selected?: SpeechProviderId; language?: string }): SpeechCatalog {
   const providers: SpeechProviderView[] = []
-  if (options.local) providers.push({ id: LOCAL, name: 'SenseVoiceSmall (INT8)', location: 'host-local', languages: ['auto', 'en', 'en', 'yue', 'en', 'ko'], preparation: options.local,
+  if (options.local) providers.push({ id: LOCAL, name: 'SenseVoiceSmall (INT8)', location: 'host-local', languages: ['auto', 'en', 'yue', 'ko'], preparation: options.local,
     setupEstimate: { recommendedDiskBytes: 1e9, expectedMemoryBytes: 1e9, minimumMinutes: 1, maximumMinutes: 10 } })
   if (options.cloud) providers.push({ id: CLOUD, name: 'Kinetick', location: 'cloud', languages: ['auto'], preparation: options.cloud })
   return { providers, maxAudioBytes: 1000, maxDurationSeconds: 120,
@@ -49,8 +49,8 @@ describe('guidance', () => {
   it('labels providers by processing location and offers every listed language in menu order', () => {
     const both = catalog({ cloud: { phase: 'ready' }, local: { phase: 'ready' } })
     expect(both.providers.map(row => providerLabel(row, t))).toEqual(['SenseVoiceSmall (INT8) local recognition', 'Kinetick cloud recognition'])
-    expect(offeredLanguages(both, ['auto', 'en', 'en', 'en', 'es'])).toEqual(['auto', 'en', 'en', 'en', 'yue', 'ko'])
-    expect(offeredLanguages(catalog({ local: { phase: 'ready' }, selected: LOCAL }), ['auto', 'es', 'en'])).toEqual(['auto', 'en', 'en', 'yue', 'en', 'ko'])
+    expect(offeredLanguages(both, ['auto', 'en', 'es'])).toEqual(['auto', 'en', 'yue', 'ko'])
+    expect(offeredLanguages(catalog({ local: { phase: 'ready' }, selected: LOCAL }), ['auto', 'es', 'en'])).toEqual(['auto', 'en', 'yue', 'ko'])
     expect(offeredLanguages(null, ['auto'])).toEqual([])
   })
 })
