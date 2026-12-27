@@ -30,6 +30,8 @@
     "src"
   ],
   "dependencies": {
+    "@kinetick-labs/kh-typert-generator": "workspace:*",
+    "@kinetick-labs/kh-app-boot": "workspace:*",
     "@deepseek-ai/cordis-plugin-include": "workspace:~",
     "@deepseek-ai/cordis-plugin-loader": "workspace:~",
     "typescript": "^6.0.3"
@@ -38,6 +40,10 @@
     "@deepseek-ai/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@deepseek-ai/cordis": "workspace:~",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*",
+    "@kinetick-labs/kh-client-ui-slots": "workspace:*",
+    "@kinetick-labs/kh-official-bundles": "workspace:*",
+    "@kinetick-labs/kh-typert-protocol": "workspace:*"
   }
 }

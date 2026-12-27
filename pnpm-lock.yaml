@@ -2245,6 +2245,9 @@ importers:
       '@kinetick-labs/kh-agent-preset-registry':
         specifier: workspace:*
         version: link:../../preset/agent-preset-registry
+      '@kinetick-labs/kh-auxiliary-model':
+        specifier: workspace:*
+        version: link:../../llm/auxiliary-model
       '@kinetick-labs/kh-credentials':
         specifier: workspace:*
         version: link:../../credentials/credentials
@@ -11556,6 +11559,9 @@ importers:
       '@kinetick-labs/kh-agent-loop-testkit':
         specifier: workspace:*
         version: link:../../test-support/agent-loop-testkit
+      '@kinetick-labs/kh-auxiliary-model':
+        specifier: workspace:*
+        version: link:../../llm/auxiliary-model
       '@kinetick-labs/kh-bash-sandbox':
         specifier: workspace:*
         version: link:../../shell/bash-sandbox
@@ -13123,6 +13129,9 @@ importers:
 
   packages/experimental/client-ui-worktree:
     dependencies:
+      '@kinetick-labs/kh-typert-protocol':
+        specifier: workspace:*
+        version: link:../../typert/protocol
       zod:
         specifier: 4.6.6
         version: 4.6.6
@@ -13130,6 +13139,69 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@kinetick-labs/kh-agent-loop-testkit':
+        specifier: workspace:*
+        version: link:../../test-support/agent-loop-testkit
+      '@kinetick-labs/kh-api-remotes':
+        specifier: workspace:*
+        version: link:../../api/remotes
+      '@kinetick-labs/kh-api-session-controller':
+        specifier: workspace:*
+        version: link:../../api/session-controller
+      '@kinetick-labs/kh-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@kinetick-labs/kh-client-locale':
+        specifier: workspace:*
+        version: link:../../client/locale
+      '@kinetick-labs/kh-client-store':
+        specifier: workspace:*
+        version: link:../../client/store
+      '@kinetick-labs/kh-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@kinetick-labs/kh-client-ui-conversation':
+        specifier: workspace:*
+        version: link:../../client/ui-conversation
+      '@kinetick-labs/kh-client-ui-plugin-manager':
+        specifier: workspace:*
+        version: link:../../client/ui-plugin-manager
+      '@kinetick-labs/kh-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../../client/ui-primitives
+      '@kinetick-labs/kh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../../client/ui-renderer
+      '@kinetick-labs/kh-client-ui-settings':
+        specifier: workspace:*
+        version: link:../../client/ui-settings
+      '@kinetick-labs/kh-client-ui-slots':
+        specifier: workspace:*
+        version: link:../../client/ui-slots
+      '@kinetick-labs/kh-client-ui-workspace':
+        specifier: workspace:*
+        version: link:../../client/ui-workspace
+      '@kinetick-labs/kh-experimental-worktree':
+        specifier: workspace:*
+        version: link:../worktree
+      '@kinetick-labs/kh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@kinetick-labs/kh-sandbox-policy':
+        specifier: workspace:*
+        version: link:../../sandbox/sandbox-policy
+      '@kinetick-labs/kh-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@kinetick-labs/kh-util-values':
+        specifier: workspace:*
+        version: link:../../util/values
+      '@kinetick-labs/kh-working-directory':
+        specifier: workspace:*
+        version: link:../../session/working-directory
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.2))(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -13667,6 +13739,9 @@ importers:
 
   packages/experimental/forge-bundle:
     dependencies:
+      '@kinetick-labs/kh-client-ui-worktree':
+        specifier: workspace:*
+        version: link:../client-ui-worktree
       '@kinetick-labs/kh-experimental-client-ui-forge':
         specifier: workspace:*
         version: link:../client-ui-forge
@@ -20277,6 +20352,12 @@ importers:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
+      '@kinetick-labs/kh-home-paths':
+        specifier: workspace:*
+        version: link:../../util/home-paths
+      '@kinetick-labs/kh-util-values':
+        specifier: workspace:*
+        version: link:../../util/values
       unicode-case-folding:
         specifier: 2.1.0
         version: 2.1.0
@@ -20287,6 +20368,24 @@ importers:
       '@deepseek-ai/cordis-plugin-loader':
         specifier: workspace:~
         version: link:../../../vendor/loader
+      '@kinetick-labs/kh-error':
+        specifier: workspace:*
+        version: link:../../util/error
+      '@kinetick-labs/kh-session':
+        specifier: workspace:*
+        version: link:../../core/session
+      '@kinetick-labs/kh-session-persistence':
+        specifier: workspace:*
+        version: link:../../session/session-persistence
+      '@kinetick-labs/kh-session-persistence-jsonl':
+        specifier: workspace:*
+        version: link:../../session/session-persistence-jsonl
+      '@kinetick-labs/kh-session-persistence-sqlite':
+        specifier: workspace:*
+        version: link:../../session/session-persistence-sqlite
+      '@kinetick-labs/kh-session-search':
+        specifier: workspace:*
+        version: link:../session-search
 
   packages/session/message-quotes:
     devDependencies:
@@ -23729,6 +23828,12 @@ importers:
       '@deepseek-ai/cordis-plugin-loader':
         specifier: workspace:~
         version: link:../../../vendor/loader
+      '@kinetick-labs/kh-app-boot':
+        specifier: workspace:*
+        version: link:../../boot/app-boot
+      '@kinetick-labs/kh-typert-generator':
+        specifier: workspace:*
+        version: link:../generator
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -23736,6 +23841,18 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../../client/ui-renderer
+      '@kinetick-labs/kh-client-ui-slots':
+        specifier: workspace:*
+        version: link:../../client/ui-slots
+      '@kinetick-labs/kh-official-bundles':
+        specifier: workspace:*
+        version: link:../../util/official-bundles
+      '@kinetick-labs/kh-typert-protocol':
+        specifier: workspace:*
+        version: link:../protocol
 
   packages/typert/generator:
     dependencies:

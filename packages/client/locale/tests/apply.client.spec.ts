@@ -97,9 +97,9 @@ describe('locale apply', () => {
       const locale = b.ctx.get('locale') as LocaleRuntime
       expect(locale.getSnapshot().active).toBe('en')
       expect(onChange).toHaveBeenLastCalledWith('en')
-      locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
-      locale.setLocale('ja')
-      expect(onChange).toHaveBeenLastCalledWith('ja')
+      locale.addLanguage({ id: 'it', label: 'Italiano', fallback: 'en' })
+      locale.setLocale('it')
+      expect(onChange).toHaveBeenLastCalledWith('it')
       locale.setLocale('en')
       expect(onChange).toHaveBeenLastCalledWith('en')
       await fiber.dispose()
@@ -154,7 +154,7 @@ describe('locale apply', () => {
     const { entry, instance, face } = faceOf(b.slots)
     // The inject-time re-sync sealed the init window: the mirror is current.
     expect(instance.getSnapshot().active).toBe('en')
-    expect(instance.getSnapshot().options.map(o => o.id)).toEqual(['en'])
+    expect(instance.getSnapshot().options.map(o => o.id)).toEqual(['en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'])
     // Copy rides the standard locale seat: the entry declares the namespace.
     expect(entry.locale).toBe(SETTINGS_NS)
     expect(locale.bind(SETTINGS_NS)('language.title')).toBe('Language')
@@ -175,18 +175,24 @@ describe('locale apply', () => {
     const languagePack = b.ctx.plugin({
       inject: ['locale'],
       apply: packCtx => packCtx.effect(
-        () => packCtx.locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' }),
+        () => packCtx.locale.addLanguage({ id: 'it', label: 'Italiano', fallback: 'en' }),
         'test language pack registration',
       ),
     })
     await languagePack.await()
     expect(instance.getSnapshot().options).toEqual([
       { id: 'en', label: 'English' },
-      { id: 'ja', label: 'Japanese' },
+      { id: 'ja', label: '日本語' },
+      { id: 'es', label: 'Español' },
+      { id: 'fr', label: 'Français' },
+      { id: 'de', label: 'Deutsch' },
+      { id: 'ru', label: 'Русский' },
+      { id: 'pt', label: 'Português' },
+      { id: 'it', label: 'Italiano' },
     ])
 
     await languagePack.dispose()
-    expect(instance.getSnapshot().options.map(option => option.id)).toEqual(['en'])
+    expect(instance.getSnapshot().options.map(option => option.id)).toEqual(['en', 'ja', 'es', 'fr', 'de', 'ru', 'pt'])
   })
 
   it('loads and refreshes the explicit Host preference after nonblocking activation', async () => {
@@ -198,10 +204,10 @@ describe('locale apply', () => {
     declareItems(b.slots)
     await b.ctx.plugin({ inject: [...inject], apply }).await()
     const locale = b.ctx.get('locale') as LocaleRuntime
-    locale.addLanguage({ id: 'ja', label: 'Japanese', fallback: 'en' })
-    b.setHostPreference('ja')
+    locale.addLanguage({ id: 'it', label: 'Italiano', fallback: 'en' })
+    b.setHostPreference('it')
     b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])
-    await vi.waitFor(() => { expect(locale.getLocale().active).toBe('ja') })
+    await vi.waitFor(() => { expect(locale.getLocale().active).toBe('it') })
     // Cleared preference falls back to the provisional locale.
     b.setHostPreference(undefined)
     b.events.emit('settings/document-updated', [LOCALE_SETTINGS_NAMESPACE, 0])

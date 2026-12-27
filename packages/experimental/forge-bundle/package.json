@@ -37,6 +37,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@kinetick-labs/kh-client-ui-worktree": "workspace:*",
     "@kinetick-labs/kh-experimental-client-ui-forge": "workspace:*",
     "@kinetick-labs/kh-experimental-forge": "workspace:*",
     "@kinetick-labs/kh-experimental-forge-github": "workspace:*",

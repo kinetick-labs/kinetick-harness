@@ -36,6 +36,7 @@
   "peerDependencies": {
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-instructions": "workspace:*",
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-permission-presets": "workspace:*",
     "@kinetick-labs/kh-session": "workspace:*",
@@ -47,6 +48,7 @@
     "@kinetick-labs/kh-util-values": "workspace:*"
   },
   "devDependencies": {
+    "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-brand": "workspace:*",
     "@kinetick-labs/kh-agent": "workspace:*",
     "@kinetick-labs/kh-agent-instructions": "workspace:*",
