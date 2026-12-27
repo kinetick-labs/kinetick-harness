@@ -17,7 +17,6 @@ const Portal = createDocumentPortal(document)
 
 const t = makeTranslate(en, commonEn) as ContextMeterProps['t']
 const tEn = makeTranslate(en, commonEn) as ContextMeterProps['t']
-const tJa = makeTranslate(en, commonEn) as ContextMeterProps['t']
 
 const BREAKDOWN = { systemTokens: 120, toolsTokens: 21_500, messageTokens: 477_000 }
 
@@ -89,18 +88,11 @@ describe('ContextMeter', () => {
     }
   })
 
-  it('lets each locale own the headline word order around the reading', () => {
+  it('lets the headline lead the reading around the occupancy', () => {
     const values = {
       contextPressure: { pressureTokens: 32_000, contextWindow: 128_000 },
       contextBreakdown: BREAKDOWN,
     }
-    const jaView = meter(values, tJa)
-    fireEvent.click(jaView.getByRole('button', { name: en['context.aria'].replace('{percent}', '25%') }))
-    // The reading follows the label in Japanese and leads it in English; both
-    // headers read as one sentence rather than a concatenated fragment.
-    const jaPrefix = en['context.aria'].split('{percent}')[0]!
-    expect(jaView.queryByRole('dialog', { name: en['context.used'] })!.textContent)
-      .toMatch(new RegExp(`^${jaPrefix}25%`))
     const enView = meter(values, tEn)
     fireEvent.click(enView.getByRole('button', { name: '25% of context used' }))
     expect(enView.queryByRole('dialog', { name: 'of context used' })!.textContent)

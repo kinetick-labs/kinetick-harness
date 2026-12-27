@@ -271,7 +271,9 @@ function bench(over?: BenchOptions) {
     ? over?.fileUploads?.[attachment.id]?.status !== 'ready'
     : over?.fileUploads?.[attachment.id] !== undefined && over.fileUploads[attachment.id]?.status !== 'ready')
   const plainMessageDraft = sendableDraft && !uploadsPending && !(over?.draft?.trimStart().startsWith('/') ?? false)
-  const primaryLabel = primaryStops
+  const primaryResumesQueue = over?.running !== true && steeringAvailable && !sendableDraft && !composerLocked
+    && (over?.queue?.length ?? 0) > 0 && !(over?.deniedEndpoints ?? []).includes('session/resumeQueue')
+  const labelWithoutResume = primaryStops
     ? 'Stop generating'
     : over?.retryableFailure !== undefined && !sendableDraft && over.running !== true && over.subagent === undefined && !composerLocked
       && !(over.nextStep ?? []).some(message => message.source.kind === 'user')
@@ -279,6 +281,7 @@ function bench(over?: BenchOptions) {
       : over?.running === true && steeringAvailable && !composerLocked && plainMessageDraft
         ? (over.busyEnter === 'steer' ? 'Steer message' : 'Queue message')
         : 'Send message'
+  const primaryLabel = primaryResumesQueue ? en['queue.resume'] : labelWithoutResume
   const button = view.container.querySelector<HTMLButtonElement>(`button[aria-label="${primaryLabel}"]`)!
   const interruptButton = view.container.querySelector<HTMLButtonElement>('button[aria-label="Stop generating"]')
   return {
@@ -319,7 +322,7 @@ it('switches the empty idle primary button to Resume queue while queued rows exi
   const resumeQueue = vi.fn(() => pending.promise)
   const b = bench({ queue: [row('q1'), row('q2')], resumeQueue })
   expect(b.button.disabled).toBe(false)
-  expect(b.button.getAttribute('aria-label')).toBe('Continue sending queue')
+  expect(b.button.getAttribute('aria-label')).toBe(en['queue.resume'])
   fireEvent.click(b.button)
   expect(resumeQueue).toHaveBeenCalledOnce()
   expect(b.button.disabled).toBe(true)
@@ -344,7 +347,7 @@ it('shows a toast and re-enables the button when resuming the queue fails', asyn
   expect(failing.button.disabled).toBe(true)
   deferred.reject(new Error('offline'))
   await vi.waitFor(() => {
-    expect(failing.view.getByText('Continue sending failed; try again')).toBeTruthy()
+    expect(failing.view.getByText(en['queue.resumeFailed'])).toBeTruthy()
     expect(failing.button.disabled).toBe(false)
   })
   failing.view.unmount()
@@ -352,7 +355,7 @@ it('shows a toast and re-enables the button when resuming the queue fails', asyn
 
 it('keeps the primary button visible for queue resume when session/prompt is denied but session/resumeQueue is allowed', () => {
   const b = bench({ queue: [row('q1')], deniedEndpoints: ['session/prompt'] })
-  expect(b.button.getAttribute('aria-label')).toBe('Continue sending queue')
+  expect(b.button.getAttribute('aria-label')).toBe(en['queue.resume'])
   expect(b.button.disabled).toBe(false)
 })
 
@@ -365,7 +368,7 @@ it.each([
   { deniedEndpoints: ['session/resumeQueue'] },
 ])('keeps the queue-resume primary action unavailable with %j', (options) => {
   const b = bench({ ...options, queue: [row('q1')] })
-  expect(b.view.queryByRole('button', { name: 'Continue sending queue' })).toBeNull()
+  expect(b.view.queryByRole('button', { name: en['queue.resume'] })).toBeNull()
 })
 
 function attachmentOwner(slotCalls: readonly { key: string; owner: unknown }[]): ComposerAttachmentsOwnerProps {
