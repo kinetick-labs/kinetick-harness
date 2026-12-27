@@ -23,7 +23,7 @@
       - 'button "Set as new task default: Chat mode"':
         - text: Chat mode Built-in
         - code: chat
-        - text: A conversation close to DeepSeek Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.
+        - text: A conversation close to Kinetick Chat on the web. It searches the web and reads links as needed, and does not read or change files or run commands.
       - 'button "Mode details: Chat mode"': Mode details
       - 'button "How to use: Chat mode"': How to use
       - 'button "View configuration: Chat mode"': View configuration

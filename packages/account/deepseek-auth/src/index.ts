@@ -21,14 +21,14 @@ declare module '@deepseek-ai/cordis' {
   interface Context { deepseekAuth: KinetickAuth }
 }
 
-/** Base URL of the official DeepSeek API, where `DEEPSEEK_API_KEY` is sent without a connected API-key route. */
+/** Base URL of the official Kinetick API, where `DEEPSEEK_API_KEY` is sent without a connected API-key route. */
 const OFFICIAL_BASE_URL = 'https://api.deepseek.com'
 
-/** Credential reference of the official DeepSeek API key. */
+/** Credential reference of the official Kinetick API key. */
 const DEEPSEEK_API_KEY = credentialRef('DEEPSEEK_API_KEY')
 
 /**
- * Launch-environment variable naming the DeepSeek deployment the model routes default to. Without a connected account
+ * Launch-environment variable naming the Kinetick deployment the model routes default to. Without a connected account
  * route, its origin receives the account sign-in.
  */
 const DEEPSEEK_BASE_URL_ENV = 'DEEPSEEK_BASE_URL'
@@ -42,7 +42,7 @@ export type KinetickAuthErrorCode =
   /** The connection of the kind an operation reached does not resolve. */
   | 'UNRESOLVED_CONNECTION'
 
-/** A DeepSeek authentication failure; `message` never contains a credential. */
+/** A Kinetick authentication failure; `message` never contains a credential. */
 export class KinetickAuthError extends HarnessError {
   declare readonly code: KinetickAuthErrorCode
 
@@ -83,7 +83,7 @@ class DeploymentError extends Error {
   constructor(cause: unknown) { super('unresolved deployment', { cause }) }
 }
 
-/** `ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation. */
+/** `ctx.deepseekAuth`: the two Kinetick credential kinds behind one request-authorization operation. */
 export class KinetickAuth extends Service {
   private readonly connections = new Map<KinetickAuthKind, { route: string; connection: () => KinetickAuthConnection }>()
 

@@ -12,7 +12,7 @@ The setup tutorial takes a new contributor from prerequisites to a checked check
 - Corepack-enabled pnpm. The repo pins `pnpm@11.28.5` in `package.json`; run `corepack enable` if `pnpm --version` does not resolve through Corepack.
 - Git 2.26 or newer; hook setup enables Git's worktree-specific configuration extension.
 - For the Computer Use helper, install Apple Command Line Tools with Swift 6 and Python 3 on macOS, or the .NET 10 SDK on Windows. To build without Computer Use, see [helper selection](#cua-helper-build).
-- Optional: a DeepSeek API key for the Web, headless, and ACP automation demos and real-API e2e tests.
+- Optional: a Kinetick API key for the Web, headless, and ACP automation demos and real-API e2e tests.
 
 ### Windows and WSL 2
 
@@ -152,7 +152,7 @@ pnpm run build
 
 ### Environment variables
 
-The real DeepSeek adapter and key-backed agent demos read credentials from the environment or from a gitignored `.env` at the repo root:
+The real Kinetick adapter and key-backed agent demos read credentials from the environment or from a gitignored `.env` at the repo root:
 
 ```sh
 DEEPSEEK_API_KEY=sk-...

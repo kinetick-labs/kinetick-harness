@@ -69,7 +69,7 @@ Every package lives in exactly one group; new packages join existing groups, and
 | [`session-search/`](session-search/README.md) | Standalone session full-text search seam and indexing backends |
 | [`settings/`](settings/README.md) | User-settings seam + file-backed provider |
 | [`credentials/`](credentials/README.md) | Credential-reference and credential-record seam + env-over-`.env` provider + authorization flows that ask a human |
-| [`account/`](account/README.md) | DeepSeek account sign-in and Host-only request credentials |
+| [`account/`](account/README.md) | Kinetick account sign-in and Host-only request credentials |
 | [`storage/`](storage/README.md) | Non-session storage hub + backends + domain form |
 | [`workspace/`](workspace/README.md) | Workspace entity |
 | [`sdk/`](sdk/README.md) | Out-of-process SDK: JSON-RPC protocol and TypeScript client/server |

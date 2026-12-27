@@ -151,7 +151,7 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   // The forge panel matches ctx.fs failures with `instanceof FsError`.
   '@kinetick-labs/kh-fs': ['FsError'],
   '@kinetick-labs/kh-scope': ['carrierKeyOf', 'createScope', 'scopeChainOf', 'scopeOf', 'scopeTarget'],
-  // The DeepSeek chat importer writes its seed header with the installed Session format version.
+  // The Kinetick chat importer writes its seed header with the installed Session format version.
   // The side conversation's log offsets follow the installed Session log's event validation.
   // The Session Store declares the definition package as a peer: it checks, folds, and forks logs with the installed copy.
   '@kinetick-labs/kh-session': [
@@ -160,7 +160,7 @@ const PEER_REQUIRED_HOST_EXPORTS = {
     'deriveEventMessage', 'needsInheritedSeedMarker', 'validateSessionEventData', 'validateSurfaceMetadata',
   ],
   // appendPluginRecord writes through the Session class's private log; pluginRecordOf is stateless.
-  // The DeepSeek chat importer validates its seed with the installed Session log validation before storing it.
+  // The Kinetick chat importer validates its seed with the installed Session log validation before storing it.
   '@kinetick-labs/kh-session-store': ['appendPluginRecord', 'pluginRecordOf', 'validateSessionLog'],
   '@kinetick-labs/kh-session-persistence': ['SessionPersistenceNotFoundError'],
   // The side conversation's fork matches a missing source with `instanceof` against the installed query's error class.

@@ -32,7 +32,7 @@ Choose this package when the model should discover current information or read a
 
 ### Minimal configuration
 
-Load the web service, at least one backend, and this package; both tools register by default. The DeepSeek backend below requires [`kh-deepseek-auth`](../../account/deepseek-auth/README.md) for its credentials.
+Load the web service, at least one backend, and this package; both tools register by default. The Kinetick backend below requires [`kh-deepseek-auth`](../../account/deepseek-auth/README.md) for its credentials.
 
 ```yaml
 - name: '@kinetick-labs/kh-web'
@@ -206,7 +206,7 @@ Withholding removes the tool's schema and its prompt guidance from the request.
 
 #### KV Cache effect
 
-On a DeepSeek route, a returning web tool is loaded as a deferred addition that keeps the cached prefix; removing it while the route stays the same changes the declared tools and prevents reuse from there. Routes without tool-update support send the complete tool list, so either change prevents reuse from the tool declarations. A model switch already invalidates the cache.
+On a Kinetick route, a returning web tool is loaded as a deferred addition that keeps the cached prefix; removing it while the route stays the same changes the declared tools and prevents reuse from there. Routes without tool-update support send the complete tool list, so either change prevents reuse from the tool declarations. A model switch already invalidates the cache.
 
 ### Search result
 

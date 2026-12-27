@@ -1,6 +1,6 @@
 - dialog "Add an API key to get started":
   - heading "Add an API key to get started" [level=2]
-  - paragraph: Configure the official DeepSeek provider to start building.
+  - paragraph: Configure the official Kinetick provider to start building.
   - text: API key
   - button "Authentication details": "?"
   - textbox "API key":

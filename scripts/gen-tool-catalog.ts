@@ -42,7 +42,7 @@ import UserQuestionService from '@kinetick-labs/kh-user-questions'
 import PlanModeController from '@kinetick-labs/kh-plan-mode'
 import WebRuntime from '@kinetick-labs/kh-web'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
-import * as WebDeepSeekApi from '@kinetick-labs/kh-web-deepseek-api'
+import * as WebKinetickApi from '@kinetick-labs/kh-web-deepseek-api'
 import * as WebFetchLocal from '@kinetick-labs/kh-web-fetch-http'
 import SubagentRuntime from '@kinetick-labs/kh-subagent'
 import type { SubagentProvider } from '@kinetick-labs/kh-subagent'
@@ -800,12 +800,12 @@ const TOOL_PACKAGES: ToolPackage[] = [
     writes: ['tool/call', 'tool/result'],
     async mount(ctx) {
       // Mount search and fetch providers so both tools register. Their schemas
-      // do not depend on provider identity or availability. The DeepSeek
+      // do not depend on provider identity or availability. The Kinetick
       // provider starts only beside the authentication service.
       await ctx.plugin(AgentRegistry)
       await ctx.plugin(WebRuntime)
       await ctx.plugin(KinetickAuth)
-      await ctx.plugin(WebDeepSeekApi)
+      await ctx.plugin(WebKinetickApi)
       await ctx.plugin(WebFetchLocal)
       await ctx.plugin(ToolWeb)
     },

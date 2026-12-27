@@ -10,7 +10,7 @@ export type { DeepseekChatImportKey } from './locales.ts'
 
 declare module '@kinetick-labs/kh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
-    /** DeepSeek chat export import row and dialog copy. */
+    /** Kinetick chat export import row and dialog copy. */
     deepseekChatImport: DeepseekChatImportKey
   }
 }

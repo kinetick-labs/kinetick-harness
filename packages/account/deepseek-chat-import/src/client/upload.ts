@@ -141,7 +141,7 @@ export function uploadArchive(
 }
 
 /**
- * Ask the Host to import the signed-in DeepSeek account's chat history and
+ * Ask the Host to import the signed-in Kinetick account's chat history and
  * follow the streamed answer to its outcome line. The request goes through
  * the shell's `__KH_TRANSPORT__.fetch` carrier when the page has one, and
  * through the browser's `fetch` otherwise.

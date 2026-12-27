@@ -1,4 +1,4 @@
-/** Signed out with empty local caches, enabling voice input offers DeepSeek sign-in or local setup without starting installation. */
+/** Signed out with empty local caches, enabling voice input offers Kinetick sign-in or local setup without starting installation. */
 import { fileURLToPath } from 'node:url'
 import { chromium, type Browser } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'

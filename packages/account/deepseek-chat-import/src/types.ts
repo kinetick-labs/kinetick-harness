@@ -1,4 +1,4 @@
-/** Browser-safe wire types of the DeepSeek chat export importer. */
+/** Browser-safe wire types of the Kinetick chat export importer. */
 
 import type {} from '@kinetick-labs/kh-typert-protocol'
 
@@ -19,11 +19,11 @@ export type DeepseekChatImportFailureReason =
   | 'no-conversations'
   | 'workspace-not-found'
   | 'busy'
-  /** No DeepSeek account is signed in, or the sign-in ended during the import. */
+  /** No Kinetick account is signed in, or the sign-in ended during the import. */
   | 'signed-out'
-  /** The signed-in account has never used DeepSeek chat. */
+  /** The signed-in account has never used Kinetick chat. */
   | 'no-chat-account'
-  /** A request to the DeepSeek account API failed. */
+  /** A request to the Kinetick account API failed. */
   | 'account-request-failed'
   /** The server could not write the export. */
   | 'export-failed'
@@ -66,7 +66,7 @@ export interface DeepseekChatImportLimits {
   maxUploadBytes: number
   /** Most Sessions one import writes, choosing the conversations updated most recently. */
   maxSessions: number
-  /** Whether the Host has the DeepSeek account service, which the account import asks for the export. */
+  /** Whether the Host has the Kinetick account service, which the account import asks for the export. */
   account: boolean
 }
 

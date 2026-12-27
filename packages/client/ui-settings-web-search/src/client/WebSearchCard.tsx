@@ -2,7 +2,7 @@
  * The web search and fetch settings page: one section per capability, each
  * with a provider menu and its explanation. The selected provider's settings
  * below the menu sit in one gray panel: the result count and billing for the
- * DeepSeek Search API, billing for the DeepSeek Fetch API, and the key,
+ * Kinetick Search API, billing for the Kinetick Fetch API, and the key,
  * endpoint, and search limit for legacy Messages search. A provider with no
  * settings here shows no panel.
  */

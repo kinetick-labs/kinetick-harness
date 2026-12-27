@@ -1,5 +1,5 @@
 /**
- * Real Loader composition of the account service, the account route, and the Agent loop against a loopback DeepSeek
+ * Real Loader composition of the account service, the account route, and the Agent loop against a loopback Kinetick
  * stand-in: a sign-out ends the requests that carry its token, whether or not their route is still mounted.
  */
 import { once } from 'node:events'
@@ -53,7 +53,7 @@ interface OpenResponse {
   closed: Promise<undefined>
 }
 
-/** Loopback DeepSeek stand-in: the account listing, the logout call, and Messages responses that stream until closed. */
+/** Loopback Kinetick stand-in: the account listing, the logout call, and Messages responses that stream until closed. */
 async function upstream() {
   const responses: OpenResponse[] = []
   const listings: IncomingHttpHeaders[] = []
@@ -64,7 +64,7 @@ async function upstream() {
         listings.push(request.headers)
         response.setHeader('content-type', 'application/json')
         response.end(JSON.stringify({ data: [{
-          id: MODEL, name: 'DeepSeek-V4.1-Flash', context_window: 1_048_576, max_output_tokens: 100_000,
+          id: MODEL, name: 'Kinetick-V4.1-Flash', context_window: 1_048_576, max_output_tokens: 100_000,
           input_modalities: ['text'], output_modalities: ['text'], api_capabilities: { anthropic_messages: {} },
         }] }))
         return

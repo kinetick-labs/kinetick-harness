@@ -8,8 +8,8 @@ import {
   captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold,
 } from './scaffold.ts'
 import { connectFreshWorkspaceEn, writeComposerDraft, ZH_BROWSER_LOCALE } from './support.ts'
-const NAME = 'DeepSeek-V4.1-Flash'
-const LONG_NAME = 'DeepSeek model with a very long release and capability description that exceeds the selector width'
+const NAME = 'Kinetick-V4.1-Flash'
+const LONG_NAME = 'Kinetick model with a very long release and capability description that exceeds the selector width'
 const LONG_EFFORT = 'Extended deliberation with additional verification of the proposed solution'
 const FIXTURE = fileURLToPath(new URL('./fixtures/model-badge/session.v4.jsonl', import.meta.url))
 const EXPECTED = fileURLToPath(new URL('./expected/model-badge/models.expected.md', import.meta.url))
@@ -34,7 +34,7 @@ describe.skipIf(MODE === 'record')('web e2e: catalog model badges', () => {
       replayFixture: FIXTURE,
       replayProvidersOnly: true,
       replayProviders: [
-        { id: 'deepseek-account', name: 'DeepSeek Account', models: [
+        { id: 'deepseek-account', name: 'Kinetick Account', models: [
           {
             ...listedModel('deepseek-flash', NAME, { text: ' 1017 ', tone: 'info' }),
             reasoningEfforts: ['High', 'Max', LONG_EFFORT], defaultReasoningEffort: 'High',

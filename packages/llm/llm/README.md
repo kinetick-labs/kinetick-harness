@@ -36,7 +36,7 @@ Choose this package whenever a plugin or composition needs to call a model: it i
 
 ### Minimal composition
 
-Mount the service and at least one adapter, then select the provider by name in every request. The DeepSeek route below also requires [`kh-deepseek-auth`](../../account/deepseek-auth/README.md), which releases its API key:
+Mount the service and at least one adapter, then select the provider by name in every request. The Kinetick route below also requires [`kh-deepseek-auth`](../../account/deepseek-auth/README.md), which releases its API key:
 
 ```yaml
 - name: '@kinetick-labs/kh-llm'
@@ -157,7 +157,7 @@ File detection reads current content, including tool-role result content, on eve
 Read these pages when the package-level contract is not enough. They move from the shared types to the concrete adapters, the retry executor, and the measurement service.
 
 - [LLM streaming subsystem](../../../docs/subsystems/llm-streaming.md) — the message and block types, compact Assistant stream records, the `StreamChunk` protocol, and the adapter contract.
-- [llm-deepseek adapter](../llm-deepseek/README.md) — the direct DeepSeek Messages implementation.
+- [llm-deepseek adapter](../llm-deepseek/README.md) — the direct Kinetick Messages implementation.
 - [llm-pi-ai adapter](../llm-pi-ai/README.md) — the pi-ai-backed multi-provider implementation.
 - [llm-retry](../llm-retry/README.md) — the retry executor that re-runs failed model requests.
 - [Token meter](../token-meter/README.md) — replay-aware request and context pressure measurement.
@@ -181,7 +181,7 @@ Reasoning-effort materialization preserves the assembled request prefix. Image i
 These limits define where this service stops and other packages or future work begin. They are current package constraints, not a task backlog.
 
 - **No retry execution, caching, or rate limiting ships in this service** — provider registration stores the retry policy, but a stream remains a single provider attempt; `@kinetick-labs/kh-llm-retry` executes the policy at durable agent-step boundaries.
-- **Only `attributionHeaders()` carries the `KH_USER_AGENT_SUFFIX` token** — DeepSeek web search and web API plugins send their own fixed `User-Agent`, so the profile suffix does not reach those requests.
+- **Only `attributionHeaders()` carries the `KH_USER_AGENT_SUFFIX` token** — Kinetick web search and web API plugins send their own fixed `User-Agent`, so the profile suffix does not reach those requests.
 - **`GenerateOptions` sampling is `temperature`/`maxTokens`/`stop` only** — no `tool_choice`, `top_p`, or penalty fields; the vocabulary grows when a producer lands.
 - **Variants normally require a producer** — `prefill`, per-tool `strict`, block `cache` hints, and the `agent` message-source variant have no producer.
 - **`BlockAssembler` handles core block kinds only** — a plugin-added block type whose stream is never closed by `block-end` makes `blocks()` throw.

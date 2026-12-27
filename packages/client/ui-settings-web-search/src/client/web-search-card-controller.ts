@@ -20,7 +20,7 @@ import {
  * package must not depend on a Host package.
  */
 export const WEB_SEARCH_NS = 'web-search-deepseek'
-/** Namespace of the DeepSeek Search and Fetch API providers. */
+/** Namespace of the Kinetick Search and Fetch API providers. */
 export const WEB_API_NS = 'web-deepseek-api'
 /** Namespace of the web service's provider selection. */
 export const WEB_NS = 'web'
@@ -75,7 +75,7 @@ export interface WebLegacySettings {
   maxUses?: number
 }
 
-/** Credential a DeepSeek Search or Fetch API capability sends, as `web-deepseek-api` names it. */
+/** Credential a Kinetick Search or Fetch API capability sends, as `web-deepseek-api` names it. */
 export type WebBilling = 'auto' | 'account' | 'api-key'
 
 /** The Search and Fetch API fields this page edits. */
@@ -164,11 +164,11 @@ export interface WebSearchCardState extends SettingsFormShell {
   search: WebProviderSectionState<WebSearchKind>
   /** The Fetch section. */
   fetch: WebProviderSectionState<WebFetchKind>
-  /** Search API results per search, shown in the Search section while it selects the DeepSeek Search API. */
+  /** Search API results per search, shown in the Search section while it selects the Kinetick Search API. */
   count: SettingsFieldState
-  /** Search API billing, present only while the Search section selects the DeepSeek Search API. */
+  /** Search API billing, present only while the Search section selects the Kinetick Search API. */
   searchBilling: WebBillingState | undefined
-  /** Fetch API billing, present only while the Fetch section selects the DeepSeek Fetch API. */
+  /** Fetch API billing, present only while the Fetch section selects the Kinetick Fetch API. */
   fetchBilling: WebBillingState | undefined
   /** Legacy Messages endpoint. */
   messagesBaseURL: SettingsFieldState
@@ -198,7 +198,7 @@ export interface WebSearchCardFace extends Pick<SettingsFormActions, 'save' | 'd
   resolveText: (text: NonNullable<WebProviderOption['description']>) => string
 }
 
-/** A capability whose DeepSeek API has a billing menu. */
+/** A capability whose Kinetick API has a billing menu. */
 type WebBillingCapability = 'search' | 'fetch'
 
 /** Billing values the Host accepts. */

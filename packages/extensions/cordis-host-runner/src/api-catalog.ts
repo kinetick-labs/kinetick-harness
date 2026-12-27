@@ -1351,8 +1351,8 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
   },
   {
     key: 'deepseekAuth',
-    summary: '`ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation.',
-    description: '`ctx.deepseekAuth`: the two DeepSeek credential kinds behind one request-authorization operation.',
+    summary: '`ctx.deepseekAuth`: the two Kinetick credential kinds behind one request-authorization operation.',
+    description: '`ctx.deepseekAuth`: the two Kinetick credential kinds behind one request-authorization operation.',
     methods: [
       {
         signature: 'connect(kind: KinetickAuthKind, route: string, connection: () => KinetickAuthConnection): () => void',
@@ -1391,7 +1391,7 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         signature: '@Remote limits(signal: AbortSignal): DeepseekChatImportLimits',
         description: 'Report what the browser reads before it offers an import. Only the owner may import, so every other principal is refused.',
         parameters: [{ name: 'signal', description: 'Client cancellation or Remote withdrawal.' }],
-        returns: 'the largest accepted archive size, the most Sessions one import writes, and whether the Host can import from the DeepSeek account.',
+        returns: 'the largest accepted archive size, the most Sessions one import writes, and whether the Host can import from the Kinetick account.',
         throws: ['{RemoteError} `deepseekChatImport/owner-only` for a caller that is not the owner.'],
       },
     ],
@@ -8186,7 +8186,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'AuxiliarySlotDescriptor',
-    declaration: 'export interface AuxiliarySlotDescriptor {\n    readonly rowId?: string;\n    readonly settingsNs: string;\n    readonly notice?: \'history\' | \'fullAccess\' | \'sessionLog\';\n    readonly id: string;\n    readonly label: LocalizedText;\n    readonly defaultModel: \'primary\' | \'auxiliary\';\n    readonly defaultEffort: \'lowest\' | \'inherit\';\n}',
+    declaration: 'export interface AuxiliarySlotDescriptor {\n    readonly rowId?: string;\n    readonly settingsNs: string;\n    readonly notice?: \'history\' | \'fullAccess\';\n    readonly id: string;\n    readonly label: LocalizedText;\n    readonly defaultModel: \'primary\' | \'auxiliary\';\n    readonly defaultEffort: \'lowest\' | \'inherit\';\n}',
   },
   {
     name: 'AuxiliaryTaskPreference',

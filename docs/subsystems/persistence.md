@@ -355,7 +355,7 @@ Serves the owner-only upload and account import routes and the limits the browse
  * may import, so every other principal is refused.
  * @param signal - Client cancellation or Remote withdrawal.
  * @returns the largest accepted archive size, the most Sessions one import writes, and whether the Host can import
- * from the DeepSeek account.
+ * from the Kinetick account.
  * @throws {RemoteError} `deepseekChatImport/owner-only` for a caller that is not the owner.
  */
 @Remote limits(signal: AbortSignal): DeepseekChatImportLimits

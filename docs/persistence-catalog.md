@@ -1340,7 +1340,7 @@ Source: [`packages/core/session/src/types.ts`](../packages/core/session/src/type
 #### `web/deepseek-search-llm-request` — log-only
 
 ```ts persistence-catalog
-/** Secret-free auxiliary DeepSeek search request recorded before dispatch. */
+/** Secret-free auxiliary Kinetick search request recorded before dispatch. */
 'web/deepseek-search-llm-request': DeepSeekSearchLlmRequest
 ```
 

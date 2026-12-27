@@ -100,7 +100,7 @@ The page draws the title, icon and breadcrumb. Entries receive `view: 'page'` an
 
 To add settings alongside a bundle's own form, register a `plugins.bundle.settings` list entry. The **Settings** tab renders it after the forms and before **Components**, even when the bundle has no form. Use `subject.pkg.rows` on a bundle subject to identify the relevant components and return null for unrelated bundles.
 
-The Host supplies the namespaces for [shell settings](../ui-settings-shell/README.md), [the agent loop](../ui-settings-agent-loop/README.md), [Subagent](../ui-settings-subagent/README.md) and [DeepSeek search](../ui-settings-web-search/README.md). Each companion package registers its page while the Host serves that namespace. [Model settings](../ui-settings-models/README.md) supplies the built-in page for first-prompt session titles. A bundle's browser plugin can register a row page as follows.
+The Host supplies the namespaces for [shell settings](../ui-settings-shell/README.md), [the agent loop](../ui-settings-agent-loop/README.md), [Subagent](../ui-settings-subagent/README.md) and [Kinetick search](../ui-settings-web-search/README.md). Each companion package registers its page while the Host serves that namespace. [Model settings](../ui-settings-models/README.md) supplies the built-in page for first-prompt session titles. A bundle's browser plugin can register a row page as follows.
 
 ```tsx ignore-check
 ctx.slots.inject('plugins.row.config', () => ctx.slots.register({

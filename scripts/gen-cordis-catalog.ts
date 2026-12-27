@@ -1194,7 +1194,7 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   AccountUserId: 'account.md',
   PlatformSession: 'account.md',
   SignInAttemptId: 'account.md',
-  DeepSeekApiKeyHeader: 'account.md',
+  KinetickApiKeyHeader: 'account.md',
   KinetickAuthBilling: 'account.md',
   KinetickAuthCandidate: 'account.md',
   KinetickAuthConnection: 'account.md',

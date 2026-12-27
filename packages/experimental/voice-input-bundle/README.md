@@ -8,7 +8,7 @@ kind: "package-bundle"
 
 ## Summary
 
-This optional bundle composes a speech Service Definition, DeepSeek cloud and local SenseVoice providers, authenticated Remote and browser microphone control. Shipped profiles leave it disabled.
+This optional bundle composes a speech Service Definition, Kinetick cloud and local SenseVoice providers, authenticated Remote and browser microphone control. Shipped profiles leave it disabled.
 
 ## Table of Contents
 
@@ -24,9 +24,9 @@ This optional bundle composes a speech Service Definition, DeepSeek cloud and lo
 <a id="use-this-package"></a>
 ## Use this package
 
-Open Plugins in the Web sidebar and enable Voice Input, marked by a blue waveform icon. With a DeepSeek account or API key, cloud recognition is ready and no prompt appears. Windows ARM64 supports only cloud recognition and requires one of these credentials. On other supported platforms without either credential, a dialog offers Sign in to DeepSeek, Download local model, and Later when the local models need preparation; Download local model opens the bundle details. Complete caches need no setup prompt. In the details, choose Download and prepare; the collapsed current-step summary expands to the complete step list. Downloads report actual bytes; verification and loading show elapsed time. Once ready, click the microphone between the model selector and Send, then Stop to insert a transcript. Bundle details store the recognizer and language through the Settings service. Disabling the bundle cancels active work; cached assets remain on disk.
+Open Plugins in the Web sidebar and enable Voice Input, marked by a blue waveform icon. With a Kinetick account or API key, cloud recognition is ready and no prompt appears. Windows ARM64 supports only cloud recognition and requires one of these credentials. On other supported platforms without either credential, a dialog offers Sign in to Kinetick, Download local model, and Later when the local models need preparation; Download local model opens the bundle details. Complete caches need no setup prompt. In the details, choose Download and prepare; the collapsed current-step summary expands to the complete step list. Downloads report actual bytes; verification and loading show elapsed time. Once ready, click the microphone between the model selector and Send, then Stop to insert a transcript. Bundle details store the recognizer and language through the Settings service. Disabling the bundle cancels active work; cached assets remain on disk.
 
-Recognition defaults to Automatic: a signed-in DeepSeek account or a configured DeepSeek API key uses the DeepSeek cloud provider, otherwise the local SenseVoice provider where available. The cloud provider sends recordings to the DeepSeek service as its [README](../speech-to-text-deepseek/README.md) describes.
+Recognition defaults to Automatic: a signed-in Kinetick account or a configured Kinetick API key uses the Kinetick cloud provider, otherwise the local SenseVoice provider where available. The cloud provider sends recordings to the Kinetick service as its [README](../speech-to-text-deepseek/README.md) describes.
 
 -----
 

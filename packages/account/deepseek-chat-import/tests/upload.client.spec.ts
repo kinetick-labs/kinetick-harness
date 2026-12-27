@@ -358,7 +358,7 @@ describe('importFromAccount', () => {
   })
 
   it('reports a Host failure and a transport failure', async () => {
-    const failed = { ok: false, error: { reason: 'no-chat-account', message: 'the account has no DeepSeek chat history' } }
+    const failed = { ok: false, error: { reason: 'no-chat-account', message: 'the account has no Kinetick chat history' } }
     installCarrier(() => Promise.resolve(new Response(outcome(failed))))
     expect(await importFromAccount('w1', CLIENT, () => {}, new AbortController().signal)).toEqual(failed)
     installCarrier(() => Promise.resolve(new Response('forbidden', { status: 403 })))

@@ -15,7 +15,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import SystemPrompt from '@kinetick-labs/kh-system-prompt'
 import ToolRuntime from '@kinetick-labs/kh-tools'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
-import * as DeepSeek from '@kinetick-labs/kh-llm-deepseek-api-key'
+import * as Kinetick from '@kinetick-labs/kh-llm-deepseek-api-key'
 import * as AccountProvider from '@kinetick-labs/kh-llm-deepseek-account'
 import KinetickAuth from '@kinetick-labs/kh-deepseek-auth'
 import { assemble } from './assemble.ts'
@@ -45,7 +45,7 @@ async function harness() {
   }
   await ctx.plugin(AgentLoop, {})
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
   return ctx
 }
@@ -65,7 +65,7 @@ it('never falls back to an API key while signed out', async () => {
   contexts.push(ctx)
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-account', model: 'deepseek-v4-flash', messages: [] })
@@ -196,7 +196,7 @@ it('never borrows an account token for a missing API key', async () => {
   ctx.provide('deepseekAccount', accountStub({ token: url => resolveToken(url) }))
   await ctx.plugin(LlmRuntime)
   await ctx.plugin(KinetickAuth)
-  await ctx.plugin(DeepSeek, {})
+  await ctx.plugin(Kinetick, {})
   await ctx.plugin(AccountProvider, {})
   const fetch = vi.spyOn(globalThis, 'fetch')
   const result = await assemble(ctx, { provider: 'deepseek-official', model: 'deepseek-v4-flash', messages: [] })
@@ -256,7 +256,7 @@ it('cancels an account child without stopping its API-key parent', async () => {
   await parent.whenIdle()
 })
 
-it('lists each DeepSeek route only when its own credential is present', async () => {
+it('lists each Kinetick route only when its own credential is present', async () => {
   vi.stubEnv('DEEPSEEK_BASE_URL', 'https://api.deepseek.com')
   vi.stubEnv('DEEPSEEK_API_KEY', '')
   vi.stubGlobal('fetch', vi.fn((input: string | URL | Request) => Promise.resolve(listingRequest(input) ?? new Response(null, { status: 500 }))))
