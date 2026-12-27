@@ -129,7 +129,7 @@ const homeAndGuide = pairedPages([
   {
     source: 'docs/user/guide/deepseek-chat-import.md',
     route: 'guide/deepseek-chat-import.md',
-    label: { root: 'Import DeepSeek chats', en: 'Import DeepSeek chats' },
+    label: { root: 'Import Kinetick chats', en: 'Import Kinetick chats' },
     sidebar: { root: 'en-guide', en: 'en-guide' },
     section: { root: 'Guide', en: 'Guide' },
     order: 3,

@@ -8,7 +8,7 @@ description: "Auxiliary model settings replace title and Timeline overrides and 
 
 ## Change
 
-Session titles, Timeline reports and model translation now prefer DeepSeek Flash through the signed-in account, then the API key, then the primary model. This can change which provider receives conversation content and bills the request. Auto review keeps using the primary model by default. Both title strategies share one setting.
+Session titles, Timeline reports and model translation now prefer Kinetick Flash through the signed-in account, then the API key, then the primary model. This can change which provider receives conversation content and bills the request. Auto review keeps using the primary model by default. Both title strategies share one setting.
 
 Session log upload is not included in this build. Auxiliary model requests use only the task input and selected model.
 
