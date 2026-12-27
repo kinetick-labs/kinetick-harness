@@ -226,9 +226,9 @@ describe('ModelSelect reasoning effort', () => {
     render(<ModelSelect {...responsiveHooks()} renderSlot={(_name, _owner, options) => options?.fallback ?? null}
       locked={false} available directory={createSnapshotStore(state())} load={vi.fn()} resolveText={resolveText}
       select={vi.fn()} t={t} team />)
-    const trigger = screen.getByRole('button', { name: 'Select model, current DeepSeek-V4-Flash · High · Team' })
+    const trigger = screen.getByRole('button', { name: 'Select model, current Kinetick-V4-Flash · High · Team' })
     expect(trigger.querySelector('[data-icon="dsw-icon-data-outline-regular"]')?.getAttribute('width')).toBe('16')
-    expect(trigger.textContent).toBe('DeepSeek-V4-FlashHigh')
+    expect(trigger.textContent).toBe('Kinetick-V4-FlashHigh')
   })
 
   it('shows the Team icon beside the effort while keeping the effort editable in the menu', async () => {
@@ -240,19 +240,19 @@ describe('ModelSelect reasoning effort', () => {
     const props = { ...responsiveHooks(), renderSlot: renderLabel, locked: false, available: true, directory,
       load: vi.fn(), resolveText, select, t }
     const view = render(<ModelSelect {...props} team />)
-    const trigger = screen.getByRole('button', { name: 'Select model, current DeepSeek-V4-Flash · High · Team' })
-    expect(trigger.title).toBe('DeepSeek-V4-Flash · High · Team')
-    expect(trigger.textContent).toBe('DeepSeek-V4-FlashHigh')
+    const trigger = screen.getByRole('button', { name: 'Select model, current Kinetick-V4-Flash · High · Team' })
+    expect(trigger.title).toBe('Kinetick-V4-Flash · High · Team')
+    expect(trigger.textContent).toBe('Kinetick-V4-FlashHigh')
     expect(trigger.querySelectorAll('[data-icon="dsw-icon-agents-outline-regular"]')).toHaveLength(2)
     fireEvent.click(trigger)
-    fireEvent.click(screen.getByRole('menuitem', { name: /Reasoning effort\s*High/ }))
+    fireEvent.click(screen.getByRole('menuitem', { name: new RegExp(`${en['menu.effort']}\\s*High`) }))
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Max' }))
     await waitFor(() => { expect(trigger.getAttribute('aria-expanded')).toBe('false') })
-    expect(trigger.textContent).toBe('DeepSeek-V4-FlashMax')
-    expect(trigger.title).toBe('DeepSeek-V4-Flash · Max · Team')
+    expect(trigger.textContent).toBe('Kinetick-V4-FlashMax')
+    expect(trigger.title).toBe('Kinetick-V4-Flash · Max · Team')
     view.rerender(<ModelSelect {...props} team={false} />)
-    expect(trigger.textContent).toBe('DeepSeek-V4-FlashMax')
-    expect(trigger.title).toBe('DeepSeek-V4-Flash · Max')
+    expect(trigger.textContent).toBe('Kinetick-V4-FlashMax')
+    expect(trigger.title).toBe('Kinetick-V4-Flash · Max')
     expect(select).toHaveBeenCalledExactlyOnceWith({
       provider: 'deepseek-official', model: 'deepseek-v4-flash', reasoningEffort: 'max',
     })
@@ -263,19 +263,19 @@ describe('ModelSelect reasoning effort', () => {
     const props = { ...responsiveHooks(), renderSlot: renderLabel, locked: false, available: true, directory,
       load: vi.fn(), resolveText, select: vi.fn(), t }
     render(<ModelSelect {...props} team />)
-    expect(screen.getByRole('button', { name: 'Select model, current DeepSeek-V4-Flash · High · Team' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Select model, current Kinetick-V4-Flash · High · Team' })).toBeTruthy()
     act(() => {
       directory.update((snapshot) => {
         snapshot.groups = removed === 'provider' ? [] : snapshot.groups.map(group => ({ ...group, models: [] }))
         snapshot.routable = false
       })
     })
-    const fallback = screen.getByRole('button', { name: 'Select a model · Team' })
-    expect(fallback.textContent).toBe('Select a model')
-    expect(fallback.title).toBe('Select a model · Team')
+    const fallback = screen.getByRole('button', { name: `${en['trigger.fallback']} · ${en['trigger.team']}` })
+    expect(fallback.textContent).toBe(en['trigger.fallback'])
+    expect(fallback.title).toBe(`${en['trigger.fallback']} · ${en['trigger.team']}`)
     expect(fallback.querySelector('[data-icon="dsw-icon-agents-outline-regular"]')).not.toBeNull()
     act(() => { directory.set(state()) })
-    expect(screen.getByRole('button', { name: 'Select model, current DeepSeek-V4-Flash · High · Team' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Select model, current Kinetick-V4-Flash · High · Team' })).toBeTruthy()
   })
 
   it('shows Team beside the fallback only after the model directory finishes loading', () => {
@@ -285,8 +285,8 @@ describe('ModelSelect reasoning effort', () => {
     const loading = screen.getByRole('button', { name: 'Loading models…' })
     expect(loading.textContent).toBe('Loading models…')
     act(() => { directory.set(state({ current: null, groups: [], routable: false })) })
-    const fallback = screen.getByRole('button', { name: 'Select a model · Team' })
-    expect(fallback.textContent).toBe('Select a model')
+    const fallback = screen.getByRole('button', { name: `${en['trigger.fallback']} · ${en['trigger.team']}` })
+    expect(fallback.textContent).toBe(en['trigger.fallback'])
   })
 
   it('renders effort names without descriptions and submits the effort as part of the session selection', async () => {
