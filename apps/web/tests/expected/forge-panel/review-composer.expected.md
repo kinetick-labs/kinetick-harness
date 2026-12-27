@@ -1,7 +1,7 @@
-- region "Comment R2–4":
-  - text: Comment R2–4
-  - textbox "Leave a comment…": Please verify boundary conditions
+- region "Comment on R2–4":
+  - text: Comment on R2–4
+  - textbox "Leave a comment…": please check boundary conditions
   - button "Cancel"
   - button "Add to input"
   - button "Start review"
-  - button "GitHub CommentOptions"
+  - button "GitHub comment options"

@@ -1755,7 +1755,7 @@ it.skipIf(MODE === 'record')('starts a Session in a worktree before its first me
   await chooseCardAction(page, change, '#7', 'Remove from this Session')
   await change.waitFor({ state: 'detached' })
   await panel.locator('[data-session-panel-section="change-requests"]').waitFor({ state: 'hidden' })
-  await page.getByRole('alert').filter({ hasText: 'Remove from this Session #7' }).getByRole('button', { name: 'Undo', exact: true }).click()
+  await page.getByRole('alert').filter({ hasText: 'Removed #7 from this Session' }).getByRole('button', { name: 'Undo', exact: true }).click()
   await showSessionPanel(page)
   await title.waitFor({ timeout: 20_000 })
   await expect.poll(bindings).toEqual([{ action: 'track', url: PULL }, { action: 'dismiss', url: PULL }, { action: 'track', url: PULL }])
