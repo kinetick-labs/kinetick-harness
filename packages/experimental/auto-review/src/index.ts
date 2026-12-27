@@ -17,6 +17,7 @@ declare module '@kinetick-labs/kh-llm/types' {
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'
 import type {} from '@kinetick-labs/kh-working-directory'
 import { Context, FiberState } from '@deepseek-ai/cordis'
+import { AuxiliaryModel, type AuxiliarySlot } from '@kinetick-labs/kh-auxiliary-model'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type {} from '@kinetick-labs/kh-agent-instructions'
 import { BlockAssembler, type ContentBlock, type GenerateOptions, type MessageSource, type RequestMessage, type StreamChunk, type ToolCallId, type ToolSchema } from '@kinetick-labs/kh-llm'
@@ -657,30 +658,31 @@ async function readDecision(stream: AsyncIterable<StreamChunk>): Promise<AutoRev
   return parseDecision(final.text)
 }
 
-/** Review one frozen pending action with the fixed policy and current LLM route. */
+/** Review one frozen pending action with the fixed policy and selected review route. */
 async function classifyRisk(
   ctx: Context,
   agent: Agent,
   exec: ToolExecution,
   signal: AbortSignal,
   shown: ShownSchemas,
+  slot: AuxiliarySlot,
 ): Promise<AutoReviewDecision> {
   const cwd = await ctx.workingDirectory.ensure(agent, signal)
   const snapshot = snapshotAutoReview(agent, exec, cwd, shown)
   shown.set(snapshot.pending.key, snapshot.pending.schema)
-  // This review prompt is sent only through ctx.llm.stream and never enters a Session log.
+  const { route: model, configure } = await slot.resolve({ provider: snapshot.provider, model: snapshot.model }, signal)
+  // This review prompt is sent only through the prepared LLM call and never enters a Session log.
   // The Session id also supplies provider routing and request-extension identity.
-  const options: GenerateOptions = deepFreeze({
-    provider: snapshot.provider,
-    model: snapshot.model,
+  const request: GenerateOptions = deepFreeze({
+    ...model,
     system: REVIEW_POLICY,
     messages: reviewMessages(snapshot),
     temperature: 0,
     sessionId: agent.session.id,
     purpose: 'auto-review',
-    signal,
   })
-  return readDecision(ctx.llm.stream(options))
+  const prepared = await ctx.llm.prepareCall({ ...model, temperature: 0 }, signal, configure)
+  return readDecision(prepared.stream(deepFreeze({ ...request, ...prepared.config, signal })))
 }
 
 /** Materialize the fixed model-facing final Auto denial plus optional UI detail. */
@@ -721,6 +723,9 @@ function failed(exec: ToolExecution, error: unknown): PreToolDecision {
 
 /** Install the Auto preset and its review gate; preserve Session selection on application shutdown. */
 export function apply(ctx: Context): void {
+  const slot = AuxiliaryModel.bindSlot(ctx, {
+    id: 'auto-review', label: { en: 'Auto review' }, defaultModel: 'primary', defaultEffort: 'inherit', notice: 'fullAccess',
+  })
   // Retain the injected service while this context drains on disposal.
   const permissionPresets = ctx.permissionPresets
   let accepting = true
@@ -750,7 +755,7 @@ export function apply(ctx: Context): void {
           shown = new Map()
           shownBySession.set(agent.session, shown)
         }
-        const review = await classifyRisk(ctx, agent, exec, signal, shown).then(
+        const review = await classifyRisk(ctx, agent, exec, signal, shown, slot).then(
           decision => ({ ok: true as const, decision }),
           (error: unknown) => ({ ok: false as const, error }),
         )
