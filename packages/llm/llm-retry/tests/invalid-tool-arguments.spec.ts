@@ -1,4 +1,4 @@
-/** Invalid completed tool arguments from the DeepSeek Messages adapter are retried under the default retry codes. */
+/** Invalid completed tool arguments from the Kinetick Messages adapter are retried under the default retry codes. */
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -55,7 +55,7 @@ async function messagesServer(responses: object[][]): Promise<{ url: string; req
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, requests }
 }
 
-it('retries invalid DeepSeek tool arguments under the default retry codes and completes the turn', async () => {
+it('retries invalid Kinetick tool arguments under the default retry codes and completes the turn', async () => {
   const server = await messagesServer([toolUse('{"tasks": [{"id": "probe"'), toolUse('{}'), text('counted once')])
   vi.stubEnv('DEEPSEEK_API_KEY', 'mock-key')
   const ctx = new Context()

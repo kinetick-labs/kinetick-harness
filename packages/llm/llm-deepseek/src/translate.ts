@@ -89,6 +89,21 @@ function deltaChunk(block: Block, raw: unknown): StreamChunk | undefined {
   return malformed(`unsupported delta ${String(delta.type)} for ${content.type}`)
 }
 
+/** Reject completed model-generated tool arguments that are not one JSON object.
+ * @param call - a closed tool-call block.
+ * @throws LlmError `INVALID_TOOL_ARGUMENTS` naming the tool, why the arguments were rejected, and the received text.
+ */
+function checkToolArguments(call: Extract<ContentBlock, { type: 'tool-call' }>): void {
+  let problem = 'Tool arguments must be a JSON object'
+  try {
+    const parsed: unknown = JSON.parse(call.arguments)
+    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) return
+  } catch (error) {
+    problem = (error as Error).message
+  }
+  throw new LlmError(`Tool call "${call.name}": ${problem}\n\nReceived arguments:\n${call.arguments}`, 'INVALID_TOOL_ARGUMENTS')
+}
+
 /** Build the failure for a `refusal` stop, keeping the provider's explanation such as blocked images. */
 function refusal(details: unknown): LlmError {
   const explanation = typeof details === 'object' && details !== null && 'explanation' in details ? details.explanation : undefined
@@ -109,7 +124,7 @@ function stopReason(raw: unknown): FinishReason {
  * @param model - requested model id stored in durable replay state.
  * @param identity - identifiers of the HTTP response carrying these events, reported on the finish chunk.
  * @returns blocks, then final usage and a finish chunk on completion. A refusal yields final usage before throwing `CONTENT_REFUSED`;
- *   invalid completed tool arguments stay in their tool-call block for tool execution to report.
+ *   completed tool arguments that are not one JSON object throw `INVALID_TOOL_ARGUMENTS`.
  */
 export async function* translate(
   events: AsyncIterable<Record<string, unknown>>, model: string, identity: ResponseIdentity = {},
@@ -168,9 +183,11 @@ export async function* translate(
       if (reason === undefined || [...blocks.values()].some(block => !block.closed)) return malformed('message_stop without settled blocks and stop reason')
       if (blocks.size === 0 && reason.kind === 'stop') throw new LlmError('Kinetick Messages returned no content', 'EMPTY_RESPONSE')
       // Truncated tool JSON is retained in the stream, then pruned by the shared assembler.
-      // Invalid completed tool arguments stay in their tool-call block with the text the
-      // model sent; tool execution answers that call with an error result carrying the
-      // parse problem and the text, so the model can correct it on the next step.
+      if (reason.kind !== 'max-tokens') {
+        for (const { content } of blocks.values()) {
+          if (content.type === 'tool-call') checkToolArguments(content)
+        }
+      }
       yield { type: 'usage', usage }
       yield { type: 'finish', reason, replayState: replayState(model, [...blocks.values()].map(block => block.replay)), ...identity }
       return
