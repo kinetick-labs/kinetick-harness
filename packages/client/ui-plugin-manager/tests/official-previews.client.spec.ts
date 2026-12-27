@@ -8,24 +8,18 @@ afterEach(() => {
 describe('official preview convention lookup', () => {
   it('returns an empty map when the build-time define is absent and reads it when present', () => {
     expect(bundledOfficialPreviews()).toEqual({})
-    const map: OfficialPreviewMap = { '@kinetick-labs/kh-experimental-forge-bundle': { default: true, zh: true } }
+    const map: OfficialPreviewMap = { '@kinetick-labs/kh-experimental-forge-bundle': { default: true } }
     vi.stubGlobal('__KH_OFFICIAL_PREVIEWS__', map)
     expect(bundledOfficialPreviews()).toEqual(map)
   })
 
-  it('selects preview.zh.svg for Chinese locales and falls back to preview.svg or zh-only', () => {
+  it('selects the default preview and rejects empty or unknown entries', () => {
     const previews: OfficialPreviewMap = {
-      '@deepseek-ai/both': { default: true, zh: true },
-      '@deepseek-ai/default-only': { default: true },
-      '@deepseek-ai/zh-only': { zh: true },
-      '@deepseek-ai/empty': {},
+      '@kinetick-labs/kh-default': { default: true },
+      '@kinetick-labs/kh-empty': {},
     }
-    expect(officialPreviewFile('@deepseek-ai/both', 'zh-CN', previews)).toBe('preview.zh.svg')
-    expect(officialPreviewFile('@deepseek-ai/both', 'zh', previews)).toBe('preview.zh.svg')
-    expect(officialPreviewFile('@deepseek-ai/both', 'en-US', previews)).toBe('preview.svg')
-    expect(officialPreviewFile('@deepseek-ai/default-only', 'zh-CN', previews)).toBe('preview.svg')
-    expect(officialPreviewFile('@deepseek-ai/zh-only', 'en', previews)).toBe('preview.zh.svg')
-    expect(officialPreviewFile('@deepseek-ai/empty', 'en', previews)).toBeUndefined()
-    expect(officialPreviewFile('@deepseek-ai/unknown', 'en', previews)).toBeUndefined()
+    expect(officialPreviewFile('@kinetick-labs/kh-default', previews)).toBe('preview.svg')
+    expect(officialPreviewFile('@kinetick-labs/kh-empty', previews)).toBeUndefined()
+    expect(officialPreviewFile('@kinetick-labs/kh-unknown', previews)).toBeUndefined()
   })
 })

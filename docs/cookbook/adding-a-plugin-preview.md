@@ -11,9 +11,9 @@ Show one concrete result or recognizable capability. Omit the image when the des
 
 | Item | Requirement |
 |---|---|
-| Count | Zero or one feature image per bundle. English and Chinese files are alternatives for that image, not a gallery or carousel. |
+| Count | Zero or one English feature image per bundle. |
 | Format | SVG: `width="640" height="360" viewBox="0 0 640 360"` (16:9). |
-| Languages | Supply both an English and a Chinese file. Translate headings, annotations, and example content; preserve official brand assets and names. |
+| Languages | English only; do not add translated preview files. |
 | Composition | One main example, optionally with one close-up. Keep important content about 32 canvas units from the edges. Review text at the page's actual size. |
 | Typography | Outline lettering into paths using a suitable font. Match the feature and neighboring UI; do not rely on browser font substitution. |
 | Theme | Compare light and dark themes. One illustration serves both; avoid transparent dark text that disappears on dark backgrounds. |
@@ -28,7 +28,7 @@ Save the image as `docs/preview.svg` in the bundle package, beside `docs/DETAIL.
 ![Example feature preview](preview.svg)
 ```
 
-The Chinese document references `preview.zh.svg` with Chinese alternative text. Use the [badge skill](../../packages/experimental/badge-skill-bundle/docs/DETAIL.md) and [voice input](../../packages/experimental/voice-input-bundle/docs/DETAIL.md) documents as examples. The voice transcript is explanatory sample content, not a recording result. Describe what the bundle does and how to use it, at the level of behavior, in `meta.description`, which the page shows above the image.
+Use the [badge skill](../../packages/experimental/badge-skill-bundle/docs/DETAIL.md) and [voice input](../../packages/experimental/voice-input-bundle/docs/DETAIL.md) documents as examples. The voice transcript is explanatory sample content, not a recording result. Describe what the bundle does and how to use it, at the level of behavior, in `meta.description`, which the page shows above the image.
 
 ## 4. Page behavior
 
@@ -36,9 +36,9 @@ The Chinese document references `preview.zh.svg` with Chinese alternative text. 
 |---|---|
 | Position | First in the detail document, which is the first section of the bundle page, below the description and status notices. |
 | Display | The detail document renders the image at most its own width, inside its height-bounded scroll area. |
-| Language | The document for the UI language references its own file. |
+| Language | The English detail document references `preview.svg`. |
 | Availability | Visible before activation. Lists and component rows keep their small icons. |
 
 ## 5. Validate and review
 
-`scripts/plugin-preview-assets.spec.ts` checks every preview pair in a bundle's `docs` directory: the fixed canvas, absent scripts, stylesheets, text elements, and external references, the 1 MiB pair limit, and English and Chinese files that differ. Then open the real plugin details in English and Chinese before activation and confirm the image loads, its placement, light/dark readability, and no horizontal overflow at 390 px; review owns visual quality and equivalent meaning in both languages. Follow [record-browser-gif](../../.agents/skills/record-browser-gif/SKILL.md) for PR evidence; record from the final clean commit and label the demonstrated flow accurately.
+`scripts/plugin-preview-assets.spec.ts` checks every preview in a bundle's `docs` directory: the fixed canvas, absent scripts, stylesheets, text elements, external references, and the 1 MiB size limit. Then open the real plugin details in English before activation and confirm the image loads, its placement, light/dark readability, and no horizontal overflow at 390 px; review owns visual quality. Follow [record-browser-gif](../../.agents/skills/record-browser-gif/SKILL.md) for PR evidence; record from the final clean commit and label the demonstrated flow accurately.
