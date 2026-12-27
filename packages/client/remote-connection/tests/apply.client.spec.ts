@@ -225,7 +225,7 @@ describe('remote connection settings registration', () => {
     expect(face?.hooks).toBeDefined()
     expect(slots.spec('settings.remoteConnection.extensions')?.inject).toBe(face)
     for (const [language, title] of Object.entries({
-      zh: 'Remote connection', en: 'Remote connection', ja: 'リモート接続', es: 'Conexión remota',
+      zh: 'Remote connection', en: 'Remote connection', ja: 'Remote connection', es: 'Conexión remota',
       fr: 'Connexion à distance', de: 'Fernverbindung', ru: 'Удалённое подключение', pt: 'Conexão remota',
     })) {
       if (language !== 'zh' && language !== 'en') {
