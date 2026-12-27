@@ -518,7 +518,7 @@ it('looks the plugin up again after an action whose recorded decision stays fail
   value.describe.mockResolvedValue(connector)
   value.act.mockResolvedValue({ status: 'settled', decision: { cardId, action: ACTION, phase: 'failed', data: { errorCode: 'operation-error' } } })
   fireEvent.click(screen.getByRole('button', { name: 'Allow these scripts and retry' }))
-  await waitFor(() => { expect(screen.getByRole('button', { name: 'View details: Feishu' })).toBeTruthy() })
+  await screen.findByText('Use Feishu documents')
   expect(value.describe).toHaveBeenCalledTimes(2)
   expect(screen.queryByText('Use Feishu documents, messages, and other authorized features in conversations.')).toBeNull()
 })
