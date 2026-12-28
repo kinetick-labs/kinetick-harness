@@ -12,7 +12,7 @@
           - id: persona
             name: '@kinetick-labs/kh-persona'
             config:
-              prefix: ThatAssistantForKinetick, Created by DeepSeek.
+              prefix: You are an assistant for Kinetick Harness.
               complete: true
               includeRuntimeContext: false
           - id: optional-working-directory-context
