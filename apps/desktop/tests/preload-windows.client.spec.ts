@@ -4,8 +4,9 @@ import { DESKTOP_IPC } from '../src/ipc.ts'
 import { syncWindowsAppearance } from '../src/preload-windows.ts'
 
 const send = vi.hoisted(() => vi.fn())
+const menuUpdate = vi.hoisted(() => vi.fn())
 vi.mock('electron', () => ({ ipcRenderer: { send } }))
-vi.mock('../src/preload-menu.ts', () => ({ installCaptionMenu: () => ({ update: vi.fn(), dispose: vi.fn() }) }))
+vi.mock('../src/preload-menu.ts', () => ({ installCaptionMenu: () => ({ update: menuUpdate, dispose: vi.fn() }) }))
 
 afterEach(() => {
   window.dispatchEvent(new Event('pagehide'))
@@ -15,6 +16,7 @@ afterEach(() => {
   document.body.removeAttribute('data-ds-dark-theme')
   vi.restoreAllMocks()
   send.mockClear()
+  menuUpdate.mockClear()
 })
 
 it.each(['darwin', 'linux'] as const)('does not install Windows controls on %s', (platform) => {
@@ -44,9 +46,11 @@ it('synchronizes live language and palette changes and stops observing a closed 
   window.dispatchEvent(new Event('DOMContentLoaded'))
   expect(document.documentElement.style.getPropertyValue('--kh-windows-titlebar-height')).toBe('40px')
   expect(send).toHaveBeenLastCalledWith(DESKTOP_IPC.windowsAppearance, 'en', 'rgba(255, 255, 255, 1)', 'rgba(0, 0, 0, 1)')
+  const menuUpdatesAfterOpen = menuUpdate.mock.calls.length
   document.documentElement.lang = 'en-US'
   document.body.setAttribute('data-ds-dark-theme', '')
   await vi.waitFor(() => { expect(send).toHaveBeenLastCalledWith(DESKTOP_IPC.windowsAppearance, 'en-US', 'rgba(27, 27, 28, 1)', 'rgba(0, 0, 0, 1)') })
+  expect(menuUpdate).toHaveBeenCalledTimes(menuUpdatesAfterOpen + 1)
   window.dispatchEvent(new Event('pagehide'))
   send.mockClear()
   document.documentElement.lang = 'en'
