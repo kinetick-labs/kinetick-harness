@@ -89,14 +89,14 @@
 ## Office unavailable
 
 - DOC, DOCX, PPT, PPTX viewer menus: 0 | 0 | 0 | 0
-- Guidance: Read failed: Office previews are unavailable. Enable the document preview service on the computer running KinetickHarness.
+- Guidance: Read failed: Office previews are unavailable. Enable the document preview service on the computer running Kinetick Harness.
 - Binary text shown: false
 - Plain-text option and viewer picker: hidden
 
 ## Browser Excel preview
 
 - Opens without the Office conversion service
-- Sheets: Quarterly Budget | Formulas & Formatting; hidden worksheet omitted
+- Sheets: Quarterly budget | formulas and formatting; hidden worksheet omitted
 - Formula workbooks use a compact warning beside fx; notice rows absent
 - Unsupported XLSX content: This preview does not support charts, conditional formatting in this workbook. Open it in a system application for the full experience.
 - Drawing parts omitted; styled cells and cached formulas retained; notice cleared on file replacement

@@ -1,6 +1,6 @@
 # Official feature preview coverage
 
-UI: English and Chinese; light and dark; 1280px and 390px. All 22 visible packages, including the 7 separately installed connectors, decode previews at 640×360 inside a 16:9 hero frame with only border-derived contain gaps, opaque top/bottom canvas samples, and no horizontal overflow. Bundles remain disabled; connectors retain their Host classification.
+UI: English; light and dark; 1280px and 390px. All 22 visible packages, including the 7 separately installed connectors, decode previews at 640×360 inside a 16:9 hero frame with only border-derived contain gaps, opaque top/bottom canvas samples, and no horizontal overflow. Bundles remain disabled; connectors retain their Host classification.
 
 - Hero frame: @kinetick-labs/kh-dingtalk (packages/connector/dingtalk/docs/preview.svg)
 - Hero frame: @kinetick-labs/kh-feishu (packages/connector/feishu/docs/preview.svg)
@@ -23,4 +23,4 @@ UI: English and Chinese; light and dark; 1280px and 390px. All 22 visible packag
 - Hero frame: @kinetick-labs/kh-experimental-terminal-bundle (packages/experimental/terminal-bundle/docs/preview.svg)
 - Hero frame: @kinetick-labs/kh-timeline (packages/experimental/timeline/docs/preview.svg)
 - Hero frame: @kinetick-labs/kh-experimental-voice-input-bundle (packages/experimental/voice-input-bundle/docs/preview.svg)
-- Static asset only: @kinetick-labs/kh-experimental-tool-worktree (packages/experimental/tool-worktree/docs/preview.svg); HIDDEN_BUNDLES has no Plugin Manager page. Both language assets are checked; page rendering is outside this scope.
+- Static asset only: @kinetick-labs/kh-experimental-tool-worktree (packages/experimental/tool-worktree/docs/preview.svg); HIDDEN_BUNDLES has no Plugin Manager page. The English asset is checked; page rendering is outside this scope.

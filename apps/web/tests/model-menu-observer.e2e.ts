@@ -28,7 +28,7 @@ const PROVIDERS = [
     : { id: `${provider.prefix.toLowerCase()}-model-${index + 1}`, name: `${provider.prefix} Model ${index + 1}${index === 6 ? ' with a long name that exceeds the model card width' : ''}` }),
 }))
 const EXPECTED_GROUPS = [
-  { label: 'DeepSeek', rows: ['Kinetick-V4-Flash', 'Kinetick-V4-Flash-Vision-Exp'] },
+  { label: 'Kinetick', rows: ['Kinetick-V4-Flash', 'Kinetick-V4-Flash-Vision-Exp'] },
   ...PROVIDERS.map(provider => ({ label: provider.name, rows: provider.models.map(model => model.name) })),
 ]
 
@@ -160,7 +160,7 @@ describe.skipIf(webSnapshotMode() === 'record').each([
         : page.getByRole('textbox', { name: 'Filter options', exact: true })
       const open = async (): Promise<void> => {
         if (entry === 'button') {
-          await page.getByRole('button', { name: /^Choose models/ }).click()
+          await page.getByRole('button', { name: /^Select model/ }).click()
           await page.getByRole('menuitem', { name: /^Model/ }).click()
         } else {
           await page.getByRole('button', { name: 'Add files or run commands', exact: true }).click()
@@ -294,7 +294,7 @@ describe.skipIf(webSnapshotMode() === 'record').each([
     const cdp = await page.context().newCDPSession(page)
     try {
       await page.setViewportSize({ width: 402, height: 874 })
-      await page.getByRole('button', { name: /^Choose models/ }).click()
+      await page.getByRole('button', { name: /^Select model/ }).click()
       await page.getByRole('menuitem', { name: /^Model/ }).click()
       const panel = page.getByRole('group', { name: 'Model and reasoning effort', exact: true })
       for (const height of [874, 500]) {
@@ -352,7 +352,7 @@ describe.skipIf(webSnapshotMode() === 'record').each([
     const cdp = await page.context().newCDPSession(page)
     try {
       await page.setViewportSize({ width: 1440, height: 1000 })
-      const trigger = page.getByRole('button', { name: /^Choose models/ })
+      const trigger = page.getByRole('button', { name: /^Select model/ })
       await trigger.click()
       const menu = page.getByRole('menu', { name: 'Model and reasoning effort', exact: true })
       await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1.5 })
@@ -404,15 +404,15 @@ describe.skipIf(webSnapshotMode() === 'record').each([
       for (const { height, scrolls } of [{ height: 500, scrolls: false }, { height: 310, scrolls: true }]) {
         await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
         await page.setViewportSize({ width: 402, height })
-        await page.getByRole('button', { name: /^Choose models/ }).click()
-        await page.getByRole('menuitem', { name: /^Reasoning levels/ }).click()
+        await page.getByRole('button', { name: /^Select model/ }).click()
+        await page.getByRole('menuitem', { name: /^Effort/ }).click()
         const menu = page.getByRole('menu', { name: 'Model and reasoning effort', exact: true })
         // The model declares Off, so Off leads the levels and is its default: the
         // first pass leaves the selection without an effort, the second replaces max.
         await menu.getByRole('menuitemradio').first().click()
         await expect.poll(() => scaffold.ctx.agentDefaultModel.currentSelection()?.reasoningEffort ?? 'off').toBe('off')
-        await page.getByRole('button', { name: /^Choose models/ }).click()
-        await page.getByRole('menuitem', { name: /^Reasoning levels/ }).click()
+        await page.getByRole('button', { name: /^Select model/ }).click()
+        await page.getByRole('menuitem', { name: /^Effort/ }).click()
         const last = menu.getByRole('menuitemradio').last()
         await expect.poll(() => last.getAttribute('aria-checked')).toBe('false')
         await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2.5 })

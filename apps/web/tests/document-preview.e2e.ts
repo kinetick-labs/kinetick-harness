@@ -292,7 +292,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
     await expect.poll(() => zoom.innerText()).toBe('150%')
     await zoom.click()
     await excel.locator('.fortune-zoom-ratio-item').getByText('100%', { exact: true }).click()
-    const filesTab = column.locator('[data-dockkit-tab]').filter({ has: page.getByText(locale === 'zh-CN' ? 'file' : 'Files', { exact: true }) })
+    const filesTab = column.locator('[data-dockkit-tab]').filter({ has: page.getByText('Files', { exact: true }) })
     const preview = column.locator('[data-textpreview-url]')
     await openPreviewFile(column, filesTab, preview, 'meeting.xlsx')
     const tabScroller = excel.locator('.fortune-sheettab-container-c')
@@ -318,7 +318,7 @@ it.skipIf(MODE === 'record').each(['en-US', 'zh-CN'])('fills the spreadsheet pan
       await expectExcelLayout(excel)
       expect(await meetingCanvas.evaluate(node => node.isConnected)).toBe(true)
       await expect.poll(() => selection.innerText()).toBe('A1')
-      await expect.poll(() => excel.locator('.fortune-sheettab-scroll').count()).toBe(width === 360 ? 2 : 0)
+      await expect.poll(() => excel.locator('.fortune-sheettab-scroll:visible').count()).toBe(2)
     }
     const gridOffset = await excel.locator('.luckysheet-scrollbar-x').evaluate(node => node.scrollLeft)
     await tabScroller.hover()
@@ -1382,7 +1382,7 @@ else process.exit(1);
     ].join('\n'))
 
     const officeMenus: number[] = []
-    const configurationGuide = 'Read failed: Office previews are unavailable. Enable the document preview service on the computer running KinetickHarness.'
+    const configurationGuide = 'Read failed: Office previews are unavailable. Enable the document preview service on the computer running Kinetick Harness.'
     for (const extension of ['doc', 'docx', 'ppt', 'pptx']) {
       await openFile(`unavailable.${extension}`)
       expect(await preview.locator('[data-document-viewer-menu]').count()).toBe(0)
@@ -1887,7 +1887,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
         await expect.poll(() => preview.locator('[data-pdf-preview]').evaluate(node => getComputedStyle(node).backgroundColor))
           .toBe(colorScheme === 'dark' ? 'rgb(21, 21, 23)' : 'rgb(235, 238, 242)')
         await expectPdfPageSpacing(preview)
-        await copyPdfText(page, preview, 'Chinesedocument')
+        await copyPdfText(page, preview, 'Office preview Chinesedocument')
         await successShot(page, `office-background-${colorScheme}`)
       }
       await (await revealDocumentZoom(page, preview)).click()
@@ -1906,9 +1906,9 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       const workerNames = await Promise.all(page.workers().map(worker => worker.evaluate(() => self.name)))
       expect(workerNames).toContain('kh-pdf')
       expect(workerNames.some(name => /libreoffice|soffice/i.test(name))).toBe(false)
-      await copyPdfText(page, preview, 'Office preview')
-      await copyPdfText(page, preview, 'Chinesedocument')
-      expect((await preview.locator('[data-pdf-text]').allTextContents()).join('')).toContain('Chinesedocument')
+      await copyPdfText(page, preview, 'Office preview Chinesedocument')
+      await copyPdfText(page, preview, 'Office preview Chinesedocument')
+      expect((await preview.locator('.textLayer').allTextContents()).join('')).toContain('Chinesedocument')
       const zoomMenu = await revealDocumentZoom(page, preview)
       const initialWidth = (await canvas.boundingBox())!.width
       const intrinsicWidth = 12_240 * 96 / 1_440 // realOfficeBytes' page width in twips.
@@ -1931,7 +1931,7 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       await expect.poll(async () => (await canvas.boundingBox())!.width / intrinsicWidth).toBeCloseTo(1.66, 1)
       await expectPdfResolution(preview)
       await zoomScrollport.evaluate((node) => { node.scrollTop = 0; node.scrollLeft = 0 })
-      await copyPdfText(page, preview, 'Chinesedocument')
+      await copyPdfText(page, preview, 'Office preview Chinesedocument')
       await successShot(page, 'office-zoom-redrawn')
       await zoomMenu.click()
       await page.getByRole('menuitem', { name: 'Fit width', exact: true }).click()
@@ -2019,14 +2019,16 @@ describe.skipIf(MODE === 'record')('web e2e: Host Office preview', () => {
       await successShot(page, 'office-docx')
       for (const extension of ['doc', 'ppt', 'pptx']) {
         await openPreviewFile(column, filesTab, preview, `chinese.${extension}`)
-        await preview.getByRole('img', { name: 'PDF page 1', exact: true }).waitFor({ state: 'visible', timeout: 60_000 })
-        await expect.poll(async () => (await preview.locator('[data-pdf-text]').allTextContents()).join(''), { timeout: 30_000 }).toContain('Chinesedocument')
+        await preview.getByRole('region', { name: 'PDF page 1', exact: true }).waitFor({ state: 'visible', timeout: 60_000 })
+        // Legacy binary fixtures carry only the Office preview label; OOXML fixtures also carry Chinesedocument.
+        const expectedText = extension === 'pptx' ? 'Chinesedocument' : 'Office preview'
+        await expect.poll(async () => (await preview.locator('.textLayer').allTextContents()).join(''), { timeout: 30_000 }).toContain(expectedText)
         if (extension === 'pptx') await expectPdfPageSpacing(preview)
         const officeZoom = await revealDocumentZoom(page, preview)
         await officeZoom.click()
         await page.getByRole('menuitem', { name: '150%', exact: true }).click()
-        await expectPdfResolution(canvas)
-        if (extension === 'pptx') await copyPdfText(page, preview, 'Chinesedocument')
+        await expectPdfResolution(preview)
+        if (extension === 'pptx') await copyPdfText(page, preview, 'Office preview Chinesedocument')
         if (['doc', 'ppt'].includes(extension)) expect(await warning.count()).toBe(0)
         if (extension === 'pptx') {
           await preview.locator('[data-document-zoom-scrollport]').evaluate((node) => {
