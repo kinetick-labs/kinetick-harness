@@ -7,7 +7,7 @@ description: "Plugins declare message source kinds and other LLM map entries on 
 
 ## Change
 
-DSH packages now merge their `MessageSourceMap` entries into `@kinetick-labs/kh-llm/types`. They previously used `declare module '@kinetick-labs/kh-llm'`, which also loaded the Host-only `ctx.llm` and `ctx.attachments` declarations into browser code.
+Kinetick Harness packages now merge their `MessageSourceMap` entries into `@kinetick-labs/kh-llm/types`. They previously used `declare module '@kinetick-labs/kh-llm'`, which also loaded the Host-only `ctx.llm` and `ctx.attachments` declarations into browser code.
 
 TypeScript plugins that still merge into the package root are affected. When one compilation contains declarations for both module names, TypeScript can drop one group without reporting the merge. A dropped kind then fails with an error such as `Type '"my-plugin"' is not assignable to type 'MessageSource'`; whether this happens depends on file loading order.
 
@@ -29,4 +29,4 @@ This changes type checking only. Message contents, Session logs, and the package
    ```
 
 3. Update every declaration in the same change; do not keep both module names. Imports of functions such as `createUserMessage` from `@kinetick-labs/kh-llm` need no change in Host code.
-4. Type-check the plugin against the new DSH packages. Confirm that `createUserMessage` accepts `source: { kind: 'my-plugin' }` and rejects an undeclared kind.
+4. Type-check the plugin against the new Kinetick Harness packages. Confirm that `createUserMessage` accepts `source: { kind: 'my-plugin' }` and rejects an undeclared kind.

@@ -155,7 +155,7 @@ async function stylesheetNames(page: Page, ids: ReadonlySet<string>): Promise<Ma
     for (const [id, backendNodeId] of owners) {
       const { attributes = [] } = (await session.send('DOM.describeNode', { backendNodeId })).node
       const attribute = (name: string): string => attributes[attributes.indexOf(name) + 1] ?? ''
-      if (attributes.includes('data-path')) names.set(id, `${attribute('data-plugin').replace(/^@deepseek-ai\/kh-(client-)?/, '')}/${attribute('data-path')}`)
+      if (attributes.includes('data-path')) names.set(id, `${attribute('data-plugin').replace(/^@kinetick-labs\/kh-(client-)?/u, '')}/${attribute('data-path')}`)
     }
     return names
   } finally {

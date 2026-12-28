@@ -72,8 +72,8 @@ describe('a page with known elements', () => {
 
   it('distinguishes identical selectors in different component stylesheets', async () => {
     const { browser, page } = await open('')
-    await page.setContent(`<style data-plugin="ui-test" data-path="row.css">p:has(i) { color: red } .on p { color: blue }</style>
-      <style data-plugin="ui-test" data-path="row.css.extra">p:has(i) { color: green }</style><div id="outer"><p>x</p></div>`)
+    await page.setContent(`<style data-plugin="@kinetick-labs/kh-client-ui-test" data-path="row.css">p:has(i) { color: red } .on p { color: blue }</style>
+      <style data-plugin="@kinetick-labs/kh-client-ui-test" data-path="row.css.extra">p:has(i) { color: green }</style><div id="outer"><p>x</p></div>`)
     const work = await observe(browser, page, { stylesheets: ['ui-test/row.css'] }, [], () => page.evaluate(turnOn))
     expect([...work.rules.keys()]).toEqual(['ui-test/row.css.extra p:has(i)'])
   })
