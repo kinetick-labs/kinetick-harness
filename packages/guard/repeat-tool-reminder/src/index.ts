@@ -11,7 +11,7 @@ import z from '@deepseek-ai/schemastery'
 import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'repeat-tool-reminder': { kind: 'repeat-tool-reminder' } & ContextFormed
   }

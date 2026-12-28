@@ -1,7 +1,7 @@
 /** Shared trajectory record data and formatting contracts. */
 
 import type { HTMLAttributes } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type {
   ConversationPromptSnapshot, EffectiveSystemSection, SystemMessageSections,
 } from '@kinetick-labs/kh-client-ui-conversation/client'

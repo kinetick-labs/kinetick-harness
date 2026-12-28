@@ -170,7 +170,7 @@ export interface SkillInvocationSource {
   readonly form: 'instructions'
 }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /** A user-explicit skill invocation injected by the host. */
     'skill-invocation': SkillInvocationSource

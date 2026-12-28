@@ -10,7 +10,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import { type MessageId, type ToolCallId, createMessage, createDeveloperMessage, createSystemMessage, createToolResultMessage, createUserMessage, freezeMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed, MessageSource } from '@kinetick-labs/kh-llm'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'watcher': { kind: 'watcher' } & ContextFormed

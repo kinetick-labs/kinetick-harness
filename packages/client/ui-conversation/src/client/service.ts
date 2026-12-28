@@ -18,7 +18,7 @@ import type {
 } from '@kinetick-labs/kh-api-session-controller/client'
 import type {} from '@kinetick-labs/kh-client-file-upload/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import type { FileAttachmentRef, ImageMediaType } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageMediaType } from '@kinetick-labs/kh-attachment/types'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { ObservableSnapshot, SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type {

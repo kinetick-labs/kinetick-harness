@@ -2,8 +2,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { describe, expect, it, vi } from 'vitest'
 import type { AttachmentId, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import { brandString } from '@kinetick-labs/kh-brand'
-import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { LlmAttemptId, StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type {
   AssistantLiveChunkEvent, SessionEventLike, SessionEventLikeEntry,
   SessionLiveEventEntry, SessionTransientEventEntry,

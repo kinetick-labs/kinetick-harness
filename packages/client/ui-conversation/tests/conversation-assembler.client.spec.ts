@@ -3,8 +3,7 @@ import type {
   SessionEventLike, SessionEventLikeEntry, SessionLiveEventEntry,
 } from '@kinetick-labs/kh-api-session-controller/client'
 import { brandString } from '@kinetick-labs/kh-brand'
-import type { LlmAttemptId, ToolCallId } from '@kinetick-labs/kh-llm/types'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { LlmAttemptId, ToolCallId, StreamChunk } from '@kinetick-labs/kh-llm/types'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import { ConversationLocationIndex, ConversationNodeAssembler as RuntimeConversationNodeAssembler } from '@kinetick-labs/kh-client-ui-conversation/client'

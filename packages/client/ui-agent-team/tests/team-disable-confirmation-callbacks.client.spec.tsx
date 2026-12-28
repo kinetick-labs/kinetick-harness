@@ -3,7 +3,7 @@
 import type { ComponentProps } from 'react'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import type { Button } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { TeamDisableConfirmation, type TeamDisableConfirmationProps } from '../src/client/TeamDisableConfirmation.tsx'

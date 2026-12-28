@@ -1,7 +1,7 @@
 /** Inbox projection delivery and queue-operation transport. */
 
 import { describe, expect, onTestFinished } from 'vitest'
-import { createUserMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage } from '@kinetick-labs/kh-llm/src/message.ts'
 import type { InboxState } from '@kinetick-labs/kh-agent/types'
 import type { SessionControlFrame } from '@kinetick-labs/kh-api-session-controller/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'

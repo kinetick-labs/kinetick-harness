@@ -15,7 +15,7 @@ import * as RepeatToolGuard from '@kinetick-labs/kh-repeat-tool-reminder'
 import type { Config } from '@kinetick-labs/kh-repeat-tool-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

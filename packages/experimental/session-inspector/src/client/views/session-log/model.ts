@@ -3,7 +3,7 @@
 import type { SessionEventSource, SessionEventWindow, SessionEventLikeEntry } from '@kinetick-labs/kh-api-session-controller/client'
 import { createSnapshotStore, type ObservableSnapshot, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import { expandAssistantStream, type AssistantStreamRecord, type TimedStreamChunk } from '@kinetick-labs/kh-llm/assistant-stream'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { InspectorRecord, InspectorRow } from '../table-model.ts'
 import { AssistantLogStream } from './stream.ts'

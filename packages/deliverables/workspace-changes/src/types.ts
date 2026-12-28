@@ -106,10 +106,3 @@ declare module '@kinetick-labs/kh-session/types' {
     'workspace/changes': { turn: number }
   }
 }
-
-declare module '@deepseek-ai/cordis' {
-  interface Context {
-    /** Per-turn changed-file summaries and comparisons of live Sessions. */
-    workspaceChanges: WorkspaceChanges
-  }
-}

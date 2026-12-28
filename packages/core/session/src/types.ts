@@ -13,7 +13,7 @@ import type {
   ToolResultMessage,
   ToolSchema,
   UserMessage,
-} from '@kinetick-labs/kh-llm'
+} from '@kinetick-labs/kh-llm/types'
 import type { TypertResource } from '@kinetick-labs/kh-typert-protocol'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import './retired-events.ts'

@@ -4,7 +4,7 @@ import { act, cleanup, createEvent, fireEvent, render, screen } from '@testing-l
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import { bindSnapshotSelector } from '@kinetick-labs/kh-client-test-runtime'
-import type { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { ExecHostMark, type ExecHostMarkProps } from '../src/client/ExecHostMark.tsx'
 import type { ExecHostListStatus } from '../src/client/hosts.ts'
 import { en, type ExecHostLocaleKey } from '../src/client/locales.ts'

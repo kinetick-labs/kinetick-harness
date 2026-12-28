@@ -29,7 +29,7 @@ export interface PluginReferenceSource {
   readonly packages: readonly { readonly packageName: string; readonly label: string }[]
 }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'plugin-reference': PluginReferenceSource
   }

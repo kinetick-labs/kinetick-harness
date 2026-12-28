@@ -33,7 +33,7 @@ import * as ToolFsSearch from '@kinetick-labs/kh-tool-fs-search'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { buildGlobCommand, buildGrepCommand, formatGrepMatches, parseGrepMatches, presentGlobCall, presentGlobResult, presentGrepCall, presentGrepResult, previewLine, resolveRgPath, runRipgrep, sampleAcrossTopLevel, toWorkdirRelative } from '@kinetick-labs/kh-tool-fs-search'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

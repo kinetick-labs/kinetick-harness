@@ -13,7 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, vi } from 'vitest'
-import { bootInjections, orderByModuleGraph } from '@kinetick-labs/kh-client-modules'
+import { bootInjections, orderByModuleGraph } from '@kinetick-labs/kh-client-modules/src/boot-graph.ts'
 import type { ClientModuleLoaderTarget, WebBootEntry, WebBootGraph } from '@kinetick-labs/kh-client-modules/client'
 import type { RemoteMock } from '@kinetick-labs/kh-remote-mock'
 import { AppWebEntry } from '@kinetick-labs/kh-client-web'
@@ -239,7 +239,7 @@ export function installAssembledBootEnv(): void {
     // locale setting, so pinning the navigator selects English.
     Object.defineProperty(navigator, 'languages', { value: ['en-US'], configurable: true })
     Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true })
-    document.title = 'KinetickHarness'
+    document.title = 'Kinetick Harness'
     vi.stubGlobal('ResizeObserver', ResizeObserverStub)
     if (typeof window.matchMedia !== 'function') {
       vi.stubGlobal('matchMedia', (media: string): MediaQueryList => Object.assign(new EventTarget(), {

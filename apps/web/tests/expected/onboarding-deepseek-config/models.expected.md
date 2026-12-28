@@ -55,4 +55,4 @@
     - paragraph: Auxiliary models handle tasks like naming conversations and running automatic reviews. To choose a model for one task, open its plugin settings.
     - text: Default auxiliary model
     - button "Default auxiliary model": Automatic
-    - button "Default auxiliary model · Reasoning levels": Default
+    - button "Default auxiliary model · Reasoning levels" [disabled]: Default

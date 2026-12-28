@@ -1,4 +1,4 @@
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'agent-message': { readonly kind: 'agent-message' }
   }
@@ -21,7 +21,7 @@ import type {
   TokenUsage,
   ToolResultMessage,
   UserMessage,
-} from '@kinetick-labs/kh-llm'
+} from '@kinetick-labs/kh-llm/types'
 import type { RetryId } from '@kinetick-labs/kh-llm-retry/types'
 import { type SessionId, SessionSeq, type SessionEventMap, type SessionEventType } from '@kinetick-labs/kh-session/types'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'

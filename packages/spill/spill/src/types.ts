@@ -7,8 +7,8 @@
  */
 
 import type { Branded } from '@kinetick-labs/kh-brand'
-import type { ToolCallId } from '@kinetick-labs/kh-llm'
-import type { SessionId } from '@kinetick-labs/kh-session'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 
 /**
  * Opaque model-facing handle for one spilled artifact. A local backend may use a

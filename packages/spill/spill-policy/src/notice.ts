@@ -1,6 +1,6 @@
 /** Browser-safe formatting and recognition of persisted spill-policy notices. */
 import { describeOmitted, type Omitted } from '@kinetick-labs/kh-output-retention'
-import type { SpillRef } from '@kinetick-labs/kh-spill'
+import type { SpillRef } from '@kinetick-labs/kh-spill/types'
 
 const OPEN = '('
 const CLOSE = ')'

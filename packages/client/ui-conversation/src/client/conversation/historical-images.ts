@@ -1,6 +1,6 @@
 /** Session-scoped durable image URL cache shared by Conversation targets. */
 import type { Context } from '@deepseek-ai/cordis'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { ISessions, SessionBinding } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { bytesToBase64 } from '@kinetick-labs/kh-util-crypto'

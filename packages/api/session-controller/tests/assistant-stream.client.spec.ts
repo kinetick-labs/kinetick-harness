@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
-import { type LlmAttemptId, createAssistantMessage } from '@kinetick-labs/kh-llm'
-import { SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session'
+import { createAssistantMessage } from '@kinetick-labs/kh-llm/src/message.ts'
+import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
+import { SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session/types'
 import type {
   SessionAssistantStreamBaseline,
   SessionAssistantStreamFrame,

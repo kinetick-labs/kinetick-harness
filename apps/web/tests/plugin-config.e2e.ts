@@ -60,6 +60,7 @@ describe('web e2e: plugin configuration pages', () => {
    * dialog a previous scenario left open and leaves whatever page it opened.
    */
   async function openPlugins(): Promise<Locator> {
+    await page.reload({ waitUntil: 'load' })
     if (await page.getByRole('dialog', { name: 'Settings' }).count() > 0) {
       await page.keyboard.press('Escape')
       await expect.poll(() => page.getByRole('dialog', { name: 'Settings' }).count(), { timeout: 5_000 }).toBe(0)
@@ -70,7 +71,7 @@ describe('web e2e: plugin configuration pages', () => {
     while (await panel.getByRole('button', { name: /^Back/ }).count() > 0) {
       await panel.getByRole('button', { name: /^Back/ }).first().click()
     }
-    await panel.getByRole('heading', { name: 'Built-in plugin settings', exact: true }).waitFor({ timeout: 20_000 })
+    await panel.getByRole('button', { name: 'Subagent', exact: true }).waitFor({ timeout: 20_000 })
     return panel
   }
 
@@ -91,28 +92,29 @@ describe('web e2e: plugin configuration pages', () => {
 
     // Every page the shipped web composition exposes: the shell executor, the
     // agent loop, subagent selection, and the Kinetick search provider.
-    await panel.getByRole('button', { name: 'View Web search and fetch', exact: true }).waitFor({ timeout: 20_000 })
-    const basic = panel.locator('[data-plugin-group="basic"]')
+    await panel.getByRole('button', { name: 'Web search and fetch', exact: true }).waitFor({ timeout: 20_000 })
+    const basic = panel.locator('[data-mine-group="builtin"]')
     expect(await basic.locator('[data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
     expect(await basic.locator('[data-plugin-item]').evaluateAll(rows => rows.map(row => row.getAttribute('data-plugin-item'))))
       .toEqual(['subagent', 'web-search', 'agent-loop', 'shell', ...cuaSupported ? ['ui-cua'] : []])
     for (const title of ['Subagent', 'Web search and fetch', 'Agent loop', 'Shell']) {
-      expect(await basic.getByRole('button', { name: `View ${title}`, exact: true }).count()).toBe(1)
+      expect(await basic.getByRole('button', { name: title, exact: true }).count()).toBe(1)
     }
     // A card carries the one-liner; the fields wait for the page.
-    expect(await basic.getByText('Limit how long each command may run and how much it may output.', { exact: true }).count()).toBe(1)
+    await panel.getByRole('button', { name: 'Shell', exact: true }).click()
+    await panel.getByText('Limit how long each command may run and how much it may output.', { exact: true }).waitFor()
+    await openPlugins()
     expect(await panel.getByLabel('Command timeout (ms)').count()).toBe(0)
 
-    const extensions = panel.locator('[data-plugin-group="extensions"]')
-    const more = panel.getByRole('button', { name: 'More', exact: true })
-    const expand = panel.locator('[data-mine-group="experimental"] button[aria-expanded]')
-    expect(await extensions.getByRole('heading', { name: 'Experimental plugins', exact: true }).count()).toBe(1)
-    expect(await extensions.getByRole('button', { name: 'More', exact: true }).textContent()).toBe('More')
-    expect(await extensions.getByRole('list').isVisible()).toBe(true)
+    const extensions = panel.locator('[data-mine-group="experimental"]')
+    const more = panel.getByRole('button', { name: /^Show \d+ more$/ })
+    expect(await extensions.getByRole('heading', { name: 'Experimental', exact: true }).count()).toBe(1)
+    expect(await extensions.getByRole('button', { name: /^Show \d+ more$/ }).textContent()).toMatch(/^Show \d+ more$/)
+    expect(await extensions.locator('[data-plugin-package]').first().isVisible()).toBe(true)
     expect(await panel.locator('[data-plugin-group="more"]').count()).toBe(0)
     await more.focus()
     await page.keyboard.press('Enter')
-    await panel.getByRole('heading', { name: 'Experimental plugins', exact: true, level: 1 }).waitFor()
+    await expect.poll(() => more.getAttribute('aria-expanded')).toBe('true')
     // The More list omits desktop-only bundles in Web and shipped bundles whose own rows do not run (the
     // visibility rule lives in ui-plugin-manager), so it holds fewer cards than the installed optional-bundle list.
     const bundles = await scaffold.ctx.pluginManager.listBundles()
@@ -121,23 +123,23 @@ describe('web e2e: plugin configuration pages', () => {
         && !DESKTOP_ONLY_BUNDLES.has(bundle.name)
         && bundle.name !== '@kinetick-labs/kh-experimental-liveshare'
         && bundle.official && (bundle.listedByDefault !== false || bundle.enabled || bundle.installed)).length)
-    expect(await basic.count()).toBe(0)
-    expect(await extensions.count()).toBe(0)
+    expect(await basic.count()).toBe(1)
+    expect(await extensions.count()).toBe(1)
     expect(await panel.locator('[data-plugin-group="bundles"]').count()).toBe(0)
-    await panel.getByRole('button', { name: 'View Developer tools', exact: true }).click()
+    await panel.getByRole('button', { name: 'Developer tools', exact: true }).click()
     await panel.locator('[data-plugin-detail]').waitFor()
-    await panel.getByRole('button', { name: 'Back to Experimental plugins', exact: true }).click()
-    await panel.getByRole('heading', { name: 'Experimental plugins', exact: true, level: 1 }).waitFor()
-    await panel.getByRole('button', { name: 'Back to plugins', exact: true }).focus()
-    await page.keyboard.press('Space')
-    expect(await expand.getAttribute('aria-expanded')).toBe('false')
+    await openPlugins()
+    await panel.getByRole('heading', { name: 'Experimental', exact: true }).waitFor()
+    await more.focus()
+    await more.press('Space')
+    expect(await more.getAttribute('aria-expanded')).toBe('false')
     expect(await extensions.locator('[data-plugin-package]').first().isVisible()).toBe(true)
-    await expand.click()
-    expect(await expand.getAttribute('aria-expanded')).toBe('true')
+    await more.click()
+    expect(await more.getAttribute('aria-expanded')).toBe('true')
     await page.reload({ waitUntil: 'load' })
     await openPlugins()
     expect(await extensions.locator('[data-plugin-package]').first().isVisible()).toBe(true)
-    expect(await expand.getAttribute('aria-expanded')).toBe('false')
+    expect(await more.getAttribute('aria-expanded')).toBe('false')
 
     const snapshot = await captureStableAria(page, '[data-plugin-panel]', scaffold.workspaceCwd)
     await compareOrRefreshGolden(OFFICIAL_EXPECTED, snapshot, MODE)
@@ -327,7 +329,7 @@ describe('web e2e: plugin configuration pages', () => {
     await panel.getByRole('button', { name: 'About the Subagent parallelism limit', exact: true }).click()
     const capacityRules = panel.getByRole('region', { name: 'About the Subagent parallelism limit', exact: true })
     expect(await capacityRules.getByText('Total live Subagents under the same main Agent, across all recursion levels. The main Agent is excluded. New start requests are rejected when the limit is reached.', { exact: true }).count()).toBe(1)
-    await panel.getByRole('button', { name: 'Back to plugins', exact: true }).click()
+    await openPlugins()
     await openPage(panel, 'Subagent')
     expect(await depth.inputValue()).toBe('1')
   })
@@ -414,8 +416,8 @@ describe('web e2e: plugin configuration pages', () => {
     await timeout.waitFor({ timeout: 10_000 })
 
     await timeout.fill('7000')
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
-    await panel.getByRole('heading', { name: 'Built-in plugin settings', exact: true }).waitFor({ timeout: 10_000 })
+    await openPlugins()
+    await panel.getByRole('heading', { name: 'Built-in', exact: true }).waitFor({ timeout: 10_000 })
     await openPage(panel, 'Shell')
 
     await expect.poll(() => panel.getByLabel('Command timeout (ms)').inputValue(), { timeout: 5_000 }).toBe('12000')
@@ -517,7 +519,7 @@ describe('web e2e: plugin configuration pages', () => {
     await bundlePage.waitFor({ timeout: 10_000 })
 
     // An official plugin's page is another subject; the fixture's entries render nothing for it.
-    await panel.getByRole('button', { name: 'Back to plugins' }).click()
+    await openPlugins()
     await openPage(panel, 'Shell')
     const itemPage = panel.locator('[data-plugin-item-detail]')
     expect(await itemPage.locator('[data-live-action], [data-live-badge], [data-live-section]').count()).toBe(0)

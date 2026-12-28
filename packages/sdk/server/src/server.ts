@@ -51,7 +51,7 @@ import type {
   SubagentStartedNotification,
 } from '@kinetick-labs/kh-sdk-protocol'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /** SDK prompt with its canonical user time zone, when one was reported or sampled. */
     'sdk-user': { kind: 'user'; clientTimeZone?: string }

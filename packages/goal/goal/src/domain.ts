@@ -52,7 +52,7 @@ export interface GoalMessageSource {
   readonly round: number
 }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     goal: GoalMessageSource
   }

@@ -4,7 +4,7 @@ import type {
   ConversationLocation, ConversationNodeDefinition,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {} from '@kinetick-labs/kh-compaction/types'
-import type {} from '@kinetick-labs/kh-tools'
+import type {} from '@kinetick-labs/kh-tools/types'
 
 import type {} from '@kinetick-labs/kh-user-approval/types'
 import type { SessionEventMap } from '@kinetick-labs/kh-session/types'

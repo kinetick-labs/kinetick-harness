@@ -1,7 +1,7 @@
 /** Original log coordinates submitted for target-owned Chat reveal. */
 
 import type { SessionEventLike } from '@kinetick-labs/kh-api-session-controller/client'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type { InspectorChatTarget } from '../objects.ts'
 
 /** Original owning event and, for an Assistant child row, its selected stream chunk. */

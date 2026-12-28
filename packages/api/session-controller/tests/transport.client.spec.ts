@@ -3,7 +3,7 @@ import { RemoteStream, RemoteStreamCarrierError, type RemoteStreamOptions } from
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'
 import { streamHandle } from '@kinetick-labs/kh-remote-mock'
 import { brandString } from '@kinetick-labs/kh-brand'
-import type { LlmAttemptId } from '@kinetick-labs/kh-llm'
+import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
 import { SESSION_FORMAT_VERSION } from '@kinetick-labs/kh-session/types'
 import type { RemoteResult, RemoteStreamHandle } from '@kinetick-labs/kh-typert-protocol'
 import { createSessionControlStream, SessionEventStream, type SessionJournalChange, type SessionRemote } from '../src/client/index.ts'

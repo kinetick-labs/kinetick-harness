@@ -34,7 +34,7 @@ import type { SessionEvent, SessionEventMap } from '@kinetick-labs/kh-session'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 import SessionProjections from '@kinetick-labs/kh-session-projection'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'order-probe': { kind: 'order-probe' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

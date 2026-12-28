@@ -12,7 +12,7 @@ import { toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts
 import { errorResponse, makeBridgeHarness, maxTokensResponse, textResponse, type BridgeHarness } from './harness.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

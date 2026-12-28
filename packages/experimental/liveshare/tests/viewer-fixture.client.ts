@@ -11,22 +11,28 @@
 import { createAssistantMessage, createSystemMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm/message'
 import { brandString } from '@kinetick-labs/kh-brand'
 import type { RemoteAccessFrame, RemoteAccessGrant } from '@kinetick-labs/kh-api-remote-access/client'
-import type { MessageId, ReasoningEffortId, ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type {
   AssistantMessage,
   ContentBlock,
+  MessageId,
   MessageSource,
+  ReasoningEffortId,
   StreamChunk,
   TokenUsage,
+  ToolCallId,
   ToolResultMessage,
   UserMessage,
-} from '@kinetick-labs/kh-llm'
+} from '@kinetick-labs/kh-llm/types'
 import type { LlmAttemptId } from '@kinetick-labs/kh-llm/types'
-import { AssistantStreamAccumulator, expandAssistantStream, type AssistantStreamRecord } from '@kinetick-labs/kh-llm/assistant-stream'
-import type { AttachmentIdType, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import {
+  AssistantStreamAccumulator,
+  expandAssistantStream,
+  type AssistantStreamRecord,
+} from '@kinetick-labs/kh-llm/assistant-stream'
+import type { AttachmentId, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { RetryId } from '@kinetick-labs/kh-llm-retry/types'
 import type { SessionTitleEventData, SessionTitleProviderId } from '@kinetick-labs/kh-session-title/types'
-import type {} from '@kinetick-labs/kh-agent'
+import type {} from '@kinetick-labs/kh-agent/types'
 import type {} from '@kinetick-labs/kh-tool-present/types'
 import type {
   SessionEvent,
@@ -44,13 +50,12 @@ import type { CommandDefinitionId, CommandId, CommandDescriptor, CommandExecutio
 import type { CredentialInfo } from '@kinetick-labs/kh-credentials/types'
 import type { DirectoryListing as FixtureDirectoryListing } from '@kinetick-labs/kh-host-directory-picker/types'
 import type { SettingsDescribeValue, SettingsNamespaceView } from '@kinetick-labs/kh-settings/types'
-import { deriveEventMessage } from '@kinetick-labs/kh-session/types'
-import { foldSurface } from '@kinetick-labs/kh-session-store'
+import { deriveEventMessage, isAppendSurfaceEvent } from '@kinetick-labs/kh-session/types'
 import type {
   ClientConnectionRpc, ConnectionRpcFailure, ConnectionRpcResult, RpcResult,
 } from '@kinetick-labs/kh-client-connection/client'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /** Fixture-authored context injection, namespaced as the v3-to-v4 migration names external producers. */
     'plugin:fixture': { kind: 'plugin:fixture' }
@@ -820,7 +825,7 @@ function sid(id: string): SessionId {
 
 const FIXTURE_IMAGE_DATA = 'iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAYAAAA/xl1SAAAAvklEQVR42u3SMQ0AAAjAMIyhELM4AAe8PD1qYFlk9cCXEAEDYkAwIAYEA2JAMCAGBANiQDAgBgQDYkAwIAYEA2JAMCAGBANiQDAgBgQDYkAwIAYEA2JAMCAGxIBCYEAMCAbEgGBADAgGxIBgQAwIBsSAYEAMCAbEgGBADAgGxIBgQAwIBsSAYEAMCAbEgGBADAgGxIAYEAyIAcGAGBAMiAHBgBgQDIgBwYAYEAyIAcGAGBAMiAHBgBgQDIgB4bYWLb6pnOb1xAAAAABJRU5ErkJggg=='
 const FIXTURE_IMAGE_REF: ImageAttachmentRef = {
-  attachmentId: 'fixture:image' as AttachmentIdType,
+  attachmentId: 'fixture:image' as AttachmentId,
   mediaType: 'image/png',
   bytes: 247,
   width: 160,
@@ -1456,6 +1461,7 @@ function estimateFixtureContent(blocks: readonly ContentBlock[]): number {
  * Fixture parallel of token-meter's heuristic context-composition projection.
  * The system prompt is the system-role surface node; it prices as text plus
  * role framing with no block overhead and stays out of the message figure.
+ * Every fixture message enters by append, so append events are the whole surface.
  */
 function contextBreakdownOf(log: readonly SessionEvent[]): FixtureContextBreakdownProjection {
   const headerEvent = log.findLast(event => event.type === 'request/header')
@@ -1464,9 +1470,8 @@ function contextBreakdownOf(log: readonly SessionEvent[]): FixtureContextBreakdo
     : headerEvent.data.header
   let systemTokens = 0
   let messageTokens = 0
-  for (const seq of foldSurface(log).nodes) {
-    const event = log[seq]
-    if (event === undefined) continue
+  for (const event of log) {
+    if (!isAppendSurfaceEvent(event)) continue
     const message = deriveEventMessage(event)
     if (message === null) continue
     if (message.role === 'system') {
@@ -3239,9 +3244,8 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
       const query = searchTokenSpans(request.query).tokens.map(token => token.value)
       const matches = sessions.flatMap((summary) => {
         const log = logs.get(summary.sessionId) ?? []
-        const current = new Set(foldSurface(log).nodes)
         const best = log.flatMap((event): FixtureSearchCandidate[] => {
-          if (!current.has(event.seq)) return []
+          if (!isAppendSurfaceEvent(event)) return []
           const eventText = searchEventText(event)
           const document = searchTokenSpans(eventText)
           const match = phraseMatch(document.tokens, query)
@@ -3486,7 +3490,7 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
       const durable: ContentBlock[] = content.map((block) => {
         if (block.type === 'text') return block
         const attachment: ImageAttachmentRef = {
-          attachmentId: `fixture:${randomUuid()}` as AttachmentIdType,
+          attachmentId: `fixture:${randomUuid()}` as AttachmentId,
           mediaType: block.mediaType,
           bytes: Math.max(
             1,

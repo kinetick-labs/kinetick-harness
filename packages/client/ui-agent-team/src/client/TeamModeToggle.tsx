@@ -5,7 +5,7 @@ import { IconChevronRightOutlineRegular, Switch } from '@kinetick-labs/kh-client
 import type { PropsLocale, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type {} from '@kinetick-labs/kh-client-ui-model-selection/client'
 import type {} from '@kinetick-labs/kh-agent-team/client'
-import type {} from '@kinetick-labs/kh-agent'
+import type {} from '@kinetick-labs/kh-agent/types'
 import type { NS } from './locales.ts'
 import css from './TeamModeToggle.module.css'
 

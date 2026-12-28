@@ -12,7 +12,7 @@ import * as latestReminder from '@kinetick-labs/kh-latest-reminder'
 import type { Config } from '@kinetick-labs/kh-latest-reminder'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'latest-reminder-test': { kind: 'latest-reminder-test' }
   }

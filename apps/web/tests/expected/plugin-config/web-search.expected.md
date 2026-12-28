@@ -1,4 +1,27 @@
-- button "Back to plugins": Plugins
+- heading "Plugins" [level=1]
+- button "Refresh"
+- group "Add plugin":
+  - button "Add plugin"
+  - button "Choose how to add a plugin"
+- navigation "Plugin navigation":
+  - searchbox "Search plugin names"
+  - heading "Installed" [level=2]
+  - button "@fixture/live-client"
+  - button "kh-web-scaffold-defaults"
+  - heading "Built-in" [level=2]
+  - button "Subagent"
+  - button "Web search and fetch"
+  - button "Agent loop"
+  - button "Shell"
+  - heading "Experimental" [level=2]
+  - button "Voice input"
+  - button "Read aloud"
+  - button "Custom plugin indexes"
+  - button "Auto authorization review"
+  - button "Change requests & worktrees"
+  - button "Connectors"
+  - button "Show 9 more"
+- separator "Resize plugin sidebar"
 - heading "Web search and fetch" [level=3]
 - paragraph: Choose the providers web search and web fetch use.
 - region "Web search provider":

@@ -32,8 +32,34 @@ import type {
   TypertRemoteEventOutcome,
   TypertRemoteEventSource,
 } from './types.ts'
-import { RemoteStreamMuxServer } from './stream-server.ts'
-import { REMOTE_EVENT_STREAM_ENDPOINT, REMOTE_EVENT_STREAM_READY, REMOTE_EVENT_RESULT_ENDPOINT, REMOTE_STREAM_MUX_PATH, isRemoteEventAgentId, parseRemoteEventResult, projectRemoteEventRequest, restoreRemoteEventRejection, type RemoteEventCancellationFrame, type RemoteEventClientId, type RemoteEventEmitFrame, type RemoteEventHostInfo, type RemoteEventId, type RemoteEventInvocationFrame, type RemoteEventReadyFrame, type RemoteStreamFailure } from './stream-protocol.ts'
+
+declare module '@deepseek-ai/cordis' {
+  interface Context {
+    /** Host dispatcher for Typert Remote calls. */
+    typertGateway: TypertGateway
+  }
+}
+import {
+  RemoteStreamMuxServer,
+} from './stream-server.ts'
+import {
+  REMOTE_EVENT_STREAM_ENDPOINT,
+  REMOTE_EVENT_STREAM_READY,
+  REMOTE_EVENT_RESULT_ENDPOINT,
+  REMOTE_STREAM_MUX_PATH,
+  isRemoteEventAgentId,
+  parseRemoteEventResult,
+  projectRemoteEventRequest,
+  restoreRemoteEventRejection,
+  type RemoteEventCancellationFrame,
+  type RemoteEventClientId,
+  type RemoteEventEmitFrame,
+  type RemoteEventHostInfo,
+  type RemoteEventId,
+  type RemoteEventInvocationFrame,
+  type RemoteEventReadyFrame,
+  type RemoteStreamFailure,
+} from './stream-protocol.ts'
 
 export type {
   InvokeRemoteRequest,

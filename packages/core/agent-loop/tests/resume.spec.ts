@@ -26,7 +26,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { createTestAgent, createDetachedSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'tool-bash': { kind: 'tool-bash' } & ContextFormed
   }

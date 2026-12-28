@@ -22,7 +22,7 @@ import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-
 import * as timeContext from '@kinetick-labs/kh-time-context'
 import type { Config } from '@kinetick-labs/kh-time-context'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'compaction-basic': { kind: 'compaction-basic' } & ContextFormed
     'time-context-test': { kind: 'time-context-test' } & ContextFormed

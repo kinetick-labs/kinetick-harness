@@ -3,7 +3,7 @@ import type {
   ConversationLocation, ConversationNodeContext, ConversationNodeDefinition, TurnLocation,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
 import type {} from '@kinetick-labs/kh-llm-retry/types'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/client'
 import { hasAssistantReplyContent } from '../contract/assistant-content.ts'
 import type { AssistantChatData, ChatNode, FinalAssistantChatData } from '../contract/chat-nodes.ts'

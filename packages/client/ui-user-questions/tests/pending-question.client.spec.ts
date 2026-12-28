@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { brandString } from '@kinetick-labs/kh-brand'
-import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { createWaterfallRequest, PendingQuestion } from '../src/client/contract/slots.ts'
 
 const SID = 's1' as SessionId

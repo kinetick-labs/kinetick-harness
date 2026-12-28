@@ -5,7 +5,7 @@
 import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import type { ContentBlock } from '@kinetick-labs/kh-llm/types'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { LlmRetryEventData } from '@kinetick-labs/kh-llm-retry/types'
 import type { TodoItem } from '@kinetick-labs/kh-tool-todo/client'
 import type { ContextProducerView, KnownContextForm } from './context-producer.ts'

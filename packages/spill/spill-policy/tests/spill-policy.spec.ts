@@ -38,7 +38,7 @@ import SandboxPolicy from '@kinetick-labs/kh-sandbox-policy'
 import PersistedSessionDataService from '@kinetick-labs/kh-session-data-persisted'
 import SessionProjections from '@kinetick-labs/kh-session-projection'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

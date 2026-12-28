@@ -4,7 +4,7 @@ import type {
   ConversationMatch, ConversationNodeContext, ConversationNodeDefinition,
   RequestView,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { StreamChunk } from '@kinetick-labs/kh-llm/types'
 import { assistantStreamFirstTokenTime } from '@kinetick-labs/kh-llm/assistant-stream'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import { trajectoryNode } from './trajectory-definition-common.ts'

@@ -20,7 +20,7 @@ import type { CheckpointRows, DecodedSessionLog } from '@kinetick-labs/kh-agent-
 import { contextBreakdownProjectionDefinition } from '../src/breakdown-projection.ts'
 import { estimateContent, estimateMessage, estimateSystemMessage, estimateToolsTokens } from '../src/estimate.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

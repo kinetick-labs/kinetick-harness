@@ -20,7 +20,7 @@ import type { ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import { goalToolTurnProjectionDefinition } from '@kinetick-labs/kh-tool-goal/src/projection.ts'
 import type { GoalToolTurnState } from '@kinetick-labs/kh-tool-goal/src/projection.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

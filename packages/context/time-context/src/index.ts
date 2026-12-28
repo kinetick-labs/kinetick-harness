@@ -11,7 +11,7 @@ import { z as zod } from 'zod'
 import type { PreStepDecision } from '@kinetick-labs/kh-agent'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'time-context': { kind: 'time-context' } & ContextFormed
   }

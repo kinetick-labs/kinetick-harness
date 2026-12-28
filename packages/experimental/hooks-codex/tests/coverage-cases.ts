@@ -18,7 +18,7 @@ import LocalSubprocessRuntime from '@kinetick-labs/kh-subprocess-local'
 import * as HooksCodex from '@kinetick-labs/kh-hooks-codex'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'policy': { kind: 'policy' } & ContextFormed
   }

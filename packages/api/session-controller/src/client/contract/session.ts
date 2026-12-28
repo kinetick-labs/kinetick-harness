@@ -7,7 +7,7 @@
  * must stub); implementation-internal wire-frame dispatch stays on the class,
  * invisible out here.
  */
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import type { SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { RemoteResult } from '@kinetick-labs/kh-typert-protocol'

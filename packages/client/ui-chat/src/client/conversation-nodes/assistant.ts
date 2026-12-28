@@ -3,7 +3,7 @@ import type {
   AssistantBlock, ConversationLocation, ConversationMatch,
   ConversationNodeContext, ConversationNodeDefinition,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import type { StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type {} from '@kinetick-labs/kh-llm-retry/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import type { AssistantChatData } from '../contract/chat-nodes.ts'

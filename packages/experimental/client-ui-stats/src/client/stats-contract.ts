@@ -1,6 +1,6 @@
 /** Published performance model: per-step metrics, per-turn aggregates, and marker contributions. */
 
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type {
   ConversationLocation, ConversationViewNode,
 } from '@kinetick-labs/kh-client-ui-conversation/client'

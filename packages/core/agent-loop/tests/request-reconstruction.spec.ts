@@ -25,7 +25,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { createTestAgent, createDetachedSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import { MockAdapter, textResponse, toolCallResponse } from './mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'outer-wrapper': { kind: 'outer-wrapper' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

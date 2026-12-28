@@ -23,5 +23,8 @@
     - listitem:
       - checkbox "MiniMax-M4" [checked]
       - text: MiniMax-M4
+    - listitem:
+      - checkbox "MiniMax-M4-Highspeed" [checked]
+      - text: MiniMax-M4-Highspeed
   - button "Cancel"
   - button "Update list"

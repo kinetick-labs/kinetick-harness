@@ -27,7 +27,7 @@ import { runKeyed, WriteQueue } from './serial.ts'
 import { isStoredMessage, isStoredRecord, storedChatKey, storedSessionId } from './state.ts'
 import { inputBytes } from './store.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /** IM input admitted by `ctx.im.sessions.deliver`. @persistenceAttribution */
     im: { kind: 'im' } & ContextFormed

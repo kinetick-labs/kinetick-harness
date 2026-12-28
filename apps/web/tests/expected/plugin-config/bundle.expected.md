@@ -1,28 +1,47 @@
-- button "Back to plugins": Plugins
-- button "Fixture action"
-- button "Uninstall @fixture/live-client": Uninstall
-- status
-- switch "Enable @fixture/live-client" [checked]
+- heading "Plugins" [level=1]
+- button "Refresh"
+- group "Add plugin":
+  - button "Add plugin"
+  - button "Choose how to add a plugin"
+- navigation "Plugin navigation":
+  - searchbox "Search plugin names"
+  - heading "Installed" [level=2]
+  - button "@fixture/live-client"
+  - button "kh-web-scaffold-defaults"
+  - heading "Built-in" [level=2]
+  - button "Subagent"
+  - button "Web search and fetch"
+  - button "Agent loop"
+  - button "Shell"
+  - heading "Experimental" [level=2]
+  - button "Voice input"
+  - button "Read aloud"
+  - button "Custom plugin indexes"
+  - button "Auto authorization review"
+  - button "Change requests & worktrees"
+  - button "Connectors"
+  - button "Show 9 more"
+- separator "Resize plugin sidebar"
 - heading "@fixture/live-client" [level=3]
 - text: v0.0.1 Fixture badge
 - status
-  - code: "@fixture/live-client"
-- heading "Components" [level=4]
-- text: 1 total · 1 running
+- switch "Enable @fixture/live-client" [checked]: Disable
+- button "More"
+- button "Fixture action"
 - tablist "@fixture/live-client":
-  - listitem:
-    - button "Configure @fixture/live-client": "@fixture/live-client"
-    - code: fixture-live-client
-    - text: Running
+  - tab "Settings" [selected]
+- tabpanel "Settings":
+  - heading "Components" [level=4]
+  - text: 1 total
   - list:
     - listitem:
-- term: Code source
+      - button "Configure @fixture/live-client": "@fixture/live-client"
       - code: fixture-live-client
-  - code: file:{{fixtures}}/fixture-live-client
-- term: Current version
+      - text: Running
+      - switch "Enable component @fixture/live-client" [checked]
 - complementary:
-- region "Fixture section":
-  - heading "Fixture section" [level=4]
+  - heading "Version information" [level=4]
+  - term: Current version
   - definition: 0.0.1
   - term: Code source
   - definition:

@@ -7,7 +7,7 @@
  * @module @kinetick-labs/kh-compaction/types
  */
 
-import type { ContentBlock, TokenUsage } from '@kinetick-labs/kh-llm'
+import type { ContentBlock, TokenUsage } from '@kinetick-labs/kh-llm/types'
 import type { CommandId } from '@kinetick-labs/kh-commands/types'
 import type { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { CompactionId } from './brand.ts'
@@ -21,7 +21,7 @@ export type CompactionCheckpointSource = {
   readonly sourceCommandId?: CommandId
 }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'compact-checkpoint': CompactionCheckpointSource
   }

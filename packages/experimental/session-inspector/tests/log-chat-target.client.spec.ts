@@ -2,7 +2,7 @@
 
 import { expect, it } from 'vitest'
 import { SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session/types'
-import type { MessageId, ToolCallId } from '@kinetick-labs/kh-llm'
+import type { MessageId, ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { sessionLogChatTarget } from '../src/client/views/session-log/chat-target.ts'
 
 it('keeps a user message’s original sequence without inventing Turn or Step coordinates', () => {

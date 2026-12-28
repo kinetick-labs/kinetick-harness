@@ -1,6 +1,6 @@
 import type { ContextMenuBindings } from '@kinetick-labs/kh-client-ui-context-menu/client'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import { IconLoadingOutlineRegular, IconRefreshOutlineRegular, DraggableImage, ImageLightbox, type FileDragActions } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { MessageImageLabels } from '@kinetick-labs/kh-client-ui-conversation/client'
 import css from './MessageImage.module.css'

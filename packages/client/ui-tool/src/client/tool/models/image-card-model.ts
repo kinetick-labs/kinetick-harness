@@ -1,6 +1,6 @@
 /** Pure image-card derivation from raw result content and metadata. @module */
 import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
-import type { ImageAttachmentRef, ImageMediaType } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef, ImageMediaType } from '@kinetick-labs/kh-attachment/types'
 import type { ToolCallBlock } from './tool-call-model.ts'
 import { parsedToolCall } from './raw-tool-call.ts'
 

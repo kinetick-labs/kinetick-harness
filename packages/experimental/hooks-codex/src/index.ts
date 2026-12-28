@@ -19,7 +19,7 @@ import type { Agent, PreStepDecision } from '@kinetick-labs/kh-agent'
 import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'hooks-codex': { kind: 'hooks-codex' } & ContextFormed
   }

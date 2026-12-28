@@ -13,7 +13,7 @@ import type { SessionSeq } from '@kinetick-labs/kh-session'
 import type { CompactionAgentContext } from '@kinetick-labs/kh-compaction'
 import type { ManualCompactAgentContext } from '@kinetick-labs/kh-compaction'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'other': { kind: 'other' } & ContextFormed
   }

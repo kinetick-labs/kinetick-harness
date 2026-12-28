@@ -18,7 +18,7 @@ import { BashRow } from '../src/client/tool/toolviews/bash-sample.tsx'
 import { en } from '@kinetick-labs/kh-client-ui-conversation/src/client/locales.ts'
 import { PartialArguments } from '@kinetick-labs/kh-util-values'
 import { brandString } from '@kinetick-labs/kh-brand'
-import type { SpillLocator } from '@kinetick-labs/kh-spill'
+import type { SpillLocator } from '@kinetick-labs/kh-spill/types'
 import { formatSpillNotice } from '@kinetick-labs/kh-spill-policy/notice'
 type BashRowProps = Parameters<typeof BashRow>[0]
 

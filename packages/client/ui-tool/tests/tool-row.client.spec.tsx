@@ -1,5 +1,5 @@
 import type { SessionId } from '@kinetick-labs/kh-session/types'
-import type { AttachmentId } from '@kinetick-labs/kh-attachment'
+import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
 // @vitest-environment jsdom
 import { contextMenuHook } from '@kinetick-labs/kh-client-test-runtime'
 import { afterEach, describe, expect, it, vi } from 'vitest'

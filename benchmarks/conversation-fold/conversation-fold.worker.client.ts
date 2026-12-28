@@ -1,11 +1,10 @@
 /** Compiled worker for Client history folding, live Assistant text, and tool preparation. */
 
-import {performance} from 'node:perf_hooks'
-import {Context} from '@deepseek-ai/cordis'
-import {AssistantStreamAccumulator} from '@kinetick-labs/kh-llm/assistant-stream'
-import {brandString} from '@kinetick-labs/kh-brand'
-import type { LlmAttemptId, ToolCallId } from '@kinetick-labs/kh-llm/types'
-import type { StreamChunk } from '@kinetick-labs/kh-llm'
+import { performance } from 'node:perf_hooks'
+import { Context } from '@deepseek-ai/cordis'
+import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
+import { brandString } from '@kinetick-labs/kh-brand'
+import type { LlmAttemptId, ToolCallId, StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import type { ChatNode, ChatSnapshot } from '@kinetick-labs/kh-client-ui-chat/client'
 import type { ConversationNode, ToolCallBlock } from '@kinetick-labs/kh-client-ui-conversation/client'

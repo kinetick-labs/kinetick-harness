@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // A draft with attachments holds its Session without the event connection, so leaving every view keeps the same
 // composer and its attachments; a removed Session releases them, and a page unload reports what it discarded.
-import { AttachmentId } from '@kinetick-labs/kh-attachment'
+import { AttachmentId } from '@kinetick-labs/kh-attachment/src/brand.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createSnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { FileUploadValue } from '@kinetick-labs/kh-client-file-upload/client'

@@ -16,7 +16,7 @@ import type { UserMessage } from '@kinetick-labs/kh-session'
 import type { SubagentRuntime } from '@kinetick-labs/kh-subagent'
 import * as goalSession from '../src/index.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

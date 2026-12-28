@@ -2,7 +2,7 @@
 
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import type { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { makeTranslate } from '@kinetick-labs/kh-client-test-runtime'
 import { TeamDisableConfirmation, type TeamDisableConfirmationProps, type TeamDisableRequest } from '../src/client/TeamDisableConfirmation.tsx'
 import { en } from '../src/client/locales.ts'

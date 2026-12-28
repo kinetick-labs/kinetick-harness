@@ -1,6 +1,6 @@
 /** Admitted input and a settled turn for manual-continuation tests. */
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
-import { createUserMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage } from '@kinetick-labs/kh-llm/src/message.ts'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { TurnEndReason } from '@kinetick-labs/kh-session/types'
 

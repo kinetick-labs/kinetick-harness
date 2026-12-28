@@ -1,6 +1,6 @@
 /** Turn aggregation over the step metrics a window holds. */
 
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type {
   StatsCall, StatsCompactionMetrics, StatsContribution, StatsEventMetrics, StatsStepMetrics, StatsToolCount,
   StatsTurnMetrics,

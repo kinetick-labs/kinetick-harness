@@ -11,7 +11,7 @@ import { z as zod } from 'zod'
 import { emitAgentEvent, type Agent, type AgentPauseId } from '@kinetick-labs/kh-agent'
 import { createUserMessage, type ToolCallId } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'user-approval': { kind: 'user-approval' } & ContextFormed
   }

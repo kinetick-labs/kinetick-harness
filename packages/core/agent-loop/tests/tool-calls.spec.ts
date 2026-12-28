@@ -26,7 +26,7 @@ import { PtcRuntime } from '@kinetick-labs/kh-ptc-runtime'
 import type { PtcRunRequest, PtcRunResult } from '@kinetick-labs/kh-ptc-runtime'
 import { createTestAgent, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'p': { kind: 'p' } & ContextFormed
   }

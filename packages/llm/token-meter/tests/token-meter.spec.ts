@@ -12,7 +12,7 @@ import TokenMeter from '@kinetick-labs/kh-token-meter'
 import type { TokenMeasurement, TokenMeterConfig } from '@kinetick-labs/kh-token-meter'
 import { checkpointRowsOf, createLiveSession, createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

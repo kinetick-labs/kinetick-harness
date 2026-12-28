@@ -1,6 +1,6 @@
 /** Target-neutral Conversation slot declarations and composed component props. */
 import type { ReactNode, RefObject } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
 import type { FileUploadReceiptId } from '@kinetick-labs/kh-client-file-upload/client'
 import type { FileDragActions, ImageLightboxLabels } from '@kinetick-labs/kh-client-ui-primitives/client'

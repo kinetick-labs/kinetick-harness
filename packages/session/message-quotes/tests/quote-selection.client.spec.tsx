@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { useCallback, useState, type ComponentProps } from 'react'
 import type { SessionSnapshot } from '@kinetick-labs/kh-api-session-controller/client'
-import type { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import { QuoteSelectionAction, type SelectionActionOwnerProps } from '../src/client/QuoteSelection.tsx'

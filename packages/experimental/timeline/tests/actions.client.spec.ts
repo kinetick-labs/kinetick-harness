@@ -1,6 +1,6 @@
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 import { describe, expect, it, vi } from 'vitest'
-import { SessionId } from '@kinetick-labs/kh-session'
+import { SessionId } from '@kinetick-labs/kh-session/types'
 import type {
   ISessions,
   SessionFace,

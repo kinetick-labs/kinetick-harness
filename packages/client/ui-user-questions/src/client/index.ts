@@ -16,7 +16,7 @@ import type { AskUserQuestionItem, PendingUserQuestion, QuestionTimeoutId, UserQ
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
 import type {} from '@kinetick-labs/kh-client-locale/client'
 import type { UserQuestionPanels, UserQuestionRecord } from '@kinetick-labs/kh-client-ui-tool/client'
-import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createWaterfallRequest, PendingQuestion, type QuestionRpcChannel } from './contract/slots.ts'
 import { createQuestionDraftStore } from './draft-store.ts'

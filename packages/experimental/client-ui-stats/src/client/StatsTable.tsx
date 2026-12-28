@@ -3,8 +3,11 @@
  * rows, the time-composition bars, and the per-step tool-call accordion.
  */
 
-import { Fragment, useCallback, useEffect, useMemo, useState, type ReactElement, type ReactNode } from 'react'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import {
+  Fragment, useCallback, useEffect, useMemo, useState,
+  type ReactElement, type ReactNode,
+} from 'react'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import { HoverCard, ImageLightbox, MarkdownText } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { MarkdownLabels } from '@kinetick-labs/kh-client-ui-primitives/client'

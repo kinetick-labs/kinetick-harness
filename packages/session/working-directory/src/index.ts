@@ -52,7 +52,7 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /**
      * A committed change of the directory the Session's tool calls use, which on an execution host is the host's own

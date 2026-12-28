@@ -8462,7 +8462,7 @@ SHA-256: `771be69b6185f855cc3e0d8e4aaa956533edca57895434b824594fc3f5f366f7`
 
 SHA-256: `f272047dbbf7f24eedd23cb1f10bb6f45182d21e41f7162fe73cbc475ad7d95c`
 
-Sources: [`packages/core/tools/src/index.ts`](../packages/core/tools/src/index.ts)
+Sources: [`packages/core/tools/src/types.ts`](../packages/core/tools/src/types.ts)
 
 | Property | Presence | Type |
 |---|---|---|

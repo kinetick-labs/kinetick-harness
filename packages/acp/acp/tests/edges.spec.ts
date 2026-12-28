@@ -7,7 +7,7 @@ import type { SessionId } from '@kinetick-labs/kh-session'
 import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import { makeBridgeHarness, textResponse, type BridgeHarness } from './harness.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

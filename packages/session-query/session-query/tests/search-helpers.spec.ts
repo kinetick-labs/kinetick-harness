@@ -12,7 +12,7 @@ import type { SessionEvent, SessionHeader } from '@kinetick-labs/kh-session'
 import { buildSessionEventRecords, buildSessionEventSearchDocuments, compileSessionTextFilter, extractSessionEventText, filterSessionEventDocuments, filterSessionResults, materializeSessionEventResultFilters, materializeSessionResultFilters, type SessionQueryErrorCode } from '@kinetick-labs/kh-session-query'
 import { TestSessionQueryEngine } from './test-service.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

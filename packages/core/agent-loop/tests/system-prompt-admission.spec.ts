@@ -18,7 +18,7 @@ import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import { createTestAgent, createDetachedSession } from '@kinetick-labs/kh-agent-loop-testkit'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test-compaction': { kind: 'test-compaction' } & import('@kinetick-labs/kh-llm').ContextFormed
   }

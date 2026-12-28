@@ -1,5 +1,5 @@
 /** Session-owned observable state excluding Conversation target data. */
-import type { FileAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
 import type { RemoteFailure } from '@kinetick-labs/kh-typert-protocol'

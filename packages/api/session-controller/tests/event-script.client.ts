@@ -1,9 +1,9 @@
 import { brandString } from '@kinetick-labs/kh-brand'
-import { type ToolCallId, createMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm'
+import { createMessage, createToolResultMessage, createUserMessage } from '@kinetick-labs/kh-llm/src/message.ts'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
 // Minimal SessionEvent builders for orchestration tests (shape mirrors what the
 // host emits; only the fields the object layer reads).
-import type { ContentBlock } from '@kinetick-labs/kh-llm/types'
+import type { ContentBlock, ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 import type {
   SessionEventEntry,
@@ -11,7 +11,7 @@ import type {
   SessionWireEvent,
 } from '../src/types.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'compact-checkpoint': { kind: 'compact-checkpoint'; compactionId: string }
   }

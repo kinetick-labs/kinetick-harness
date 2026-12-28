@@ -3,10 +3,10 @@
 import type {} from '@kinetick-labs/kh-agent/types'
 import type {
   ImageAttachmentLimits, ImageAttachmentRef, ImageMediaType,
-} from '@kinetick-labs/kh-attachment'
+} from '@kinetick-labs/kh-attachment/types'
 import type { Branded } from '@kinetick-labs/kh-brand'
 import type { LlmAttemptId, MessageId } from '@kinetick-labs/kh-llm/types'
-import type { TextBlock } from '@kinetick-labs/kh-llm'
+import type { TextBlock } from '@kinetick-labs/kh-llm/types'
 import type { SessionId, SessionOrigin, SessionSeq, SessionSeqCursor } from '@kinetick-labs/kh-session/types'
 import type { SessionProjectionMap, SessionProjectionSummaryExcluded, SessionProjectionSummaryValues } from '@kinetick-labs/kh-session-projection/types'
 import type { SessionSearchField, SessionSearchHighlightSpan, SessionSearchStreamFrame } from '@kinetick-labs/kh-session-search/types'
@@ -364,7 +364,7 @@ export interface SessionCancelValue {
 /** Client-minted prompt identity used to reconcile optimistic and durable messages. */
 export type SessionRequestId = Branded<'session-request-id'>
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /**
      * Browser prompt correlation, optional Host-validated time zone, and the

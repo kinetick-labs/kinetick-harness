@@ -17,7 +17,7 @@ import ToolRuntime from '@kinetick-labs/kh-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'p': { kind: 'p' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

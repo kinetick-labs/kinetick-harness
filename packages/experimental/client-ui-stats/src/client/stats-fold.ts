@@ -2,8 +2,8 @@
 
 import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 import type { SessionEventLike } from '@kinetick-labs/kh-api-session-controller/client'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
-import type { AssistantMessage, ContentBlock, StreamChunk, UserMessage } from '@kinetick-labs/kh-llm'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
+import type { AssistantMessage, ContentBlock, StreamChunk, UserMessage } from '@kinetick-labs/kh-llm/types'
 import { assistantStreamFirstTokenTime } from '@kinetick-labs/kh-llm/assistant-stream'
 // Type-only: the PTC event members this fold reads.
 import type {} from '@kinetick-labs/kh-tool-registry-ptc/types'

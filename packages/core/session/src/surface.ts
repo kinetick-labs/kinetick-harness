@@ -8,7 +8,7 @@
  * @module @kinetick-labs/kh-session/surface
  */
 
-import type { Message } from '@kinetick-labs/kh-llm'
+import type { Message } from '@kinetick-labs/kh-llm/types'
 import { KNOWN_SESSION_EVENT_TYPES } from './known-event-types.ts'
 import type {
   SessionEvent,

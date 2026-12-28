@@ -1375,9 +1375,11 @@ async function main(): Promise<void> {
     addHost: () => { void addRemoteHost().catch((error: unknown) => { console.error(error) }) },
     removeHost: (hostId) => { void removeRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
   })
-  const platformMenus = (): MenuItemConstructorOptions[] => darwin
-    ? [shortcuts.fileMenu(currentDesktopLocale().messages), macEditMenu(currentDesktopLocale().messages), hostsSection(), { role: 'windowMenu' }]
-    : process.platform === 'win32' ? [{ role: 'editMenu' }] : [hostsSection(), { role: 'editMenu' }]
+  const platformMenus = (): MenuItemConstructorOptions[] => {
+    if (darwin) return [shortcuts.fileMenu(currentDesktopLocale().messages), macEditMenu(currentDesktopLocale().messages), hostsSection(), { role: 'windowMenu' }]
+    if (process.platform === 'win32') return [{ role: 'editMenu' }]
+    return [hostsSection(), { role: 'editMenu' }]
+  }
   const hideCommands: MenuItemConstructorOptions[] = darwin
     ? [{ role: 'hide', label: currentDesktopLocale().messages.hideApplication },
       { role: 'hideOthers', label: currentDesktopLocale().messages.hideOtherApplications },

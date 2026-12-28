@@ -126,7 +126,7 @@ export interface TeamMessageSource {
   readonly senderName: string
 }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'team-message': TeamMessageSource
   }

@@ -9,7 +9,7 @@ import type { Session, SessionEvent, SessionSeq, UserMessage } from '@kinetick-l
 import { isReplacementSurfaceEvent } from '@kinetick-labs/kh-session'
 import { deepEqualJson } from '@kinetick-labs/kh-util-values'
 import type { Context } from '@deepseek-ai/cordis'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'runtime-context': { kind: 'runtime-context' } & ContextFormed
   }

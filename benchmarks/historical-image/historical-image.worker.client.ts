@@ -1,8 +1,7 @@
 /** Compiled worker for decoding one stored Conversation image through the production Client Session. */
 
 import { performance } from 'node:perf_hooks'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
-import type { AttachmentId } from '@kinetick-labs/kh-attachment/types'
+import type { AttachmentId, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { SessionRemote } from '@kinetick-labs/kh-api-session-controller/client'
 import type { SessionAttachmentValue } from '@kinetick-labs/kh-api-session-controller/types'
 import { brandString } from '@kinetick-labs/kh-brand'

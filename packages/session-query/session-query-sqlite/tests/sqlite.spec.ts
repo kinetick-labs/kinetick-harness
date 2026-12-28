@@ -32,7 +32,7 @@ import SqliteSessionQueryEngine, {
 } from '@kinetick-labs/kh-session-query-sqlite'
 import { SESSION_QUERY_DEFAULT_PERSISTED_INSPECT_CONCURRENCY, SessionQueryError, type SessionSearchCursor, type SessionAvailability, type SessionQueryErrorCode, type SessionSearchRequest } from '@kinetick-labs/kh-session-query'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

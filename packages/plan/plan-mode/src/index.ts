@@ -22,7 +22,7 @@ import type {} from '@kinetick-labs/kh-session-projection'
 import type { ProjectionDefinition, ProjectionHandle } from '@kinetick-labs/kh-session-projection'
 import type { PlanProjection, PlanUnitState } from './types.ts'
 import { PlanModeError } from './error.ts'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'plan-mode': { kind: 'plan-mode' } & ContextFormed
   }

@@ -1,6 +1,6 @@
 /** Per-Session target-neutral Conversation assembly. */
 import { Service, type Context } from '@deepseek-ai/cordis'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type {
   ISessions, SessionBinding, SessionEventSource, SessionEventWindow,
 } from '@kinetick-labs/kh-api-session-controller/client'

@@ -13,7 +13,7 @@ import type {
   ToolCallBlock,
   ToolResultNode,
 } from '@kinetick-labs/kh-client-ui-conversation/client'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type {
   TrajectoryCellProps,
   TrajectorySourceBlock,

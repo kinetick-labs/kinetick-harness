@@ -1,6 +1,6 @@
 /** Card proposals, recorded decisions and user-action results shared by every action kind. */
 import type { Branded } from '@kinetick-labs/kh-brand'
-import type { ContextFormed } from '@kinetick-labs/kh-llm'
+import type { ContextFormed } from '@kinetick-labs/kh-llm/types'
 import type { SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { SessionProjectionSummaryExcluded } from '@kinetick-labs/kh-session-projection/types'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
@@ -55,7 +55,7 @@ export type ActionCardResult =
   | { readonly status: 'refused'; readonly reason: string }
   | { readonly status: 'unconfirmed'; readonly reason: string }
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /** Card status notice; other readers preserve the recorded text without this plugin.
      * The producer uses through only to acknowledge delivered decisions.

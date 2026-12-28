@@ -1,7 +1,7 @@
 import { extractTextContent } from '@kinetick-labs/kh-llm/message'
 import type { Context } from '@deepseek-ai/cordis'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { PropsLocale, PropsRenderFactories, PropsRuntime } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { IconCheckOutlineRegular, IconChevronDownOutlineRegular, IconChevronUpOutlineRegular, IconCloseOutlineRegular, FileTypeIcon, fileSizeText, IconEditOutlineRegular, InlineEditor, IconQueueOutlineRegular, IconSendOutlineRegular, IconTrashOutlineRegular, Tooltip } from '@kinetick-labs/kh-client-ui-primitives/client'

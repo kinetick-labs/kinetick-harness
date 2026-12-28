@@ -25,7 +25,7 @@ import SessionTitleService, {
   truncateTitleUtf8,
 } from '@kinetick-labs/kh-session-title'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'seed': { kind: 'seed' } & ContextFormed
   }

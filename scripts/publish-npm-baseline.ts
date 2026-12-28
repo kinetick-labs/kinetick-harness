@@ -784,6 +784,8 @@ function parsePackedPackage(value: unknown, index: number): PackedPackage {
   if (origin !== 'harness' && origin !== 'vendor') {
     throw new Error(`invalid package origin in release manifest: ${JSON.stringify(origin)}`)
   }
+  // Vendored packages are rescoped too (vendor/README.md), so publication
+  // never carries an upstream name that would squat it on the registry.
   if (origin === 'harness' && (!name.startsWith('@deepseek-ai/') || name === '@kinetick-labs/kh-root')) {
     throw new Error(`invalid package name in release manifest: ${name}`)
   }

@@ -5,8 +5,8 @@
  */
 
 import { afterEach, describe, expect, vi } from 'vitest'
-import { createUserMessage } from '@kinetick-labs/kh-llm'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import { createUserMessage } from '@kinetick-labs/kh-llm/src/message.ts'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import { SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session/types'
 import type { SessionId } from '@kinetick-labs/kh-api-remotes/client'
 import { RemoteError } from '@kinetick-labs/kh-typert-protocol'

@@ -12,7 +12,7 @@ import z from '@deepseek-ai/schemastery'
 import type { Agent } from '@kinetick-labs/kh-agent'
 import type { SessionId } from '@kinetick-labs/kh-session'
 import { createUserMessage } from '@kinetick-labs/kh-llm'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'cordis-host-runner': { kind: 'cordis-host-runner' }
   }

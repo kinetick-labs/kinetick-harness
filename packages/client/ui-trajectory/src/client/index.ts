@@ -3,7 +3,7 @@
  * slot without defining a service.
  */
 import type { Context } from '@deepseek-ai/cordis'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { SessionBinding } from '@kinetick-labs/kh-api-session-controller/client'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import type { SessionId } from '@kinetick-labs/kh-session/types'

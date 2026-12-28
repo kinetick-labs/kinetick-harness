@@ -23,7 +23,7 @@ import type { ScheduleId } from '@kinetick-labs/kh-schedule/client'
 import { assertFixtureInventory, captureStableAria, compareOrRefreshGolden, launchWebScaffold, seedSession, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { REPO_ROOT, connectFreshWorkspace, conversationContextKey, saveFailureShot } from './support.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'schedule-web-e2e': { kind: 'schedule-web-e2e' } & ContextFormed
   }

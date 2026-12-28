@@ -10,7 +10,7 @@ import { brandString } from '@kinetick-labs/kh-brand'
 import type { GoalId, GoalRef, GoalView } from '@kinetick-labs/kh-goal/types'
 import { boundContextSummary, createUserMessage, HarnessError } from '@kinetick-labs/kh-llm'
 import type { ContextFormed } from '@kinetick-labs/kh-llm'
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'tool-goal': { kind: 'tool-goal' } & ContextFormed
   }

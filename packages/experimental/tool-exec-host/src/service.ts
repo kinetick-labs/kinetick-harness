@@ -79,7 +79,7 @@ export class ToolExecHostService extends Service {
     readonly allowHostSwitch: boolean,
   ) {
     super(ctx, 'toolExecHosts')
-    ctx.effect(() => () => { this.lifetime.abort(new Error('tool exec host service disposed')) })
+    ctx.effect(() => () => { this.lifetime.abort(/* plain-error: internal disposal reason, not a model-visible tool failure. */ new Error('tool exec host service disposed')) })
   }
 
   /** Name the model uses for the local host. */

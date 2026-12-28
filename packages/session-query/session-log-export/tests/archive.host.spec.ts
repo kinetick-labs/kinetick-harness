@@ -20,7 +20,7 @@ import type { SessionAccess, SessionHandle } from '@kinetick-labs/kh-session-per
 import { ConnectionAuthentication, HostConnectionService } from '@kinetick-labs/kh-client-connection'
 import * as SessionLogExport from '../src/index.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface ContentBlockMap {
     'plugin:vendor': { type: 'plugin:vendor'; data: { content: readonly unknown[] }; content: readonly unknown[] }
   }

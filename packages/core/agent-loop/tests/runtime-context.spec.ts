@@ -8,7 +8,7 @@ import { RuntimeContextProjection } from '../src/runtime-context.ts'
 import { brandString } from '@kinetick-labs/kh-brand'
 import { createLiveSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test-compaction': { kind: 'test-compaction' } & ContextFormed
   }

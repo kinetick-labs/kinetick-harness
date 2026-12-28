@@ -29,7 +29,7 @@ import { defineContentToolFixture } from '@kinetick-labs/kh-tool-testkit'
 import { ToolExecutionPipeline } from '@kinetick-labs/kh-tools/pipeline'
 import type { JsonValue } from '@kinetick-labs/kh-util-values'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'blocker': { kind: 'blocker' } & ContextFormed
     'child': { kind: 'child' } & ContextFormed

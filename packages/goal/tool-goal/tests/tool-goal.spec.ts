@@ -32,7 +32,7 @@ import {
 import type { CheckpointRows } from '@kinetick-labs/kh-agent-loop-testkit'
 import { z } from 'zod'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

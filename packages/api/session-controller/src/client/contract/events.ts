@@ -1,6 +1,6 @@
 /** Observable contiguous Session event window consumed by domain assemblers. */
 import { notifySubscribers, type ObservableSnapshot } from '@kinetick-labs/kh-client-store'
-import type { LlmAttemptId, StreamChunk } from '@kinetick-labs/kh-llm'
+import type { LlmAttemptId, StreamChunk } from '@kinetick-labs/kh-llm/types'
 import type { SessionEvent } from '@kinetick-labs/kh-session/types'
 
 /** Client-only live chunk presentation; `seq` orders the transient row between durable Session seqs. */

@@ -46,7 +46,7 @@ import type { Config as ToolSessionQueryConfig } from '@kinetick-labs/kh-tool-se
 import * as ToolSessionQuery from '@kinetick-labs/kh-tool-session-query'
 import { checkpointRowsOf, createLiveSession } from '@kinetick-labs/kh-agent-loop-testkit'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

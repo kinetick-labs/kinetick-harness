@@ -177,7 +177,7 @@ function ReadyOption({ state, listDirectories, select, clear, t, renderFactorySl
     /* v8 ignore next -- the dialog always passes its own cancellation, so only the fallback covers a caller without one. */
     const call = AbortSignal.any(signal === undefined ? [controller.signal] : [signal, controller.signal])
     /* v8 ignore next -- the dialog only renders for a chosen execution host */
-    if (browsing === undefined) throw new Error('no execution host is being browsed')
+    if (browsing === undefined) throw new HarnessError('no execution host is being browsed', DIRECTORY_READ_FAILED)
     const answer = await listDirectories(browsing.handle, path, call)
     if (!answer.ok) {
       const message = listingFailureText(answer.error, path, browsing.displayName, t)

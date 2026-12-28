@@ -1,7 +1,8 @@
 /** Turn-node Locations and Assistant messages across partial windows and transient retirement. */
 import { describe, expect, it } from 'vitest'
 import { brandString } from '@kinetick-labs/kh-brand'
-import { createAssistantMessage, createToolResultMessage, type LlmAttemptId, type ToolCallId } from '@kinetick-labs/kh-llm'
+import { createAssistantMessage, createToolResultMessage } from '@kinetick-labs/kh-llm/src/message.ts'
+import type { LlmAttemptId, ToolCallId } from '@kinetick-labs/kh-llm/types'
 import { AssistantStreamAccumulator } from '@kinetick-labs/kh-llm/assistant-stream'
 import { SessionSeq, type SessionEvent } from '@kinetick-labs/kh-session/types'
 import type {

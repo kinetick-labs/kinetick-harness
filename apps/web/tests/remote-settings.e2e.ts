@@ -19,7 +19,7 @@ const MODE = webSnapshotMode()
  */
 async function expectOnboardingSettled(page: Page): Promise<Locator> {
   await page.waitForSelector('#root', { timeout: 30_000 })
-  await page.getByRole('textbox', { name: 'Choose a workspace' }).waitFor({ timeout: 30_000 })
+  await page.getByRole('textbox', { name: 'Choose workspace' }).waitFor({ timeout: 30_000 })
   await openSettings(page, 'zh')
   const dialog = page.getByRole('dialog', { name: 'Settings' })
   await dialog.getByRole('button', { name: 'Models', exact: true }).click()
@@ -83,7 +83,7 @@ describe.skipIf(MODE === 'record')('web e2e: trusted remote host preferences', (
     await page.emulateMedia({ colorScheme: 'light' })
     await dialog.getByRole('button', { name: 'Add model provider', exact: true }).click()
     await dialog.getByLabel('Provider', { exact: true }).selectOption('minimax-cn')
-    await dialog.getByRole('button', { name: 'Save', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Apply', exact: true }).click()
     await dialog.getByText('Saved minimax-cn.', { exact: true }).waitFor({ timeout: 15_000 })
     await expect.poll(() => readFile(settingsPath, 'utf8'), { timeout: 10_000 })
       .toContain('minimax-cn: {}')

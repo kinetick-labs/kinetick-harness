@@ -18,7 +18,7 @@ import SessionProjectionRegistry from '@kinetick-labs/kh-session-projection'
 import { createTestAgent, createLiveSession, mountAgentLoopTestDependencies } from '@kinetick-labs/kh-agent-loop-testkit'
 import { MockAdapter, maxTokensResponse, textResponse, toolCallResponse } from './mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'loop-test': { kind: 'loop-test' } & ContextFormed
     'max-tokens-test': { kind: 'max-tokens-test' } & ContextFormed

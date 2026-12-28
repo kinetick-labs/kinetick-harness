@@ -3,7 +3,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type { InboxState, InboxTarget } from '@kinetick-labs/kh-agent/types'
 import { base64ToBytes, randomUUID } from '@kinetick-labs/kh-util-crypto'
-import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef, ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { SubagentAddress } from '@kinetick-labs/kh-subagent/client'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import type { UserMessage } from '@kinetick-labs/kh-llm/types'

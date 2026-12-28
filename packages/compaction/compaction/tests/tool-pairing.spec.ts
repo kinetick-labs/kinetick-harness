@@ -10,7 +10,7 @@ import type { Session } from '@kinetick-labs/kh-session-store'
 import { createUnpublishedSession, MemorySessionDataService } from '@kinetick-labs/kh-agent-loop-testkit'
 import type { SessionEvent, SessionSeq as SessionSeqType } from '@kinetick-labs/kh-session'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

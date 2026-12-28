@@ -22,7 +22,7 @@ import { createConversationStore } from '../src/client/stores.ts'
 import type { SessionInputShell } from '../src/client/input/facade.ts'
 import { RemoteError } from '@kinetick-labs/kh-client-test-runtime'
 import { SessionSeq } from '@kinetick-labs/kh-session/types'
-import { createUserMessage } from '@kinetick-labs/kh-llm'
+import { createUserMessage } from '@kinetick-labs/kh-llm/src/message.ts'
 import type { InboxWireState } from '@kinetick-labs/kh-agent/types'
 import { continuationTurn } from './continuation-fixture.ts'
 

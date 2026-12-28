@@ -2,7 +2,7 @@ import type {} from '@kinetick-labs/kh-client-ui-context-menu/client'
 /** Register the Chat Conversation target, renderers, stats, and details surface. */
 import type {} from '@kinetick-labs/kh-client-ui-file-drag/client'
 import type { Context } from '@deepseek-ai/cordis'
-import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { ImageAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type {} from '@kinetick-labs/kh-api-remotes/client'
 import type { SessionBinding } from '@kinetick-labs/kh-api-session-controller/client'
 import type { GroupKey } from '@kinetick-labs/kh-client-ui-conversation/client'

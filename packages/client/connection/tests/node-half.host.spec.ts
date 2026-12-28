@@ -12,7 +12,7 @@ import type { CredentialProvider } from '@kinetick-labs/kh-credentials'
 import type { IndexInjection, WebServer, WebRoute, WebUpgradeRoute } from '@kinetick-labs/kh-host-webserver'
 import { API_PATH, Config, type RpcId, apply, inject, type ClientRequest, type ConnectionConfig, type HostConnectionHandle, type PeerScope } from '../src/index.ts'
 import { DEFAULT_MAX_REQUEST_BODY_BYTES } from '../src/http-bridge.ts'
-import { provideBrowserCredentials } from './browser-credentials.ts'
+import { provideBrowserCredentials } from './browser-credentials.host.ts'
 import * as Token from '@kinetick-labs/kh-host-authentication-token'
 import { BrowserAuth } from '@kinetick-labs/kh-host-authentication-token/src/browser-auth.ts'
 

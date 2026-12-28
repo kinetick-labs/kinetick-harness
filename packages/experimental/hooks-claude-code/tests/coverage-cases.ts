@@ -20,7 +20,7 @@ import SubagentRuntime, { type SubagentRunId } from '@kinetick-labs/kh-subagent'
 import * as HooksClaude from '@kinetick-labs/kh-hooks-claude-code'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'policy': { kind: 'policy' } & ContextFormed
   }

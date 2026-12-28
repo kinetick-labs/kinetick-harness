@@ -27,7 +27,7 @@ import { stringifyTagSafeJson } from '../src/serialization.ts'
 import { type SpillLocator, SpillStore, type SaveTextSpill, type SpillRef } from '@kinetick-labs/kh-spill'
 import { brandString } from '@kinetick-labs/kh-brand'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'workspace': { kind: 'workspace' } & ContextFormed

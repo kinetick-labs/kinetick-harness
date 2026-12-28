@@ -9,7 +9,7 @@ import { z } from 'zod'
 import { createSharedNativeChannel } from './shared-native.ts'
 import type { Config } from './index.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     /** Activity detected since the Agent last used a window. */
     'cua-activity': { kind: 'cua-activity'; form: 'notice'; summary: string }

@@ -1,7 +1,7 @@
 import { randomUUID } from '@kinetick-labs/kh-util-crypto'
 // Shared durable data and legacy Session record readers.
 import { z } from 'zod'
-import type { GenerateOptions } from '@kinetick-labs/kh-llm'
+import type { GenerateOptions } from '@kinetick-labs/kh-llm/types'
 import type { PluginRecordMap, SessionId } from '@kinetick-labs/kh-session/types'
 
 const id = z.string().trim().min(1).max(80)

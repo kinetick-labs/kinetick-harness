@@ -3,7 +3,7 @@ import type { RefObject } from 'react'
 import type { MessageId } from '@kinetick-labs/kh-llm/types'
 import type { SessionId, SessionSeq } from '@kinetick-labs/kh-session/types'
 import type { PendingSubmission } from '@kinetick-labs/kh-api-session-controller/client'
-import type { FileAttachmentRef } from '@kinetick-labs/kh-attachment'
+import type { FileAttachmentRef } from '@kinetick-labs/kh-attachment/types'
 import type { InboxState } from '@kinetick-labs/kh-agent/types'
 import type {
   CommandNode, CompactionSummaryNode, ConversationLocationDataStore, ConversationTurnDataMap,

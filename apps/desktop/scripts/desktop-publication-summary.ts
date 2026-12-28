@@ -66,9 +66,9 @@ export async function desktopPublicationSummary(
   }
   const runUrl = `https://github.com/${source.repository}/actions/runs/${source.runId}/attempts/${source.attempt}`
   const automatic = environment === 'desktop-production-nightly'
-  const tag = plans.length > 0 && environmentName === 'production'
-    ? code(`desktop-v${version}`)
-    : environmentName === 'test' ? 'Do not create (test environment)' : 'Do not create (only the official website installer is released)'
+  let tag = 'Do not create (only the official website installer is released)'
+  if (environmentName === 'test') tag = 'Do not create (test environment)'
+  if (plans.length > 0 && environmentName === 'production') tag = code(`desktop-v${version}`)
   const productionStep = environmentName === 'production'
     ? ['4. Create the above Git tag for the actual packaging commit; if tag creation fails, log "Released, pending tag supplement".']
     : []

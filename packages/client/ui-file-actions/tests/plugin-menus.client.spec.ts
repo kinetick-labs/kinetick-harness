@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** File-operation contributions survive removal of application-opening providers. */
-import type { SessionId } from '@kinetick-labs/kh-session'
+import type { SessionId } from '@kinetick-labs/kh-session/types'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 import { MenuRegistry } from '@kinetick-labs/kh-client-ui-context-menu/src/client/registry.ts'
 import { SlotTestRuntime } from '@kinetick-labs/kh-client-test-runtime'

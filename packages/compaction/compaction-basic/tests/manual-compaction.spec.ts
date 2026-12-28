@@ -39,7 +39,7 @@ import type {
   SummaryResult,
 } from '@kinetick-labs/kh-compaction-basic/src/summarizer.ts'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'listener': { kind: 'listener' } & ContextFormed
     'rival': { kind: 'rival' } & ContextFormed

@@ -118,6 +118,8 @@ const GENERIC_SKIPS: readonly GenericSkip[] = [
   { file: 'packages/client/ui-agent-preset/tests/locales.client.spec.ts', upstream: ['cordis'] },
   { file: 'packages/client/ui-agent-preset/tests/section.client.spec.tsx', upstream: ['cordis'] },
   { file: 'apps/cli/tests/web-agent-presets.e2e.ts', upstream: ['cordis'] },
+  // LiveShare's `cordis` value is the shipped preset id, not a package reference.
+  { file: 'packages/experimental/liveshare/tests/preset-surface.spec.ts', upstream: ['cordis'] },
   { file: 'apps/cli/tests/profiles/web/tests/fixtures/creator-plugin-manager.mjs', upstream: ['cordis'] },
   { file: 'apps/web/tests/agent-preset-authoring.e2e.ts', upstream: ['cordis'] },
   { file: 'apps/web/tests/creation-recommendations.snapshot.ts', upstream: ['cordis'] },
@@ -293,10 +295,10 @@ const EXACT_EDITS: readonly ExactEdit[] = [
   {
     id: 'publication-set-scope-assertion',
     file: 'scripts/publish-npm-baseline.ts',
-    find: '      if (!isVendored && !name.startsWith(\'@deepseek-ai/\')) {',
-    replace: `      // Vendored packages are rescoped too (vendor/README.md), so publication
-      // never carries an upstream name that would squat it on the registry.
-      if (!name.startsWith('@deepseek-ai/')) {`,
+    find: "  if (origin === 'harness' && (!name.startsWith('@deepseek-ai/') || name === '@kinetick-labs/kh-root')) {",
+    replace: `  // Vendored packages are rescoped too (vendor/README.md), so publication
+  // never carries an upstream name that would squat it on the registry.
+  if (origin === 'harness' && (!name.startsWith('@deepseek-ai/') || name === '@kinetick-labs/kh-root')) {`,
     expect: 1,
   },
   {
@@ -383,15 +385,15 @@ const VENDORED_LIBRARY = /^@deepseek-ai\\/(?:(?:cosmokit|schemastery)(?:\\/|$)|c
     // The real package references in files whose other `cordis` strings are preset ids.
     id: 'agent-preset-spec-framework-import',
     file: 'packages/client/ui-agent-preset/tests/apply.client.spec.ts',
-    find: "import {Context} from 'cordis'",
-    replace: "import {Context} from '@deepseek-ai/cordis'",
+    find: "import { Context } from 'cordis'",
+    replace: "import { Context } from '@deepseek-ai/cordis'",
     expect: 1,
   },
   {
     id: 'web-agent-presets-e2e-framework-import',
     file: 'apps/cli/tests/web-agent-presets.e2e.ts',
-    find: "import {Context} from 'cordis'",
-    replace: "import {Context} from '@deepseek-ai/cordis'",
+    find: "import { Context } from 'cordis'",
+    replace: "import { Context } from '@deepseek-ai/cordis'",
     expect: 1,
   },
   {
@@ -735,6 +737,8 @@ function main(): void {
   const planned: { edit: ExactEdit; path: string; find: string; replace: string }[] = []
   for (const edit of EXACT_EDITS) {
     const path = resolve(root, edit.file)
+    // English-only checkouts intentionally omit Chinese cookbook counterparts.
+    if (edit.file.endsWith('.zh.md') && !existsSync(path)) continue
     const before = readFileSync(path, 'utf8')
     const find = reverse ? edit.replace : edit.find
     const replace = reverse ? edit.find : edit.replace

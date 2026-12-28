@@ -14,7 +14,7 @@ import type { SessionEventType, SessionHeader, SessionHeaderMeta, SessionSurface
 import type { Session as SessionInterface } from '@kinetick-labs/kh-session'
 import SessionStore, { Session } from '@kinetick-labs/kh-session-store'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
     'watcher': { kind: 'watcher' } & ContextFormed

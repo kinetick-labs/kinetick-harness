@@ -52,12 +52,14 @@ function workflowDetails(name: string, args: Record<string, unknown>, text: stri
   if (!detailRecord(report) || typeof report.summary !== 'string' || !Array.isArray(report.evidence)
     || !report.evidence.every(value => typeof value === 'string') || !Array.isArray(report.nextSteps)
     || !report.nextSteps.every(value => typeof value === 'string') || typeof report.blocker !== 'string') return null
-  const badge = header.startsWith('Ralph worker reported completion ')
-    ? { label: t('detail.ralph.reportedComplete'), tone: 'success' as const }
-    : header.startsWith('Ralph worker reported a blocker ')
-      ? { label: t('detail.ralph.reportedBlocker'), tone: 'warning' as const }
-      : header.startsWith('Ralph reached its ')
-        ? { label: t('detail.ralph.limit'), tone: 'warning' as const } : undefined
+  let badge: DetailItem['badge'] = undefined
+  if (header.startsWith('Ralph worker reported completion ')) {
+    badge = { label: t('detail.ralph.reportedComplete'), tone: 'success' }
+  } else if (header.startsWith('Ralph worker reported a blocker ')) {
+    badge = { label: t('detail.ralph.reportedBlocker'), tone: 'warning' }
+  } else if (header.startsWith('Ralph reached its ')) {
+    badge = { label: t('detail.ralph.limit'), tone: 'warning' }
+  }
   if (badge === undefined) return null
   const groups: NonNullable<DetailItem['groups']>[number][] = []
   if (report.nextSteps.length > 0) groups.push({ label: t('detail.report.nextSteps'), items: [{ fields: [], lines: report.nextSteps }] })

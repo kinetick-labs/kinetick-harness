@@ -24,7 +24,7 @@ import * as SkillFileSystem from '@kinetick-labs/kh-skill-filesystem'
 import type { ExecHostPolicyService } from '@kinetick-labs/kh-exec-host-policy'
 import * as toolSkill from '@kinetick-labs/kh-tool-skill'
 
-declare module '@kinetick-labs/kh-llm' {
+declare module '@kinetick-labs/kh-llm/types' {
   interface MessageSourceMap {
     'kh-tool-skill': { kind: 'kh-tool-skill' } & ContextFormed
     'later-contribution': { kind: 'later-contribution' } & ContextFormed

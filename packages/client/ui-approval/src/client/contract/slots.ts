@@ -1,5 +1,5 @@
 /** Approval composer and optional correlated-detail contracts. */
-import type { ToolCallId } from '@kinetick-labs/kh-llm'
+import type { ToolCallId } from '@kinetick-labs/kh-llm/types'
 import type { SessionId } from '@kinetick-labs/kh-session/types'
 import type {
   PropsLocale, PropsRenderFactories, PropsRuntime,

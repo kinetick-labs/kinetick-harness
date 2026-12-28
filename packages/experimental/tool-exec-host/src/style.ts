@@ -34,7 +34,7 @@ export class ExecHostToolRegistry implements ToolRegistry {
    * @throws Error always: the registry offers only the entries of the roots it includes.
    */
   register(): () => void {
-    throw new Error('an execution-host registry has no tools of its own')
+    throw /* plain-error: registry invariant: this adapter intentionally exposes no tools. */ new Error('an execution-host registry has no tools of its own')
   }
 
   /**
@@ -44,7 +44,7 @@ export class ExecHostToolRegistry implements ToolRegistry {
    * @throws Error when a view is already included.
    */
   include(roots: ToolView): () => void {
-    if (this.view !== undefined) throw new Error('an execution-host registry includes one roots view')
+    if (this.view !== undefined) throw /* plain-error: registry invariant: only one roots view may be included. */ new Error('an execution-host registry includes one roots view')
     const view = this.style.rewrite(roots)
     this.view = view
     return () => { if (this.view === view) this.view = undefined }
