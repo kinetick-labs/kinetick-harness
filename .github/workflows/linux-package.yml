@@ -15,6 +15,11 @@ on:
       - 'scripts/primary-runtime/**'
       - 'pnpm-lock.yaml'
   workflow_dispatch:
+    inputs:
+      smoke_tag:
+        description: Release tag whose published AppImage is update-smoke-checked without rebuilding
+        type: string
+        required: false
   push:
     tags: ['kh-v*']
 
@@ -36,6 +41,7 @@ env:
 jobs:
   appimage:
     name: AppImage / x64
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.smoke_tag == '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     permissions:
@@ -244,3 +250,85 @@ jobs:
           done
           echo "published feed does not serve version $expected" >&2
           exit 1
+
+  # Prove the published AppImage actually reaches the update feed: launch it on a
+  # headless display with the opt-in update journal and require the shell to move
+  # from "checking" to "idle" without an error state.
+  update-smoke:
+    name: Update check / x64
+    needs: appimage
+    if: >-
+      ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/kh-v')
+           && needs.appimage.result == 'success')
+          || inputs.smoke_tag != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SMOKE_TAG: ${{ inputs.smoke_tag || github.ref_name }}
+    steps:
+      - name: Install the desktop runtime libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            xvfb libgtk-3-0t64 libnss3 libasound2t64 libatspi2.0-0 libgbm1 \
+            libsecret-1-0 libxss1 libxtst6 libnotify4 desktop-file-utils xdg-user-dirs
+
+      - name: Download the published AppImage
+        run: |
+          mkdir -p "$RUNNER_TEMP/smoke"
+          gh release download "$SMOKE_TAG" --pattern '*.AppImage' --dir "$RUNNER_TEMP/smoke"
+          ls -l "$RUNNER_TEMP/smoke"
+
+      - name: Check for updates against the live feed
+        run: |
+          set -euo pipefail
+          mapfile -t apps < <(find "$RUNNER_TEMP/smoke" -maxdepth 1 -name '*.AppImage' -type f)
+          if [[ ${#apps[@]} -ne 1 ]]; then
+            echo "expected exactly one AppImage in the release, found ${#apps[@]}" >&2
+            exit 1
+          fi
+          app="${apps[0]}"
+          chmod +x "$app"
+          export HOME="$RUNNER_TEMP/smoke/home"
+          export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share" XDG_CACHE_HOME="$HOME/.cache"
+          export KH_DESKTOP_UPDATE_JOURNAL_DIR="$RUNNER_TEMP/smoke/journal"
+          mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$HOME/Documents" "$KH_DESKTOP_UPDATE_JOURNAL_DIR"
+          setsid xvfb-run -a --server-args="-screen 0 1280x900x24" \
+            "$app" --no-sandbox > "$RUNNER_TEMP/smoke/app.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 45); do
+            shopt -s nullglob
+            journals=("$KH_DESKTOP_UPDATE_JOURNAL_DIR"/*.jsonl)
+            if (( ${#journals[@]} > 0 )) && grep -q '"phase":"error"' "${journals[@]}"; then break; fi
+            if (( ${#journals[@]} > 0 )) && (( $(grep -c '"phase":"idle"' "${journals[@]}" || true) >= 2 )); then break; fi
+            sleep 2
+          done
+          kill -TERM -"$pid" 2>/dev/null || true
+          wait "$pid" 2>/dev/null || true
+          echo "== update journal"
+          cat "$KH_DESKTOP_UPDATE_JOURNAL_DIR"/*.jsonl || true
+          echo "== application log (tail)"
+          tail -30 "$RUNNER_TEMP/smoke/app.log" || true
+          python3 - <<'PY'
+          import glob, json, os, sys
+          records = []
+          for path in glob.glob(os.path.join(os.environ["KH_DESKTOP_UPDATE_JOURNAL_DIR"], "*.jsonl")):
+              with open(path, encoding="utf-8") as handle:
+                  records += [json.loads(line) for line in handle if line.strip()]
+          phases = [record["phase"] for record in records if record.get("event") == "state"]
+          print("observed phases:", phases)
+          if "error" in phases:
+              sys.exit("update check reported an error: " + repr(records))
+          checked = False
+          checking = False
+          for phase in phases:
+              if phase == "checking":
+                  checking = True
+              elif phase == "idle" and checking:
+                  checked = True
+          if not checked:
+              sys.exit("no completed update check was observed before the deadline")
+          print("update check completed against the published feed")
+          PY
