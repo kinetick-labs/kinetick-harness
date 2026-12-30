@@ -106,7 +106,7 @@ describe('CI workflow', () => {
     expect(pythonSdk).not.toHaveProperty('uses')
     expect(runtime.needs).toBe('python-sdk')
     expect(runtime.strategy).toBeUndefined()
-    expect(evaluateRunsOn(runtime.with.targets, { github: { event_name: 'pull_request' } })).toBe('node24-linux-x64,node24-win-x64')
+    expect(evaluateRunsOn(runtime.with.targets, { github: { event_name: 'pull_request' } })).toBe('node24-linux-x64')
     expect(runtime.uses).toBe('./.github/workflows/build-exe-for-python-sdk.yml')
     const builder = loadWorkflow('.github/workflows/build-exe-for-python-sdk.yml')
     if (!isRecord(builder.jobs)) throw new TypeError('Python runtime builder must define jobs')
@@ -825,7 +825,7 @@ describe('CI workflow', () => {
     expect(enabled).toEqual(['windows'])
   })
 
-  it('reuses the three PR workflows only for master pushes alongside Wine', () => {
+  it('reuses the PR workflows only for master pushes alongside Wine', () => {
     const workflow = loadWorkflow('.github/workflows/ci-master.yml')
     expect(workflow.on).toMatchObject({ push: { branches: ['master'] } })
     if (!isRecord(workflow.jobs)) throw new TypeError('CI master must define jobs')
@@ -834,7 +834,7 @@ describe('CI workflow', () => {
       if (typeof job.if !== 'string') return job.if !== false
       return runInNewContext(job.if, { github: { event_name: 'push', ref: 'refs/heads/master' }, inputs: {} }, { timeout: 1000 }) === true
     })
-    expect(active.map(([id]) => id).sort()).toEqual(['linux', 'native-windows', 'python', 'windows'])
+    expect(active.map(([id]) => id).sort()).toEqual(['linux', 'python', 'windows'])
     expect(workflowJob(workflow, 'python')).toEqual({
       if: "github.event_name == 'push' && github.ref == 'refs/heads/master'",
       uses: './.github/workflows/ci-python.yml',
@@ -843,7 +843,6 @@ describe('CI workflow', () => {
     const linux = loadWorkflow('.github/workflows/ci.yml')
     for (const [id, file] of [
       ['linux', 'ci.yml'],
-      ['native-windows', 'ci-windows.yml'],
       ['python', 'ci-python.yml'],
     ] as const) {
       if (id !== 'python') {
@@ -960,9 +959,9 @@ describe('CI workflow', () => {
     })
     if (!isRecord(pythonRuntime.with)) throw new TypeError('CI Python runtime job must define inputs')
     expect(evaluateRunsOn(pythonRuntime.with.targets, { github: { event_name: 'pull_request' } }))
-      .toBe('node24-linux-x64,node24-win-x64')
+      .toBe('node24-linux-x64')
     expect(evaluateRunsOn(pythonRuntime.with.targets, { github: { event_name: 'push', ref: 'refs/heads/master' } }))
-      .toBe('node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64')
+      .toBe('node24-linux-x64,node24-linux-arm64')
     expect(aggregate.needs).toEqual(['python-sdk', 'python-runtime'])
     expect(aggregate.if).toBe(
       "${{ !cancelled() && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')) }}",

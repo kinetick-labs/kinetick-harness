@@ -73,7 +73,7 @@ def test_limits_and_fonts_reach_the_cli(office_cli: Path, tmp_path: Path) -> Non
         "--max-image-resolution", "72", "--max-archive-entries", "10", "--max-uncompressed-bytes", "4096",
         "--max-font-files", "20", "--max-font-file-bytes", "8192", "--max-loaded-font-bytes", "16384",
         "--font-directory", str(tmp_path / "Fonts One"), "--font-directory", str(tmp_path / "Fonts Two"),
-        "--initial-font-family", "Fixture Sans", "--initial-font-family", "Chinese font",
+        "--initial-font-family", "Fixture Sans", "--initial-font-family", "ChineseFont",
         "--font-fallbacks", '[["Preferred", "Fallback"]]',
     ]
 

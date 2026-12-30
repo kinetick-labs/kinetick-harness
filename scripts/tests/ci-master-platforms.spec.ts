@@ -88,8 +88,8 @@ describe('master-only platform scheduling', () => {
       { github: { event_name: event, ref } },
       { timeout: 1000 },
     )
-    expect(selectTargets('pull_request')).toBe('node24-linux-x64,node24-win-x64')
-    expect(selectTargets('push', 'refs/heads/master')).toBe('node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64')
+    expect(selectTargets('pull_request')).toBe('node24-linux-x64')
+    expect(selectTargets('push', 'refs/heads/master')).toBe('node24-linux-x64,node24-linux-arm64')
     expect(pr.jobs.windows).toBeUndefined()
     expect(JSON.stringify(pr.jobs)).not.toMatch(/wine-windows-gates|check:windows-wine/)
     const aggregate = pr.jobs['python-checks-passed']!

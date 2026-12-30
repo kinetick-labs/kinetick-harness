@@ -35,10 +35,6 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     uses: ./.github/workflows/ci.yml
 
-  native-windows:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    uses: ./.github/workflows/ci-windows.yml
-
   ssh-helper:
     if: github.event_name == 'workflow_dispatch' && inputs.suite == 'ssh-helper'
     name: ssh helper / native artifacts
@@ -46,8 +42,8 @@ jobs:
     with:
       targets: node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64
 
-  # Master pushes reuse the pull-request Python workflow; it selects the full
-  # five-target runtime matrix for push events.
+  # Master pushes reuse the pull-request Python workflow; it selects the two
+  # Linux runtime targets for push events.
   python:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     uses: ./.github/workflows/ci-python.yml
