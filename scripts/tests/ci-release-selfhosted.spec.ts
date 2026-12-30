@@ -11,8 +11,6 @@ const root = resolve(import.meta.dirname, '../..')
 const repository = 'kinetick-harness/kinetick-harness'
 const selfhosted = ['self-hosted', 'linux', 'x64', 'vm-backup']
 const hosted = 'ubuntu-24.04'
-/** GitHub-hosted runner with the memory for the Host aggregate check, which every pack build outside pull requests runs. */
-const largeHosted = 'kh-ubuntu-24-04-8core'
 
 interface Step {
   env?: Record<string, string>
@@ -109,15 +107,13 @@ for (const [file, jobIds] of [['release.yml', ['dependencies', 'pack']], ['relea
     for (const jobId of jobIds) {
       describe(jobId, () => {
         const job = release.jobs[jobId]!
-        const fallback = (context: Record<string, string | boolean>): string =>
-          jobId === 'pack' && evaluate("github.event_name != 'pull_request'", context) === true ? largeHosted : hosted
         it('routes trusted PRs and master pushes onto the existing Linux pool', () => {
           expect(evaluate(job['runs-on'], trustedPr)).toEqual(selfhosted)
           expect(evaluate(job['runs-on'], trustedPush)).toEqual(selfhosted)
-          expect(evaluate(job['runs-on'], { ...trustedPush, 'vars.KH_CI_FAILOVER_LINUX': '' })).toBe(fallback(trustedPush))
+          expect(evaluate(job['runs-on'], { ...trustedPush, 'vars.KH_CI_FAILOVER_LINUX': '' })).toBe(hosted)
         })
         it.each(fallbackCases)('keeps %s hosted', (_name, context) => {
-          expect(evaluate(job['runs-on'], context)).toBe(fallback(context))
+          expect(evaluate(job['runs-on'], context)).toBe(hosted)
         })
         it('cleans stale checkout output and isolates setup before any pnpm invocation', () => {
           expect(job.steps[0]).toMatchObject({ uses: 'actions/checkout@v7.0.1', with: { clean: true, 'persist-credentials': false } })
@@ -184,7 +180,7 @@ for (const [file, jobIds] of [['release.yml', ['dependencies', 'pack']], ['relea
 it('keeps vendor publication manual and entirely hosted', () => {
   const publish = workflow('release-vendor-publish.yml')
   expect(Object.keys(publish.on)).toEqual(['workflow_dispatch'])
-  for (const [name, job] of Object.entries(publish.jobs)) expect(job['runs-on']).toBe(name === 'pack' ? largeHosted : hosted)
+  for (const job of Object.values(publish.jobs)) expect(job['runs-on']).toBe(hosted)
 })
 it('keeps KH publication manual, selects the macOS and signed Windows helpers', () => {
   const publish = workflow('release-publish.yml')
@@ -205,7 +201,7 @@ it('keeps KH publication manual, selects the macOS and signed Windows helpers', 
   })
   expect(publish.on['workflow_dispatch']).toMatchObject({ inputs: { cua_windows_run_id: { type: 'string', default: '' } } })
   for (const [name, job] of Object.entries(publish.jobs)) {
-    if (name !== 'cua-helper-macos' && name !== 'cua-helper-windows') expect(job['runs-on']).toBe(name === 'pack' ? largeHosted : hosted)
+    if (name !== 'cua-helper-macos' && name !== 'cua-helper-windows') expect(job['runs-on']).toBe(hosted)
   }
   expect(JSON.stringify(publish)).not.toContain('cua_run_attempt')
   expect(publish.on['workflow_dispatch']).toMatchObject({ inputs: { 'skip-tag-check': {

@@ -96,8 +96,7 @@ jobs:
   pack:
     name: Pack npm tarballs
     needs: [cua-helper-macos, cua-helper-windows]
-    # The Host aggregate check needs more memory than a standard runner has.
-    runs-on: kh-ubuntu-24-04-8core
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
