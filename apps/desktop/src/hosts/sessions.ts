@@ -23,6 +23,11 @@ export interface HostSession {
    * the exact origin it was registered with.
    */
   readonly cookie: string
+  /**
+   * True for a registered remote Host. Remote pages are served by the Host itself and carry their
+   * own boot injections; the spawned Host uses the packaged page and desktop boot payload.
+   */
+  readonly remote?: boolean
 }
 
 /** Thrown when an operation names a Host that has no session. */

@@ -322,7 +322,7 @@ export class DesktopHosts {
         this.log(`desktop host ${entry.id} is unavailable: this shell only spawns ${reconciled.localId}`)
       }
     }
-    this.sessions.register({ hostId: reconciled.localId, origin, cookie: spawned.cookie })
+    this.sessions.register({ hostId: reconciled.localId, origin, cookie: spawned.cookie, remote: false })
     this.statuses.set(reconciled.localId, { state: 'ready' })
     const remotes = document.hosts.filter(isRemoteEntry)
     await Promise.all(remotes.map(entry => this.attach(entry)))
@@ -599,7 +599,7 @@ export class DesktopHosts {
         : 'it refused authentication'}`)
       return
     }
-    this.sessions.register({ hostId: entry.id, origin: entry.origin, cookie })
+    this.sessions.register({ hostId: entry.id, origin: entry.origin, cookie, remote: true })
     this.statuses.set(entry.id, { state: 'ready' })
   }
 

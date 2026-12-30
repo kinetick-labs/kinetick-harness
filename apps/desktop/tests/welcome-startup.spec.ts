@@ -1,5 +1,5 @@
 vi.mock('../src/web-document.ts', () => ({
-  serveWebDocument: vi.fn(), forwardWebRequest: vi.fn(), removeLegacyHostCookies: async () => {},
+  serveWebDocument: vi.fn(), forwardWebRequest: vi.fn(), forwardRemoteDocument: vi.fn(), removeLegacyHostCookies: async () => {},
 }))
 /** Welcome startup uses the Host before transitioning to the workspace. */
 

@@ -29,7 +29,7 @@ vi.mock('../src/shared-texture/main.ts', () => ({
 }))
 
 vi.mock('../src/web-document.ts', () => ({
-  serveWebDocument: vi.fn(), forwardWebRequest: vi.fn(),
+  serveWebDocument: vi.fn(), forwardWebRequest: vi.fn(), forwardRemoteDocument: vi.fn(),
   authenticateWebHost: vi.fn(async () => 'kh-desktop-session=remote'),
   removeLegacyHostCookies: harness.removeLegacyHostCookies,
 }))
@@ -177,11 +177,12 @@ const harness = await vi.hoisted(async () => {
     readonly updateTasks = vi.fn(async (_action: 'inspect' | 'lock' | 'unlock'): Promise<'session' | 'background' | null> => null)
     readonly inspectQuit = vi.fn(async () => ({ activeTasks: false, scheduledTasks: false }))
     url = 'http://127.0.0.1:3080/'
+    injections: unknown[] = []
     fetch = vi.fn(async () => Response.json({ hasApiKey: true, writable: true, localePreference: null, themePreference: 'system' }))
     readonly ready = deferred()
     readonly exited = deferred()
     readonly stopping = deferred()
-    readonly start = vi.fn(() => { hostStarted.resolve(); return this.ready.promise.then(() => ({ url: this.url, injections: [], authenticationCookie: 'kh-desktop-session=test-private' })) })
+    readonly start = vi.fn(() => { hostStarted.resolve(); return this.ready.promise.then(() => ({ url: this.url, injections: this.injections, authenticationCookie: 'kh-desktop-session=test-private' })) })
     readonly stop = vi.fn(() => {
       this.stopping.resolve()
       this.ready.reject(new Error('child stopped'))
@@ -1638,8 +1639,10 @@ describe('desktop main startup', () => {
     // after the click, so awaiting it keeps the assertion free of timer polls.
     const republished = Promise.withResolvers<undefined>()
     harness.menu.setApplicationMenu.mockImplementation(() => { republished.resolve(undefined) })
+    const navigated = harness.nextNavigation()
     ;(hostRows()[1]!.click as () => void)()
-    await republished.promise
+    await Promise.all([republished.promise, navigated])
+    expect(window.urls).toEqual(['kh-app://app/', 'kh-app://app/'])
     harness.menu.setApplicationMenu.mockReset()
     expect(hostRows().map(row => row.checked)).toEqual([false, true])
     const saved = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as { activeHostId: string }
@@ -1651,6 +1654,104 @@ describe('desktop main startup', () => {
     ])
     harness.popup.mock.lastCall![0].callback!()
     await popup
+  })
+
+  it('reloads for a remote Host and serves its own index, boot payload and socket credentials', async () => {
+    vi.stubGlobal('process', { ...process, platform: 'linux' })
+    const userData = harness.app.getPath('userData')
+    mkdirSync(join(userData, 'desktop'), { recursive: true })
+    writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
+      version: '1',
+      hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'http://100.101.50.16:3080',
+        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: false, certificateFingerprint: null }],
+      activeHostId: null,
+      openHostIds: [],
+    }))
+    writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
+      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
+    }))
+    await import('../src/main.ts')
+    await harness.preparing.promise
+    harness.prepared.resolve()
+    await harness.hostStarted.promise
+    const host = harness.hosts[0]!
+    host.injections = [{ kind: 'global', name: '__LOCAL__', value: 1 }]
+    host.ready.resolve()
+    await harness.navigated.promise
+    const window = harness.windows[0]!
+    const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
+    const boot = harness.handlers.get(DESKTOP_IPC.boot)!
+    const hostsHandler = harness.handlers.get(DESKTOP_IPC.hosts)!
+    await expect(boot(event)).resolves.toEqual({ injections: host.injections, streamBaseUrl: 'http://127.0.0.1:3080' })
+    const webDocument = await import('../src/web-document.ts')
+    const forward = vi.mocked(webDocument.forwardWebRequest)
+    const forwardRemote = vi.mocked(webDocument.forwardRemoteDocument)
+    const serve = vi.mocked(webDocument.serveWebDocument)
+    forward.mockImplementation(async () => new Response('remote asset'))
+    forwardRemote.mockImplementation(async () => new Response('remote document'))
+    serve.mockImplementation(async () => new Response('packaged document'))
+    const appHandler = harness.protocolHandle.mock.calls[0]![1]
+    const next = harness.nextNavigation()
+    const snapshot = await hostsHandler(event, { operation: 'switch', hostId: 'spark' })
+    await next
+    expect(snapshot).toMatchObject({ activeHostId: 'spark' })
+    expect(window.urls).toEqual(['kh-app://app/', 'kh-app://app/'])
+    await expect(boot(event)).resolves.toEqual({ injections: [], streamBaseUrl: 'http://100.101.50.16:3080' })
+    const indexRequest = new Request('kh-app://app/')
+    expect(await (await appHandler(indexRequest)).text()).toBe('remote document')
+    expect(forwardRemote).toHaveBeenCalledWith(indexRequest, 'http://100.101.50.16:3080', 'kh-desktop-session=remote')
+    const assetRequest = new Request('kh-app://app/assets/app.js')
+    expect(await (await appHandler(assetRequest)).text()).toBe('remote asset')
+    expect(forward).toHaveBeenCalledWith(assetRequest, 'http://100.101.50.16:3080', 'kh-desktop-session=remote')
+    expect(harness.socketHeaders).toHaveBeenCalledWith({ urls: ['ws://*/*', 'wss://*/*'] }, expect.any(Function))
+    const socketHandler = harness.socketHeaders.mock.calls[0]![1] as (
+      details: { url: string; webContentsId: number; requestHeaders: Record<string, string> },
+      callback: (result: unknown) => void,
+    ) => void
+    const callback = vi.fn()
+    socketHandler({ url: 'ws://100.101.50.16:3080/api/remote.mux', webContentsId: 42,
+      requestHeaders: { Origin: 'kh-app://app' } }, callback)
+    expect(callback).toHaveBeenLastCalledWith({ requestHeaders: {
+      origin: 'http://100.101.50.16:3080', cookie: 'kh-desktop-session=remote', 'sec-fetch-site': 'same-origin',
+    } })
+    const back = harness.nextNavigation()
+    await hostsHandler(event, { operation: 'switch', hostId: 'local' })
+    await back
+    await expect(boot(event)).resolves.toEqual({ injections: host.injections, streamBaseUrl: 'http://127.0.0.1:3080' })
+    serve.mockClear()
+    const localRequest = new Request('kh-app://app/')
+    expect(await (await appHandler(localRequest)).text()).toBe('packaged document')
+    expect(serve).toHaveBeenCalledWith(localRequest, expect.stringContaining('kh-web-frontend'))
+  })
+
+  it('reloads a persisted remote Host page at startup before completing the boot handshake', async () => {
+    vi.stubGlobal('process', { ...process, platform: 'linux' })
+    const userData = harness.app.getPath('userData')
+    mkdirSync(join(userData, 'desktop'), { recursive: true })
+    writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
+      version: '1',
+      hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'http://100.101.50.16:3080',
+        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: false, certificateFingerprint: null }],
+      activeHostId: 'spark',
+      openHostIds: [],
+    }))
+    writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
+      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
+    }))
+    await import('../src/main.ts')
+    await harness.preparing.promise
+    harness.prepared.resolve()
+    await harness.hostStarted.promise
+    const host = harness.hosts[0]!
+    host.injections = [{ kind: 'global', name: '__LOCAL__', value: 1 }]
+    const reloaded = harness.nextNavigation()
+    host.ready.resolve()
+    await reloaded
+    const window = harness.windows[0]!
+    expect(window.urls).toEqual(['kh-app://app/', 'kh-app://app/'])
+    const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
+    await expect(harness.handlers.get(DESKTOP_IPC.boot)!(event)).resolves
+      .toEqual({ injections: [], streamBaseUrl: 'http://100.101.50.16:3080' })
   })
 
   it.each(['en-US'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {

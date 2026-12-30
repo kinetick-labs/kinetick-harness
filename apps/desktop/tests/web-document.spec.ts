@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { authenticateWebHost, forwardWebRequest, removeLegacyHostCookies, serveWebDocument } from '../src/web-document.ts'
+import { authenticateWebHost, forwardRemoteDocument, forwardWebRequest, removeLegacyHostCookies, serveWebDocument } from '../src/web-document.ts'
 
 const roots: string[] = []
 afterEach(async () => {
@@ -106,4 +106,29 @@ it('removes only legacy Host authentication cookies for the Host hostname', asyn
   await removeLegacyHostCookies(cookies, 'http://127.0.0.1:1234/?token=secret')
   expect(cookies.get).toHaveBeenCalledExactlyOnceWith({ url: 'http://127.0.0.1:1234' })
   expect(removed).toEqual([['http://127.0.0.1:1234', 'kh-auth-old'], ['http://127.0.0.1:1234', 'kh-auth-older']])
+})
+
+it('keeps the desktop boot gate pending for a remote Host document and leaves other responses alone', async () => {
+  const fetch = vi.fn()
+  vi.stubGlobal('fetch', fetch)
+  fetch.mockResolvedValueOnce(new Response(
+    '<html><head></head><body><script>(globalThis.__KH_BOOT_READY__ ??= Promise.withResolvers()).resolve()</script></body></html>',
+    { headers: { 'content-type': 'text/html; charset=utf-8' } },
+  ))
+  const response = await forwardRemoteDocument(new Request('kh-app://app/'), 'http://100.101.50.16:3080', 'kh-desktop-session=remote')
+  const html = await response.text()
+  expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8')
+  expect(html).toContain('globalThis.__KH_BOOT_READY__ = Promise.withResolvers()')
+  expect(html).not.toContain('.resolve()')
+  fetch.mockResolvedValueOnce(new Response('<html><head></head><body></body></html>', { headers: { 'content-type': 'text/html' } }))
+  const fallback = await forwardRemoteDocument(new Request('kh-app://app/index.html'), 'http://100.101.50.16:3080', 'c')
+  const fallbackHtml = await fallback.text()
+  expect(fallbackHtml.indexOf('__KH_BOOT_READY__')).toBeLessThan(fallbackHtml.indexOf('<body>'))
+  fetch.mockResolvedValueOnce(new Response('{"ok":true}', { headers: { 'content-type': 'application/json' } }))
+  const json = await forwardRemoteDocument(new Request('kh-app://app/api/read'), 'http://100.101.50.16:3080', 'c')
+  expect(await json.json()).toEqual({ ok: true })
+  fetch.mockResolvedValueOnce(new Response('<html>unauthorized</html>', { status: 401, headers: { 'content-type': 'text/html' } }))
+  const denied = await forwardRemoteDocument(new Request('kh-app://app/'), 'http://100.101.50.16:3080', 'c')
+  expect(denied.status).toBe(401)
+  expect(await denied.text()).toBe('<html>unauthorized</html>')
 })

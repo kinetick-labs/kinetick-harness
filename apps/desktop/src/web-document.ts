@@ -115,3 +115,35 @@ export async function forwardWebRequest(request: Request, host: string, cookie: 
   if (PLUGIN_BUNDLE_PATH.test(source.pathname)) outgoing.set('cache-control', 'no-store')
   return new Response(response.body, { status: response.status, headers: outgoing })
 }
+
+/** The served tail that settles boot readiness while the Host document parses. */
+const SERVED_BOOT_READY = '(globalThis.__KH_BOOT_READY__ ??= Promise.withResolvers()).resolve()'
+/** The pending gate the desktop bootstrap resolves once it has published the remote origin. */
+const DESKTOP_BOOT_GATE = 'globalThis.__KH_BOOT_READY__ = Promise.withResolvers()'
+
+/**
+ * Forward a remote Host application document with desktop-owned boot readiness.
+ * The served page settles `__KH_BOOT_READY__` while parsing, before the preload can publish the
+ * remote stream origin; keeping the gate pending makes the entry wait for `desktop.ready()`.
+ * Non-document and non-200 responses pass through untouched.
+ * @param request - Request from the application origin.
+ * @param host - Active remote Host origin.
+ * @param cookie - Desktop-private credential carried in the Cookie header for that Host.
+ * @returns Host response whose HTML waits for the desktop boot handshake.
+ */
+export async function forwardRemoteDocument(request: Request, host: string, cookie: string): Promise<Response> {
+  const response = await forwardWebRequest(request, host, cookie)
+  const contentType = response.headers.get('content-type') ?? ''
+  if (request.method !== 'GET' || response.status !== 200 || !contentType.includes('text/html')) return response
+  const html = await response.text()
+  let prepared = html
+  if (html.includes(SERVED_BOOT_READY)) {
+    prepared = html.replaceAll(SERVED_BOOT_READY, DESKTOP_BOOT_GATE)
+  } else if (!html.includes('__KH_BOOT_READY__')) {
+    const script = `<script>${DESKTOP_BOOT_GATE}</script>`
+    const head = /<head(?:\s[^>]*)?>/iu.exec(html)
+    prepared = head === null ? script + html
+      : html.slice(0, head.index + head[0].length) + script + html.slice(head.index + head[0].length)
+  }
+  return new Response(prepared, { status: response.status, headers: response.headers })
+}
