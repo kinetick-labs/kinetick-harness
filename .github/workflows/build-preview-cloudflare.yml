@@ -48,11 +48,10 @@ jobs:
     # The required outcome is the build, which runs four TypeScript programs
     # (Host and Client package compilation, then each face's aggregate test and
     # script check) after the Typert pass. Publishing is best effort: transport,
-    # Access, and comment failures warn instead of failing the check. The Host
-    # aggregate check needs more memory than a standard runner has.
+    # Access, and comment failures warn instead of failing the check.
     runs-on: >-
       ${{ vars.KH_CI_FAILOVER_LINUX == 'blacksmith' && 'blacksmith-4vcpu-ubuntu-2404'
-          || 'kh-ubuntu-24-04-8core' }}
+          || 'ubuntu-24.04' }}
     name: cloudflare pages preview
     steps:
       # The pull_request checkout is the merge commit; depth 2 brings its first
