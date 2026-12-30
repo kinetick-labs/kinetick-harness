@@ -2,7 +2,7 @@
 import { useCallback, useState } from 'react'
 import { Button, IconCloseOutlineRegular, Modal } from '@kinetick-labs/kh-client-ui-primitives/client'
 import type { AccountKey } from './locales.ts'
-import css from './SignInDialog.module.css'
+import css from './AccountDialog.module.css'
 
 /** @param props - task impact at opening, localized copy, and account actions. @returns sign-out confirmation. */
 export function SignOutDialog({ running, signOut, close, t }: {

@@ -1,13 +1,10 @@
 /** Native welcome operations using the shared Web authentication and RPC APIs. */
 
 import { randomUUID } from 'node:crypto'
-import { desktopAccountBackend, type DesktopAccountBackend } from './account-backend.ts'
 
 /** Metadata needed before the native entry or workspace becomes visible. */
 export interface WelcomeState {
-  readonly loggedIn: boolean
   readonly hasApiKey: boolean
-  readonly writable: boolean
   readonly localePreference: string | null
   /** Effective Host theme preference; absent or invalid optional theme settings use system appearance. */
   readonly themePreference: 'light' | 'dark' | 'system'
@@ -15,13 +12,12 @@ export interface WelcomeState {
 
 /** Narrow operations available to the native welcome flow. */
 export interface DesktopWelcomeBackend {
-  readonly account: DesktopAccountBackend
   /** @returns Configured-key presence and the shared language and theme preferences, without credential values. */
   read(): Promise<WelcomeState>
-  /** @returns The saved UI language without account or provider requests. */
+  /** @returns The saved UI language without provider requests. */
   readLocalePreference(): Promise<string | null>
   /**
-   * @param apiKey - User-entered official provider key.
+   * @param apiKey - User-entered DeepSeek API key.
    * @returns A safe write outcome without provider diagnostics.
    */
   save(apiKey: string): Promise<{ ok: boolean }>
@@ -29,6 +25,19 @@ export interface DesktopWelcomeBackend {
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/** Route whose API key the welcome step stores when none is configured. */
+const WELCOME_PROVIDER = 'deepseek'
+
+/**
+ * The conventional credential reference for a provider route: the catalog
+ * profile records it as `apiKeyEnv` when a key is stored from the welcome step.
+ * @param provider - provider route id.
+ * @returns the derived reference name (e.g. `DEEPSEEK_API_KEY`).
+ */
+function keyRefOf(provider: string): string {
+  return `${provider.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}_API_KEY`
 }
 
 /**
@@ -63,16 +72,11 @@ export function connectDesktopWelcome(
     }
     return envelope.result.value
   }
-  const account = desktopAccountBackend(origin, invoke, cookie)
-  const settingsAndReference = async () => {
+  const describeSettings = async (): Promise<unknown[]> => {
     const settings = await invoke({ namespace: 'settings', method: 'describe', args: {} })
     if (!record(settings) || !Array.isArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
-    const official: unknown = settings.namespaces.find((item: unknown) => record(item) && item.ns === 'llm-deepseek')
-    if (official === undefined) return { settings: { namespaces: settings.namespaces }, ref: undefined }
-    if (!record(official) || !record(official.value) || typeof official.value.apiKeyEnv !== 'string') {
-      throw new Error('desktop welcome: missing official Kinetick credential reference')
-    }
-    return { settings: { namespaces: settings.namespaces }, ref: official.value.apiKeyEnv }
+    const namespaces: unknown[] = settings.namespaces
+    return namespaces
   }
   const localePreference = (namespaces: unknown[]): string | null => {
     const locale: unknown = namespaces.find((item: unknown) => record(item) && item.ns === 'locale')
@@ -90,24 +94,33 @@ export function connectDesktopWelcome(
     console.warn('desktop appearance: invalid Host theme preference; using system appearance')
     return 'system'
   }
-  const read = async (): Promise<WelcomeState> => {
-    const { settings, ref } = await settingsAndReference()
+  /** Resolve each provider's settings address against the described namespaces. */
+  const settingsAt = (namespaces: unknown[], provider: unknown): Record<string, unknown> | undefined => {
+    if (!record(provider) || typeof provider.settingsNs !== 'string' || !Array.isArray(provider.settingsPath)) {
+      throw new Error('desktop welcome: invalid provider settings address')
+    }
+    const namespace: unknown = namespaces.find((item: unknown) => record(item) && item.ns === provider.settingsNs)
+    let value: unknown = record(namespace) ? namespace.value : undefined
+    for (const key of provider.settingsPath as unknown[]) {
+      if (typeof key !== 'string') throw new Error('desktop welcome: invalid provider settings path')
+      value = record(value) ? value[key] : undefined
+    }
+    return record(value) ? value : undefined
+  }
+  const listProviders = async (): Promise<unknown[]> => {
     const providers = await invoke({ namespace: 'llm', method: 'listConfigurableProviders', args: {} })
     if (!Array.isArray(providers)) throw new Error('desktop welcome: invalid provider directory')
-    const namespaces = settings.namespaces
+    const list: unknown[] = providers
+    return list
+  }
+  const read = async (): Promise<WelcomeState> => {
+    const namespaces = await describeSettings()
+    const providers = await listProviders()
     const refs = providers.flatMap((provider: unknown) => {
-      if (!record(provider) || typeof provider.settingsNs !== 'string' || !Array.isArray(provider.settingsPath)) {
-        throw new Error('desktop welcome: invalid provider settings address')
-      }
-      const namespace: unknown = namespaces.find((item: unknown) => record(item) && item.ns === provider.settingsNs)
-      let value: unknown = record(namespace) ? namespace.value : undefined
-      for (const key of provider.settingsPath as unknown[]) {
-        if (typeof key !== 'string') throw new Error('desktop welcome: invalid provider settings path')
-        value = record(value) ? value[key] : undefined
-      }
-      return record(value) && typeof value.apiKeyEnv === 'string' ? [value.apiKeyEnv] : []
+      const value = settingsAt(namespaces, provider)
+      return value !== undefined && typeof value.apiKeyEnv === 'string' ? [value.apiKeyEnv] : []
     })
-    const unique = [...new Set([...(ref === undefined ? [] : [ref]), ...refs])]
+    const unique = [...new Set(refs)]
     const states: Record<string, unknown> = {}
     // credentials.describe accepts at most 64 references per request.
     for (let offset = 0; offset < unique.length; offset += 64) {
@@ -115,28 +128,42 @@ export function connectDesktopWelcome(
       if (!record(batch)) throw new Error('desktop welcome: invalid credential metadata')
       Object.assign(states, batch)
     }
-    if (ref !== undefined && !record(states[ref])) throw new Error('desktop welcome: missing credential metadata')
     return {
-      loggedIn: (await account.state()).status === 'credential-stored',
       hasApiKey: Object.values(states).some(value => record(value) && value.configured === true),
-      writable: ref !== undefined && record(states[ref]) && states[ref].writable === true,
       localePreference: localePreference(namespaces),
       themePreference: themePreference(namespaces),
     }
   }
   return {
-    account,
     read,
     async readLocalePreference() {
-      const settings = await invoke({ namespace: 'settings', method: 'describe', args: {} })
-      if (!record(settings) || !Array.isArray(settings.namespaces)) throw new Error('desktop welcome: missing settings namespaces')
-      return localePreference(settings.namespaces)
+      return localePreference(await describeSettings())
     },
     async save(apiKey) {
       if (!/^[\x21-\x7e]+$/.test(apiKey)) return { ok: false }
       try {
-        const { ref } = await settingsAndReference()
-        if (ref === undefined) return { ok: false }
+        const namespaces = await describeSettings()
+        const providers = await listProviders()
+        const provider = providers.find((item: unknown) => record(item) && item.provider === WELCOME_PROVIDER)
+        if (provider === undefined || !record(provider) || typeof provider.settingsNs !== 'string'
+          || !Array.isArray(provider.settingsPath)) return { ok: false }
+        const namespace: unknown = namespaces.find((item: unknown) => record(item) && item.ns === provider.settingsNs)
+        if (!record(namespace) || typeof namespace.revision !== 'number') return { ok: false }
+        const profile = settingsAt(namespaces, provider)
+        const ref = profile !== undefined && typeof profile.apiKeyEnv === 'string' ? profile.apiKeyEnv : keyRefOf(WELCOME_PROVIDER)
+        if (profile?.apiKeyEnv !== ref) {
+          const path = [...provider.settingsPath as unknown[], 'apiKeyEnv']
+          if (path.some(segment => typeof segment !== 'string')) return { ok: false }
+          await invoke({
+            namespace: 'settings',
+            method: 'mutate',
+            args: {
+              ns: provider.settingsNs,
+              ops: [{ op: 'set', path, value: ref }],
+              expectedRevision: namespace.revision,
+            },
+          })
+        }
         await invoke({ namespace: 'credentials', method: 'set', args: { ref, value: apiKey } })
         return { ok: true }
       } catch {

@@ -847,8 +847,8 @@ export interface Config {
 - `source`: [`packages/client/ui-settings-account/src/config.ts`](../packages/client/ui-settings-account/src/config.ts)
 
 ```ts config-catalog
-/** Public contact options and live device-local onboarding progress. */
-export interface Config extends ContactConfig {
+/** Live device-local onboarding progress. */
+export interface Config {
   /** Onboarding progress format version. */
   version: Volatile<1>
   /** Last accepted onboarding page. */
@@ -863,14 +863,6 @@ export interface Config extends ContactConfig {
   usage: Volatile<'compact' | 'detailed'>
   /** Selected developer-tool visibility. */
   developerTools: Volatile<boolean>
-}
-
-/** Questionnaire destination shared by Host and Client. */
-export interface ContactConfig {
-  /** HTTPS questionnaire URL; override for a test form. */
-  contactFormUrl: string
-  /** Questionnaire source option; empty until Harness is supported by the form. */
-  contactSource: string
 }
 
 /** Persisted steps; a native top-up page leaves the durable step at credit. */
@@ -889,18 +881,14 @@ export type OnboardingProcess = 'compact' | 'standard' | 'detailed'
 
 ## `@kinetick-labs/kh-client-ui-settings-models`
 
-- `refs`: `Volatile` (`@deepseek-ai/cordis`)
 - `source`: [`packages/client/ui-settings-models/src/index.ts`](../packages/client/ui-settings-models/src/index.ts)
 
 ```ts config-catalog
-/** Credential-onboarding choice synced to the browser. */
+/** The Models settings plugin takes no configuration. */
 export type Config = ModelsConfig
 
-/** Credential-onboarding choice; the browser receives it through its synced Config. */
-export interface ModelsConfig {
-  /** Offer the browser API-key step automatically when no native shell owns credential onboarding. */
-  credentialOnboarding: Volatile<boolean>
-}
+/** The Models settings plugin takes no configuration. */
+export interface ModelsConfig {}
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-client-ui-settings-models -->
 

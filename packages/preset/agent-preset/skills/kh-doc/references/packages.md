@@ -125,7 +125,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@kinetick-labs/kh-client-ui-session-panel` | no | Floating Session panel opened from the Session header, composed of sections that plugins register |
 | `@kinetick-labs/kh-client-ui-session-status` | no | Client Session status table over Host reading records: running state, the effective pending interaction, and read or unread reminders shared by clients of one Host |
 | `@kinetick-labs/kh-client-ui-settings` | no | Settings domain base plugin: shared configuration forms and the canonical settings slot-type contract |
-| `@kinetick-labs/kh-client-ui-settings-account` | yes | Manage Kinetick login and open Platform billing pages |
+| `@kinetick-labs/kh-client-ui-settings-account` | yes | Account profile, Platform sign-out and billing links, and the desktop introduction |
 | `@kinetick-labs/kh-client-ui-settings-agent-loop` | no | Settings page of the agent loop on the kh web client's Plugins page: the parallel tool-call cap of the agent-loop namespace |
 | `@kinetick-labs/kh-client-ui-settings-general` | no | Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice |
 | `@kinetick-labs/kh-client-ui-settings-models` | yes | Models settings and shared product-onboarding dialogs over existing settings and credential joins |

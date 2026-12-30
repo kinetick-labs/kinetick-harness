@@ -1,16 +1,11 @@
 /** Operations available to the isolated native welcome renderer. */
 
-import type { AccountView, SignInAttemptId } from '@kinetick-labs/kh-deepseek-account/types'
 import type { DesktopLocale } from './locale.ts'
 
 /** Private native welcome channels, installed only while its window exists. */
 export const WELCOME_IPC = {
   saveApiKey: 'kh-welcome:save-api-key',
   skip: 'kh-welcome:skip',
-  start: 'kh-welcome:start',
-  cancel: 'kh-welcome:cancel',
-  copyLink: 'kh-welcome:copy-link',
-  state: 'kh-welcome:state',
   takeNotice: 'kh-welcome:take-notice',
 } as const
 
@@ -19,23 +14,16 @@ export type WelcomeSaveResult = { readonly ok: true } | { readonly ok: false }
 
 /**
  * One-time notification retained by the main process until Welcome receives it:
- * the account session expired, or a startup recovery moved the credentials document aside.
+ * a startup recovery moved the credentials document aside.
  */
-export type WelcomeNotice = 'session-expired' | 'credentials-reset'
+export type WelcomeNotice = 'credentials-reset'
 
 /** Host-owned operations used by the welcome window. */
 export interface WelcomeOperations {
   /** @returns the pending notification, clearing it before another renderer can receive it. */
   takeNotice(): Promise<WelcomeNotice | undefined>
-  /** @returns account state after starting a login attempt. */
-  startSignIn(): Promise<AccountView>
-  /** @param id - attempt to cancel. @returns the settled state. */
-  cancelSignIn(id: SignInAttemptId): Promise<AccountView>
-  /** @param id - current waiting attempt whose authorization URL is copied to the system clipboard. */
-  copySignInLink(id: SignInAttemptId): Promise<void>
-
   /**
-   * Store the official provider's key before entering the workspace.
+   * Store the DeepSeek provider's key before entering the workspace.
    * @param value - validated, trimmed API key.
    * @returns whether the write completed, without private error details.
    */
@@ -47,23 +35,19 @@ export interface WelcomeOperations {
   skip(): Promise<void>
 }
 
-/** The renderer receives localized copy, login operations, and safe account snapshots. */
-export type WelcomeApi = DesktopLocale & WelcomeOperations & {
-  /** @param listener - safe account snapshot recipient. @returns subscription disposer. */
-  onAccountState(listener: (state: AccountView) => void): () => void
-}
+/** The renderer receives localized copy and write-only credential operations. */
+export type WelcomeApi = DesktopLocale & WelcomeOperations
 
-/** Authentication facts supplied at cold start or after a completed sign-out. */
+/** Authentication facts supplied at cold start. */
 export interface WelcomeAuthentication {
-  readonly loggedIn: boolean
   readonly hasApiKey: boolean
 }
 
 /**
- * Decide whether a startup or sign-out requires the welcome entry.
- * @param authentication - current account and independently stored API-key facts.
- * @returns true only when neither authentication route is configured.
+ * Decide whether a startup requires the welcome entry.
+ * @param authentication - whether any provider API key is configured.
+ * @returns true only when no API key is configured for any provider.
  */
 export function needsWelcome(authentication: WelcomeAuthentication): boolean {
-  return !authentication.loggedIn && !authentication.hasApiKey
+  return !authentication.hasApiKey
 }

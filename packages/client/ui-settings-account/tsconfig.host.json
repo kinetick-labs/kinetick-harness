@@ -8,7 +8,6 @@
   "files": [
     "src/index.ts",
     "src/config.ts",
-    "src/contact-config.ts",
     "src/onboarding-settings.ts"
   ],
   "references": [
@@ -17,9 +16,6 @@
     },
     {
       "path": "../../../vendor/schemastery"
-    },
-    {
-      "path": "../../host/webserver/tsconfig.host.json"
     },
     {
       "path": "../../settings/settings"

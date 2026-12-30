@@ -1,24 +1,17 @@
 /** Host configuration for the account settings client. */
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@kinetick-labs/kh-host-webserver'
 import type {} from '@kinetick-labs/kh-settings'
-import { type ContactConfig, CONTACT_CONFIG_GLOBAL } from './contact-config.ts'
 import { Config } from './config.ts'
 
 export { Config }
 
 /**
- * Publish public questionnaire options before browser plugins activate.
- * @param ctx - Host context collecting page initialization data.
- * @param config - validated deployment options.
+ * Restrict the settings document to account-owned onboarding progress.
+ * @param ctx - Host context owning the settings document.
+ * @param _config - validated Config; unused on the Host.
  */
-export function apply(ctx: Context, config: Config): void {
+export function apply(ctx: Context, _config: Config): void {
   ctx.inject(['settings'], (scope) => {
     scope.effect(() => scope.settings.configure({ auto: false }, ctx.fiber))
-  })
-  ctx.on('webserver/index-inject', (table) => {
-    table.push({ kind: 'global', name: CONTACT_CONFIG_GLOBAL, value: {
-      contactFormUrl: config.contactFormUrl, contactSource: config.contactSource,
-    } satisfies ContactConfig })
   })
 }

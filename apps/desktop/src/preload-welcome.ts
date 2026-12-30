@@ -1,4 +1,3 @@
-import type { AccountView, SignInAttemptId } from '@kinetick-labs/kh-deepseek-account/types'
 /** Localized welcome copy and write-only credential actions. */
 
 import { installLinuxCaption } from './linux-caption.ts'
@@ -13,14 +12,6 @@ if (process.platform === 'linux') installLinuxCaption(locale)
 const api: WelcomeApi = {
   ...resolveDesktopLocale(locale),
   takeNotice: () => ipcRenderer.invoke(WELCOME_IPC.takeNotice) as Promise<WelcomeNotice | undefined>,
-  startSignIn: () => ipcRenderer.invoke(WELCOME_IPC.start) as Promise<AccountView>,
-  cancelSignIn: (id: SignInAttemptId) => ipcRenderer.invoke(WELCOME_IPC.cancel, id) as Promise<AccountView>,
-  copySignInLink: (id: SignInAttemptId) => ipcRenderer.invoke(WELCOME_IPC.copyLink, id) as Promise<void>,
-  onAccountState: (listener) => {
-    const receive = (_event: Electron.IpcRendererEvent, state: AccountView): void =>{  listener(state) }
-    ipcRenderer.on(WELCOME_IPC.state, receive)
-    return () => { ipcRenderer.removeListener(WELCOME_IPC.state, receive) }
-  },
   saveApiKey: (value: string) => ipcRenderer.invoke(WELCOME_IPC.saveApiKey, value) as Promise<WelcomeSaveResult>,
   skip: () => ipcRenderer.invoke(WELCOME_IPC.skip) as Promise<void>,
 }

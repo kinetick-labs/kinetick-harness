@@ -7445,9 +7445,6 @@ importers:
       '@kinetick-labs/kh-deepseek-account':
         specifier: workspace:*
         version: link:../../account/deepseek-account
-      '@kinetick-labs/kh-host-webserver':
-        specifier: workspace:*
-        version: link:../../host/webserver
       '@kinetick-labs/kh-settings':
         specifier: workspace:*
         version: link:../../settings/settings

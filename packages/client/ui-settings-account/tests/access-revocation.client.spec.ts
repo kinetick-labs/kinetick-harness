@@ -100,7 +100,7 @@ it('withdraws every account surface and the account stream on revocation, and re
   const surfaces = (): Record<string, number | undefined> => Object.fromEntries(
     [
       'settings.launcher', 'settings.notice', 'shell.quota-notice', 'conversation.hero.headline',
-      'settings.section', 'accountSignIn',
+      'settings.section',
     ].map(name => [name, registered.get(name)]),
   )
   try {
@@ -108,15 +108,15 @@ it('withdraws every account surface and the account stream on revocation, and re
     expect(new Set(guards.map(guard => guard.action))).toEqual(new Set(['account/watch']))
     grant(guards)
     await streams[0]!.accepted
-    expect(surfaces()).toEqual({ 'settings.launcher': 1, 'settings.notice': 1, 'shell.quota-notice': 1, 'conversation.hero.headline': 1, 'settings.section': 1, accountSignIn: 1 })
+    expect(surfaces()).toEqual({ 'settings.launcher': 1, 'settings.notice': 1, 'shell.quota-notice': 1, 'conversation.hero.headline': 1, 'settings.section': 1 })
 
     revoke(guards)
     expect(streams[0]!.signal.aborted).toBe(true)
-    expect(surfaces()).toEqual({ 'settings.launcher': 0, 'settings.notice': 0, 'shell.quota-notice': 0, 'conversation.hero.headline': 0, 'settings.section': 0, accountSignIn: 0 })
+    expect(surfaces()).toEqual({ 'settings.launcher': 0, 'settings.notice': 0, 'shell.quota-notice': 0, 'conversation.hero.headline': 0, 'settings.section': 0 })
 
     grant(guards)
     await streams[1]!.accepted
-    expect(surfaces()).toEqual({ 'settings.launcher': 1, 'settings.notice': 1, 'shell.quota-notice': 1, 'conversation.hero.headline': 1, 'settings.section': 1, accountSignIn: 1 })
+    expect(surfaces()).toEqual({ 'settings.launcher': 1, 'settings.notice': 1, 'shell.quota-notice': 1, 'conversation.hero.headline': 1, 'settings.section': 1 })
   } finally {
     revoke(guards)
     for (const dispose of lifetime.reverse()) dispose()
@@ -312,7 +312,7 @@ it('ignores a frame the stream delivered just before the revocation', async () =
   }
 })
 
-it('closes the sign-in dialog, its failure, and the pending authorization tab on revocation', async () => {
+it('reports start failures and closes the pending authorization tab on revocation', async () => {
   vi.stubEnv('KH_CLIENT_VERSION', '0.0.0-test')
   const popup = { opener: null, closed: false, close: vi.fn(), location: { replace: vi.fn() } }
   const open = vi.spyOn(window, 'open').mockReturnValue(popup as never)
@@ -322,10 +322,7 @@ it('closes the sign-in dialog, its failure, and the pending authorization tab on
     await b.accepted[0]
     b.startSignIn.mockResolvedValueOnce({ ok: false })
     await expect(b.operations().start()).rejects.toThrow('account start failed')
-    expect(b.operations().hooks.account.getSnapshot()).toMatchObject({ loginVisible: true, loginFailed: true })
     revoke(b.guards)
-    expect(b.operations().hooks.account.getSnapshot().loginVisible).toBe(false)
-    expect(b.operations().hooks.account.getSnapshot().loginFailed).toBeUndefined()
 
     grant(b.guards)
     await b.accepted[1]

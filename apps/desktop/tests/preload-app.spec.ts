@@ -82,14 +82,12 @@ it.each(['kh-app://shell/plugin-manager.html', 'kh-app://other/index.html', 'htt
   expect(electron.ipcRenderer.on.mock.calls.some(([channel]) => channel === DESKTOP_IPC.browserOpenRequested)).toBe(false)
 })
 
-it('reads the local machine description only from the application main frame', async () => {
-  const description = 'platform=darwin; os=15.6; app_arch=arm64; cpu=Apple M4; memory_gib=32.0'
+it('exposes the product bridge only to the application main frame', async () => {
   vi.stubGlobal('location', new URL('kh-app://app/index.html'))
-  electron.ipcRenderer.invoke.mockResolvedValue(description)
   await import('../src/preload-app.ts')
   const api = electron.contextBridge.exposeInMainWorld.mock.calls.find(([name]) => name === 'khDesktop')?.[1] as KhDesktopProductApi
-  await expect(api.deviceInfo()).resolves.toBe(description)
-  expect(electron.ipcRenderer.invoke).toHaveBeenCalledExactlyOnceWith(DESKTOP_IPC.deviceInfo)
+  expect(api.protocolVersion).toBe(1)
+  expect(api).not.toHaveProperty('deviceInfo')
   vi.resetModules()
   electron.contextBridge.exposeInMainWorld.mockClear()
   vi.stubGlobal('process', { ...process, isMainFrame: false })
