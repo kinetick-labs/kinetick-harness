@@ -7,6 +7,7 @@
 
 import type {
   DesktopHostStatus, DesktopHostsRequest, DesktopHostsSnapshot, DesktopHostUnavailableReason,
+  HostFormInitial,
 } from '../ipc.ts'
 import { DESKTOP_HOSTS_VERSION, isAllowedAttachOrigin, normalizeHostOrigin, type DesktopHostEntry, type DesktopHostsDocument, type DesktopHostsFile, type DesktopHostsRejection, type HostCredentialRef, type HostId, type LocalHostEntry, type RemoteHostEntry } from './registry.ts'
 import type { HostSecrets } from './secrets.ts'
@@ -39,14 +40,16 @@ export interface DesktopHostAttachTarget {
   readonly credential: HostCredentialRef | null
 }
 
-/** Values the native Add Host form submits; every field is already trimmed. */
+/** Values the native Add/Edit Host form submits; every field is already trimmed. */
 export interface DesktopRemoteHostInput {
   /** Human name shown in the Hosts menu; 1–80 characters. */
   readonly label: string
   /** Origin the user typed; normalized with the registry's rules before storage. */
   readonly origin: string
-  /** Bearer token stored through the secret store; never persisted in the registry. */
+  /** Bearer token stored through the secret store; never persisted in the registry. Blank while editing keeps the stored token. */
   readonly token: string
+  /** Explicit consent to connect over plain HTTP; false refuses an `http:` origin. */
+  readonly allowPlainHttp: boolean
 }
 
 /** Construction inputs for {@link DesktopHosts}. */
@@ -87,13 +90,14 @@ export class DesktopHostSwitchError extends Error {
 }
 
 /** Why an Add Host submission was refused. Never carries the token. */
-export type DesktopHostAddProblem = 'label' | 'origin' | 'token' | 'duplicate-id' | 'duplicate-origin'
+export type DesktopHostAddProblem = 'label' | 'origin' | 'plain-http' | 'token' | 'duplicate-id' | 'duplicate-origin'
 
 /** Message for a {@link DesktopHostAddError}; actionable without echoing user input. */
 function describeHostAddProblem(problem: DesktopHostAddProblem): string {
   switch (problem) {
     case 'label': return 'desktop host label must be 1 to 80 characters'
     case 'origin': return 'desktop host origin must be a normalized http(s) origin'
+    case 'plain-http': return 'desktop host plain HTTP requires explicit consent'
     case 'token': return 'desktop host token must not be empty'
     case 'duplicate-id': return 'desktop hosts registry already has a host with this id'
     case 'duplicate-origin': return 'desktop hosts registry already has a host with this origin'
@@ -106,6 +110,76 @@ export class DesktopHostAddError extends Error {
   constructor(readonly problem: DesktopHostAddProblem) {
     super(describeHostAddProblem(problem))
     this.name = 'DesktopHostAddError'
+  }
+}
+
+/** Why an Edit Host submission was refused. Never carries the token. */
+export type DesktopHostEditProblem = 'unknown' | 'local' | 'label' | 'origin' | 'plain-http' | 'duplicate-origin'
+
+/** Message for a {@link DesktopHostEditError}; actionable without echoing user input. */
+function describeHostEditProblem(problem: DesktopHostEditProblem): string {
+  switch (problem) {
+    case 'unknown': return 'desktop hosts registry does not know this host'
+    case 'local': return 'the spawned host cannot be edited'
+    case 'label': return 'desktop host label must be 1 to 80 characters'
+    case 'origin': return 'desktop host origin must be a normalized http(s) origin'
+    case 'plain-http': return 'desktop host plain HTTP requires explicit consent'
+    case 'duplicate-origin': return 'desktop hosts registry already has a host with this origin'
+  }
+}
+
+/** Thrown when an Edit Host submission names a Host or value the registry cannot accept. */
+export class DesktopHostEditError extends Error {
+  /**
+   * @param hostId - Registry id the edit named.
+   * @param problem - Which rule the edit broke; the token is never included.
+   */
+  constructor(readonly hostId: string, readonly problem: DesktopHostEditProblem) {
+    super(describeHostEditProblem(problem))
+    this.name = 'DesktopHostEditError'
+  }
+}
+
+/** Form fields validated before an add or edit touches the registry or secret store. */
+type ValidatedRemoteHost = {
+  readonly label: string
+  readonly origin: string
+  readonly token: string
+  readonly requireTls: boolean
+}
+
+/**
+ * Validate and normalize the label, origin, token, and plain-HTTP consent of a submission.
+ * @param input - Trimmed form values.
+ * @returns The normalized fields, or the first field rule the input broke.
+ */
+function validateRemoteHost(
+  input: DesktopRemoteHostInput,
+): { readonly ok: true; readonly values: ValidatedRemoteHost }
+  | { readonly ok: false; readonly problem: 'label' | 'origin' | 'plain-http' } {
+  const label = input.label.trim()
+  if (label.length === 0 || label.length > 80) return { ok: false, problem: 'label' }
+  const origin = normalizeHostOrigin(input.origin.trim())
+  if (origin === null) return { ok: false, problem: 'origin' }
+  if (new URL(origin).protocol === 'http:' && !input.allowPlainHttp) return { ok: false, problem: 'plain-http' }
+  return { ok: true, values: { label, origin, token: input.token.trim(), requireTls: !input.allowPlainHttp } }
+}
+
+/**
+ * Put a Host's previous token back after a failed registry write; never masks the caller's error.
+ * @param secrets - Encrypted store holding the Host token.
+ * @param hostId - Registry id whose token was replaced.
+ * @param previous - Token read before the replacement, or null when none was stored.
+ * @param log - Diagnostic sink that records a failed restore.
+ */
+async function restoreHostSecret(
+  secrets: HostSecrets, hostId: string, previous: string | null, log: (message: string) => void,
+): Promise<void> {
+  try {
+    if (previous === null) await secrets.remove(hostId)
+    else await secrets.save(hostId, previous)
+  } catch (error) {
+    log(`desktop host secret could not be restored: ${error instanceof Error ? error.message : 'unknown error'}`)
   }
 }
 
@@ -315,18 +389,16 @@ export class DesktopHosts {
    * Add a remote Host from the native form, store its token, and attach it without a restart.
    * The document is written before the entry becomes visible to callers; a failed token write
    * or registry write leaves the previous registry untouched.
-   * @param input - Trimmed label, origin, and bearer token from the form.
+   * @param input - Trimmed label, origin, bearer token, and plain-HTTP consent from the form.
    * @returns The snapshot after the attach attempt; an unreachable Host is still listed.
    * @throws DesktopHostAddError when a field or uniqueness rule fails.
    * @throws HostSecretsError when the token cannot be stored (for example, no encryption backend).
    * @throws DesktopHostsFileError when the registry cannot be written; the stored token is removed.
    */
   async addRemoteHost(input: DesktopRemoteHostInput): Promise<DesktopHostsSnapshot> {
-    const label = input.label.trim()
-    if (label.length === 0 || label.length > 80) throw new DesktopHostAddError('label')
-    const origin = normalizeHostOrigin(input.origin.trim())
-    if (origin === null) throw new DesktopHostAddError('origin')
-    const token = input.token.trim()
+    const validated = validateRemoteHost(input)
+    if (!validated.ok) throw new DesktopHostAddError(validated.problem)
+    const { label, origin, token, requireTls } = validated.values
     if (token.length === 0) throw new DesktopHostAddError('token')
     const id = hostIdFromLabel(label, origin)
     if (this.document.hosts.some(entry => entry.id === id)) throw new DesktopHostAddError('duplicate-id')
@@ -339,7 +411,7 @@ export class DesktopHosts {
       label,
       origin,
       credential: { kind: 'device-token', ref: id },
-      requireTls: true,
+      requireTls,
       certificateFingerprint: null,
     }
     // The secret is written first: a document that names a credential the store does not have
@@ -367,6 +439,102 @@ export class DesktopHosts {
       } catch (error) {
         // The Host is already usable in memory; the next launch only loses a `lastSeenAt`.
         this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
+      }
+    }
+    return this.snapshot()
+  }
+
+  /**
+   * Read the stored fields the Edit Host form starts from.
+   * @param hostId - Registry id of the remote Host to edit.
+   * @returns Its label, origin, and current plain-HTTP consent.
+   * @throws DesktopHostEditError when the id is unknown or names the spawned Host.
+   */
+  editForm(hostId: string): HostFormInitial {
+    const entry = this.document.hosts.find(candidate => candidate.id === hostId)
+    if (entry === undefined) throw new DesktopHostEditError(hostId, 'unknown')
+    if (entry.kind === 'local') throw new DesktopHostEditError(hostId, 'local')
+    return { label: entry.label, origin: entry.origin, allowPlainHttp: !entry.requireTls }
+  }
+
+  /**
+   * Apply an Edit Host submission: update the stored fields, optionally replace the token, and
+   * re-attach without a restart. A failed attach leaves the new settings stored and the Host
+   * unavailable; when the active Host cannot attach, the spawned Host becomes active again.
+   * @param hostId - Registry id the user selected in the Edit Host submenu.
+   * @param input - Trimmed label, origin, token (blank keeps the stored token), and plain-HTTP consent.
+   * @returns The snapshot after the attach attempt.
+   * @throws DesktopHostEditError when the id, a field, or origin uniqueness rule fails.
+   * @throws HostSecretsError when a new token cannot be stored.
+   * @throws DesktopHostsFileError when the registry cannot be written; a replaced token is restored.
+   */
+  async editRemoteHost(hostId: string, input: DesktopRemoteHostInput): Promise<DesktopHostsSnapshot> {
+    const existing = this.document.hosts.find(candidate => candidate.id === hostId)
+    if (existing === undefined) throw new DesktopHostEditError(hostId, 'unknown')
+    if (existing.kind === 'local') throw new DesktopHostEditError(hostId, 'local')
+    const validated = validateRemoteHost(input)
+    if (!validated.ok) throw new DesktopHostEditError(hostId, validated.problem)
+    const { label, origin, token, requireTls } = validated.values
+    if (this.document.hosts.some(candidate => candidate.id !== hostId && candidate.kind === 'remote'
+      && candidate.origin === origin)) {
+      throw new DesktopHostEditError(hostId, 'duplicate-origin')
+    }
+    const originChanged = origin !== existing.origin
+    const updated: RemoteHostEntry = {
+      id: existing.id,
+      kind: 'remote',
+      label,
+      origin,
+      credential: existing.credential,
+      requireTls,
+      certificateFingerprint: existing.certificateFingerprint,
+      ...(originChanged || existing.lastSeenAt === undefined ? {} : { lastSeenAt: existing.lastSeenAt }),
+      ...(existing.protocolVersion === undefined ? {} : { protocolVersion: existing.protocolVersion }),
+    }
+    let previousSecret: string | null | undefined
+    if (token.length > 0) {
+      previousSecret = await this.secrets.read(hostId)
+      await this.secrets.save(hostId, token)
+    }
+    const next: DesktopHostsDocument = {
+      ...this.document,
+      hosts: this.document.hosts.map(candidate => candidate.id === hostId ? updated : candidate),
+    }
+    try {
+      await this.file.save(next)
+    } catch (error) {
+      if (previousSecret !== undefined) await restoreHostSecret(this.secrets, hostId, previousSecret, this.log)
+      throw error
+    }
+    this.document = next
+    this.sessions.remove(hostId)
+    await this.attach(updated)
+    if (this.statuses.get(hostId)?.state === 'ready') {
+      const seen: DesktopHostsDocument = {
+        ...this.document,
+        hosts: this.document.hosts.map(candidate => candidate.id === hostId && candidate.kind === 'remote'
+          ? { ...updated, lastSeenAt: this.now() }
+          : candidate),
+      }
+      this.document = seen
+      try {
+        await this.file.save(seen)
+      } catch (error) {
+        // The Host is already usable in memory; the next launch only loses a `lastSeenAt`.
+        this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
+      }
+    } else if (this.sessions.active() === null) {
+      const localId = this.document.hosts.find(entry => entry.kind === 'local')?.id
+      if (localId !== undefined && this.sessions.find(localId) !== null) {
+        this.sessions.activate(localId)
+        const repaired: DesktopHostsDocument = { ...this.document, activeHostId: localId }
+        this.document = repaired
+        this.log(`desktop host ${hostId} has no session after edit; activating ${localId}`)
+        try {
+          await this.file.save(repaired)
+        } catch (error) {
+          this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
+        }
       }
     }
     return this.snapshot()

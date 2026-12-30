@@ -47,6 +47,18 @@ input:focus {
   outline-offset: -1px;
 }
 
+label.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+label.checkbox input {
+  margin: 0;
+  padding: 0;
+}
+
 #error {
   margin: 4px 0 0;
   font-size: 12px;

@@ -71,8 +71,8 @@ function response() {
   } as ServerResponse
   return { res, state }
 }
-function request(url: string, method = 'GET'): IncomingMessage {
-  return { url, method, headers: { host: 'localhost:3080' }, socket: { destroyed: false } } as IncomingMessage
+function request(url: string, method = 'GET', headers: Record<string, string> = {}): IncomingMessage {
+  return { url, method, headers: { host: 'localhost:3080', ...headers }, socket: { destroyed: false } } as IncomingMessage
 }
 
 it('keeps login URL construction internal and registers only the standard plugin exports', async () => {
@@ -115,6 +115,22 @@ it('exchanges a root token, passes other routes on, and reuses the Peer for the 
   const dropped = response()
   await ctx.waterfall('webserver/request', disconnected, dropped.res, next)
   expect(dropped.state.status).toBeUndefined()
+})
+
+it('exchanges an Authorization Bearer launch token rooted at / and leaves other schemes to the route owner', async () => {
+  const { ctx, auth } = await mounted()
+  const token = new URL(auth.authenticatedUrl('http://localhost:3080/')).searchParams.get('token')!
+  const reply = response(); const next = vi.fn(async () => {})
+  await ctx.waterfall('webserver/request', request('/', 'GET', { authorization: `Bearer ${token}` }), reply.res, next)
+  expect(reply.state.status).toBe(303)
+  expect(reply.state.headers?.['set-cookie']).toMatch(/^kh-auth-/u)
+  expect(next).not.toHaveBeenCalled()
+  const denied = response()
+  await ctx.waterfall('webserver/request', request('/', 'GET', { authorization: 'Bearer wrong' }), denied.res, next)
+  expect(denied.state.status).toBe(401)
+  expect(next).not.toHaveBeenCalled()
+  await ctx.waterfall('webserver/request', request('/', 'GET', { authorization: 'Basic dXNlcjpwYXNz' }), response().res, next)
+  expect(next).toHaveBeenCalledOnce()
 })
 
 it('delegates synthetic Worker requests without a native socket', async () => {

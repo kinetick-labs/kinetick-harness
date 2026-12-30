@@ -7,7 +7,7 @@ import type { LogoutFailure, LogoutMode } from '@kinetick-labs/kh-device-hub/typ
 import { CONNECT_PATH } from '@kinetick-labs/kh-client-connection'
 import type { ConnectionTrustRequest, PeerScope } from '@kinetick-labs/kh-client-connection'
 import type {} from '@kinetick-labs/kh-host-webserver'
-import { BrowserAuth, browserDeviceIdentity } from './browser-auth.ts'
+import { BrowserAuth, browserDeviceIdentity, isBearerAuthorization } from './browser-auth.ts'
 import { TokenLogins } from './login-management.ts'
 import { TokenLoginPeers } from './login-peers.ts'
 import { openLoginStore } from './login-store.ts'
@@ -97,7 +97,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
       const facts: ConnectionTrustRequest = request
       if (facts.socket?.destroyed || response.destroyed || facts.signal?.aborted) return
       const url = new URL(request.url ?? '/', 'http://kh.invalid')
-      if (url.pathname !== '/' || !url.searchParams.has('token')) {
+      if (url.pathname !== '/' || (!url.searchParams.has('token') && !isBearerAuthorization(facts.headers))) {
         await next()
         return
       }

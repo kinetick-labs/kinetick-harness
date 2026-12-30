@@ -3,7 +3,7 @@ import type { MenuItemConstructorOptions } from 'electron'
 import type { DesktopHostStatus, DesktopHostsSnapshot } from '../src/ipc.ts'
 import type { DesktopHostsMenuOptions } from '../src/hosts/hosts-menu.ts'
 import { en } from '../src/locale.ts'
-import { HOSTS_MENU_ADD_ID, HOSTS_MENU_EMPTY_ID, HOSTS_MENU_ID, HOSTS_MENU_REMOVE_EMPTY_ID, HOSTS_MENU_REMOVE_ID, HOST_MENU_ITEM_PREFIX, HOST_MENU_REMOVE_ITEM_PREFIX, desktopHostStateLabel, desktopHostsMenu, desktopHostsMenuItems } from '../src/hosts/hosts-menu.ts'
+import { HOSTS_MENU_ADD_ID, HOSTS_MENU_EDIT_EMPTY_ID, HOSTS_MENU_EDIT_ID, HOSTS_MENU_EMPTY_ID, HOSTS_MENU_ID, HOSTS_MENU_REMOVE_EMPTY_ID, HOSTS_MENU_REMOVE_ID, HOST_MENU_EDIT_ITEM_PREFIX, HOST_MENU_ITEM_PREFIX, HOST_MENU_REMOVE_ITEM_PREFIX, desktopHostStateLabel, desktopHostsMenu, desktopHostsMenuItems } from '../src/hosts/hosts-menu.ts'
 
 const local: DesktopHostStatus = { id: 'local', kind: 'local', label: 'This Mac', state: 'ready' }
 const spark: DesktopHostStatus = { id: 'spark', kind: 'remote', label: 'Spark', state: 'ready' }
@@ -54,12 +54,19 @@ function removeRowsOf(section: MenuItemConstructorOptions): MenuItemConstructorO
   return row.submenu
 }
 
+/** @returns The Edit Host submenu of a built section. */
+function editRowsOf(section: MenuItemConstructorOptions): MenuItemConstructorOptions[] {
+  const row = rowsOf(section).find(candidate => candidate.id === HOSTS_MENU_EDIT_ID)
+  if (row === undefined || !Array.isArray(row.submenu)) throw new Error('Hosts section must offer Edit Host')
+  return row.submenu
+}
+
 /** Callbacks a menu test can replace. */
-type MenuCallbacks = Pick<DesktopHostsMenuOptions, 'switchTo' | 'addHost' | 'removeHost'>
+type MenuCallbacks = Pick<DesktopHostsMenuOptions, 'switchTo' | 'addHost' | 'editHost' | 'removeHost'>
 
 /** Build menu options with callbacks a test can inspect. */
 function options(overrides: Partial<MenuCallbacks> = {}): DesktopHostsMenuOptions {
-  return { messages: en, switchTo: vi.fn(), addHost: vi.fn(), removeHost: vi.fn(), ...overrides }
+  return { messages: en, switchTo: vi.fn(), addHost: vi.fn(), editHost: vi.fn(), removeHost: vi.fn(), ...overrides }
 }
 
 describe('desktop hosts menu', () => {
@@ -122,6 +129,26 @@ describe('desktop hosts menu', () => {
     expect(row.id).toBe(HOSTS_MENU_ADD_ID)
     ;(row.click as () => void)()
     expect(addHost).toHaveBeenCalledTimes(1)
+  })
+
+  it('offers editing for every remote Host, including the active and unavailable ones', () => {
+    const editHost = vi.fn()
+    const section = desktopHostsMenu(snapshot([local, spark, studio], 'spark'), options({ editHost }))
+    expect(editRowsOf(section).map(row => row.id)).toEqual([
+      `${HOST_MENU_EDIT_ITEM_PREFIX}spark`,
+      `${HOST_MENU_EDIT_ITEM_PREFIX}studio`,
+    ])
+    expect(editRowsOf(section).map(row => row.label)).toEqual(['Edit Spark…', 'Edit Studio…'])
+    ;(editRowsOf(section)[1]!.click as () => void)()
+    expect(editHost).toHaveBeenCalledWith('studio')
+  })
+
+  it('shows a disabled row when there is no remote Host to edit', () => {
+    const section = desktopHostsMenu(snapshot([local], 'local'), options())
+    expect(editRowsOf(section)).toEqual([
+      { id: HOSTS_MENU_EDIT_EMPTY_ID, label: en.hostsMenuEditEmpty, enabled: false },
+    ])
+    expect(editRowsOf(section)[0]!.click).toBeUndefined()
   })
 
   it('offers removal only for remote Hosts that are not active', () => {

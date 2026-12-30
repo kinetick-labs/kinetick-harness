@@ -43,7 +43,7 @@ export interface RemoteHostEntry {
   readonly origin: string
   /** Secret reference for the sign-in flow. */
   readonly credential: HostCredentialRef
-  /** True means an `http` origin is refused at attach time. */
+  /** True means an `http` origin is refused at attach time; false is explicit consent to plain HTTP. */
   readonly requireTls: boolean
   /** Non-empty, ≤ 200 chars, or null: pinned self-signed certificate fingerprint. */
   readonly certificateFingerprint: string | null
@@ -141,8 +141,8 @@ export function isLoopbackHostname(hostname: string): boolean {
 
 /**
  * Whether a candidate origin exactly matches a remote entry's registered
- * origin, with `https:` always allowed and `http:` only for a loopback host
- * on an entry that tolerates plain HTTP.
+ * origin, with `https:` always allowed and `http:` only on an entry that
+ * explicitly accepts plain HTTP (`requireTls: false`).
  * @param entry - Registry entry the attach targets.
  * @param candidate - User or network input, normalized before the comparison.
  * @returns True when the attach is permitted.
@@ -151,9 +151,7 @@ export function isAllowedAttachOrigin(entry: RemoteHostEntry, candidate: string)
   const normalized = normalizeHostOrigin(candidate)
   if (normalized === null || normalized !== entry.origin) return false
   const origin = new URL(entry.origin)
-  if (origin.protocol === 'https:') return true
-  if (entry.requireTls) return false
-  return isLoopbackHostname(origin.hostname)
+  return origin.protocol === 'https:' || !entry.requireTls
 }
 
 /** Whether `value` is one of an entry's two credential kinds. */

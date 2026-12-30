@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { DESKTOP_HOSTS_VERSION, DesktopHostsFileError, type DesktopHostsDocument, type DesktopHostsRead, type DesktopHostsRejection, type LocalHostEntry, type RemoteHostEntry } from '../src/hosts/registry.ts'
-import { DesktopHosts, DesktopHostSwitchError, DesktopHostAddError, DesktopHostRemoveError, hostIdFromLabel, parseDesktopHostsRequest, type DesktopHostAttachTarget, type SpawnedDesktopHost } from '../src/hosts/desktop-hosts.ts'
+import { DesktopHosts, DesktopHostSwitchError, DesktopHostAddError, DesktopHostEditError, DesktopHostRemoveError, hostIdFromLabel, parseDesktopHostsRequest, type DesktopHostAttachTarget, type SpawnedDesktopHost } from '../src/hosts/desktop-hosts.ts'
 import type { HostSecrets } from '../src/hosts/secrets.ts'
 import { resolveHostCredential } from '../src/hosts/credentials.ts'
 import { HostSessionTable } from '../src/hosts/sessions.ts'
@@ -517,7 +517,7 @@ describe('DesktopHosts.addRemoteHost', () => {
   it('stores the token, writes the entry, and attaches without a restart', async () => {
     const { hosts, sessions, file, store } = await fresh()
     const snapshot = await hosts.addRemoteHost({
-      label: 'Spark Lab', origin: 'https://spark.lab.ts.net/', token: '  tok-123  ',
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net/', token: '  tok-123  ', allowPlainHttp: false,
     })
 
     expect(store.values.get('spark-lab')).toBe('tok-123')
@@ -536,11 +536,11 @@ describe('DesktopHosts.addRemoteHost', () => {
   })
 
   it.each([
-    ['an empty label', { label: '  ', origin: 'https://spark.lab.ts.net', token: 't' }, 'label'],
-    ['an overlong label', { label: 'x'.repeat(81), origin: 'https://spark.lab.ts.net', token: 't' }, 'label'],
-    ['a relative origin', { label: 'Spark', origin: '/relative', token: 't' }, 'origin'],
-    ['an origin with a path', { label: 'Spark', origin: 'https://spark.lab.ts.net/app', token: 't' }, 'origin'],
-    ['an empty token', { label: 'Spark', origin: 'https://spark.lab.ts.net', token: '  ' }, 'token'],
+    ['an empty label', { label: '  ', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false }, 'label'],
+    ['an overlong label', { label: 'x'.repeat(81), origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false }, 'label'],
+    ['a relative origin', { label: 'Spark', origin: '/relative', token: 't', allowPlainHttp: false }, 'origin'],
+    ['an origin with a path', { label: 'Spark', origin: 'https://spark.lab.ts.net/app', token: 't', allowPlainHttp: false }, 'origin'],
+    ['an empty token', { label: 'Spark', origin: 'https://spark.lab.ts.net', token: '  ', allowPlainHttp: false }, 'token'],
   ])('refuses %s before writing anything', async (_name, input, problem) => {
     const { hosts, file, store } = await fresh()
     await expect(hosts.addRemoteHost(input)).rejects.toBeInstanceOf(DesktopHostAddError)
@@ -556,7 +556,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     await hosts.start(spawned())
     file.saved.length = 0
     await expect(hosts.addRemoteHost({
-      label: 'Spark', origin: 'https://other.lab.ts.net', token: 't',
+      label: 'Spark', origin: 'https://other.lab.ts.net', token: 't', allowPlainHttp: false,
     })).rejects.toMatchObject({ problem: 'duplicate-id' })
     expect(file.saved).toEqual([])
     expect(store.values.size).toBe(0)
@@ -568,7 +568,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     await hosts.start(spawned())
     file.saved.length = 0
     await expect(hosts.addRemoteHost({
-      label: 'Another Spark', origin: 'https://spark.lab.ts.net', token: 't',
+      label: 'Another Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false,
     })).rejects.toMatchObject({ problem: 'duplicate-origin' })
     expect(file.saved).toEqual([])
   })
@@ -577,7 +577,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     const { hosts, file, store } = await fresh()
     store.failSave = new Error('keychain unavailable')
     await expect(hosts.addRemoteHost({
-      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false,
     })).rejects.toThrow('keychain unavailable')
     expect(file.saved).toEqual([])
     expect(hosts.snapshot().hosts).toHaveLength(1)
@@ -588,7 +588,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     file.failSave = new Error('disk full')
     store.failRemove = new Error('cannot delete')
     await expect(hosts.addRemoteHost({
-      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false,
     })).rejects.toThrow('disk full')
     expect(store.values.has('spark')).toBe(true)
   })
@@ -597,7 +597,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     const { hosts, file, store } = await fresh()
     file.failSave = new Error('disk full')
     await expect(hosts.addRemoteHost({
-      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false,
     })).rejects.toThrow('disk full')
     expect(store.values.has('spark')).toBe(false)
     expect(hosts.snapshot().hosts).toHaveLength(1)
@@ -610,7 +610,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     await hosts.start(spawned())
     file.saved.length = 0
     const snapshot = await hosts.addRemoteHost({
-      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false,
     })
     expect(snapshot.hosts[1]).toMatchObject({ state: 'unavailable', reason: 'authentication' })
     expect(store.values.get('spark')).toBe('t')
@@ -627,8 +627,26 @@ describe('DesktopHosts.addRemoteHost', () => {
     file.beforeSave = () => {
       if (file.saved.length > 0) throw 'disk on fire'
     }
-    await hosts.addRemoteHost({ label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't' })
+    await hosts.addRemoteHost({ label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false })
     expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: unknown error')
+  })
+
+  it('refuses plain HTTP to a network Host until the form records explicit consent', async () => {
+    const { hosts, file, store } = await fresh()
+    await expect(hosts.addRemoteHost({
+      label: 'Spark', origin: 'http://100.101.50.16:3080', token: 't', allowPlainHttp: false,
+    })).rejects.toMatchObject({ problem: 'plain-http' })
+    expect(file.saved).toEqual([])
+    expect(store.values.size).toBe(0)
+  })
+
+  it('attaches a plain-HTTP tailnet Host when the form allows it', async () => {
+    const { hosts, file } = await fresh()
+    const snapshot = await hosts.addRemoteHost({
+      label: 'Spark', origin: 'http://100.101.50.16:3080', token: 't', allowPlainHttp: true,
+    })
+    expect(snapshot.hosts[1]).toMatchObject({ id: 'spark', state: 'ready' })
+    expect(file.saved[0]?.hosts[1]).toMatchObject({ origin: 'http://100.101.50.16:3080', requireTls: false })
   })
 
   it('keeps the ready Host when only the lastSeen write fails', async () => {
@@ -642,10 +660,197 @@ describe('DesktopHosts.addRemoteHost', () => {
       if (file.saved.length > 0) throw new Error('disk full')
     }
     const snapshot = await hosts.addRemoteHost({
-      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't',
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: 't', allowPlainHttp: false,
     })
     expect(snapshot.hosts[1]).toMatchObject({ state: 'ready' })
     expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: disk full')
+  })
+})
+
+describe('DesktopHosts.editRemoteHost', () => {
+  /** Runtime with the spawned Host, Spark, and a stored token, ready for edits. */
+  async function editable(overrides: {
+    activeHostId?: string
+    authenticate?: (target: DesktopHostAttachTarget) => Promise<string>
+  } = {}): Promise<{ hosts: DesktopHosts; sessions: HostSessionTable; file: FakeRegistry; store: FakeSecrets }> {
+    const file = registry(ready({
+      ...emptyDocument(), hosts: [local, spark], activeHostId: overrides.activeHostId ?? 'local', openHostIds: ['local'],
+    }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts, sessions } = runtime(file, overrides.authenticate ?? (async () => 'c'), () => {}, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    return { hosts, sessions, file, store }
+  }
+
+  it('renames a remote Host and re-attaches it without a restart or a token rewrite', async () => {
+    const { hosts, sessions, file, store } = await editable()
+    const snapshot = await hosts.editRemoteHost('spark', {
+      label: '  Spark Lab  ', origin: 'https://spark.lab.ts.net', token: '   ', allowPlainHttp: false,
+    })
+    expect(snapshot.hosts[1]).toEqual({ id: 'spark', kind: 'remote', label: 'Spark Lab', state: 'ready' })
+    expect(store.values.get('spark')).toBe('secret')
+    expect(file.saved[0]?.hosts[1]).toMatchObject({
+      id: 'spark', kind: 'remote', label: 'Spark Lab', origin: 'https://spark.lab.ts.net', requireTls: true,
+      credential: { kind: 'device-token', ref: 'spark-token' }, certificateFingerprint: null,
+    })
+    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({ lastSeenAt: NOW })
+    expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('c')
+  })
+
+  it('replaces the stored token only when the form supplies one', async () => {
+    const { hosts, store } = await editable()
+    await hosts.editRemoteHost('spark', {
+      label: 'Spark', origin: 'https://spark.lab.ts.net', token: ' fresh ', allowPlainHttp: false,
+    })
+    expect(store.values.get('spark')).toBe('fresh')
+  })
+
+  it('records plain-HTTP consent on an http Host and attaches it', async () => {
+    const legacy: RemoteHostEntry = { ...spark, origin: 'http://100.101.50.16:3080', requireTls: true }
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, legacy], activeHostId: 'local' }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts, sessions } = runtime(file, async () => 'c', () => {}, store)
+    await hosts.start(spawned())
+    expect(hosts.snapshot().hosts[1]).toMatchObject({ state: 'unavailable', reason: 'refused' })
+    expect(hosts.editForm('spark')).toEqual({
+      label: 'Spark', origin: 'http://100.101.50.16:3080', allowPlainHttp: false,
+    })
+    file.saved.length = 0
+    const snapshot = await hosts.editRemoteHost('spark', {
+      label: 'Spark', origin: 'http://100.101.50.16:3080', token: '', allowPlainHttp: true,
+    })
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'ready' })
+    expect(file.saved[0]?.hosts[1]).toMatchObject({
+      origin: 'http://100.101.50.16:3080', requireTls: false,
+    })
+    expect(sessions.cookieFor('http://100.101.50.16:3080/api')).toBe('c')
+    expect(hosts.editForm('spark')).toEqual({
+      label: 'Spark', origin: 'http://100.101.50.16:3080', allowPlainHttp: true,
+    })
+  })
+
+  it('refuses an http origin without plain-HTTP consent and leaves storage untouched', async () => {
+    const { hosts, file, store } = await editable()
+    await expect(hosts.editRemoteHost('spark', {
+      label: 'Spark', origin: 'http://100.101.50.16:3080', token: 'new', allowPlainHttp: false,
+    })).rejects.toBeInstanceOf(DesktopHostEditError)
+    await expect(hosts.editRemoteHost('spark', {
+      label: 'Spark', origin: 'http://100.101.50.16:3080', token: 'new', allowPlainHttp: false,
+    })).rejects.toMatchObject({ hostId: 'spark', problem: 'plain-http' })
+    expect(file.saved).toEqual([])
+    expect(store.values.get('spark')).toBe('secret')
+  })
+
+  it.each([
+    ['an empty label', { label: ' ', origin: 'https://spark.lab.ts.net', token: '', allowPlainHttp: false }, 'label'],
+    ['an overlong label', { label: 'x'.repeat(81), origin: 'https://spark.lab.ts.net', token: '', allowPlainHttp: false }, 'label'],
+    ['a relative origin', { label: 'Spark', origin: '/relative', token: '', allowPlainHttp: false }, 'origin'],
+    ['an origin with a path', { label: 'Spark', origin: 'https://spark.lab.ts.net/app', token: '', allowPlainHttp: false }, 'origin'],
+  ] as const)('refuses %s before writing anything', async (_name, input, problem) => {
+    const { hosts, file, store } = await editable()
+    await expect(hosts.editRemoteHost('spark', input)).rejects.toMatchObject({ hostId: 'spark', problem })
+    expect(file.saved).toEqual([])
+    expect(store.values.get('spark')).toBe('secret')
+  })
+
+  it('refuses unknown and local ids for both the form read and the submission', async () => {
+    const { hosts, file } = await editable()
+    expect(() => hosts.editForm('ghost')).toThrow(DesktopHostEditError)
+    expect(() => hosts.editForm('local')).toThrow(DesktopHostEditError)
+    await expect(hosts.editRemoteHost('ghost', {
+      label: 'Ghost', origin: 'https://ghost.lab.ts.net', token: '', allowPlainHttp: false,
+    })).rejects.toMatchObject({ hostId: 'ghost', problem: 'unknown' })
+    await expect(hosts.editRemoteHost('local', {
+      label: 'Local', origin: 'https://local.lab.ts.net', token: '', allowPlainHttp: false,
+    })).rejects.toMatchObject({ hostId: 'local', problem: 'local' })
+    expect(file.saved).toEqual([])
+  })
+
+  it('refuses an origin another remote Host already owns', async () => {
+    const file = registry(ready({
+      ...emptyDocument(), hosts: [local, spark, studio], activeHostId: 'local',
+    }))
+    const { hosts } = runtime(file)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    await expect(hosts.editRemoteHost('spark', {
+      label: 'Spark', origin: 'https://studio.lab.ts.net', token: '', allowPlainHttp: false,
+    })).rejects.toMatchObject({ hostId: 'spark', problem: 'duplicate-origin' })
+    expect(file.saved).toEqual([])
+  })
+
+  it('keeps the registry unchanged when the new token cannot be stored', async () => {
+    const { hosts, file, store } = await editable()
+    store.failSave = new Error('keychain unavailable')
+    await expect(hosts.editRemoteHost('spark', {
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: 'new', allowPlainHttp: false,
+    })).rejects.toThrow('keychain unavailable')
+    expect(file.saved).toEqual([])
+    expect(store.values.get('spark')).toBe('secret')
+  })
+
+  it('restores the previous token when the registry write fails', async () => {
+    const { hosts, file, store } = await editable()
+    file.failSave = new Error('disk full')
+    await expect(hosts.editRemoteHost('spark', {
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: 'new', allowPlainHttp: false,
+    })).rejects.toThrow('disk full')
+    expect(store.values.get('spark')).toBe('secret')
+    expect(hosts.snapshot().hosts[1]).toMatchObject({ label: 'Spark', state: 'ready' })
+  })
+
+  it('clears the old lastSeen once the origin changes and stamps the new one after attach', async () => {
+    const seen: RemoteHostEntry = { ...spark, lastSeenAt: '2026-12-01T00:00:00.000Z' }
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, seen], activeHostId: 'local' }))
+    const store = secretStore({ spark: 'secret' })
+    const { hosts } = runtime(file, async () => 'c', () => {}, store)
+    await hosts.start(spawned())
+    file.saved.length = 0
+    await hosts.editRemoteHost('spark', {
+      label: 'Spark', origin: 'https://spark2.lab.ts.net', token: '', allowPlainHttp: false,
+    })
+    expect(file.saved[0]?.hosts[1]).not.toHaveProperty('lastSeenAt')
+    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({ lastSeenAt: NOW })
+  })
+
+  it('keeps the new settings and drops the session when the re-attach fails', async () => {
+    let reachable = true
+    const { hosts, sessions, file } = await editable({
+      authenticate: async () => { if (!reachable) throw new Error('denied'); return 'c' },
+    })
+    reachable = false
+    const snapshot = await hosts.editRemoteHost('spark', {
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: '', allowPlainHttp: false,
+    })
+    expect(snapshot.hosts[1]).toMatchObject({ label: 'Spark Lab', state: 'unavailable', reason: 'authentication' })
+    expect(sessions.find('spark')).toBeNull()
+    expect(file.saved[0]?.hosts[1]).toMatchObject({ label: 'Spark Lab' })
+  })
+
+  it('keeps the active Host active when its edit re-attaches', async () => {
+    const { hosts, sessions } = await editable({ activeHostId: 'spark' })
+    const snapshot = await hosts.editRemoteHost('spark', {
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: '', allowPlainHttp: false,
+    })
+    expect(snapshot.activeHostId).toBe('spark')
+    expect(sessions.active()?.hostId).toBe('spark')
+  })
+
+  it('returns to the spawned Host when the active Host fails to re-attach', async () => {
+    let reachable = true
+    const { hosts, sessions, file } = await editable({
+      activeHostId: 'spark',
+      authenticate: async () => { if (!reachable) throw new Error('denied'); return 'c' },
+    })
+    expect(hosts.snapshot().activeHostId).toBe('spark')
+    reachable = false
+    const snapshot = await hosts.editRemoteHost('spark', {
+      label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: '', allowPlainHttp: false,
+    })
+    expect(snapshot.activeHostId).toBe('local')
+    expect(sessions.active()?.hostId).toBe('local')
+    expect(file.saved.at(-1)).toMatchObject({ activeHostId: 'local' })
   })
 })
 

@@ -19,6 +19,8 @@ const AUTH_RECORD_KEY = credentialKey('client-connection', 'browser-session')
 const DAY_MILLISECONDS = 24 * 60 * 60 * 1000
 const SECRET_BYTES = 32
 const TOKEN_QUERY = 'token'
+const AUTHORIZATION_HEADER = 'authorization'
+const BEARER_SCHEME = /^Bearer(?:[ \t]+([^\s]+))?[ \t]*$/iu
 const COOKIE_PREFIX = 'kh-auth-'
 /** Exactly the names `cookieName` generates: the prefix and an unpadded base64url SHA-256 digest. */
 const GENERATED_COOKIE_NAME = new RegExp(`^${COOKIE_PREFIX}[A-Za-z0-9_-]{43}$`, 'u')
@@ -126,6 +128,30 @@ function header(
   if (headers instanceof Headers) return headers.get(name) ?? undefined
   const value = headers[name]
   return typeof value === 'string' ? value : undefined
+}
+
+/**
+ * Read the launch token a request presents as an `Authorization: Bearer` credential.
+ * @param headers - incoming request headers.
+ * @returns undefined when the header names another scheme or is absent; otherwise an object
+ *   whose `token` is undefined for a malformed Bearer credential.
+ */
+function authorizationBearer(
+  headers: ConnectionTrustRequest['headers'],
+): { readonly token?: string } | undefined {
+  const value = header(headers, AUTHORIZATION_HEADER)?.trim()
+  if (value === undefined || !/^Bearer(?=$|[ \t])/iu.test(value)) return undefined
+  const match = BEARER_SCHEME.exec(value)
+  return match?.[1] === undefined ? {} : { token: match[1] }
+}
+
+/**
+ * Whether a request presents a Bearer Authorization credential, valid or not.
+ * @param headers - incoming request headers.
+ * @returns True when the Authorization header uses the Bearer scheme.
+ */
+export function isBearerAuthorization(headers: ConnectionTrustRequest['headers']): boolean {
+  return authorizationBearer(headers) !== undefined
 }
 
 /**
@@ -387,7 +413,8 @@ export class BrowserAuth {
   }
 
   /**
-   * Authenticate an index request. A valid root query token mints the cookie
+   * Authenticate an index request. A valid root launch token — as the `token` query or an
+   * `Authorization: Bearer` credential, never both — mints the cookie
    * and renews an existing browser login for this authority. It redirects to
    * the directory-relative clean `./`; a valid cookie lets
    * the caller serve the index. Pending verification returns 503 and invalid
@@ -409,19 +436,22 @@ export class BrowserAuth {
     /* v8 ignore next -- node:http always supplies url on server requests. */
     const url = new URL(req.url ?? '/', 'http://kh.invalid')
     const tokens = url.searchParams.getAll(TOKEN_QUERY)
-    if (tokens.length && (req.method !== 'GET' || url.pathname !== '/')) {
+    const bearer = authorizationBearer(req.headers)
+    const presented = tokens.length > 0 || bearer !== undefined
+    if (presented && (req.method !== 'GET' || url.pathname !== '/' || (tokens.length > 0 && bearer !== undefined))) {
       this.writeUnauthorized(req, res)
       return false
     }
     const browser = this.verifiedBrowser(req, secure)
     if (browser?.state === 'unavailable') return this.writeUnavailable(req, res)
     const authority = requestAudience(req.headers, secure)
-    if (authority !== undefined && tokens.length === 1 && tokenMatches(tokens.join(''), this.launchToken)) {
+    const launchToken = bearer === undefined ? (tokens.length === 1 ? tokens[0] : undefined) : bearer.token
+    if (authority !== undefined && launchToken !== undefined && tokenMatches(launchToken, this.launchToken)) {
       const renewal = browser?.state === 'allowed' ? browser : undefined
       return this.exchange(req, res, secure, authority, renewal)
     }
     if (browser?.state === 'allowed') {
-      if (!tokens.length) return true
+      if (!presented) return true
       res.writeHead(303, { 'cache-control': 'no-store', 'location': './', 'referrer-policy': 'no-referrer' })
       res.end()
       return false

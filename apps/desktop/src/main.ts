@@ -27,7 +27,7 @@ import { installDesktopFileDrag } from './file-drag.ts'
 import { installDesktopDirectoryPicker } from './directory-picker.ts'
 import { installMicrophonePermissions } from './microphone-permissions.ts'
 import { DesktopBackendController } from './backend-controller.ts'
-import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopHostsSnapshot, type DesktopUpdateState } from './ipc.ts'
+import { DESKTOP_IPC, SCHEME, assertDesktopSender, type DesktopHostsSnapshot, type DesktopUpdateState, type HostFormInitial } from './ipc.ts'
 import { readDeviceInfo } from './device-info.ts'
 import { desktopUpdateReadyConfirmation, desktopUpdateWarning, formatDesktopMessage, resolveDesktopLocale, resolveDesktopStartupLocale } from './locale.ts'
 import type { DesktopMessages } from './locale.ts'
@@ -1336,9 +1336,36 @@ async function main(): Promise<void> {
   const addRemoteHost = async (): Promise<void> => {
     await openHostFormWindow({
       locale: currentDesktopLocale(),
+      mode: 'add',
+      initial: null,
       submit: async (values) => {
         try {
           publishHostsSnapshot(await hosts.addRemoteHost(values))
+          return { ok: true }
+        } catch (error) {
+          // The form stays open on a refusal; the token itself is never logged.
+          console.error(error)
+          return { ok: false, message: hostFormFailureMessage(error, currentDesktopLocale().messages) }
+        }
+      },
+    })
+  }
+  const editRemoteHost = async (hostId: string): Promise<void> => {
+    let initial: HostFormInitial
+    try {
+      initial = hosts.editForm(hostId)
+    } catch (error) {
+      // The Host disappeared between the menu snapshot and the click.
+      console.error(error)
+      return
+    }
+    await openHostFormWindow({
+      locale: currentDesktopLocale(),
+      mode: 'edit',
+      initial,
+      submit: async (values) => {
+        try {
+          publishHostsSnapshot(await hosts.editRemoteHost(hostId, values))
           return { ok: true }
         } catch (error) {
           // The form stays open on a refusal; the token itself is never logged.
@@ -1373,6 +1400,7 @@ async function main(): Promise<void> {
     messages: currentDesktopLocale().messages,
     switchTo: (hostId) => { void switchHost(hostId) },
     addHost: () => { void addRemoteHost().catch((error: unknown) => { console.error(error) }) },
+    editHost: (hostId) => { void editRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
     removeHost: (hostId) => { void removeRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
   })
   const platformMenus = (): MenuItemConstructorOptions[] => {
