@@ -86,11 +86,23 @@ it('opens native menus without stealing pointer focus and resets popup state whe
 it('moves between menu entries with arrow keys and opens the focused entry with ArrowDown', () => {
   menu = installCaptionMenu()
   const buttons = document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelectorAll('button')
+  expect([...buttons].map(button => button.textContent)).toEqual(['Application', 'Hosts', 'Edit'])
   buttons[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }))
   expect(buttons[0]!.tabIndex).toBe(-1)
   expect(buttons[1]!.tabIndex).toBe(0)
   buttons[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true }))
-  expect(invoke).toHaveBeenCalledWith(DESKTOP_IPC.windowsMenu, 'edit', 0, 0)
+  expect(invoke).toHaveBeenCalledWith(DESKTOP_IPC.windowsMenu, 'hosts', 0, 0)
+  buttons[2]!.focus()
+  buttons[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }))
+  expect(buttons[0]!.tabIndex).toBe(0)
+  expect(buttons[2]!.tabIndex).toBe(-1)
+})
+
+it('keeps Hosts inside the Application popup on Windows', () => {
+  vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
+  menu = installCaptionMenu()
+  const buttons = document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelectorAll('button')
+  expect([...buttons].map(button => button.textContent)).toEqual(['Application', 'Edit'])
 })
 
 it('restores a text input and its selection before opening a keyboard menu', async () => {
@@ -138,10 +150,11 @@ it('restores a contenteditable selection before opening Edit with the keyboard',
   buttons[0]!.focus()
   document.getSelection()!.removeAllRanges()
   buttons[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }))
-  buttons[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true }))
+  buttons[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true }))
+  buttons[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true }))
   expect(document.activeElement).toBe(editor)
   expect(document.getSelection()!.toString()).toBe('itable')
-  await vi.waitFor(() => { expect(buttons[1]!.getAttribute('aria-expanded')).toBe('false') })
+  await vi.waitFor(() => { expect(buttons[2]!.getAttribute('aria-expanded')).toBe('false') })
 })
 
 it('hides the caption menu when the document enters native fullscreen', () => {
@@ -159,7 +172,7 @@ it('targets only the focused Linux terminal and drops selection requests after f
   const select = vi.fn()
   input.addEventListener('kh-terminal-select-all', select)
   input.focus()
-  document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelectorAll('button')[1]!.click()
+  document.querySelector('[data-windows-menu]')!.shadowRoot!.querySelectorAll('button')[2]!.click()
   expect(invoke).toHaveBeenCalledWith(DESKTOP_IPC.windowsMenu, 'terminal', 0, 0)
   const listener = on.mock.calls[0]![1]
   listener()

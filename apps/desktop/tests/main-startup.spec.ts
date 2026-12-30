@@ -1548,8 +1548,16 @@ describe('desktop main startup', () => {
     await edit
     if (platform === 'win32') {
       expect(() => handler(event, 'terminal', 104, 34)).toThrow('invalid popup request')
+      expect(() => handler(event, 'hosts', 104, 34)).toThrow('invalid popup request')
       return
     }
+    const hosts = handler(event, 'hosts', 152, 34)
+    expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.id ?? item.type)).toEqual([
+      'kh-hosts-empty', 'separator', 'kh-hosts-add', 'kh-hosts-edit', 'kh-hosts-remove',
+    ])
+    expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 152, y: 34 })
+    harness.popup.mock.lastCall![0].callback!()
+    await hosts
     window.webContents.sendInputEvent.mockClear()
     const terminal = handler(event, 'terminal', 104, 34)
     const items = harness.menu.buildFromTemplate.mock.lastCall![0]
@@ -1636,6 +1644,13 @@ describe('desktop main startup', () => {
     expect(hostRows().map(row => row.checked)).toEqual([false, true])
     const saved = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as { activeHostId: string }
     expect(saved.activeHostId).toBe('spark')
+    const popup = harness.handlers.get(DESKTOP_IPC.windowsMenu)!({ sender: window.webContents, senderFrame: window.webContents.mainFrame }, 'hosts', 152, 34)
+    const popupRows = harness.menu.buildFromTemplate.mock.lastCall![0]
+    expect(popupRows.filter(row => row.type === 'radio').map(row => [row.id, row.checked])).toEqual([
+      ['kh-host-local', false], ['kh-host-spark', true],
+    ])
+    harness.popup.mock.lastCall![0].callback!()
+    await popup
   })
 
   it.each(['en-US'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
