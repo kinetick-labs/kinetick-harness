@@ -56,16 +56,15 @@ jobs:
         run: uv run --python 3.10 --group test --project python/sdk pytest
 
   # The reusable builder owns each published executable, wheel, clean-install,
-  # keyless black-box, and trusted real-API path. Pull requests validate the
-  # Linux and Windows x64 pair; master pushes run all five targets so the same
-  # workflow also covers the Linux ARM64 and macOS carriers.
+  # keyless black-box, and trusted real-API path. The fork builds Linux targets
+  # only; master pushes add the Linux ARM64 carrier to the pull-request x64 run.
   python-runtime:
     if: *validate
     needs: python-sdk
     name: python runtime / release-shaped matrix
     uses: ./.github/workflows/build-exe-for-python-sdk.yml
     with:
-      targets: ${{ github.event_name == 'push' && 'node24-linux-x64,node24-linux-arm64,node24-macos-arm64,node24-macos-x64,node24-win-x64' || 'node24-linux-x64,node24-win-x64' }}
+      targets: ${{ github.event_name == 'push' && 'node24-linux-x64,node24-linux-arm64' || 'node24-linux-x64' }}
       ci: true
     secrets:
       DEEPSEEK_API_KEY_EXTERNAL: ${{ secrets.DEEPSEEK_API_KEY_EXTERNAL }}
