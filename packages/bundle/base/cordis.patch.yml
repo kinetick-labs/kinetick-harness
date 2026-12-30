@@ -539,13 +539,3 @@
     # overlay can pin another workspace.
     - id: fs-sandbox
       name: '@kinetick-labs/kh-fs-sandbox'
-
-    # The native Kinetick adapter. No key or endpoint is inlined: both resolve per
-    # request from the `llm-deepseek:` settings section over this entry, with the
-    # key coming from the credential store below. Thinking defaults are a deployment
-    # choice.
-    - id: llm-deepseek
-      name: '@kinetick-labs/kh-llm-deepseek-api-key'
-
-    - id: llm-deepseek-account
-      name: '@kinetick-labs/kh-llm-deepseek-account'

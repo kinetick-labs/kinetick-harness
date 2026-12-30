@@ -67,7 +67,6 @@ it('registers account sign-in in a plain browser without the Desktop-only surfac
     if (reload) await c.reload(SELF)
     await c.mock.streams.opened('account/watch', reload ? 2 : 1)
     expect(c.ctx.slots.entries('settings.launcher')).toHaveLength(1)
-    expect(c.ctx.slots.entries('settings.models.sign-in')).toHaveLength(1)
     expect(quotaNoticeEntry(c)).toBeDefined()
     expect(greetingEntry(c)).toBeDefined()
     expect(platformHostEntry(c)).toBeUndefined()
@@ -82,7 +81,6 @@ withoutAccountAccess('opens no account stream and registers no account surface w
   expect(c.ctx.slots.entries('settings.launcher')).toHaveLength(0)
   expect(quotaNoticeEntry(c)).toBeUndefined()
   expect(greetingEntry(c)).toBeUndefined()
-  expect(c.ctx.slots.entries('settings.models.sign-in')).toHaveLength(0)
   expect(c.ctx.slots.entries('settings.section').some(entry => entry.options.id === 'account')).toBe(false)
   expect(c.ctx.get('accountSignIn')).toBeUndefined()
 }, 60_000)
@@ -129,7 +127,6 @@ it('shares account actions across seats, publishes dialog ownership, and opens c
   vi.stubGlobal('khDesktop', {})
   const c = await start()
   const actions = operations(c)
-  expect(c.ctx.slots.entries('settings.models.sign-in')[0]!.inject!()).toBe(actions)
   // The account UI reads the theme through the global `useTheme` standard prop, not an injected source.
   expect(actions.hooks).not.toHaveProperty('theme')
   await actions.refreshAccount()

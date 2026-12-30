@@ -14,7 +14,6 @@ export type ModelKey = keyof typeof en
 
 /** English dictionary, checked complete against the en key set. */
 export const en = {
-  'provider.account': 'Kinetick Account',
   'command.label': 'Model',
   'command.description': 'Select the model for this conversation',
   'option.loadError': 'Catalog failed to load: {message}',
@@ -43,7 +42,6 @@ export const en = {
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
-  'provider.account': 'Cuenta Kinetick',
   'command.label': 'modelo',
   'command.description': 'Selecciona el modelo para esta conversación',
   'option.loadError': 'No se pudo cargar el catálogo: {message}',
@@ -71,7 +69,6 @@ export const es = {
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
-  'provider.account': 'Compte Kinetick',
   'command.label': 'Modèle',
   'command.description': 'Sélectionnez le modèle pour cette conversation',
   'option.loadError': 'Échec du chargement du catalogue : {message}',
@@ -99,7 +96,6 @@ export const fr = {
 
 /** German dictionary, checked against the English keys. */
 export const de = {
-  'provider.account': 'Kinetick-Konto',
   'command.label': 'Modell',
   'command.description': 'Wählen Sie das Modell für dieses Gespräch aus',
   'option.loadError': 'Katalog konnte nicht geladen werden: {message}',
@@ -127,7 +123,6 @@ export const de = {
 
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
-  'provider.account': 'Kinetick Аккаунт',
   'command.label': 'Модель',
   'command.description': 'Выбрать модель для этого диалога',
   'option.loadError': 'Не удалось загрузить каталог: {message}',
@@ -155,7 +150,6 @@ export const ru = {
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
-  'provider.account': 'Kinetick Conta',
   'command.label': 'Modelo',
   'command.description': 'Selecione o modelo para esta conversa',
   'option.loadError': 'Falha ao carregar o catálogo: {message}',

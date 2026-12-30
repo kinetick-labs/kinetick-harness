@@ -6,7 +6,7 @@ import { chromium, type Browser, type Locator, type Page } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { launchRemoteConnectionFixture, type RemoteConnectionFixture } from './remote-connection-fixture.ts'
-import { credentialOnboardingStarted, openSettings, ZH_BROWSER_LOCALE } from './support.ts'
+import { openSettings, ZH_BROWSER_LOCALE } from './support.ts'
 
 const EXPECTED = fileURLToPath(new URL('./expected/remote-connection', import.meta.url))
 const MODE = webSnapshotMode()
@@ -484,10 +484,7 @@ describe('web e2e: one-use QR browser login', () => {
       try {
         const page = await context.newPage()
         const console = watchConsole(page)
-        // The scaffold starts without a Workspace, so startup navigation opens no Session to wait for.
-        const onboarding = credentialOnboardingStarted(page)
         await page.goto(scaffold.authenticatedUrl)
-        await onboarding
         await openSettings(page, 'zh')
         await page.getByRole('dialog', { name: 'Settings', exact: true })
           .getByRole('button', { name: 'Remote connection', exact: true }).click()
@@ -548,9 +545,7 @@ describe('web e2e: one-use QR browser login', () => {
           }
 
           await page.route('**/api/remoteConnection/status', route => route.abort('failed'))
-          const reloadedOnboarding = credentialOnboardingStarted(page)
           await page.reload()
-          await reloadedOnboarding
           await openSettings(page, 'zh')
           await page.getByRole('dialog', { name: 'Settings', exact: true })
             .getByRole('button', { name: 'Remote connection', exact: true }).click()
@@ -1337,10 +1332,7 @@ describe('web e2e: one-use QR browser login', () => {
     try {
       const page = await desktop.newPage()
       const console = watchConsole(page)
-      // The scaffold starts without a Workspace, so startup navigation opens no Session to wait for.
-      const onboarding = credentialOnboardingStarted(page)
       await page.goto(scaffold.authenticatedUrl)
-      await onboarding
       const section = await openRemoteSettings(page)
       const extension = page.getByRole('region', { name: 'Remote connection options', exact: true })
       const additional = await scaffold.ctx.loader.create({ name: '@fixture/remote-connection-extension' })

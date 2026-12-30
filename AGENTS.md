@@ -44,7 +44,7 @@ pnpm run build          # build:artifacts + build:check concurrently (or run sep
 pnpm run hygiene        # publint + workspace/package/dependency + NodeNext consumer checks
 pnpm run test:docs      # quick doc gates (full doc + website build: pnpm run doc-sync)
 pnpm run dev:web | dev:desktop  # build:artifacts then launch (start:* skips build; make web|dev-web|desktop|dev-desktop|build)
-pnpm kh --profile headless "task"  # run from source (needs DEEPSEEK_API_KEY)
+pnpm kh --profile headless "task"  # run from source (configure a provider and a default model first)
 ```
 
 Full script and test-tier inventories live in [`package.json`](package.json), [development.md](docs/development.md), and [testing.md](docs/testing.md). Run `pnpm run check:windows-wine` only when diagnosing a known Windows failure (needs wine; CI owns this signal).

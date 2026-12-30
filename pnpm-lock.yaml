@@ -3093,12 +3093,6 @@ importers:
       '@kinetick-labs/kh-llm':
         specifier: workspace:*
         version: link:../../llm/llm
-      '@kinetick-labs/kh-llm-deepseek-account':
-        specifier: workspace:*
-        version: link:../../llm/llm-deepseek-account
-      '@kinetick-labs/kh-llm-deepseek-api-key':
-        specifier: workspace:*
-        version: link:../../llm/llm-deepseek-api-key
       '@kinetick-labs/kh-llm-pi-ai':
         specifier: workspace:*
         version: link:../../llm/llm-pi-ai

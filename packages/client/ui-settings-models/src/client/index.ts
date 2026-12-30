@@ -1,14 +1,13 @@
 /**
  * Models settings and product-onboarding plugin, browser half. It registers
- * the Models page plus the ordered preview-notice and official-Kinetick
- * onboarding dialogs, whose UI shares this package's modal wrapper. The Host
- * settings and credential contracts stay behind their existing wire APIs.
+ * the Models page plus the first-run preview-notice dialog, whose UI shares
+ * this package's modal wrapper. The Host settings and credential contracts
+ * stay behind their existing wire APIs.
  * Export discipline:
  * packages/client/AGENTS.md.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type { SyncedConfig } from '@kinetick-labs/kh-client-config/types'
-import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 // Type-only: pulls the shell's SlotMap merge (the 'settings.section' entry).
 import type {} from '@kinetick-labs/kh-client-ui-settings/client'
 // Type-only: pulls the locale plugin's Context merge (ctx.locale).
@@ -21,8 +20,6 @@ import { auxiliaryActions } from './AuxiliaryModels.tsx'
 import { registerPluginModels } from './PluginModels.tsx'
 import { ModelsSection } from './ModelsSection.tsx'
 import type { ModelsSectionInjected } from './ModelsSection.tsx'
-import { DeepSeekOnboardingDialog } from './DeepSeekOnboardingDialog.tsx'
-import type { DeepSeekOnboardingInjected } from './DeepSeekOnboardingDialog.tsx'
 import { WelcomeNotice } from './WelcomeNotice.tsx'
 import type { WelcomeNoticeInjected } from './WelcomeNotice.tsx'
 import { WelcomeNoticeStore } from './welcome-store.ts'
@@ -46,9 +43,6 @@ declare module '@kinetick-labs/kh-client-ui-slots/client' {
 
 /** Dictionary namespace owned by this plugin. */
 const NS = 'settings.models'
-
-/** Credential-onboarding choice while the Host sends none; the Host schema default. */
-const ABSENT_CREDENTIAL_ONBOARDING = true
 
 export type {
   ModelsSettingsState, ProviderDirectoryEntry, ProviderRow,
@@ -80,15 +74,10 @@ export const inject = [
  * the ledger, wire its store to the connection, and keep it fresh on every
  * pushed invalidation (settings, credentials, or provider topology).
  * @param ctx - client root context.
- * @param config - Host-synced credential-onboarding choice, followed live until the official-Kinetick step mounts.
+ * @param _config - Host-synced plugin configuration; the plugin takes none.
  */
-export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): void {
+export function apply(ctx: ClientContext, _config: SyncedConfig<ModelsConfig>): void {
   const nativeShell = 'khDesktop' in globalThis
-  // Whether the official-Kinetick step opens on its own; the native shell owns its own onboarding.
-  const automatic: ObservableSnapshot<boolean> = {
-    getSnapshot: () => !nativeShell && (config.credentialOnboarding.get() ?? ABSENT_CREDENTIAL_ONBOARDING),
-    subscribe: listener => config.credentialOnboarding.subscribe(listener),
-  }
   ctx.effect(() => ctx.locale.register(NS, { en, es, fr, de, ru, pt }), 'ui-settings-models: copy dictionaries')
 
   const schema = createSettingsSchemaOperations(ctx.settingsSchema)
@@ -114,13 +103,6 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
       t, hooks: { settings, catalog },
       reload: () => controller.reloadAuxiliary(),
     })
-  })
-  const deepSeekOnboardingInjected = (): DeepSeekOnboardingInjected => ({
-    controller,
-    hooks: { models: controller.store, automatic },
-    operations,
-    schema,
-    t,
   })
   const welcomeController = new WelcomeNoticeStore(ctx.configForms.get<Record<string, unknown>>(WELCOME_NOTICE_SETTINGS_NAMESPACE))
   const welcomeInjected = (): WelcomeNoticeInjected => ({
@@ -168,11 +150,4 @@ export function apply(ctx: ClientContext, config: SyncedConfig<ModelsConfig>): v
     order: -100,
     inject: welcomeInjected,
   }, WelcomeNotice))
-  ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
-    name: 'settings.onboarding',
-    id: 'deepseek-official',
-    children: { 'settings.models.sign-in': { kind: 'single', scope: 'root' } },
-    order: 0,
-    inject: deepSeekOnboardingInjected,
-  }, DeepSeekOnboardingDialog))
 }

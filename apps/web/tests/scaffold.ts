@@ -23,7 +23,7 @@
 // assertConsumed for the teardown fixture-consumption check).
 import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -316,6 +316,12 @@ export interface LaunchOptions {
    * ordering.
    */
   extraOverlayPath?: string | readonly string[]
+  /**
+   * Patch file copied to the profile's own patch layer before boot. Entries it
+   * mounts stay profile-editable, unlike mounts added through an overlay, which
+   * the configuration editor treats as overlay-owned and refuses to edit.
+   */
+  extraProfilePatchPath?: string
   /**
    * Additional package manifests whose dependency closures supply experimental
    * profile layers named by {@link extraOverlayPath}.
@@ -756,6 +762,9 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     }
     const resolutionOptions = { installAnchor: INSTALL_ANCHOR, home: harnessHome, profile }
     await mkdir(profileDir, { recursive: true })
+    if (options.extraProfilePatchPath !== undefined) {
+      await copyFile(options.extraProfilePatchPath, profile.patchPath)
+    }
     const rootConfig = join(profileDir, 'cordis.yml')
     await writeFile(rootConfig, '[]\n')
     ctx.baseUrl = pathToFileURL(profileDir).href + '/'

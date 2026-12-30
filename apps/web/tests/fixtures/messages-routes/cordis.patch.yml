@@ -1,0 +1,7 @@
+# The Messages scenarios exercise the first-party routes, which the shipped bundle no
+# longer mounts: this overlay restores the API-key and account routes for these tests.
+- insert:
+    - id: llm-deepseek
+      name: '@kinetick-labs/kh-llm-deepseek-api-key'
+    - id: llm-deepseek-account
+      name: '@kinetick-labs/kh-llm-deepseek-account'

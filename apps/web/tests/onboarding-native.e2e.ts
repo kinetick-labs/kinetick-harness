@@ -1,4 +1,4 @@
-// The Host's native-onboarding setting must reach the assembled browser before its dialogs register.
+// The first-run notice is the web application's own onboarding; the native shell owns its steps.
 import { credentialKeyId, credentialKeyScope } from '@kinetick-labs/kh-credentials'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,9 +19,7 @@ describe.skipIf(MODE === 'record').each([false, true])('web e2e: native credenti
 
   beforeAll(async () => {
     scaffold = await launchWebScaffold({
-      deepSeekMissingCredential: true,
       welcomeNoticePending: true,
-      ...desktop ? {} : { extraOverlayPath: fileURLToPath(new URL('./fixtures/onboarding-native/cordis.patch.yml', import.meta.url)) },
     })
     browser = await chromium.launch()
     page = await browser.newPage({ viewport: { width: 1440, height: 960 }, locale: ZH_BROWSER_LOCALE })
@@ -91,9 +89,8 @@ describe.skipIf(MODE === 'record').each([false, true])('web e2e: native credenti
       await openSettings(page, 'zh')
       const settings = page.getByRole('dialog', { name: 'Settings', exact: true })
       await settings.getByRole('button', { name: 'Models', exact: true }).click()
-      await settings.getByLabel('API key', { exact: true }).waitFor()
+      await settings.getByRole('button', { name: 'Add model provider' }).waitFor()
       expect(await settings.getByRole('button', { name: 'Remote connection', exact: true }).count()).toBe(desktop ? 0 : 1)
-      expect(await page.getByRole('dialog', { name: 'Add an API key to get started' }).count()).toBe(0)
       expect(await welcome.count()).toBe(0)
       expect(credentialWrites).toEqual([])
       const aria = await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd)

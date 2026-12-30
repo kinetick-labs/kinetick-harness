@@ -12,7 +12,6 @@ import { WeakMapWithValues } from '@kinetick-labs/kh-util-values'
 import type { ObservableSnapshot } from '@kinetick-labs/kh-client-store'
 import { ModelCatalogDirectory, type ModelCatalogState } from './catalog.ts'
 import { ModelDirectory } from './directory.ts'
-import { pickerGroups } from './provider-order.ts'
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
@@ -59,7 +58,7 @@ export class ModelDirectoryResolver extends Service {
    * @returns Localized provider groups with each model's full reasoning capabilities.
    */
   pickerGroups(groups: readonly ModelProviderGroup[]): readonly ModelProviderGroup[] {
-    return pickerGroups(groups, this.ctx.locale.bind('model')('provider.account'))
+    return groups
   }
 
   /** Shared provider catalog and active task declarations, independent of the current Session. */

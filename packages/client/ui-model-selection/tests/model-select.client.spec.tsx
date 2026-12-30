@@ -369,8 +369,8 @@ describe('ModelSelect reasoning effort', () => {
   }]
 
   it.each([
-    { provider: 'deepseek-official', defaultEffort: 'high', rows: ['Low', 'High'] },
-    { provider: 'deepseek-account', defaultEffort: 'high', rows: ['Low', 'High'] },
+    { provider: 'deepseek-official', defaultEffort: 'high', rows: ['Off', 'Low', 'High'] },
+    { provider: 'deepseek-account', defaultEffort: 'high', rows: ['Off', 'Low', 'High'] },
     { provider: 'deepseek-official', defaultEffort: 'off', rows: ['Off', 'Low', 'High'] },
     { provider: 'gateway', defaultEffort: 'high', rows: ['Off', 'Low', 'High'] },
   ])('lists $rows for $provider with the model default $defaultEffort', ({ provider, defaultEffort, rows }) => {
@@ -390,27 +390,6 @@ describe('ModelSelect reasoning effort', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Select model/ }))
     fireEvent.click(screen.getByRole('menuitem', { name: /Effort/ }))
     expect(screen.getAllByRole('menuitemradio').map(item => item.textContent)).toEqual(rows)
-  })
-
-  it('names a saved off selection on a Kinetick route without listing it', () => {
-    const directory = createSnapshotStore(state({
-      groups: withOff('deepseek-official', 'high'),
-      current: { provider: 'deepseek-official', model: 'model', reasoningEffort: 'off' },
-    }))
-    render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel}
-      locked={false}
-      available
-      directory={directory}
-      load={vi.fn()} resolveText={resolveText}
-      select={vi.fn().mockResolvedValue({ ok: true, value: undefined })}
-      t={t}
-    />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'Select model, current Model, reasoning effort Off' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: /Effort/ }))
-    const rows = screen.getAllByRole('menuitemradio')
-    expect(rows.map(item => item.textContent)).toEqual(['Low', 'High'])
-    expect(rows.map(item => item.getAttribute('aria-checked'))).toEqual(['false', 'false'])
   })
 
   it('opens model choices without exposing a saved route absent from the catalog', () => {
@@ -1241,7 +1220,7 @@ it('hides the inherited effort until a listed model is selected', async () => {
 })
 
 
-it('places account and official models before third-party models', async () => {
+it('renders model groups in the directory order', async () => {
   const groups = ['custom', 'deepseek-official', 'deepseek-account', 'another'].map(id => ({
     id, name: id, models: [1, 2].map(index => ({ id: `${id}-${index}`, name: `${id}-${index}` })),
   }))
@@ -1251,27 +1230,13 @@ it('places account and official models before third-party models', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Select model' }))
   const names = screen.getAllByRole('menuitemradio').map(row => row.textContent)
   expect(names).toEqual([
-    'deepseek-account-1', 'deepseek-account-2', 'deepseek-official-1', 'deepseek-official-2',
-    'custom-1', 'custom-2', 'another-1', 'another-2',
+    'custom-1', 'custom-2', 'deepseek-official-1', 'deepseek-official-2',
+    'deepseek-account-1', 'deepseek-account-2', 'another-1', 'another-2',
   ])
   expect(groups.map(group => group.id)).toEqual(['custom', 'deepseek-official', 'deepseek-account', 'another'])
-  await expect(`${names.join('\n')}\n`).toMatchFileSnapshot('./expected/account-first.txt')
 })
 
-it.each([en, en])('localizes the account group while preserving external names', (copy) => {
-  const groups = ['deepseek-account', 'custom'].map(id => ({
-    id, name: id === 'deepseek-account' ? 'Kinetick Account' : 'My Gateway',
-    models: [{ id: 'model', name: 'Model' }],
-  }))
-  render(<ModelSelect {...responsiveHooks()} renderSlot={renderLabel} locked={false} available
-    directory={createSnapshotStore(state({ current: null, groups }))}
-    load={vi.fn()} resolveText={resolveText} select={vi.fn()} t={key => key in copy ? copy[key as keyof typeof copy] : key} />)
-  fireEvent.click(screen.getByRole('button', { name: copy['trigger.selectAria'] }))
-  expect(screen.getByRole('group', { name: copy['provider.account'] })).toBeTruthy()
-  expect(screen.getByRole('group', { name: 'My Gateway' })).toBeTruthy()
-})
-
-it('restores the account model name after login without changing the saved route', () => {
+it('restores the model name after the catalog returns without changing the saved route', () => {
   const groups = [{ id: 'deepseek-account', name: 'Kinetick Account', models: [
     { id: 'deepseek-flash', name: 'Kinetick Flash', reasoning },
   ] }]

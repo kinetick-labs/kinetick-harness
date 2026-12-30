@@ -1445,24 +1445,24 @@ describe('ModelsSection', () => {
       credentialOnly
       credentialRequired
       autoFocusCredential
-      cancelLabelKey="onboardingLater"
-      submitLabelKey="onboardingSave"
-      submitBusyLabelKey="onboardingSaving"
+      cancelLabelKey="cancel"
+      submitLabelKey="apply"
+      submitBusyLabelKey="applying"
       onClose={onClose}
       onSubmitCredential={onSubmitCredential}
     />)
 
     const key = screen.getByLabelText<HTMLInputElement>(en.keyInput)
-    const save = screen.getByText<HTMLButtonElement>(en.onboardingSave)
+    const save = screen.getByText<HTMLButtonElement>(en.apply)
     expect(document.activeElement).toBe(key)
     expect(key.required).toBe(true)
     expect(save.disabled).toBe(true)
-    expect(screen.getByText(en.onboardingLater)).toBeTruthy()
+    expect(screen.getByText(en.cancel)).toBeTruthy()
     expect(screen.queryByText(en.customized)).toBeNull()
     expect(screen.queryByText(en.models)).toBeNull()
     expect(screen.queryByLabelText(en.baseUrl)).toBeNull()
     // A form this short never scrolls its actions out of view, so its footer does not stick.
-    expect(editorFooter(en.onboardingSave).className).not.toContain('editorFooterSticky')
+    expect(editorFooter(en.apply).className).not.toContain('editorFooterSticky')
 
     fireEvent.change(key, { target: { value: '   ' } })
     expect(screen.getByText(en.keyRequired)).toBeTruthy()
@@ -1489,7 +1489,7 @@ describe('ModelsSection', () => {
     fireEvent.click(save)
 
     expect(onSubmitCredential).toHaveBeenCalledOnce()
-    expect(await screen.findByText(en.onboardingSaving)).toBeTruthy()
+    expect(await screen.findByText(en.applying)).toBeTruthy()
     expect(set).toHaveBeenCalledWith('DEEPSEEK_API_KEY', 'sk-onboarding')
     expect(mutate).not.toHaveBeenCalled()
     expect(onClose).not.toHaveBeenCalled()

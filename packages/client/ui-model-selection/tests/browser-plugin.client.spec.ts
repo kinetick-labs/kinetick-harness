@@ -298,7 +298,7 @@ describe('ui-model-selection dual entry', () => {
     expect(b.popup().searchLabels?.()).toEqual({ placeholder: 'Search models…', empty: 'No models available.', noResults: 'No matching models.' })
   })
 
-  it('orders popup provider groups account-first while retaining third-party catalog order', async () => {
+  it('orders popup provider groups in the directory order', async () => {
     const b = await bench()
     try {
       b.setGroups([
@@ -309,7 +309,7 @@ describe('ui-model-selection dual entry', () => {
       b.mint('s1')
       const options = await b.popup().options(projection('s1'), new AbortController().signal)
       expect([...new Set(options.map(option => option.group?.name))])
-        .toEqual(['deepseek-account', 'deepseek-official', 'external', 'last-provider'])
+        .toEqual(['external', 'deepseek-official', 'deepseek-account', 'last-provider'])
     } finally {
       await b.ctx.fiber.dispose()
     }
@@ -352,19 +352,6 @@ describe('ui-model-selection dual entry', () => {
       model: 'deepseek-v4-pro',
       reasoningEffort: 'high',
     })
-  })
-
-  it.each(['en', 'zh'] as const)('localizes account provider headings in the %s model popup', async (locale) => {
-    const b = await bench(locale)
-    try {
-      b.setGroups([{ ...GROUPS[0]!, id: 'deepseek-account', name: 'Kinetick Account' }])
-      b.remote.emit('llm/adapters-updated', [])
-      b.mint('s1')
-      const options = await b.popup().options(projection('s1'), new AbortController().signal)
-      expect(options[0]?.group?.label).toBe('Kinetick Account')
-    } finally {
-      await b.ctx.fiber.dispose()
-    }
   })
 
   it('removes account models from the picker after sign-out', async () => {

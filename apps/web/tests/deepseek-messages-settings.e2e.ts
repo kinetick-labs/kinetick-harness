@@ -13,6 +13,11 @@ import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchCons
 import { openSettings, connectFreshWorkspaceEn, saveFailureShot, ZH_BROWSER_LOCALE } from './support.ts'
 
 const EXPECTED = fileURLToPath(new URL('./expected/deepseek-messages-settings/', import.meta.url))
+/** The shipped bundle no longer mounts the first-party routes; the Messages scenarios remount them. */
+const MESSAGES_ROUTES = fileURLToPath(new URL('./fixtures/messages-routes/cordis.patch.yml', import.meta.url))
+const MESSAGES_ANCHORS = ['llm-deepseek-api-key', 'llm-deepseek-account'].map(name => fileURLToPath(
+  new URL(`../../../packages/llm/${name}/package.json`, import.meta.url),
+))
 
 it.skipIf(webSnapshotMode() === 'record').each(['deepseek-official', 'google', 'openai', 'acme-gateway'])(
   'clears the saved %s key and sends the next request with environment authentication', async (provider) => {
@@ -50,6 +55,8 @@ it.skipIf(webSnapshotMode() === 'record').each(['deepseek-official', 'google', '
       const baseURL = `http://127.0.0.1:${String(address.port)}/configured`
       scaffold = await launchWebScaffold({
         deepSeekMissingCredential: true,
+        extraProfilePatchPath: MESSAGES_ROUTES,
+        extraInstallAnchors: [...MESSAGES_ANCHORS],
         openInAppEnvironment: createLaunchEnvironmentSnapshot([{ source: 'process', values: { [envRef]: 'fixture-environment-key' } }]),
       })
       const profile = { apiKeyEnv: ref, baseURL, models: [{ id: 'clear-model' }],
@@ -215,15 +222,17 @@ it.skipIf(webSnapshotMode() === 'record').each([{ name: 'Chromium', engine: chro
 
 it.each([{ name: 'Chromium', engine: chromium }, { name: 'WebKit', engine: webkit }])(
   'keeps a foreign model drag from editing another provider input in $name', async ({ engine }) => {
-    const scaffold = await launchWebScaffold({ deepSeekMissingCredential: true })
+    const scaffold = await launchWebScaffold({
+      deepSeekMissingCredential: true,
+      extraProfilePatchPath: MESSAGES_ROUTES,
+      extraInstallAnchors: [...MESSAGES_ANCHORS],
+    })
     let browser: Browser | undefined
     try {
       browser = await engine.launch()
       const page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
       const tripwire = watchConsole(page)
       await page.goto(scaffold.authenticatedUrl, { waitUntil: 'load' })
-      await page.getByRole('dialog', { name: 'Get started', exact: true }).getByRole('button', { name: 'Add API Key', exact: true }).click()
-      await page.getByRole('dialog', { name: 'Add an API key to get started' }).getByRole('button', { name: 'Configure later' }).click()
       await openSettings(page, 'zh')
       const dialog = page.getByRole('dialog', { name: 'Settings', exact: true })
       await dialog.getByRole('button', { name: 'Models', exact: true }).click()
@@ -261,7 +270,11 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: Kinetick Messages sett
   let tripwire: ReturnType<typeof watchConsole>
 
   beforeAll(async () => {
-    scaffold = await launchWebScaffold({ deepSeekMissingCredential: true })
+    scaffold = await launchWebScaffold({
+      deepSeekMissingCredential: true,
+      extraProfilePatchPath: MESSAGES_ROUTES,
+      extraInstallAnchors: [...MESSAGES_ANCHORS],
+    })
     browser = await chromium.launch()
     page = await browser.newPage({ viewport: { width: 1680, height: 1000 }, locale: ZH_BROWSER_LOCALE })
     tripwire = watchConsole(page)
@@ -281,11 +294,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: Kinetick Messages sett
     expect(scaffold.ctx.llm.listProviders()).toContainEqual({ id: 'deepseek-official', name: 'Kinetick API' })
     expect(scaffold.ctx.llm.listProviders().filter(provider => provider.id === 'deepseek-official')).toHaveLength(1)
     expect(scaffold.ctx.agentDefaultModel.currentSelection()).toBeUndefined()
-    await page.getByRole('dialog', { name: 'Get started', exact: true }).getByRole('button', { name: 'Add API Key', exact: true }).click()
-    const onboarding = page.getByRole('dialog', { name: 'Add an API key to get started' })
-    await onboarding.getByLabel('API key', { exact: true }).fill('sk-messages-onboarding')
-    await onboarding.getByRole('button', { name: 'Save and continue' }).click()
-    await onboarding.waitFor({ state: 'detached' })
+    await scaffold.ctx.credentials.set(credentialRef('DEEPSEEK_API_KEY'), 'sk-messages-onboarding')
     await openSettings(page, 'zh')
     const dialog = page.getByRole('dialog', { name: 'Settings', exact: true })
     await dialog.getByRole('button', { name: 'Models', exact: true }).click()
@@ -350,8 +359,7 @@ describe.skipIf(webSnapshotMode() === 'record')('web e2e: Kinetick Messages sett
     await page.getByRole('menuitemradio', { name: 'Messages Flash', exact: true }).click()
     await page.getByRole('button', { name: /Select model/ }).click()
     await page.getByRole('menuitem', { name: /Effort/ }).click()
-    // The picker omits `off` on Kinetick's own routes.
-    await expect.poll(() => page.getByRole('menuitemradio').allTextContents()).toEqual(['Low', 'High', 'Max'])
+    await expect.poll(() => page.getByRole('menuitemradio').allTextContents()).toEqual(['Off', 'Low', 'High', 'Max'])
     const effortWeights = await page.getByRole('menuitemradio').evaluateAll(rows => rows.map(row =>
       getComputedStyle(row.querySelector('span span')!).fontWeight,
     ))

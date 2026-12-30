@@ -71,8 +71,6 @@
     "@kinetick-labs/kh-jobs-local": "workspace:*",
     "@kinetick-labs/kh-auxiliary-model": "workspace:*",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-llm-deepseek-account": "workspace:*",
-    "@kinetick-labs/kh-llm-deepseek-api-key": "workspace:*",
     "@kinetick-labs/kh-llm-pi-ai": "workspace:*",
     "@kinetick-labs/kh-llm-retry": "workspace:*",
     "@kinetick-labs/kh-mcp-resources": "workspace:*",
