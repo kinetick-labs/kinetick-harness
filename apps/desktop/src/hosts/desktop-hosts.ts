@@ -148,6 +148,13 @@ type ValidatedRemoteHost = {
   readonly requireTls: boolean
 }
 
+/** A migrated remote credential and the launch token it replaced for rollback. */
+interface RetainedRemoteCookie {
+  readonly credential: HostCredentialRef
+  readonly original: HostCredentialRef
+  readonly previous: string | null
+}
+
 /**
  * Validate and normalize the label, origin, token, and plain-HTTP consent of a submission.
  * @param input - Trimmed form values.
@@ -325,14 +332,33 @@ export class DesktopHosts {
     this.sessions.register({ hostId: reconciled.localId, origin, cookie: spawned.cookie, remote: false })
     this.statuses.set(reconciled.localId, { state: 'ready' })
     const remotes = document.hosts.filter(isRemoteEntry)
-    await Promise.all(remotes.map(entry => this.attach(entry)))
+    const attachments = await Promise.all(remotes.map(async entry => ({ entry, outcome: await this.attach(entry) })))
     const attached = new Set(remotes.filter(entry => this.statuses.get(entry.id)?.state === 'ready')
       .map(entry => entry.id))
+    const retained = new Map<HostId, RetainedRemoteCookie>()
+    if (writable) {
+      for (const { entry, outcome } of attachments) {
+        if (outcome === null || !outcome.exchangedToken) continue
+        const saved = await this.retainRemoteCookie(entry.id, outcome.cookie)
+        if (saved === null) continue
+        retained.set(entry.id, {
+          credential: { kind: 'remote-cookie', ref: entry.credential.ref },
+          original: entry.credential,
+          previous: saved.previous,
+        })
+      }
+    }
     document = {
       ...document,
-      hosts: document.hosts.map(entry => entry.kind === 'remote' && attached.has(entry.id)
-        ? { ...entry, lastSeenAt: timestamp }
-        : entry),
+      hosts: document.hosts.map((entry) => {
+        if (entry.kind !== 'remote') return entry
+        const migrated = retained.get(entry.id)
+        return {
+          ...entry,
+          ...(migrated === undefined ? {} : { credential: migrated.credential }),
+          ...(attached.has(entry.id) ? { lastSeenAt: timestamp } : {}),
+        }
+      }),
     }
     const desired = document.activeHostId !== null && this.sessions.find(document.activeHostId) !== null
       ? document.activeHostId
@@ -349,6 +375,17 @@ export class DesktopHosts {
         await this.file.save(document)
       } catch (error) {
         // Persistence is a convenience here; the in-memory registry still opened the window.
+        for (const [hostId, migrated] of retained) {
+          await restoreHostSecret(this.secrets, hostId, migrated.previous, this.log)
+        }
+        document = {
+          ...document,
+          hosts: document.hosts.map((entry) => {
+            if (entry.kind !== 'remote') return entry
+            const migrated = retained.get(entry.id)
+            return migrated === undefined ? entry : { ...entry, credential: migrated.original }
+          }),
+        }
         this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
       }
     }
@@ -425,18 +462,33 @@ export class DesktopHosts {
       throw error
     }
     this.document = next
-    await this.attach(entry)
+    const outcome = await this.attach(entry)
     if (this.statuses.get(id)?.state === 'ready') {
+      const retained = outcome !== null && outcome.exchangedToken
+        ? await this.retainRemoteCookie(id, outcome.cookie)
+        : null
+      const credential: HostCredentialRef = retained === null
+        ? entry.credential
+        : { kind: 'remote-cookie', ref: entry.credential.ref }
       const seen: DesktopHostsDocument = {
         ...this.document,
         hosts: this.document.hosts.map(candidate => candidate.id === id && candidate.kind === 'remote'
-          ? { ...candidate, lastSeenAt: this.now() }
+          ? { ...candidate, credential, lastSeenAt: this.now() }
           : candidate),
       }
       this.document = seen
       try {
         await this.file.save(seen)
       } catch (error) {
+        if (retained !== null) {
+          await restoreHostSecret(this.secrets, id, retained.previous, this.log)
+          this.document = {
+            ...this.document,
+            hosts: this.document.hosts.map(candidate => candidate.id === id && candidate.kind === 'remote'
+              ? { ...candidate, credential: entry.credential }
+              : candidate),
+          }
+        }
         // The Host is already usable in memory; the next launch only loses a `lastSeenAt`.
         this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
       }
@@ -480,12 +532,15 @@ export class DesktopHosts {
       throw new DesktopHostEditError(hostId, 'duplicate-origin')
     }
     const originChanged = origin !== existing.origin
+    const credential: HostCredentialRef = token.length > 0
+      ? { kind: 'device-token', ref: existing.credential.ref }
+      : existing.credential
     const updated: RemoteHostEntry = {
       id: existing.id,
       kind: 'remote',
       label,
       origin,
-      credential: existing.credential,
+      credential,
       requireTls,
       certificateFingerprint: existing.certificateFingerprint,
       ...(originChanged || existing.lastSeenAt === undefined ? {} : { lastSeenAt: existing.lastSeenAt }),
@@ -508,18 +563,33 @@ export class DesktopHosts {
     }
     this.document = next
     this.sessions.remove(hostId)
-    await this.attach(updated)
+    const outcome = await this.attach(updated)
     if (this.statuses.get(hostId)?.state === 'ready') {
+      const retained = outcome !== null && outcome.exchangedToken
+        ? await this.retainRemoteCookie(hostId, outcome.cookie)
+        : null
+      const nextCredential: HostCredentialRef = retained === null
+        ? updated.credential
+        : { kind: 'remote-cookie', ref: updated.credential.ref }
       const seen: DesktopHostsDocument = {
         ...this.document,
         hosts: this.document.hosts.map(candidate => candidate.id === hostId && candidate.kind === 'remote'
-          ? { ...updated, lastSeenAt: this.now() }
+          ? { ...updated, credential: nextCredential, lastSeenAt: this.now() }
           : candidate),
       }
       this.document = seen
       try {
         await this.file.save(seen)
       } catch (error) {
+        if (retained !== null) {
+          await restoreHostSecret(this.secrets, hostId, retained.previous, this.log)
+          this.document = {
+            ...this.document,
+            hosts: this.document.hosts.map(candidate => candidate.id === hostId && candidate.kind === 'remote'
+              ? { ...candidate, credential: updated.credential }
+              : candidate),
+          }
+        }
         // The Host is already usable in memory; the next launch only loses a `lastSeenAt`.
         this.log(`desktop hosts registry could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`)
       }
@@ -579,12 +649,16 @@ export class DesktopHosts {
     }
   }
 
-  /** Authenticate one remote entry and register its cookie against its own origin. */
-  private async attach(entry: RemoteHostEntry): Promise<void> {
+  /**
+   * Authenticate one remote entry and register its cookie against its own origin.
+   * @param entry - Remote Host entry to attach.
+   * @returns The cookie and whether it came from a launch-token exchange, or null when attach failed.
+   */
+  private async attach(entry: RemoteHostEntry): Promise<{ readonly cookie: string; readonly exchangedToken: boolean } | null> {
     if (!isAllowedAttachOrigin(entry, entry.origin)) {
       this.statuses.set(entry.id, { state: 'unavailable', reason: 'refused' })
       this.log(`desktop host ${entry.id} is unavailable: its registered origin is not permitted for attach`)
-      return
+      return null
     }
     let cookie: string
     try {
@@ -597,10 +671,35 @@ export class DesktopHosts {
       this.log(`desktop host ${entry.id} is unavailable: ${reason === 'unreachable'
         ? 'it could not be reached'
         : 'it refused authentication'}`)
-      return
+      return null
     }
     this.sessions.register({ hostId: entry.id, origin: entry.origin, cookie, remote: true })
     this.statuses.set(entry.id, { state: 'ready' })
+    return { cookie, exchangedToken: entry.credential.kind === 'device-token' }
+  }
+
+  /**
+   * Replace a Host's stored launch token with the browser cookie it exchanged for.
+   * @param hostId - Registry id of the remote Host.
+   * @param cookie - Cookie header the Host issued for this desktop.
+   * @returns The previous stored secret for rollback, or null when the cookie could not be stored.
+   */
+  private async retainRemoteCookie(hostId: string, cookie: string): Promise<{ readonly previous: string | null } | null> {
+    let previous: string | null
+    try {
+      previous = await this.secrets.read(hostId)
+    } catch (error) {
+      this.log(`desktop host ${hostId} browser session could not be stored: ${error instanceof Error ? error.message : 'unknown error'}`)
+      return null
+    }
+    if (previous === null) return null
+    try {
+      await this.secrets.save(hostId, cookie)
+      return { previous }
+    } catch (error) {
+      this.log(`desktop host ${hostId} browser session could not be stored: ${error instanceof Error ? error.message : 'unknown error'}`)
+      return null
+    }
   }
 
   /** @returns The entry's fields plus its probe state, or `pending` before {@link start}. */

@@ -3,7 +3,7 @@ import { DesktopHosts, parseDesktopHostsRequest } from './hosts/desktop-hosts.ts
 import { desktopHostsMenu, desktopHostsMenuItems, type DesktopHostsMenuOptions } from './hosts/hosts-menu.ts'
 import { DesktopHostsFile } from './hosts/registry.ts'
 import { DesktopHostSecrets } from './hosts/secrets.ts'
-import { resolveHostCredential } from './hosts/credentials.ts'
+import { authenticateHost } from './hosts/credentials.ts'
 import { openHostFormWindow, hostFormFailureMessage } from './host-form-window.ts'
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
 
@@ -34,7 +34,7 @@ import { claimDesktopSingleInstance } from './single-instance.ts'
 import { DesktopUpdateCoordinator } from './update-coordinator.ts'
 import { prepareDesktopUpdateWindow } from './update-window.ts'
 import { DesktopCommandManager } from './command-management.ts'
-import { serveWebDocument, forwardWebRequest, forwardRemoteDocument, removeLegacyHostCookies, authenticateWebHost } from './web-document.ts'
+import { serveWebDocument, forwardWebRequest, forwardRemoteDocument, removeLegacyHostCookies, authenticateWebHost, verifyWebHostCookie } from './web-document.ts'
 import { CREDENTIALS_RESET_ARGUMENT, DesktopFatalRecovery, relaunchArguments } from './fatal-recovery.ts'
 import { pruneCrashReports, RendererConsoleTail, writeCrashReport, type CrashReportSource } from './crash-report.ts'
 import { OperationJournal } from './operation-journal.ts'
@@ -514,16 +514,14 @@ async function main(): Promise<void> {
   const hostSessions = new HostSessionTable()
   // The registry is the only source of attachable Hosts; the spawned entry is written back on
   // every launch so its runtime directory and last-used time follow the child this shell runs.
-  // A remote entry's credential reference is resolved from the encrypted store and passed to the
-  // same cookie exchange the spawned Host uses, so there is no second authentication path.
+  // A remote entry's stored launch token or browser cookie is applied through the same attach
+  // path the shell uses for the spawned Host, so there is no second authentication path.
   const hostSecrets = new DesktopHostSecrets(app.getPath('userData'), safeStorage)
   const hosts = new DesktopHosts({
     file: new DesktopHostsFile(app.getPath('userData')),
     sessions: hostSessions,
     secrets: hostSecrets,
-    authenticate: async target => authenticateWebHost(
-      target.origin, await resolveHostCredential(target, hostSecrets),
-    ),
+    authenticate: target => authenticateHost(target, hostSecrets, authenticateWebHost, verifyWebHostCookie),
   })
   const browserGuests = new DesktopBrowserGuests(() => hostSessions.active()?.origin)
   // The native Hosts menu has no subscription of its own, so the shell keeps the last published
