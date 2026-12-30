@@ -1520,9 +1520,13 @@ def smoke_sdk_dynamic_tools(base_url: str, executable: Path, update_snapshots: b
         task = root / "dynamic-tool-task.txt"
         task.write_text("Call snapshot_ping once.\n", encoding="utf-8")
         patch = write_profile_patch(root, "dynamic-tools.patch.yml", sessions, [
-            {"id": "llm-deepseek", "config": {"models": [
-                {"id": "smoke-model", "toolUpdate": "addition-only"},
-            ]}},
+            {"insert": [{
+                "id": "llm-deepseek",
+                "name": "@kinetick-labs/kh-llm-deepseek-api-key",
+                "config": {"models": [
+                    {"id": "smoke-model", "toolUpdate": "addition-only"},
+                ]},
+            }]},
             {"id": "tool-bash", "disabled": True},
             {"id": "tool-pwsh", "disabled": True},
             {"id": "session-title-llm", "disabled": True},
