@@ -77,14 +77,6 @@ jobs:
           }
           printf 'Started [Deploy documentation](%s) for `%s`.\n' "$run_url" "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
 
-  cua-helper-macos:
-    if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
-    uses: ./.github/workflows/cua-helper-package-macos.yml
-    with:
-      reuse: true
-      preset: production
-      cua_macos_run_id: ${{ inputs.cua_macos_run_id }}
-
   cua-helper-windows:
     if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
     uses: ./.github/workflows/cua-helper-package-windows.yml
@@ -95,7 +87,7 @@ jobs:
 
   pack:
     name: Pack npm tarballs
-    needs: [cua-helper-macos, cua-helper-windows]
+    needs: [cua-helper-windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
