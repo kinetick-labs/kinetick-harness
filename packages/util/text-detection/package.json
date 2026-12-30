@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-util-text-detection",
   "description": "Text-or-binary decision for file content by Git's rule, with strict UTF-8 decoding",
-  "version": "0.4.0-rc.4",
+  "version": "0.4.0-rc.5",
   "publishConfig": {
     "access": "public"
   },

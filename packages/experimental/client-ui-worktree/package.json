@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-worktree",
   "description": "New Session option that starts a Session in a Git worktree, with its creation card and the worktree row settings",
-  "version": "0.4.0-rc.4",
+  "version": "0.4.0-rc.5",
   "publishConfig": {
     "access": "public"
   },
