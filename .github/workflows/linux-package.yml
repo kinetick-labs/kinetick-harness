@@ -252,15 +252,17 @@ jobs:
           exit 1
 
   # Prove the published AppImage actually reaches the update feed: launch it on a
-  # headless display with the opt-in update journal and require the shell to move
-  # from "checking" to "idle" without an error state.
+  # headless display with a recording HTTP proxy and a CDP session, trigger the
+  # product's own update check, and require a request to the feed host with no
+  # failure state reported by the shell.
   update-smoke:
     name: Update check / x64
     needs: appimage
     if: >-
-      ${{ (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/kh-v')
-           && needs.appimage.result == 'success')
-          || inputs.smoke_tag != '' }}
+      ${{ always()
+          && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/kh-v')
+               && needs.appimage.result == 'success')
+              || inputs.smoke_tag != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -274,6 +276,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             xvfb libgtk-3-0t64 libnss3 libasound2t64 libatspi2.0-0 libgbm1 \
             libsecret-1-0 libxss1 libxtst6 libnotify4 desktop-file-utils xdg-user-dirs
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
 
       - name: Download the published AppImage
         run: |
@@ -291,44 +298,134 @@ jobs:
           fi
           app="${apps[0]}"
           chmod +x "$app"
-          export HOME="$RUNNER_TEMP/smoke/home"
+          work="$RUNNER_TEMP/smoke-work"
+          export SMOKE_WORK_DIR="$work"
+          export SMOKE_APPIMAGE="$app"
+          export HOME="$work/home"
           export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share" XDG_CACHE_HOME="$HOME/.cache"
-          export KH_DESKTOP_UPDATE_JOURNAL_DIR="$RUNNER_TEMP/smoke/journal"
-          mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$HOME/Documents" "$KH_DESKTOP_UPDATE_JOURNAL_DIR"
-          setsid xvfb-run -a --server-args="-screen 0 1280x900x24" \
-            "$app" --no-sandbox > "$RUNNER_TEMP/smoke/app.log" 2>&1 &
-          pid=$!
-          for attempt in $(seq 1 45); do
-            shopt -s nullglob
-            journals=("$KH_DESKTOP_UPDATE_JOURNAL_DIR"/*.jsonl)
-            if (( ${#journals[@]} > 0 )) && grep -q '"phase":"error"' "${journals[@]}"; then break; fi
-            if (( ${#journals[@]} > 0 )) && (( $(grep -c '"phase":"idle"' "${journals[@]}" || true) >= 2 )); then break; fi
-            sleep 2
-          done
-          kill -TERM -"$pid" 2>/dev/null || true
-          wait "$pid" 2>/dev/null || true
-          echo "== update journal"
-          cat "$KH_DESKTOP_UPDATE_JOURNAL_DIR"/*.jsonl || true
-          echo "== application log (tail)"
-          tail -30 "$RUNNER_TEMP/smoke/app.log" || true
-          python3 - <<'PY'
-          import glob, json, os, sys
-          records = []
-          for path in glob.glob(os.path.join(os.environ["KH_DESKTOP_UPDATE_JOURNAL_DIR"], "*.jsonl")):
-              with open(path, encoding="utf-8") as handle:
-                  records += [json.loads(line) for line in handle if line.strip()]
-          phases = [record["phase"] for record in records if record.get("event") == "state"]
-          print("observed phases:", phases)
-          if "error" in phases:
-              sys.exit("update check reported an error: " + repr(records))
-          checked = False
-          checking = False
-          for phase in phases:
-              if phase == "checking":
-                  checking = True
-              elif phase == "idle" and checking:
-                  checked = True
-          if not checked:
-              sys.exit("no completed update check was observed before the deadline")
-          print("update check completed against the published feed")
-          PY
+          mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "$HOME/Documents"
+          cat > "$work/smoke.mjs" <<'JS'
+          import { spawn } from 'node:child_process'
+          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
+          import http from 'node:http'
+          import net from 'node:net'
+          import { join } from 'node:path'
+
+          const work = process.env.SMOKE_WORK_DIR
+          const app = process.env.SMOKE_APPIMAGE
+          const proxyLog = join(work, 'proxy.log')
+          const appLog = join(work, 'app.log')
+          writeFileSync(proxyLog, '')
+          writeFileSync(appLog, '')
+          const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds))
+
+          const proxy = http.createServer((_, response) => { response.writeHead(405); response.end() })
+          proxy.on('connect', (request, socket, head) => {
+            appendFileSync(proxyLog, `${request.url}\n`)
+            const [host, port] = request.url.split(':')
+            const upstream = net.connect(Number(port), host, () => {
+              socket.write('HTTP/1.1 200 Connection Established\r\n\r\n')
+              if (head?.length) upstream.write(head)
+              upstream.pipe(socket)
+              socket.pipe(upstream)
+            })
+            upstream.on('error', () => socket.destroy())
+            socket.on('error', () => upstream.destroy())
+          })
+          await new Promise(resolve => proxy.listen(0, '127.0.0.1', resolve))
+          const proxyPort = proxy.address().port
+
+          const child = spawn(app, ['--no-sandbox', '--remote-debugging-port=9333',
+            `--proxy-server=http://127.0.0.1:${proxyPort}`], { detached: true, stdio: ['ignore', 'pipe', 'pipe'] })
+          child.stdout.on('data', chunk => appendFileSync(appLog, chunk))
+          child.stderr.on('data', chunk => appendFileSync(appLog, chunk))
+          const stop = () => { try { process.kill(-child.pid, 'SIGTERM') } catch {} }
+          process.on('exit', stop)
+
+          let page
+          for (let attempt = 0; attempt < 90 && page === undefined; attempt++) {
+            try {
+              const response = await fetch('http://127.0.0.1:9333/json/list')
+              const targets = await response.json()
+              page = targets.find(target => target.type === 'page' && String(target.url).startsWith('kh-app://'))
+            } catch {}
+            if (page === undefined) await sleep(1000)
+          }
+          if (page === undefined) throw new Error('no product page target was exposed')
+
+          const socket = new WebSocket(page.webSocketDebuggerUrl)
+          await new Promise((resolve, reject) => {
+            socket.onopen = resolve
+            socket.onerror = () => reject(new Error('CDP connection failed'))
+          })
+          let sequence = 0
+          const pending = new Map()
+          socket.onmessage = event => {
+            const message = JSON.parse(event.data)
+            if (message.id !== undefined && pending.has(message.id)) {
+              pending.get(message.id)(message)
+              pending.delete(message.id)
+            }
+          }
+          const send = (method, params) => new Promise(resolve => {
+            const id = ++sequence
+            pending.set(id, resolve)
+            socket.send(JSON.stringify({ id, method, params }))
+          })
+          const evaluate = async expression => {
+            const reply = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })
+            if (reply.result?.exceptionDetails !== undefined) {
+              throw new Error(`page evaluation failed: ${JSON.stringify(reply.result.exceptionDetails)}`)
+            }
+            return reply.result?.result?.value
+          }
+
+          let bridgeReady = false
+          for (let attempt = 0; attempt < 60 && !bridgeReady; attempt++) {
+            bridgeReady = (await evaluate('typeof window.khDesktop?.updates?.open === "function"')) === true
+            if (!bridgeReady) await sleep(500)
+          }
+          if (!bridgeReady) throw new Error('product update bridge did not become available')
+
+          await evaluate(`(() => {
+            window.__khUpdateSmoke = { events: [] }
+            window.khDesktop.updates.subscribe(state => window.__khUpdateSmoke.events.push(state))
+            window.khDesktop.updates.open().catch(error => window.__khUpdateSmoke.events.push({ openError: String(error) }))
+            return true
+          })()`)
+
+          const feedHost = 'kinetick-labs.github.io:443'
+          let requested = false
+          for (let attempt = 0; attempt < 60 && !requested; attempt++) {
+            requested = readFileSync(proxyLog, 'utf8').split('\n').includes(feedHost)
+            if (!requested) await sleep(1000)
+          }
+          await sleep(3000)
+          const observation = await evaluate(`(async () => ({
+            status: await window.khDesktop.updates.status(),
+            events: window.__khUpdateSmoke.events,
+          }))()`)
+          stop()
+          const summary = {
+            requested,
+            proxy: readFileSync(proxyLog, 'utf8').trim().split('\n').filter(Boolean),
+            observation,
+          }
+          console.log(JSON.stringify(summary, null, 2))
+          if (!requested) {
+            console.error('no request to the update feed was observed')
+            console.error(readFileSync(appLog, 'utf8').split('\n').slice(-30).join('\n'))
+            process.exit(1)
+          }
+          if (observation.status?.failure !== undefined) {
+            console.error(`update check failed: ${observation.status.failure}`)
+            process.exit(1)
+          }
+          if (observation.events.some(event => event?.failure !== undefined || event?.openError !== undefined)) {
+            console.error('update check reported a failure')
+            process.exit(1)
+          }
+          console.log('update check reached the published feed without an error')
+          process.exit(0)
+          JS
+          xvfb-run -a --server-args="-screen 0 1280x900x24" node "$work/smoke.mjs"
