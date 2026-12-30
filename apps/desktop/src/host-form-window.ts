@@ -7,31 +7,36 @@
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { app, BrowserWindow, ipcMain, type BrowserWindowConstructorOptions, type IpcMainInvokeEvent } from 'electron'
-import { DESKTOP_IPC, type HostFormSubmitResult, type HostFormValues } from './ipc.ts'
+import { DESKTOP_IPC, encodeHostFormLaunch, type HostFormLaunch, type HostFormMode, type HostFormSubmitResult, type HostFormValues } from './ipc.ts'
 import type { DesktopLocale, DesktopMessages } from './locale.ts'
-import { DesktopHostAddError } from './hosts/desktop-hosts.ts'
+import { DesktopHostAddError, DesktopHostEditError } from './hosts/desktop-hosts.ts'
 import { HostSecretsError } from './hosts/secrets.ts'
 
-/** How the shell adds one submitted Host; errors are mapped to locale copy by this window. */
+/** How the shell adds or edits one submitted Host; errors are mapped to locale copy by this window. */
 export type HostFormSubmit = (values: HostFormValues) => Promise<HostFormSubmitResult>
 
 /** Construction inputs for {@link openHostFormWindow}. */
 export interface HostFormWindowOptions {
   /** Shell-owned copy and language for the document and its title. */
   readonly locale: DesktopLocale
+  /** Whether the form adds a Host or edits a stored one. */
+  readonly mode: HostFormMode
+  /** Stored values shown while editing, or null while adding. */
+  readonly initial: HostFormLaunch['initial']
   /** Validation, token storage, and attach performed by the runtime. */
   readonly submit: HostFormSubmit
 }
 
 /**
- * Resolve the Add Host window's fixed presentation and isolated preload.
+ * Resolve the Add/Edit Host window's fixed presentation and isolated preload.
  * @param locale - shell-owned localized copy.
- * @returns Sandboxed window options carrying only the locale identifier to the preload.
+ * @param launch - mode and initial values the document receives.
+ * @returns Sandboxed window options carrying only the locale and launch inputs to the preload.
  */
-export function hostFormWindowOptions(locale: DesktopLocale): BrowserWindowConstructorOptions {
+export function hostFormWindowOptions(locale: DesktopLocale, launch: HostFormLaunch): BrowserWindowConstructorOptions {
   return {
     width: 420,
-    height: 400,
+    height: 460,
     useContentSize: true,
     center: true,
     resizable: false,
@@ -39,10 +44,10 @@ export function hostFormWindowOptions(locale: DesktopLocale): BrowserWindowConst
     maximizable: false,
     fullscreenable: false,
     show: false,
-    title: locale.messages.hostFormTitle,
+    title: launch.mode === 'edit' ? locale.messages.hostFormTitleEdit : locale.messages.hostFormTitle,
     webPreferences: {
       preload: fileURLToPath(new URL('./preload-host-form.cjs', import.meta.url)),
-      additionalArguments: [`--kh-host-form-locale=${locale.id}`],
+      additionalArguments: [`--kh-host-form-locale=${locale.id}`, encodeHostFormLaunch(launch)],
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
@@ -51,15 +56,17 @@ export function hostFormWindowOptions(locale: DesktopLocale): BrowserWindowConst
   }
 }
 
-/** Reject a payload that is not the three strings the form names. */
+/** Reject a payload that is not the four fields the form names. */
 function parseHostFormValues(value: unknown): HostFormValues | null {
   if (typeof value !== 'object' || value === null) return null
   const record = value as Record<string, unknown>
   const label = record['label']
   const origin = record['origin']
   const token = record['token']
-  if (typeof label !== 'string' || typeof origin !== 'string' || typeof token !== 'string') return null
-  return { label, origin, token }
+  const allowPlainHttp = record['allowPlainHttp']
+  if (typeof label !== 'string' || typeof origin !== 'string' || typeof token !== 'string'
+    || typeof allowPlainHttp !== 'boolean') return null
+  return { label, origin, token, allowPlainHttp }
 }
 
 /**
@@ -73,8 +80,19 @@ export function hostFormFailureMessage(error: unknown, messages: DesktopMessages
     switch (error.problem) {
       case 'label': return messages.hostFormInvalidLabel
       case 'origin': return messages.hostFormInvalidOrigin
+      case 'plain-http': return messages.hostFormPlainHttpRequired
       case 'token': return messages.hostFormTokenRequired
       case 'duplicate-id': return messages.hostFormDuplicateId
+      case 'duplicate-origin': return messages.hostFormDuplicateOrigin
+    }
+  }
+  if (error instanceof DesktopHostEditError) {
+    switch (error.problem) {
+      case 'unknown': return messages.hostFormHostUnknown
+      case 'local': return messages.hostFormLocalHost
+      case 'label': return messages.hostFormInvalidLabel
+      case 'origin': return messages.hostFormInvalidOrigin
+      case 'plain-http': return messages.hostFormPlainHttpRequired
       case 'duplicate-origin': return messages.hostFormDuplicateOrigin
     }
   }
@@ -93,7 +111,7 @@ let disposeActiveHandlers: (() => void) | undefined
  * @throws Error when the document cannot be loaded; the window is destroyed first.
  */
 export async function openHostFormWindow(options: HostFormWindowOptions): Promise<void> {
-  const window = new BrowserWindow(hostFormWindowOptions(options.locale))
+  const window = new BrowserWindow(hostFormWindowOptions(options.locale, { mode: options.mode, initial: options.initial }))
   disposeActiveHandlers?.()
   let active = true
   const disposeHandlers = (): void => {

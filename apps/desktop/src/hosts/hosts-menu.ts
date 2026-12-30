@@ -20,6 +20,15 @@ export const HOST_MENU_ITEM_PREFIX = 'kh-host-'
 /** Id of the row that opens the native Add Host form. */
 export const HOSTS_MENU_ADD_ID = 'kh-hosts-add'
 
+/** Id of the submenu listing Hosts that may be edited. */
+export const HOSTS_MENU_EDIT_ID = 'kh-hosts-edit'
+
+/** Prefix of each editable Host's row id. */
+export const HOST_MENU_EDIT_ITEM_PREFIX = 'kh-host-edit-'
+
+/** Id of the disabled row shown when every registered Host is the spawned one. */
+export const HOSTS_MENU_EDIT_EMPTY_ID = 'kh-hosts-edit-empty'
+
 /** Id of the submenu listing Hosts that may be removed. */
 export const HOSTS_MENU_REMOVE_ID = 'kh-hosts-remove'
 
@@ -51,6 +60,11 @@ export interface DesktopHostsMenuOptions {
   readonly switchTo: (hostId: string) => void
   /** Open the native Add Host form. */
   readonly addHost: () => void
+  /**
+   * Open the native Edit Host form for one stored remote Host.
+   * @param hostId - Registry id of the Host the user picked.
+   */
+  readonly editHost: (hostId: string) => void
   /**
    * Ask the shell to confirm and remove a Host.
    * @param hostId - Registry id of the Host the user picked.
@@ -101,6 +115,15 @@ export function desktopHostsMenuItems(
       enabled: status.state === 'ready',
       click: () => { options.switchTo(status.id) },
     }))
+  // Every remote Host is editable, including the Active Host: saving re-attaches it and a failed
+  // attach falls back to the spawned Host.
+  const editRows: MenuItemConstructorOptions[] = snapshot.hosts
+    .filter(status => status.kind === 'remote')
+    .map(status => ({
+      id: `${HOST_MENU_EDIT_ITEM_PREFIX}${status.id}`,
+      label: formatDesktopMessage(options.messages.hostsMenuEditHost, { host: status.label }),
+      click: () => { options.editHost(status.id) },
+    }))
   // The Active Host is never offered: removing the origin the window is browsing would strand it.
   const removeRows: MenuItemConstructorOptions[] = snapshot.hosts
     .filter(status => status.kind === 'remote' && status.id !== snapshot.activeHostId)
@@ -116,6 +139,13 @@ export function desktopHostsMenuItems(
       id: HOSTS_MENU_ADD_ID,
       label: options.messages.hostsMenuAdd,
       click: () => { options.addHost() },
+    },
+    {
+      id: HOSTS_MENU_EDIT_ID,
+      label: options.messages.hostsMenuEdit,
+      submenu: editRows.length === 0
+        ? [{ id: HOSTS_MENU_EDIT_EMPTY_ID, label: options.messages.hostsMenuEditEmpty, enabled: false }]
+        : editRows,
     },
     {
       id: HOSTS_MENU_REMOVE_ID,

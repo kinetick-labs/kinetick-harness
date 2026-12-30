@@ -112,11 +112,74 @@ export interface DesktopHostsApi {
   switch(hostId: string): Promise<DesktopHostsSnapshot>
 }
 
-/** Values the isolated Add Host form submits; every field is raw user input. */
+/** Whether the native Host form adds a new remote Host or edits a stored one. */
+export type HostFormMode = 'add' | 'edit'
+
+/** Stored values the shell shows when the form edits an existing remote Host. */
+export interface HostFormInitial {
+  readonly label: string
+  readonly origin: string
+  readonly allowPlainHttp: boolean
+}
+
+/** Launch inputs the shell passes to the Add or Edit Host window. */
+export interface HostFormLaunch {
+  readonly mode: HostFormMode
+  /** Stored values for an edit; null while adding a Host. */
+  readonly initial: HostFormInitial | null
+}
+
+/** Values the isolated Add/Edit Host form submits; every field is raw user input. */
 export interface HostFormValues {
   readonly label: string
   readonly origin: string
+  /** Blank while editing keeps the stored token. */
   readonly token: string
+  /** Explicit consent to connect over plain `http:` with no TLS. */
+  readonly allowPlainHttp: boolean
+}
+
+/** Command-line argument prefix carrying the form's launch inputs to its preload. */
+export const HOST_FORM_OPTIONS_ARGUMENT = '--kh-host-form-options='
+
+/**
+ * Serialize the form launch inputs for the isolated document's argument list.
+ * @param launch - Mode and initial values the form starts from.
+ * @returns One `--kh-host-form-options=` argument.
+ */
+export function encodeHostFormLaunch(launch: HostFormLaunch): string {
+  return `${HOST_FORM_OPTIONS_ARGUMENT}${encodeURIComponent(JSON.stringify(launch))}`
+}
+
+/**
+ * Parse the launch inputs from a process argument list.
+ * @param argv - Arguments passed to the preload process.
+ * @returns The decoded launch inputs; a window without the argument adds a Host with empty fields.
+ * @throws Error when the argument is malformed.
+ */
+export function parseHostFormLaunch(argv: readonly string[]): HostFormLaunch {
+  const argument = argv.find(candidate => candidate.startsWith(HOST_FORM_OPTIONS_ARGUMENT))
+  if (argument === undefined) return { mode: 'add', initial: null }
+  let decoded: unknown
+  try {
+    decoded = JSON.parse(decodeURIComponent(argument.slice(HOST_FORM_OPTIONS_ARGUMENT.length)))
+  } catch (error) {
+    throw new Error('desktop host form: invalid launch options', { cause: error })
+  }
+  if (typeof decoded !== 'object' || decoded === null) throw new Error('desktop host form: invalid launch options')
+  const record = decoded as Record<string, unknown>
+  const mode = record['mode']
+  const initial = record['initial']
+  if (mode !== 'add' && mode !== 'edit') throw new Error('desktop host form: invalid launch options')
+  if (mode === 'add') {
+    if (initial !== null) throw new Error('desktop host form: invalid launch options')
+    return { mode, initial: null }
+  }
+  if (typeof initial !== 'object' || initial === null) throw new Error('desktop host form: invalid launch options')
+  const fields = initial as Record<string, unknown>
+  if (typeof fields['label'] !== 'string' || typeof fields['origin'] !== 'string'
+    || typeof fields['allowPlainHttp'] !== 'boolean') throw new Error('desktop host form: invalid launch options')
+  return { mode, initial: { label: fields['label'], origin: fields['origin'], allowPlainHttp: fields['allowPlainHttp'] } }
 }
 
 /** Outcome shown inside the form; a failure keeps the window open with locale-owned copy. */
@@ -124,13 +187,17 @@ export type HostFormSubmitResult =
   | { readonly ok: true }
   | { readonly ok: false; readonly message: string }
 
-/** The only surface the Add Host document receives. */
+/** The only surface the Add/Edit Host document receives. */
 export interface HostFormApi {
   /** Copy and language the main process selected for this window. */
   readonly locale: DesktopLocale
+  /** Which operation the form performs. */
+  readonly mode: HostFormMode
+  /** Stored values to initialize the fields with, or null for a new Host. */
+  readonly initial: HostFormInitial | null
   /**
-   * Validate and add a Host.
-   * @param values - Name, address, and token exactly as typed.
+   * Validate and submit a Host.
+   * @param values - Name, address, token, and plain-HTTP choice exactly as typed.
    * @returns Success, or a localized message to display without closing the form.
    */
   submit(values: HostFormValues): Promise<HostFormSubmitResult>

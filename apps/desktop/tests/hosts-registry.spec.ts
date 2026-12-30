@@ -87,11 +87,16 @@ describe('isAllowedAttachOrigin', () => {
     expect(isAllowedAttachOrigin(remote, 'garbage')).toBe(false)
   })
 
-  it('allows plain http only for a loopback entry that tolerates it', () => {
+  it('allows plain http only on an entry that explicitly accepts it', () => {
     const tunnel = { ...remote, origin: 'http://127.0.0.1:3080', requireTls: false }
     expect(isAllowedAttachOrigin(tunnel, 'http://127.0.0.1:3080')).toBe(true)
     expect(isAllowedAttachOrigin({ ...tunnel, requireTls: true }, 'http://127.0.0.1:3080')).toBe(false)
-    expect(isAllowedAttachOrigin({ ...tunnel, origin: 'http://10.0.0.5:3080' }, 'http://10.0.0.5:3080')).toBe(false)
+    // A tailnet Host on plain HTTP attaches only after the Edit Host form recorded consent.
+    const tailnet = { ...remote, origin: 'http://100.101.50.16:3080', requireTls: false }
+    expect(isAllowedAttachOrigin(tailnet, 'http://100.101.50.16:3080')).toBe(true)
+    expect(isAllowedAttachOrigin({ ...tailnet, requireTls: true }, 'http://100.101.50.16:3080')).toBe(false)
+    // An https origin stays allowed whichever plain-HTTP choice is stored.
+    expect(isAllowedAttachOrigin({ ...remote, requireTls: false }, 'https://spark.lab.ts.net')).toBe(true)
   })
 })
 

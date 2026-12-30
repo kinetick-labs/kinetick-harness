@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DESKTOP_IPC, type HostFormValues } from '../src/ipc.ts'
+import { DESKTOP_IPC, encodeHostFormLaunch, type HostFormLaunch, type HostFormValues } from '../src/ipc.ts'
 import { en, type DesktopLocale } from '../src/locale.ts'
-import { DesktopHostAddError } from '../src/hosts/desktop-hosts.ts'
+import { DesktopHostAddError, DesktopHostEditError } from '../src/hosts/desktop-hosts.ts'
 import { HostSecretsError } from '../src/hosts/secrets.ts'
 
 const state = vi.hoisted(() => ({
@@ -96,7 +96,10 @@ async function submitFrom(window: FakeWindow, value: unknown): Promise<unknown> 
   return handler({ sender: window.webContents, senderFrame: window.webContents.mainFrame }, value)
 }
 
-const values: HostFormValues = { label: 'Spark', origin: 'https://spark.lab.ts.net', token: 'tok' }
+const values: HostFormValues = { label: 'Spark', origin: 'https://spark.lab.ts.net', token: 'tok', allowPlainHttp: false }
+
+/** Launch inputs for a new Host; edit tests pass stored values instead. */
+const adding: HostFormLaunch = { mode: 'add', initial: null }
 
 /** Invoke the close channel as the window's own frame. */
 async function closeFrom(window: FakeWindow): Promise<void> {
@@ -106,21 +109,31 @@ async function closeFrom(window: FakeWindow): Promise<void> {
 }
 
 describe('hostFormWindowOptions', () => {
-  it('builds one fixed, sandboxed window carrying only the locale', () => {
-    const options = hostFormWindowOptions(locale)
-    expect(options).toMatchObject({ width: 420, height: 400, resizable: false, show: false, title: en.hostFormTitle })
+  it('builds one fixed, sandboxed window carrying only the locale and launch inputs', () => {
+    const options = hostFormWindowOptions(locale, adding)
+    expect(options).toMatchObject({ width: 420, height: 460, resizable: false, show: false, title: en.hostFormTitle })
     expect(options.webPreferences).toMatchObject({
       nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true,
-      additionalArguments: ['--kh-host-form-locale=en'],
+      additionalArguments: ['--kh-host-form-locale=en', encodeHostFormLaunch(adding)],
     })
     expect(String(options.webPreferences?.preload)).toContain('preload-host-form.cjs')
+  })
+
+  it('titles an edit window from the stored Host copy', () => {
+    const edit: HostFormLaunch = {
+      mode: 'edit',
+      initial: { label: 'Spark', origin: 'http://100.101.50.16:3080', allowPlainHttp: true },
+    }
+    const options = hostFormWindowOptions(locale, edit)
+    expect(options.title).toBe(en.hostFormTitleEdit)
+    expect(options.webPreferences?.additionalArguments).toEqual(['--kh-host-form-locale=en', encodeHostFormLaunch(edit)])
   })
 })
 
 describe('openHostFormWindow', () => {
   it('submits values and resolves once the window closes', async () => {
     const submit = vi.fn(async () => ({ ok: true as const }))
-    const opened = openHostFormWindow({ locale, submit })
+    const opened = openHostFormWindow({ locale, ...adding, submit })
     await vi.waitFor(() => { expect(state.handlers.size).toBe(2) })
     const window = state.windows[0]!
     await expect(submitFrom(window, values)).resolves.toEqual({ ok: true })
@@ -138,7 +151,7 @@ describe('openHostFormWindow', () => {
   })
 
   it('closes only on the document request', async () => {
-    const opened = openHostFormWindow({ locale, submit: async () => ({ ok: true }) })
+    const opened = openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })
     await vi.waitFor(() => { expect(state.handlers.size).toBe(2) })
     const window = state.windows[0]!
     await closeFrom(window)
@@ -147,12 +160,13 @@ describe('openHostFormWindow', () => {
     expect(state.handlers.size).toBe(0)
   })
 
-  it('rejects payloads that are not three strings', async () => {
+  it('rejects payloads that are not four well-formed fields', async () => {
     const submit = vi.fn(async () => ({ ok: true as const }))
-    const opened = openHostFormWindow({ locale, submit })
+    const opened = openHostFormWindow({ locale, ...adding, submit })
     await vi.waitFor(() => { expect(state.handlers.size).toBe(2) })
     const window = state.windows[0]!
-    for (const value of [null, 'values', { label: 'x' }, { label: 1, origin: 'o', token: 't' }]) {
+    for (const value of [null, 'values', { label: 'x' }, { label: 1, origin: 'o', token: 't', allowPlainHttp: false },
+      { label: 'x', origin: 'o', token: 't' }, { label: 'x', origin: 'o', token: 't', allowPlainHttp: 'yes' }]) {
       await expect(submitFrom(window, value)).resolves.toEqual({ ok: false, message: en.hostFormInvalidInput })
     }
     expect(submit).not.toHaveBeenCalled()
@@ -161,7 +175,7 @@ describe('openHostFormWindow', () => {
   })
 
   it('rejects a message from any other frame', async () => {
-    const opened = openHostFormWindow({ locale, submit: async () => ({ ok: true }) })
+    const opened = openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })
     await vi.waitFor(() => { expect(state.handlers.size).toBe(2) })
     const window = state.windows[0]!
     const handler = state.handlers.get(DESKTOP_IPC.hostForm)!
@@ -179,6 +193,7 @@ describe('openHostFormWindow', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
     const opened = openHostFormWindow({
       locale,
+      ...adding,
       submit: async () => { throw new Error('contract bug') },
     })
     await vi.waitFor(() => { expect(state.handlers.size).toBe(2) })
@@ -192,7 +207,7 @@ describe('openHostFormWindow', () => {
 
   it('destroys the window and rejects when the document cannot load', async () => {
     state.loadError = new Error('missing renderer')
-    await expect(openHostFormWindow({ locale, submit: async () => ({ ok: true }) })).rejects.toThrow('missing renderer')
+    await expect(openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })).rejects.toThrow('missing renderer')
     expect(state.windows[0]!.destroyed).toBe(true)
     expect(state.handlers.size).toBe(0)
   })
@@ -200,21 +215,21 @@ describe('openHostFormWindow', () => {
   it('rejects a load failure after the window was already destroyed', async () => {
     state.destroyOnLoad = true
     state.loadError = new Error('renderer crashed')
-    await expect(openHostFormWindow({ locale, submit: async () => ({ ok: true }) })).rejects.toThrow('renderer crashed')
+    await expect(openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })).rejects.toThrow('renderer crashed')
     expect(state.handlers.size).toBe(0)
   })
 
   it('does not show a window destroyed while its document loaded', async () => {
     state.destroyOnLoad = true
-    await openHostFormWindow({ locale, submit: async () => ({ ok: true }) })
+    await openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })
     expect(state.windows[0]!.shown).toBe(false)
     expect(state.handlers.size).toBe(0)
   })
 
   it('replaces the previous window handlers when opened again', async () => {
-    const first = openHostFormWindow({ locale, submit: async () => ({ ok: true }) })
+    const first = openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })
     await vi.waitFor(() => { expect(state.handlers.size).toBe(2) })
-    const second = openHostFormWindow({ locale, submit: async () => ({ ok: true }) })
+    const second = openHostFormWindow({ locale, ...adding, submit: async () => ({ ok: true }) })
     await vi.waitFor(() => { expect(state.windows).toHaveLength(2) })
     expect(state.handlers.size).toBe(2)
     state.windows[0]!.close()
@@ -228,11 +243,23 @@ describe('hostFormFailureMessage', () => {
   it.each([
     ['label', en.hostFormInvalidLabel],
     ['origin', en.hostFormInvalidOrigin],
+    ['plain-http', en.hostFormPlainHttpRequired],
     ['token', en.hostFormTokenRequired],
     ['duplicate-id', en.hostFormDuplicateId],
     ['duplicate-origin', en.hostFormDuplicateOrigin],
   ] as const)('maps the %s refusal to locale copy', (problem, expected) => {
     expect(hostFormFailureMessage(new DesktopHostAddError(problem), en)).toBe(expected)
+  })
+
+  it.each([
+    ['unknown', en.hostFormHostUnknown],
+    ['local', en.hostFormLocalHost],
+    ['label', en.hostFormInvalidLabel],
+    ['origin', en.hostFormInvalidOrigin],
+    ['plain-http', en.hostFormPlainHttpRequired],
+    ['duplicate-origin', en.hostFormDuplicateOrigin],
+  ] as const)('maps the edit %s refusal to locale copy', (problem, expected) => {
+    expect(hostFormFailureMessage(new DesktopHostEditError('spark', problem), en)).toBe(expected)
   })
 
   it('explains an unavailable keychain and hides unknown diagnostics', () => {
