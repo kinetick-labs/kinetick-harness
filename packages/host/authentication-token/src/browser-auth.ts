@@ -445,7 +445,9 @@ export class BrowserAuth {
     const browser = this.verifiedBrowser(req, secure)
     if (browser?.state === 'unavailable') return this.writeUnavailable(req, res)
     const authority = requestAudience(req.headers, secure)
-    const launchToken = bearer === undefined ? (tokens.length === 1 ? tokens[0] : undefined) : bearer.token
+    let launchToken: string | undefined
+    if (bearer !== undefined) launchToken = bearer.token
+    else if (tokens.length === 1) launchToken = tokens[0]
     if (authority !== undefined && launchToken !== undefined && tokenMatches(launchToken, this.launchToken)) {
       const renewal = browser?.state === 'allowed' ? browser : undefined
       return this.exchange(req, res, secure, authority, renewal)
