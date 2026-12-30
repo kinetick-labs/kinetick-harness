@@ -1,6 +1,6 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-account",
-  "description": "Manage Kinetick login and open Platform billing pages",
+  "description": "Account profile, Platform sign-out and billing links, and the desktop introduction",
   "version": "0.4.0-rc.4",
   "publishConfig": {
     "access": "public"
@@ -72,7 +72,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
-    "@kinetick-labs/kh-host-webserver": "workspace:*",
     "big.js": "^7.0.1",
     "@kinetick-labs/kh-client-ui-responsive": "workspace:*"
   },
