@@ -35,10 +35,6 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     uses: ./.github/workflows/ci.yml
 
-  native-windows:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    uses: ./.github/workflows/ci-windows.yml
-
   ssh-helper:
     if: github.event_name == 'workflow_dispatch' && inputs.suite == 'ssh-helper'
     name: ssh helper / native artifacts

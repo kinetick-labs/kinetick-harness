@@ -825,7 +825,7 @@ describe('CI workflow', () => {
     expect(enabled).toEqual(['windows'])
   })
 
-  it('reuses the three PR workflows only for master pushes alongside Wine', () => {
+  it('reuses the PR workflows only for master pushes alongside Wine', () => {
     const workflow = loadWorkflow('.github/workflows/ci-master.yml')
     expect(workflow.on).toMatchObject({ push: { branches: ['master'] } })
     if (!isRecord(workflow.jobs)) throw new TypeError('CI master must define jobs')
@@ -834,7 +834,7 @@ describe('CI workflow', () => {
       if (typeof job.if !== 'string') return job.if !== false
       return runInNewContext(job.if, { github: { event_name: 'push', ref: 'refs/heads/master' }, inputs: {} }, { timeout: 1000 }) === true
     })
-    expect(active.map(([id]) => id).sort()).toEqual(['linux', 'native-windows', 'python', 'windows'])
+    expect(active.map(([id]) => id).sort()).toEqual(['linux', 'python', 'windows'])
     expect(workflowJob(workflow, 'python')).toEqual({
       if: "github.event_name == 'push' && github.ref == 'refs/heads/master'",
       uses: './.github/workflows/ci-python.yml',
@@ -843,7 +843,6 @@ describe('CI workflow', () => {
     const linux = loadWorkflow('.github/workflows/ci.yml')
     for (const [id, file] of [
       ['linux', 'ci.yml'],
-      ['native-windows', 'ci-windows.yml'],
       ['python', 'ci-python.yml'],
     ] as const) {
       if (id !== 'python') {
