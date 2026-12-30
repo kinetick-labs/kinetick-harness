@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-working-directory-context",
   "description": "Session working directory validation and runtime context",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "publishConfig": {
     "access": "public"
   },

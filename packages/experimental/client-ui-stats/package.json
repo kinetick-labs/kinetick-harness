@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-client-ui-stats",
   "description": "Per-turn and per-step context, timing, cache, and tool-cost table contributed as an experimental conversation View",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "publishConfig": {
     "access": "public"
   },

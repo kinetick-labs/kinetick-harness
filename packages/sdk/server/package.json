@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-jsonrpc-server",
   "description": "Stdio JSON-RPC server plugin for out-of-process Kinetick Harness SDK clients",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "publishConfig": {
     "access": "public"
   },

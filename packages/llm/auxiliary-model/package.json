@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-auxiliary-model",
   "description": "Select a model and reasoning effort for each auxiliary task",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "publishConfig": {
     "access": "public"
   },

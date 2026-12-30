@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm-deepseek-account",
   "description": "Kinetick account provider authentication and discovery",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "publishConfig": {
     "access": "public"
   },

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-storage",
   "description": "Storage hub (ctx.storage): named backend registry plus mounted data-form facilities for the Kinetick Harness",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "publishConfig": {
     "access": "public"
   },

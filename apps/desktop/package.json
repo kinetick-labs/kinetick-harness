@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-desktop",
   "description": "Electron desktop shell for a bundled kh runtime and external plugins",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "private": true,
   "license": "MIT",
   "author": {

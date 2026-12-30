@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-read-aloud-bundle",
   "description": "Experimental read-aloud of assistant replies with Kinetick cloud speech synthesis",
-  "version": "0.4.0-rc.6",
+  "version": "0.4.0-rc.7",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
