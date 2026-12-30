@@ -90,6 +90,7 @@ export const OPTIONAL_BUNDLES = [
 export const ON_DEMAND_BUNDLES = [
   '@kinetick-labs/kh-subagent-claude-code',
   '@kinetick-labs/kh-subagent-codex',
+  '@kinetick-labs/kh-cursor-plugin',
 ] as const satisfies readonly string[]
 
 /**

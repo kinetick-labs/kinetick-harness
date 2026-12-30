@@ -1,0 +1,17 @@
+- insert:
+    - id: kh-cursor-plugin
+      name: '@kinetick-labs/kh-cursor-plugin'
+      config:
+        runtime: local
+        useMcp: false
+        provider: true
+        providerId: cursor
+        apiKeyEnv: CURSOR_API_KEY
+        model: composer-2.5
+        sandbox: true
+        waitForResult: true
+        timeoutMs: 600000
+        cloudStartingRef: main
+        autoCreatePr: false
+        mcpTransport: stdio
+        mcpRuntime: cloud

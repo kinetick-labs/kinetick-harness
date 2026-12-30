@@ -1,0 +1,71 @@
+{
+  "name": "@kinetick-labs/kh-cursor-plugin",
+  "description": "Run Cursor as a Kinetick Harness model provider, with optional SDK and MCP tools for independent local or cloud agents",
+  "icon": "./icon.svg",
+  "version": "0.4.0-rc.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetick-labs/KinetickHarness.git",
+    "directory": "packages/llm/cursor-plugin"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "kh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@kinetick-labs/kh-client-ui-settings-models",
+        "@kinetick-labs/kh-client-ui-plugin-manager",
+        "@kinetick-labs/kh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*"
+  },
+  "dependencies": {
+    "@cursor/sdk": "1.7.0",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@kinetick-labs/kh-home-paths": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/schemastery": "workspace:~",
+    "@kinetick-labs/kh-llm": "workspace:*",
+    "@kinetick-labs/kh-tools": "workspace:*"
+  }
+}

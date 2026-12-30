@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cursor provider",
+    "description": "Run Cursor as a Kinetick Harness model provider, with optional SDK and MCP tools for independent local or cloud agents."
+  }
+}

@@ -20,6 +20,14 @@ export const OFFICIAL_ON_DEMAND_CATALOG: readonly OfficialBundleCatalogEntry[] =
       icon: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB4PSIxNC45ODkzIiB5PSIxNS4xODc3IiB3aWR0aD0iMTIuMjM2NSIgaGVpZ2h0PSIxMi4yMzY1IiByeD0iMiIgZmlsbD0idXJsKCNraF9wbHVnaW5fYXJ0X1IwYSkiIGZpbGwtb3BhY2l0eT0iMC44Ij48L3JlY3Q+PHJlY3QgeD0iOC44NzEwOSIgeT0iOS4wNjk3IiB3aWR0aD0iMTIuMjM2NSIgaGVpZ2h0PSIxMi4yMzY1IiByeD0iMiIgZmlsbD0idXJsKCNraF9wbHVnaW5fYXJ0X1IwYikiIGZpbGwtb3BhY2l0eT0iMC44Ij48L3JlY3Q+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJraF9wbHVnaW5fYXJ0X1IwYSIgeDE9IjIxLjEwNzUiIHkxPSIxNS4xODc3IiB4Mj0iMjEuMTA3NSIgeTI9IjI3LjQyNDMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNDVFN0E0Ij48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDU5MDlEIj48L3N0b3A+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImtoX3BsdWdpbl9hcnRfUjBiIiB4MT0iMTQuOTg5NCIgeTE9IjkuMDY5NyIgeDI9IjE0Ljk4OTQiIHkyPSIyMS4zMDYzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY5QjlGRiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMyNERFMiI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPgo=',
     },
   },
+  {
+    packageName: '@kinetick-labs/kh-cursor-plugin',
+    meta: {
+      title: { 'en': 'Cursor provider' },
+      description: { 'en': 'Run Cursor as a Kinetick Harness model provider, with optional SDK and MCP tools for independent local or cloud agents.' },
+      icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTMxOCIvPgogIDxwYXRoIGQ9Ik0yMCAxMiBMMjAgNDYgTDI5IDM3LjUgTDM1IDUwIEw0MSA0NyBMMzUgMzUgTDQ3IDM0IFoiIGZpbGw9IiNmNWY2ZjgiLz4KPC9zdmc+Cg==',
+    },
+  },
 ]
 
 /** Official connector entries in `CONNECTOR_BUNDLES` order, independent of installed packages and registry availability. */

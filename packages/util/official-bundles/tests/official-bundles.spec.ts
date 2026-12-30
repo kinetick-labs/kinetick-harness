@@ -4,8 +4,12 @@ import { describe, expect, it } from 'vitest'
 import { CONNECTOR_BUNDLES, EXPERIMENTAL_BUNDLES, HIDDEN_BUNDLES, MORE_BUNDLES, OFFICIAL_CONNECTOR_CATALOG, OFFICIAL_ON_DEMAND_CATALOG, ON_DEMAND_BUNDLES, OPTIONAL_BUNDLES, PROFILE_TEMPLATES } from '../src/index.ts'
 
 describe('Official catalogs', () => {
-  it('offers exactly the two native subagent integrations on demand', () => {
-    expect(ON_DEMAND_BUNDLES).toEqual(['@kinetick-labs/kh-subagent-claude-code', '@kinetick-labs/kh-subagent-codex'])
+  it('offers the official on-demand integrations', () => {
+    expect(ON_DEMAND_BUNDLES).toEqual([
+      '@kinetick-labs/kh-subagent-claude-code',
+      '@kinetick-labs/kh-subagent-codex',
+      '@kinetick-labs/kh-cursor-plugin',
+    ])
   })
 
   it.each([
