@@ -236,6 +236,8 @@ const packageFileExtras: Readonly<Record<string, readonly string[]>> = {
   '@kinetick-labs/kh-device-hub': ['lib/identity.js'],
   // The physical-key protocol is a public entry usable without the browser service.
   '@kinetick-labs/kh-client-shortcuts': ['lib/protocol.js'],
+  // The Cursor plugin starts this MCP server as a child process beside the package entry.
+  '@kinetick-labs/kh-cursor-plugin': ['lib/mcp-server.js'],
   // The Feishu entry skill travels with the package; the guides it indexes stay in lark-cli.
   '@kinetick-labs/kh-feishu': ['skills'],
   // The WeCom plugin ships its entry skill; the upstream guides it indexes are downloaded at load.

@@ -129,6 +129,8 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   '@kinetick-labs/kh-user-questions': ['UserQuestionError'],
   // The tool registry and every subclass rely on `instanceof` against one HarnessError class.
   '@kinetick-labs/kh-error': ['HarnessError'],
+  // Path helpers read process environment; consumers share the installed home-path package.
+  '@kinetick-labs/kh-home-paths': ['resolveKhHome'],
   // The Remote plugin uses the injected credential service; its key helper follows that peer.
   '@kinetick-labs/kh-credentials': ['credentialKey'],
   // The two login issuers share the directory's display fields and requested browser hints.
@@ -173,6 +175,8 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   '@kinetick-labs/kh-timeout': ['deadline', 'timeoutOf'],
   // Imported web tool results must render exactly like the installed web tools' results and cards.
   '@kinetick-labs/kh-tool-web': ['fetchMetaFromValue', 'formatFetchOutput', 'formatSearchOutput', 'searchMetaFromValue'],
+  // Adapters subclass the installed LLM adapter; callers match LlmError with `instanceof`; ToolCallId brands stay on that peer.
+  '@kinetick-labs/kh-llm': ['LlmAdapter', 'LlmError', 'ToolCallId'],
 } as const satisfies HostDependencyExports
 
 /** Exact import specifier to reviewed runtime exports. */

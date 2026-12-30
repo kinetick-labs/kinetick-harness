@@ -18526,9 +18526,6 @@ importers:
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
-      '@kinetick-labs/kh-home-paths':
-        specifier: workspace:*
-        version: link:../../util/home-paths
       '@modelcontextprotocol/sdk':
         specifier: ^1.31.0
         version: 1.31.0(supports-color@9.4.0)(zod@4.6.6)
@@ -18539,6 +18536,18 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-client-ui-conversation':
+        specifier: workspace:*
+        version: link:../../client/ui-conversation
+      '@kinetick-labs/kh-client-ui-plugin-manager':
+        specifier: workspace:*
+        version: link:../../client/ui-plugin-manager
+      '@kinetick-labs/kh-client-ui-settings-models':
+        specifier: workspace:*
+        version: link:../../client/ui-settings-models
+      '@kinetick-labs/kh-home-paths':
+        specifier: workspace:*
+        version: link:../../util/home-paths
       '@kinetick-labs/kh-llm':
         specifier: workspace:*
         version: link:../llm
