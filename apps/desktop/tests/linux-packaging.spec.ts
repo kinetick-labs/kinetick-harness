@@ -1,7 +1,7 @@
 /** Behavior of the artifact-only Linux AppImage packaging target. */
 
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -93,5 +93,49 @@ describe('linux AppImage packaging', () => {
     expect(config.extraMetadata.khMandatoryUpdatePolicy).toBeUndefined()
     expect(config.win.target).toEqual(['nsis'])
     expect(config.extraMetadata.khDesktopUpdateChannel).toBe('stable')
+  })
+
+  it('loads the test preset without macOS signing secrets and declares the generic update feed', async () => {
+    const { createElectronBuilderConfig } = await import('../scripts/electron-builder-config.mjs')
+    const { loadDesktopPackageEnvironment } = await import('../scripts/desktop-package-environment.mjs')
+    const root = mkdtempSync(join(tmpdir(), 'kh-linux-preset-'))
+    try {
+      mkdirSync(join(root, 'presets'))
+      writeFileSync(join(root, 'presets', 'test.env'), [
+        'KH_DESKTOP_APP_ID=com.kinetick.kh',
+        'KH_DESKTOP_AUTO_UPDATE_ENV=test',
+        'KH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://updates.example.com',
+        'KH_DESKTOP_MANDATORY_UPDATE_CONFIG={"allowedPageOrigins":["https://updates.example.com"],"allowedAuthOrigins":["https://updates.example.com"]}',
+        'DOWNLOAD_TEST_ORIGIN=https://updates.example.com',
+        'DOWNLOAD_TEST_RELEASE_ID=0123456789abcdef0123456789abcdef',
+      ].join('\n'))
+      // No secrets/ directory: a Linux preset owns neither signing credentials
+      // nor a macOS signing file.
+      const environment = loadDesktopPackageEnvironment('linux',
+        { KH_PACKAGING_PRESET: 'test', KH_PACKAGING_CONFIG_DIR: root, KH_DESKTOP_UPDATE_CHANNEL: 'stable' },
+        join(root, 'absent-checkout'))
+      expect(environment).toMatchObject({
+        KH_PACKAGING_PRESET: 'test',
+        KH_DESKTOP_APP_ID: 'com.kinetick.kh',
+        KH_DESKTOP_AUTO_UPDATE_ENV: 'test',
+        KH_DESKTOP_UPDATE_CHANNEL: 'stable',
+        DOWNLOAD_TEST_ORIGIN: 'https://updates.example.com',
+        DOWNLOAD_TEST_RELEASE_ID: '0123456789abcdef0123456789abcdef',
+      })
+      expect(environment.KH_DESKTOP_UNSIGNED).toBeUndefined()
+      const config = createElectronBuilderConfig({
+        ...environment,
+        KH_DESKTOP_TARGET_PLATFORM: 'linux',
+        KH_DESKTOP_TARGET_ARCH: 'x64',
+      }, 'linux', 'x64')
+      expect(config.publish).toEqual([{
+        provider: 'generic',
+        url: 'https://updates.example.com/kh-desk/0123456789abcdef0123456789abcdef/feeds/linux-x64/',
+        channel: 'stable',
+      }])
+      expect(config.extraMetadata.khMandatoryUpdatePolicy).toBeDefined()
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 })
