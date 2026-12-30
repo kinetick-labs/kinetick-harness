@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-webhook",
   "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed Kinetick Harness Sessions",
-  "version": "0.4.0-rc.2",
+  "version": "0.4.0-rc.3",
   "publishConfig": {
     "access": "public"
   },
