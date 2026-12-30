@@ -23,7 +23,15 @@
     "./src/*": "./src/*",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
-    "./cordis.patch.yml": "./cordis.patch.yml"
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./mcp-server": {
+      "types": "./lib/types/mcp-server.d.ts",
+      "default": "./lib/mcp-server.js"
+    },
+    "./cli": {
+      "types": "./lib/types/cli.d.ts",
+      "default": "./lib/cli.js"
+    }
   },
   "files": [
     "icon.svg",
@@ -33,7 +41,9 @@
     "lib/types/**/*.d.ts",
     "lib/types/**/*.d.ts.map",
     "lib/**/*.js.map",
-    "src"
+    "src",
+    "lib/cli.js",
+    "lib/mcp-server.js"
   ],
   "license": "MIT",
   "kh": {
@@ -51,7 +61,6 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/schemastery": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*"
   },
@@ -64,8 +73,11 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/schemastery": "workspace:~",
     "@kinetick-labs/kh-llm": "workspace:*",
-    "@kinetick-labs/kh-tools": "workspace:*"
+    "@kinetick-labs/kh-tools": "workspace:*",
+    "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
+    "@kinetick-labs/kh-client-ui-plugin-manager": "workspace:*",
+    "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
+    "@kinetick-labs/kh-client-ui-renderer": "workspace:*"
   }
 }

@@ -34,6 +34,8 @@ const EXECUTABLE_SOURCE_ALLOWLIST = new Map<string, string>([
   ['apps/cli/src/installed-bin.ts', 'installed kh command entry'],
   ['apps/cli/src/bin.ts', 'supported kh application launcher'],
   ['apps/desktop/scripts/logged-notarytool.mjs', 'build-only notarization logging wrapper'],
+  ['packages/llm/cursor-plugin/src/cli.ts', 'on-demand plugin CLI entry'],
+  ['packages/llm/cursor-plugin/src/mcp-server.ts', 'on-demand plugin MCP server entry'],
   ['packages/context/latest-reminder/tests/fixtures/driver.ts', 'test-only subprocess driver'],
   ['packages/context/time-context/tests/fixtures/driver.ts', 'test-only subprocess driver'],
   ['packages/experimental/webworker-packer/bin.js', 'build-only wrapper'],

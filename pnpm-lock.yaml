@@ -18539,6 +18539,18 @@ importers:
       '@deepseek-ai/cordis':
         specifier: workspace:~
         version: link:../../../vendor/cordis
+      '@kinetick-labs/kh-client-ui-conversation':
+        specifier: workspace:*
+        version: link:../../client/ui-conversation
+      '@kinetick-labs/kh-client-ui-plugin-manager':
+        specifier: workspace:*
+        version: link:../../client/ui-plugin-manager
+      '@kinetick-labs/kh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../../client/ui-renderer
+      '@kinetick-labs/kh-client-ui-settings-models':
+        specifier: workspace:*
+        version: link:../../client/ui-settings-models
       '@kinetick-labs/kh-llm':
         specifier: workspace:*
         version: link:../llm

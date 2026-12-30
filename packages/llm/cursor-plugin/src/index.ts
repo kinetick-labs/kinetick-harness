@@ -1,5 +1,5 @@
 import type { Context } from '@deepseek-ai/cordis'
-import '@kinetick-labs/kh-llm'
+import type {} from '@kinetick-labs/kh-llm'
 import { CursorLlmAdapter } from './adapter.ts'
 import { Config, usesMcp, type Config as CursorAgentsConfig } from './config.ts'
 import { resolveApiKey } from './credentials.ts'
