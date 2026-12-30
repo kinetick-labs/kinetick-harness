@@ -2278,6 +2278,34 @@ describe('ModelsSection', () => {
     expect(screen.queryAllByLabelText(en.keyInput)).toHaveLength(0)
   })
 
+  it('shows the API key on an unknown provider that names a credential reference', async () => {
+    const { face, set } = scriptedFace()
+    const closed = vi.fn()
+    const namespace: SettingsNamespaceView = {
+      ns: 'kh-cursor-plugin',
+      schema: JSON.parse(JSON.stringify(Schema.object({
+        apiKeyEnv: Schema.string(),
+        model: Schema.string(),
+      }).toJSON())) as JsonValue,
+      value: { apiKeyEnv: 'CURSOR_API_KEY', model: 'composer-2.5' },
+      user: {},
+      autoGenerate: true, applies: 'live',
+      secrets: [],
+      revision: 0,
+    }
+    render(<ProviderEditor provider="cursor" displayName="Cursor" namespace={namespace}
+      settingsPath={[]} schema={settingsSchema} operations={operationsWith(face)}
+      t={key => en[key]} readOnly={false} onClose={closed}
+      nativeAuth={{ env: ['CURSOR_API_KEY'], oauth: false }} />)
+    expect(screen.getByLabelText(en.keyInput)).toBeTruthy()
+    expect(screen.getByText(content => content.includes(`${en.advancedHint} (kh-cursor-plugin)`))).toBeTruthy()
+    expect(screen.getByText<HTMLButtonElement>(en.apply).disabled).toBe(false)
+    fireEvent.change(screen.getByLabelText<HTMLInputElement>(en.keyInput), { target: { value: 'cursor-key' } })
+    fireEvent.click(screen.getByText(en.apply))
+    await waitFor(() => { expect(closed).toHaveBeenCalledWith(true) })
+    expect(set).toHaveBeenCalledWith('CURSOR_API_KEY', 'cursor-key')
+  })
+
   it('surfaces a rejected settings write and never stores the key after it', async () => {
     const { set } = await mountSection({
       mutate: vi.fn(() => Promise.resolve(remoteFail('llm-pi-ai: unknown pi-ai provider "bogus"', 'settings/rejected'))),

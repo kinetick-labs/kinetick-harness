@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'kh-cursor-plugin',
+  id: '@kinetick-labs/kh-cursor-plugin',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -42,6 +42,7 @@ window.__ModuleLoader__.load({
 
     function CursorConfigForm(props) {
       const compact = props.compact === true;
+      const showKey = props.showKey !== false;
       const [config, setConfig] = useState(null);
       const [keyDraft, setKeyDraft] = useState('');
       const [status, setStatus] = useState('');
@@ -116,11 +117,11 @@ window.__ModuleLoader__.load({
       }
 
       return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
-        h('p', { style: { margin: '0 0 8px' } },
+        showKey ? h('p', { style: { margin: '0 0 8px' } },
           config.keyConfigured
             ? 'A Cursor API key is configured.'
-            : 'No Cursor API key is configured yet.'),
-        h('label', { style: fieldStyle },
+            : 'No Cursor API key is configured yet.') : null,
+        showKey ? h('label', { style: fieldStyle },
           'API key',
           h('input', {
             type: 'password',
@@ -129,12 +130,12 @@ window.__ModuleLoader__.load({
             placeholder: config.keyConfigured ? 'Replace the saved key' : 'Paste a Cursor API key',
             onChange: (event) => setKeyDraft(event.target.value),
             style: inputStyle,
-          })),
-        h('div', { style: { display: 'flex', gap: '8px', marginBottom: '12px' } },
+          })) : null,
+        showKey ? h('div', { style: { display: 'flex', gap: '8px', marginBottom: '12px' } },
           h('button', { type: 'button', style: buttonStyle, disabled: busy || !keyDraft.trim(), onClick: saveKey }, 'Save key'),
           config.keyConfigured
             ? h('button', { type: 'button', style: buttonStyle, disabled: busy, onClick: clearKey }, 'Clear key')
-            : null),
+            : null) : null,
         h('label', { style: { ...fieldStyle, flexDirection: 'row', alignItems: 'center', gap: '8px' } },
           h('input', {
             type: 'checkbox',
@@ -190,7 +191,7 @@ window.__ModuleLoader__.load({
     function ModelsCard() {
       return h('div', { style: { marginTop: '12px' } },
         h('strong', null, 'Cursor agents'),
-        h(CursorConfigForm, { compact: true }));
+        h(CursorConfigForm, { compact: true, showKey: false }));
     }
 
     function PluginPage(props) {
@@ -269,11 +270,11 @@ window.__ModuleLoader__.load({
         }, ModelsCard));
         ctx.slots.inject('plugins.row.config', () => ctx.slots.register({
           name: 'plugins.row.config',
-          key: 'kh-cursor-plugin#kh-cursor-plugin',
+          key: '@kinetick-labs/kh-cursor-plugin#kh-cursor-plugin',
         }, PluginPage));
         ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
           name: 'plugins.bundle.config',
-          key: 'kh-cursor-plugin',
+          key: '@kinetick-labs/kh-cursor-plugin',
         }, PluginPage));
         ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({
           name: 'conversation.session.header.utilities',

@@ -5,7 +5,7 @@ This guide assumes you started the Web UI through the [root README](../../../REA
 
 ## Configure Kinetick
 
-Open **Settings → Models**. The Kinetick API card exposes one API-key field; enter the key and save it.
+Open **Settings → Models**. The Kinetick API card exposes one API-key field; enter the key and save it. A provider whose card has no curated editor, such as Cursor, still shows its API key when the profile names a credential reference. Other fields for that provider stay in `cordis.patch.yml`, and the provider's own card can add the fields it edits.
 
 ![The Models page: the Kinetick card, with Add model provider below it](providers-models-page.png)
 

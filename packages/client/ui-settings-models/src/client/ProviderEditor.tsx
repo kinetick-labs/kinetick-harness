@@ -30,7 +30,7 @@ import { ModelsGuideLink } from './ModelsGuideLink.tsx'
 import { RetryPolicyEditor, retryPolicyDefaults, retryPolicyFailure } from './RetryPolicyEditor.tsx'
 import styles from './ModelsSection.module.css'
 
-/** Per-adapter-family curated field sets (unknown namespaces get the hint alone). */
+/** Per-adapter-family curated field sets. An unknown namespace keeps the hint, and still edits a named API key. */
 type EditorLayout = 'deepseek' | 'pi-ai' | 'unknown'
 
 /** Why a save stopped. */
@@ -430,6 +430,10 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
   )
   // A provider with no native key authentication has no key for this field to store.
   const keylessNativeAuth = nativeAuth?.env.length === 0 && nativeAuth.oauth
+  // A provider outside the two curated families still stores a key when its
+  // profile names a credential reference or the directory reports native key auth.
+  const credentialEditable = layout !== 'unknown'
+    || (!keylessNativeAuth && (namedRef !== undefined || (props.nativeAuth?.env.length ?? 0) > 0))
   const keyPlaceholder = keyHint === undefined || props.credentialRequired === true
     ? t('keyPlaceholder')
     : t('keyPlaceholderFallback').replace('{hint}', () => keyHint)
@@ -479,6 +483,40 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
     return pinned ?? schema.nodeAtPath(root, [...settingsPath, 'models'])?.meta.default
   }
 
+  const keyField = !keylessNativeAuth
+    ? (
+      <div className={styles['field']}>
+        <span className={styles['fieldLabel']}>
+          {t('keyInput')}
+          {authHelp}
+        </span>
+        <ApiKeyInput
+          t={t}
+          value={keyText}
+          {...keyRemoval === undefined && savedCredential ? {
+            saved: {
+              masked: detected[1].masked,
+              ...detected[1].writable
+                ? { clear: () => { setKeyDraft({ ref: detected[0] }); setFailure(undefined) } } : {},
+            },
+          } : {}}
+          placeholder={keyPlaceholder}
+          aria-label={t('keyInput')}
+          invalid={shownKeyFailure !== undefined && !keyRequirementQuiet}
+          aria-describedby={credentialHint === undefined ? undefined : `${props.provider}-credential-hint`}
+          required={props.credentialRequired === true || protocolNeedsKeyHere}
+          autoFocus={props.autoFocusCredential === true}
+          disabled={disabled || keyRemoval?.removed === true}
+          onChange={changeKey}
+        />
+        {credentialHint !== undefined && <p id={`${props.provider}-credential-hint`} className={styles[keyRemoval !== undefined || missingRefs ? 'notice' : detectedRef === undefined ? 'advancedHint' : 'savedNotice']}>{credentialHint}</p>}
+        {/* A key the protocol requires is a requirement still to meet, and a fault once a save was refused for it. */}
+        {shownKeyFailure !== undefined
+          && <p className={styles[keyRequirementQuiet ? 'advancedHint' : 'error']}>{t(shownKeyFailure)}</p>}
+      </div>
+    )
+    : null
+
   /**
    * The curated fields of one known adapter family. The family arrives
    * narrowed so the per-family branches below are total: an unknown namespace
@@ -512,36 +550,7 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
     }
     return (
       <>
-        {!keylessNativeAuth
-          && <div className={styles['field']}>
-            <span className={styles['fieldLabel']}>
-              {t('keyInput')}
-              {authHelp}
-            </span>
-            <ApiKeyInput
-              t={t}
-              value={keyText}
-              {...keyRemoval === undefined && savedCredential ? {
-                saved: {
-                  masked: detected[1].masked,
-                  ...detected[1].writable
-                    ? { clear: () => { setKeyDraft({ ref: detected[0] }); setFailure(undefined) } } : {},
-                },
-              } : {}}
-              placeholder={keyPlaceholder}
-              aria-label={t('keyInput')}
-              invalid={shownKeyFailure !== undefined && !keyRequirementQuiet}
-              aria-describedby={credentialHint === undefined ? undefined : `${props.provider}-credential-hint`}
-              required={props.credentialRequired === true || protocolNeedsKeyHere}
-              autoFocus={props.autoFocusCredential === true}
-              disabled={disabled || keyRemoval?.removed === true}
-              onChange={changeKey}
-            />
-            {credentialHint !== undefined && <p id={`${props.provider}-credential-hint`} className={styles[keyRemoval !== undefined || missingRefs ? 'notice' : detectedRef === undefined ? 'advancedHint' : 'savedNotice']}>{credentialHint}</p>}
-            {/* A key the protocol requires is a requirement still to meet, and a fault once a save was refused for it. */}
-            {shownKeyFailure !== undefined
-              && <p className={styles[keyRequirementQuiet ? 'advancedHint' : 'error']}>{t(shownKeyFailure)}</p>}
-          </div>}
+        {keyField}
         {props.credentialOnly !== true
           && (
             <>
@@ -680,13 +689,16 @@ export function ProviderEditor(props: ProviderEditorProps): ReactNode {
           </div>
         )}
       {layout === 'unknown'
-        ? <p className={styles['advancedHint']}>{`${t('advancedHint')} (${namespace.ns})`}</p>
+        ? <>
+          {credentialEditable ? keyField : null}
+          <p className={styles['advancedHint']}>{`${t('advancedHint')} (${namespace.ns})`}</p>
+        </>
         : curatedFields(layout)}
       <EditorFooter
         t={t}
         busy={busy}
         sticky={props.credentialOnly !== true}
-        submitDisabled={disabled || layout === 'unknown'
+        submitDisabled={disabled || !credentialEditable
           || (props.credentialRequired === true && keyValue.length === 0)}
         submitLabelKey={props.submitLabelKey ?? 'apply'}
         submitBusyLabelKey={props.submitBusyLabelKey ?? 'applying'}
