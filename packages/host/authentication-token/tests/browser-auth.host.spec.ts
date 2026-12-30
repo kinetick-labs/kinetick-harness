@@ -68,6 +68,7 @@ function createAuth(
 function request(url: string, authority = '127.0.0.1:3080', init?: {
   cookie?: string
   method?: string
+  authorization?: string
 }): ConnectionIndexRequest {
   return {
     method: init?.method ?? 'GET',
@@ -75,6 +76,7 @@ function request(url: string, authority = '127.0.0.1:3080', init?: {
     headers: {
       host: authority,
       ...init?.cookie === undefined ? {} : { cookie: init.cookie },
+      ...init?.authorization === undefined ? {} : { authorization: init.authorization },
     },
   }
 }
@@ -752,5 +754,67 @@ describe('BrowserAuth', () => {
 
     await expect(createAuth(new RecordCredentials(), Number.MAX_SAFE_INTEGER))
       .rejects.toThrow('host-authentication-token: cookieMaxAgeDays exceeds the safe timestamp range')
+  })
+})
+
+describe('Authorization Bearer launch exchange', () => {
+  const authority = '127.0.0.1:3080'
+
+  it('exchanges a Bearer launch token for the same browser cookie a query token mints', async () => {
+    const auth = await createAuth(new RecordCredentials())
+    const token = new URL(auth.authenticatedUrl(`http://${authority}/`)).searchParams.get('token')!
+    const res = response()
+    expect(await auth.authorizeIndex(request('/', authority, { authorization: `Bearer ${token}` }), res.value)).toBe(false)
+    expect(res.state).toMatchObject({
+      status: 303,
+      headers: { 'cache-control': 'no-store', location: './', 'referrer-policy': 'no-referrer' },
+    })
+    const cookie = setCookies(res.state)[0]!.split(';', 1)[0]!
+    expect(auth.authenticateBrowser(request('/', authority, { cookie }), false)).toBeDefined()
+  })
+
+  it('reads the scheme case-insensitively and renews a valid browser login from the header', async () => {
+    vi.useFakeTimers()
+    const auth = await createAuth(new RecordCredentials())
+    const token = new URL(auth.authenticatedUrl(`http://${authority}/`)).searchParams.get('token')!
+    const first = response()
+    await auth.authorizeIndex(request('/', authority, { authorization: `bearer ${token}` }), first.value)
+    const cookie = setCookies(first.state)[0]!.split(';', 1)[0]!
+    const login = auth.authenticateBrowser(request('/', authority, { cookie }), false)!
+    vi.advanceTimersByTime(1000)
+    const renewed = response()
+    await auth.authorizeIndex(request('/', authority, { cookie, authorization: `Bearer ${token}` }), renewed.value)
+    const renewedCookie = setCookies(renewed.state)[0]!.split(';', 1)[0]!
+    expect(renewedCookie).not.toBe(cookie)
+    expect(auth.authenticateBrowser(request('/', authority, { cookie: renewedCookie }), false))
+      .toMatchObject({ deviceId: login.deviceId, fingerprint: login.fingerprint })
+  })
+
+  it.each<[string, (token: string) => ConnectionIndexRequest]>([
+    ['an unknown token', () => request('/', authority, { authorization: 'Bearer not-the-token' })],
+    ['an empty Bearer credential', () => request('/', authority, { authorization: 'Bearer' })],
+    ['a trailing Bearer credential', () => request('/', authority, { authorization: 'Bearer ' })],
+    ['a multi-part Bearer credential', token => request('/', authority, { authorization: `Bearer ${token} extra` })],
+    ['a query token beside a Bearer credential', token => request(`/?token=${token}`, authority, { authorization: `Bearer ${token}` })],
+    ['a HEAD request', token => request('/', authority, { method: 'HEAD', authorization: `Bearer ${token}` })],
+    ['a non-root path', token => request('/index.html', authority, { authorization: `Bearer ${token}` })],
+  ])('refuses %s without minting a cookie', async (_name, build) => {
+    const auth = await createAuth(new RecordCredentials())
+    const token = new URL(auth.authenticatedUrl(`http://${authority}/`)).searchParams.get('token')!
+    const res = response()
+    expect(await auth.authorizeIndex(build(token), res.value)).toBe(false)
+    expect(res.state.status).toBe(401)
+    expect(setCookies(res.state)).toEqual([])
+  })
+
+  it('leaves a non-Bearer Authorization header to cookie authentication', async () => {
+    const auth = await createAuth(new RecordCredentials())
+    const { cookie } = exchange(auth)
+    const allowed = response()
+    expect(await auth.authorizeIndex(request('/', authority, { cookie, authorization: 'Basic dXNlcjpwYXNz' }), allowed.value)).toBe(true)
+    expect(allowed.state).toEqual({})
+    const denied = response()
+    expect(await auth.authorizeIndex(request('/', authority, { authorization: 'Basic dXNlcjpwYXNz' }), denied.value)).toBe(false)
+    expect(denied.state.status).toBe(401)
   })
 })
