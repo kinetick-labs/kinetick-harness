@@ -77,17 +77,8 @@ jobs:
           }
           printf 'Started [Deploy documentation](%s) for `%s`.\n' "$run_url" "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
 
-  cua-helper-windows:
-    if: startsWith(github.ref, 'refs/tags/kh-v') || inputs.skip-tag-check
-    uses: ./.github/workflows/cua-helper-package-windows.yml
-    with:
-      sign: true
-      skip-signing-ref-check: ${{ inputs.skip-windows-signing-ref-check }}
-      cua_windows_run_id: ${{ inputs.cua_windows_run_id }}
-
   pack:
     name: Pack npm tarballs
-    needs: [cua-helper-windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
