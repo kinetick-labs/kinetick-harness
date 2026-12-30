@@ -1,6 +1,6 @@
 import { HostSessionTable } from './hosts/sessions.ts'
 import { DesktopHosts, parseDesktopHostsRequest } from './hosts/desktop-hosts.ts'
-import { desktopHostsMenu } from './hosts/hosts-menu.ts'
+import { desktopHostsMenu, desktopHostsMenuItems, type DesktopHostsMenuOptions } from './hosts/hosts-menu.ts'
 import { DesktopHostsFile } from './hosts/registry.ts'
 import { DesktopHostSecrets } from './hosts/secrets.ts'
 import { resolveHostCredential } from './hosts/credentials.ts'
@@ -1396,13 +1396,16 @@ async function main(): Promise<void> {
   }
   // The Hosts rows come from one snapshot the shell republishes on every change, so the menu can
   // never list a Host the window has already left behind.
-  const hostsSection = (): MenuItemConstructorOptions => desktopHostsMenu(hostsSnapshot, {
+  const hostsMenuOptions = (): DesktopHostsMenuOptions => ({
     messages: currentDesktopLocale().messages,
     switchTo: (hostId) => { void switchHost(hostId) },
     addHost: () => { void addRemoteHost().catch((error: unknown) => { console.error(error) }) },
     editHost: (hostId) => { void editRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
     removeHost: (hostId) => { void removeRemoteHost(hostId).catch((error: unknown) => { console.error(error) }) },
   })
+  const hostsSection = (): MenuItemConstructorOptions => desktopHostsMenu(hostsSnapshot, hostsMenuOptions())
+  // The Linux caption menu has no submenu level, so its Hosts button pops the rows directly.
+  const hostsPopupItems = (): MenuItemConstructorOptions[] => desktopHostsMenuItems(hostsSnapshot, hostsMenuOptions())
   const platformMenus = (): MenuItemConstructorOptions[] => {
     if (darwin) return [shortcuts.fileMenu(currentDesktopLocale().messages), macEditMenu(currentDesktopLocale().messages), hostsSection(), { role: 'windowMenu' }]
     if (process.platform === 'win32') return [{ role: 'editMenu' }]
@@ -1437,7 +1440,8 @@ async function main(): Promise<void> {
       ? [{ label: currentDesktopLocale().messages.cliCommandMenu, click: () => { void commandManager.show() } }] : [],
     { type: 'separator' },
     // Windows draws its menu bar in the window, so the native application menu is dev-only there
-    // and the Hosts section has to ride in the Application popup instead.
+    // and the Hosts section has to ride in the Application popup instead. Linux carries Hosts in
+    // its own caption button.
     ...process.platform === 'win32' ? [hostsSection()] : [],
     ...development ? [
       { type: 'separator' as const },
@@ -1523,7 +1527,8 @@ async function main(): Promise<void> {
       assertDesktopSender(event, ['app'])
       if (mainWindow === undefined || event.sender !== mainWindow.webContents
         || event.senderFrame !== mainWindow.webContents.mainFrame) throw new Error('desktop menu: rejected sender')
-      if ((name !== 'application' && name !== 'edit' && !(name === 'terminal' && process.platform === 'linux'))
+      if (!(name === 'application' || name === 'edit'
+        || (process.platform === 'linux' && (name === 'terminal' || name === 'hosts')))
         || typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)
         || x < 0 || y < 0 || x > 100_000 || y > 100_000) throw new Error('desktop menu: invalid popup request')
       const window = mainWindow
@@ -1538,6 +1543,7 @@ async function main(): Promise<void> {
       const { messages } = currentDesktopLocale()
       let items: MenuItemConstructorOptions[]
       if (name === 'application') items = applicationItems()
+      else if (name === 'hosts') items = hostsPopupItems()
       else if (name === 'terminal') {
         // Synthetic editing keys can send control characters to the foreground process.
         items = [

@@ -54,7 +54,12 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
   const focusedTerminal = () => document.activeElement?.closest('[data-terminal-input]')
   const selectAll = (): void => { focusedTerminal()?.dispatchEvent(new Event('kh-terminal-select-all')) }
   if (process.platform === 'linux') ipcRenderer.on(DESKTOP_IPC.terminalSelectAll, selectAll)
-  const createButton = (name: 'application' | 'edit', index: 0 | 1): HTMLButtonElement => {
+  type CaptionMenu = 'application' | 'hosts' | 'edit'
+  // Linux exposes Hosts as its own caption menu; Windows carries it inside Application.
+  const names: readonly CaptionMenu[] = process.platform === 'linux'
+    ? ['application', 'hosts', 'edit']
+    : ['application', 'edit']
+  const createButton = (name: CaptionMenu, index: number): HTMLButtonElement => {
     const button = document.createElement('button')
     button.type = 'button'
     button.setAttribute('role', 'menuitem')
@@ -77,7 +82,9 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
     button.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault()
-        const next = buttons[index === 0 ? 1 : 0]
+        const nextIndex = (index + (event.key === 'ArrowLeft' ? -1 : 1) + names.length) % names.length
+        const next = buttons[nextIndex]
+        if (next === undefined) return
         button.tabIndex = -1
         next.tabIndex = 0
         next.focus()
@@ -89,7 +96,7 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
     bar.append(button)
     return button
   }
-  const buttons = [createButton('application', 0), createButton('edit', 1)] as const
+  const buttons = names.map((name, index) => createButton(name, index))
   shadow.append(style, bar)
   const mount = (): void => {
     // AppFrame owns this seat; boot readiness alone precedes the rendered application.
@@ -103,8 +110,15 @@ export function installCaptionMenu(): { update(): void; dispose(): void } {
   const update = (): void => {
     const { messages } = resolveDesktopLocale(document.documentElement.lang)
     bar.setAttribute('aria-label', messages.menuBar)
-    buttons[0].textContent = messages.application
-    buttons[1].textContent = messages.edit
+    const labels: Record<CaptionMenu, string> = {
+      application: messages.application,
+      hosts: messages.hostsMenu,
+      edit: messages.edit,
+    }
+    names.forEach((name, index) => {
+      const button = buttons[index]
+      if (button !== undefined) button.textContent = labels[name]
+    })
   }
   update()
   return {
