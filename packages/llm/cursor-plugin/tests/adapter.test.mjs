@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import { CursorLlmAdapter } from '../lib/types/adapter.js'
 import { HarnessSessionStore } from '../lib/types/harness-session.js'
@@ -390,5 +391,17 @@ describe('cursor provider', () => {
     ])
 
     assert.equal(sdk.creates.length, 2)
+  })
+})
+
+describe('client registration', () => {
+  it('loads under the package name and registers the Models and Plugins cards', () => {
+    const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    const client = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+    assert.equal(manifest.files.includes('client.js'), true)
+    assert.match(client, new RegExp(`id: '${manifest.name}'`))
+    assert.match(client, /key: 'kh-cursor-plugin'/)
+    assert.match(client, new RegExp(`key: '${manifest.name}#kh-cursor-plugin'`))
+    assert.match(client, new RegExp(`key: '${manifest.name}'`))
   })
 })

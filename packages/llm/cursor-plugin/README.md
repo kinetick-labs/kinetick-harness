@@ -60,7 +60,7 @@ Save the API key from the UI or the CLI. The key is stored in the Harness creden
 
 In the web UI:
 
-- **Settings → Models → Cursor**: paste or replace the API key. The Cursor card also sets the default model and whether independent agents use MCP by default.
+- **Settings → Models → Cursor**: paste or replace the API key on the provider card. The same card sets the default model and whether independent agents use MCP by default.
 - **Plugins → kh-cursor-plugin → Configure**: the same key, model, MCP default, sandbox, and cloud repository fields.
 - Session header **MCP** control: switch MCP on, off, or back to the plugin default for that session only.
 
