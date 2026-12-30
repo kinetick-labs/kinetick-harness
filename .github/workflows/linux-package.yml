@@ -1,3 +1,8 @@
+# Build the Linux Desktop AppImage as a release artifact that carries its
+# packaged update source, and publish the update feed on the GitHub Pages site
+# the fork owns (kinetick-labs.github.io). The AppImage and its feed metadata
+# attach to the matching kh-v* release; pull-request builds run the same
+# candidate build without publishing anything.
 name: Package Desktop · Linux · x64
 
 on:
@@ -25,27 +30,25 @@ env:
   PRIMARY_NODE_VERSION: '^24.22.3'
   # Experimental TypeScript compiler switch (docs/development.md#typescript-project-layout).
   KH_EXPERIMENTAL_TYPESCRIPT_COMPILER: ${{ vars.KH_EXPERIMENTAL_TYPESCRIPT_COMPILER }}
+  KH_PACKAGING_PRESET: test
+  KH_DESKTOP_UPDATE_CHANNEL: stable
 
 jobs:
   appimage:
     name: AppImage / x64
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     permissions:
       # A tagged run attaches its AppImage to the matching kh-v* release.
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
-        id: checkout
         with:
           # The build record names the commit a release was packaged from, which reads tags.
           fetch-depth: 0
           persist-credentials: false
-          clean: true
-          ref: ${{ inputs.source_ref }}
-      - name: Configure persistent package caches
-        env:
-          CACHE_ROOT: ${{ runner.tool_cache }}/kh-desktop-package-cache
+
+      - name: Configure runner-private caches
         run: |
           echo "NODE_COMPILE_CACHE=${{ runner.temp }}/node-compile-cache" >> "$GITHUB_ENV"
           echo "npm_config_devdir=${{ runner.temp }}/node-gyp" >> "$GITHUB_ENV"
@@ -57,62 +60,18 @@ jobs:
 
       - uses: actions/setup-node@v7.0.0
         with:
-          node-version: '^24.22.3'
-      - name: Validate selected source and adapter support
-        run: >-
-          node -e "const fs=require('node:fs'); const ref=process.env.PACKAGE_SOURCE_REF;
-          const cp=require('node:child_process'); const preset=process.env.KH_PACKAGING_PRESET;
-          if(!['test','production'].includes(preset)) throw Error('Unknown packaging preset');
-          const tag=/^kh-v[0-9][0-9A-Za-z.-]*$/.test(ref);
-          if(preset==='production' && ref!=='master' && !tag) throw Error('Production source must be master or kh-v*');
-          if(tag) {
-          const v=JSON.parse(fs.readFileSync('package.json','utf8')).version;
-          if(ref!=='kh-v'+v) throw Error('Source tag must match product version');
-          const tagged=cp.execFileSync('git',['rev-parse','--verify','refs/tags/'+ref+'^{commit}'],{encoding:'utf8'}).trim();
-          const head=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-          if(tagged!==head) throw Error('Checkout does not match source tag');
-          } else {
-          const branch=cp.execFileSync('git',['rev-parse','--abbrev-ref','HEAD'],{encoding:'utf8'}).trim();
-          if(branch==='HEAD' || branch!==ref || ref.startsWith('refs/')) throw Error('Select a branch in this repository, not a SHA or PR ref');
-          }
-          if(!fs.readFileSync('apps/desktop/scripts/retain-desktop-ci.ts','utf8').includes('--check-runner')) throw Error('Source lacks independent Desktop artifact archival support; select a newer source');
-          if(!fs.readFileSync('apps/desktop/scripts/desktop-ci-version.mjs','utf8').includes('PACKAGE_VERSION_MODE')) throw Error('Source lacks Desktop channel/version CI support; select a newer release');"
-      - run: pnpm install --frozen-lockfile
-      - name: Check original machine and resolve build version
-        env:
-          DESKTOP_PUBLISH_RUNNERS: ${{ vars.DESKTOP_PUBLISH_RUNNERS }}
-        run: |
-          node --import tsx apps/desktop/scripts/retain-desktop-ci.ts --check-runner
-          node --input-type=module <<'JS'
-          import { appendFileSync, readFileSync } from 'node:fs'
-          import { desktopCiVersion } from './apps/desktop/scripts/desktop-ci-version.mjs'
-          const product = JSON.parse(readFileSync('apps/desktop/package.json', 'utf8'))
-          appendFileSync(process.env.GITHUB_ENV, 'PACKAGE_VERSION=' + desktopCiVersion(process.env, product.version) + '\n')
-          JS
-      - name: Check packaging configuration and toolchain
-        run: pnpm run package:desktop:linux:x64 --check --build-version "$PACKAGE_VERSION"
-      - name: Build official AppImage
-        run: pnpm run package:desktop:linux:x64 --build-version "$PACKAGE_VERSION"
-      - name: Verify and retain package on the original runner
-        id: retained
-        env:
-          DESKTOP_PUBLISH_RUNNERS: ${{ vars.DESKTOP_PUBLISH_RUNNERS }}
-          PACKAGE_SOURCE_SHA: ${{ steps.checkout.outputs.commit }}
-        run: node --import tsx apps/desktop/scripts/retain-desktop-ci.ts
+          node-version: ${{ env.PRIMARY_NODE_VERSION }}
+          package-manager-cache: false
 
-  upload-artifact:
-    permissions:
-      contents: read
-    needs: package
-    runs-on: [self-hosted, '${{ needs.package.outputs.runner }}']
-    timeout-minutes: 30
-    env:
-      DESKTOP_RETAINED_DIRECTORY: ${{ needs.package.outputs.directory }}
-      DESKTOP_PACKAGE_ATTEMPT: ${{ needs.package.outputs.attempt }}
-      DESKTOP_PACKAGE_RUNNER: ${{ needs.package.outputs.runner-name }}
-      DESKTOP_ARCHIVE_NAME: linux-x64-${{ inputs.preset }}-${{ inputs.update_channel }}-${{ github.run_id }}-${{ needs.package.outputs.attempt }}.zip
-    steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Configure pnpm store path
+        id: pnpm-store
+        run: |
+          store_root="$HOME/.local/share/pnpm/store"
+          echo "PNPM_CONFIG_STORE_DIR=$store_root" >> "$GITHUB_ENV"
+          store_path=$(PNPM_CONFIG_STORE_DIR="$store_root" pnpm store path --silent)
+          echo "path=$store_path" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/restore@v6.1.0
         with:
           path: ${{ steps.pnpm-store.outputs.path }}
           key: ${{ runner.os }}-node-${{ env.PRIMARY_NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
@@ -122,16 +81,42 @@ jobs:
       - name: Install (immutable)
         run: pnpm install --frozen-lockfile
 
-      # The AppImage packs the primary runtime and the kh CLI, so the run needs
-      # the same locked interpreters and wheels the Python release validates.
+      # A release AppImage embeds its update source from the selected deployment,
+      # so the run materializes the test preset from repository variables. The
+      # local (unsigned) build reads no preset and cannot check for updates.
+      - name: Write the test packaging preset
+        env:
+          UPDATE_ORIGIN: ${{ vars.KH_DESKTOP_UPDATE_ORIGIN }}
+          UPDATE_RELEASE_ID: ${{ vars.KH_DESKTOP_UPDATE_RELEASE_ID }}
+        run: |
+          if [[ -z "$UPDATE_ORIGIN" || -z "$UPDATE_RELEASE_ID" ]]; then
+            echo "KH_DESKTOP_UPDATE_ORIGIN and KH_DESKTOP_UPDATE_RELEASE_ID variables must be set" >&2
+            exit 1
+          fi
+          preset_dir="$RUNNER_TEMP/kh-packaging"
+          mkdir -p "$preset_dir/presets"
+          cat > "$preset_dir/presets/test.env" <<EOF
+          KH_DESKTOP_APP_ID=com.kinetick.kh
+          KH_DESKTOP_AUTO_UPDATE_ENV=test
+          KH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=$UPDATE_ORIGIN
+          KH_DESKTOP_MANDATORY_UPDATE_CONFIG='{"allowedPageOrigins":["$UPDATE_ORIGIN"],"allowedAuthOrigins":["$UPDATE_ORIGIN"]}'
+          DOWNLOAD_TEST_ORIGIN=$UPDATE_ORIGIN
+          DOWNLOAD_TEST_RELEASE_ID=$UPDATE_RELEASE_ID
+          EOF
+          echo "KH_PACKAGING_CONFIG_DIR=$preset_dir" >> "$GITHUB_ENV"
+
       - name: Build AppImage
-        run: pnpm --dir apps/desktop run package:linux:x64:local
+        run: pnpm --dir apps/desktop run package:linux:x64
 
       - name: Verify the packaged artifact
         id: artifact
+        env:
+          UPDATE_ORIGIN: ${{ vars.KH_DESKTOP_UPDATE_ORIGIN }}
+          UPDATE_RELEASE_ID: ${{ vars.KH_DESKTOP_UPDATE_RELEASE_ID }}
         run: |
           shopt -s nullglob
-          artifacts=(apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts/*.AppImage)
+          target="apps/desktop/.desktop-build/targets/linux-x64"
+          artifacts=("$target"/artifacts/*.AppImage)
           if (( ${#artifacts[@]} != 1 )); then
             echo "expected exactly one AppImage, found ${#artifacts[@]}" >&2
             exit 1
@@ -150,8 +135,26 @@ jobs:
             exit 1
           fi
           test -x "$artifact"
+          metadata="$target/artifacts/stable-linux.yml"
+          test -f "$metadata"
+          # The AppImage must carry the packaged update source this feed serves,
+          # otherwise the updater reports "no packaged update source" at runtime.
+          check_dir="$RUNNER_TEMP/appimage-check"
+          mkdir -p "$check_dir"
+          (cd "$check_dir" && "$GITHUB_WORKSPACE/$artifact" --appimage-extract resources/app-update.yml >/dev/null)
+          update_source="$check_dir/squashfs-root/resources/app-update.yml"
+          cat "$update_source"
+          grep -q '^provider: generic$' "$update_source"
+          grep -q "^url: $UPDATE_ORIGIN/kh-desk/$UPDATE_RELEASE_ID/feeds/linux-x64" "$update_source"
+          grep -q '^channel: stable$' "$update_source"
+          version=$(python3 -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["version"])' "$metadata")
+          if [[ "$GITHUB_REF_NAME" == kh-v* && "$version" != "${GITHUB_REF_NAME#kh-v}" ]]; then
+            echo "feed version $version does not match tag $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
           echo "path=$artifact" >> "$GITHUB_OUTPUT"
           echo "name=$(basename "$artifact")" >> "$GITHUB_OUTPUT"
+          echo "metadata=$metadata" >> "$GITHUB_OUTPUT"
           ls -l "$artifact"
 
       - uses: actions/upload-artifact@v5.0.0
@@ -160,8 +163,84 @@ jobs:
           path: ${{ steps.artifact.outputs.path }}
           if-no-files-found: error
 
+      - name: Point the update feed at the release asset
+        if: startsWith(github.ref, 'refs/tags/kh-v')
+        env:
+          ASSET_NAME: ${{ steps.artifact.outputs.name }}
+          METADATA: ${{ steps.artifact.outputs.metadata }}
+        run: |
+          python3 - <<'PY'
+          import os, yaml
+          asset = os.environ["ASSET_NAME"]
+          path = os.environ["METADATA"]
+          url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{os.environ['GITHUB_REF_NAME']}/{asset}"
+          with open(path, encoding="utf-8") as handle:
+              document = yaml.safe_load(handle)
+          files = document.get("files") or []
+          if not files:
+              raise SystemExit("update feed metadata lists no files")
+          for entry in files:
+              entry["url"] = url
+          if "path" in document:
+              document["path"] = asset
+          with open(path, "w", encoding="utf-8") as handle:
+              yaml.safe_dump(document, handle, sort_keys=True)
+          PY
+          cat "$METADATA"
+
       - name: Attach the AppImage to the tagged release
         if: startsWith(github.ref, 'refs/tags/kh-v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.artifact.outputs.path }}" --clobber
+          GH_REPO: ${{ github.repository }}
+          ARTIFACT: ${{ steps.artifact.outputs.path }}
+          METADATA: ${{ steps.artifact.outputs.metadata }}
+        run: gh release upload "$GITHUB_REF_NAME" "$ARTIFACT" "$METADATA" --clobber
+
+      - name: Publish the update feed
+        if: startsWith(github.ref, 'refs/tags/kh-v')
+        env:
+          KH_PAGES_DEPLOY_KEY: ${{ secrets.KH_PAGES_DEPLOY_KEY }}
+          RELEASE_ID: ${{ vars.KH_DESKTOP_UPDATE_RELEASE_ID }}
+          METADATA: ${{ steps.artifact.outputs.metadata }}
+        run: |
+          feed_dir="$RUNNER_TEMP/pages/kh-desk/$RELEASE_ID/feeds/linux-x64"
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$KH_PAGES_DEPLOY_KEY" > "$HOME/.ssh/kh-pages-deploy"
+          chmod 600 "$HOME/.ssh/kh-pages-deploy"
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/kh-pages-deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:kinetick-labs/kinetick-labs.github.io.git "$RUNNER_TEMP/pages"
+          mkdir -p "$feed_dir"
+          cp "$METADATA" "$feed_dir/stable-linux.yml"
+          cd "$RUNNER_TEMP/pages"
+          git config user.name "kinetick-labs"
+          git config user.email "kinetick-labs@users.noreply.github.com"
+          git add "kh-desk/$RELEASE_ID/feeds/linux-x64/stable-linux.yml"
+          if git diff --cached --quiet; then
+            echo "update feed already current"
+          else
+            git commit -m "feeds: linux-x64 stable $GITHUB_REF_NAME"
+            git push origin HEAD:main
+          fi
+
+      - name: Verify the published update feed
+        if: startsWith(github.ref, 'refs/tags/kh-v')
+        env:
+          ORIGIN: ${{ vars.KH_DESKTOP_UPDATE_ORIGIN }}
+          RELEASE_ID: ${{ vars.KH_DESKTOP_UPDATE_RELEASE_ID }}
+          METADATA: ${{ steps.artifact.outputs.metadata }}
+        run: |
+          feed="$ORIGIN/kh-desk/$RELEASE_ID/feeds/linux-x64/stable-linux.yml"
+          expected=$(python3 -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["version"])' "$METADATA")
+          for attempt in $(seq 1 30); do
+            if curl -fsS --max-time 30 "$feed" -o "$RUNNER_TEMP/live-feed.yml" 2>/dev/null; then
+              actual=$(python3 -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1]))["version"])' "$RUNNER_TEMP/live-feed.yml")
+              if [[ "$actual" == "$expected" ]]; then
+                echo "published feed serves version $actual"
+                exit 0
+              fi
+            fi
+            sleep 10
+          done
+          echo "published feed does not serve version $expected" >&2
+          exit 1
