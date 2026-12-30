@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-im-connector",
   "description": "IM bots page in the sidebar: add Feishu/Lark or QQ bots by QR code or credentials in a dialog, edit access and dispatch, check readiness",
-  "version": "0.4.0-rc.7",
+  "version": "0.4.0-rc.8",
   "publishConfig": {
     "access": "public"
   },

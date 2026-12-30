@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-sdk-app",
   "description": "The kh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over kh-base",
-  "version": "0.4.0-rc.7",
+  "version": "0.4.0-rc.8",
   "publishConfig": {
     "access": "public"
   },

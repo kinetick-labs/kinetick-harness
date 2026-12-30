@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-config",
   "description": "Types of browser-synced plugin configuration",
-  "version": "0.4.0-rc.7",
+  "version": "0.4.0-rc.8",
   "publishConfig": {
     "access": "public"
   },

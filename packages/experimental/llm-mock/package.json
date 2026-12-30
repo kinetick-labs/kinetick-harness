@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm-mock",
   "description": "Keyless mock model route that answers every call with fixed text",
-  "version": "0.4.0-rc.7",
+  "version": "0.4.0-rc.8",
   "publishConfig": {
     "access": "public"
   },

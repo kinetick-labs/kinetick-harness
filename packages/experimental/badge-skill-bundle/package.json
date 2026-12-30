@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-badge-skill-bundle",
   "description": "Let agents add a “powered by kh” badge to documents, pull requests, and other outputs.",
-  "version": "0.4.0-rc.7",
+  "version": "0.4.0-rc.8",
   "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"

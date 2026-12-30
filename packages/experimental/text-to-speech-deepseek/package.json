@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-text-to-speech-deepseek",
   "description": "Kinetick speech synthesis through the /v1/tools/tts API, authenticated by the Kinetick account or API key",
-  "version": "0.4.0-rc.7",
+  "version": "0.4.0-rc.8",
   "publishConfig": {
     "access": "public"
   },
