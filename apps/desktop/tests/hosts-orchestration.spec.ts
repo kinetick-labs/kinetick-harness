@@ -267,6 +267,65 @@ describe('DesktopHosts.start', () => {
     expect(snapshot.activeHostId).toBe('local')
   })
 
+  it('exchanges a legacy launch token for a stored cookie and reconnects with that cookie after a restart', async () => {
+    const store = secretStore({ spark: 'launch-token' })
+    const authenticate = vi.fn(async () => 'kh-spark-cookie')
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const { hosts } = runtime(file, authenticate, () => {}, store)
+    const first = await hosts.start(spawned())
+    expect(first.hosts[1]).toMatchObject({ state: 'ready' })
+    expect(authenticate).toHaveBeenCalledWith({
+      hostId: 'spark', origin: 'https://spark.lab.ts.net',
+      credential: { kind: 'device-token', ref: 'spark-token' },
+    })
+    expect(store.values.get('spark')).toBe('kh-spark-cookie')
+    const persisted = file.saved.at(-1)
+    if (persisted === undefined) throw new Error('registry was not saved')
+    expect(persisted.hosts[1]).toMatchObject({ credential: { kind: 'remote-cookie', ref: 'spark-token' } })
+
+    const restartedSessions = new HostSessionTable()
+    const restartedAuthenticate = vi.fn(async () => 'kh-spark-cookie')
+    const restarted = new DesktopHosts({
+      file: registry(ready(persisted)), sessions: restartedSessions, secrets: store,
+      authenticate: restartedAuthenticate, now: () => NOW,
+    })
+    const second = await restarted.start(spawned())
+    expect(second.hosts[1]).toMatchObject({ state: 'ready' })
+    expect(restartedAuthenticate).toHaveBeenCalledWith({
+      hostId: 'spark', origin: 'https://spark.lab.ts.net',
+      credential: { kind: 'remote-cookie', ref: 'spark-token' },
+    })
+    expect(store.values.get('spark')).toBe('kh-spark-cookie')
+    expect(restartedSessions.cookieFor('https://spark.lab.ts.net/api')).toBe('kh-spark-cookie')
+  })
+
+  it('keeps the ready session and launch token when the issued cookie cannot be stored', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const store = secretStore({ spark: 'launch-token' })
+    store.failSave = new Error('keychain unavailable')
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    const { hosts, sessions } = runtime(file, async () => 'kh-spark-cookie', log, store)
+    const snapshot = await hosts.start(spawned())
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'ready' })
+    expect(store.values.get('spark')).toBe('launch-token')
+    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({ credential: { kind: 'device-token', ref: 'spark-token' } })
+    expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('kh-spark-cookie')
+    expect(log).toHaveBeenCalledWith('desktop host spark browser session could not be stored: keychain unavailable')
+  })
+
+  it('restores the launch token when the registry cannot persist the cookie migration', async () => {
+    const log = vi.fn<(message: string) => void>()
+    const store = secretStore({ spark: 'launch-token' })
+    const file = registry(ready({ ...emptyDocument(), hosts: [local, spark], activeHostId: 'local' }))
+    file.failSave = new Error('disk full')
+    const { hosts, sessions } = runtime(file, async () => 'kh-spark-cookie', log, store)
+    const snapshot = await hosts.start(spawned())
+    expect(snapshot.hosts[1]).toMatchObject({ state: 'ready' })
+    expect(store.values.get('spark')).toBe('launch-token')
+    expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('kh-spark-cookie')
+    expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: disk full')
+  })
+
   it('keeps the window opening when a remote Host cannot be attached', async () => {
     const log = vi.fn<(message: string) => void>()
     const file = registry(ready({
@@ -514,13 +573,13 @@ describe('DesktopHosts.addRemoteHost', () => {
     return { hosts, sessions, file, store }
   }
 
-  it('stores the token, writes the entry, and attaches without a restart', async () => {
+  it('stores the token, writes the entry, attaches, and retains the issued cookie', async () => {
     const { hosts, sessions, file, store } = await fresh()
     const snapshot = await hosts.addRemoteHost({
       label: 'Spark Lab', origin: 'https://spark.lab.ts.net/', token: '  tok-123  ', allowPlainHttp: false,
     })
 
-    expect(store.values.get('spark-lab')).toBe('tok-123')
+    expect(store.values.get('spark-lab')).toBe('kh-new')
     expect(snapshot.hosts).toEqual([
       { id: 'local', kind: 'local', label: 'This Mac', state: 'ready' },
       { id: 'spark-lab', kind: 'remote', label: 'Spark Lab', state: 'ready' },
@@ -531,7 +590,9 @@ describe('DesktopHosts.addRemoteHost', () => {
       credential: { kind: 'device-token', ref: 'spark-lab' },
       requireTls: true, certificateFingerprint: null,
     })
-    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({ lastSeenAt: NOW })
+    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({
+      credential: { kind: 'remote-cookie', ref: 'spark-lab' }, lastSeenAt: NOW,
+    })
     expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('kh-new')
   })
 
@@ -664,6 +725,7 @@ describe('DesktopHosts.addRemoteHost', () => {
     })
     expect(snapshot.hosts[1]).toMatchObject({ state: 'ready' })
     expect(log).toHaveBeenCalledWith('desktop hosts registry could not be saved: disk full')
+    expect(store.values.get('spark')).toBe('t')
   })
 })
 
@@ -683,27 +745,37 @@ describe('DesktopHosts.editRemoteHost', () => {
     return { hosts, sessions, file, store }
   }
 
-  it('renames a remote Host and re-attaches it without a restart or a token rewrite', async () => {
+  it('renames a remote Host and re-attaches it without a restart or a credential rewrite', async () => {
     const { hosts, sessions, file, store } = await editable()
     const snapshot = await hosts.editRemoteHost('spark', {
       label: '  Spark Lab  ', origin: 'https://spark.lab.ts.net', token: '   ', allowPlainHttp: false,
     })
     expect(snapshot.hosts[1]).toEqual({ id: 'spark', kind: 'remote', label: 'Spark Lab', state: 'ready' })
-    expect(store.values.get('spark')).toBe('secret')
+    expect(store.values.get('spark')).toBe('c')
     expect(file.saved[0]?.hosts[1]).toMatchObject({
       id: 'spark', kind: 'remote', label: 'Spark Lab', origin: 'https://spark.lab.ts.net', requireTls: true,
-      credential: { kind: 'device-token', ref: 'spark-token' }, certificateFingerprint: null,
+      credential: { kind: 'remote-cookie', ref: 'spark-token' }, certificateFingerprint: null,
     })
     expect(file.saved.at(-1)?.hosts[1]).toMatchObject({ lastSeenAt: NOW })
     expect(sessions.cookieFor('https://spark.lab.ts.net/api')).toBe('c')
   })
 
-  it('replaces the stored token only when the form supplies one', async () => {
-    const { hosts, store } = await editable()
+  it('exchanges a replacement token and stores the new cookie, not the token', async () => {
+    const cookies = ['cookie-one', 'cookie-two']
+    const authenticate = vi.fn(async () => cookies.shift() ?? 'cookie')
+    const { hosts, file, store } = await editable({ authenticate })
+    expect(store.values.get('spark')).toBe('cookie-one')
     await hosts.editRemoteHost('spark', {
       label: 'Spark', origin: 'https://spark.lab.ts.net', token: ' fresh ', allowPlainHttp: false,
     })
-    expect(store.values.get('spark')).toBe('fresh')
+    expect(authenticate).toHaveBeenLastCalledWith({
+      hostId: 'spark', origin: 'https://spark.lab.ts.net',
+      credential: { kind: 'device-token', ref: 'spark-token' },
+    })
+    expect(store.values.get('spark')).toBe('cookie-two')
+    expect(file.saved.at(-1)?.hosts[1]).toMatchObject({
+      credential: { kind: 'remote-cookie', ref: 'spark-token' }, lastSeenAt: NOW,
+    })
   })
 
   it('records plain-HTTP consent on an http Host and attaches it', async () => {
@@ -739,7 +811,7 @@ describe('DesktopHosts.editRemoteHost', () => {
       label: 'Spark', origin: 'http://100.101.50.16:3080', token: 'new', allowPlainHttp: false,
     })).rejects.toMatchObject({ hostId: 'spark', problem: 'plain-http' })
     expect(file.saved).toEqual([])
-    expect(store.values.get('spark')).toBe('secret')
+    expect(store.values.get('spark')).toBe('c')
   })
 
   it.each([
@@ -751,7 +823,7 @@ describe('DesktopHosts.editRemoteHost', () => {
     const { hosts, file, store } = await editable()
     await expect(hosts.editRemoteHost('spark', input)).rejects.toMatchObject({ hostId: 'spark', problem })
     expect(file.saved).toEqual([])
-    expect(store.values.get('spark')).toBe('secret')
+    expect(store.values.get('spark')).toBe('c')
   })
 
   it('refuses unknown and local ids for both the form read and the submission', async () => {
@@ -787,16 +859,16 @@ describe('DesktopHosts.editRemoteHost', () => {
       label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: 'new', allowPlainHttp: false,
     })).rejects.toThrow('keychain unavailable')
     expect(file.saved).toEqual([])
-    expect(store.values.get('spark')).toBe('secret')
+    expect(store.values.get('spark')).toBe('c')
   })
 
-  it('restores the previous token when the registry write fails', async () => {
+  it('restores the previous cookie when the registry write fails', async () => {
     const { hosts, file, store } = await editable()
     file.failSave = new Error('disk full')
     await expect(hosts.editRemoteHost('spark', {
       label: 'Spark Lab', origin: 'https://spark.lab.ts.net', token: 'new', allowPlainHttp: false,
     })).rejects.toThrow('disk full')
-    expect(store.values.get('spark')).toBe('secret')
+    expect(store.values.get('spark')).toBe('c')
     expect(hosts.snapshot().hosts[1]).toMatchObject({ label: 'Spark', state: 'ready' })
   })
 

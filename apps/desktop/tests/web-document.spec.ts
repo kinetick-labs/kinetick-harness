@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { authenticateWebHost, forwardRemoteDocument, forwardWebRequest, removeLegacyHostCookies, serveWebDocument } from '../src/web-document.ts'
+import { authenticateWebHost, forwardRemoteDocument, forwardWebRequest, removeLegacyHostCookies, serveWebDocument, verifyWebHostCookie } from '../src/web-document.ts'
 
 const roots: string[] = []
 afterEach(async () => {
@@ -40,6 +40,19 @@ it('requires the Host authentication exchange and retains only its cookie value'
     redirect: 'manual', headers: { authorization: 'Bearer remote-token' },
   }])
   await expect(authenticateWebHost('http://127.0.0.1:1234/')).rejects.toThrow('authentication failed')
+})
+
+it('verifies a stored browser cookie without exchanging a token', async () => {
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(new Response('index', { status: 200 }))
+    .mockResolvedValueOnce(new Response('unauthorized', { status: 401 }))
+  vi.stubGlobal('fetch', fetch)
+  await expect(verifyWebHostCookie('http://100.101.50.16:3080', 'kh-auth-abc=value')).resolves.toBeUndefined()
+  expect(fetch.mock.calls[0]).toEqual(['http://100.101.50.16:3080', {
+    redirect: 'manual', headers: { cookie: 'kh-auth-abc=value' },
+  }])
+  await expect(verifyWebHostCookie('http://100.101.50.16:3080', 'kh-auth-abc=expired'))
+    .rejects.toThrow('authentication failed')
 })
 
 it('forwards upload bytes and cancellation with Host credentials while keeping the response streaming', async () => {

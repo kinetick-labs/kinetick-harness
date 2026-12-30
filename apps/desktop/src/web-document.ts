@@ -74,6 +74,22 @@ export async function authenticateWebHost(url: string, secret?: string): Promise
 }
 
 /**
+ * Verify a previously issued browser cookie is still accepted by the Host, so a stored
+ * session can reconnect after the Host restarts without re-entering its launch token.
+ * @param url - Remote Host origin.
+ * @param cookie - Stored cookie header value.
+ * @returns Completion when the Host serves the index with that cookie.
+ * @throws Error when the Host refuses the cookie or answers unexpectedly.
+ */
+export async function verifyWebHostCookie(url: string, cookie: string): Promise<void> {
+  const response = await fetch(url, { redirect: 'manual', headers: { cookie } })
+  await response.body?.cancel()
+  if (response.status !== 200) {
+    throw /* plain-error: A refused stored cookie is a sign-in failure. */ new Error('Desktop Host authentication failed')
+  }
+}
+
+/**
  * Response headers not relayed to the renderer. `set-cookie` would hand the
  * Host's authentication cookie to the page's cookie jar, which the shell owns
  * instead; the rest describe the Node `fetch` connection (its encoding, length,

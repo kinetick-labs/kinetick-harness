@@ -30,6 +30,7 @@ vi.mock('../src/shared-texture/main.ts', () => ({
 vi.mock('../src/web-document.ts', () => ({
   serveWebDocument: vi.fn(), forwardWebRequest: vi.fn(), forwardRemoteDocument: vi.fn(),
   authenticateWebHost: vi.fn(async () => 'kh-desktop-session=remote'),
+  verifyWebHostCookie: vi.fn(async () => {}),
   removeLegacyHostCookies: harness.removeLegacyHostCookies,
 }))
 vi.mock('../src/operation-report-job.ts', () => ({ runOperationReportJob: vi.fn(async () => ({ appended: false, timedOut: false, cancelled: false })) }))
@@ -1622,6 +1623,16 @@ describe('desktop main startup', () => {
       ['kh-host-local', `This machine — ${en.hostsStateReady}`, 'radio', true, true],
       ['kh-host-spark', `Spark — ${en.hostsStateReady}`, 'radio', false, true],
     ])
+    const migrated = JSON.parse(readFileSync(join(userData, 'desktop', 'hosts.json'), 'utf8')) as {
+      hosts: { id: string; credential: { kind: string; ref: string } }[]
+    }
+    expect(migrated.hosts.find(host => host.id === 'spark')?.credential)
+      .toEqual({ kind: 'remote-cookie', ref: 'spark-token' })
+    const migratedSecrets = JSON.parse(readFileSync(join(userData, 'desktop', 'host-secrets.json'), 'utf8')) as {
+      secrets: Record<string, string>
+    }
+    expect(Buffer.from(migratedSecrets.secrets.spark ?? '', 'base64').toString())
+      .toBe('kh-desktop-session=remote')
     // A menu click switches in-process; the switch rebuilds the menu, which is the only refresh
     // after the click, so awaiting it keeps the assertion free of timer polls.
     const republished = Promise.withResolvers<undefined>()
@@ -1718,12 +1729,12 @@ describe('desktop main startup', () => {
     writeFileSync(join(userData, 'desktop', 'hosts.json'), JSON.stringify({
       version: '1',
       hosts: [{ id: 'spark', kind: 'remote', label: 'Spark', origin: 'http://100.101.50.16:3080',
-        credential: { kind: 'device-token', ref: 'spark-token' }, requireTls: false, certificateFingerprint: null }],
+        credential: { kind: 'remote-cookie', ref: 'spark-cookie' }, requireTls: false, certificateFingerprint: null }],
       activeHostId: 'spark',
       openHostIds: [],
     }))
     writeFileSync(join(userData, 'desktop', 'host-secrets.json'), JSON.stringify({
-      version: '1', secrets: { spark: Buffer.from('enc:spark-token').toString('base64') },
+      version: '1', secrets: { spark: Buffer.from('kh-desktop-session=remote').toString('base64') },
     }))
     await import('../src/main.ts')
     await harness.preparing.promise
@@ -1739,6 +1750,10 @@ describe('desktop main startup', () => {
     const event = { sender: window.webContents, senderFrame: window.webContents.mainFrame }
     await expect(harness.handlers.get(DESKTOP_IPC.boot)!(event)).resolves
       .toEqual({ injections: [], streamBaseUrl: 'http://100.101.50.16:3080' })
+    const webDocument = await import('../src/web-document.ts')
+    expect(vi.mocked(webDocument.verifyWebHostCookie))
+      .toHaveBeenCalledWith('http://100.101.50.16:3080', 'kh-desktop-session=remote')
+    expect(vi.mocked(webDocument.authenticateWebHost)).not.toHaveBeenCalled()
   })
 
   it.each(['en-US'])('localizes macOS application commands without changing the application name (%s)', async (locale) => {
