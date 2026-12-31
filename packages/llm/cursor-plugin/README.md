@@ -228,7 +228,7 @@ npm test
 
 #### What the model sees
 
-Cursor receives the Harness transcript, the Harness tool schemas, and the selected model parameters. The reasoning level comes from the session effort when the model publishes an effort or reasoning parameter. Context size and fast mode come from the saved session choice when the model publishes those parameters. Cursor built-in file, shell, and edit tools stay off.
+Cursor receives the Harness transcript, the Harness tool schemas, and the selected model parameters. The reasoning level comes from the session effort when the model publishes an effort, reasoning, or reasoning_effort parameter. Context size and fast mode come from the saved session choice when the model publishes those parameters. Cursor built-in file, shell, and edit tools stay off.
 
 #### Token effect
 

@@ -476,6 +476,36 @@ describe('cursor provider', () => {
     })
   })
 
+  it('advertises reasoning_effort levels from the Cursor model list', async () => {
+    const adapter = new CursorLlmAdapter({
+      sessions: new HarnessSessionStore(fakeHarnessSdk(async function* () {
+        yield { type: 'assistant', text: 'ok' }
+      })),
+      listModels: async () => [{
+        id: 'grok-4.7',
+        displayName: 'Grok 4.7',
+        parameters: [
+          { id: 'reasoning_effort', displayName: 'Effort', values: [
+            { value: 'low', displayName: 'Low' },
+            { value: 'high', displayName: 'High' },
+          ] },
+        ],
+        variants: [{
+          params: [{ id: 'reasoning_effort', value: 'high' }],
+          displayName: 'Grok 4.7',
+          isDefault: true,
+        }],
+      }],
+      resolveApiKey: async () => 'test-key',
+      cwdFor: () => process.cwd(),
+      sandbox: false,
+      defaultModel: 'grok-4.7',
+    })
+    const resolved = await adapter.resolveModel('cursor', 'grok-4.7')
+    assert.deepEqual(resolved.reasoning.efforts.map((effort) => effort.id), ['low', 'high'])
+    assert.equal(resolved.reasoning.defaultEffort, 'high')
+  })
+
   it('advertises a context window so a model switch can compact', async () => {
     const adapter = new CursorLlmAdapter({
       sessions: new HarnessSessionStore(fakeHarnessSdk(async function* () {})),

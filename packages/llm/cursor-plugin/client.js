@@ -435,8 +435,10 @@ window.__ModuleLoader__.load({
 
     function fastSwitchValues(parameter) {
       if (!parameter || !Array.isArray(parameter.values)) return null;
-      const values = parameter.values.map((choice) => choice.value);
-      return values.includes('true') && values.includes('false') ? { on: 'true', off: 'false' } : null;
+      if (parameter.values.length !== 2) return null;
+      const off = parameter.values.find((choice) => String(choice.value).trim() === 'false' || /^(off|false)$/i.test(String(choice.name || '').trim()));
+      const on = parameter.values.find((choice) => choice !== off);
+      return off && on ? { on: on.value, off: off.value } : null;
     }
 
     function useCursorModelOptions(props) {
