@@ -10,7 +10,7 @@ export interface CursorCatalogModel {
 }
 
 /** Parameter ids Cursor uses for the selectable reasoning level. */
-const EFFORT_PARAMETER_IDS = ['effort', 'reasoning'] as const
+const EFFORT_PARAMETER_IDS = ['effort', 'reasoning', 'reasoning_effort'] as const
 
 /** Chosen context size and fast mode for one Cursor model. */
 export interface CursorModelChoices {
@@ -52,7 +52,7 @@ export function normalizeCursorModels(listed: readonly SDKModel[] | undefined): 
 /**
  * Reasoning parameter Cursor publishes for one model, when the model offers levels.
  * @param model - catalog row.
- * @returns the effort or reasoning parameter, or undefined when the model has none.
+ * @returns the effort, reasoning, or reasoning_effort parameter, or undefined when the model has none.
  */
 export function effortParameter(model: CursorCatalogModel): ModelParameterDefinition | undefined {
   for (const id of EFFORT_PARAMETER_IDS) {

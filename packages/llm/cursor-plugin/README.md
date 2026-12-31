@@ -41,7 +41,7 @@ The plugin registers the `cursor` provider route. Select a Cursor model in Harne
 
 This provider path uses the local Cursor SDK. Custom tools are a local SDK feature, so the Harness-native loop stays on the machine that runs Harness.
 
-When the Cursor model list publishes them, the model menu offers that model's reasoning level, context size, and fast mode. The chosen reasoning level is the session effort. Context size and fast mode are saved for the session and sent with the next Cursor turn. Compaction uses the saved context size.
+When the Cursor model list publishes them, the model menu offers that model's reasoning level, context size, and fast mode. Context is a row that shows the current size and opens the published sizes. Fast is a switch below that Context row. The chosen reasoning level is the session effort. Context size and fast mode are saved for the session and sent with the next Cursor turn. Compaction uses the saved context size.
 
 ### Independent agent tools
 
@@ -228,7 +228,7 @@ npm test
 
 #### What the model sees
 
-Cursor receives the Harness transcript, the Harness tool schemas, and the selected model parameters. The reasoning level comes from the session effort when the model publishes an effort or reasoning parameter. Context size and fast mode come from the saved session choice when the model publishes those parameters. Cursor built-in file, shell, and edit tools stay off.
+Cursor receives the Harness transcript, the Harness tool schemas, and the selected model parameters. The reasoning level comes from the session effort when the model publishes an effort, reasoning, or reasoning_effort parameter. Context size and fast mode come from the saved session choice when the model publishes those parameters. Cursor built-in file, shell, and edit tools stay off.
 
 #### Token effect
 
