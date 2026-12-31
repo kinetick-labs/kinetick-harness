@@ -1573,17 +1573,18 @@ describe('PluginManagerController', () => {
     // Changing the registry is for the failed screen; at the spec it does nothing.
     face.changeRegistry()
     expect(state().install.registryOpen).toBe(true)
-    face.chooseRegistry({ kind: 'offered', registry: MIRROR })
+    expect(offeredRegistries(REGISTRIES)).toEqual([null])
+    face.chooseRegistry({ kind: 'custom', url: MIRROR })
     face.editInstallSpec('kh-new')
     face.runInstall()
     expect(plugins.inspect).toHaveBeenCalledWith('kh-new', { registry: MIRROR }, expect.any(AbortSignal))
     // A choice made while the Host checks or runs is dropped.
     face.chooseRegistry({ kind: 'offered', registry: null })
-    expect(state().install.registry).toEqual({ kind: 'offered', registry: MIRROR })
+    expect(state().install.registry).toEqual({ kind: 'custom', url: MIRROR })
     const requestId = await started()
     // The run starts at the registry that answered the check.
     expect(state().install.subject).toMatchObject({ registry: MIRROR })
-    expect(plugins.installBundle).toHaveBeenCalledWith('kh-new', { enabled: false, requestId, registry: MIRROR })
+    expect(plugins.installBundle).toHaveBeenCalledWith('kh-new', { enabled: false, requestId, registry: 'https://registry.npmmirror.com/' })
     // The Host names each registry it asks; the dialog keeps their order and how many there may be.
     controller.installProgress({ requestId, phase: 'installing', attempt: { registry: MIRROR, index: 1, total: 2 } })
     controller.installProgress({ requestId, phase: 'installing', attempt: { registry: null, index: 2, total: 2 } })
@@ -1725,78 +1726,43 @@ describe('PluginManagerController', () => {
     expect(state().install).toMatchObject({ phase: 'idle', spec: 'kh-new', registryOpen: true, runs: [], failure: null })
   })
 
-  it.each(['network', 'timeout'] as const)('recovers a GitHub %s failure without retrying its URL through a mirror', async (kind) => {
+  it.each(['network', 'timeout'] as const)('keeps a GitHub %s failure on the failed screen', async (kind) => {
     const spec = 'https://github.com/example/kh-plugin.git'
-    const inspect = vi.fn().mockResolvedValueOnce(ok({ status: 'accepted', kind: 'git', bundle: null, registry: null, host: 'github.com' }))
-      .mockResolvedValue(ok({ ...INSPECTED, registry: MIRROR }))
     const { face, state, plugins } = bench({
-      inspect,
-      installBundle: vi.fn().mockResolvedValueOnce(ok({
-        ...failed(undefined, { exitCode: 1, output: 'Could not resolve host: github.com', truncated: false, logPath: '/l', kind }),
-        failedAt: 'spec-host',
-      })).mockResolvedValueOnce(ok({
-        ...failed(undefined, { exitCode: 1, output: 'Registry connection failed', truncated: false, logPath: '/l', kind: 'network' }),
-        failedAt: 'registry',
-      })).mockResolvedValue(ok({ ...APPLIED, bundle: 'kh-new' })),
-    })
-    face.openInstall()
-    await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
-    face.editInstallSpec(spec)
-    face.useGithubMirror()
-    expect(state().install.spec).toBe(spec)
-    face.runInstall()
-    await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
-    face.useGithubMirror()
-    expect(state().install).toMatchObject({
-      phase: 'idle', open: true, spec: '', mirrorRecovery: true, registry: { kind: 'offered', registry: MIRROR },
-      registryOpen: false, failure: null, runs: [],
-    })
-    expect(plugins.installBundle).toHaveBeenCalledTimes(1)
-    face.editInstallSpec('kh-new')
-    face.runInstall()
-    await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
-    face.changeRegistry()
-    expect(state().install).toMatchObject({ phase: 'idle', spec: 'kh-new', mirrorRecovery: true, registryOpen: true })
-    face.runInstall()
-    await vi.waitFor(() => { expect(state().install.phase).toBe('done') })
-    expect(plugins.inspect).toHaveBeenLastCalledWith('kh-new', { registry: MIRROR }, expect.any(AbortSignal))
-    expect(plugins.installBundle).toHaveBeenLastCalledWith('kh-new', expect.objectContaining({ registry: MIRROR }))
-    face.closeInstall()
-    face.openInstall()
-    await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
-    expect(state().install.registry).toEqual({ kind: 'offered', registry: MIRROR })
-  })
-
-  it.each([
-    ['typed as an address', { kind: 'custom', url: 'https://registry.npmmirror.com' }, REGISTRIES],
-    ['named by pnpm\'s own configuration', { kind: 'offered', registry: null }, { ...REGISTRIES, resolved: MIRROR }],
-  ] as const)('clears the GitHub address and keeps the registry when the install already asked the mirror %s', async (_how, choice, registries) => {
-    const { face, state, plugins } = bench({
-      registries: vi.fn(() => Promise.resolve(ok(registries))),
-      inspect: vi.fn(() => Promise.resolve(ok({ status: 'accepted', kind: 'git', bundle: null, registry: MIRROR, host: 'github.com' }))),
+      inspect: vi.fn(() => Promise.resolve(ok({ status: 'accepted', kind: 'git', bundle: null, registry: null, host: 'github.com' }))),
       installBundle: vi.fn(() => Promise.resolve(ok({
-        ...failed(undefined, { exitCode: 1, output: 'Could not resolve host: github.com', truncated: false, logPath: '/l', kind: 'timeout' }),
+        ...failed(undefined, { exitCode: 1, output: 'Could not resolve host: github.com', truncated: false, logPath: '/l', kind }),
         failedAt: 'spec-host',
       }))),
     })
     face.openInstall()
-    await vi.waitFor(() => { expect(state().install.registries).toEqual(registries) })
-    face.chooseRegistry(choice)
-    face.editInstallSpec('https://github.com/example/kh-plugin.git')
+    await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
+    face.editInstallSpec(spec)
     face.runInstall()
     await vi.waitFor(() => { expect(state().install.phase).toBe('failed') })
-    face.useGithubMirror()
-    expect(state().install).toMatchObject({ phase: 'idle', spec: '', mirrorRecovery: true, registry: choice, failure: null })
-    // The choice stays as made, so the next dialog starts from it too.
-    face.closeInstall()
-    face.openInstall()
-    await vi.waitFor(() => { expect(state().install.registries).toEqual(registries) })
-    expect(state().install.registry).toEqual(choice)
+    expect(state().install).toMatchObject({ phase: 'failed', spec, failure: { kind, failedAt: 'spec-host' } })
     expect(plugins.installBundle).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps a remembered npmmirror choice as a typed address once the dialog no longer lists it', async () => {
+    const storage = new Map([['kh.plugin-manager.install-registry', JSON.stringify({ kind: 'offered', registry: MIRROR })]])
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => { storage.set(key, value) },
+      removeItem: (key: string) => { storage.delete(key) },
+    })
+    try {
+      const { face, state } = bench()
+      face.openInstall()
+      await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
+      expect(state().install.registry).toEqual({ kind: 'custom', url: MIRROR })
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 
-describe('Host registry response recommendation', () => {
+describe('manual install registry choice', () => {
   it('inspects the remembered registry when the offered choice becomes custom during the initial read', async () => {
     const key = 'kh.plugin-manager.install-registry'
     const registry = 'https://old.example/'
@@ -1831,46 +1797,16 @@ describe('Host registry response recommendation', () => {
     }
   })
 
-  it('selects the mainland mirror before the first inspection, even when install was clicked during lookup', async () => {
-    const fastest = deferred<ReturnType<typeof ok<string | null>>>()
-    const { face, state, plugins, probe } = bench({ fastest: vi.fn(() => fastest.promise) })
+  it('keeps the Host first registry even when npmmirror would answer a ping first', async () => {
+    const { face, state, plugins, probe } = bench({ fastest: vi.fn(() => Promise.resolve(ok(MIRROR))) })
     face.openInstall()
+    await vi.waitFor(() => { expect(state().install.registries).toEqual(REGISTRIES) })
+    expect(state().install.registry).toEqual({ kind: 'offered', registry: null })
+    expect(probe.fastest).not.toHaveBeenCalled()
     face.editInstallSpec('kh-new')
     face.runInstall()
-    await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
-    expect(plugins.inspect).not.toHaveBeenCalled()
-    fastest.resolve(ok(MIRROR))
     await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalled() })
-    expect(plugins.inspect).toHaveBeenCalledWith('kh-new', { registry: MIRROR }, expect.any(AbortSignal))
-    expect(state().install.registry).toEqual({ kind: 'offered', registry: MIRROR })
-  })
-
-  it.each([OFFICIAL, null])('keeps the default for probe result %s', async (winner) => {
-    const { face, state, probe } = bench({ fastest: vi.fn(() => Promise.resolve(ok(winner))) })
-    face.openInstall()
-    await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
-    expect(state().install.registry).toEqual({ kind: 'offered', registry: null })
-  })
-
-  it('keeps the default when the Host lookup is unavailable', async () => {
-    const { face, state, probe } = bench({ fastest: vi.fn(() => Promise.resolve(refused('gateway/internal', 'offline'))) })
-    face.openInstall()
-    await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
-    expect(state().install.registry).toEqual({ kind: 'offered', registry: null })
-  })
-
-  it.each([
-    { registry: MIRROR, resolved: OFFICIAL, fallbackRegistries: [MIRROR] },
-    { registry: null, resolved: CORP, fallbackRegistries: [MIRROR] },
-    { registry: null, resolved: null, fallbackRegistries: [MIRROR] },
-    { registry: null, resolved: 'invalid', fallbackRegistries: [MIRROR] },
-    { registry: null, resolved: OFFICIAL, fallbackRegistries: [] },
-  ])('does not probe registries for an ineligible registry configuration %j', async (registries) => {
-    const { face, state, probe } = bench({ registries: vi.fn(() => Promise.resolve(ok(registries))) })
-    face.openInstall()
-    await vi.waitFor(() => { expect(state().install.registries).toEqual(registries) })
-    expect(state().install.registry).toEqual({ kind: 'offered', registry: registries.registry })
-    expect(probe.fastest).not.toHaveBeenCalled()
+    expect(plugins.inspect).toHaveBeenCalledWith('kh-new', { registry: null }, expect.any(AbortSignal))
   })
 
   it('preserves a manual choice made before the registry list arrives', async () => {
@@ -1884,44 +1820,31 @@ describe('Host registry response recommendation', () => {
     expect(probe.fastest).not.toHaveBeenCalled()
   })
 
-  it('does not overwrite a manual choice or wait for registry probing after that choice', async () => {
-    const fastest = deferred<ReturnType<typeof ok<string | null>>>()
-    const { face, state, plugins, probe } = bench({ fastest: vi.fn(() => fastest.promise) })
-    face.openInstall()
-    await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
-    face.chooseRegistry({ kind: 'custom', url: CORP })
-    face.editInstallSpec('kh-new')
-    face.runInstall()
-    await vi.waitFor(() => { expect(plugins.inspect).toHaveBeenCalled() })
-    fastest.resolve(ok(MIRROR))
-    await fastest.promise
-    expect(state().install.registry).toEqual({ kind: 'custom', url: CORP })
-    expect(plugins.inspect).toHaveBeenCalledWith('kh-new', { registry: CORP }, expect.any(AbortSignal))
-  })
-
   it.each(['close', 'dispose'] as const)('discards a waiting install after %s', async (action) => {
-    const fastest = deferred<ReturnType<typeof ok<string | null>>>()
-    const { face, controller, plugins, probe } = bench({ fastest: vi.fn(() => fastest.promise) })
+    const registries = deferred<ReturnType<typeof ok<typeof REGISTRIES>>>()
+    const { face, controller, plugins } = bench({ registries: vi.fn(() => registries.promise) })
     face.openInstall()
     face.editInstallSpec('kh-new')
     face.runInstall()
-    await vi.waitFor(() => { expect(probe.fastest).toHaveBeenCalledOnce() })
+    expect(plugins.inspect).not.toHaveBeenCalled()
     if (action === 'close') face.closeInstall()
     else controller.dispose()
-    fastest.resolve(ok(MIRROR))
-    await fastest.promise
+    registries.resolve(ok(REGISTRIES))
+    await registries.promise
     await Promise.resolve()
     expect(plugins.inspect).not.toHaveBeenCalled()
   })
 })
 
-it('recognizes the official registry without a trailing slash and with uppercase host letters', async () => {
-  const { face, state } = bench({
+it('keeps the official registry when pnpm names it without a trailing slash and with uppercase host letters', async () => {
+  const { face, state, probe } = bench({
     registries: vi.fn(async () => ok({ ...REGISTRIES, resolved: 'https://REGISTRY.NPMJS.ORG' })),
     fastest: vi.fn(async () => ok(MIRROR)),
   })
   face.openInstall()
-  await vi.waitFor(() => { expect(state().install.registry).toEqual({ kind: 'offered', registry: MIRROR }) })
+  await vi.waitFor(() => { expect(state().install.registries?.resolved).toBe('https://REGISTRY.NPMJS.ORG') })
+  expect(state().install.registry).toEqual({ kind: 'offered', registry: null })
+  expect(probe.fastest).not.toHaveBeenCalled()
 })
 
 describe('install and toggle outcomes without analytics events', () => {

@@ -29,7 +29,7 @@ import type {
   Registry,
   RestartReason,
 } from '@kinetick-labs/kh-api-remotes/client'
-import { normalizeRegistry, NPMMIRROR_REGISTRY, OFFICIAL_NPM_REGISTRY, REGISTRY_URL } from '@kinetick-labs/kh-plugin-manager/registry'
+import { normalizeRegistry, NPMMIRROR_REGISTRY, REGISTRY_URL } from '@kinetick-labs/kh-plugin-manager/registry'
 import { createSnapshotStore, type SnapshotStore } from '@kinetick-labs/kh-client-store'
 import type { HostObservable } from '@kinetick-labs/kh-client-ui-slots/client'
 import type { LocalizedText, PluginLocalizedMeta } from '@kinetick-labs/kh-package-manifest'
@@ -169,15 +169,19 @@ export function registryKey(registry: Registry, resolved: string | null): string
 }
 
 /**
- * The registries the dialog offers: the Host's first, its fallbacks, and pnpm's own, each once. pnpm's own
- * configuration stands for the registry it names, so it never repeats a registry the Host already offers.
+ * The registries the dialog offers: the Host's first, its fallbacks other than npmmirror, and pnpm's own, each once.
+ * npmmirror stays a Host fallback and is not a choice in the manual install dialog. pnpm's own configuration stands
+ * for the registry it names, so it never repeats a registry the Host already offers.
  * @param registries - what the Host configured, or null while unread.
  * @returns the registries in the order the dialog lists them.
  */
 export function offeredRegistries(registries: PluginRegistries | null): Registry[] {
   const offered: Registry[] = []
   const keys: string[] = []
-  for (const registry of [...registries === null ? [] : [registries.registry, ...registries.fallbackRegistries], null]) {
+  const fallbacks = registries === null
+    ? []
+    : registries.fallbackRegistries.filter(registry => registryKey(registry, null) !== NPMMIRROR_REGISTRY)
+  for (const registry of [...registries === null ? [] : [registries.registry, ...fallbacks], null]) {
     const key = registryKey(registry, registries?.resolved ?? null)
     if (keys.includes(key)) continue
     offered.push(registry)
@@ -219,8 +223,6 @@ export interface InstallState {
   readonly open: boolean
   /** The package spec as typed. */
   readonly spec: string
-  /** The spec form was reopened after switching away from a failed GitHub address. */
-  readonly mirrorRecovery?: boolean
   /**
    * The spec came from a confirmed entry of another tab, with that entry's name and version: the dialog shows no spec
    * form, only its check and outcome.
@@ -295,32 +297,6 @@ export interface InstallState {
  */
 export function isInstallPending(phase: InstallState['phase']): boolean {
   return phase === 'starting' || phase === 'running' || phase === 'cancelling' || phase === 'applying' || phase === 'unconfirmed'
-}
-
-/**
- * Offer the configured mainland mirror after a confirmed GitHub connection failure.
- * @param install - the installation and the Host's failure attribution.
- * @returns the offered entry that asks npmmirror, null when that entry is pnpm's own configuration, or undefined when
- * this recovery does not apply; test for undefined, because null is a valid entry.
- */
-export function githubRecoveryRegistry(install: InstallState): Registry | undefined {
-  // The mirror recovery reopens the spec form, which a confirmed spec does not have.
-  if (install.confirmed !== undefined || install.phase !== 'failed' || install.failure?.failedAt !== 'spec-host'
-    || (install.failure.kind !== 'network' && install.failure.kind !== 'timeout')) return undefined
-  const host = install.subject?.host?.toLowerCase().split(':')[0]
-  if (host !== 'github.com' && !host?.endsWith('.github.com')) return undefined
-  const resolved = install.registries?.resolved ?? null
-  return offeredRegistries(install.registries).find(registry => registryKey(registry, resolved) === NPMMIRROR_REGISTRY)
-}
-
-/**
- * Whether the install already asks npmmirror first, so switching to the offered mirror would not change the registry.
- * @param install - the installation and its registry choice.
- * @returns true when the chosen registry, offered or typed, compares as npmmirror.
- */
-export function asksMirror(install: InstallState): boolean {
-  const choice = install.registry
-  return registryKey(choice.kind === 'custom' ? choice.url.trim() : choice.registry, install.registries?.resolved ?? null) === NPMMIRROR_REGISTRY
 }
 
 /** A destructive action waiting for the user's confirmation: a package's uninstall. */
@@ -477,8 +453,6 @@ export interface PluginManagerFace {
   chooseRegistry: (choice: RegistryChoice) => void
   /** From the failed screen: back to the spec with the registry options unfolded. */
   changeRegistry: () => void
-  /** Return from a GitHub connection failure to an empty spec asking the offered mainland mirror, keeping a choice that asks it. */
-  useGithubMirror: () => void
   /** Allow the install scripts the failed run left pending, saved for this profile, and run the same spec again. */
   approveBuildsAndRetry: () => void
   /** Leave the check or the failed screen for the spec, or ask the Host to stop the run and wait for its cleanup. */
@@ -631,11 +605,11 @@ const IDLE_INSTALL: InstallState = {
 
 /** The dialog back at its spec: the run and its outcome forgotten, the spec and the registries kept. */
 function specAgain(install: InstallState): InstallState {
-  const { open, spec, registries, registry, mirrorRecovery, confirmed } = install
+  const { open, spec, registries, registry, confirmed } = install
   return {
     ...IDLE_INSTALL, open, spec, registries, registry,
     ...install.subject?.selection === undefined ? {} : { subject: install.subject },
-    ...mirrorRecovery === undefined ? {} : { mirrorRecovery }, ...confirmed === undefined ? {} : { confirmed },
+    ...confirmed === undefined ? {} : { confirmed },
   }
 }
 
@@ -656,21 +630,8 @@ function reconciled(remembered: RegistryChoice | null, registries: PluginRegistr
 interface RegistryRead {
   /** Last automatically assigned choice; a different object belongs to a manual selection. */
   choice: RegistryChoice
-  /** Pending initial registry list and response probes; an untouched installation waits until it settles. */
+  /** Pending initial registry list; an untouched installation waits until it settles. */
   done?: Promise<void>
-}
-
-/** Only the shipped public mirror can replace an unconfigured official npm default. */
-function eligibleMirror(registries: PluginRegistries): string | undefined {
-  if (registries.registry !== null || registries.resolved === null) return undefined
-  let resolved: string
-  try { resolved = normalizeRegistry(registries.resolved) }
-  catch (_error) {
-    // An invalid pnpm registry cannot receive a public mirror recommendation.
-    return undefined
-  }
-  if (resolved !== OFFICIAL_NPM_REGISTRY) return undefined
-  return registries.fallbackRegistries.find(registry => registry === NPMMIRROR_REGISTRY)
 }
 
 /** One installation owns acceptance, response recovery, and every cancellation attempt. */
@@ -814,20 +775,6 @@ export class PluginManagerController {
       changeRegistry: () => {
         const install = this.getSnapshot().install
         if (install.phase === 'failed') this.patch({ install: { ...specAgain(install), registryOpen: true } })
-      },
-      useGithubMirror: () => {
-        const install = this.getSnapshot().install
-        const mirror = githubRecoveryRegistry(install)
-        if (mirror === undefined) return
-        const recovered = { ...specAgain(install), spec: '', mirrorRecovery: true }
-        // A typed address or pnpm's own entry that already asks the mirror stays chosen instead of becoming the offered one.
-        if (asksMirror(install)) {
-          this.patch({ install: recovered })
-          return
-        }
-        const registry: RegistryChoice = { kind: 'offered', registry: mirror }
-        this.registryMemory.set(registry)
-        this.patch({ install: { ...recovered, registry } })
       },
       approveBuildsAndRetry: () => { void this.approveBuildsAndRetry() },
       cancelInstall: () => { void this.cancelInstall() },
@@ -1055,14 +1002,6 @@ export class PluginManagerController {
     const untouched = install.registry === read.choice && this.canSelectRegistry(install.phase)
     if (untouched) read.choice = reconciled(remembered, answer.value)
     this.patchInstall({ registries: answer.value, ...untouched ? { registry: read.choice } : {} })
-    const mirror = eligibleMirror(answer.value)
-    if (!untouched || remembered !== null || mirror === undefined) return
-    const fastest = await this.ctx.remote.pluginRegistryProbe.fastest()
-    const current = this.getSnapshot().install
-    if (!this.currentRegistryRead(read) || !current.open || !this.canSelectRegistry(current.phase)
-      || current.registry !== read.choice || !fastest.ok || fastest.value !== mirror) return
-    read.choice = { kind: 'offered', registry: mirror }
-    this.patchInstall({ registry: read.choice })
   }
 
   /**

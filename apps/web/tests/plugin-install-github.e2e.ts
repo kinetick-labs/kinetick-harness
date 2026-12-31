@@ -1,20 +1,16 @@
-// Real Git reaches a controlled proxy failure or stall; the browser
-// offers a mirror for a replacement spec, or another way once the install
-// already asks the mirror, without retrying the failed address. Without a
-// configured fallback registry the same failure keeps the plain failed
-// screen, whose details name the check's own Git run and complete log.
+// Real Git reaches a controlled proxy failure or stall; the browser keeps the
+// ordinary failed screen and does not offer npmmirror as a recovery choice.
 import { once } from 'node:events'
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises'
 import { createServer, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { expect, it, onTestFinished } from 'vitest'
-import { launchWebScaffold, captureStableAria, compareOrRefreshGolden, webSnapshotMode, watchConsole } from './scaffold.ts'
+import { launchWebScaffold, watchConsole } from './scaffold.ts'
 import { ZH_BROWSER_LOCALE } from './support.ts'
 
-it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, then another way on the mirror, and waits for replacement input', async (failure) => {
+it.each(['network', 'timeout'] as const)('keeps the ordinary failed screen after a GitHub %s', async (failure) => {
   const scratch = await mkdtemp(join(tmpdir(), 'kh-install-github-'))
   onTestFinished(() => rm(scratch, { recursive: true, force: true }))
   const sockets = new Set<Socket>()
@@ -45,8 +41,7 @@ it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, the
   const browser = await chromium.launch()
   onTestFinished(() => browser.close())
   const profile = join(scaffold.harnessHome, 'profiles', 'scaffold')
-  const manifestPath = join(profile, 'package.json')
-  const manifestBefore = await readFile(manifestPath, 'utf8')
+  const manifestBefore = await readFile(join(profile, 'package.json'), 'utf8')
   await writeFile(join(profile, 'config'), 'console.log("https://registry.npmjs.org/")\n')
   await writeFile(join(profile, '.attempts'), '')
   await writeFile(join(profile, 'add'), `
@@ -63,64 +58,18 @@ it.each(['network', 'timeout'] as const)('offers a mirror after a GitHub %s, the
   await page.getByRole('navigation', { name: 'Global panels' }).getByRole('button', { name: 'Plugins', exact: true }).click()
   await page.getByRole('button', { name: 'Add plugin', exact: true }).click()
   const spec = 'https://github.com/example/kh-plugin.git'
-  const title = failure === 'timeout' ? 'GitHub connection timed out' : 'Cannot access GitHub'
   let dialog = page.getByRole('dialog', { name: 'Add plugin', exact: true })
   await dialog.getByRole('button', { name: 'Registry Official npm registry', exact: true }).waitFor()
   await dialog.getByRole('textbox', { name: 'Package name or address' }).fill(spec)
-  expect(await page.getByText(title, { exact: true }).count()).toBe(0)
   await dialog.getByRole('button', { name: 'Install', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: title, exact: true })
+  dialog = page.getByRole('dialog', { name: 'The plugin could not be installed', exact: true })
   await dialog.waitFor()
   expect(await page.getByRole('dialog').count()).toBe(1)
-  expect(await dialog.getByText('Try another installation source.', { exact: true }).count()).toBe(1)
-  await compareOrRefreshGolden(
-    fileURLToPath(new URL(`./expected/plugin-install-github/${failure === 'timeout' ? 'timeout' : 'failed'}.expected.md`, import.meta.url)),
-    await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
-  )
-  const attempts = await readFile(join(profile, '.attempts'), 'utf8')
-  expect(attempts).toBe('')
+  expect(await dialog.getByRole('button', { name: 'Use mainland China mirror', exact: true }).count()).toBe(0)
+  expect(await dialog.getByRole('button', { name: 'Retry', exact: true }).count()).toBe(1)
   expect(connections).toBeGreaterThan(0)
-  await expect.poll(() => sockets.size).toBe(0)
-  const checked = connections
-  await dialog.getByRole('button', { name: 'Use mainland China mirror', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: 'Add plugin', exact: true })
-  const input = dialog.getByRole('textbox', { name: 'Plugin package name', exact: true })
-  await input.waitFor()
-  expect(await input.inputValue()).toBe('')
-  expect(await input.evaluate(element => element === document.activeElement)).toBe(true)
-  expect(await dialog.getByRole('button', { name: 'Install', exact: true }).isDisabled()).toBe(true)
-  await dialog.getByRole('button', { name: 'Registry Mainland China mirror', exact: true }).waitFor()
-  await compareOrRefreshGolden(
-    fileURLToPath(new URL('./expected/plugin-install-github/mirror.expected.md', import.meta.url)),
-    await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
-  )
-  expect(await readFile(join(profile, '.attempts'), 'utf8')).toBe(attempts)
-  expect(connections).toBe(checked)
-  expect(await readFile(manifestPath, 'utf8')).toBe(manifestBefore)
-  await input.fill(spec)
-  await dialog.getByRole('button', { name: 'Install', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: title, exact: true })
-  await dialog.waitFor()
-  await compareOrRefreshGolden(
-    fileURLToPath(new URL(`./expected/plugin-install-github/${failure === 'timeout' ? 'timeout' : 'failed'}-on-mirror.expected.md`, import.meta.url)),
-    await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
-  )
-  await dialog.getByRole('button', { name: 'Try another way', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: 'Add plugin', exact: true })
-  await dialog.getByRole('button', { name: 'Hide the guide', exact: true }).waitFor()
-  expect(await input.inputValue()).toBe('')
-  expect(await input.evaluate(element => element === document.activeElement)).toBe(true)
-  await compareOrRefreshGolden(
-    fileURLToPath(new URL('./expected/plugin-install-github/another-way.expected.md', import.meta.url)),
-    await captureStableAria(page, '[role="dialog"]', scaffold.workspaceCwd), webSnapshotMode(),
-  )
-  await input.fill(spec)
-  await dialog.getByRole('button', { name: 'Install', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: title, exact: true })
-  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
-  await dialog.waitFor({ state: 'detached' })
   expect(await readFile(join(profile, '.attempts'), 'utf8')).toBe('')
-  expect(connections).toBeGreaterThan(checked)
+  expect(await readFile(join(profile, 'package.json'), 'utf8')).toBe(manifestBefore)
   expect(tripwire.pageErrors).toEqual([])
 })
 
