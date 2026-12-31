@@ -383,6 +383,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | Package | Config | Description |
 |---|---|---|
 | `@kinetick-labs/kh-auxiliary-model` | yes | Select a model and reasoning effort for each auxiliary task |
+| `@kinetick-labs/kh-cursor-plugin` | yes | Run Cursor as a Kinetick Harness model provider, with optional SDK and MCP tools for independent local or cloud agents |
 | `@kinetick-labs/kh-deepseek-llm-api-extensions` | no | Additive request-field registry for the official Kinetick LLM API adapter |
 | `@kinetick-labs/kh-llm` | no | Provider-neutral LLM service interface for the Kinetick Harness |
 | `@kinetick-labs/kh-llm-deepseek-account` | yes | Kinetick account provider authentication and discovery |

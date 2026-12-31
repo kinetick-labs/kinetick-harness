@@ -24,10 +24,12 @@ const HANDOFF_DEBOUNCE_MS = 40
 const CANCEL_WAIT_MS = 15_000
 const ANON_PREFIX = 'anon:'
 
+/** Creates the Cursor SDK agent used for one Harness session turn. */
 export interface HarnessAgentFactory {
   create(options: AgentOptions): Promise<SDKAgent>
 }
 
+/** One Harness model turn forwarded to a Cursor agent. */
 export interface TurnRequest {
   model: string
   modelParams?: ModelParameterValue[] | undefined
@@ -165,6 +167,13 @@ function settle(fn: () => void): void {
 
 const sendable = (message: TranscriptMessage) => message.role === 'user' || message.role === 'developer'
 
+/**
+ * Session key for a Harness turn. Auxiliary and anonymous calls get a fresh key.
+ * @param sessionId - Harness session id, when the call belongs to a session.
+ * @param _transcript - unused transcript kept for the call signature.
+ * @param purpose - auxiliary purpose, when the call is not a session turn.
+ * @returns the session key used to reuse or isolate the Cursor agent.
+ */
 export function sessionKeyFor(
   sessionId: unknown,
   _transcript: Transcript,
@@ -174,6 +183,12 @@ export function sessionKeyFor(
   return `${ANON_PREFIX}${purpose ?? 'oneshot'}:${randomUUID()}`
 }
 
+/**
+ * Decide whether the next turn can continue the live Cursor session.
+ * @param session - live session, when one exists.
+ * @param messages - transcript messages for the next turn.
+ * @returns a fresh start, a follow-up send, or tool results for the open run.
+ */
 export function planIncrement(session: LiveSession | undefined, messages: TranscriptMessage[]): Plan {
   if (!session || session.closed || !session.sentFirst || messages.length <= session.seen.length) {
     return { kind: 'fresh' }
@@ -212,6 +227,7 @@ export function planIncrement(session: LiveSession | undefined, messages: Transc
   return { kind: 'send', text: added.map(incrementText).filter(Boolean).join('\n\n') }
 }
 
+/** Keeps one Cursor agent per Harness session and serializes turns on that session. */
 export class HarnessSessionStore {
   private readonly sessions = new Map<string, LiveSession>()
   private readonly locks = new KeyedLock()
@@ -219,15 +235,24 @@ export class HarnessSessionStore {
 
   constructor(private readonly factory: HarnessAgentFactory) {}
 
+  /**
+   * Number of live Cursor sessions.
+   * @returns the session count.
+   */
   sessionCount(): number {
     return this.sessions.size
   }
 
+  /** Close every live Cursor session. */
   closeAll(): void {
     for (const session of this.sessions.values()) session.close()
     this.sessions.clear()
   }
 
+  /**
+   * Run one Harness turn on the session's Cursor agent.
+   * @param request - model, transcript, and reply sink for the turn.
+   */
   async runTurn(request: TurnRequest): Promise<void> {
     return this.locks.run(request.sessionKey, () => this.runTurnLocked(request))
   }

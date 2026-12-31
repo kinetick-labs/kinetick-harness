@@ -36,6 +36,13 @@ const agentSummarySchema = {
   },
 } as const
 
+/**
+ * Register the Cursor agent tools on the Harness tool registry.
+ * @param register - registry callback.
+ * @param backend - agent backend the tools call.
+ * @param config - plugin configuration used for defaults.
+ * @param settings - session settings used for the MCP override.
+ */
 export function registerCursorAgentTools(
   register: (tool: ReturnType<typeof defineTool>) => void,
   backend: AgentBackend,

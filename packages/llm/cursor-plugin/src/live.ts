@@ -2,10 +2,16 @@ import type { Config } from './config.ts'
 
 type VolatileLike<T> = T | { get(): T }
 
+/** Plugin configuration whose fields may be plain values or live getters. */
 export type LiveConfig = {
   [K in keyof Config]: VolatileLike<Config[K]>
 }
 
+/**
+ * Read a plain config value or the current value of a live getter.
+ * @param value - plain value or `{ get() }` holder.
+ * @returns the current value.
+ */
 export function readLive<T>(value: VolatileLike<T>): T {
   if (value && typeof value === 'object' && 'get' in value && typeof value.get === 'function') {
     return value.get()
@@ -13,6 +19,11 @@ export function readLive<T>(value: VolatileLike<T>): T {
   return value as T
 }
 
+/**
+ * Copy the current values of a live or plain plugin configuration.
+ * @param config - configuration to snapshot.
+ * @returns a plain configuration object.
+ */
 export function snapshotConfig(config: LiveConfig | Config): Config {
   return {
     runtime: readLive(config.runtime),

@@ -11,6 +11,7 @@ import {
   type SDKModel,
 } from '@cursor/sdk'
 
+/** Cursor SDK operations used by the plugin. */
 export interface CursorSdkPort {
   create(options: AgentOptions): Promise<SDKAgent>
   resume(agentId: string, options?: Partial<AgentOptions>): Promise<SDKAgent>
@@ -20,6 +21,7 @@ export interface CursorSdkPort {
   listModels(apiKey?: string): Promise<SDKModel[]>
 }
 
+/** Live Cursor SDK binding. */
 export const liveCursorSdk: CursorSdkPort = {
   create: options => Agent.create(options),
   resume: (agentId, options) => Agent.resume(agentId, options),

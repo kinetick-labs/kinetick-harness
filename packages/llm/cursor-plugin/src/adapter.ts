@@ -5,8 +5,10 @@ import { HarnessSessionStore, sessionKeyFor } from './harness-session.ts'
 import { ChunkQueue, Reply } from './reply.ts'
 import { readRequest } from './transcript.ts'
 
+/** Harness provider route registered by the Cursor plugin. */
 export const PROVIDER_ID = 'cursor'
 
+/** Dependencies the Cursor model adapter reads for each request. */
 export interface CursorAdapterDeps {
   sessions: HarnessSessionStore
   listModels: () => Promise<SDKModel[]>
@@ -20,6 +22,7 @@ export interface CursorAdapterDeps {
   modelChoices?: (sessionId: string | undefined, model: string) => CursorModelChoices
 }
 
+/** Cursor model provider backed by one SDK agent per Harness session. */
 export class CursorLlmAdapter extends LlmAdapter {
   private readonly catalog: CursorModelCatalog
 

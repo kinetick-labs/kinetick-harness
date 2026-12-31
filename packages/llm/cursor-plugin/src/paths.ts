@@ -2,12 +2,24 @@ import { realpathSync, statSync } from 'node:fs'
 import { isAbsolute, relative, resolve } from 'node:path'
 import { CursorAgentsError } from './errors.ts'
 
+/**
+ * Resolve the workspace root to an existing directory.
+ * @param cwd - configured workspace path. Empty uses the process working directory.
+ * @returns the real workspace path.
+ */
 export function resolveWorkspaceRoot(cwd: string | undefined): string {
   const root = resolve(cwd && cwd.trim() ? cwd : process.cwd())
   assertDirectory(root, 'workspace')
   return realpathSync(root)
 }
 
+/**
+ * Resolve an agent working directory and reject paths outside the workspace unless allowed.
+ * @param requested - requested directory. Empty uses the workspace root.
+ * @param workspaceRoot - resolved workspace root.
+ * @param allowOutsideWorkspace - whether a directory outside the workspace is accepted.
+ * @returns the real working directory.
+ */
 export function resolveAgentCwd(
   requested: string | undefined,
   workspaceRoot: string,
@@ -28,6 +40,11 @@ export function resolveAgentCwd(
   return realTarget
 }
 
+/**
+ * Accept an HTTPS repository URL without embedded credentials.
+ * @param url - repository URL.
+ * @returns the normalized URL.
+ */
 export function assertRepositoryUrl(url: string): string {
   let parsed: URL
   try {
@@ -44,6 +61,11 @@ export function assertRepositoryUrl(url: string): string {
   return parsed.toString().replace(/\/$/, '')
 }
 
+/**
+ * Accept an HTTP or HTTPS MCP URL without embedded credentials.
+ * @param url - MCP endpoint.
+ * @returns the parsed URL.
+ */
 export function assertMcpHttpUrl(url: string): URL {
   let parsed: URL
   try {

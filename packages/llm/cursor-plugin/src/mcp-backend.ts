@@ -28,6 +28,7 @@ const TOOL_ALIASES = {
   models: ['cursor_list_models', 'list_models'],
 } as const
 
+/** Independent Cursor agents reached through the plugin MCP server. */
 export class McpAgentBackend implements AgentBackend {
   readonly transport = 'mcp' as const
   private readonly readConfig: () => Config

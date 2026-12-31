@@ -16,6 +16,12 @@ import { SdkAgentBackend } from './sdk-backend.ts'
 import { liveCursorSdk } from './sdk-port.ts'
 import type { AgentRuntime } from './types.ts'
 
+/**
+ * Build the MCP server that exposes Cursor agent tools.
+ * @param backend - SDK backend that runs the agents.
+ * @param defaultRuntime - runtime used when a tool call omits one.
+ * @returns the MCP server.
+ */
 export function createCursorAgentsMcpServer(backend: SdkAgentBackend, defaultRuntime: AgentRuntime): McpServer {
   const server = new McpServer({
     name: 'kh-cursor-plugin',
@@ -125,6 +131,11 @@ export function createCursorAgentsMcpServer(backend: SdkAgentBackend, defaultRun
   return server
 }
 
+/**
+ * Build MCP server configuration from environment variables.
+ * @param env - environment to read. Defaults to `process.env`.
+ * @returns plugin configuration with MCP enabled.
+ */
 export function mcpConfigFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
   return Object.assign({}, snapshotConfig(ConfigSchema({})), {
     runtime: 'mcp',
@@ -141,6 +152,10 @@ export function mcpConfigFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
   })
 }
 
+/**
+ * Start the bundled MCP server on stdio or HTTP.
+ * @param env - environment to read. Defaults to `process.env`.
+ */
 export async function startCursorAgentsMcpServer(env: NodeJS.ProcessEnv = process.env): Promise<void> {
   const config = mcpConfigFromEnv(env)
   const workspaceRoot = resolveWorkspaceRoot(config.cwd)
@@ -189,6 +204,14 @@ async function startHttpServer(
   process.stderr.write(`kh-cursor-plugin MCP listening on ${listener.url}\n`)
 }
 
+/**
+ * Listen for streamable HTTP MCP requests.
+ * @param backend - SDK backend that runs the agents.
+ * @param defaultRuntime - runtime used when a tool call omits one.
+ * @param host - bind address.
+ * @param port - bind port.
+ * @returns the listening URL and a closer.
+ */
 export async function listenCursorAgentsMcpHttp(
   backend: SdkAgentBackend,
   defaultRuntime: AgentRuntime,

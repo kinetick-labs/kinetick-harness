@@ -16,6 +16,7 @@ import type {
   SendAgentInput,
 } from './types.ts'
 
+/** Routes independent Cursor agent calls to the local SDK, cloud SDK, or MCP backend. */
 export class AgentRouter implements AgentBackend {
   readonly transport = 'sdk' as const
   private readonly readConfig: () => Config
@@ -77,6 +78,11 @@ export class AgentRouter implements AgentBackend {
     return this.local.listModels(signal)
   }
 
+  /**
+   * Whether MCP is enabled for one session.
+   * @param sessionId - session whose override is read. Omission uses the plugin default.
+   * @returns true when the session uses MCP.
+   */
   mcpEnabled(sessionId?: string): boolean {
     return usesMcp(this.configFor(sessionId))
   }

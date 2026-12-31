@@ -1,3 +1,4 @@
+/** Where an independent Cursor agent runs. */
 export type AgentRuntime = 'local' | 'cloud'
 
 /** Agent path selected by plugin config. */
@@ -6,6 +7,7 @@ export type PluginRuntime = 'local' | 'mcp'
 /** MCP transport selected by plugin config. */
 export type McpTransportKind = 'stdio' | 'streamable-http'
 
+/** Listed Cursor agent. */
 export interface AgentSummary {
   agentId: string
   name: string
@@ -16,6 +18,7 @@ export interface AgentSummary {
   repository: string
 }
 
+/** Result of creating, sending, or cancelling a Cursor agent run. */
 export interface AgentRunOutcome {
   transport: 'sdk' | 'mcp'
   runtime: AgentRuntime
@@ -31,12 +34,14 @@ export interface AgentRunOutcome {
   error: string
 }
 
+/** Cursor model offered to independent agents. */
 export interface ModelSummary {
   id: string
   displayName: string
   description: string
 }
 
+/** Input for creating an independent Cursor agent. */
 export interface CreateAgentInput {
   sessionId?: string | undefined
   prompt?: string | undefined
@@ -50,6 +55,7 @@ export interface CreateAgentInput {
   wait?: boolean | undefined
 }
 
+/** Input for sending a follow-up to an independent Cursor agent. */
 export interface SendAgentInput {
   sessionId?: string | undefined
   agentId: string
@@ -60,6 +66,7 @@ export interface SendAgentInput {
   wait?: boolean | undefined
 }
 
+/** Input for reading one independent Cursor agent. */
 export interface GetAgentInput {
   sessionId?: string | undefined
   agentId: string
@@ -67,6 +74,7 @@ export interface GetAgentInput {
   cwd?: string | undefined
 }
 
+/** Input for listing independent Cursor agents. */
 export interface ListAgentsInput {
   sessionId?: string | undefined
   runtime?: AgentRuntime | undefined
@@ -74,6 +82,7 @@ export interface ListAgentsInput {
   limit?: number | undefined
 }
 
+/** Input for cancelling one Cursor agent run. */
 export interface CancelRunInput {
   sessionId?: string | undefined
   agentId: string
@@ -82,6 +91,7 @@ export interface CancelRunInput {
   cwd?: string | undefined
 }
 
+/** Backend that creates and drives independent Cursor agents. */
 export interface AgentBackend {
   readonly transport: 'sdk' | 'mcp'
   create(input: CreateAgentInput, signal: AbortSignal): Promise<AgentRunOutcome>

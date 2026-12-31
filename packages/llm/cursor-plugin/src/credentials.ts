@@ -6,6 +6,12 @@ interface CredentialReader {
   get?(name: string): unknown
 }
 
+/**
+ * Resolve the Cursor API key from the credential service, the stored file, then the environment.
+ * @param ctx - plugin context, when the credential service may be mounted.
+ * @param apiKeyEnv - credential reference.
+ * @returns the key, or undefined when none is configured.
+ */
 export async function resolveApiKey(ctx: Context | undefined, apiKeyEnv: string): Promise<string | undefined> {
   const credentials = (ctx?.reflect.get('credentials', false) ?? (ctx as { credentials?: CredentialReader } | undefined)?.credentials) as CredentialReader | undefined
   if (credentials) {
@@ -25,6 +31,12 @@ export async function resolveApiKey(ctx: Context | undefined, apiKeyEnv: string)
   return fromEnv || undefined
 }
 
+/**
+ * Require a resolved Cursor API key.
+ * @param apiKey - resolved key, if any.
+ * @param apiKeyEnv - credential reference named in the missing-key error.
+ * @returns the key.
+ */
 export function requireApiKey(apiKey: string | undefined, apiKeyEnv: string): string {
   if (apiKey) return apiKey
   throw new Error(

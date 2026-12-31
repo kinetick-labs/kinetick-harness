@@ -5,6 +5,11 @@ import { credentialsPath } from './home.ts'
 const REF_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/
 const KEY_PATTERN = /^[\x21-\x7E]+$/
 
+/**
+ * Accept a credential reference that can be stored as an environment-variable name.
+ * @param name - reference to validate.
+ * @returns the trimmed reference.
+ */
 export function assertCredentialRef(name: string): string {
   const ref = name.trim()
   if (!REF_PATTERN.test(ref)) {
@@ -13,6 +18,11 @@ export function assertCredentialRef(name: string): string {
   return ref
 }
 
+/**
+ * Accept a non-empty API key of printable ASCII.
+ * @param value - key to validate.
+ * @returns the trimmed key.
+ */
 export function assertApiKey(value: string): string {
   const key = value.trim()
   if (!key) throw new Error('Enter an API key.')
@@ -22,24 +32,48 @@ export function assertApiKey(value: string): string {
   return key
 }
 
+/**
+ * Read one stored credential.
+ * @param ref - credential reference.
+ * @param path - credentials file. Defaults to the plugin credentials path.
+ * @returns the stored value, or undefined when it is absent.
+ */
 export function readStoredCredential(ref: string, path = credentialsPath()): string | undefined {
   const document = readCredentials(path)
   const value = document.refs.get(assertCredentialRef(ref))?.trim()
   return value || undefined
 }
 
+/**
+ * Store one credential.
+ * @param ref - credential reference.
+ * @param value - API key to store.
+ * @param path - credentials file. Defaults to the plugin credentials path.
+ */
 export function writeStoredCredential(ref: string, value: string, path = credentialsPath()): void {
   const document = readCredentials(path)
   document.refs.set(assertCredentialRef(ref), assertApiKey(value))
   writeCredentials(path, document)
 }
 
+/**
+ * Remove one stored credential.
+ * @param ref - credential reference.
+ * @param path - credentials file. Defaults to the plugin credentials path.
+ */
 export function clearStoredCredential(ref: string, path = credentialsPath()): void {
   const document = readCredentials(path)
   document.refs.delete(assertCredentialRef(ref))
   writeCredentials(path, document)
 }
 
+/**
+ * Report whether a credential is stored or present in the environment.
+ * @param ref - credential reference.
+ * @param env - environment to read. Defaults to `process.env`.
+ * @param path - credentials file. Defaults to the plugin credentials path.
+ * @returns whether the credential is configured, and where it was found.
+ */
 export function credentialConfigured(ref: string, env: NodeJS.ProcessEnv = process.env, path = credentialsPath()): {
   configured: boolean
   source?: 'file' | 'env'

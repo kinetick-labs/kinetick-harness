@@ -1305,6 +1305,7 @@ export interface Config extends CuaConfig {
 - `source`: [`packages/llm/cursor-plugin/src/config.ts`](../packages/llm/cursor-plugin/src/config.ts)
 
 ```ts config-catalog
+/** Validated plugin configuration loaded from the Cursor plugin row. */
 export interface Config {
   /** `local` uses the Cursor SDK. `mcp` makes MCP the default agent path. */
   runtime: PluginRuntime

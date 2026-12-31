@@ -26,6 +26,7 @@ interface HandleRecord {
   lastRun?: Run
 }
 
+/** Options for the Cursor SDK agent backend. */
 export interface SdkBackendOptions {
   config: Config
   readConfig?: (() => Config) | undefined
@@ -36,6 +37,7 @@ export interface SdkBackendOptions {
   forceRuntime?: AgentRuntime | undefined
 }
 
+/** Independent Cursor agents created through the Cursor SDK. */
 export class SdkAgentBackend implements AgentBackend {
   readonly transport = 'sdk' as const
   private readonly handles = new Map<string, HandleRecord>()

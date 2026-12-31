@@ -6,6 +6,7 @@ import { resolveApiKey } from './credentials.ts'
 import { CursorModelCatalog, namedParameter } from './catalog.ts'
 import { parseMcpSwitch, type SessionSettingsStore, type StoredModelChoices } from './session-settings.ts'
 
+/** HTTP prefix for the Cursor plugin settings and session routes. */
 export const HTTP_PREFIX = '/kh-cursor-plugin'
 
 interface CredentialWriter {
@@ -17,6 +18,11 @@ interface SettingsWriter {
   update?(ns: string, patch: object): Promise<void> | void
 }
 
+/**
+ * Register the plugin HTTP routes when the web server is present.
+ * @param options - settings, catalog, and credential accessors used by the routes.
+ * @returns the route disposer, or undefined when no web server is mounted.
+ */
 export function registerPluginHttp(options: {
   ctx: Context
   settings: SessionSettingsStore

@@ -1,6 +1,7 @@
 import Schema from '@deepseek-ai/schemastery'
 import type { McpTransportKind, PluginRuntime } from './types.ts'
 
+/** Validated plugin configuration loaded from the Cursor plugin row. */
 export interface Config {
   /** `local` uses the Cursor SDK. `mcp` makes MCP the default agent path. */
   runtime: PluginRuntime
@@ -73,14 +74,30 @@ export const Config = Schema.object({
   mcpRuntime: Schema.union(['local', 'cloud'] as const).default('cloud').description('Runtime the bundled MCP server uses.').volatile(),
 })
 
+/**
+ * Whether independent Cursor agents use MCP.
+ * @param config - current plugin configuration.
+ * @returns true when MCP is the default agent path.
+ */
 export function usesMcp(config: Config): boolean {
   return config.useMcp || config.runtime === 'mcp'
 }
 
+/**
+ * Runtime used when a create call does not name one.
+ * @param config - current plugin configuration.
+ * @returns `cloud` when MCP is on, otherwise `local`.
+ */
 export function defaultCreateRuntime(config: Config): 'local' | 'cloud' {
   return usesMcp(config) ? 'cloud' : 'local'
 }
 
+/**
+ * Copy configuration with the MCP default and the matching runtime.
+ * @param config - configuration to copy.
+ * @param useMcp - whether MCP is the default agent path.
+ * @returns the copied configuration.
+ */
 export function withMcpDefault(config: Config, useMcp: boolean): Config {
   const runtime: PluginRuntime = useMcp ? 'mcp' : 'local'
   return Object.assign({}, config, { useMcp, runtime })
