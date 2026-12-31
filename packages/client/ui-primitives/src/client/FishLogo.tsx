@@ -1,13 +1,16 @@
 import type { IconProps } from './icons/props.ts'
 
-/** Native viewBox of {@link FISH_LOGO_PATH} (width and height in user units). */
+/** Native viewBox of the Kinetick mark (width and height in user units). */
 export const FISH_LOGO_VIEWBOX = { width: 24, height: 24 }
 
-/** KinetickHarness mark. The export name is unchanged so existing icon imports keep working. */
-export const FISH_LOGO_PATH = 'M4 2H8.4V10.1L16.4 2H21.6L12.4 12L21.6 22H16.2L8.4 13.7V22H4Z'
+/**
+ * Vertical stem of the Kinetick mark. The export name is unchanged so existing
+ * icon imports keep working.
+ */
+export const FISH_LOGO_PATH = 'M4.2 5.2 V18.8'
 
 /**
- * Render the KinetickHarness mark.
+ * Render the KinetickHarness mark: a vertical stem and two left-pointing chevrons.
  * @param props.size - width in px (default 24; height matches width).
  * @param props.className - extra class for layout placement.
  * @returns the logo svg (aria-hidden; pair with the wordmark for accessibility).
@@ -22,7 +25,11 @@ export function FishLogo({ size = 24, className }: IconProps) {
       fill="none"
       aria-hidden="true"
     >
-      <path d={FISH_LOGO_PATH} fill="currentColor" />
+      <g stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+        <path d={FISH_LOGO_PATH} />
+        <path d="M13.4 5.2 L8.2 12 L13.4 18.8" />
+        <path d="M20.2 5.2 L15 12 L20.2 18.8" opacity="0.55" />
+      </g>
     </svg>
   )
 }

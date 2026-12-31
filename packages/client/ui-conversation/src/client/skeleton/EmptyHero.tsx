@@ -1,9 +1,9 @@
 // The composer remains in ConversationRoot so switching out of the blank-draft
 // phase does not remount its textarea.
 
-import { useId, useState } from 'react'
+import { useId } from 'react'
 import type { ReactNode, Ref } from 'react'
-import { FISH_LOGO_PATH, FISH_LOGO_VIEWBOX, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
+import { FishLogo, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular } from '@kinetick-labs/kh-client-ui-primitives/client'
 import { workspaceTitleOf } from '@kinetick-labs/kh-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
 import css from './HeroShell.module.css'
@@ -87,40 +87,12 @@ export interface HeroShellProps {
   children?: ReactNode
 }
 
-/** Hover keeps the same mark; the path has no separate swim pose. */
-const HERO_SWIM_UP_PATH = FISH_LOGO_PATH
-const HERO_SWIM_DOWN_PATH = FISH_LOGO_PATH
-
 /**
  * The hero mark (34px wide). Decorative — hidden from the accessibility tree.
- * @param props.hovering - driven by the hitbox parent's pointer state.
  * @returns the mark svg element.
  */
-function HeroFish({ hovering }: { hovering: boolean }) {
-  return (
-    <svg
-      className={css.fish}
-      width={34}
-      height={(34 * FISH_LOGO_VIEWBOX.height) / FISH_LOGO_VIEWBOX.width}
-      viewBox={`0 0 ${FISH_LOGO_VIEWBOX.width} ${FISH_LOGO_VIEWBOX.height}`}
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d={FISH_LOGO_PATH} fill="currentColor">
-        {hovering && (
-          <animate
-            attributeName="d"
-            values={`${FISH_LOGO_PATH};${HERO_SWIM_UP_PATH};${FISH_LOGO_PATH};${HERO_SWIM_DOWN_PATH};${FISH_LOGO_PATH}`}
-            keyTimes="0;0.35;0.55;0.75;1"
-            calcMode="spline"
-            keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
-            dur="1.6s"
-            repeatCount="indefinite"
-          />
-        )}
-      </path>
-    </svg>
-  )
+function HeroFish() {
+  return <FishLogo size={34} className={css.fish} />
 }
 
 /**
@@ -129,7 +101,6 @@ function HeroFish({ hovering }: { hovering: boolean }) {
  * @returns the centered hero element tree.
  */
 export function HeroShell({ t, renderSlot, headline, standalone = false, children }: HeroShellProps) {
-  const [hovering, setHovering] = useState(false)
   let title: ReactNode
   if (headline !== undefined) {
     title = <span>{headline}</span>
@@ -143,18 +114,9 @@ export function HeroShell({ t, renderSlot, headline, standalone = false, childre
       <div className={css.stack}>
         <div className={css.headline}>
           {/* figma 34:10412: fish 34×25 leading the headline, gap 10. */}
-          <span
-            className={css.fishHitbox}
-            onPointerEnter={(event) => {
-              if (event.pointerType !== 'touch'
-                && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-                setHovering(true)
-              }
-            }}
-            onPointerLeave={() => { setHovering(false) }}
-          >
+          <span className={css.fishHitbox}>
             {renderSlot('conversation.hero.brand.mark', { size: 34 }, {
-              fallback: <HeroFish hovering={hovering} />,
+              fallback: <HeroFish />,
             })}
           </span>
           <span className={css.titleGroup}>

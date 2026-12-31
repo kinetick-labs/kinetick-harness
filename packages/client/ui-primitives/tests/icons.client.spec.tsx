@@ -351,14 +351,16 @@ describe('product icon set', () => {
 })
 
 describe('FishLogo', () => {
-  it('renders the fish path in currentColor at the native ratio', () => {
+  it('renders the K mark in currentColor at the native ratio', () => {
     const { container } = render(<primitives.FishLogo />)
     const svg = container.querySelector('svg')!
     expect(svg.getAttribute('width')).toBe('24')
     expect(svg.getAttribute('height')).toBe('24')
     expect(svg.getAttribute('viewBox')).toBe('0 0 24 24')
-    expect(container.querySelectorAll('path')).toHaveLength(1)
+    expect(container.querySelectorAll('path')).toHaveLength(3)
     expect(container.innerHTML).toContain('currentColor')
+    expect(container.innerHTML).toContain('M4.2 5.2 V18.8')
+    expect(container.innerHTML).toContain('M13.4 5.2 L8.2 12 L13.4 18.8')
     expect(container.innerHTML).not.toContain('M0 0L23.16')
   })
 })
@@ -367,11 +369,15 @@ describe('BrandWordmark', () => {
   it('can render the name artwork with or without its leading mark', () => {
     const view = render(<primitives.BrandWordmark />)
     const svg = view.container.querySelector('svg')!
-    expect(svg.getAttribute('width')).toBe('182')
-    expect(svg.getAttribute('viewBox')).toBe('0 0 182 24')
+    expect(svg.getAttribute('width')).toBe('164')
+    expect(svg.getAttribute('viewBox')).toBe('0 0 164 24')
+    expect(view.container.innerHTML).toContain('M30.149 16.205')
+    expect(view.container.innerHTML).toContain('M3.2 5.4 V18.6')
+    expect(view.container.innerHTML).not.toContain('M68.416 18.2447H67.0501')
+    expect(view.container.innerHTML).not.toContain('M16 5.6 L21.6 12 L16 18.4')
 
     view.rerender(<primitives.BrandWordmark includeMark={false} />)
-    expect(svg.getAttribute('width')).toBe('156')
-    expect(svg.getAttribute('viewBox')).toBe('26 0 156 24')
+    expect(svg.getAttribute('width')).toBe('138')
+    expect(svg.getAttribute('viewBox')).toBe('26 0 138 24')
   })
 })
