@@ -26,5 +26,8 @@ export const liveCursorSdk: CursorSdkPort = {
   list: options => Agent.list(options),
   get: (agentId, options) => Agent.get(agentId, options),
   cancelRun: (runId, options) => Agent.cancelRun(runId, options),
-  listModels: apiKey => Cursor.models.list(apiKey ? { apiKey } : undefined),
+  listModels: async (apiKey) => {
+    const listed = await Cursor.models.list(apiKey ? { apiKey } : undefined)
+    return Array.isArray(listed) ? listed : []
+  },
 }

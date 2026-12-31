@@ -18542,6 +18542,9 @@ importers:
       '@kinetick-labs/kh-client-ui-conversation':
         specifier: workspace:*
         version: link:../../client/ui-conversation
+      '@kinetick-labs/kh-client-ui-model-selection':
+        specifier: workspace:*
+        version: link:../../client/ui-model-selection
       '@kinetick-labs/kh-client-ui-plugin-manager':
         specifier: workspace:*
         version: link:../../client/ui-plugin-manager

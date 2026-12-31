@@ -1,6 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-llm'
 import { CursorLlmAdapter } from './adapter.ts'
+import { CursorModelCatalog } from './catalog.ts'
 import { Config, usesMcp, type Config as CursorAgentsConfig } from './config.ts'
 import { resolveApiKey } from './credentials.ts'
 import { HarnessSessionStore } from './harness-session.ts'
@@ -50,6 +51,7 @@ export function apply(ctx: Context, config: CursorPluginConfig): void {
   const mcp = new McpAgentBackend(initial, undefined, currentKey, live)
   const router = new AgentRouter({ config: initial, readConfig: live, local, cloudSdk, mcp, settings })
   const sessions = new HarnessSessionStore(liveCursorSdk)
+  const catalog = new CursorModelCatalog(async () => liveCursorSdk.listModels(await currentKey()))
 
   ctx.effect(() => {
     return () => {
@@ -79,6 +81,7 @@ export function apply(ctx: Context, config: CursorPluginConfig): void {
     const adapter = new CursorLlmAdapter({
       sessions,
       listModels: async () => liveCursorSdk.listModels(await currentKey()),
+      catalog,
       resolveApiKey: currentKey,
       cwdFor: sessionId => sessionCwd(ctx, sessionId, workspaceRoot, live().allowCwdOutsideWorkspace),
       sandbox: () => live().sandbox,
@@ -121,6 +124,10 @@ export function apply(ctx: Context, config: CursorPluginConfig): void {
     live,
     settingsNs: () => entryId(ctx) || SETTINGS_NS,
     keyRef,
+    listModels: async () => {
+      const models = await catalog.models(settings.defaultModel(live().model))
+      return models.map(model => ({ id: model.id, name: model.name }))
+    },
   })
   if (disposeHttp) {
     ctx.effect(() => disposeHttp)

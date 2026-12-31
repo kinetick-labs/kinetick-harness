@@ -1,19 +1,16 @@
 import { LlmAdapter, LlmError, type GenerateOptions, type LlmModelInfo, type LlmResolvedModelInfo, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type { SDKModel } from '@cursor/sdk'
+import { CursorModelCatalog } from './catalog.ts'
 import { HarnessSessionStore, sessionKeyFor } from './harness-session.ts'
 import { ChunkQueue, Reply } from './reply.ts'
 import { readRequest } from './transcript.ts'
 
 export const PROVIDER_ID = 'cursor'
 
-const FALLBACK_MODELS: Array<{ id: string; name: string }> = [
-  { id: 'composer-2.5', name: 'Composer 2.5' },
-  { id: 'composer-2', name: 'Composer 2' },
-]
-
 export interface CursorAdapterDeps {
   sessions: HarnessSessionStore
   listModels: () => Promise<SDKModel[]>
+  catalog?: CursorModelCatalog
   resolveApiKey: () => Promise<string | undefined>
   cwdFor: (sessionId: string | undefined) => string
   sandbox: boolean | (() => boolean)
@@ -21,8 +18,11 @@ export interface CursorAdapterDeps {
 }
 
 export class CursorLlmAdapter extends LlmAdapter {
+  private readonly catalog: CursorModelCatalog
+
   constructor(private readonly deps: CursorAdapterDeps) {
     super()
+    this.catalog = deps.catalog ?? new CursorModelCatalog(deps.listModels)
   }
 
   override providerInfo(provider: string) {
@@ -60,8 +60,12 @@ export class CursorLlmAdapter extends LlmAdapter {
     const sessionId = typeof options.sessionId === 'string' ? options.sessionId : undefined
     const queue = new ChunkQueue()
     const reply = new Reply(queue)
+    const requested = options.model || this.defaultModel()
+    const models = await this.catalog.models(this.defaultModel())
+    const selection = this.catalog.selection(models, requested)
     void this.deps.sessions.runTurn({
-      model: options.model || this.defaultModel(),
+      model: selection.id,
+      modelParams: selection.params,
       transcript,
       apiKey: await this.deps.resolveApiKey(),
       sessionKey: sessionKeyFor(sessionId, transcript, options.purpose),
@@ -74,24 +78,8 @@ export class CursorLlmAdapter extends LlmAdapter {
   }
 
   private async models(): Promise<Array<{ id: string; name: string }>> {
-    let listed: Array<{ id: string; displayName?: string }> = []
-    try {
-      listed = await this.deps.listModels()
-    } catch (error) {
-      void error /* catalog is advisory */
-    }
-    if (listed.length) {
-      return listed.map(model => ({
-        id: model.id,
-        name: model.displayName || model.id,
-      }))
-    }
-    const fallback = [...FALLBACK_MODELS]
-    const fallbackModel = this.defaultModel()
-    if (!fallback.some(model => model.id === fallbackModel)) {
-      fallback.unshift({ id: fallbackModel, name: fallbackModel })
-    }
-    return fallback
+    const models = await this.catalog.models(this.defaultModel())
+    return models.map(model => ({ id: model.id, name: model.name }))
   }
 
   private defaultModel(): string {

@@ -33,7 +33,7 @@ export const Config = Schema.object({
   model: Schema.string().default('composer-2.5').description('Default Cursor model id.').volatile(),
   cwd: Schema.string().default(''),
   allowCwdOutsideWorkspace: Schema.boolean().default(false),
-  sandbox: Schema.boolean().default(true).description('Enable the Cursor SDK local sandbox.').volatile(),
+  sandbox: Schema.boolean().default(false).description('Enable the Cursor SDK local sandbox when this environment supports it.').volatile(),
   waitForResult: Schema.boolean().default(true),
   timeoutMs: Schema.number().default(600_000),
   cloudRepository: Schema.string().default('').description('Default HTTPS repository for cloud agents.').volatile(),

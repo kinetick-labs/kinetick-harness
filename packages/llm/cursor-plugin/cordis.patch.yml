@@ -8,7 +8,7 @@
         providerId: cursor
         apiKeyEnv: CURSOR_API_KEY
         model: composer-2.5
-        sandbox: true
+        sandbox: false
         waitForResult: true
         timeoutMs: 600000
         cloudStartingRef: main

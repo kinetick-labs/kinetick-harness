@@ -22,6 +22,7 @@ export function registerPluginHttp(options: {
   live: () => Config
   settingsNs: () => string
   keyRef: () => string
+  listModels: () => Promise<Array<{ id: string; name: string }>>
 }): (() => void) | undefined {
   const webServer = options.ctx.reflect.get('webServer', false) as {
     register?(route: {
@@ -48,6 +49,7 @@ async function handlePluginRequest(
     live: () => Config
     settingsNs: () => string
     keyRef: () => string
+    listModels: () => Promise<Array<{ id: string; name: string }>>
   },
 ): Promise<void> {
   try {
@@ -120,14 +122,17 @@ async function configView(options: {
   settings: SessionSettingsStore
   live: () => Config
   keyRef: () => string
+  listModels: () => Promise<Array<{ id: string; name: string }>>
 }): Promise<Record<string, unknown>> {
   const live = options.live()
   const keyRef = options.keyRef()
+  const model = options.settings.defaultModel(live.model)
   return {
     keyRef,
     keyConfigured: Boolean(await resolveApiKey(options.ctx, keyRef)),
     useMcp: options.settings.defaultUseMcp(usesMcp(live)),
-    model: options.settings.defaultModel(live.model),
+    model,
+    models: await options.listModels(),
     sandbox: live.sandbox,
     cloudRepository: live.cloudRepository,
     mcpRuntime: live.mcpRuntime,

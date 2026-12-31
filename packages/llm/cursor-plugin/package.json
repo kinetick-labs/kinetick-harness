@@ -56,7 +56,8 @@
       "inject": [
         "@kinetick-labs/kh-client-ui-settings-models",
         "@kinetick-labs/kh-client-ui-plugin-manager",
-        "@kinetick-labs/kh-client-ui-conversation"
+        "@kinetick-labs/kh-client-ui-conversation",
+        "@kinetick-labs/kh-client-ui-model-selection"
       ]
     }
   },
@@ -77,6 +78,7 @@
     "@kinetick-labs/kh-llm": "workspace:*",
     "@kinetick-labs/kh-tools": "workspace:*",
     "@kinetick-labs/kh-client-ui-conversation": "workspace:*",
+    "@kinetick-labs/kh-client-ui-model-selection": "workspace:*",
     "@kinetick-labs/kh-client-ui-plugin-manager": "workspace:*",
     "@kinetick-labs/kh-client-ui-settings-models": "workspace:*",
     "@kinetick-labs/kh-client-ui-renderer": "workspace:*"
