@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-client-ui-settings-account",
   "description": "Account profile, Platform sign-out and billing links, and the desktop introduction",
-  "version": "0.4.0-rc.9",
+  "version": "0.4.0-rc.10",
   "publishConfig": {
     "access": "public"
   },

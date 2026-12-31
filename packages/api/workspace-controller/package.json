@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-api-workspace-controller",
   "description": "Workspace Remote commands and reconnect-safe state transport",
-  "version": "0.4.0-rc.9",
+  "version": "0.4.0-rc.10",
   "publishConfig": {
     "access": "public"
   },
