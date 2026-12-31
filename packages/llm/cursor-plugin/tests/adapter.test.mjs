@@ -422,6 +422,21 @@ describe('cursor provider', () => {
     assert.equal(second.some((model) => model.id === 'glm-5p3-flash'), true)
   })
 
+  it('advertises a context window so a model switch can compact', async () => {
+    const adapter = new CursorLlmAdapter({
+      sessions: new HarnessSessionStore(fakeHarnessSdk(async function* () {})),
+      listModels: async () => [{ id: 'glm-5p3-flash', displayName: 'GLM 5.3 Flash' }],
+      resolveApiKey: async () => 'test-key',
+      cwdFor: () => process.cwd(),
+      sandbox: false,
+      defaultModel: 'composer-2.5',
+      contextWindow: 200_000,
+    })
+
+    const resolved = await adapter.resolveModel('cursor', 'glm-5p3-flash')
+    assert.equal(resolved.context?.contextWindow, 200_000)
+  })
+
   it('retries a local turn without the Cursor sandbox when sandboxing is unsupported', async () => {
     const sdk = fakeHarnessSdk(async function* () {
       yield {
@@ -476,5 +491,6 @@ describe('client registration', () => {
     assert.match(client, /role: 'listbox'/)
     assert.match(client, /provider === cursorProviderId\(\)/)
     assert.match(client, /modelDirectories/)
+    assert.match(client, /addEventListener\('focus'/)
   })
 })

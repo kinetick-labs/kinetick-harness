@@ -60,7 +60,7 @@ Save the API key from the UI or the CLI. The key is stored in the Harness creden
 
 In the web UI:
 
-- **Settings → Models → Cursor**: paste or replace the API key on the provider card. The same card picks the default model from the Cursor model list and sets whether independent agents use MCP by default.
+- **Settings → Models → Cursor**: paste or replace the API key on the provider card. The same card picks the default model from the Cursor model list and sets whether independent agents use MCP by default. The list reloads when the window regains focus, so a key saved after the card opened can replace the Composer fallback list.
 - **Plugins → kh-cursor-plugin → Configure**: the same key, model, MCP default, sandbox, and cloud repository fields.
 - Session header **MCP** control: switch MCP on, off, or back to the plugin default for that session only. The control is shown only while the session's selected model is a Cursor model.
 
@@ -95,6 +95,7 @@ This is the default for the independent agent tools. The plugin calls `Agent.cre
     provider: true
     providerId: cursor
     model: composer-2.5
+    contextWindow: 200000
     sandbox: false
 ```
 
@@ -173,6 +174,7 @@ A later `cordis.patch.yml` layer replaces the whole `config` object, so restate 
 | `useMcp` | `false` | Same switch as `runtime: mcp`. |
 | `apiKeyEnv` | `CURSOR_API_KEY` | Environment or credentials name for the Cursor API key. |
 | `model` | `composer-2.5` | Default Cursor model id. |
+| `contextWindow` | `200000` | Context capacity in tokens advertised for every Cursor model. Compaction needs this value because the Cursor model list does not publish a window. The default matches Composer 2.5. Raise it in `cordis.yml` when the selected model accepts a larger window. |
 | `cwd` | process cwd | Workspace root for local agents. |
 | `sandbox` | `false` | Request the Cursor SDK local sandbox. A turn retries without it when this environment does not support Cursor sandboxing. |
 | `waitForResult` | `true` | Wait for a run to finish before returning. |

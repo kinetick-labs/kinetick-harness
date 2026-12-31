@@ -73,6 +73,11 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         reload().catch((err) => setError(err.message));
+        const refresh = () => {
+          reload().catch((err) => setError(err.message));
+        };
+        window.addEventListener('focus', refresh);
+        return () => window.removeEventListener('focus', refresh);
       }, []);
 
       async function save(patch) {
@@ -166,6 +171,9 @@ window.__ModuleLoader__.load({
           h('select', {
             value: config.model || '',
             disabled: busy,
+            onFocus: () => {
+              reload().catch((err) => setError(err.message));
+            },
             onChange: (event) => save({ model: event.target.value }),
             style: { ...inputStyle, colorScheme: 'dark' },
           }, modelOptions(config).map((model) => h('option', {

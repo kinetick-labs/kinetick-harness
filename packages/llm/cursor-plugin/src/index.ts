@@ -86,6 +86,7 @@ export function apply(ctx: Context, config: CursorPluginConfig): void {
       cwdFor: sessionId => sessionCwd(ctx, sessionId, workspaceRoot, live().allowCwdOutsideWorkspace),
       sandbox: () => live().sandbox,
       defaultModel: () => settings.defaultModel(live().model),
+      contextWindow: () => live().contextWindow,
     })
     ctx.llm.registerAdapter([initial.providerId || 'cursor'], adapter)
   }

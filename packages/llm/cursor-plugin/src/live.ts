@@ -21,6 +21,7 @@ export function snapshotConfig(config: LiveConfig | Config): Config {
     providerId: readLive(config.providerId),
     apiKeyEnv: readLive(config.apiKeyEnv),
     model: readLive(config.model),
+    contextWindow: readLive(config.contextWindow),
     cwd: readLive(config.cwd),
     allowCwdOutsideWorkspace: readLive(config.allowCwdOutsideWorkspace),
     sandbox: readLive(config.sandbox),

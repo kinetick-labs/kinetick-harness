@@ -15,6 +15,7 @@ export interface CursorAdapterDeps {
   cwdFor: (sessionId: string | undefined) => string
   sandbox: boolean | (() => boolean)
   defaultModel: string | (() => string)
+  contextWindow?: number | (() => number)
 }
 
 export class CursorLlmAdapter extends LlmAdapter {
@@ -48,6 +49,7 @@ export class CursorLlmAdapter extends LlmAdapter {
       name: match?.name ?? model,
       inputModalities: ['text'],
       systemPromptUpdate: 'in-history',
+      context: { contextWindow: this.contextWindow() },
     }
   }
 
@@ -88,5 +90,14 @@ export class CursorLlmAdapter extends LlmAdapter {
 
   private sandboxEnabled(): boolean {
     return typeof this.deps.sandbox === 'function' ? this.deps.sandbox() : this.deps.sandbox
+  }
+
+  private contextWindow(): number {
+    const configured = this.deps.contextWindow
+    const value = typeof configured === 'function' ? configured() : configured ?? 200_000
+    if (!Number.isInteger(value) || value <= 0) {
+      throw new LlmError('Cursor contextWindow must be a positive integer', 'INVALID_CONFIG')
+    }
+    return value
   }
 }

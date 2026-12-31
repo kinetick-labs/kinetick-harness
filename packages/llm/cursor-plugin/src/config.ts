@@ -8,6 +8,7 @@ export interface Config {
   providerId: string
   apiKeyEnv: string
   model: string
+  contextWindow: number
   cwd: string
   allowCwdOutsideWorkspace: boolean
   sandbox: boolean
@@ -31,6 +32,7 @@ export const Config = Schema.object({
   providerId: Schema.string().default('cursor'),
   apiKeyEnv: Schema.string().role('credential-ref').default('CURSOR_API_KEY').description('Credential reference for the Cursor API key.').volatile(),
   model: Schema.string().default('composer-2.5').description('Default Cursor model id.').volatile(),
+  contextWindow: Schema.number().default(200_000).description('Context capacity in tokens advertised for every Cursor model. Compaction uses this value because the Cursor model list does not publish a window.').volatile(),
   cwd: Schema.string().default(''),
   allowCwdOutsideWorkspace: Schema.boolean().default(false),
   sandbox: Schema.boolean().default(false).description('Enable the Cursor SDK local sandbox when this environment supports it.').volatile(),
