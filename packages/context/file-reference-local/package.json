@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-file-reference-local",
   "description": "ctx.fileReferences provider with bounded fuzzy indexes over the local filesystem or the selected execution host",
-  "version": "0.4.0-rc.10",
+  "version": "0.4.0-rc.11",
   "publishConfig": {
     "access": "public"
   },
