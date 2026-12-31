@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-subagent-kh-sdk",
   "description": "Out-of-process SDK subagent backend: drives a child Kinetick Harness runtime subprocess over stdio JSON-RPC through the TypeScript SDK client",
-  "version": "0.4.0-rc.10",
+  "version": "0.4.0-rc.11",
   "publishConfig": {
     "access": "public"
   },

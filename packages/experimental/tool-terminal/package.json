@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-terminal",
   "description": "Six model-facing persistent PTY tools with owner isolation and generic background-job integration",
-  "version": "0.4.0-rc.10",
+  "version": "0.4.0-rc.11",
   "publishConfig": {
     "access": "public"
   },

@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-llm-deepseek-api-key",
   "description": "Kinetick api-key provider authentication and discovery",
-  "version": "0.4.0-rc.10",
+  "version": "0.4.0-rc.11",
   "publishConfig": {
     "access": "public"
   },

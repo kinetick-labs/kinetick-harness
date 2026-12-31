@@ -2,7 +2,7 @@
   "name": "@kinetick-labs/kh-cursor-plugin",
   "description": "Run Cursor as a Kinetick Harness model provider, with optional SDK and MCP tools for independent local or cloud agents",
   "icon": "./icon.svg",
-  "version": "0.4.0-rc.10",
+  "version": "0.4.0-rc.11",
   "publishConfig": {
     "access": "public"
   },
