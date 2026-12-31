@@ -517,6 +517,20 @@ window.__ModuleLoader__.load({
         return state.error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, state.error) : null;
       }
       const rows = [];
+      if (state.options.context && Array.isArray(state.options.context.values) && state.options.context.values.length > 0) {
+        rows.push(h('button', {
+          key: 'context',
+          type: 'button',
+          role: 'menuitem',
+          className: 'kh-cursor-menu-row',
+          'data-model-menu-pane': CONTEXT_PANE,
+          disabled: props.locked === true,
+          onClick: () => { props.openPane({ key: CONTEXT_PANE, title: state.options.context.name || 'Context' }); },
+        },
+          h('span', { className: 'kh-cursor-menu-label' }, state.options.context.name || 'Context'),
+          h('span', { className: 'kh-cursor-menu-value' }, choiceLabel(state.options.context, state.options.context.current)),
+          h(Chevron)));
+      }
       const fastValues = fastSwitchValues(state.options.fast);
       if (fastValues) {
         const on = state.options.fast.current === fastValues.on;
@@ -533,20 +547,6 @@ window.__ModuleLoader__.load({
           h('span', { className: 'kh-cursor-menu-label' }, state.options.fast.name || 'Fast'),
           h('span', { className: 'kh-cursor-menu-switch', 'aria-hidden': 'true' },
             h('span', { className: 'kh-cursor-menu-thumb' }))));
-      }
-      if (state.options.context && Array.isArray(state.options.context.values) && state.options.context.values.length > 0) {
-        rows.push(h('button', {
-          key: 'context',
-          type: 'button',
-          role: 'menuitem',
-          className: 'kh-cursor-menu-row',
-          'data-model-menu-pane': CONTEXT_PANE,
-          disabled: props.locked === true,
-          onClick: () => { props.openPane({ key: CONTEXT_PANE, title: state.options.context.name || 'Context' }); },
-        },
-          h('span', { className: 'kh-cursor-menu-label' }, state.options.context.name || 'Context'),
-          h('span', { className: 'kh-cursor-menu-value' }, choiceLabel(state.options.context, state.options.context.current)),
-          h(Chevron)));
       }
       if (rows.length === 0) return null;
       return h('div', { style: { display: 'flex', flexDirection: 'column' } },

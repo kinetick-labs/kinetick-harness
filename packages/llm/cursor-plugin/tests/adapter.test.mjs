@@ -580,6 +580,7 @@ describe('client registration', () => {
     assert.match(client, /conversation\.input\.model\.pane/)
     assert.match(client, /role: 'switch'/)
     assert.match(client, /kh-cursor-plugin-context/)
+    assert.ok(client.indexOf("key: 'context'") < client.indexOf("key: 'fast'"))
     assert.match(client, /model-options/)
   })
 })
