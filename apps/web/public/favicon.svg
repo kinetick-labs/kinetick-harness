@@ -3,6 +3,6 @@
   <g stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M6 7 V25"/>
     <path d="M16.5 7 L9.5 16 L16.5 25"/>
-    <path d="M25.5 7 L18.5 16 L25.5 25" opacity="0.55"/>
+    <path d="M25.5 7 L18.5 16 L25.5 25" opacity="0.8"/>
   </g>
 </svg>
