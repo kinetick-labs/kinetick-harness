@@ -1,14 +1,17 @@
 import { ToolCallId, type StreamChunk, type TokenUsage } from '@kinetick-labs/kh-llm'
 import type { TranscriptBlock, TranscriptMessage } from './transcript.ts'
 
+/** Terminal reason of one Cursor reply. */
 export type StopReason = 'stop' | 'toolUse' | 'error' | 'aborted'
 
+/** Tool call handed back to the Harness loop. */
 export interface ReplyToolCall {
   id: string
   name: string
   arguments: Record<string, unknown>
 }
 
+/** Harness error codes emitted when a Cursor reply fails. */
 export const ERROR_CODES = {
   error: 'CURSOR_RUN_FAILED',
   aborted: 'ABORTED',
@@ -16,17 +19,23 @@ export const ERROR_CODES = {
   empty: 'EMPTY_RESPONSE',
 } as const
 
+/** Async queue of Harness stream chunks produced by one Cursor reply. */
 export class ChunkQueue implements AsyncIterable<StreamChunk> {
   private items: StreamChunk[] = []
   private done = false
   private waker: (() => void) | undefined
 
+  /**
+   * Append one stream chunk.
+   * @param chunk - chunk to deliver to the consumer.
+   */
   push(chunk: StreamChunk): void {
     if (this.done) return
     this.items.push(chunk)
     this.wake()
   }
 
+  /** Mark the queue complete after the chunks already pushed. */
   end(): void {
     this.done = true
     this.wake()
@@ -49,9 +58,13 @@ export class ChunkQueue implements AsyncIterable<StreamChunk> {
   }
 }
 
+/** Accumulates one Cursor reply and writes the matching Harness stream chunks. */
 export class Reply {
+  /** Assistant message built from the reply so far. */
   readonly message: TranscriptMessage = { role: 'assistant', content: [] }
+  /** Token usage reported by the Cursor run, when the run provides it. */
   usage: TokenUsage | undefined
+  /** Terminal reason, set when the reply finishes. */
   stopReason: StopReason | undefined
   private open: { kind: 'text' | 'thinking'; index: number; block: TranscriptBlock } | undefined
   private nextIndex = 0
@@ -59,18 +72,34 @@ export class Reply {
 
   constructor(private readonly sink: ChunkQueue) {}
 
+  /**
+   * Content blocks of the assistant message.
+   * @returns the current content blocks.
+   */
   get content(): TranscriptBlock[] {
     return this.message.content
   }
 
+  /**
+   * Append thinking text.
+   * @param chunk - thinking delta.
+   */
   thinking(chunk: string): void {
     this.append('thinking', chunk)
   }
 
+  /**
+   * Append visible text.
+   * @param chunk - text delta.
+   */
   text(chunk: string): void {
     this.append('text', chunk)
   }
 
+  /**
+   * Record tool calls and emit the matching stream chunks.
+   * @param calls - tool calls to hand back to the Harness loop.
+   */
   toolCalls(calls: ReplyToolCall[]): void {
     this.close()
     const seen = new Set<string>()
@@ -92,6 +121,12 @@ export class Reply {
     }
   }
 
+  /**
+   * Finish the reply and close the stream.
+   * @param reason - terminal reason.
+   * @param errorMessage - failure text for an error or abort.
+   * @param code - failure code. Defaults to the code for `reason`.
+   */
   finish(reason: StopReason, errorMessage?: string, code?: string): void {
     if (this.ended) return
     this.ended = true

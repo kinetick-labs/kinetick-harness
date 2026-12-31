@@ -25,6 +25,7 @@ import { discoverModels } from './discovery.ts'
 import type { StoredModelDiscoveryProfile } from './discovery.ts'
 import { registerPiAiFlows } from './login.ts'
 import { providerDefaultsOf } from './provider-data.ts'
+import { fetchOpenCodeGoListing, withOpenCodeGoListing, type OpenCodeGoListedModel } from './opencode-go-listing.ts'
 import { PiAiProviderRegistry, routesInEffect } from './registry.ts'
 import type { PiAiRowRoutes } from './registry.ts'
 import type { PiAiRequestHeaderContext } from './types.ts'
@@ -160,7 +161,18 @@ export function apply(ctx: Context, config: Config): void {
     if (laid?.own !== dict || laid.rows !== rows) laid = { own: dict, rows, routes: routesInEffect(dict, rows) }
     return laid.routes
   }
-  const profiles = (): ReadonlyMap<string, ResolvedPiAiProviderProfile> => routes().profiles
+  let listedGo: OpenCodeGoListedModel[] | undefined
+  let listedProfiles: ReadonlyMap<string, ResolvedPiAiProviderProfile> | undefined
+  let listedSource: ReadonlyMap<string, ResolvedPiAiProviderProfile> | undefined
+  const profiles = (): ReadonlyMap<string, ResolvedPiAiProviderProfile> => {
+    const base = routes().profiles
+    const raw = config.providers.get()?.['opencode-go']
+    const explicit = Array.isArray(raw?.models) && raw.models.length > 0
+    if (listedProfiles !== undefined && listedSource === base) return listedProfiles
+    listedSource = base
+    listedProfiles = withOpenCodeGoListing(base, listedGo, explicit)
+    return listedProfiles
+  }
   ctx.on('internal/config', (fiber, next) => {
     const raw: unknown = next()
     if (fiber !== ctx.fiber) return raw
@@ -340,4 +352,28 @@ export function apply(ctx: Context, config: Config): void {
       throw error
     }
   })
+
+  const refreshGoModels = async (): Promise<void> => {
+    if (config.modelsMaxAgeMs.get() === 0) return
+    if (!profiles().has('opencode-go')) return
+    try {
+      const next = await fetchOpenCodeGoListing(config.modelsTimeoutMs.get())
+      const previous = listedGo?.map(model => model.id).join('\n')
+      listedGo = next
+      listedProfiles = undefined
+      if (previous !== next.map(model => model.id).join('\n')) ctx.emit('llm/models-updated', 'opencode-go')
+    } catch (error) {
+      ctx.logger.warn('llm-pi-ai: OpenCode Go model listing refresh failed')
+      ctx.logger.warn(error)
+    }
+  }
+  void refreshGoModels()
+  const refreshEvery = config.modelsMaxAgeMs.get()
+  if (refreshEvery > 0) {
+    ctx.effect(() => {
+      const timer = setInterval(() => { void refreshGoModels() }, refreshEvery)
+      timer.unref?.()
+      return () => { clearInterval(timer) }
+    })
+  }
 }

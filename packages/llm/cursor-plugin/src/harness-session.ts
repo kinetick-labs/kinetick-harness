@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto'
-import type { AgentOptions, Run, SDKAgent, SDKCustomTool, SDKJsonValue, SDKMessage } from '@cursor/sdk'
+import type { AgentOptions, ModelParameterValue, Run, SDKAgent, SDKCustomTool, SDKJsonValue, SDKMessage } from '@cursor/sdk'
 import type { TokenUsage } from '@kinetick-labs/kh-llm'
 import { KeyedLock } from './lock.ts'
 import { ERROR_CODES, Reply } from './reply.ts'
 import { CursorAgentsError, errorMessage } from './errors.ts'
+import { sandboxUnsupported } from './sandbox.ts'
 import {
   asObject,
   fingerprint,
@@ -23,12 +24,15 @@ const HANDOFF_DEBOUNCE_MS = 40
 const CANCEL_WAIT_MS = 15_000
 const ANON_PREFIX = 'anon:'
 
+/** Creates the Cursor SDK agent used for one Harness session turn. */
 export interface HarnessAgentFactory {
   create(options: AgentOptions): Promise<SDKAgent>
 }
 
+/** One Harness model turn forwarded to a Cursor agent. */
 export interface TurnRequest {
   model: string
+  modelParams?: ModelParameterValue[] | undefined
   transcript: Transcript
   apiKey: string | undefined
   sessionKey: string
@@ -163,6 +167,13 @@ function settle(fn: () => void): void {
 
 const sendable = (message: TranscriptMessage) => message.role === 'user' || message.role === 'developer'
 
+/**
+ * Session key for a Harness turn. Auxiliary and anonymous calls get a fresh key.
+ * @param sessionId - Harness session id, when the call belongs to a session.
+ * @param _transcript - unused transcript kept for the call signature.
+ * @param purpose - auxiliary purpose, when the call is not a session turn.
+ * @returns the session key used to reuse or isolate the Cursor agent.
+ */
 export function sessionKeyFor(
   sessionId: unknown,
   _transcript: Transcript,
@@ -172,6 +183,12 @@ export function sessionKeyFor(
   return `${ANON_PREFIX}${purpose ?? 'oneshot'}:${randomUUID()}`
 }
 
+/**
+ * Decide whether the next turn can continue the live Cursor session.
+ * @param session - live session, when one exists.
+ * @param messages - transcript messages for the next turn.
+ * @returns a fresh start, a follow-up send, or tool results for the open run.
+ */
 export function planIncrement(session: LiveSession | undefined, messages: TranscriptMessage[]): Plan {
   if (!session || session.closed || !session.sentFirst || messages.length <= session.seen.length) {
     return { kind: 'fresh' }
@@ -210,27 +227,49 @@ export function planIncrement(session: LiveSession | undefined, messages: Transc
   return { kind: 'send', text: added.map(incrementText).filter(Boolean).join('\n\n') }
 }
 
+/** Keeps one Cursor agent per Harness session and serializes turns on that session. */
 export class HarnessSessionStore {
   private readonly sessions = new Map<string, LiveSession>()
   private readonly locks = new KeyedLock()
+  private sandboxBlocked = false
 
   constructor(private readonly factory: HarnessAgentFactory) {}
 
+  /**
+   * Number of live Cursor sessions.
+   * @returns the session count.
+   */
   sessionCount(): number {
     return this.sessions.size
   }
 
+  /** Close every live Cursor session. */
   closeAll(): void {
     for (const session of this.sessions.values()) session.close()
     this.sessions.clear()
   }
 
+  /**
+   * Run one Harness turn on the session's Cursor agent.
+   * @param request - model, transcript, and reply sink for the turn.
+   */
   async runTurn(request: TurnRequest): Promise<void> {
     return this.locks.run(request.sessionKey, () => this.runTurnLocked(request))
   }
 
   private async runTurnLocked(request: TurnRequest): Promise<void> {
-    const { transcript, apiKey, sessionKey, cwd, sandbox, reply, signal } = request
+    const sandbox = request.sandbox && !this.sandboxBlocked
+    try {
+      await this.runTurnOnce(request, sandbox)
+    } catch (error) {
+      if (!sandbox || !sandboxUnsupported(error)) throw error
+      this.sandboxBlocked = true
+      await this.runTurnOnce(request, false)
+    }
+  }
+
+  private async runTurnOnce(request: TurnRequest, sandbox: boolean): Promise<void> {
+    const { transcript, apiKey, sessionKey, cwd, reply, signal } = request
     if (!apiKey) {
       reply.finish(
         'error',
@@ -240,7 +279,7 @@ export class HarnessSessionStore {
       return
     }
 
-    const signature = hash(request.model)
+    const signature = hash(JSON.stringify({ id: request.model, params: request.modelParams ?? [] }))
     let session = this.sessions.get(sessionKey)
     if (session && (session.closed || session.signature !== signature)) {
       this.drop(session)
@@ -261,10 +300,11 @@ export class HarnessSessionStore {
 
     const onAbort = () => session?.wake()
     signal?.addEventListener('abort', onAbort, { once: true })
+    let retryWithoutSandbox = false
 
     try {
       if (!session || plan.kind === 'fresh') {
-        session = await this.open(sessionKey, signature, request.model, transcript, apiKey, cwd, sandbox)
+        session = await this.open(sessionKey, signature, request.model, request.modelParams, transcript, apiKey, cwd, sandbox)
         session.busy = true
         await this.sendFirst(session, transcript)
       } else if (plan.kind === 'send') {
@@ -279,7 +319,7 @@ export class HarnessSessionStore {
         const continued = await this.continueWithNewTools(session, plan.results, transcript, note)
         if (!continued) {
           this.drop(session)
-          session = await this.open(sessionKey, signature, request.model, transcript, apiKey, cwd, sandbox)
+          session = await this.open(sessionKey, signature, request.model, request.modelParams, transcript, apiKey, cwd, sandbox)
           session.busy = true
           await this.sendFirst(session, transcript)
         }
@@ -295,6 +335,10 @@ export class HarnessSessionStore {
       await this.collect(session, reply, signal, sessionKey)
     } catch (error) {
       if (session) this.drop(session)
+      if (sandbox && sandboxUnsupported(error)) {
+        retryWithoutSandbox = true
+        throw error
+      }
       reply.finish(
         signal?.aborted ? 'aborted' : 'error',
         error instanceof Error ? error.message : String(error),
@@ -302,7 +346,7 @@ export class HarnessSessionStore {
     } finally {
       signal?.removeEventListener('abort', onAbort)
       if (session && !session.closed) session.busy = false
-      reply.finish('error', 'Cursor turn ended without a result')
+      if (!retryWithoutSandbox) reply.finish('error', 'Cursor turn ended without a result')
     }
   }
 
@@ -366,6 +410,7 @@ export class HarnessSessionStore {
       this.drop(session)
       const error = result?.error?.message
         ?? (session.runError !== undefined ? errorMessage(session.runError) : undefined)
+      if (error && sandboxUnsupported(error)) throw new Error(error)
       reply.finish(status === 'cancelled' ? 'aborted' : 'error', error)
       return
     }
@@ -375,6 +420,7 @@ export class HarnessSessionStore {
     key: string,
     signature: string,
     model: string,
+    modelParams: ModelParameterValue[] | undefined,
     transcript: Transcript,
     apiKey: string,
     cwd: string,
@@ -383,8 +429,9 @@ export class HarnessSessionStore {
     const session = new LiveSession(key, signature)
     session.systemPrompt = transcript.systemPrompt
     const customTools = this.customTools(session, transcript.tools)
+    const selection = modelParams?.length ? { id: model, params: modelParams } : { id: model }
     session.agent = await this.factory.create({
-      model: { id: model },
+      model: selection,
       apiKey,
       tools: ['mcp'],
       local: {

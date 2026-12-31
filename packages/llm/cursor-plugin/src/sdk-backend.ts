@@ -1,6 +1,7 @@
 import type { AgentOptions, Run, RunResult, SDKAgent, SDKAgentInfo } from '@cursor/sdk'
 import type { Config } from './config.ts'
 import { CursorAgentsError, errorMessage, throwIfAborted } from './errors.ts'
+import { sandboxUnsupported } from './sandbox.ts'
 import { KeyedLock } from './lock.ts'
 import { assertRepositoryUrl, resolveAgentCwd } from './paths.ts'
 import type { CursorSdkPort } from './sdk-port.ts'
@@ -25,6 +26,7 @@ interface HandleRecord {
   lastRun?: Run
 }
 
+/** Options for the Cursor SDK agent backend. */
 export interface SdkBackendOptions {
   config: Config
   readConfig?: (() => Config) | undefined
@@ -35,6 +37,7 @@ export interface SdkBackendOptions {
   forceRuntime?: AgentRuntime | undefined
 }
 
+/** Independent Cursor agents created through the Cursor SDK. */
 export class SdkAgentBackend implements AgentBackend {
   readonly transport = 'sdk' as const
   private readonly handles = new Map<string, HandleRecord>()
@@ -75,7 +78,7 @@ export class SdkAgentBackend implements AgentBackend {
       ? this.resolveRepository(input.repository)
       : ''
 
-    const agent = await this.sdk.create(await this.buildCreateOptions({
+    const agent = await this.createAgent(await this.buildCreateOptions({
       runtime,
       cwd,
       repository,
@@ -278,7 +281,7 @@ export class SdkAgentBackend implements AgentBackend {
       const resolvedCwd = resolvedRuntime === 'local'
         ? resolveAgentCwd(cwd, this.workspaceRoot, this.config.allowCwdOutsideWorkspace)
         : ''
-      const agent = await this.sdk.resume(agentId, await this.buildCreateOptions({
+      const agent = await this.resumeAgent(agentId, await this.buildCreateOptions({
         runtime: resolvedRuntime,
         cwd: resolvedCwd,
         repository: resolvedRuntime === 'cloud' ? this.resolveRepository() : '',
@@ -290,6 +293,26 @@ export class SdkAgentBackend implements AgentBackend {
         repository: resolvedRuntime === 'cloud' ? this.resolveRepository() : '',
       })
     })
+  }
+
+  private async createAgent(options: AgentOptions): Promise<SDKAgent> {
+    try {
+      return await this.sdk.create(options)
+    } catch (error) {
+      const retry = withoutSandbox(options, error)
+      if (!retry) throw error
+      return await this.sdk.create(retry)
+    }
+  }
+
+  private async resumeAgent(agentId: string, options: AgentOptions): Promise<SDKAgent> {
+    try {
+      return await this.sdk.resume(agentId, options)
+    } catch (error) {
+      const retry = withoutSandbox(options, error)
+      if (!retry) throw error
+      return await this.sdk.resume(agentId, retry)
+    }
   }
 
   private async buildCreateOptions(input: {
@@ -409,6 +432,18 @@ function emptyOutcome(
     prUrl: '',
     durationMs: 0,
     error: '',
+  }
+}
+
+function withoutSandbox(options: AgentOptions, error: unknown): AgentOptions | undefined {
+  const local = options.local
+  if (!local?.sandboxOptions?.enabled || !sandboxUnsupported(error)) return undefined
+  return {
+    ...options,
+    local: {
+      ...local,
+      sandboxOptions: { ...local.sandboxOptions, enabled: false },
+    },
   }
 }
 

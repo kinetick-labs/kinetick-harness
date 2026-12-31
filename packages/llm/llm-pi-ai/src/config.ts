@@ -252,6 +252,11 @@ export interface ResolvedPiAiProviderProfile
   configuredMaxTokens: ReadonlyMap<string, number>
 }
 
+/** Default deadline of one OpenCode Go model-listing request. */
+export const DEFAULT_MODELS_TIMEOUT_MS = 5_000
+/** Default interval between OpenCode Go model-listing refreshes. */
+export const DEFAULT_MODELS_MAX_AGE_MS = 600_000
+
 /** Plugin configuration: the provider routes this instance owns. */
 export interface Config {
   /**
@@ -260,6 +265,15 @@ export interface Config {
    * and registers them the moment a settings section supplies profiles.
    */
   providers: Volatile<Record<string, PiAiProviderProfile>>
+  /**
+   * Deadline of one OpenCode Go model-listing request (default five seconds).
+   */
+  modelsTimeoutMs: Volatile<number>
+  /**
+   * How often the OpenCode Go model list is fetched again (default ten minutes).
+   * Zero disables the automatic refresh and leaves the installed catalog.
+   */
+  modelsMaxAgeMs: Volatile<number>
 }
 
 /** Plain options accepted by the provider resolver. */
@@ -401,6 +415,8 @@ const profile = z.object({
 /** Runtime schema for {@link Config}. */
 export const Config = z.object({
   providers: z.dict(profile).default({}).volatile(),
+  modelsTimeoutMs: z.number().min(Number.MIN_VALUE).max(MAX_TIMER_DELAY_MS).default(DEFAULT_MODELS_TIMEOUT_MS).volatile(),
+  modelsMaxAgeMs: z.number().step(1).min(0).max(Number.MAX_SAFE_INTEGER).default(DEFAULT_MODELS_MAX_AGE_MS).volatile(),
 })
 
 /** Field schemas of one route's profile, which an entry of the `providers` dict and a provider row share. */

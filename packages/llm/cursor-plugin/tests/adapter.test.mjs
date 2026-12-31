@@ -392,6 +392,143 @@ describe('cursor provider', () => {
 
     assert.equal(sdk.creates.length, 2)
   })
+
+  it('keeps a listed model selectable after a later catalog refresh fails', async () => {
+    let calls = 0
+    const adapter = new CursorLlmAdapter({
+      sessions: new HarnessSessionStore(fakeHarnessSdk(async function* () {})),
+      listModels: async () => {
+        calls += 1
+        if (calls > 1) throw new Error('list failed')
+        return [{
+          id: 'glm-5p3-flash',
+          displayName: 'GLM 5.3 Flash',
+          variants: [{
+            params: [{ id: 'reasoning', value: 'max' }],
+            displayName: 'GLM 5.3 Flash Max',
+            isDefault: true,
+          }],
+        }]
+      },
+      resolveApiKey: async () => 'test-key',
+      cwdFor: () => process.cwd(),
+      sandbox: false,
+      defaultModel: 'composer-2.5',
+    })
+
+    const first = await adapter.listModels('cursor')
+    const second = await adapter.listModels('cursor')
+    assert.equal(first.some((model) => model.id === 'glm-5p3-flash' && model.name === 'GLM 5.3 Flash'), true)
+    assert.equal(second.some((model) => model.id === 'glm-5p3-flash'), true)
+  })
+
+  it('offers reasoning, context, and fast choices from the Cursor model list', async () => {
+    const sdk = fakeHarnessSdk(async function* () {
+      yield { type: 'assistant', text: 'ok' }
+    })
+    const choices = { context: '1m', fast: 'true' }
+    const adapter = new CursorLlmAdapter({
+      sessions: new HarnessSessionStore(sdk),
+      listModels: async () => [{
+        id: 'gpt-5.4',
+        displayName: 'GPT-5.4',
+        parameters: [
+          { id: 'context', displayName: 'Context', values: [{ value: '272k', displayName: '272K' }, { value: '1m', displayName: '1M' }] },
+          { id: 'reasoning', displayName: 'Reasoning', values: [{ value: 'low', displayName: 'Low' }, { value: 'high', displayName: 'High' }] },
+          { id: 'fast', displayName: 'Fast', values: [{ value: 'false' }, { value: 'true', displayName: 'Fast' }] },
+        ],
+        variants: [{
+          params: [
+            { id: 'context', value: '272k' },
+            { id: 'reasoning', value: 'high' },
+            { id: 'fast', value: 'false' },
+          ],
+          displayName: 'GPT-5.4',
+          isDefault: true,
+        }],
+      }],
+      resolveApiKey: async () => 'test-key',
+      cwdFor: () => process.cwd(),
+      sandbox: false,
+      defaultModel: 'gpt-5.4',
+      modelChoices: () => choices,
+    })
+
+    const resolved = await adapter.resolveModel('cursor', 'gpt-5.4')
+    assert.deepEqual(resolved.reasoning.efforts.map((effort) => effort.id), ['low', 'high'])
+    assert.equal(resolved.reasoning.defaultEffort, 'high')
+    assert.equal(resolved.context.contextWindow, 1_000_000)
+
+    await collect(adapter.stream({
+      provider: 'cursor',
+      model: 'gpt-5.4',
+      reasoningEffort: 'low',
+      sessionId: 'session-1',
+      messages: [user('hello')],
+    }))
+    assert.deepEqual(sdk.creates[0].model, {
+      id: 'gpt-5.4',
+      params: [
+        { id: 'context', value: '1m' },
+        { id: 'reasoning', value: 'low' },
+        { id: 'fast', value: 'true' },
+      ],
+    })
+  })
+
+  it('advertises a context window so a model switch can compact', async () => {
+    const adapter = new CursorLlmAdapter({
+      sessions: new HarnessSessionStore(fakeHarnessSdk(async function* () {})),
+      listModels: async () => [{ id: 'glm-5p3-flash', displayName: 'GLM 5.3 Flash' }],
+      resolveApiKey: async () => 'test-key',
+      cwdFor: () => process.cwd(),
+      sandbox: false,
+      defaultModel: 'composer-2.5',
+      contextWindow: 200_000,
+    })
+
+    const resolved = await adapter.resolveModel('cursor', 'glm-5p3-flash')
+    assert.equal(resolved.context?.contextWindow, 200_000)
+  })
+
+  it('retries a local turn without the Cursor sandbox when sandboxing is unsupported', async () => {
+    const sdk = fakeHarnessSdk(async function* () {
+      yield {
+        type: 'assistant',
+        agent_id: 'agent-1',
+        run_id: 'run-1',
+        message: { role: 'assistant', content: [{ type: 'text', text: 'Ran without the sandbox.' }] },
+      }
+    })
+    const create = sdk.create.bind(sdk)
+    sdk.create = async (options) => {
+      if (options.local?.sandboxOptions?.enabled) {
+        sdk.creates.push(options)
+        throw new Error('Local SDK sandboxing was requested, but sandboxing is not supported in this environment.')
+      }
+      return create(options)
+    }
+    const adapter = new CursorLlmAdapter({
+      sessions: new HarnessSessionStore(sdk),
+      listModels: async () => [{ id: 'composer-2.5', displayName: 'Composer 2.5' }],
+      resolveApiKey: async () => 'test-key',
+      cwdFor: () => process.cwd(),
+      sandbox: true,
+      defaultModel: 'composer-2.5',
+    })
+
+    const chunks = await collect(adapter.stream({
+      provider: 'cursor',
+      model: 'composer-2.5',
+      sessionId: 'session-sandbox',
+      messages: [user('Continue')],
+    }))
+
+    assert.equal(sdk.creates.length, 2)
+    assert.equal(sdk.creates[0].local.sandboxOptions.enabled, true)
+    assert.equal(sdk.creates[1].local.sandboxOptions.enabled, false)
+    assert.equal(finishOf(chunks)?.reason.kind, 'stop')
+  })
 })
 
 describe('client registration', () => {
@@ -403,5 +540,13 @@ describe('client registration', () => {
     assert.match(client, /key: 'kh-cursor-plugin'/)
     assert.match(client, new RegExp(`key: '${manifest.name}#kh-cursor-plugin'`))
     assert.match(client, new RegExp(`key: '${manifest.name}'`))
+    assert.match(client, /Default model/)
+    assert.match(client, /h\('select'/)
+    assert.match(client, /role: 'listbox'/)
+    assert.match(client, /provider === cursorProviderId\(\)/)
+    assert.match(client, /modelDirectories/)
+    assert.match(client, /addEventListener\('focus'/)
+    assert.match(client, /conversation\.input\.model\.options/)
+    assert.match(client, /model-options/)
   })
 })

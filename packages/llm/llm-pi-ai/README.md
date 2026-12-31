@@ -130,6 +130,10 @@ Settings gives each provider row a form of its own under the row's id, and the c
 
 A provider pi-ai ships a login for can be signed into through the harness authorization seam: the flow offers OAuth or an interactive key prompt (a key is typed into pi-ai's own login prompt, not into the settings form), and the resulting credential is stored in the harness credential store at `llm-pi-ai/<provider id>`. The stored sign-in authenticates its route beneath any `apiKeyEnv` override and refreshes itself under the store's cross-process lock; signing out deletes the stored record. A hand-declared route key outside the record grammar — a lowercase hyphenated identifier — cannot be signed into, because a record write for it refuses with `LlmError('UNSTORABLE_PROVIDER_ID')`; such a route authenticates through `apiKeyEnv` or ambient provider settings instead.
 
+### Refresh the OpenCode Go model list
+
+The `opencode-go` route starts from the installed pi-ai catalog, then replaces that list with `GET https://opencode.ai/inference/go/v1/models`. The fetch repeats every `modelsMaxAgeMs` (default 600000). A failed fetch keeps the last successful list. A profile that sets its own `models` list is left unchanged. `modelsMaxAgeMs: 0` disables the refresh. A changed list emits `llm/models-updated` so the model picker reloads.
+
 ### Resolve the model catalog
 
 A profile's `models` list replaces the route's installed catalog rather than extending it; each entry defaults its unset fields from the installed model of the same id, so narrowing a route to two models, correcting one capacity, or adding a model newer than the installed catalog are one-line edits. `modelOverrides` reshapes individual installed-catalog models without that cost — correct one model, keep the other thirty-seven — and is refused when set beside a `models` list, on a hand-declared route, or naming a model the catalog does not describe, because a silently unchanged model would be a typo someone hunts for later.

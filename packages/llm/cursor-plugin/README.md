@@ -1,10 +1,31 @@
-# kh-cursor-plugin
+---
+description: "Cursor model provider and independent Cursor agent tools for users and maintainers running Cursor inside Kinetick Harness."
+kind: "package-bundle"
+---
+
+# @kinetick-labs/kh-cursor-plugin
+
+## Summary
+
+`@kinetick-labs/kh-cursor-plugin` registers Cursor as a Harness model provider. Harness owns tool calling, session context, and compaction. The model menu offers a Cursor model's reasoning level, context size, and fast mode when the Cursor model list publishes them. The plugin also keeps tools that create independent Cursor agents.
+
+## Table of Contents
+
+- [Use this package](#use-this-package)
+- [Model Experience](#model-experience)
+- [Known Limitations and Deferred Work](#known-limitations-and-deferred-work)
+- [Dev Note](#dev-note)
+
+-----
+
+<a id="use-this-package"></a>
+## Use this package
 
 Kinetick Harness plugin that makes Cursor a Harness model. Harness owns the agent loop: tool calling, session context, and compaction. Cursor supplies the model through the official Cursor SDK.
 
 The plugin also keeps tools for creating independent Cursor agents. Those agents run Cursor's own loop. Use them when you want a separate local or cloud worker, not the current Harness session.
 
-## What it adds
+### What it adds
 
 ### Harness model provider
 
@@ -19,6 +40,8 @@ The plugin registers the `cursor` provider route. Select a Cursor model in Harne
 - Title, compaction, and other auxiliary calls use a separate short-lived agent and do not disturb the session.
 
 This provider path uses the local Cursor SDK. Custom tools are a local SDK feature, so the Harness-native loop stays on the machine that runs Harness.
+
+When the Cursor model list publishes them, the model menu offers that model's reasoning level, context size, and fast mode. The chosen reasoning level is the session effort. Context size and fast mode are saved for the session and sent with the next Cursor turn. Compaction uses the saved context size.
 
 ### Independent agent tools
 
@@ -60,9 +83,9 @@ Save the API key from the UI or the CLI. The key is stored in the Harness creden
 
 In the web UI:
 
-- **Settings → Models → Cursor**: paste or replace the API key on the provider card. The same card sets the default model and whether independent agents use MCP by default.
+- **Settings → Models → Cursor**: paste or replace the API key on the provider card. The same card picks the default model from the Cursor model list and sets whether independent agents use MCP by default. The list reloads when the window regains focus, so a key saved after the card opened can replace the Composer fallback list.
 - **Plugins → kh-cursor-plugin → Configure**: the same key, model, MCP default, sandbox, and cloud repository fields.
-- Session header **MCP** control: switch MCP on, off, or back to the plugin default for that session only.
+- Session header **MCP** control: switch MCP on, off, or back to the plugin default for that session only. The control is shown only while the session's selected model is a Cursor model.
 
 From the CLI:
 
@@ -95,7 +118,8 @@ This is the default for the independent agent tools. The plugin calls `Agent.cre
     provider: true
     providerId: cursor
     model: composer-2.5
-    sandbox: true
+    contextWindow: 200000
+    sandbox: false
 ```
 
 `cwd` defaults to the Harness process working directory. A tool call may pass another `cwd` only when it stays inside that workspace, unless `allowCwdOutsideWorkspace` is true.
@@ -173,8 +197,10 @@ A later `cordis.patch.yml` layer replaces the whole `config` object, so restate 
 | `useMcp` | `false` | Same switch as `runtime: mcp`. |
 | `apiKeyEnv` | `CURSOR_API_KEY` | Environment or credentials name for the Cursor API key. |
 | `model` | `composer-2.5` | Default Cursor model id. |
+| `contextWindow` | `200000` | Context capacity in tokens advertised when the selected Cursor model does not publish a context size. Compaction uses the context size chosen in the model menu when the model publishes one. The default matches Composer 2.5. |
+| `modelsMaxAgeMs` | `600000` | How often the Cursor model list is fetched again, in milliseconds. A changed list reloads the model picker. Zero disables the automatic refresh. |
 | `cwd` | process cwd | Workspace root for local agents. |
-| `sandbox` | `true` | Enable the Cursor SDK local sandbox. |
+| `sandbox` | `false` | Request the Cursor SDK local sandbox. A turn retries without it when this environment does not support Cursor sandboxing. |
 | `waitForResult` | `true` | Wait for a run to finish before returning. |
 | `timeoutMs` | `600000` | Tool timeout budget. |
 | `cloudRepository` | empty | Default HTTPS repo for cloud agents. |
@@ -195,3 +221,29 @@ npm test
 ```
 
 `npm test` builds the TypeScript sources and runs the unit tests with a fake Cursor SDK. Live agent calls need a real `CURSOR_API_KEY`.
+
+## Model Experience
+
+### Cursor provider request
+
+#### What the model sees
+
+Cursor receives the Harness transcript, the Harness tool schemas, and the selected model parameters. The reasoning level comes from the session effort when the model publishes an effort or reasoning parameter. Context size and fast mode come from the saved session choice when the model publishes those parameters. Cursor built-in file, shell, and edit tools stay off.
+
+#### Token effect
+
+The selected context size is the capacity compaction uses. A model that publishes no context size uses the configured `contextWindow`.
+
+#### KV Cache effect
+
+Changing the model, reasoning level, context size, or fast mode rebuilds the Cursor agent for that session. Later turns on an unchanged selection continue the same Cursor agent.
+
+## Known Limitations and Deferred Work
+
+- **The Harness provider path uses the local Cursor SDK** — custom tools are a local SDK feature, so a Cursor model turn stays on the machine that runs Harness.
+- **A model that publishes no reasoning parameter has no Effort menu** — the request then uses the model's default variant.
+- **Context size and fast mode are saved by the plugin** — they are not part of the Harness session model selection record.
+
+### Dev Note
+
+The Cursor SDK model list is the source of parameter ids and values. The plugin maps `effort` and `reasoning` onto the Harness effort menu, and maps `context` and `fast` onto the model-menu rows.

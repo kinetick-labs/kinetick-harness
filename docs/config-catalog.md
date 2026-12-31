@@ -1296,6 +1296,71 @@ export interface Config extends CuaConfig {
 ```
 <!-- END GENERATED config-catalog:@kinetick-labs/kh-cua-windows -->
 
+<!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-cursor-plugin -->
+<a id="kinetick-labskh-cursor-plugin"></a>
+
+## `@kinetick-labs/kh-cursor-plugin`
+
+- `inject`: `tools` · `llm`
+- `source`: [`packages/llm/cursor-plugin/src/config.ts`](../packages/llm/cursor-plugin/src/config.ts)
+
+```ts config-catalog
+/** Validated plugin configuration loaded from the Cursor plugin row. */
+export interface Config {
+  /** `local` uses the Cursor SDK. `mcp` makes MCP the default agent path. */
+  runtime: PluginRuntime
+  /** Create independent Cursor agents through MCP by default. */
+  useMcp: boolean
+  /** Register Cursor as a Harness model provider. */
+  provider: boolean
+  /** Provider route name shown in model selection. */
+  providerId: string
+  /** Credential reference for the Cursor API key. */
+  apiKeyEnv: string
+  /** Default Cursor model id. */
+  model: string
+  /** Context capacity in tokens when the selected model does not publish a context size. */
+  contextWindow: number
+  /** Milliseconds between Cursor model-list refreshes. Zero disables the automatic refresh. */
+  modelsMaxAgeMs: number
+  /** Workspace root. Empty uses the process working directory. */
+  cwd: string
+  /** Allow a session directory outside the workspace root. */
+  allowCwdOutsideWorkspace: boolean
+  /** Request the Cursor SDK local sandbox when this environment supports it. */
+  sandbox: boolean
+  /** Wait for a run to finish before returning. */
+  waitForResult: boolean
+  /** Tool timeout budget in milliseconds. */
+  timeoutMs: number
+  /** Default HTTPS repository for cloud agents. */
+  cloudRepository: string
+  /** Default branch or commit for cloud agents. */
+  cloudStartingRef: string
+  /** Ask cloud agents to open a pull request. */
+  autoCreatePr: boolean
+  /** `stdio` or `streamable-http` MCP transport. */
+  mcpTransport: McpTransportKind
+  /** Custom stdio MCP command. Empty uses the bundled server. */
+  mcpCommand: string
+  /** Arguments for the custom stdio MCP command. */
+  mcpArgs: string[]
+  /** Remote MCP endpoint used when MCP is on. */
+  mcpUrl: string
+  /** Headers sent to the remote MCP endpoint. */
+  mcpHeaders: Record<string, string>
+  /** Runtime the bundled MCP server uses. */
+  mcpRuntime: 'local' | 'cloud'
+}
+
+/** Agent path selected by plugin config. */
+export type PluginRuntime = 'local' | 'mcp'
+
+/** MCP transport selected by plugin config. */
+export type McpTransportKind = 'stdio' | 'streamable-http'
+```
+<!-- END GENERATED config-catalog:@kinetick-labs/kh-cursor-plugin -->
+
 <!-- BEGIN GENERATED config-catalog:@kinetick-labs/kh-deepseek-account -->
 <a id="kinetick-labskh-deepseek-account"></a>
 
@@ -3005,6 +3070,15 @@ export interface Config {
    * and registers them the moment a settings section supplies profiles.
    */
   providers: Volatile<Record<string, PiAiProviderProfile>>
+  /**
+   * Deadline of one OpenCode Go model-listing request (default five seconds).
+   */
+  modelsTimeoutMs: Volatile<number>
+  /**
+   * How often the OpenCode Go model list is fetched again (default ten minutes).
+   * Zero disables the automatic refresh and leaves the installed catalog.
+   */
+  modelsMaxAgeMs: Volatile<number>
 }
 
 /** Configuration for one pi-ai provider route; the `providers` dict key IS the route. */

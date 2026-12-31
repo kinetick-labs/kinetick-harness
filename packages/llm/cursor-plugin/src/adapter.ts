@@ -1,28 +1,34 @@
-import { LlmAdapter, LlmError, type GenerateOptions, type LlmModelInfo, type LlmResolvedModelInfo, type StreamChunk } from '@kinetick-labs/kh-llm'
+import { LlmAdapter, LlmError, ReasoningEffortId, type GenerateOptions, type LlmModelInfo, type LlmResolvedModelInfo, type StreamChunk } from '@kinetick-labs/kh-llm'
 import type { SDKModel } from '@cursor/sdk'
+import { contextTokens, CursorModelCatalog, effortParameter, namedParameter, type CursorCatalogModel, type CursorModelChoices } from './catalog.ts'
 import { HarnessSessionStore, sessionKeyFor } from './harness-session.ts'
 import { ChunkQueue, Reply } from './reply.ts'
 import { readRequest } from './transcript.ts'
 
+/** Harness provider route registered by the Cursor plugin. */
 export const PROVIDER_ID = 'cursor'
 
-const FALLBACK_MODELS: Array<{ id: string; name: string }> = [
-  { id: 'composer-2.5', name: 'Composer 2.5' },
-  { id: 'composer-2', name: 'Composer 2' },
-]
-
+/** Dependencies the Cursor model adapter reads for each request. */
 export interface CursorAdapterDeps {
   sessions: HarnessSessionStore
   listModels: () => Promise<SDKModel[]>
+  catalog?: CursorModelCatalog
   resolveApiKey: () => Promise<string | undefined>
   cwdFor: (sessionId: string | undefined) => string
   sandbox: boolean | (() => boolean)
   defaultModel: string | (() => string)
+  contextWindow?: number | (() => number)
+  /** Saved context and fast choices for one session and model. */
+  modelChoices?: (sessionId: string | undefined, model: string) => CursorModelChoices
 }
 
+/** Cursor model provider backed by one SDK agent per Harness session. */
 export class CursorLlmAdapter extends LlmAdapter {
+  private readonly catalog: CursorModelCatalog
+
   constructor(private readonly deps: CursorAdapterDeps) {
     super()
+    this.catalog = deps.catalog ?? new CursorModelCatalog(deps.listModels)
   }
 
   override providerInfo(provider: string) {
@@ -40,14 +46,17 @@ export class CursorLlmAdapter extends LlmAdapter {
   }
 
   override async resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {
-    const models = await this.models()
-    const match = models.find(entry => entry.id === model)
+    const models = await this.catalog.models(this.defaultModel())
+    const match = this.catalog.find(models, model)
+    const reasoning = match ? reasoningInfo(match) : undefined
     return {
       provider,
       id: model,
       name: match?.name ?? model,
       inputModalities: ['text'],
       systemPromptUpdate: 'in-history',
+      context: { contextWindow: this.contextWindow(match) },
+      ...reasoning === undefined ? {} : { reasoning },
     }
   }
 
@@ -57,11 +66,20 @@ export class CursorLlmAdapter extends LlmAdapter {
     }
 
     const transcript = readRequest(options)
-    const sessionId = typeof options.sessionId === 'string' ? options.sessionId : undefined
     const queue = new ChunkQueue()
     const reply = new Reply(queue)
+    const requested = options.model || this.defaultModel()
+    const models = await this.catalog.models(this.defaultModel())
+    const sessionId = typeof options.sessionId === 'string' ? options.sessionId : undefined
+    const match = this.catalog.find(models, requested)
+    const choices = this.deps.modelChoices?.(sessionId, match?.id ?? requested) ?? {}
+    const selection = this.catalog.selection(models, requested, {
+      ...choices,
+      ...options.reasoningEffort === undefined ? {} : { effort: options.reasoningEffort },
+    })
     void this.deps.sessions.runTurn({
-      model: options.model || this.defaultModel(),
+      model: selection.id,
+      modelParams: selection.params,
       transcript,
       apiKey: await this.deps.resolveApiKey(),
       sessionKey: sessionKeyFor(sessionId, transcript, options.purpose),
@@ -74,24 +92,8 @@ export class CursorLlmAdapter extends LlmAdapter {
   }
 
   private async models(): Promise<Array<{ id: string; name: string }>> {
-    let listed: Array<{ id: string; displayName?: string }> = []
-    try {
-      listed = await this.deps.listModels()
-    } catch (error) {
-      void error /* catalog is advisory */
-    }
-    if (listed.length) {
-      return listed.map(model => ({
-        id: model.id,
-        name: model.displayName || model.id,
-      }))
-    }
-    const fallback = [...FALLBACK_MODELS]
-    const fallbackModel = this.defaultModel()
-    if (!fallback.some(model => model.id === fallbackModel)) {
-      fallback.unshift({ id: fallbackModel, name: fallbackModel })
-    }
-    return fallback
+    const models = await this.catalog.models(this.defaultModel())
+    return models.map(model => ({ id: model.id, name: model.name }))
   }
 
   private defaultModel(): string {
@@ -100,5 +102,32 @@ export class CursorLlmAdapter extends LlmAdapter {
 
   private sandboxEnabled(): boolean {
     return typeof this.deps.sandbox === 'function' ? this.deps.sandbox() : this.deps.sandbox
+  }
+
+  private contextWindow(model: CursorCatalogModel | undefined): number {
+    const configured = this.deps.contextWindow
+    const fallback = typeof configured === 'function' ? configured() : configured ?? 200_000
+    if (!Number.isInteger(fallback) || fallback <= 0) {
+      throw new LlmError('Cursor contextWindow must be a positive integer', 'INVALID_CONFIG')
+    }
+    if (!model || !namedParameter(model, 'context')) return fallback
+    const chosen = this.deps.modelChoices?.(undefined, model.id)?.context
+      ?? model.params.find(param => param.id === 'context')?.value
+    const tokens = chosen === undefined ? undefined : contextTokens(chosen)
+    return tokens ?? fallback
+  }
+}
+
+function reasoningInfo(model: CursorCatalogModel): LlmResolvedModelInfo['reasoning'] {
+  const parameter = effortParameter(model)
+  if (!parameter) return undefined
+  const selected = model.params.find(param => param.id === parameter.id)?.value
+  const defaultEffort = parameter.values.some(value => value.value === selected) ? selected : undefined
+  return {
+    efforts: parameter.values.map(value => ({
+      id: ReasoningEffortId(value.value),
+      name: value.displayName?.trim() || value.value,
+    })),
+    ...defaultEffort === undefined ? {} : { defaultEffort: ReasoningEffortId(defaultEffort) },
   }
 }

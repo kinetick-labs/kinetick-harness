@@ -1,17 +1,20 @@
 import { createHash } from 'node:crypto'
 import type { GenerateOptions, RequestMessage, ToolSchema } from '@kinetick-labs/kh-llm'
 
+/** Tool schema forwarded in the Cursor transcript. */
 export interface TranscriptTool {
   name: string
   description: string
   parameters: Record<string, unknown>
 }
 
+/** One content block in a Cursor transcript message. */
 export type TranscriptBlock =
   | { type: 'text'; text: string }
   | { type: 'thinking'; thinking: string }
   | { type: 'toolCall'; id: string; name: string; arguments: Record<string, unknown> }
 
+/** One message in the Cursor transcript. */
 export interface TranscriptMessage {
   role: 'user' | 'developer' | 'assistant' | 'toolResult'
   content: TranscriptBlock[]
@@ -20,6 +23,7 @@ export interface TranscriptMessage {
   isError?: boolean | undefined
 }
 
+/** System prompt, tools, and messages sent to a Cursor agent. */
 export interface Transcript {
   systemPrompt: string
   tools: TranscriptTool[]
@@ -29,10 +33,20 @@ export interface Transcript {
 const IMAGE_NOTE = '[image attachment is not forwarded to Cursor]'
 const FILE_NOTE_PREFIX = '[file attachment:'
 
+/**
+ * SHA-1 hex digest of a string.
+ * @param value - text to hash.
+ * @returns the hex digest.
+ */
 export function hash(value: string): string {
   return createHash('sha1').update(value).digest('hex')
 }
 
+/**
+ * Parse a JSON object, or return an empty object.
+ * @param value - object or JSON text.
+ * @returns the object fields.
+ */
 export function asObject(value: unknown): Record<string, unknown> {
   if (typeof value === 'string') {
     try {
@@ -46,6 +60,11 @@ export function asObject(value: unknown): Record<string, unknown> {
     : {}
 }
 
+/**
+ * Flatten message content to text.
+ * @param content - string or content blocks.
+ * @returns the joined text.
+ */
 export function textOf(content: unknown): string {
   if (typeof content === 'string') return content
   if (!Array.isArray(content)) return ''
@@ -115,6 +134,11 @@ function toolsFrom(schemas: readonly ToolSchema[] | undefined): TranscriptTool[]
     }))
 }
 
+/**
+ * Build a Cursor transcript from a Harness generate request.
+ * @param options - Harness request.
+ * @returns the transcript.
+ */
 export function readRequest(options: GenerateOptions<string>): Transcript {
   let systemPrompt = typeof options.system === 'string' ? options.system : ''
   const messages: TranscriptMessage[] = []
@@ -173,6 +197,11 @@ function appendMessage(
   }
 }
 
+/**
+ * Stable fingerprint of one transcript message.
+ * @param message - message to fingerprint.
+ * @returns the fingerprint.
+ */
 export function fingerprint(message: TranscriptMessage): string {
   switch (message.role) {
     case 'user':
@@ -194,6 +223,11 @@ export function fingerprint(message: TranscriptMessage): string {
   }
 }
 
+/**
+ * Text of a newly added message, with developer context marked.
+ * @param message - added message.
+ * @returns the text to send.
+ */
 export function incrementText(message: TranscriptMessage): string {
   const text = textOf(message.content)
   return message.role === 'developer' && text ? `[context]\n${text}` : text
@@ -226,6 +260,12 @@ function renderMessage(message: TranscriptMessage): string {
   }
 }
 
+/**
+ * Render the transcript sent on the first Cursor turn.
+ * @param systemPrompt - host system prompt.
+ * @param messages - conversation messages.
+ * @returns the rendered prompt.
+ */
 export function renderTranscript(systemPrompt: string, messages: TranscriptMessage[]): string {
   const parts = [TOOLS_NOTE]
   const system = systemPrompt.trim()
@@ -235,6 +275,12 @@ export function renderTranscript(systemPrompt: string, messages: TranscriptMessa
   return parts.join('\n\n')
 }
 
+/**
+ * Convert a Harness tool result into the Cursor tool-result payload.
+ * @param message - tool result message.
+ * @param extraText - extra text appended to the result.
+ * @returns the Cursor tool result.
+ */
 export function toolResultForCursor(message: TranscriptMessage, extraText?: string): {
   content: Array<{ type: 'text'; text: string }>
   isError: boolean
@@ -247,6 +293,12 @@ export function toolResultForCursor(message: TranscriptMessage, extraText?: stri
   return { content, isError: Boolean(message.isError) }
 }
 
+/**
+ * Describe lines added to the system prompt since the previous turn.
+ * @param before - previous system prompt.
+ * @param after - current system prompt.
+ * @returns the addition text, an empty string when unchanged, or undefined when lines were removed.
+ */
 export function systemPromptAddition(before: string, after: string): string | undefined {
   if (before === after) return ''
   const left = new Map<string, number>()
@@ -264,6 +316,11 @@ export function systemPromptAddition(before: string, after: string): string | un
   return text ? `[system prompt update: these lines were added to the system prompt]\n${text}` : ''
 }
 
+/**
+ * Fingerprint of the tool list attached to a request.
+ * @param tools - tools to fingerprint.
+ * @returns the fingerprint.
+ */
 export function toolsKeyOf(tools: TranscriptTool[]): string {
   return hash(JSON.stringify(tools.map(tool => [tool.name, tool.description, tool.parameters])))
 }
