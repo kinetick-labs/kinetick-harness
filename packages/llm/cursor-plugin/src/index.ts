@@ -2,11 +2,11 @@ import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@kinetick-labs/kh-llm'
 import { CursorLlmAdapter } from './adapter.ts'
 import { CursorModelCatalog } from './catalog.ts'
-import { Config, usesMcp, type Config as CursorAgentsConfig } from './config.ts'
+import { Config, usesMcp } from './config.ts'
 import { resolveApiKey } from './credentials.ts'
 import { HarnessSessionStore } from './harness-session.ts'
 import { registerPluginHttp } from './http.ts'
-import { snapshotConfig, type LiveConfig } from './live.ts'
+import { snapshotConfig } from './live.ts'
 import { McpAgentBackend } from './mcp-backend.ts'
 import { resolveAgentCwd, resolveWorkspaceRoot } from './paths.ts'
 import { AgentRouter } from './router.ts'
@@ -19,12 +19,9 @@ import { BOOT_GLOBAL, SETTINGS_NS } from './names.ts'
 export const name = 'kh-cursor-plugin'
 export const inject = ['tools', 'llm']
 export { Config }
-export type { CursorAgentsConfig as ConfigType }
+export type { Config as ConfigType }
 
-/** Configuration accepted by the plugin entry: the schema output or a live snapshot. */
-export type CursorPluginConfig = LiveConfig | CursorAgentsConfig
-
-export function apply(ctx: Context, config: CursorPluginConfig): void {
+export function apply(ctx: Context, config: Config): void {
   const live = () => snapshotConfig(config)
   const initial = live()
   const workspaceRoot = resolveWorkspaceRoot(initial.cwd)
@@ -87,6 +84,7 @@ export function apply(ctx: Context, config: CursorPluginConfig): void {
       sandbox: () => live().sandbox,
       defaultModel: () => settings.defaultModel(live().model),
       contextWindow: () => live().contextWindow,
+      modelChoices: (sessionId, model) => settings.modelChoices(sessionId, model),
     })
     ctx.llm.registerAdapter([initial.providerId || 'cursor'], adapter)
   }
@@ -129,9 +127,36 @@ export function apply(ctx: Context, config: CursorPluginConfig): void {
       const models = await catalog.models(settings.defaultModel(live().model))
       return models.map(model => ({ id: model.id, name: model.name }))
     },
+    catalog,
+    defaultModel: () => settings.defaultModel(live().model),
   })
   if (disposeHttp) {
     ctx.effect(() => disposeHttp)
+  }
+
+  let listedCursor = ''
+  const refreshCursorModels = async (): Promise<void> => {
+    if (live().modelsMaxAgeMs === 0) return
+    try {
+      const models = await catalog.models(settings.defaultModel(live().model))
+      const fingerprint = models.map(model => `${model.id}\t${model.name}\t${JSON.stringify(model.parameters)}`).join('\n')
+      if (fingerprint !== listedCursor) {
+        listedCursor = fingerprint
+        ctx.emit('llm/models-updated', initial.providerId || 'cursor')
+      }
+    } catch (error) {
+      ctx.logger.warn('kh-cursor-plugin: Cursor model listing refresh failed')
+      ctx.logger.warn(error)
+    }
+  }
+  void refreshCursorModels()
+  const refreshEvery = live().modelsMaxAgeMs
+  if (refreshEvery > 0) {
+    ctx.effect(() => {
+      const timer = setInterval(() => { void refreshCursorModels() }, refreshEvery)
+      timer.unref?.()
+      return () => { clearInterval(timer) }
+    })
   }
 
   registerCommands(ctx, settings, live, currentKey)
@@ -178,7 +203,7 @@ function entryId(ctx: Context): string | undefined {
 function registerCommands(
   ctx: Context,
   settings: SessionSettingsStore,
-  live: () => CursorAgentsConfig,
+  live: () => Config,
   currentKey: () => Promise<string | undefined>,
 ): void {
   const commands = ctx.reflect.get('commands', false) as {

@@ -388,6 +388,125 @@ window.__ModuleLoader__.load({
           }, choice.label))) : null);
     }
 
+    function ModelParamRows(props) {
+      const sessionId = props.sessionId;
+      const selection = typeof props.useProjection === 'function' ? props.useProjection('modelSelection') : null;
+      const model = selectedModel(selection);
+      const [directoryModel, setDirectoryModel] = useState(null);
+      const [options, setOptions] = useState(null);
+      const [error, setError] = useState('');
+
+      useEffect(() => {
+        const directories = props.modelDirectories;
+        if (!directories || !sessionId || typeof directories.directoryFor !== 'function') {
+          setDirectoryModel(null);
+          return undefined;
+        }
+        let directory;
+        try {
+          directory = directories.directoryFor(sessionId);
+        } catch (error) {
+          setDirectoryModel(null);
+          return undefined;
+        }
+        const sync = () => {
+          const snapshot = directory.store.getSnapshot();
+          setDirectoryModel(snapshot.pending || snapshot.current || null);
+        };
+        sync();
+        directory.load().then(sync).catch(() => {});
+        return directory.store.subscribe(sync);
+      }, [sessionId, props.modelDirectories]);
+
+      const provider = (directoryModel && directoryModel.provider) || (model && model.provider) || '';
+      const modelId = (directoryModel && directoryModel.model) || (model && model.model) || '';
+      const cursorModel = provider === cursorProviderId() && Boolean(modelId);
+
+      useEffect(() => {
+        if (!sessionId || !cursorModel) {
+          setOptions(null);
+          return undefined;
+        }
+        let cancelled = false;
+        api('/kh-cursor-plugin/model-options?sessionId=' + encodeURIComponent(sessionId) + '&model=' + encodeURIComponent(modelId))
+          .then((next) => { if (!cancelled) setOptions(next); })
+          .catch((err) => { if (!cancelled) setError(err.message); });
+        return () => { cancelled = true; };
+      }, [sessionId, cursorModel, modelId]);
+
+      async function choose(patch) {
+        setError('');
+        try {
+          const next = await api('/kh-cursor-plugin/model-options', {
+            method: 'POST',
+            body: JSON.stringify({ sessionId, model: modelId, ...patch }),
+          });
+          setOptions(next);
+        } catch (err) {
+          setError(err.message);
+          props.reportFailure?.(err.message);
+        }
+      }
+
+      if (!cursorModel) return null;
+      if (!options) {
+        return error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, error) : null;
+      }
+      const rows = [];
+      if (options.context && Array.isArray(options.context.values)) {
+        rows.push(h('div', { key: 'context', style: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '4px 0' } },
+          h('div', { style: { padding: '0 8px', fontSize: '12px', opacity: 0.72 } }, options.context.name || 'Context'),
+          options.context.values.map((choice) => h('button', {
+            key: choice.value,
+            type: 'button',
+            role: 'menuitemradio',
+            'aria-checked': options.context.current === choice.value,
+            disabled: props.locked === true,
+            onClick: () => { choose({ context: choice.value }); },
+            style: {
+              display: 'block',
+              width: '100%',
+              padding: '6px 8px',
+              border: 0,
+              borderRadius: '6px',
+              background: options.context.current === choice.value ? 'color-mix(in srgb, currentColor 12%, transparent)' : 'transparent',
+              color: 'inherit',
+              font: 'inherit',
+              textAlign: 'left',
+              cursor: 'pointer',
+            },
+          }, choice.name || choice.value))));
+      }
+      if (options.fast && Array.isArray(options.fast.values)) {
+        rows.push(h('div', { key: 'fast', style: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '4px 0' } },
+          h('div', { style: { padding: '0 8px', fontSize: '12px', opacity: 0.72 } }, options.fast.name || 'Fast'),
+          options.fast.values.map((choice) => h('button', {
+            key: choice.value,
+            type: 'button',
+            role: 'menuitemradio',
+            'aria-checked': options.fast.current === choice.value,
+            disabled: props.locked === true,
+            onClick: () => { choose({ fast: choice.value }); },
+            style: {
+              display: 'block',
+              width: '100%',
+              padding: '6px 8px',
+              border: 0,
+              borderRadius: '6px',
+              background: options.fast.current === choice.value ? 'color-mix(in srgb, currentColor 12%, transparent)' : 'transparent',
+              color: 'inherit',
+              font: 'inherit',
+              textAlign: 'left',
+              cursor: 'pointer',
+            },
+          }, choice.name || choice.value))));
+      }
+      if (rows.length === 0) return null;
+      return h('div', { style: { display: 'flex', flexDirection: 'column' } },
+        error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, error) : null,
+        rows);
+    }
+
     return {
       inject: ['slots', 'modelDirectories'],
       apply(ctx) {
@@ -409,6 +528,12 @@ window.__ModuleLoader__.load({
           order: 40,
           inject: () => ({ modelDirectories: ctx.modelDirectories }),
         }, SessionMcpSwitch));
+        ctx.slots.inject('conversation.input.model.options', () => ctx.slots.register({
+          name: 'conversation.input.model.options',
+          id: 'kh-cursor-plugin-model-options',
+          order: 20,
+          inject: () => ({ modelDirectories: ctx.modelDirectories }),
+        }, ModelParamRows));
       },
     };
   },

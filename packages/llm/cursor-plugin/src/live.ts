@@ -22,6 +22,7 @@ export function snapshotConfig(config: LiveConfig | Config): Config {
     apiKeyEnv: readLive(config.apiKeyEnv),
     model: readLive(config.model),
     contextWindow: readLive(config.contextWindow),
+    modelsMaxAgeMs: readLive(config.modelsMaxAgeMs),
     cwd: readLive(config.cwd),
     allowCwdOutsideWorkspace: readLive(config.allowCwdOutsideWorkspace),
     sandbox: readLive(config.sandbox),

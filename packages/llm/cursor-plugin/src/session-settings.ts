@@ -4,13 +4,25 @@ import { pluginConfigPath, sessionSettingsPath } from './home.ts'
 
 export type McpSwitch = 'on' | 'off' | 'default'
 
+/** Context size and fast mode saved for one Cursor model. */
+export interface StoredModelChoices {
+  context?: string
+  fast?: string
+}
+
 interface PluginState {
   useMcp?: boolean
   model?: string
+  modelChoices?: Record<string, StoredModelChoices>
+}
+
+interface SessionRecord {
+  useMcp?: boolean
+  modelChoices?: Record<string, StoredModelChoices>
 }
 
 interface SessionState {
-  sessions: Record<string, { useMcp?: boolean }>
+  sessions: Record<string, SessionRecord>
 }
 
 export class SessionSettingsStore {
@@ -43,13 +55,57 @@ export class SessionSettingsStore {
 
   setSessionMcp(sessionId: string, value: McpSwitch): boolean | undefined {
     const state = this.readSessions()
+    const current = state.sessions[sessionId] ?? {}
     if (value === 'default') {
-      state.sessions = Object.fromEntries(Object.entries(state.sessions).filter(([key]) => key !== sessionId))
+      const { useMcp: _useMcp, ...rest } = current
+      if (rest.modelChoices && Object.keys(rest.modelChoices).length > 0) state.sessions[sessionId] = rest
+      else {
+        const { [sessionId]: _removed, ...remaining } = state.sessions
+        state.sessions = remaining
+      }
     } else {
-      state.sessions[sessionId] = { useMcp: value === 'on' }
+      state.sessions[sessionId] = { ...current, useMcp: value === 'on' }
     }
     this.writeJson(this.sessionsFile, state)
     return value === 'default' ? undefined : value === 'on'
+  }
+
+  /**
+   * Context and fast choices for one model. A session value wins over the saved default.
+   * @param sessionId - session whose override is read; omission reads the default.
+   * @param model - Cursor model id.
+   * @returns saved choices, or an empty object.
+   */
+  modelChoices(sessionId: string | undefined, model: string): StoredModelChoices {
+    const defaults = this.readConfig().modelChoices?.[model] ?? {}
+    if (!sessionId) return { ...defaults }
+    const session = this.readSessions().sessions[sessionId]?.modelChoices?.[model] ?? {}
+    return { ...defaults, ...session }
+  }
+
+  /**
+   * Save context or fast for one model on one session, and as the default compaction reads.
+   * @param sessionId - session that made the choice.
+   * @param model - Cursor model id.
+   * @param patch - context or fast value to store.
+   * @returns the merged choices for that session and model.
+   */
+  setModelChoices(sessionId: string, model: string, patch: StoredModelChoices): StoredModelChoices {
+    const config = this.readConfig()
+    const nextDefault = { ...config.modelChoices?.[model], ...patch }
+    this.writeJson(this.configFile, {
+      ...config,
+      modelChoices: { ...config.modelChoices, [model]: nextDefault },
+    })
+    const state = this.readSessions()
+    const current = state.sessions[sessionId] ?? {}
+    const nextSession = { ...current.modelChoices?.[model], ...patch }
+    state.sessions[sessionId] = {
+      ...current,
+      modelChoices: { ...current.modelChoices, [model]: nextSession },
+    }
+    this.writeJson(this.sessionsFile, state)
+    return this.modelChoices(sessionId, model)
   }
 
   sessionOverride(sessionId: string): boolean | undefined {

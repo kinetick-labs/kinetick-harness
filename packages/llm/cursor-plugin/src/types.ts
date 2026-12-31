@@ -1,7 +1,9 @@
 export type AgentRuntime = 'local' | 'cloud'
 
+/** Agent path selected by plugin config. */
 export type PluginRuntime = 'local' | 'mcp'
 
+/** MCP transport selected by plugin config. */
 export type McpTransportKind = 'stdio' | 'streamable-http'
 
 export interface AgentSummary {

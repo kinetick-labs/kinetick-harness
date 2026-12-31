@@ -3,7 +3,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import { usesMcp, type Config } from './config.ts'
 import { clearStoredCredential, writeStoredCredential } from './credentials-file.ts'
 import { resolveApiKey } from './credentials.ts'
-import { parseMcpSwitch, type SessionSettingsStore } from './session-settings.ts'
+import { CursorModelCatalog, namedParameter } from './catalog.ts'
+import { parseMcpSwitch, type SessionSettingsStore, type StoredModelChoices } from './session-settings.ts'
 
 export const HTTP_PREFIX = '/kh-cursor-plugin'
 
@@ -23,6 +24,8 @@ export function registerPluginHttp(options: {
   settingsNs: () => string
   keyRef: () => string
   listModels: () => Promise<Array<{ id: string; name: string }>>
+  catalog: CursorModelCatalog
+  defaultModel: () => string
 }): (() => void) | undefined {
   const webServer = options.ctx.reflect.get('webServer', false) as {
     register?(route: {
@@ -50,6 +53,8 @@ async function handlePluginRequest(
     settingsNs: () => string
     keyRef: () => string
     listModels: () => Promise<Array<{ id: string; name: string }>>
+    catalog: CursorModelCatalog
+    defaultModel: () => string
   },
 ): Promise<void> {
   try {
@@ -95,6 +100,33 @@ async function handlePluginRequest(
         return
       }
       send(res, 200, sessionView(options, sessionId))
+      return
+    }
+
+    if (path === `${HTTP_PREFIX}/model-options` && method === 'GET') {
+      const sessionId = url.searchParams.get('sessionId')?.trim() || undefined
+      const model = url.searchParams.get('model')?.trim() || ''
+      if (!model) {
+        send(res, 400, { error: 'model is required.' })
+        return
+      }
+      send(res, 200, await modelOptionsView(options, sessionId, model))
+      return
+    }
+
+    if (path === `${HTTP_PREFIX}/model-options` && method === 'POST') {
+      const body = asRecord(await readJson(req))
+      const sessionId = typeof body.sessionId === 'string' ? body.sessionId.trim() : ''
+      const model = typeof body.model === 'string' ? body.model.trim() : ''
+      if (!sessionId || !model) {
+        send(res, 400, { error: 'sessionId and model are required.' })
+        return
+      }
+      const patch: StoredModelChoices = {}
+      if (typeof body.context === 'string') patch.context = body.context
+      if (typeof body.fast === 'string') patch.fast = body.fast
+      await saveModelChoices(options, sessionId, model, patch)
+      send(res, 200, await modelOptionsView(options, sessionId, model))
       return
     }
 
@@ -153,6 +185,77 @@ function sessionView(
     override: override === undefined ? 'default' : override ? 'on' : 'off',
     useMcp: options.settings.sessionUseMcp(sessionId, fallback),
   }
+}
+
+async function modelOptionsView(
+  options: {
+    settings: SessionSettingsStore
+    catalog: CursorModelCatalog
+    defaultModel: () => string
+  },
+  sessionId: string | undefined,
+  model: string,
+): Promise<Record<string, unknown>> {
+  const models = await options.catalog.models(options.defaultModel())
+  const match = options.catalog.find(models, model)
+  const saved = options.settings.modelChoices(sessionId, match?.id ?? model)
+  const context = match ? namedParameter(match, 'context') : undefined
+  const fast = match ? namedParameter(match, 'fast') : undefined
+  const defaultContext = match?.params.find(param => param.id === 'context')?.value
+  const defaultFast = match?.params.find(param => param.id === 'fast')?.value
+  return {
+    model: match?.id ?? model,
+    ...context === undefined ? {} : {
+      context: {
+        name: context.displayName?.trim() || 'Context',
+        current: saved.context && context.values.some(value => value.value === saved.context) ? saved.context : defaultContext,
+        values: context.values.map(value => ({ value: value.value, name: value.displayName?.trim() || value.value })),
+      },
+    },
+    ...fast === undefined ? {} : {
+      fast: {
+        name: fast.displayName?.trim() || 'Fast',
+        current: saved.fast && fast.values.some(value => value.value === saved.fast) ? saved.fast : defaultFast ?? 'false',
+        values: fast.values.map(value => ({ value: value.value, name: fastLabel(value.value, value.displayName) })),
+      },
+    },
+  }
+}
+
+async function saveModelChoices(
+  options: {
+    settings: SessionSettingsStore
+    catalog: CursorModelCatalog
+    defaultModel: () => string
+  },
+  sessionId: string,
+  model: string,
+  patch: StoredModelChoices,
+): Promise<void> {
+  const models = await options.catalog.models(options.defaultModel())
+  const match = options.catalog.find(models, model)
+  if (!match) throw new Error(`Cursor model "${model}" is not in the catalog.`)
+  if (patch.context !== undefined) {
+    const context = namedParameter(match, 'context')
+    if (!context?.values.some(value => value.value === patch.context)) {
+      throw new Error(`Cursor model "${match.id}" does not offer context "${patch.context}".`)
+    }
+  }
+  if (patch.fast !== undefined) {
+    const fast = namedParameter(match, 'fast')
+    if (!fast?.values.some(value => value.value === patch.fast)) {
+      throw new Error(`Cursor model "${match.id}" does not offer fast "${patch.fast}".`)
+    }
+  }
+  options.settings.setModelChoices(sessionId, match.id, patch)
+}
+
+function fastLabel(value: string, displayName: string | undefined): string {
+  const named = displayName?.trim()
+  if (named) return named
+  if (value === 'true') return 'On'
+  if (value === 'false') return 'Off'
+  return value
 }
 
 async function saveConfig(
