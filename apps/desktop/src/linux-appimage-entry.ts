@@ -2,7 +2,7 @@
 import { scrubbedParentEnv } from '@kinetick-labs/kh-subprocess'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
 import { access, lstat, mkdir, readFile, readlink, rename, symlink, unlink } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
@@ -37,11 +37,14 @@ export async function installLinuxAppImageEntry(dataHome: string, image: string,
   if (!/^Exec=.+$/mu.test(template)) {
     throw /* plain-error: The packaged desktop template must declare its Exec command. */ new Error('AppImage desktop entry is missing Exec')
   }
-  const iconPath = join(dataHome, 'pixmaps/kinetick-harness.png')
+  const iconBytes = await readFile(join(resources, 'icon.png'))
+  // KDE caches a Dock icon by path. A digest in the file name changes Icon= when the brand PNG changes.
+  const iconDigest = createHash('sha256').update(iconBytes).digest('hex').slice(0, 16)
+  const iconPath = join(dataHome, 'pixmaps', `kinetick-harness-${iconDigest}.png`)
   const iconValue = iconPath.replaceAll('\\', '\\\\').replaceAll('\n', '\\n').replaceAll('\r', '\\r').replaceAll('\t', '\\t')
   // GIO resolves the first Exec token before expanding %% in launcher paths.
   const content = template.replace(/^Icon=.+$/mu, () => `Icon=${iconValue}`).replace(/^Exec=.+$/mu, () => `${execLine}\n${owned}`)
-  await writeFileAtomic(iconPath, await readFile(join(resources, 'icon.png')), { mode: 0o644 })
+  await writeFileAtomic(iconPath, iconBytes, { mode: 0o644 })
   if (previous !== content) await writeFileAtomic(entry, content, { mode: 0o644 })
   await refresh(dirname(entry))
 }

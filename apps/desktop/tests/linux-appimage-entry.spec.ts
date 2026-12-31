@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, readlink, rm, symlink, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -25,7 +26,10 @@ it.runIf(process.platform === 'linux')('registers the outer AppImage, refreshes 
   const escapedLaunch = launch.replaceAll('\\', '\\'.repeat(4)).replaceAll('%', '%%')
   expect(await readFile(entry, 'utf8')).toContain(`Exec=/usr/bin/env -- "${escapedLaunch}" %u`)
   expect(await readlink(launch)).toBe(original)
-  expect(await readFile(join(data, 'pixmaps/kinetick-harness.png'), 'utf8')).toBe('icon-bytes')
+  const iconDigest = createHash('sha256').update('icon-bytes').digest('hex').slice(0, 16)
+  const iconPath = join(data, 'pixmaps', `kinetick-harness-${iconDigest}.png`)
+  expect(await readFile(iconPath, 'utf8')).toBe('icon-bytes')
+  expect(await readFile(entry, 'utf8')).toContain(`Icon=${iconPath}`)
   const previous = await readFile(entry, 'utf8')
   await installLinuxAppImageEntry(data, original, resources, refresh)
   expect(await readFile(entry, 'utf8')).toBe(previous)
@@ -68,6 +72,26 @@ it.runIf(process.platform === 'linux')('registers the outer AppImage, refreshes 
   await writeFile(launch, 'user file')
   await expect(installLinuxAppImageEntry(data, '/another.AppImage', resources, refresh)).rejects.toThrow()
   expect(await readFile(launch, 'utf8')).toBe('user file')
+})
+
+it.runIf(process.platform === 'linux')('points the desktop entry at a new icon file when the brand PNG changes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'appimage-icon-'))
+  fixtures.push(root)
+  const image = join(root, 'Kinetick.AppImage')
+  const resources = join(root, 'resources')
+  const data = join(root, 'data')
+  const entry = join(data, 'applications/kinetick-harness.desktop')
+  await mkdir(resources)
+  await writeFile(join(resources, 'icon.png'), 'icon-bytes')
+  await writeFile(join(root, 'kinetick-harness.desktop'), '[Desktop Entry]\nExec=AppRun %U\nIcon=kinetick-harness\n')
+  const refresh = vi.fn(async (_directory: string) => {})
+  await installLinuxAppImageEntry(data, image, resources, refresh)
+  await writeFile(join(resources, 'icon.png'), 'next-icon')
+  await installLinuxAppImageEntry(data, image, resources, refresh)
+  const nextDigest = createHash('sha256').update('next-icon').digest('hex').slice(0, 16)
+  const nextIconPath = join(data, 'pixmaps', `kinetick-harness-${nextDigest}.png`)
+  expect(await readFile(nextIconPath, 'utf8')).toBe('next-icon')
+  expect(await readFile(entry, 'utf8')).toContain(`Icon=${nextIconPath}`)
 })
 
 it.runIf(process.platform === 'linux')('adopts only an executable same-build move and updates the install path after download', async () => {
