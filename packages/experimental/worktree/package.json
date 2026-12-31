@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-experimental-worktree",
   "description": "Creates Git worktrees for Sessions, starts a new Session in a requested worktree, and restores a removed one",
-  "version": "0.4.0-rc.9",
+  "version": "0.4.0-rc.10",
   "publishConfig": {
     "access": "public"
   },

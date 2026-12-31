@@ -1,7 +1,7 @@
 {
   "name": "@kinetick-labs/kh-tool-exec-host",
   "description": "Lets the model switch the host that tool calls run on among registered execution hosts",
-  "version": "0.4.0-rc.9",
+  "version": "0.4.0-rc.10",
   "publishConfig": {
     "access": "public"
   },
