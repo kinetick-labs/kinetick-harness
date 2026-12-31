@@ -25,10 +25,10 @@
     fill: var(--dsw-alias-label-primary-inverted);
   }
 </style>
-<g stroke="#0f1115" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-  <path d="M6 10 L14 20 L6 30" opacity="0.42"/>
-  <path d="M17 10 L25 20 L17 30" opacity="0.72"/>
-  <path d="M28 10 L36 20 L28 30" opacity="1"/>
+<g stroke="var(--dsw-alias-label-primary)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M7 10 V30"/>
+  <path d="M22 10 L14 20 L22 30"/>
+  <path d="M34 10 L26 20 L34 30" opacity="0.55"/>
 </g>
 <text class="kh-wordmark" fill="#0f1115" x="48" y="27">kinetick</text>
 <rect x="144" y="9" width="104" height="22" rx="3" fill="#ffffff"/>
