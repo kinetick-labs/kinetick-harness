@@ -388,13 +388,68 @@ window.__ModuleLoader__.load({
           }, choice.label))) : null);
     }
 
-    function ModelParamRows(props) {
+    const CONTEXT_PANE = 'kh-cursor-plugin-context';
+
+    function ensureMenuStyle() {
+      if (typeof document === 'undefined' || document.getElementById('kh-cursor-plugin-menu-style')) return;
+      const style = document.createElement('style');
+      style.id = 'kh-cursor-plugin-menu-style';
+      style.textContent = [
+        '.kh-cursor-menu-row{box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;height:34px;padding:0 8px;border:0;border-radius:var(--dsw-radius-md);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:20px;text-align:left;cursor:pointer}',
+        '.kh-cursor-menu-row:disabled{opacity:.5;cursor:default}',
+        '.kh-cursor-menu-row:focus-visible{outline:none;background:var(--dsw-alias-interactive-bg-hover)}',
+        '@media (hover:hover){.kh-cursor-menu-row:hover:not(:disabled),.kh-cursor-menu-choice:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}}',
+        '.kh-cursor-menu-label{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+        '.kh-cursor-menu-value,.kh-cursor-menu-chevron{flex:none;color:var(--dsw-alias-label-tertiary)}',
+        '.kh-cursor-menu-chevron{width:12px;height:12px}',
+        '.kh-cursor-menu-switch{box-sizing:border-box;position:relative;flex:none;width:36px;height:20px;padding:2px;border:0;border-radius:999px;background:var(--dsw-alias-border-l3);cursor:pointer}',
+        '.kh-cursor-menu-row[aria-checked="true"] .kh-cursor-menu-switch{background:var(--dsw-alias-brand-primary)}',
+        '.kh-cursor-menu-row:disabled .kh-cursor-menu-switch{opacity:.5}',
+        '.kh-cursor-menu-thumb{display:block;width:16px;height:16px;border-radius:50%;background:var(--dsw-alias-switch-thumb,var(--dsw-alias-label-primary-foreground));transition:transform 120ms ease}',
+        '.kh-cursor-menu-row[aria-checked="true"] .kh-cursor-menu-thumb{transform:translateX(16px);background:var(--dsw-alias-label-primary-foreground)}',
+        '.kh-cursor-menu-choice{box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:34px;padding:5px 7px;border:0;border-radius:var(--dsw-radius-md);background:transparent;color:inherit;font:inherit;font-size:13px;line-height:18px;text-align:left;cursor:pointer}',
+        '.kh-cursor-menu-choice:disabled{color:var(--dsw-alias-label-dimmed);cursor:default}',
+        '.kh-cursor-menu-choice:focus-visible{outline:none;background:var(--dsw-alias-interactive-bg-hover)}',
+        '.kh-cursor-menu-choice-label{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+        '.kh-cursor-menu-check{display:grid;place-items:center;flex:0 0 14px;width:14px;height:14px}',
+      ].join('');
+      document.head.appendChild(style);
+    }
+
+    function Chevron() {
+      return h('svg', { className: 'kh-cursor-menu-chevron', viewBox: '0 0 12 12', 'aria-hidden': 'true' },
+        h('path', { d: 'M4.5 2.5 8 6 4.5 9.5', fill: 'none', stroke: 'currentColor', strokeWidth: '1.2', strokeLinecap: 'round', strokeLinejoin: 'round' }));
+    }
+
+    function Check() {
+      return h('svg', { viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': 'true' },
+        h('path', { d: 'M3 7.2 5.6 10 11 4', fill: 'none', stroke: 'currentColor', strokeWidth: '1.3', strokeLinecap: 'round', strokeLinejoin: 'round' }));
+    }
+
+    function choiceLabel(parameter, value) {
+      const match = parameter && Array.isArray(parameter.values)
+        ? parameter.values.find((choice) => choice.value === value)
+        : null;
+      return (match && (match.name || match.value)) || value || '';
+    }
+
+    function fastSwitchValues(parameter) {
+      if (!parameter || !Array.isArray(parameter.values)) return null;
+      const values = parameter.values.map((choice) => choice.value);
+      return values.includes('true') && values.includes('false') ? { on: 'true', off: 'false' } : null;
+    }
+
+    function useCursorModelOptions(props) {
       const sessionId = props.sessionId;
       const selection = typeof props.useProjection === 'function' ? props.useProjection('modelSelection') : null;
       const model = selectedModel(selection);
       const [directoryModel, setDirectoryModel] = useState(null);
       const [options, setOptions] = useState(null);
       const [error, setError] = useState('');
+
+      useEffect(() => {
+        ensureMenuStyle();
+      }, []);
 
       useEffect(() => {
         const directories = props.modelDirectories;
@@ -429,7 +484,7 @@ window.__ModuleLoader__.load({
         }
         let cancelled = false;
         api('/kh-cursor-plugin/model-options?sessionId=' + encodeURIComponent(sessionId) + '&model=' + encodeURIComponent(modelId))
-          .then((next) => { if (!cancelled) setOptions(next); })
+          .then((next) => { if (!cancelled) { setOptions(next); setError(''); } })
           .catch((err) => { if (!cancelled) setError(err.message); });
         return () => { cancelled = true; };
       }, [sessionId, cursorModel, modelId]);
@@ -442,69 +497,82 @@ window.__ModuleLoader__.load({
             body: JSON.stringify({ sessionId, model: modelId, ...patch }),
           });
           setOptions(next);
+          return next;
         } catch (err) {
           setError(err.message);
           props.reportFailure?.(err.message);
+          return null;
         }
       }
 
-      if (!cursorModel) return null;
-      if (!options) {
-        return error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, error) : null;
+      return { cursorModel, options, error, choose };
+    }
+
+    function ModelParamRows(props) {
+      const state = useCursorModelOptions(props);
+      if (!state.cursorModel) return null;
+      if (!state.options) {
+        return state.error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, state.error) : null;
       }
       const rows = [];
-      if (options.context && Array.isArray(options.context.values)) {
-        rows.push(h('div', { key: 'context', style: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '4px 0' } },
-          h('div', { style: { padding: '0 8px', fontSize: '12px', opacity: 0.72 } }, options.context.name || 'Context'),
-          options.context.values.map((choice) => h('button', {
-            key: choice.value,
-            type: 'button',
-            role: 'menuitemradio',
-            'aria-checked': options.context.current === choice.value,
-            disabled: props.locked === true,
-            onClick: () => { choose({ context: choice.value }); },
-            style: {
-              display: 'block',
-              width: '100%',
-              padding: '6px 8px',
-              border: 0,
-              borderRadius: '6px',
-              background: options.context.current === choice.value ? 'color-mix(in srgb, currentColor 12%, transparent)' : 'transparent',
-              color: 'inherit',
-              font: 'inherit',
-              textAlign: 'left',
-              cursor: 'pointer',
-            },
-          }, choice.name || choice.value))));
+      const fastValues = fastSwitchValues(state.options.fast);
+      if (fastValues) {
+        const on = state.options.fast.current === fastValues.on;
+        rows.push(h('button', {
+          key: 'fast',
+          type: 'button',
+          role: 'switch',
+          className: 'kh-cursor-menu-row',
+          'aria-checked': on,
+          'aria-label': state.options.fast.name || 'Fast',
+          disabled: props.locked === true,
+          onClick: () => { state.choose({ fast: on ? fastValues.off : fastValues.on }); },
+        },
+          h('span', { className: 'kh-cursor-menu-label' }, state.options.fast.name || 'Fast'),
+          h('span', { className: 'kh-cursor-menu-switch', 'aria-hidden': 'true' },
+            h('span', { className: 'kh-cursor-menu-thumb' }))));
       }
-      if (options.fast && Array.isArray(options.fast.values)) {
-        rows.push(h('div', { key: 'fast', style: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '4px 0' } },
-          h('div', { style: { padding: '0 8px', fontSize: '12px', opacity: 0.72 } }, options.fast.name || 'Fast'),
-          options.fast.values.map((choice) => h('button', {
-            key: choice.value,
-            type: 'button',
-            role: 'menuitemradio',
-            'aria-checked': options.fast.current === choice.value,
-            disabled: props.locked === true,
-            onClick: () => { choose({ fast: choice.value }); },
-            style: {
-              display: 'block',
-              width: '100%',
-              padding: '6px 8px',
-              border: 0,
-              borderRadius: '6px',
-              background: options.fast.current === choice.value ? 'color-mix(in srgb, currentColor 12%, transparent)' : 'transparent',
-              color: 'inherit',
-              font: 'inherit',
-              textAlign: 'left',
-              cursor: 'pointer',
-            },
-          }, choice.name || choice.value))));
+      if (state.options.context && Array.isArray(state.options.context.values) && state.options.context.values.length > 0) {
+        rows.push(h('button', {
+          key: 'context',
+          type: 'button',
+          role: 'menuitem',
+          className: 'kh-cursor-menu-row',
+          'data-model-menu-pane': CONTEXT_PANE,
+          disabled: props.locked === true,
+          onClick: () => { props.openPane({ key: CONTEXT_PANE, title: state.options.context.name || 'Context' }); },
+        },
+          h('span', { className: 'kh-cursor-menu-label' }, state.options.context.name || 'Context'),
+          h('span', { className: 'kh-cursor-menu-value' }, choiceLabel(state.options.context, state.options.context.current)),
+          h(Chevron)));
       }
       if (rows.length === 0) return null;
       return h('div', { style: { display: 'flex', flexDirection: 'column' } },
-        error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, error) : null,
+        state.error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, state.error) : null,
         rows);
+    }
+
+    function ContextPane(props) {
+      const state = useCursorModelOptions(props);
+      if (!state.cursorModel || !state.options || !state.options.context || !Array.isArray(state.options.context.values)) {
+        return state.error ? h('div', { role: 'status', style: { padding: '4px 8px', fontSize: '12px' } }, state.error) : null;
+      }
+      return h('div', { style: { display: 'flex', flexDirection: 'column' } },
+        state.options.context.values.map((choice, index) => {
+          const selected = state.options.context.current === choice.value;
+          return h('button', {
+            key: choice.value,
+            type: 'button',
+            role: 'menuitemradio',
+            className: 'kh-cursor-menu-choice',
+            'aria-checked': selected,
+            autoFocus: selected || (index === 0 && !state.options.context.current),
+            disabled: props.locked === true,
+            onClick: () => { state.choose({ context: choice.value }); },
+          },
+            h('span', { className: 'kh-cursor-menu-choice-label' }, choice.name || choice.value),
+            h('span', { className: 'kh-cursor-menu-check' }, selected ? h(Check) : null));
+        }));
     }
 
     return {
@@ -534,6 +602,11 @@ window.__ModuleLoader__.load({
           order: 20,
           inject: () => ({ modelDirectories: ctx.modelDirectories }),
         }, ModelParamRows));
+        ctx.slots.inject('conversation.input.model.pane', () => ctx.slots.register({
+          name: 'conversation.input.model.pane',
+          key: CONTEXT_PANE,
+          inject: () => ({ modelDirectories: ctx.modelDirectories }),
+        }, ContextPane));
       },
     };
   },
