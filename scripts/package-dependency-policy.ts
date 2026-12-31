@@ -131,8 +131,8 @@ const PEER_REQUIRED_HOST_EXPORTS = {
   '@kinetick-labs/kh-user-questions': ['UserQuestionError'],
   // The tool registry and every subclass rely on `instanceof` against one HarnessError class.
   '@kinetick-labs/kh-error': ['HarnessError'],
-  // Provider adapters extend the shared LlmAdapter base and throw the shared LlmError; ToolCallId brands ids.
-  '@kinetick-labs/kh-llm': ['LlmAdapter', 'LlmError', 'ToolCallId'],
+  // Provider adapters extend the shared LlmAdapter base and throw the shared LlmError; ToolCallId and ReasoningEffortId brand ids.
+  '@kinetick-labs/kh-llm': ['LlmAdapter', 'LlmError', 'ReasoningEffortId', 'ToolCallId'],
   // The Remote plugin uses the injected credential service; its key helper follows that peer.
   '@kinetick-labs/kh-credentials': ['credentialKey'],
   // The two login issuers share the directory's display fields and requested browser hints.
