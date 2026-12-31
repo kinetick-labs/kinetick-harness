@@ -73,7 +73,8 @@ const REGISTRIES = { registry: null, fallbackRegistries: [MIRROR], resolved: OFF
 /** pnpm's own registry as the options label it: by npm's own name once read, the neutral default name until then. */
 const OFFICIAL_OPTION = `${en.registryOfficial} registry.npmjs.org`
 const UNREAD_OPTION = `${en.registryDefault} registry.npmjs.org`
-const MIRROR_OPTION = `${en.registryNpmmirror} registry.npmmirror.com`
+const MIRROR_OPTION = 'registry.npmmirror.com'
+const MIRROR_HOST = 'registry.npmmirror.com'
 
 const IDLE_INSTALL: InstallState = {
   open: false, spec: '', registries: null, registry: { kind: 'offered', registry: null }, registryOpen: false, registryError: false, attempts: null,
@@ -150,7 +151,6 @@ function renderTab(
     toggleRegistryOptions: vi.fn(),
     chooseRegistry: vi.fn(),
     changeRegistry: vi.fn(),
-    useGithubMirror: vi.fn(),
     approveBuildsAndRetry: vi.fn(),
     enableInstalled: vi.fn(),
     clearHighlight: vi.fn(),
@@ -605,7 +605,7 @@ describe('PluginManagerPage', () => {
       },
     })
     expect(screen.getByText(en.installFailedTitle)).toBeTruthy()
-    expect(screen.queryByRole('button', { name: en.installUseGithubMirror })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Use mainland China mirror' })).toBeNull()
     // A Git spec checks without a name or version; the confirmed name and version head the card, above the spec.
     expect([...document.querySelectorAll('[data-install-subject] p')].map(line => line.textContent))
       .toEqual(['Alpha', en.installSubjectGit, en.installVersion.replace('{version}', '1.0.0'), 'git+https://github.com/o/r.git#abc'])
@@ -2591,7 +2591,7 @@ describe('PluginManagerPage', () => {
     }
     // A check no registry answered names them all.
     set({ install: { ...IDLE_INSTALL, open: true, spec: 'kh-x', inputError: { problem: 'network', reason: 'r', registries: [null, MIRROR] } } })
-    expect(screen.getByRole('alert').textContent).toBe(en.installProblemNetworkAll.replace('{registries}', `${en.registryDefault}, ${en.registryNpmmirror}`))
+    expect(screen.getByRole('alert').textContent).toBe(en.installProblemNetworkAll.replace('{registries}', `${en.registryDefault}, ${MIRROR_HOST}`))
     fireEvent.click(screen.getByRole('button', { name: en.close }))
     expect(actions.closeInstall).toHaveBeenCalledTimes(1)
   })
@@ -2887,80 +2887,17 @@ describe('PluginManagerPage', () => {
     expect(screen.queryByText(en.installLogPath.replace('{path}', logPath))).toBeNull()
   })
 
-  it.each(['network', 'timeout'] as const)('shows GitHub recovery only after a %s failure and returns to package input', (kind) => {
+  it.each(['network', 'timeout'] as const)('keeps the ordinary failure view after a GitHub %s failure', (kind) => {
     const subject = { spec: 'github:a/b', status: 'accepted', kind: 'git', bundle: null, registry: null, host: 'github.com' } as const
     const failed: InstallState = {
       ...IDLE_INSTALL, open: true, spec: subject.spec, registries: REGISTRIES, phase: 'failed', subject,
-      failure: { reason: 'GitHub connection failed', kind, failedAt: 'spec-host' },
+      failure: { reason: 'github.com could not be reached', kind, failedAt: 'spec-host' },
     }
-    const { actions, set, setLanguage } = renderTab({ install: { ...failed, phase: 'idle', failure: null } })
-    expect(screen.queryByText(en.installGithubFailedTitle)).toBeNull()
-    set({ install: failed })
-    const dialog = screen.getByRole('dialog', { name: kind === 'timeout' ? en.installGithubTimeoutTitle : en.installGithubFailedTitle })
-    expect(within(dialog).getByText(en.installGithubFailedDescription)).toBeTruthy()
-    expect(screen.queryByRole('button', { name: en.installRetry })).toBeNull()
-    fireEvent.click(within(dialog).getByRole('button', { name: en.installUseGithubMirror }))
-    expect(actions.useGithubMirror).toHaveBeenCalledOnce()
-    expect(actions.runInstall).not.toHaveBeenCalled()
-    fireEvent.click(within(dialog).getByRole('button', { name: en.cancel }))
-    expect(actions.closeInstall).toHaveBeenCalledOnce()
-    setLanguage(en)
-    expect(screen.getByRole('dialog', { name: kind === 'timeout' ? 'GitHub connection timed out' : 'Cannot access GitHub' })).toBeTruthy()
-    expect(screen.getByText('Try another installation source.')).toBeTruthy()
-    set({ install: { ...IDLE_INSTALL, open: true, mirrorRecovery: true, registries: REGISTRIES, registry: { kind: 'offered', registry: MIRROR } } })
-    const form = within(screen.getByRole('dialog', { name: en.installTitle }))
-    expect(form.queryByText(en.installDescription)).toBeNull()
-    expect(form.queryByRole('textbox', { name: en.installSpecLabel })).toBeNull()
-    const input = screen.getByRole('textbox', { name: en.installPackageLabel })
-    expect(input).toHaveProperty('value', '')
-    expect(document.activeElement).toBe(input)
-    expect(screen.getByRole('button', { name: en.installRun })).toHaveProperty('disabled', true)
-    expect(form.getAllByRole('button')).toEqual([
-      form.getByRole('button', { name: en.close }),
-      form.getByRole('button', { name: en.installGuideToggle }),
-      form.getByRole('button', { name: 'Registry Mainland China mirror' }),
-      form.getByRole('button', { name: en.installRun }),
-    ])
-  })
-
-  it('offers another way instead of a mirror the failed GitHub install already asked', () => {
-    const subject = { spec: 'github:a/b', status: 'accepted', kind: 'git', bundle: null, registry: null, host: 'github.com' } as const
-    const failed: InstallState = {
-      ...IDLE_INSTALL, open: true, spec: subject.spec, registries: REGISTRIES, registry: { kind: 'offered', registry: MIRROR },
-      phase: 'failed', subject, failure: { reason: 'GitHub connection timed out', kind: 'timeout', failedAt: 'spec-host' },
-    }
-    const { actions, set, setLanguage } = renderTab({ install: failed })
-    // The mirror picked from the options, also while pnpm's own configuration is unread, typed as an address, or named
-    // by pnpm's own configuration.
-    for (const patch of [
-      {},
-      { registries: { ...REGISTRIES, resolved: null } },
-      { registry: { kind: 'custom', url: ' https://registry.npmmirror.com ' } },
-      { registries: { ...REGISTRIES, resolved: MIRROR }, registry: { kind: 'offered', registry: null } },
-    ] as const) {
-      set({ install: { ...failed, ...patch } })
-      const dialog = within(screen.getByRole('dialog', { name: en.installGithubTimeoutTitle }))
-      expect(dialog.getByText(en.installGithubFailedDescription)).toBeTruthy()
-      expect(dialog.getAllByRole('button')).toEqual([
-        dialog.getByRole('button', { name: en.close }),
-        dialog.getByRole('button', { name: en.cancel }),
-        dialog.getByRole('button', { name: en.installTryAnotherWay }),
-      ])
-    }
-    fireEvent.click(screen.getByRole('button', { name: en.installTryAnotherWay }))
-    expect(actions.useGithubMirror).toHaveBeenCalledOnce()
-    expect(actions.runInstall).not.toHaveBeenCalled()
-    // The form it returns to opens the guide to the package-name example.
-    set({ install: { ...IDLE_INSTALL, open: true, mirrorRecovery: true, registries: REGISTRIES, registry: failed.registry } })
-    expect(screen.getByRole('button', { name: en.installGuideHide }).getAttribute('aria-expanded')).toBe('true')
-    expect(screen.getByText(en.installGuideIdHint)).toBeTruthy()
-    // A typed address other than the mirror can still switch to it.
-    set({ install: { ...failed, registry: { kind: 'custom', url: 'npm.corp' } } })
-    expect(screen.getByRole('button', { name: en.installUseGithubMirror })).toBeTruthy()
-    setLanguage(en)
-    set({ install: failed })
-    expect(screen.getByRole('button', { name: 'Try another way' })).toBeTruthy()
+    renderTab({ install: failed })
+    expect(screen.getByRole('dialog', { name: en.installFailedTitle })).toBeTruthy()
+    expect(screen.getByRole('button', { name: en.installRetry })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Use mainland China mirror' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Try another way' })).toBeNull()
   })
 
   it('keeps the ordinary failure view for registry errors, other hosts, and unavailable mirrors', () => {
@@ -2979,7 +2916,7 @@ describe('PluginManagerPage', () => {
       { failure: { reason: 'not found', kind: 'not-found' as const, failedAt: 'spec-host' as const } },
     ]) {
       set({ install: { ...failed, failure: { reason: 'failed', kind: 'network', failedAt: 'spec-host' }, ...patch } })
-      expect(screen.queryByRole('dialog', { name: en.installGithubFailedTitle })).toBeNull()
+      expect(screen.getByRole('dialog', { name: en.installFailedTitle })).toBeTruthy()
       expect(screen.getByRole('button', { name: en.installRetry })).toBeTruthy()
     }
   })
@@ -3013,8 +2950,6 @@ describe('PluginManagerPage', () => {
     fireEvent.click(screen.getByRole('radio', { name: OFFICIAL_OPTION }))
     set({ install: open })
     expect(field).toHaveProperty('value', 'https://npm.corp/')
-    fireEvent.click(screen.getByRole('radio', { name: MIRROR_OPTION }))
-    set({ install: { ...open, registry: { kind: 'offered', registry: MIRROR } } })
     fireEvent.click(area)
     expect(actions.chooseRegistry).toHaveBeenLastCalledWith({ kind: 'custom', url: 'https://npm.corp/' })
     expect(document.activeElement).toBe(field)
@@ -3076,10 +3011,11 @@ describe('PluginManagerPage', () => {
     set({ install: { ...open, registryOpen: true } })
     expect(screen.getByRole('button', { name: `${en.registryToggle} ${en.registryOfficial}` }).getAttribute('aria-expanded')).toBe('true')
     const radios = screen.getAllByRole('radio')
-    expect(radios).toHaveLength(3)
+    expect(radios).toHaveLength(2)
     expect(radios[0]).toHaveProperty('checked', true)
-    // The options carry the host each names; the control does not.
-    expect(radios.map(radio => radio.parentElement?.textContent)).toEqual([OFFICIAL_OPTION, MIRROR_OPTION, en.registryCustom])
+    // The options carry the host each names; the control does not. npmmirror stays a Host fallback, not a choice.
+    expect(radios.map(radio => radio.parentElement?.textContent)).toEqual([OFFICIAL_OPTION, en.registryCustom])
+    expect(screen.queryByRole('radio', { name: MIRROR_OPTION })).toBeNull()
     // The options float from the toggle, so the dialog card itself does not grow.
     expect(screen.getByRole('dialog').contains(screen.getByRole('group', { name: en.registryLegend }))).toBe(false)
     // Escape folds the options without reaching the dialog; a pointer outside them folds them too.
@@ -3090,10 +3026,7 @@ describe('PluginManagerPage', () => {
     expect(actions.toggleRegistryOptions).toHaveBeenCalledTimes(3)
     fireEvent.pointerDown(screen.getByRole('group', { name: en.registryLegend }))
     expect(actions.toggleRegistryOptions).toHaveBeenCalledTimes(3)
-    fireEvent.click(screen.getByRole('radio', { name: MIRROR_OPTION }))
-    expect(actions.chooseRegistry).toHaveBeenLastCalledWith({ kind: 'offered', registry: MIRROR })
-    set({ install: { ...open, registryOpen: true, registry: { kind: 'offered', registry: MIRROR } } })
-    expect(screen.getByRole('button', { name: `${en.registryToggle} ${en.registryNpmmirror}` })).toBeTruthy()
+    expect(screen.getByRole('radio', { name: OFFICIAL_OPTION })).toHaveProperty('checked', true)
     // A typed registry: the radio picks it, the field carries it, and it is asked alone.
     fireEvent.click(screen.getByRole('radio', { name: new RegExp(en.registryCustom) }))
     expect(actions.chooseRegistry).toHaveBeenLastCalledWith({ kind: 'custom', url: '' })
@@ -3122,9 +3055,9 @@ describe('PluginManagerPage', () => {
     set({ install: { ...open, registryOpen: true, registries: { ...REGISTRIES, resolved: 'https://npm.corp.example/' } } })
     expect(screen.getByRole('radio', { name: 'npm.corp.example' })).toBeTruthy()
     expect(screen.getByRole('button', { name: `${en.registryToggle} npm.corp.example` })).toBeTruthy()
-    // One that names the mirror reads by the mirror's name, and the mirror the Host offers is not listed twice.
+    // One that names npmmirror reads by that host, and the fallback is not listed as a separate choice.
     set({ install: { ...open, registryOpen: true, registries: { ...REGISTRIES, resolved: MIRROR } } })
-    expect(screen.getByRole('button', { name: `${en.registryToggle} ${en.registryNpmmirror}` })).toBeTruthy()
+    expect(screen.getByRole('button', { name: `${en.registryToggle} ${MIRROR_HOST}` })).toBeTruthy()
     const mirrorLabels = screen.getAllByRole('radio').map(radio => radio.parentElement?.textContent)
     expect(mirrorLabels).toEqual([MIRROR_OPTION, en.registryCustom])
     expect(new Set(mirrorLabels).size).toBe(mirrorLabels.length)
@@ -3150,9 +3083,9 @@ describe('PluginManagerPage', () => {
     })
     expect(screen.getByRole('status').textContent).toBe(en.installingTitle)
     expect(screen.getByText(en.installAttempt
-      .replace('{previous}', en.registryDefault).replace('{registry}', en.registryNpmmirror).replace('{index}', '2').replace('{total}', '2'))).toBeTruthy()
+      .replace('{previous}', en.registryDefault).replace('{registry}', MIRROR_HOST).replace('{index}', '2').replace('{total}', '2'))).toBeTruthy()
     expect(screen.getByText(en.installAttemptBadge.replace('{index}', '1').replace('{registry}', en.registryDefault))).toBeTruthy()
-    expect(screen.getByText(en.installAttemptBadge.replace('{index}', '2').replace('{registry}', en.registryNpmmirror))).toBeTruthy()
+    expect(screen.getByText(en.installAttemptBadge.replace('{index}', '2').replace('{registry}', MIRROR_HOST))).toBeTruthy()
     // The first attempt says nothing about a registry before it; a single run carries no badge.
     set({ install: { ...IDLE_INSTALL, open: true, spec: 'kh-x', phase: 'running', subject, runs: [runs[0] as never], detailsOpen: true, attempts: { registries: [null], total: 2 } } })
     expect(screen.queryByText(en.installAttemptBadge.replace('{index}', '1').replace('{registry}', en.registryDefault))).toBeNull()
@@ -3164,7 +3097,7 @@ describe('PluginManagerPage', () => {
         attempts: { registries: [null, MIRROR], total: 2 }, failure: { reason: 'ERR', kind: 'network', failedAt: 'registry' },
       },
     })
-    expect(screen.getByText(en.installFailureNetworkAll.replace('{registries}', `${en.registryDefault}, ${en.registryNpmmirror}`))).toBeTruthy()
+    expect(screen.getByText(en.installFailureNetworkAll.replace('{registries}', `${en.registryDefault}, ${MIRROR_HOST}`))).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: en.installChangeRegistry }))
     expect(actions.changeRegistry).toHaveBeenCalledTimes(1)
     // One registry that failed reads as the plain network failure; a stale copy on it still offers another registry.
@@ -4054,7 +3987,7 @@ describe('registry versions and updates', () => {
     fireEvent.click(within(row('1.3.2')).getByRole('button', { name: 'Update to 1.3.2' }))
     expect(actions.openUpdate).toHaveBeenLastCalledWith('kh-better-sidebar', '1.3.2')
     // The registry that answered, marked as a fallback after the first one failed.
-    expect(within(section()).getByText(en.registryNpmmirror)).toBeTruthy()
+    expect(within(section()).getByText(MIRROR_HOST)).toBeTruthy()
     expect(within(section()).getByText(en.versionsFallbackTag)).toBeTruthy()
     fireEvent.click(within(section()).getByRole('checkbox', { name: en.versionsShowPrerelease }))
     expect(row('2.1.0-beta.1')).toBeTruthy()
@@ -4087,7 +4020,7 @@ describe('registry versions and updates', () => {
     } })
     open(navigation)
     expect(within(section()).getByText(en.versionsFailedNetwork)).toBeTruthy()
-    expect(within(section()).getByText(`${en.registryNpmmirror} ${en.versionsProblemNetwork}`)).toBeTruthy()
+    expect(within(section()).getByText(`${MIRROR_HOST} ${en.versionsProblemNetwork}`)).toBeTruthy()
     expect(within(section()).queryByRole('button', { name: en.versionsRecheck })).toBeNull()
     fireEvent.click(within(section()).getByRole('button', { name: en.versionsDetails }))
     expect(within(section()).getByText('getaddrinfo ENOTFOUND registry.npmmirror.com')).toBeTruthy()
@@ -4157,7 +4090,7 @@ describe('registry versions and updates', () => {
   it('confirms an update with its versions and registry, and runs it', () => {
     const { actions } = renderTab({ packages: [updatable()], update: base })
     expect(within(dialog()).getByText('1.3.0')).toBeTruthy()
-    expect(within(dialog()).getByText(en.registryNpmmirror)).toBeTruthy()
+    expect(within(dialog()).getByText(MIRROR_HOST)).toBeTruthy()
     expect(within(dialog()).getByText(en.updateDescription.replaceAll('{from}', '1.3.0').replace('{to}', '1.4.0'))).toBeTruthy()
     fireEvent.click(within(dialog()).getByRole('button', { name: en.update }))
     expect(actions.runUpdate).toHaveBeenCalledOnce()
@@ -4188,19 +4121,19 @@ describe('registry versions and updates', () => {
   })
 
   it.each([
-    ['applied', { step: 'install', result: change('applied') }, 'Updated to 1.4.0', [['done', 'Check 1.4.0'], ['done', `Install 1.4.0 from ${en.registryNpmmirror}`]]],
-    ['restart', { step: 'install', result: change('restart-required', { restartReason: 'host-module' }) }, '1.4.0 installed; it takes effect after a restart', [['done', 'Check 1.4.0'], ['done', `Install 1.4.0 from ${en.registryNpmmirror}`]]],
+    ['applied', { step: 'install', result: change('applied') }, 'Updated to 1.4.0', [['done', 'Check 1.4.0'], ['done', `Install 1.4.0 from ${MIRROR_HOST}`]]],
+    ['restart', { step: 'install', result: change('restart-required', { restartReason: 'host-module' }) }, '1.4.0 installed; it takes effect after a restart', [['done', 'Check 1.4.0'], ['done', `Install 1.4.0 from ${MIRROR_HOST}`]]],
     ['refused', { step: 'check', result: change('failed', { error: { code: 'incompatible-version' } }) }, 'Cannot update to 1.4.0', [['failed', 'Check 1.4.0']]],
     ['removal failure', { step: 'remove', result: change('failed', { stage: 'remove', error: { code: 'operation-error', diagnostic: 'EBUSY' } }) }, 'Could not remove 1.3.0', [['done', 'Check 1.4.0'], ['failed', 'Stop and remove 1.3.0']]],
     ['restored', {
       step: 'install', result: change('failed', { packageResult: { exitCode: 1, output: '\nERR_PNPM_FETCH_404 Not Found', truncated: false, logPath: '/l', kind: 'not-found' } }),
       restore: change('applied'),
-    }, 'Update failed; restored 1.3.0', [['done', 'Check 1.4.0'], ['failed', `Install 1.4.0 from ${en.registryNpmmirror}`], ['done', 'Install 1.3.0 again']]],
+    }, 'Update failed; restored 1.3.0', [['done', 'Check 1.4.0'], ['failed', `Install 1.4.0 from ${MIRROR_HOST}`], ['done', 'Install 1.3.0 again']]],
     ['kept', { step: 'install', result: change('failed', {
       error: { code: 'operation-error', diagnostic: 'ETARGET' }, packageResult: { exitCode: 1, output: 'ETARGET', truncated: false, logPath: '/l' },
-    }) }, 'Could not update to 1.4.0', [['done', 'Check 1.4.0'], ['failed', `Install 1.4.0 from ${en.registryNpmmirror}`]]],
+    }) }, 'Could not update to 1.4.0', [['done', 'Check 1.4.0'], ['failed', `Install 1.4.0 from ${MIRROR_HOST}`]]],
     ['broken', { step: 'install', result: change('cancelled'), restore: change('failed', { packageResult: { exitCode: 1, output: 'gone', truncated: false, logPath: '/l' } }) },
-      en.updateBroken, [['done', 'Check 1.4.0'], ['failed', `Install 1.4.0 from ${en.registryNpmmirror}`], ['failed', 'Install 1.3.0 again']]],
+      en.updateBroken, [['done', 'Check 1.4.0'], ['failed', `Install 1.4.0 from ${MIRROR_HOST}`], ['failed', 'Install 1.3.0 again']]],
   ] as const)('reports a %s outcome with the steps its answer implies', (_name, answer, title, steps) => {
     const result = { from: '1.3.0', to: '1.4.0', ...answer } as PluginUpdateResult
     const { actions } = renderTab({ packages: [updatable()], update: { ...base, phase: 'done', result } })

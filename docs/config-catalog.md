@@ -828,7 +828,7 @@ export type OfficeRenderBackend = 'ganesh' | 'graphite'
 ```ts config-catalog
 /** Registry-probe deadline and process-local cache policy. */
 export interface Config {
-  /** Whether the dialog can compare the public npm registries. */
+  /** Whether uninstalled Official bundle reads can compare the public npm registries. */
   registryProbeEnabled: boolean
   /** Deadline for the parallel HTTPS probes, including response cleanup. */
   registryProbeTimeoutMs: number

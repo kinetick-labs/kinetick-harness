@@ -13,7 +13,7 @@ declare module '@deepseek-ai/cordis' {
 
 /** Registry-probe deadline and process-local cache policy. */
 export interface Config {
-  /** Whether the dialog can compare the public npm registries. */
+  /** Whether uninstalled Official bundle reads can compare the public npm registries. */
   registryProbeEnabled: boolean
   /** Deadline for the parallel HTTPS probes, including response cleanup. */
   registryProbeTimeoutMs: number
@@ -21,7 +21,7 @@ export interface Config {
   registryProbeCacheTtlMs: number
 }
 
-/** Compares public registry responses on the Host; the Client owns the initial selection. */
+/** Compares public registry responses on the Host; uninstalled Official bundle reads use the winner. */
 export default class PluginRegistryProbe extends TypertRemoteService {
   static Config: z<Partial<Config>, Config> = z.object({
     registryProbeEnabled: z.boolean().default(true),

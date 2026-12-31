@@ -1,8 +1,6 @@
 - group "The npm registry the plugin is downloaded from":
-  - radio "Official npm registry registry.npmjs.org"
+  - radio "Official npm registry registry.npmjs.org" [checked]
   - text: Official npm registry registry.npmjs.org
-  - radio "Mainland China mirror registry.npmmirror.com" [checked]
-  - text: Mainland China mirror registry.npmmirror.com
   - radio "Custom address"
   - text: Custom address
   - textbox "Custom address":
