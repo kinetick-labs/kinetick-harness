@@ -5,7 +5,8 @@
  * bundled bitmaps by display scale. Each size is rasterized from the vector
  * source separately instead of downscaling one large bitmap, which keeps edges
  * crisp at every scale. The committed `resources/tray-windows.ico` is the output;
- * rerun `pnpm run render:tray-icon` in `apps/desktop` after changing the vector source.
+ * rerun `pnpm run render:tray-icon` in `apps/desktop` after changing the vector source
+ * or the tray stroke contrast applied below.
  */
 
 import { readFile, writeFile } from 'node:fs/promises'
@@ -102,7 +103,10 @@ export async function renderTrayIconEntries(svg: Buffer, sizes: readonly number[
   const glyph = '<g id="tray-glyph"'
   if (!source.includes(glyph)) throw new Error('tray icon: SVG requires a tray-glyph group')
   // Scale around the application tile center, retaining its background and the mark's aspect ratio.
-  const tray = Buffer.from(source.replace(glyph, `${glyph} transform="translate(552 544) scale(1.2) translate(-552 -544)"`))
+  // The second chevron stays readable at 16 px only when its stroke is nearly as strong as the first.
+  const tray = Buffer.from(source
+    .replace(glyph, `${glyph} transform="translate(552 544) scale(1.2) translate(-552 -544)"`)
+    .replace('opacity="0.55"', 'opacity="0.9"'))
   return Promise.all(sizes.map(async size => ({
     size,
     png: await sharp(tray, { density: SOURCE_DENSITY * size / SOURCE_EDGE }).resize(size, size).png().toBuffer(),
